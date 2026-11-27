@@ -95,7 +95,7 @@ public static class Changes
         ChangeEntry? e;
         try { e = Latest(m); } catch { e = null; }
         if (e == null) return new Border();
-        return new TextBlock { Text = "≡ " + Ui.T("Обновление ", "Update ") + Short(e) + Ui.T(" · список: Инструменты → «Сборка»", " · list: Tools → \"Modlist\""), FontSize = 12.5, Foreground = Ui.Muted, Margin = new Thickness(0, 4, 0, 0), TextWrapping = TextWrapping.Wrap };
+        return new TextBlock { Text = "≡ " + Ui.T("Обновление ", "Update ") + Short(e) + (AppConfig.NexusEdition ? Ui.T(" · список: Инструменты → «Сборка»", " · list: Tools → \"Modlist\"") : Ui.T(" · список: вкладка «Моды» → «Что изменилось»", " · list: the Mods tab → \"What changed\"")), FontSize = 12.5, Foreground = Ui.Muted, Margin = new Thickness(0, 4, 0, 0), TextWrapping = TextWrapping.Wrap };
     }
 
     private static void Fill(StackPanel root)

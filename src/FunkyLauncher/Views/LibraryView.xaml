@@ -71,7 +71,7 @@
                         <WrapPanel Orientation="Horizontal" Margin="0,16,0,0">
                             <Button x:Name="MainButton" Style="{StaticResource PrimaryButton}" Margin="0,0,12,8" Click="MainButton_Click"/>
                             <!-- 28.11 layout: "···" next to PLAY — shortcut, after the game (stage 3: game mode+, hung game) -->
-                            <Button x:Name="MoreButton" Style="{StaticResource SecondaryButton}" Width="54" Height="54" Margin="0,0,12,8" FontSize="18" Content="···" Visibility="Collapsed" Click="MoreButton_Click"/>
+                            <Button x:Name="MoreButton" Style="{StaticResource SecondaryButton}" Width="64" Height="54" Padding="0" Margin="0,0,12,8" FontSize="20" Content="···" Visibility="Collapsed" Click="MoreButton_Click"/>
                             <Button x:Name="FolderButton" Style="{StaticResource SecondaryButton}" Height="54" Margin="0,0,12,8" Click="FolderButton_Click"/>
                             <Button x:Name="Mo2Button" Style="{StaticResource SecondaryButton}" Height="54" Margin="0,0,12,8" Click="Mo2Button_Click"/>
                             <Button x:Name="FlawButton" Style="{StaticResource SecondaryButton}" Height="54" Margin="0,0,0,8" Visibility="Collapsed" Click="FlawButton_Click"/>
