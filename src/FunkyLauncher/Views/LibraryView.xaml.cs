@@ -446,7 +446,7 @@ public partial class LibraryView : UserControl
                 try
                 {
                     var file = await ReportService.CreateAsync(_main.Settings, m, CancellationToken.None);
-                    PlayMessage.Text = Loc.F("start.report.done", Path.GetFileName(file));
+                    PlayMessage.Text = Loc.F(AppConfig.NexusEdition ? "start.report.done.nexus" : "start.report.done", Path.GetFileName(file));
                     System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", $"/select,\"{file}\"") { UseShellExecute = true });
                     PlayService.OpenSupportChat(Loc.F("report.send.text", Path.GetFileName(file)), _main.Settings, m, file);
                 }

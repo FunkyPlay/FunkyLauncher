@@ -334,6 +334,7 @@ public static class Loc
         ["start.support.report"] = ("Собрать отчёт об ошибке", "Make an error report"),
         ["start.report.working"] = ("Собираем отчёт…", "Making the report…"),
         ["start.report.done"] = ("Отчёт сохранён на рабочий стол: {0}. Открыли чат поддержки с готовым сообщением — перетащите туда файл из открывшейся папки, допишите, что случилось, и отправьте.", "Report saved to the Desktop: {0}. The support chat is open with a ready message — drag the file from the opened folder into it, add what happened and send."),
+        ["start.report.done.nexus"] = ("Отчёт сохранён на рабочий стол: {0}. Напишите, что случилось, в комментарии или в bug reports на странице лаунчера на Nexus Mods; отчёт пригодится, если мы о нём спросим.", "Report saved to the Desktop: {0}. Say what happened in a comment or a bug report on the launcher's Nexus Mods page; keep the report in case we ask about it."),
         ["start.report.error"] = ("Не удалось собрать отчёт: {0}", "Could not make the report: {0}"),
 
         ["nexus.logout"] = ("Выйти из аккаунта", "Log out"),
@@ -469,6 +470,7 @@ public static class Loc
         ["problem.crash.title"] = ("Игра вылетела", "The game crashed"),
         ["problem.crash.text"] = ("Игра закрылась с ошибкой через {0} мин. Если это случилось один раз — просто запустите снова.", "The game closed with an error after {0} min. If it happened once, just start it again."),
         ["problem.help"] = ("Что можно сделать:\n• Починить — лаунчер проверит файлы сборки и подскажет, как вернуть испорченные. Скачанные архивы уже есть, интернет почти не нужен.\n• Вернуться к прошлой версии — если недавно обновляли сборку.\n• Собрать отчёт и отправить его в поддержку (@FunkyLauncherBot в Telegram).", "What you can do:\n• Repair — the launcher checks the modlist files and helps restore damaged ones. The archives are already downloaded, so almost no internet is needed.\n• Go back to the previous version — if you recently updated the modlist.\n• Make a report and send it to support (@FunkyLauncherBot on Telegram)."),
+        ["problem.help.nexus"] = ("Что можно сделать:\n• Починить — лаунчер проверит файлы сборки и подскажет, как вернуть испорченные. Скачанные архивы уже есть, интернет почти не нужен.\n• Вернуться к прошлой версии — если недавно обновляли сборку.\n• Собрать отчёт — он сохранится на рабочий стол; опишите вылет в комментарии на странице лаунчера на Nexus Mods.", "What you can do:\n• Repair — the launcher checks the modlist files and helps restore damaged ones. The archives are already downloaded, so almost no internet is needed.\n• Go back to the previous version — if you recently updated the modlist.\n• Make a report — it is saved to your Desktop; describe the crash in a comment on the launcher's Nexus Mods page."),
         ["problem.crashfile"] = ("Отчёт о вылете: {0}", "Crash report: {0}"),
         ["problem.repair"] = ("ПОЧИНИТЬ", "REPAIR"),
         ["problem.rollback"] = ("Вернуться к версии {0}", "Back to version {0}"),

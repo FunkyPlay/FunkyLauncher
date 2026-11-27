@@ -40,10 +40,10 @@ Nothing in this list is sent by the launcher.
 
 ## Error reports
 
-“Make an error report” creates a zip file with log files **on your Desktop**. It is never sent anywhere — you can
-attach it to a comment or a bug report on the launcher’s Nexus Mods page if you want help.
+“Make an error report” creates a zip file with log files **on your Desktop**. It is never sent anywhere — keep it
+in case we ask about it when you write in the comments or bug reports on the launcher’s Nexus Mods page.
 The report may also include whether the launcher runs as administrator, the WebView2 version and the end of launcher.log
-(it can contain folder paths and the Windows user name). It stays on your Desktop; you decide whether to send it.
+(it can contain folder paths and the Windows user name). It stays on your Desktop; keep it in case we ask about it.
 Since 0.1.20 the report may also include REDscope crash files of the game (the 3 newest crashes and REDscope's own log). They can contain folder paths, the Windows user name and small pieces of the game's memory at the moment of the crash. Large memory dumps (.zip, .dmp) are not included. The report is sent only if you send it yourself.
 
 ---
@@ -64,8 +64,8 @@ Since 0.1.20 the report may also include REDscope crash files of the game (the 3
 Данные лаунчера лежат только у вас на ПК: `%LOCALAPPDATA%\FunkyLauncher` (настройки, бэкапы сохранений) и папка сборки.
 «Переезд на новый ПК» записывает один файл с вашими сохранениями и настройками туда, куда вы укажете; ничего не отправляется.
 Отчёт об ошибке сохраняется на рабочий стол и никуда сам не отправляется.
-В отчёт также попадают: запущен ли лаунчер от администратора, версия WebView2 и конец launcher.log (в нём могут быть пути к папкам и имя пользователя Windows). Он лежит на рабочем столе, отправлять ли его — решаешь ты.
-С версии 0.1.20 в отчёт также попадают файлы вылетов REDscope (3 последних вылета и журнал REDscope). В них могут быть пути к папкам, имя пользователя Windows и небольшие фрагменты памяти игры в момент вылета. Большие снимки памяти (.zip, .dmp) не берутся. Отчёт уходит, только если ты сам его отправил.
+В отчёт также попадают: запущен ли лаунчер от администратора, версия WebView2 и конец launcher.log (в нём могут быть пути к папкам и имя пользователя Windows). Он лежит на рабочем столе — сохраните его на случай, если мы о нём спросим.
+С версии 0.1.20 в отчёт также попадают файлы вылетов REDscope (3 последних вылета и журнал REDscope). В них могут быть пути к папкам, имя пользователя Windows и небольшие фрагменты памяти игры в момент вылета. Большие снимки памяти (.zip, .dmp) не берутся. Сам отчёт никуда не уходит.
 Лаунчер может искать в папке «Загрузки» только файл, который вы сами скачали для установки мода (по имени и размеру), и копирует его к себе; ничего не отправляется.
 
 
