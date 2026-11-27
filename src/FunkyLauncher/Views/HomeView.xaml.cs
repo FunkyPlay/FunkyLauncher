@@ -190,7 +190,7 @@ public partial class HomeView : UserControl
         HelpButton.IsEnabled = true;
     }
 #else
-    // the Nexus version has no Funky Help; these keep the regular page markup compiling (the snapshot drops the buttons)
+    // the Nexus version: these keep the regular page markup compiling (its own source drops those buttons)
     private void HelpSend_Click(object sender, RoutedEventArgs e) { }
     private void Help_Click(object sender, RoutedEventArgs e) { }
 #endif

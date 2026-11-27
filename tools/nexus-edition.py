@@ -14,7 +14,7 @@ if os.path.exists(out) and os.listdir(out):
 os.makedirs(out, exist_ok=True)
 
 files = subprocess.run(["git", "-C", src, "ls-files"], capture_output=True, text=True, check=True).stdout.splitlines()
-skip = (".github/", "tools/nexus-edition.py", "tools/nexus/")
+skip = (".github/", "tools/nexus-edition.py", "tools/nexus/", "src/FunkySetup/")  # FunkySetup: the small installer of the regular version
 drop = {"src/FunkyLauncher/Services/RemoteHelp.cs"}
 
 def strip_cs(text):
@@ -42,6 +42,10 @@ for f in files:
         raw = open(s, "rb").read(); bom = raw.startswith(b"\xef\xbb\xbf")
         text = re.sub(r"[ \t]*<!-- NEXUS-CUT-START.*?NEXUS-CUT-END -->\r?\n", "", raw.decode("utf-8-sig"), flags=re.S)
         open(d, "wb").write((b"\xef\xbb\xbf" if bom else b"") + text.encode("utf-8"))
+    elif f == "licenses/THIRD-PARTY-NOTICES.txt":
+        text = open(s, encoding="utf-8-sig").read()
+        text = "".join(l for l in text.splitlines(keepends=True) if not l.startswith("RustDesk "))
+        open(d, "w", encoding="utf-8", newline="").write(text)
     elif f.endswith(".json") and os.path.basename(f).startswith("catalog"):
         raw = open(s, "rb").read(); bom = raw.startswith(b"\xef\xbb\xbf")
         o = json.loads(raw.decode("utf-8-sig")); o.pop("remoteHelp", None)
