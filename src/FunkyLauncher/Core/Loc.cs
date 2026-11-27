@@ -325,6 +325,8 @@ public static class Loc
         ["mods.open"] = ("Открыть список", "Open the list"),
         ["mods.page"] = ("Страница мода", "Mod page"),
         ["mods.author"] = ("Автор: {0}", "Author: {0}"),
+        ["about.side"] = ("О проекте", "About"),
+        ["about.side.tip"] = ("Кто делает Funky Launcher и сборки, как прислать отзыв или ошибку", "Who makes Funky Launcher and the modlists, how to send feedback or a bug"),
         ["site.tip"] = ("Наш сайт: сборки, инструкции, ответы на вопросы", "Our site: modlists, guides, FAQ"),
         ["site.name"] = ("Сайт", "Website"),
         ["site.modlist"] = ("Страница сборки на сайте", "Modlist page on the site"),

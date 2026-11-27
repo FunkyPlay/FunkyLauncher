@@ -215,6 +215,11 @@ public partial class MainWindow : Window
         try { Services.PlayService.OpenUrl(SiteLinks.Home); } catch { }
     }
 
+    private void AboutSide_Click(object sender, RoutedEventArgs e)
+    {
+        try { Services.PlayService.OpenUrl(SiteLinks.About); } catch { }
+    }
+
     private void SupportSide_Click(object sender, RoutedEventArgs e) =>
         PlayService.OpenSupportChat("", Settings, Selected);
 
@@ -245,6 +250,9 @@ public partial class MainWindow : Window
         SiteSideButton.Content = "🌐 funkylauncher.com";
         SiteSideButton.ToolTip = Loc.T("site.tip");
         SiteSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no link to our site
+        AboutSideButton.Content = "ℹ " + Loc.T("about.side");
+        AboutSideButton.ToolTip = Loc.T("about.side.tip");
+        AboutSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Legal 27.11: never in the Nexus version
         // Nexus version (Legal 27.11, Nexus rule on programs that go online): no Software page (winget), no built-in browser
         NavSoft.Visibility = BrowserButton.Visibility = SupportSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
         var ok = WabbajackService.IsNexusLoggedIn;

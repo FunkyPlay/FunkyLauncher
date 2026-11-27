@@ -7,6 +7,9 @@ public static class SiteLinks
 
     public static string Home => En ? "https://funkylauncher.com/en/" : "https://funkylauncher.com/";
 
+    /// <summary>27.11: the "About" page (Copywriter's text; no donations on it until Funky says so).</summary>
+    public static string About => En ? "https://funkylauncher.com/en/about/" : "https://funkylauncher.com/o-proekte/";
+
     public static string Telegram => En ? "https://t.me/FunkyLauncher" : "https://t.me/FunkyPlayTV";
 
     public static string YouTube => En
