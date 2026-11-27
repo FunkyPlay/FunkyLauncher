@@ -46,6 +46,7 @@ public static class BuildTools
         BeforeUpdate.Start();
         GameWatch.Start();
         Profiles.Start();
+        OwnMods.Start(); // after Profiles: own mods go into the rebuilt profiles
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create)
@@ -88,6 +89,9 @@ public sealed class BuildData
     // own modlist profiles: modlist id → profiles, and the one PLAY starts ("" = the modlist's own)
     public Dictionary<string, List<OwnProfile>> Profiles { get; set; } = new();
     public Dictionary<string, string> ActiveProfile { get; set; } = new();
+
+    // own mods on top of the modlist: modlist id → mods (files in DataDir\ownmods\<id>)
+    public Dictionary<string, List<global::FunkyLauncher.Services.Build.OwnMods.Entry>> OwnMods { get; set; } = new();
 
     public static void Load()
     {
