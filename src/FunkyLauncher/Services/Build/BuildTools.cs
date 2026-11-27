@@ -43,6 +43,7 @@ public static class BuildTools
         Settings = s; _selected = selected; _refresh = refresh;
         BuildData.Load();
         Space.Start();
+        BeforeUpdate.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create)
@@ -73,6 +74,9 @@ public sealed class BuildData
     // space before play
     public bool DiskCheck { get; set; } = true;
     public int DiskMinGb { get; set; } = 10;
+
+    // backup before update: modlist id → the version it was made for and its folder
+    public Dictionary<string, BeforeUpdateMark> BeforeUpdate { get; set; } = new();
 
     public static void Load()
     {
