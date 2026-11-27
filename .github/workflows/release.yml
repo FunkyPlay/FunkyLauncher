@@ -36,12 +36,33 @@ jobs:
           -p:EnableCompressionInSingleFile=true -p:ContinuousIntegrationBuild=true
           -o patcher
 
+      # 27.11 (Nexus rules): the Nexus Mods version — no self-update, no remote help, no links to our site.
+      # Kept as a separate artifact only: it is uploaded to Nexus Mods by hand, never attached to the GitHub release
+      # (the regular launcher's updater must never pick it).
+      - name: Build the Nexus Mods version
+        run: >
+          dotnet publish src/FunkyLauncher -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true -p:ContinuousIntegrationBuild=true
+          -p:NexusEdition=true -o nexus
+
       - name: SHA-256 of the exe
         shell: pwsh
         run: |
           (Get-FileHash out/FunkyLauncher.exe -Algorithm SHA256).Hash | Tee-Object out/FunkyLauncher.exe.sha256
           Copy-Item patcher/FunkyPatcher.exe out/FunkyPatcher.exe
           (Get-FileHash out/FunkyPatcher.exe -Algorithm SHA256).Hash | Tee-Object out/FunkyPatcher.exe.sha256
+
+      - name: SHA-256 of the Nexus version
+        shell: pwsh
+        run: (Get-FileHash nexus/FunkyLauncher.exe -Algorithm SHA256).Hash | Tee-Object nexus/FunkyLauncher.exe.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FunkyLauncher-Nexus
+          path: |
+            nexus/FunkyLauncher.exe
+            nexus/FunkyLauncher.exe.sha256
 
       - uses: actions/upload-artifact@v4
         with:
