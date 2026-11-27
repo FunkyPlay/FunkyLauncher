@@ -291,6 +291,7 @@ public static class Loc
 
         ["start.title"] = ("FUNKY LAUNCHER", "FUNKY LAUNCHER"),
         ["start.brand"] = ("FUNKYPLAY  ·  ИГРЫ  ·  МОДЫ  ·  СОФТ", "FUNKYPLAY  ·  GAMES  ·  MODS  ·  SOFTWARE"),
+        ["start.brand.nexus"] = ("FUNKYPLAY  ·  ИГРЫ  ·  МОДЫ", "FUNKYPLAY  ·  GAMES  ·  MODS"),
         ["tile.mods"] = ("Сборки модов", "Mod packs"),
         ["tile.mods.text"] = ("Neon Nights, Nova Nights и Atomic Nights — Cyberpunk 2077, Starfield и Fallout 4", "Neon Nights, Nova Nights and Atomic Nights — Cyberpunk 2077, Starfield and Fallout 4"),
         ["tile.soft"] = ("Софт", "Software"),

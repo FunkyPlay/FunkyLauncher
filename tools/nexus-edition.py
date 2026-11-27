@@ -52,6 +52,17 @@ for f in files:
         raw = open(s, "rb").read(); bom = raw.startswith(b"\xef\xbb\xbf")
         o = json.loads(raw.decode("utf-8-sig")); o.pop("remoteHelp", None)
         for m in (o.get("modlists", []) if isinstance(o, dict) else []): m.pop("voiceLink", None)
+        # the Nexus version has no Russian pack: no "Russian or English" in the modlist texts
+        def clean(x):
+            if isinstance(x, dict): return {k: clean(v) for k, v in x.items()}
+            if isinstance(x, list): return [clean(v) for v in x]
+            if isinstance(x, str):
+                x = re.sub(r" ?The modlist version is Russian or English\.", "", x)
+                x = re.sub(r"\n- Modlist version: Russian or English[^\n]*", "", x)
+                x = re.sub(r" ?Версия сборки — русская или английская\.", "", x)
+                x = re.sub(r"\n- Версия сборки: русская или английская[^\n]*", "", x)
+            return x
+        o = clean(o)
         open(d, "wb").write((b"\xef\xbb\xbf" if bom else b"") + (json.dumps(o, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     else:
         shutil.copy2(s, d)

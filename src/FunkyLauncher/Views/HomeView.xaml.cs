@@ -93,7 +93,7 @@ public partial class HomeView : UserControl
     public void Refresh()
     {
         ApplyThemeColors();
-        BrandTag.Text = Loc.T("start.brand");
+        BrandTag.Text = Loc.T(AppConfig.NexusEdition ? "start.brand.nexus" : "start.brand");
         StartTitle.Text = Loc.T("start.title");
         RenderTiles();
         StartText.Text = Loc.T("start.text");
