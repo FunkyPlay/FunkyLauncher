@@ -395,7 +395,8 @@ public partial class LibraryView : UserControl
             LaunchReport report;
             try
             {
-                report = await LaunchWatcher.WatchAsync(s, m, CancellationToken.None);
+                report = await LaunchWatcher.WatchAsync(s, m, CancellationToken.None,
+                    pid => Dispatcher.Invoke(() => Services.Build.BuildTools.RaiseGameStarted(s, m, pid))); // 28.11: free save tools
             }
             finally
             {
@@ -404,6 +405,7 @@ public partial class LibraryView : UserControl
             }
             _watching = false;
             PlayMessage.Text = "";
+            Services.Build.BuildTools.RaiseGameExited(s, m, report); // 28.11: free save tools (after the game)
             if (report.Result != LaunchResult.Ok) await HandleProblemAsync(m, report);
         }
         catch (Exception ex)

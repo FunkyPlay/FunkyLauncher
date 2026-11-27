@@ -7,7 +7,8 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>One tool on the free "Modlist" page in Tools (a tab).</summary>
-public sealed record BuildTool(string Id, string Icon, Func<string> TitleOf, Func<string> TextOf, Func<FrameworkElement> Create)
+/// <summary>Group: "build" = Tools → Modlist, "saves" = Tools → My saves (28.11).</summary>
+public sealed record BuildTool(string Id, string Icon, Func<string> TitleOf, Func<string> TextOf, Func<FrameworkElement> Create, string Group = "build")
 {
     public string Title => TitleOf();
     public string Text => TextOf();
@@ -37,6 +38,13 @@ public static class BuildTools
     /// <summary>Right before the game starts (after the launcher's checks and backup).</summary>
     public static event Action<ModlistInfo>? GameStarting;
 
+    /// <summary>The game process was found (pid) / the game has exited — PLAY through the launcher only.</summary>
+    public static event Action<ModlistInfo, int>? GameStarted;
+    public static event Action<ModlistInfo, LaunchReport>? GameExited;
+
+    /// <summary>The modlist PLAY started and whose game still runs (null = none).</summary>
+    public static ModlistInfo? Playing { get; private set; }
+
     public static void Init(Settings s, Func<Modlist> selected, Action refresh)
     {
         if (Settings != null) return;
@@ -54,12 +62,33 @@ public static class BuildTools
         GameSettings.Start();
         Shortcut.Start();
         Sync.Start();
+        Heroes.Start(); // 28.11: "My saves"
     }
 
-    public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create)
+    public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create, string group = "build")
     {
         List.RemoveAll(t => t.Id == id);
-        List.Add(new BuildTool(id, icon, title, text, create));
+        List.Add(new BuildTool(id, icon, title, text, create, group));
+    }
+
+    public static IReadOnlyList<BuildTool> Group(string group) => List.Where(t => t.Group == group).ToList();
+
+    public static void RaiseGameStarted(Settings s, Modlist m, int pid)
+    {
+        if (Settings == null || m.Installer == "gta") return;
+        var info = ModlistInfo.Of(s, m);
+        Playing = info;
+        foreach (var h in GameStarted?.GetInvocationList() ?? Array.Empty<Delegate>())
+            try { ((Action<ModlistInfo, int>)h)(info, pid); } catch (Exception ex) { Log("game started: " + ex.Message); }
+    }
+
+    public static void RaiseGameExited(Settings s, Modlist m, LaunchReport report)
+    {
+        if (Settings == null || m.Installer == "gta") return;
+        Playing = null;
+        var info = ModlistInfo.Of(s, m);
+        foreach (var h in GameExited?.GetInvocationList() ?? Array.Empty<Delegate>())
+            try { ((Action<ModlistInfo, LaunchReport>)h)(info, report); } catch (Exception ex) { Log("game exited: " + ex.Message); }
     }
 
     public static void RaiseGameStarting(Settings s, Modlist m)

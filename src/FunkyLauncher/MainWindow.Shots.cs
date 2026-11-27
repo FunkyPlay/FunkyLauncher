@@ -96,8 +96,10 @@ public partial class MainWindow
                     ("11-tools-game", () => { NavTools.IsChecked = true; _tools.ShowGame(); }, 1000),
                     ("12-tools-pc", () => { NavTools.IsChecked = true; _tools.ShowPc(); _tools.RunPcCheck(); }, 1100),
                 }.ToList();
-                foreach (var t in Services.Build.BuildTools.List) // 27.11: the free "Modlist" tools
-                    pages.Add(("13-build-" + t.Id, () => { NavTools.IsChecked = true; _tools.ShowBuild(t.Id); }, 1100));
+                foreach (var t in Services.Build.BuildTools.List) // 27.11: the free "Modlist" tools; 28.11: "My saves"
+                    pages.Add(t.Group == "saves"
+                        ? ("13s-saves-" + t.Id, () => { NavTools.IsChecked = true; _tools.ShowSaves(t.Id); }, 1100)
+                        : ("13-build-" + t.Id, () => { NavTools.IsChecked = true; _tools.ShowBuild(t.Id); }, 1100));
                 foreach (var (name, show, height) in pages)
                 {
                     try
