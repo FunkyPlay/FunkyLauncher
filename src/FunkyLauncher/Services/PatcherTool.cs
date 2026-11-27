@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using System.Net.Http;
 using System.Security.Cryptography;
@@ -10,7 +10,7 @@ namespace FunkyLauncher.Services;
 
 /// <summary>
 /// 0.1.23 (Legal 25.11): FunkyPatcher (Mutagen, GPL-3.0) is its own program, run as a separate process and talked to only
-/// through command-line arguments and its JSON report — no Mutagen code inside the launcher's process (where Funky Pro lives).
+/// through command-line arguments and its JSON report — no Mutagen code inside the launcher's process.
 /// The exe comes with each launcher release on GitHub (FunkyPatcher.exe + .sha256) and is kept in DataDir\tools.
 /// </summary>
 public static class PatcherTool

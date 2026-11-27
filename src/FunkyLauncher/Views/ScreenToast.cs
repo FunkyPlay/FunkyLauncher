@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -112,7 +112,7 @@ public static class ScreenToast
         w.Show();
     }
 
-    /// <summary>A short message near the clock (Funky Pro: reminders, backup done…), closes by itself.</summary>
+    /// <summary>A short message near the clock (reminders, backup done…), closes by itself.</summary>
     public static void Message(string title, string text)
     {
         var body = new StackPanel { Width = 340 };

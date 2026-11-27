@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -7,7 +7,7 @@ using FunkyLauncher.Services.Build;
 
 namespace FunkyLauncher.Views;
 
-/// <summary>27.11 (Funky, Nexus rules): the "Modlist" tools — profiles, own mods, space, moving… — free, as tabs like the Pro page had.</summary>
+/// <summary>27.11 (Funky, Nexus rules): the "Modlist" tools — profiles, own mods, space, moving… — free, as tabs.</summary>
 public partial class ToolsView
 {
     private static string T(string ru, string en) => Loc.Lang == "en" ? en : ru;

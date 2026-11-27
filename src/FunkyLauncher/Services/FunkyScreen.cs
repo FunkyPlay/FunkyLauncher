@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -61,11 +61,11 @@ public static class FunkyScreen
         Directory.CreateDirectory(ShotsDir);
         var file = Unique(Path.Combine(ShotsDir, $"Funky {DateTime.Now:yyyy-MM-dd HH-mm-ss}.png"));
         bmp.Save(file, ImageFormat.Png);
-        try { Saved?.Invoke(file, false); } catch { /* a Pro hook never breaks a screenshot */ }
+        try { Saved?.Invoke(file, false); } catch { /* a listener never breaks a screenshot */ }
         return file;
     }
 
-    /// <summary>A screenshot (video=false, raised before it goes to the clipboard) or a recording was saved. Funky Pro listens.</summary>
+    /// <summary>A screenshot (video=false, raised before it goes to the clipboard) or a recording was saved.</summary>
     public static event Action<string, bool>? Saved;
 
     private static string Unique(string file)

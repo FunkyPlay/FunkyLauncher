@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -20,7 +20,7 @@ public partial class ToolsView : UserControl
     {
         InitializeComponent();
         _main = main;
-        Services.Build.BuildTools.Init(main.Settings, () => main.Selected, () => ((IProUi)main).RefreshPages()); // 27.11: modlist tools, free
+        Services.Build.BuildTools.Init(main.Settings, () => main.Selected, main.RefreshPages); // 27.11: modlist tools, free
         Loc.Changed += Refresh;
         ToolCards.SizeChanged += (_, e) => { if (e.WidthChanged) UpdateColumns(); };
         Refresh();
@@ -53,15 +53,12 @@ public partial class ToolsView : UserControl
         ToolCards.Children.Add(ToolCard("▷", Loc.T("tools.player"), Loc.T("tools.player.text"), "#7AE8FF", "player", null));
         ToolCards.Children.Add(ToolCard("◳", Loc.T("tools.screen"), Loc.T("tools.screen.text"), "#FF8FE3", "screen",
             FunkyScreen.Recording ? Loc.T("screen.rec.badge") : null));
-        ToolCards.Children.Add(ToolCard("☰", BuildCardTitle, BuildCardText, "#5FF0D0", "build", null)); // 27.11: from Funky Pro, free
-        if (S.DesktopsBeta || ProModules.Active) // a test for everyone else; a full tool in Funky Pro
-            ToolCards.Children.Add(ToolCard("▦", ProModules.Active ? "Funky Desktops" : Loc.T("tools.desktops"), Loc.T("tools.desktops.text"), "#FFFFFF", "desktops",
-                S.DesktopsOn ? Loc.T("tools.on") : ProModules.Active ? "PRO" : null));
-        if (_tool == "pro" || _tool.StartsWith("pro:")) _tool = "backup"; // Funky Pro has its own page now (menu item under Library)
+        ToolCards.Children.Add(ToolCard("☰", BuildCardTitle, BuildCardText, "#5FF0D0", "build", null)); // 27.11: modlist tools, free
+        if (S.DesktopsBeta) // a test, turned on with --enable-desktops
+            ToolCards.Children.Add(ToolCard("▦", Loc.T("tools.desktops"), Loc.T("tools.desktops.text"), "#FFFFFF", "desktops",
+                S.DesktopsOn ? Loc.T("tools.on") : null));
+        if (_tool == "pro" || _tool.StartsWith("pro:")) _tool = "backup"; // an old saved page
         UpdateColumns();
-        var isPro = _tool == "pro" || _tool.StartsWith("pro:");
-        ProPanel.Visibility = isPro ? Visibility.Visible : Visibility.Collapsed;
-        if (isPro) RefreshPro();
         var isBuild = _tool == "build" || _tool.StartsWith("build:");
         BuildPanel.Visibility = isBuild ? Visibility.Visible : Visibility.Collapsed;
         if (isBuild) RefreshBuild();
@@ -171,74 +168,6 @@ public partial class ToolsView : UserControl
         var rows = (int)Math.Ceiling(count / (double)cols);
         cols = (int)Math.Ceiling(count / (double)rows);
         if (ToolCards.Columns != cols) ToolCards.Columns = cols;
-    }
-
-    // ---------- Funky Pro ----------
-
-    private FrameworkElement? _proPanel;
-
-    public void ShowPro() => _main.ShowProPage();
-    public void ShowProTool(string id) => _main.ShowProPage(id);
-
-    /// <summary>Scrolls the Pro panel to the top of the page (screenshots of Pro tools).</summary>
-    public void ScrollToProPanel() =>
-        Dispatcher.BeginInvoke(() =>
-        {
-            DependencyObject? d = ProPanel;
-            while (d != null && d is not ScrollViewer) d = System.Windows.Media.VisualTreeHelper.GetParent(d);
-            if (d is ScrollViewer sv)
-                sv.ScrollToVerticalOffset(sv.VerticalOffset + ProPanel.TransformToAncestor(sv).Transform(new Point(0, 0)).Y - 24);
-        }, System.Windows.Threading.DispatcherPriority.Loaded);
-
-    private readonly Dictionary<string, FrameworkElement> _proTools = new();
-
-    /// <summary>Funky Pro: one card in the grid; its tools are tabs inside the Pro panel (many cards would push the panel off the page).</summary>
-    private void RefreshPro()
-    {
-        ProTitle.Text = "Funky Pro";
-        var (_, info) = ProLicense.Check(S.ProKey, DateTime.UtcNow);
-        var until = info?.Until.ToString("dd.MM.yyyy") ?? "";
-        if (ProModules.Use is { } m)
-        {
-            ProInfo.Text = Loc.F("tools.pro.active", until, m.Version);
-            var tools = ProModules.Panels(ProPlace.Tools).ToList();
-            var panel = tools.FirstOrDefault(p => "pro:" + p.Id == _tool);
-            var tabs = new WrapPanel { Margin = new Thickness(0, 0, 0, 14) };
-            Button Tab(string text, bool on, string id)
-            {
-                var b = new Button { Content = text, Height = 34, Padding = new Thickness(12, 0, 12, 0), Margin = new Thickness(0, 0, 8, 8), FontSize = 13,
-                    Style = (Style)FindResource(on ? "PrimaryButton" : "SecondaryButton") };
-                b.Click += (_, _) => { _tool = id; Refresh(); };
-                return b;
-            }
-            tabs.Children.Add(Tab("☁ " + Loc.T("tools.pro.main"), panel == null, "pro"));
-            foreach (var p in tools) tabs.Children.Add(Tab(p.Icon + " " + p.Title, panel == p, "pro:" + p.Id));
-            FrameworkElement? content;
-            if (panel != null)
-            {
-                if (!_proTools.TryGetValue(panel.Id, out var el)) _proTools[panel.Id] = el = ProPanels.Build(panel);
-                if (el.Parent is Panel old) old.Children.Remove(el); // the panel is kept between visits
-                var box = new StackPanel();
-                box.Children.Add(new TextBlock { Text = panel.Text, FontSize = 13, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10) });
-                box.Children.Add(el);
-                content = box;
-            }
-            else
-            {
-                try { _proPanel ??= m.CreatePanel(); } catch (Exception ex) { ProInfo.Text += "\n" + ex.Message; }
-                if (_proPanel?.Parent is Panel old) old.Children.Remove(_proPanel);
-                content = _proPanel;
-            }
-            var all = new StackPanel();
-            all.Children.Add(tabs);
-            if (content != null) all.Children.Add(content);
-            ProHost.Content = all;
-        }
-        else
-        {
-            ProInfo.Text = Loc.F(ProModules.Installed ? "tools.pro.loaderror" : "tools.pro.nomodule", until, ProModules.LoadError ?? "");
-            ProHost.Content = null;
-        }
     }
 
     // ---------- Funky Desktops (test) ----------

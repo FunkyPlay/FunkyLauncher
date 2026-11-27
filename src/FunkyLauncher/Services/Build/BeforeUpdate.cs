@@ -8,7 +8,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №39 (from Funky Pro, free since 27.11): as soon as a new modlist version appears, a save backup "before the update
+/// №39 (free since 27.11): as soon as a new modlist version appears, a save backup "before the update
 /// to X" is made (so it is there before the player presses Update); after the update the saves go back to it in one
 /// click. It is a manual backup, so rotation never removes it. The modlist files themselves are not rolled back.
 /// </summary>

@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
@@ -8,7 +8,7 @@ using System.Windows.Media.Imaging;
 namespace FunkyLauncher.Views;
 
 /// <summary>
-/// 0.1.22 (Design 24.11): colours that follow the Funky Pro theme instead of the built-in pink. The logo and the F mark
+/// 0.1.22 (Design 24.11): colours that follow the accent theme instead of the built-in pink. The logo and the F mark
 /// stay pink always. With the launcher's own look (Neon) everything looks exactly as before.
 /// </summary>
 public static class ThemeColors

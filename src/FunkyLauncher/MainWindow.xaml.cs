@@ -7,7 +7,7 @@ using FunkyLauncher.Views;
 
 namespace FunkyLauncher;
 
-public partial class MainWindow : Window, IProUi
+public partial class MainWindow : Window
 {
     public Settings Settings { get; } = Settings.Load();
 
@@ -19,7 +19,6 @@ public partial class MainWindow : Window, IProUi
     private readonly SetupView _setup;
     private readonly SoftView _soft;
     private readonly ToolsView _tools;
-    private readonly ProView _proView;
     private readonly SettingsView _settingsView;
 
     public MainWindow()
@@ -37,7 +36,6 @@ public partial class MainWindow : Window, IProUi
         _setup = new SetupView(this);
         _soft = new SoftView();
         _tools = new ToolsView(this);
-        _proView = new ProView(this);
         _settingsView = new SettingsView(this);
 
         (Loc.Lang == "en" ? LangEn : LangRu).IsChecked = true;
@@ -87,9 +85,6 @@ public partial class MainWindow : Window, IProUi
         // Funky Desktops is a test only for Funky: turned on once with --enable-desktops
         if (args.Contains("--enable-desktops") && !Settings.DesktopsBeta) { Settings.DesktopsBeta = true; Settings.Save(); }
         StartDesktops();
-        ProModules.Ui = this;
-        ProModules.Refresh(Settings); // Funky Pro: loads the module only with a valid key
-        ProModules.ShowUi = ProModules.SalesOpen || args.Contains("--show-pro") || ProLicense.Active(Settings);
         var i = Array.IndexOf(args, "--test-manual");
         // "--test-manual N big" → N-1 smallest files + one file of about 500 MB (slow download test)
         // developer test: FunkyLauncher.exe --test-problem → shows the "game crashed" window
@@ -104,9 +99,6 @@ public partial class MainWindow : Window, IProUi
         // developer test: FunkyLauncher.exe --test-desktops → opens Tools → Funky Desktops (changes nothing)
         if (args.Contains("--test-desktops"))
             ContentRendered += (_, _) => { NavTools.IsChecked = true; _tools.ShowDesktops(); };
-        // developer test: FunkyLauncher.exe --test-pro → opens Tools → Funky Pro
-        if (args.Contains("--test-pro"))
-            ContentRendered += (_, _) => ShowProPage();
         // developer test: FunkyLauncher.exe --test-addon → opens the 18+ add-on window for the selected modlist (changes nothing by itself)
         if (args.Contains("--test-addon"))
             ContentRendered += (_, _) =>
@@ -207,7 +199,6 @@ public partial class MainWindow : Window, IProUi
     {
         NavHome.Content = Loc.T("nav.home");
         NavLibrary.Content = Loc.T("nav.library");
-        RefreshProNav();
         NavSoft.Content = Loc.T("nav.soft");
         RefreshToolsDot();
         NavSettings.Content = Loc.T("nav.settings");
@@ -295,12 +286,9 @@ public partial class MainWindow : Window, IProUi
     private static string? OpenId(string[] args)
     {
         var i = Array.IndexOf(args, "--open");
-        if (i < 0) i = Array.IndexOf(args, "--play"); // Funky Pro shortcut "straight into the game"
+        if (i < 0) i = Array.IndexOf(args, "--play"); // an older shortcut: just opens the modlist
         if (i < 0 || i + 1 >= args.Length) return null;
-        var id = args[i + 1].Trim();
-        if (!args.Contains("--play")) return id;
-        var p = Array.IndexOf(args, "--profile");
-        return "play:" + id + (p >= 0 && p + 1 < args.Length ? "|" + args[p + 1].Trim() : "");
+        return args[i + 1].Trim();
     }
 
     /// <summary>A second start while the launcher runs: leave the modlist id for the running window.</summary>
@@ -347,14 +335,6 @@ public partial class MainWindow : Window, IProUi
 
     private void OpenModlist(string id)
     {
-        // "--play <id> [--profile <MO2 profile>]": a Funky Pro desktop shortcut; without an active Pro key it just opens the modlist
-        if (id.StartsWith("play:"))
-        {
-            var parts = id[5..].Split('|', 2);
-            if (Catalog.Find(parts[0]) is not { } pm) return;
-            if (ProModules.Active && Settings.IsInstalled(pm)) { ((IProUi)this).Play(pm, parts.Length > 1 ? parts[1] : null); return; }
-            id = parts[0];
-        }
         if (Catalog.Find(id) is not { } m) return;
         Select(m);
         if (Settings.IsInstalled(m)) return; // installed: the library with PLAY is the right page
@@ -366,7 +346,6 @@ public partial class MainWindow : Window, IProUi
     {
         Settings.SelectedId = m.Id;
         Settings.Save();
-        ProModules.RaiseSelectionChanged(Settings, m);
         _setup.ResetForModlist();
         ShowLibrary();
     }
@@ -409,8 +388,6 @@ public partial class MainWindow : Window, IProUi
         RegisterHotKey(src.Handle, ShootHotkeyId, 0x1 | 0x2 | 0x4000, 0x7B);
         _hwnd = src.Handle;
         ApplyScreenHotkeys();
-        foreach (var (id, k) in _proHotkeys.ToList())
-            if (!RegisterHotKey(_hwnd, id, k.Mods, k.Vk)) _proHotkeys.Remove(id); // taken by another program
         src.AddHook((IntPtr hwnd, int msg, IntPtr wp, IntPtr lp, ref bool handled) =>
         {
             if (msg == 0x0312 && wp.ToInt32() is >= ScreenAreaId and <= ScreenRecId) // Funky Screen
@@ -423,7 +400,6 @@ public partial class MainWindow : Window, IProUi
                 }
                 handled = true;
             }
-            else if (msg == 0x0312 && ProModules.HotkeyPressed(wp.ToInt32())) handled = true; // Funky Pro hotkey
             else if (msg == 0x0312 && wp.ToInt32() == ShootHotkeyId) // WM_HOTKEY
             {
                 var wasOn = RecordingMode.IsActive;
@@ -464,16 +440,6 @@ public partial class MainWindow : Window, IProUi
     /// <summary>Applies the icon set of the current desktop right away (after the player changed a checkbox).</summary>
     public void ApplyDesktopNow() { _lastDesk = null; DeskTick(); }
 
-    /// <summary>The Pro key was added or removed.</summary>
-    public void OnProChanged()
-    {
-        ProModules.Refresh(Settings);
-        if (!ProModules.Active) { ((IProUi)this).SetBadge(null); ((IProUi)this).SetHomeBackground(null); } // Pro look goes with the key
-        RefreshProNav();
-        if (!ProModules.Active && NavPro.IsChecked == true) NavTools.IsChecked = true;
-        _tools.Refresh();
-    }
-
     private void StartDesktops()
     {
         if (!Settings.DesktopsOn)
@@ -505,12 +471,11 @@ public partial class MainWindow : Window, IProUi
         catch { /* never break the launcher because of the desktop */ }
     }
 
-    /// <summary>The tray icon: shown while Funky Desktops is on or Funky Pro has tray items; the menu is built again each time.</summary>
+    /// <summary>The tray icon: shown while Funky Desktops is on; the menu is built again each time.</summary>
     private bool _trayExitHooked;
     private void RebuildTray()
     {
-        var pro = ProModules.TrayItems;
-        if (!Settings.DesktopsOn && pro.Count == 0) { _tray?.Dispose(); _tray = null; return; }
+        if (!Settings.DesktopsOn) { _tray?.Dispose(); _tray = null; return; }
         if (_tray == null)
         {
             System.Drawing.Icon? icon = null;
@@ -522,8 +487,6 @@ public partial class MainWindow : Window, IProUi
         _tray.Text = Settings.DesktopsOn ? "Funky Launcher · Desktops" : "Funky Launcher";
         var menu = new System.Windows.Forms.ContextMenuStrip();
         menu.Items.Add(Loc.T("tray.open"), null, (_, _) => ShowFromTray());
-        foreach (var (_, text, click) in pro)
-            menu.Items.Add(text, null, (_, _) => Dispatcher.Invoke(() => { try { click(); } catch { /* Pro item */ } }));
         if (Settings.DesktopsOn)
             menu.Items.Add(Loc.T("tray.showall"), null, (_, _) => Dispatcher.Invoke(() => { SetDesktops(false); _tools.Refresh(); }));
         menu.Items.Add(Loc.T("tray.exit"), null, (_, _) => Dispatcher.Invoke(ExitApp));
@@ -532,62 +495,12 @@ public partial class MainWindow : Window, IProUi
         old?.Dispose();
     }
 
-    // ---------- Funky Pro doors (IProUi) ----------
-
-    void IProUi.Play(Modlist m, string? mo2Profile)
+    /// <summary>Rebuilds the pages after a modlist tool changed what they show.</summary>
+    public void RefreshPages()
     {
-        Select(m);
-        if (Settings.IsInstalled(m)) _library.Play(mo2Profile);
-    }
-
-    /// <summary>"Funky Pro" in the menu (under Library) — only with a valid key and the module loaded.</summary>
-    private void RefreshProNav()
-    {
-        NavPro.Visibility = ProModules.Use != null ? Visibility.Visible : Visibility.Collapsed;
-        if (NavPro.Content == null) NavPro.Content = ProView.Title(15, true);
-    }
-
-    /// <summary>Opens the Funky Pro page (toolId = one tool, null = all).</summary>
-    public void ShowProPage(string? toolId = null)
-    {
-        if (ProModules.Use == null) { NavTools.IsChecked = true; return; }
-        if (NavPro.IsChecked != true) NavPro.IsChecked = true;
-        _proView.Show(toolId);
-        Page.Content = _proView;
-    }
-
-    void IProUi.RefreshPages()
-    {
-        if (Page.Content == _proView) _proView.Refresh();
         _library.Refresh();
         _tools.Refresh();
         _settingsView.Refresh();
-    }
-
-    void IProUi.TrayItemsChanged() => RebuildTray();
-
-    void IProUi.SetHomeBackground(string? file) { try { _home.SetHeroBackground(file); } catch { /* a broken file never breaks the page */ } }
-
-    void IProUi.SetBadge(string? text)
-    {
-        ProBadge.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
-        ProBadgeText.Text = text ?? "";
-    }
-
-    // Pro hotkeys asked for before the window handle exists are registered when it appears
-    private readonly Dictionary<int, (uint Mods, uint Vk)> _proHotkeys = new();
-
-    bool IProUi.RegisterHotkey(int id, uint mods, uint vk)
-    {
-        if (_hwnd != IntPtr.Zero && !RegisterHotKey(_hwnd, id, mods, vk)) return false;
-        _proHotkeys[id] = (mods, vk);
-        return true;
-    }
-
-    void IProUi.UnregisterHotkey(int id)
-    {
-        _proHotkeys.Remove(id);
-        if (_hwnd != IntPtr.Zero) UnregisterHotKey(_hwnd, id);
     }
 
     private void ShowFromTray() => Dispatcher.Invoke(() => { Show(); if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal; Activate(); });
@@ -665,8 +578,7 @@ public partial class MainWindow : Window, IProUi
     /// </summary>
     private void Nav_Click(object sender, RoutedEventArgs e)
     {
-        var target = sender == NavHome ? (object)_home : sender == NavLibrary ? _library : sender == NavSoft ? _soft : sender == NavTools ? _tools : sender == NavPro ? _proView : _settingsView;
-        if (sender == NavPro && ReferenceEquals(Page.Content, _proView)) { _proView.Show(null); return; } // the menu item again → all Pro tools
+        var target = sender == NavHome ? (object)_home : sender == NavLibrary ? _library : sender == NavSoft ? _soft : sender == NavTools ? _tools : _settingsView;
         if (!ReferenceEquals(Page.Content, target)) Nav_Checked(sender, e);
     }
 
@@ -684,7 +596,6 @@ public partial class MainWindow : Window, IProUi
         else if (sender == NavLibrary) { _library.Refresh(); Page.Content = _library; }
         else if (sender == NavSoft) { _soft.Refresh(); Page.Content = _soft; }
         else if (sender == NavTools) { _tools.Refresh(); Page.Content = _tools; }
-        else if (sender == NavPro) { _proView.Refresh(); Page.Content = _proView; }
         else if (sender == NavSettings) { _settingsView.Refresh(); Page.Content = _settingsView; }
     }
 

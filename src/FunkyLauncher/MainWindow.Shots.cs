@@ -97,16 +97,6 @@ public partial class MainWindow
                 }.ToList();
                 foreach (var t in Services.Build.BuildTools.List) // 27.11: the free "Modlist" tools
                     pages.Add(("13-build-" + t.Id, () => { NavTools.IsChecked = true; _tools.ShowBuild(t.Id); }, 1100));
-                if (ProModules.Active) // Funky Pro pages: only with a Pro key (developer data folder)
-                {
-                    pages.Add(("15-pro", () => ShowProPage(), 800));
-                    pages.Add(("15b-pro-full", () => ShowProPage(), 2600));
-                    pages.Add(("15c-pro-bottom", () => { ShowProPage(); _proView.ScrollToBottom(); }, 1300));
-                    pages.Add(("16-pro-main", () => ShowProPage("main"), 1000));
-                    foreach (var p in ProModules.Panels(Core.ProPlace.Tools))
-                        pages.Add(("16-pro-" + p.Id, () => ShowProPage(p.Id), 1000));
-                    pages.Add(("17-pro-settings", () => NavSettings.IsChecked = true, 1600));
-                }
                 foreach (var (name, show, height) in pages)
                 {
                     try
@@ -119,7 +109,7 @@ public partial class MainWindow
                     catch (Exception e) { File.AppendAllText(Path.Combine(dir, "errors.txt"), $"{lang}-{name}: {e}\n"); }
                 }
                 Height = _shotBaseHeight + dh;
-                // 0.1.22: the home page in the Funky Pro themes (accent colours as Looks.cs sets them), then back
+                // 0.1.22: the home page in other accent colours (design checks), then back
                 if (lang == "ru")
                 {
                     var res = Application.Current.Resources;
@@ -448,7 +438,7 @@ public partial class MainWindow
                         using (var fs = File.Create(big)) enc.Save(fs);
                         var t0 = DateTime.Now;
                         if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_WEBTEST_CHAT") != "1") { rep.AppendLine("chat: skipped (the live support queue; FUNKYLAUNCHER_WEBTEST_CHAT=1 to send)"); throw new OperationCanceledException(); }
-                        await Services.SupportChat.SendAsync("ТЕСТ чата Pro: большой снимок 4K (проверка сжатия, ответа не нужно)", "test", big, CancellationToken.None);
+                        await Services.SupportChat.SendAsync("ТЕСТ чата: большой снимок 4K (проверка сжатия, ответа не нужно)", "test", big, CancellationToken.None);
                         rep.AppendLine($"chat big png {new FileInfo(big).Length / 1048576.0:0.0} MB: sent in {(DateTime.Now - t0).TotalSeconds:0.0} s");
                     }
                     catch (Exception e) { rep.AppendLine("chat error: " + e.Message); }

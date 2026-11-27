@@ -9,7 +9,7 @@ using Microsoft.Win32;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №10 (from Funky Pro, free since 27.11) "my mods on top of the modlist": the player's OWN files (an archive or a folder they already have) are kept in
+/// №10 (free since 27.11) "my mods on top of the modlist": the player's OWN files (an archive or a folder they already have) are kept in
 /// the launcher's folder (ownmods) and put into the modlist as Mod Organizer mods "[Мой] name" at the top of the order (highest priority),
 /// in the modlist's profile and in the player's own profiles. A modlist update makes a new install folder — the mods
 /// are put back by themselves (after the install, and before every PLAY if something removed them).
@@ -29,7 +29,7 @@ public static class OwnMods
 
     public static void Start()
     {
-        Settings.Installed += (s, ml, _, _) => { if (ml.Installer != "gta") SafeApply(ProModules.ToPro(s, ml)); };
+        Settings.Installed += (s, ml, _, _) => { if (ml.Installer != "gta") SafeApply(ModlistInfo.Of(s, ml)); };
         BuildTools.GameStarting += SafeApply; // after the profiles are rebuilt (Profiles starts first)
         BuildTools.Add("ownmods", "✚", () => Ui.T("Мои моды поверх сборки", "My mods on top of the modlist"),
             () => Ui.T("Добавь свой мод со своего ПК: он ставится выше модов сборки и возвращается после её обновления.", "Add your own mod from your PC: it sits on top of the modlist and returns after its updates."),
@@ -41,7 +41,7 @@ public static class OwnMods
     public static List<Entry> List(string modlistId) =>
         BuildData.Current.OwnMods.TryGetValue(modlistId, out var l) ? l : BuildData.Current.OwnMods[modlistId] = new();
 
-    private static void SafeApply(ProModlist m)
+    private static void SafeApply(ModlistInfo m)
     {
         try { Apply(m); } catch (Exception ex) { BuildTools.Log("own mods: " + ex.Message); }
     }
@@ -49,7 +49,7 @@ public static class OwnMods
     // ---------- adding ----------
 
     /// <summary>Unpacks an archive (or copies a folder) into the store; a single wrapper folder is dropped.</summary>
-    public static async Task<Entry> AddAsync(ProModlist m, string source)
+    public static async Task<Entry> AddAsync(ModlistInfo m, string source)
     {
         var baseName = Path.GetFileNameWithoutExtension(source.TrimEnd('\\'));
         foreach (var c in Path.GetInvalidFileNameChars()) baseName = baseName.Replace(c, '_');
@@ -102,7 +102,7 @@ public static class OwnMods
 
     // ---------- putting into the modlist ----------
 
-    private static IEnumerable<string> ProfileDirs(ProModlist m)
+    private static IEnumerable<string> ProfileDirs(ModlistInfo m)
     {
         var profiles = Path.Combine(m.InstallDir, "profiles");
         yield return Path.Combine(profiles, m.Mo2Profile);
@@ -112,7 +112,7 @@ public static class OwnMods
     private static bool IsPlugin(string f) => Path.GetExtension(f).ToLowerInvariant() is ".esp" or ".esm" or ".esl";
 
     /// <summary>Copies missing mods into the install and puts "+[Мой] name" at the top of every profile's modlist.txt (switched-off ones as "-").</summary>
-    public static void Apply(ProModlist m)
+    public static void Apply(ModlistInfo m)
     {
         var list = List(m.Id);
         var mods = Path.Combine(m.InstallDir, "mods");
@@ -167,7 +167,7 @@ public static class OwnMods
         }
     }
 
-    public static void Remove(ProModlist m, Entry e)
+    public static void Remove(ModlistInfo m, Entry e)
     {
         List(m.Id).Remove(e);
         BuildData.Save();
@@ -231,7 +231,7 @@ public static class OwnMods
         }
     }
 
-    private static async Task Add(ProModlist m, string source, TextBlock status, StackPanel root)
+    private static async Task Add(ModlistInfo m, string source, TextBlock status, StackPanel root)
     {
         if (Ui.GameRunning(m)) { status.Text = Ui.T("Сначала закрой игру.", "Close the game first."); return; }
         status.Text = Ui.T("Добавляю…", "Adding…");

@@ -11,10 +11,10 @@ using Microsoft.Win32;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №8 (from Funky Pro, free since 27.11) moving to a new PC: one file with the saves of every installed modlist, the
+/// №8 (free since 27.11) moving to a new PC: one file with the saves of every installed modlist, the
 /// launcher settings, the player's own profiles and presets, plus the list of modlists to install there. Paths of this
 /// PC (install folders, window place) never travel: they mean nothing on another PC. Settings sync through a cloud
-/// folder stays in Funky Pro for now (Legal to answer).
+/// folder is not part of the launcher.
 /// </summary>
 public static class MoveFile
 {
@@ -135,7 +135,7 @@ public static class MoveFile
     }
 
     /// <summary>Applies settings and puts saves into this PC's save folders; never overwrites a save that is already here.
-    /// A file made by Funky Pro 1.3 works too (its Pro part is left to Pro).</summary>
+    /// An older move file works too (parts it does not know are skipped).</summary>
     public static async Task<string> ImportAsync(string file)
     {
         var (man, _) = Peek(file);

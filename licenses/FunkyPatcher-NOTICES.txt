@@ -3,8 +3,7 @@ FunkyPatcher — components
 
 FunkyPatcher: Copyright (C) 2026 Funky (FunkyPlay). GPL-3.0 (GPL-3.0.txt).
 Source: https://github.com/FunkyPlay/FunkyLauncher/tree/main/src/FunkyPatcher (tag v<version> for each release).
-It is a separate program: the launcher starts it as its own process. The additional permission of the launcher
-(ADDITIONAL-PERMISSION.txt) does not apply to FunkyPatcher.
+It is a separate program: the launcher starts it as its own process.
 
 GPL-3.0 (GPL-3.0.txt):
   Mutagen.Bethesda.Core / Kernel / Starfield / Fallout4 0.55.0-alpha.113 — Mutagen-Modding (Noggog and contributors).

@@ -9,7 +9,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №9 (from Funky Pro, free since 27.11) own modlist profiles without opening Mod Organizer: "Full", "Light for a laptop", "Without 18+" or any.
+/// №9 (free since 27.11) own modlist profiles without opening Mod Organizer: "Full", "Light for a laptop", "Without 18+" or any.
 /// A profile is kept as "the modlist's profile minus these mods" and its MO2 folder ("Funky - name") is built again from
 /// the modlist's own profile every time — so it survives modlist updates and keeps our fixes. PLAY uses the picked one.
 /// </summary>
@@ -28,7 +28,7 @@ public static class Profiles
         Settings.Installed += (s, ml, _, _) =>
         {
             if (ml.Installer == "gta") return;
-            var m = ProModules.ToPro(s, ml);
+            var m = ModlistInfo.Of(s, ml);
             foreach (var p in Own(m.Id)) try { Build(m, p); } catch (Exception ex) { BuildTools.Log("profile rebuild: " + ex.Message); }
         };
         BuildTools.Add("profiles", "☰", () => Ui.T("Мои профили сборки", "My modlist profiles"),
@@ -50,11 +50,11 @@ public static class Profiles
 
     public sealed record Group(string Name, List<string> Mods);
 
-    private static string BaseDir(ProModlist m) => Path.Combine(m.InstallDir, "profiles", m.Mo2Profile);
+    private static string BaseDir(ModlistInfo m) => Path.Combine(m.InstallDir, "profiles", m.Mo2Profile);
 
     /// <summary>modlist.txt is highest priority first; in MO2 a separator stands above its mods, so in the file the
     /// mods of a separator are the lines ABOVE it (up to the previous separator).</summary>
-    public static List<Group> Groups(ProModlist m)
+    public static List<Group> Groups(ModlistInfo m)
     {
         var file = Path.Combine(BaseDir(m), "modlist.txt");
         var groups = new List<Group>();
@@ -74,7 +74,7 @@ public static class Profiles
     }
 
     /// <summary>Builds "profiles\Funky - name" from the modlist's own profile with the switched-off mods.</summary>
-    public static void Build(ProModlist m, OwnProfile p)
+    public static void Build(ModlistInfo m, OwnProfile p)
     {
         var src = BaseDir(m);
         var dst = Path.Combine(m.InstallDir, "profiles", Prefix + p.Name);
@@ -94,24 +94,24 @@ public static class Profiles
     private static readonly Regex Heavy = new(@"свет|текстур|графи|погод|light|textur|graphic|weather|enb|reshade|\b4k\b|\bhd\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     /// <summary>Light: sections about lighting, textures, graphics, weather are off.</summary>
-    public static List<string> LightSet(ProModlist m) => Groups(m).Where(g => Heavy.IsMatch(g.Name)).SelectMany(g => g.Mods).ToList();
+    public static List<string> LightSet(ModlistInfo m) => Groups(m).Where(g => Heavy.IsMatch(g.Name)).SelectMany(g => g.Mods).ToList();
 
     /// <summary>The modlist's pack of a kind ("heavy", "hd", "adult") from the launcher; null on a launcher without it.</summary>
-    private static AddonFile? Pack(ProModlist m, string kind)
+    private static AddonFile? Pack(ModlistInfo m, string kind)
     {
         try { return Addons.OfKind(m.Id, kind); } catch { return null; }
     }
 
     /// <summary>24.11 "Weak PC": the mods of the modlist's heavy pack (the same as Lightweight graphics, chosen by the game
     /// chats); a modlist without one — the old guess by section names.</summary>
-    public static List<string> WeakPcSet(ProModlist m) =>
+    public static List<string> WeakPcSet(ModlistInfo m) =>
         Pack(m, "heavy") is { Mods.Count: > 0 } h ? h.Mods.Select(x => x.ModFolder).Where(x => x.Length > 0).ToList() : LightSet(m);
 
     /// <summary>24.11 "For streaming": no 18+ mods (the game chats will add mods with copyrighted music later).</summary>
-    public static List<string> StreamSet(ProModlist m) => AdultSet(m);
+    public static List<string> StreamSet(ModlistInfo m) => AdultSet(m);
 
     /// <summary>"Beauty" needs the heavy and HD packs installed and on: which of them are off now (for a hint).</summary>
-    private static bool BeautyMissing(ProModlist m)
+    private static bool BeautyMissing(ModlistInfo m)
     {
         try
         {
@@ -122,7 +122,7 @@ public static class Profiles
     }
 
     /// <summary>Without 18+: the mods of the modlist's 18+ add-on.</summary>
-    public static List<string> AdultSet(ProModlist m) =>
+    public static List<string> AdultSet(ModlistInfo m) =>
         Pack(m, "adult") is { } a ? a.Mods.Select(x => x.ModFolder).Where(x => x.Length > 0).ToList() : new();
 
     // ---------- UI ----------
@@ -221,7 +221,7 @@ public static class Profiles
         root.Children.Add(status);
     }
 
-    private static void Editor(StackPanel ed, ProModlist m, OwnProfile p)
+    private static void Editor(StackPanel ed, ModlistInfo m, OwnProfile p)
     {
         ed.Children.Clear();
         var off = new HashSet<string>(p.Off, StringComparer.OrdinalIgnoreCase);

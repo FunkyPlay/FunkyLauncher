@@ -58,7 +58,7 @@ internal static class Ui
     public static void Info(string text, string title = "Funky Launcher") =>
         Views.Dialog.Show(Application.Current?.MainWindow, text, title, MessageBoxButton.OK, MessageBoxImage.Information);
 
-    public static bool GameRunning(ProModlist m)
+    public static bool GameRunning(ModlistInfo m)
     {
         var name = System.IO.Path.GetFileNameWithoutExtension(m.GameExe);
         return name.Length > 0 && System.Diagnostics.Process.GetProcessesByName(name).Length > 0;

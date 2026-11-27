@@ -10,7 +10,7 @@ using Microsoft.Win32;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №13 (from Funky Pro, free since 27.11) move an installed modlist to another folder or disk in one click: copy → check (same files, same bytes) →
+/// №13 (free since 27.11) move an installed modlist to another folder or disk in one click: copy → check (same files, same bytes) →
 /// fix the paths inside ModOrganizer.ini → switch the launcher to the new folder → only then remove the old copy (if asked).
 /// </summary>
 public static class Mover
@@ -37,7 +37,7 @@ public static class Mover
     }
 
     /// <summary>The move; progress gets "copied of total" text.</summary>
-    public static async Task MoveAsync(ProModlist m, string newDir, bool removeOld, Action<string> progress)
+    public static async Task MoveAsync(ModlistInfo m, string newDir, bool removeOld, Action<string> progress)
     {
         var oldDir = Path.GetFullPath(m.InstallDir).TrimEnd('\\');
         newDir = Path.GetFullPath(newDir).TrimEnd('\\');

@@ -8,7 +8,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №14 free disk space (from Funky Pro, free since 27.11): shows what can go and how much it frees, deletes only what the player ticked.
+/// №14 free disk space (free since 27.11): shows what can go and how much it frees, deletes only what the player ticked.
 /// Safe by default: the previous version (without the archives folder), duplicate and older archive copies, Mod Organizer's
 /// temporary files, old cached modlist files. "All mod archives" is never ticked by itself (updates would download them again).
 /// </summary>
@@ -66,7 +66,7 @@ public static class Space
         return set;
     }
 
-    private static List<Item> Scan(ProModlist m)
+    private static List<Item> Scan(ModlistInfo m)
     {
         var s = BuildTools.Settings;
         var items = new List<Item>();
@@ -222,11 +222,11 @@ public static class Space
         return (freed, errors);
     }
 
-    // ---------- №46 space before play (from Funky Pro, free since 27.11) ----------
+    // ---------- №46 space before play (free since 27.11) ----------
 
     public sealed record DriveState(string Root, string What, long Free, bool Low);
 
-    public static List<DriveState> Drives(ProModlist? m)
+    public static List<DriveState> Drives(ModlistInfo? m)
     {
         var want = new List<(string Path, string What)>();
         if (m != null)
@@ -251,7 +251,7 @@ public static class Space
         return list;
     }
 
-    private static void CheckDisk(ProModlist m)
+    private static void CheckDisk(ModlistInfo m)
     {
         if (!BuildData.Current.DiskCheck) return;
         var low = Drives(m).Where(x => x.Low).ToList();

@@ -80,7 +80,7 @@ public static class ReportService
         catch { }
     }
 
-    /// <summary>settings.json without secrets: the Funky Pro key never goes into a report.</summary>
+    /// <summary>settings.json without secrets: a saved key (an old settings file may still have one) never goes into a report.</summary>
     private static void AddSettings(ZipArchive zip, string file)
     {
         try
@@ -88,7 +88,7 @@ public static class ReportService
             if (!File.Exists(file)) return;
             var node = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(file)) as System.Text.Json.Nodes.JsonObject;
             if (node == null) return; // unreadable settings are left out rather than copied raw
-            foreach (var key in node.Select(p => p.Key).Where(k => k.Contains("ProKey", StringComparison.OrdinalIgnoreCase)).ToList())
+            foreach (var key in node.Select(p => p.Key).Where(k => k.EndsWith("Key", StringComparison.OrdinalIgnoreCase)).ToList())
                 node[key] = string.IsNullOrEmpty(node[key]?.ToString()) ? "" : "(hidden)";
             var entry = zip.CreateEntry("launcher/settings.json");
             using var w = new StreamWriter(entry.Open());

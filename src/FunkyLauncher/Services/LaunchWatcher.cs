@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using FunkyLauncher.Core;
 
@@ -41,7 +41,7 @@ public static class LaunchWatcher
             await Task.Delay(300, token);
         }
 
-        try { started?.Invoke(game.Id); } catch { /* a Pro hook never breaks the watch */ }
+        try { started?.Invoke(game.Id); } catch { /* a listener never breaks the watch */ }
 
         // 2) wait for it to close
         var startTime = DateTime.Now;

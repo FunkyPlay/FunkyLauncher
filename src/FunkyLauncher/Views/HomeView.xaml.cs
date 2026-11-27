@@ -18,7 +18,7 @@ public partial class HomeView : UserControl
     private System.Windows.Media.Brush? _heroDefault;
     private MediaElement? _heroVideo;
 
-    /// <summary>Funky Pro: the player's own picture or video (mp4/wmv, muted, looped) behind the home header; null = ours.</summary>
+    /// <summary>The player's own picture or video (mp4/wmv, muted, looped) behind the home header; null = ours.</summary>
     public void SetHeroBackground(string? file)
     {
         _heroDefault ??= Hero.Background;
@@ -197,7 +197,7 @@ public partial class HomeView : UserControl
 
     /// <summary>
     /// 0.1.22 (Design 24.11): the tag line, the Premium box, the update bar and the stripes of the header picture follow
-    /// the Funky Pro theme colour. With the launcher's own look nothing changes.
+    /// another accent colour. With the launcher's own look nothing changes.
     /// </summary>
     private void ApplyThemeColors()
     {

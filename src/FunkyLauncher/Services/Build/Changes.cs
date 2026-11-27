@@ -8,7 +8,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №15 (from Funky Pro, free since 27.11) "what changed in my modlist" after an update: added, removed and updated mods (version from each mod's meta.ini),
+/// №15 (free since 27.11) "what changed in my modlist" after an update: added, removed and updated mods (version from each mod's meta.ini),
 /// counted by comparing the previous install folder (kept for rollback) with the new one.
 /// </summary>
 public static class Changes
@@ -18,7 +18,7 @@ public static class Changes
         Settings.Installed += (s, ml, old, now) =>
         {
             if (ml.Installer == "gta") return;
-            try { if (Compare(ProModules.ToPro(s, ml), old, now) is { } e) { Journal(ml.Id).Add(e); BuildData.Save(); } }
+            try { if (Compare(ModlistInfo.Of(s, ml), old, now) is { } e) { Journal(ml.Id).Add(e); BuildData.Save(); } }
             catch (Exception ex) { BuildTools.Log("changes: " + ex.Message); }
         };
         BuildTools.Add("changes", "≡", () => Ui.T("Что изменилось в сборке", "What changed in the modlist"),
@@ -56,7 +56,7 @@ public static class Changes
     /// installs, Wabbajack) or — since 0.1.19 — the in-place update's store &lt;install&gt;\_rollback: the old profile files
     /// and the replaced mod folders are kept there (unchanged mods are the same folders as now).
     /// </summary>
-    public static ChangeEntry? Compare(ProModlist m, string? oldVersion, string? newVersion)
+    public static ChangeEntry? Compare(ModlistInfo m, string? oldVersion, string? newVersion)
     {
         if (Catalog.Find(m.Id) is not { } ml || BuildTools.Settings.PreviousOf(ml) is not { } prev || !Directory.Exists(prev.Dir)) return null;
         var a = prev.InPlace
@@ -77,7 +77,7 @@ public static class Changes
         };
     }
 
-    private static ChangeEntry? Latest(ProModlist m)
+    private static ChangeEntry? Latest(ModlistInfo m)
     {
         var j = Journal(m.Id);
         if (j.Count == 0 && Compare(m, null, null) is { } e) { j.Add(e); BuildData.Save(); } // installed before this journal: count it now

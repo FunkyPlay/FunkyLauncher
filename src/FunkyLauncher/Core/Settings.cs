@@ -47,11 +47,8 @@ public sealed class Settings
     public bool GameOnPlay { get; set; }
 
     /// <summary>Funky Desktops (test, hidden unless enabled with --enable-desktops): on/off and, per virtual desktop id, the icons hidden there.</summary>
-    /// <summary>Funky Pro key ("FPRO-…"), checked offline by ProLicense.</summary>
-    public string ProKey { get; set; } = "";
-
     public bool DesktopsBeta { get; set; }
-    /// <summary>Funky Pro: also offer beta versions of the launcher (prereleases on GitHub). Used only with an active Pro key.</summary>
+    /// <summary>Also offer beta versions of the launcher (prereleases on GitHub) — the player's choice in Settings.</summary>
     public bool LauncherBeta { get; set; }
     public bool DesktopsOn { get; set; }
     public Dictionary<string, List<string>> DesktopHide { get; set; } = new();
@@ -167,10 +164,10 @@ public sealed class Settings
             new JsonSerializerOptions { WriteIndented = true }));
         InstalledVersions[m.Id] = version;
         Save();
-        if (notify) try { Installed?.Invoke(this, m, old, version); } catch { /* a Pro hook never breaks an install */ }
+        if (notify) try { Installed?.Invoke(this, m, old, version); } catch { /* a listener never breaks an install */ }
     }
 
-    /// <summary>A modlist was installed or updated: (settings, modlist, old version or null, new version). Funky Pro listens.</summary>
+    /// <summary>A modlist was installed or updated: (settings, modlist, old version or null, new version).</summary>
     public static event Action<Settings, Modlist, string?, string>? Installed;
 
     /// <summary>Installed version; installs made before version tracking count as the catalog version.</summary>

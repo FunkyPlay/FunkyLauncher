@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
@@ -10,7 +10,7 @@ namespace FunkyLauncher.Views;
 
 /// <summary>
 /// 0.1.23 (Legal 25.11): "Licenses" — the full texts from the repository's licenses\ folder (built into the exe):
-/// GPL-3.0 with the additional permission for Pro, the third-party notices, FunkyPatcher's components. "Open folder"
+/// GPL-3.0, the third-party notices, FunkyPatcher's components. "Open folder"
 /// writes them to DataDir\licenses; "Source code" opens the tag of this version on GitHub.
 /// </summary>
 public sealed class LicensesWindow : Window
@@ -18,7 +18,7 @@ public sealed class LicensesWindow : Window
     /// <summary>Files in the order shown (the first is opened).</summary>
     public static readonly string[] Files =
     {
-        "README.txt", "THIRD-PARTY-NOTICES.txt", "ADDITIONAL-PERMISSION.txt", "GPL-3.0.txt", "FunkyPatcher-NOTICES.txt",
+        "README.txt", "THIRD-PARTY-NOTICES.txt", "GPL-3.0.txt", "FunkyPatcher-NOTICES.txt",
         "WebView2-LICENSE.txt", "WebView2-NOTICE.txt", "dotnet-THIRD-PARTY-NOTICES.txt",
     };
 

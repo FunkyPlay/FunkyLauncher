@@ -10,7 +10,7 @@ using FunkyLauncher.Services;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №11 (from Funky Pro, free since 27.11) graphics presets in one click (Quality / Balance / Performance) — the game's own settings file is changed,
+/// №11 (free since 27.11) graphics presets in one click (Quality / Balance / Performance) — the game's own settings file is changed,
 /// the player's file is kept once as "*.funky-before" and can be put back. №12 the preset picked by the PC check.
 /// Supported now: the one-folder-per-save game (UserSettings.json) and the .fos game (…Prefs.ini). Others: a message.
 /// </summary>
@@ -34,11 +34,11 @@ public static class Graphics
 
     private enum Kind { None, Json, Fo4 }
 
-    private static Kind KindOf(ProModlist m) =>
+    private static Kind KindOf(ModlistInfo m) =>
         m.Game.Contains("Cyberpunk", StringComparison.OrdinalIgnoreCase) ? Kind.Json
         : m.Game.Contains("Fallout 4", StringComparison.OrdinalIgnoreCase) ? Kind.Fo4 : Kind.None;
 
-    private static bool LocalSettings(ProModlist m, string profile)
+    private static bool LocalSettings(ModlistInfo m, string profile)
     {
         // MO2 (profile.cpp): no LocalSettings in the profile's settings.ini = the instance default
         // profile_local_inis from ModOrganizer.ini (a profile the launcher made and MO2 has not opened yet)
@@ -60,7 +60,7 @@ public static class Graphics
     }
 
     /// <summary>The settings file the game really reads (profile-local when Mod Organizer keeps settings per profile).</summary>
-    public static string? SettingsFile(ProModlist m)
+    public static string? SettingsFile(ModlistInfo m)
     {
         var profile = BuildData.Current.ActiveProfile.TryGetValue(m.Id, out var a) && a.Length > 0 ? Profiles.Prefix + a : m.Mo2Profile;
         switch (KindOf(m))
@@ -161,7 +161,7 @@ public static class Graphics
 
     // ---------- apply / restore ----------
 
-    public static string Apply(ProModlist m, string preset)
+    public static string Apply(ModlistInfo m, string preset)
     {
         var file = SettingsFile(m) ?? throw new InvalidOperationException(Ui.T("Для этой игры пресетов пока нет.", "No presets for this game yet."));
         if (!File.Exists(file)) throw new InvalidOperationException(Ui.T("Файла настроек игры ещё нет — запусти игру один раз: ", "The game's settings file isn't there yet — start the game once: ") + file);
@@ -176,7 +176,7 @@ public static class Graphics
                     $"\"{Label(preset)}\" applied: {n} settings changed. Upscaling (DLSS/FSR) and resolution are left to the game menu.");
     }
 
-    public static string Restore(ProModlist m)
+    public static string Restore(ModlistInfo m)
     {
         var file = SettingsFile(m);
         if (file == null || !File.Exists(file + ".funky-before")) return Ui.T("Возвращать нечего — пресет ещё не включали.", "Nothing to put back — no preset was applied.");
@@ -187,7 +187,7 @@ public static class Graphics
     }
 
     /// <summary>№12: the launcher's own PC check → the preset.</summary>
-    public static (string Preset, string Why) Advise(ProModlist m)
+    public static (string Preset, string Why) Advise(ModlistInfo m)
     {
         var ml = Catalog.Find(m.Id);
         var hw = PcCheck.Read(m.InstallDir);

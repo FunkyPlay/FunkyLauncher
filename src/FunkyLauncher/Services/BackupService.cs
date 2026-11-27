@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text.Json;
@@ -37,10 +37,10 @@ public static class BackupService
 {
     public const int FreeKeepAuto = 10;
 
-    /// <summary>Automatic backups kept (10; more with Funky Pro).</summary>
-    public static int KeepAuto => ProModules.Use?.AutoBackupsToKeep(FreeKeepAuto) ?? FreeKeepAuto;
+    /// <summary>Automatic backups kept.</summary>
+    public static int KeepAuto => FreeKeepAuto;
 
-    /// <summary>A backup was made: (modlist id, modlist title, backup folder). Funky Pro copies it to the cloud.</summary>
+    /// <summary>A backup was made: (modlist id, modlist title, backup folder).</summary>
     public static event Action<string, string, string>? Created;
     private const string InfoName = "backup.json";
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
@@ -149,7 +149,7 @@ public static class BackupService
         info.Dir = dir;
 
         if (kind == BackupKind.Auto) PruneAuto(s, m);
-        try { Created?.Invoke(m.Id, m.Title, dir); } catch { /* a Pro hook never breaks a backup */ }
+        try { Created?.Invoke(m.Id, m.Title, dir); } catch { /* a listener never breaks a backup */ }
         return info;
     }
 
@@ -208,7 +208,6 @@ public static class BackupService
     {
         foreach (var old in List(s, m).Where(x => x.Kind == BackupKind.Auto).Skip(KeepAuto))
         {
-            if (ProModules.KeepBackup(m, old.Dir)) continue; // Funky Pro: pinned backup
             try { Delete(s, m, old); } catch { /* try again next time */ }
         }
     }

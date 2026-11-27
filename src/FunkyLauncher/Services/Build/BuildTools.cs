@@ -14,7 +14,7 @@ public sealed record BuildTool(string Id, string Icon, Func<string> TitleOf, Fun
 }
 
 /// <summary>
-/// 27.11 (Funky, Nexus rules): everything that touches mods and modlists is free — these tools came from Funky Pro.
+/// 27.11 (Funky, Nexus rules): everything that touches mods and modlists is free — these tools are free for everyone.
 /// The launcher gives them the settings, the selected modlist and a few doors (PLAY, install); they keep their own
 /// data in build-tools.json next to settings.json.
 /// </summary>
@@ -26,16 +26,16 @@ public static class BuildTools
     public static readonly List<BuildTool> List = new();
 
     /// <summary>The selected modlist when it is installed (MO2 modlists only; GTA V has its own page).</summary>
-    public static ProModlist? Selected =>
-        _selected?.Invoke() is { } m && m.Installer != "gta" && Settings.IsInstalled(m) ? ProModules.ToPro(Settings, m) : null;
+    public static ModlistInfo? Selected =>
+        _selected?.Invoke() is { } m && m.Installer != "gta" && Settings.IsInstalled(m) ? ModlistInfo.Of(Settings, m) : null;
 
     public static Modlist? SelectedModlist => _selected?.Invoke();
 
-    public static IReadOnlyList<ProModlist> Modlists() =>
-        Catalog.Items.Where(m => m.Installer != "gta" && Settings.IsInstalled(m)).Select(m => ProModules.ToPro(Settings, m)).ToList();
+    public static IReadOnlyList<ModlistInfo> Modlists() =>
+        Catalog.Items.Where(m => m.Installer != "gta" && Settings.IsInstalled(m)).Select(m => ModlistInfo.Of(Settings, m)).ToList();
 
     /// <summary>Right before the game starts (after the launcher's checks and backup).</summary>
-    public static event Action<ProModlist>? GameStarting;
+    public static event Action<ModlistInfo>? GameStarting;
 
     public static void Init(Settings s, Func<Modlist> selected, Action refresh)
     {
@@ -63,7 +63,7 @@ public static class BuildTools
     {
         if (Settings == null || m.Installer == "gta") return;
         foreach (var h in GameStarting?.GetInvocationList() ?? Array.Empty<Delegate>())
-            try { ((Action<ProModlist>)h)(ProModules.ToPro(s, m)); } catch (Exception ex) { Log("game starting: " + ex.Message); }
+            try { ((Action<ModlistInfo>)h)(ModlistInfo.Of(s, m)); } catch (Exception ex) { Log("game starting: " + ex.Message); }
     }
 
     public static void Log(string message) => AppLog.Write("build: " + message);

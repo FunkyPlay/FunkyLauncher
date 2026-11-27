@@ -1,8 +1,8 @@
 Funky Launcher — third-party components
 =======================================
 
-Funky Launcher: Copyright (C) 2026 Funky (FunkyPlay). GPL-3.0-or-later with an additional permission
-(GPL-3.0.txt, ADDITIONAL-PERMISSION.txt). Source code: https://github.com/FunkyPlay/FunkyLauncher
+Funky Launcher: Copyright (C) 2026 Funky (FunkyPlay). GPL-3.0-or-later (GPL-3.0.txt).
+Source code: https://github.com/FunkyPlay/FunkyLauncher
 (every release has a tag v<version> with the source of that exact version).
 
 Part 1. Inside FunkyLauncher.exe

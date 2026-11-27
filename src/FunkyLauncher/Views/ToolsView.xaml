@@ -1,4 +1,4 @@
-<UserControl x:Class="FunkyLauncher.Views.ToolsView"
+﻿<UserControl x:Class="FunkyLauncher.Views.ToolsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DockPanel Margin="28,22">
@@ -52,11 +52,6 @@
                     <TextBlock x:Name="BuildTitle" FontFamily="{StaticResource TitleFont}" FontSize="20"/>
                     <TextBlock x:Name="BuildInfo" FontSize="13" Foreground="#C9C9D6" TextWrapping="Wrap" Margin="0,8,0,10"/>
                     <ContentControl x:Name="BuildHost"/>
-                </StackPanel>
-                <StackPanel x:Name="ProPanel" Visibility="Collapsed">
-                    <TextBlock x:Name="ProTitle" FontFamily="{StaticResource TitleFont}" FontSize="20" Text="Funky Pro"/>
-                    <TextBlock x:Name="ProInfo" FontSize="13" Foreground="#C9C9D6" TextWrapping="Wrap" Margin="0,8,0,10"/>
-                    <ContentControl x:Name="ProHost"/>
                 </StackPanel>
                 <StackPanel x:Name="DeskPanel" Visibility="Collapsed">
                     <TextBlock x:Name="DeskTitle" FontFamily="{StaticResource TitleFont}" FontSize="20"/>

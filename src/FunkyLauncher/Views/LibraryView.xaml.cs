@@ -35,7 +35,6 @@ public partial class LibraryView : UserControl
         var s = _main.Settings;
         var m = _main.Selected;
         var installed = m.IsReleased && s.IsInstalled(m);
-        if (installed) ProPanels.Fill(ProLibraryHost, ProPlace.Library); else ProLibraryHost.Children.Clear();
         BuildLibraryHost.Children.Clear(); // 27.11: own profiles under PLAY, free
         if (installed && m.Installer != "gta") { BuildLibraryHost.Children.Add(Services.Build.Profiles.LibraryRow()); BuildLibraryHost.Children.Add(Services.Build.Changes.LibraryLine()); }
         var img = Images.Load(m.Banner);
@@ -277,16 +276,12 @@ public partial class LibraryView : UserControl
 
     public void Play() => MainButton_Click(this, new RoutedEventArgs());
 
-    /// <summary>Funky Pro: PLAY with another MO2 profile of the selected modlist (once).</summary>
-    public void Play(string? mo2Profile) { _playProfile = mo2Profile; Play(); }
-
-    private string? _playProfile;
 
     private async void MainButton_Click(object sender, RoutedEventArgs e)
     {
         var m = _main.Selected;
         var s = _main.Settings;
-        var profile = _playProfile ?? Services.Build.Profiles.PlayProfile(s, m) ?? ProModules.PlayProfile(m); _playProfile = null; // Funky Pro: the player's own profile
+        var profile = Services.Build.Profiles.PlayProfile(s, m); // the player's own profile (Tools → Modlist)
         // 0.1.23: GTA V has no MO2 — its own page installs, plays and restores
         if (m.Installer == "gta") { Views.GtaWindow.Show(_main, s, m); Refresh(); return; }
         if (!s.IsInstalled(m)) { _main.ShowSetup(); return; }
@@ -369,8 +364,6 @@ public partial class LibraryView : UserControl
                 catch (Exception ex) { backupNote = Loc.F("backup.play.skip", ex.Message); }
             }
 
-            // Funky Pro: right before the game (its own program list for the game mode can still be swapped in)
-            ProModules.RaiseGameStarting(s, m);
             Services.Build.BuildTools.RaiseGameStarting(s, m); // 27.11: free modlist tools (space check, own mods…)
 
             // 3) game mode (if the player turned it on for PLAY): close the picked programs before the game
@@ -390,8 +383,7 @@ public partial class LibraryView : UserControl
             LaunchReport report;
             try
             {
-                report = await LaunchWatcher.WatchAsync(s, m, CancellationToken.None,
-                    pid => Dispatcher.Invoke(() => ProModules.RaiseGameStarted(s, m, pid)));
+                report = await LaunchWatcher.WatchAsync(s, m, CancellationToken.None);
             }
             finally
             {
@@ -400,7 +392,6 @@ public partial class LibraryView : UserControl
             }
             _watching = false;
             PlayMessage.Text = "";
-            ProModules.RaiseGameExited(s, m, report);
             if (report.Result != LaunchResult.Ok) await HandleProblemAsync(m, report);
         }
         catch (Exception ex)
