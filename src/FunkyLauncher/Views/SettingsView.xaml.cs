@@ -33,6 +33,12 @@ public partial class SettingsView : UserControl
         CatalogCheck.IsChecked = _main.Settings.UpdateCatalog;
         PrivacyText.Text = Loc.T("settings.privacy.text");
         PrivacyLink.Text = Loc.T("settings.privacy.link");
+        // 27.11 (Funky, Nexus rules): launcher betas are free — the launcher only, never modlists
+        BetaCheck.Content = Loc.Lang == "en" ? "Get launcher beta versions" : "Получать бета-версии лаунчера";
+        BetaCheck.IsChecked = _main.Settings.LauncherBeta;
+        BetaText.Text = Loc.Lang == "en"
+            ? "A beta comes earlier through the same \"New version\" window on Home and may have bugs — found one, write to support. Only the launcher itself: modlists and fixes come to everyone at once. Turn it off — the next regular version comes as usual."
+            : "Бета приходит раньше в том же окне «Новая версия» на Главной и может быть с ошибками — нашёл, напиши в поддержку. Только сам лаунчер: сборки и исправления приходят всем сразу. Выключишь — следующая обычная версия придёт как всегда.";
         RefreshPro();
         AboutLabel.Text = Loc.T("settings.about");
         var ver = Assembly.GetExecutingAssembly().GetName().Version is { } av ? av.ToString(av.Revision > 0 ? 4 : 3) : "0.1.0";
@@ -157,6 +163,13 @@ public partial class SettingsView : UserControl
         ProMessage.Text = Loc.T("pro.removed");
         _main.OnProChanged();
         RefreshPro();
+    }
+
+    private void Beta_Changed(object sender, RoutedEventArgs e)
+    {
+        _main.Settings.LauncherBeta = BetaCheck.IsChecked == true;
+        _main.Settings.Save();
+        Services.AppLog.Write("launcher beta: " + _main.Settings.LauncherBeta);
     }
 
     private void Privacy_Changed(object sender, RoutedEventArgs e)

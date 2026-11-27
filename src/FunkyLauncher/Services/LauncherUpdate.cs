@@ -23,11 +23,11 @@ public static class LauncherUpdate
     /// <summary>Test hook: another release endpoint (a local test server), like FUNKYLAUNCHER_DATA for the data folder.</summary>
     private static string Api => Environment.GetEnvironmentVariable("FUNKYLAUNCHER_UPDATE_API") is { Length: > 0 } t ? t : LatestApi;
 
-    /// <summary>Funky Pro "launcher betas": all releases, prereleases included (the newest is taken).</summary>
+    /// <summary>Launcher betas: all releases, prereleases included (the newest is taken).</summary>
     public const string AllApi = "https://api.github.com/repos/FunkyPlay/FunkyLauncher/releases?per_page=15";
 
-    /// <summary>Beta channel: only with an active Pro key and the player's choice in Funky Pro.</summary>
-    private static bool Beta => ProModules.BetaUpdates;
+    /// <summary>Beta channel: the player's choice in Settings (free since 27.11; the launcher only, never modlists).</summary>
+    private static bool Beta => Settings.Load().LauncherBeta;
 
     private static HttpClient Http(int seconds)
     {
