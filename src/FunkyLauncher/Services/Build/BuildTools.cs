@@ -68,6 +68,7 @@ public static class BuildTools
         Pinned.Start();
         ShareSave.Start();
         SaveKeys.Start();
+        AfterGame.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create, string group = "build")
@@ -168,6 +169,11 @@ public sealed class BuildData
 
     // own hotkeys (28.11): action id → "mods:vk" ("" = none; missing = the default)
     public Dictionary<string, string> Keys { get; set; } = new();
+
+    // after the game (28.11): "none" / "close" / "sleep" / "shutdown", a backup first, only once
+    public string AfterGame { get; set; } = "none";
+    public bool AfterBackup { get; set; } = true;
+    public bool AfterOnce { get; set; }
 
     public static void Load()
     {

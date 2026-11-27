@@ -89,6 +89,7 @@ public partial class MainWindow : Window
         RebuildTray(); // "Play …" in the tray (free since 27.11)
         if (!AppConfig.NexusEdition && Settings.HomeBg.Length > 0) try { _home.SetHeroBackground(Settings.HomeBg); } catch { } // the player's own home wallpaper
         Settings.Installed += (_, _, _, _) => Dispatcher.BeginInvoke(RebuildTray);
+        TrayItems.Changed += () => Dispatcher.BeginInvoke(RebuildTray); // 28.11: e.g. "Cancel the shutdown" after the game
         var i = Array.IndexOf(args, "--test-manual");
         // "--test-manual N big" → N-1 smallest files + one file of about 500 MB (slow download test)
         // developer test: FunkyLauncher.exe --test-problem → shows the "game crashed" window
@@ -510,7 +511,7 @@ public partial class MainWindow : Window
 
     /// <summary>"Play …" in the tray menu (free since 27.11, not in the Nexus version).</summary>
     private bool TrayPlayOn => Settings.TrayPlay && !AppConfig.NexusEdition;
-    private bool TrayOn => Settings.DesktopsOn || TrayPlayOn;
+    private bool TrayOn => Settings.DesktopsOn || TrayPlayOn || TrayItems.List.Count > 0;
 
     /// <summary>The tray icon: shown while Funky Desktops or "Play …" is on; the menu is built again each time.</summary>
     private bool _trayExitHooked;
@@ -535,6 +536,8 @@ public partial class MainWindow : Window
                 var ml = m; // the window comes up too: the checks before PLAY may ask something
                 menu.Items.Add(Loc.F("tray.play", m.Title + own), null, (_, _) => Dispatcher.Invoke(() => { try { ShowFromTray(); PlayNow(ml); } catch (Exception ex) { AppLog.Write("tray play: " + ex.Message); } }));
             }
+        foreach (var (_, text, click) in TrayItems.List)
+            menu.Items.Add(text, null, (_, _) => Dispatcher.Invoke(() => { try { click(); } catch (Exception ex) { AppLog.Write("tray item: " + ex.Message); } }));
         if (Settings.DesktopsOn)
             menu.Items.Add(Loc.T("tray.showall"), null, (_, _) => Dispatcher.Invoke(() => { SetDesktops(false); _tools.Refresh(); }));
         menu.Items.Add(Loc.T("tray.exit"), null, (_, _) => Dispatcher.Invoke(ExitApp));
@@ -564,6 +567,9 @@ public partial class MainWindow : Window
         _trayHintShown = true;
         _tray.ShowBalloonTip(4000, Settings.DesktopsOn ? "Funky Desktops" : "Funky Launcher", Loc.T(Settings.DesktopsOn ? "tray.hint" : "tray.hint.play"), System.Windows.Forms.ToolTipIcon.Info);
     }
+
+    /// <summary>Closes the launcher for good ("After the game" → close the launcher).</summary>
+    public void ExitForGood() => Dispatcher.Invoke(ExitApp);
 
     /// <summary>Real exit (from the tray): icons back, tray gone.</summary>
     private void ExitApp()
