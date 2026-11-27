@@ -12,6 +12,7 @@ There are no accounts in the launcher itself.
 
 | When | Where | What for | Can be turned off |
 |---|---|---|---|
+| Only if you choose to install it | Microsoft (the WebView2 Runtime installer) | Install the built-in browser engine the launcher needs for Nexus Mods | Only happens when you agree |
 | When you install a modlist | `api.github.com`, `github.com` | Download the official Wabbajack and the modlist file | Only happens when you start an install |
 | When you install / log in | `nexusmods.com` (through Wabbajack and the built-in browser) | Log in to Nexus Mods and download mods | Only happens when you install or log in |
 | When you click links | Mod pages on Nexus Mods | Open them in your browser | Only on click |
@@ -54,6 +55,7 @@ Since 0.1.20 the report may also include REDscope crash files of the game (the 3
 Лаунчер сам **не собирает** личные данные, **не отправляет** статистику и телеметрию, своих аккаунтов у него нет. Данные передаются только когда вы сами пользуетесь необязательными функциями ниже — лаунчер ничего о вас никуда не отправляет.
 
 Он обращается в интернет только:
+- **только если вы согласились его установить** — к Microsoft (установщик WebView2 — движок встроенного браузера для Nexus Mods);
 - **при установке** — к GitHub (официальный Wabbajack и файл сборки) и к Nexus Mods (вход и скачивание модов);
 - **по клику** на ссылки — открывает сайты в вашем браузере.
 
