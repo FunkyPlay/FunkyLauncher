@@ -44,6 +44,7 @@ public static class BuildTools
         BuildData.Load();
         Space.Start();
         BeforeUpdate.Start();
+        GameWatch.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create)
@@ -77,6 +78,11 @@ public sealed class BuildData
 
     // backup before update: modlist id → the version it was made for and its folder
     public Dictionary<string, BeforeUpdateMark> BeforeUpdate { get; set; } = new();
+
+    // game version watch: on, backup on a change, modlist id → the game version already told about
+    public bool GameWatch { get; set; } = true;
+    public bool GameWatchBackup { get; set; } = true;
+    public Dictionary<string, string> GameSeen { get; set; } = new();
 
     public static void Load()
     {
