@@ -369,6 +369,7 @@ public partial class LibraryView : UserControl
 
             // Funky Pro: right before the game (its own program list for the game mode can still be swapped in)
             ProModules.RaiseGameStarting(s, m);
+            Services.Build.BuildTools.RaiseGameStarting(s, m); // 27.11: free modlist tools (space check, own mods…)
 
             // 3) game mode (if the player turned it on for PLAY): close the picked programs before the game
             var gameModeByUs = false;

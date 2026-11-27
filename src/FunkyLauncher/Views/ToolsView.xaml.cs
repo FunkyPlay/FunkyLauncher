@@ -20,6 +20,7 @@ public partial class ToolsView : UserControl
     {
         InitializeComponent();
         _main = main;
+        Services.Build.BuildTools.Init(main.Settings, () => main.Selected, () => { if (_tool == "build" || _tool.StartsWith("build:")) Refresh(); }); // 27.11: modlist tools, free
         Loc.Changed += Refresh;
         ToolCards.SizeChanged += (_, e) => { if (e.WidthChanged) UpdateColumns(); };
         Refresh();
@@ -52,6 +53,7 @@ public partial class ToolsView : UserControl
         ToolCards.Children.Add(ToolCard("▷", Loc.T("tools.player"), Loc.T("tools.player.text"), "#7AE8FF", "player", null));
         ToolCards.Children.Add(ToolCard("◳", Loc.T("tools.screen"), Loc.T("tools.screen.text"), "#FF8FE3", "screen",
             FunkyScreen.Recording ? Loc.T("screen.rec.badge") : null));
+        ToolCards.Children.Add(ToolCard("☰", BuildCardTitle, BuildCardText, "#5FF0D0", "build", null)); // 27.11: from Funky Pro, free
         if (S.DesktopsBeta || ProModules.Active) // a test for everyone else; a full tool in Funky Pro
             ToolCards.Children.Add(ToolCard("▦", ProModules.Active ? "Funky Desktops" : Loc.T("tools.desktops"), Loc.T("tools.desktops.text"), "#FFFFFF", "desktops",
                 S.DesktopsOn ? Loc.T("tools.on") : ProModules.Active ? "PRO" : null));
@@ -60,6 +62,9 @@ public partial class ToolsView : UserControl
         var isPro = _tool == "pro" || _tool.StartsWith("pro:");
         ProPanel.Visibility = isPro ? Visibility.Visible : Visibility.Collapsed;
         if (isPro) RefreshPro();
+        var isBuild = _tool == "build" || _tool.StartsWith("build:");
+        BuildPanel.Visibility = isBuild ? Visibility.Visible : Visibility.Collapsed;
+        if (isBuild) RefreshBuild();
         DeskPanel.Visibility = _tool == "desktops" ? Visibility.Visible : Visibility.Collapsed;
         if (_tool == "desktops") RefreshDesk();
         GamePanel.Visibility = _tool == "game" ? Visibility.Visible : Visibility.Collapsed;
@@ -120,7 +125,7 @@ public partial class ToolsView : UserControl
 
     private Border ToolCard(string icon, string title, string text, string color, string id, string? badge)
     {
-        var active = _tool == id;
+        var active = _tool == id || _tool.StartsWith(id + ":");
         var bc = new BrushConverter();
         var head = new DockPanel();
         var tile = new Border

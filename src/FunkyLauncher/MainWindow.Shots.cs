@@ -95,6 +95,8 @@ public partial class MainWindow
                     ("11-tools-game", () => { NavTools.IsChecked = true; _tools.ShowGame(); }, 1000),
                     ("12-tools-pc", () => { NavTools.IsChecked = true; _tools.ShowPc(); _tools.RunPcCheck(); }, 1100),
                 }.ToList();
+                foreach (var t in Services.Build.BuildTools.List) // 27.11: the free "Modlist" tools
+                    pages.Add(("13-build-" + t.Id, () => { NavTools.IsChecked = true; _tools.ShowBuild(t.Id); }, 1100));
                 if (ProModules.Active) // Funky Pro pages: only with a Pro key (developer data folder)
                 {
                     pages.Add(("15-pro", () => ShowProPage(), 800));
@@ -111,7 +113,7 @@ public partial class MainWindow
                     {
                         Height = (height == 800 ? _shotBaseHeight : height) + dh;
                         show();
-                        await Task.Delay(name.EndsWith("-pc") ? 15000 : 3000); // news, checks and images load asynchronously
+                        await Task.Delay(name.EndsWith("-pc") ? 15000 : name.EndsWith("-space") ? 20000 : 3000); // news, checks and images load asynchronously
                         Save(Path.Combine(dir, $"{lang}-{name}.png"));
                     }
                     catch (Exception e) { File.AppendAllText(Path.Combine(dir, "errors.txt"), $"{lang}-{name}: {e}\n"); }
