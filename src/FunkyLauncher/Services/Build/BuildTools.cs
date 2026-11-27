@@ -50,6 +50,7 @@ public static class BuildTools
         Mover.Start();
         Changes.Start();
         Graphics.Start();
+        MoveFile.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create)

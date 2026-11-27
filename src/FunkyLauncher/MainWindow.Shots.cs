@@ -113,7 +113,7 @@ public partial class MainWindow
                     {
                         Height = (height == 800 ? _shotBaseHeight : height) + dh;
                         show();
-                        await Task.Delay(name.EndsWith("-pc") ? 15000 : name.EndsWith("-space") || name.EndsWith("-gamewatch") || name.EndsWith("-move") ? 20000 : 3000); // news, checks and images load asynchronously
+                        await Task.Delay(name.EndsWith("-pc") ? 15000 : name.EndsWith("-space") || name.EndsWith("-gamewatch") || name.EndsWith("-move") || name.EndsWith("-graphics") ? 20000 : 3000); // news, checks and images load asynchronously
                         Save(Path.Combine(dir, $"{lang}-{name}.png"));
                     }
                     catch (Exception e) { File.AppendAllText(Path.Combine(dir, "errors.txt"), $"{lang}-{name}: {e}\n"); }
