@@ -68,6 +68,68 @@ public partial class LibraryView : UserControl
         LibToolHost.Content = ToolsView.ToolTabs(this, _tab, _tabTool, id => { _tabTool = id; RefreshSelected(); }, top);
     }
 
+    /// <summary>28.11 layout: the "···" menu next to PLAY — the free tools of the "menu" group.</summary>
+    private void MoreButton_Click(object sender, RoutedEventArgs e)
+    {
+        var menu = new ContextMenu { PlacementTarget = MoreButton, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+        foreach (var t in Services.Build.BuildTools.Group("menu"))
+        {
+            var tool = t;
+            var item = new MenuItem { Header = t.Icon + "  " + t.Title + "  —  " + MenuHint(t.Id) };
+            item.Click += (_, _) =>
+            {
+                if (tool.Id == "shortcut") { MakeShortcut(); return; }
+                ShowToolWindow(tool);
+            };
+            menu.Items.Add(item);
+        }
+        menu.IsOpen = true;
+    }
+
+    private static string MenuHint(string id) => id switch
+    {
+        "shortcut" => Loc.Lang == "en" ? "to the desktop" : "на рабочий стол",
+        "after" => Services.Build.BuildData.Current.AfterGame switch
+        {
+            "close" => Loc.Lang == "en" ? "close the launcher" : "закрыть лаунчер",
+            "sleep" => Loc.Lang == "en" ? "sleep" : "спящий режим",
+            "shutdown" => Loc.Lang == "en" ? "shut down the PC" : "выключить ПК",
+            _ => Loc.Lang == "en" ? "nothing" : "ничего",
+        },
+        _ => "",
+    };
+
+    /// <summary>A desktop shortcut for the selected modlist with its picked own profile.</summary>
+    private void MakeShortcut()
+    {
+        if (Services.Build.BuildTools.Selected is not { } info) return;
+        var own = Services.Build.BuildData.Current.ActiveProfile.TryGetValue(info.Id, out var p) && p.Length > 0
+            && System.IO.Directory.Exists(System.IO.Path.Combine(info.InstallDir, "profiles", Services.Build.Profiles.Prefix + p)) ? p : null;
+        try
+        {
+            var lnk = Services.Build.Shortcut.Create(info, own);
+            Views.ScreenToast.Message(Loc.Lang == "en" ? "Shortcut on the desktop" : "Ярлык на рабочем столе", System.IO.Path.GetFileNameWithoutExtension(lnk));
+        }
+        catch (Exception ex) { Views.Dialog.Show(_main, ex.Message, "Funky Launcher"); }
+    }
+
+    /// <summary>A tool's panel in a small window of its own (e.g. "After the game").</summary>
+    private void ShowToolWindow(Services.Build.BuildTool t)
+    {
+        var box = new StackPanel { Margin = new Thickness(24, 20, 24, 20) };
+        box.Children.Add(new TextBlock { Text = t.Title, FontSize = 18, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 6) });
+        box.Children.Add(new TextBlock { Text = t.Text, FontSize = 13, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) });
+        try { box.Children.Add(t.Create()); } catch (Exception ex) { box.Children.Add(new TextBlock { Text = ex.Message, TextWrapping = TextWrapping.Wrap }); }
+        var w = new Window
+        {
+            Title = t.Title, Owner = _main, Width = 680, SizeToContent = SizeToContent.Height, MaxHeight = 760, ResizeMode = ResizeMode.NoResize,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner, Background = (Brush)FindResource("Bg"), Foreground = (Brush)FindResource("Text"),
+            Content = new ScrollViewer { Content = box, VerticalScrollBarVisibility = ScrollBarVisibility.Auto },
+        };
+        w.ShowDialog();
+        RefreshSelected();
+    }
+
     private void RefreshSelected()
     {
         var s = _main.Settings;
@@ -108,6 +170,8 @@ public partial class LibraryView : UserControl
         Mo2Button.Content = Loc.T("home.mo2");
         FolderButton.IsEnabled = Mo2Button.IsEnabled = installed;
         FolderButton.Visibility = Mo2Button.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;
+        MoreButton.Visibility = installed && m.Installer != "gta" && Services.Build.BuildTools.Group("menu").Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        MoreButton.ToolTip = Loc.Lang == "en" ? "More: a desktop shortcut, after the game" : "Ещё: ярлык на рабочий стол, после игры";
         StatusTitle.Text = installed ? Loc.T("home.ready") : Loc.T("home.notready");
         var update = s.NeedsUpdate(m);
         SetupButton.Content = update ? Loc.F("lib.update", m.Version) : Loc.T("lib.setup");
