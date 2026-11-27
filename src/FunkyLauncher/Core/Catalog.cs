@@ -321,7 +321,7 @@ public static class Catalog
             if (m.PcCheck == null && BuiltInPcChecks.TryGetValue(m.Id, out var pc)) m.PcCheck = pc;
             if (m.GameLoaders.Count == 0 && BuiltInLoaders.TryGetValue(m.Id, out var gl)) { m.GameLoaders = gl.Loaders; m.GameCleanup = gl.Cleanup; }
         }
-        Items = c.Modlists;
+        Items = AppConfig.NexusEdition ? c.Modlists.Where(m => m.Installer != "gta" && m.Id != "gta5").ToList() : c.Modlists;
         Software = c.Software.Where(x => x.Name.Length > 0 && x.Url.StartsWith("https://")).ToList();
         foreach (var s in Software)
         {

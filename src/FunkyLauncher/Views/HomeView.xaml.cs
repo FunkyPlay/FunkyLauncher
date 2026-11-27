@@ -108,6 +108,7 @@ public partial class HomeView : UserControl
         SupportText.Text = Loc.T(AppConfig.NexusEdition ? "start.support.text.nexus" : "start.support.text");
         SupportButton.Content = Loc.T("start.support.write");
         ReportButton.Content = Loc.T("start.support.report");
+        SupportButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no support chat
 #if !NEXUS
         HelpButton.Content = Loc.T(_helpOn ? "help.stop" : "help.button");
         HelpButton.Visibility = RemoteHelp.Available ? Visibility.Visible : Visibility.Collapsed;

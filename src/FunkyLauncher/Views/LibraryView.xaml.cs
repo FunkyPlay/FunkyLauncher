@@ -137,7 +137,7 @@ public partial class LibraryView : UserControl
     /// <summary>"Report a flaw" (0.1.15, free): a button next to MO2 and one grey line under the row (design 20.11).</summary>
     private void ShowFlawLine(Modlist m, bool installed)
     {
-        FlawButton.Visibility = FlawLine.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;
+        FlawButton.Visibility = FlawLine.Visibility = installed && !AppConfig.NexusEdition ? Visibility.Visible : Visibility.Collapsed;
         FlawButton.Content = Loc.T("flaw.button");
         FlawLine.Text = Loc.T("flaw.call") + " " + Loc.T("flaw.call.mod");
     }
@@ -368,7 +368,7 @@ public partial class LibraryView : UserControl
 
             // 3) game mode (if the player turned it on for PLAY): close the picked programs before the game
             var gameModeByUs = false;
-            if (s.GameOnPlay && !GameMode.IsActive)
+            if (s.GameOnPlay && !GameMode.IsActive && !AppConfig.NexusEdition) // no game mode in the Nexus version
             {
                 PlayMessage.Text = Loc.T("game.play.on");
                 try { await Task.Run(() => GameMode.Enable(ToolsView.GameOptions(s, byPlay: true))); gameModeByUs = true; }
