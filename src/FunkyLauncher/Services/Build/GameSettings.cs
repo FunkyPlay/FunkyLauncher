@@ -9,7 +9,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №67 (from Funky Pro, free since 27.11) a copy of the game's own settings (ini/json, key binds) apart from the saves.
+/// №67 (free since 27.11) a copy of the game's own settings (ini/json, key binds) apart from the saves.
 /// Made at PLAY when they changed and by a button; kept as zip archives in game-settings\&lt;modlist&gt;, the newest 20.
 /// Only the game's own folders (and files the player added) — never Mod Organizer's profile or the modlist (Legal 27.11). Putting a copy back first
 /// copies the current files. Only small text files are taken (settings, not caches or saves).
@@ -28,10 +28,10 @@ public static class GameSettings
             () => { var r = new StackPanel(); Fill(r); return r; });
     }
 
-    private static string Dir(ProModlist m) => Path.Combine(BuildTools.DataDir, "game-settings", m.Id);
+    private static string Dir(ModlistInfo m) => Path.Combine(BuildTools.DataDir, "game-settings", m.Id);
 
     /// <summary>Folders whose small text files are settings: the game's "My Games" folder or its local app data (not the MO2 profile).</summary>
-    public static List<string> Sources(ProModlist m)
+    public static List<string> Sources(ModlistInfo m)
     {
         var list = new List<string>();
         var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
@@ -44,7 +44,7 @@ public static class GameSettings
     }
 
     /// <summary>The files a copy takes now.</summary>
-    public static List<string> Files(ProModlist m)
+    public static List<string> Files(ModlistInfo m)
     {
         var files = new List<string>();
         foreach (var s in Sources(m))
@@ -67,7 +67,7 @@ public static class GameSettings
             string.Join("|", files.Select(f => { var i = new FileInfo(f); return $"{f}:{i.Length}:{i.LastWriteTimeUtc.Ticks}"; })))));
 
     /// <summary>Makes a copy; null = nothing to copy or (onlyChanged) nothing changed.</summary>
-    public static string? Copy(ProModlist m, bool onlyChanged)
+    public static string? Copy(ModlistInfo m, bool onlyChanged)
     {
         var files = Files(m);
         if (files.Count == 0) return null;
@@ -99,7 +99,7 @@ public static class GameSettings
     }
 
     /// <summary>Puts a copy back: the current files are copied first.</summary>
-    public static int Restore(ProModlist m, string zip)
+    public static int Restore(ModlistInfo m, string zip)
     {
         if (Ui.GameRunning(m)) throw new InvalidOperationException(Ui.T("Сначала закрой игру.", "Close the game first."));
         Copy(m, onlyChanged: false);
