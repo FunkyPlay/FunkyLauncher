@@ -63,6 +63,7 @@ public static class BuildTools
         Shortcut.Start();
         Sync.Start();
         Heroes.Start(); // 28.11: "My saves"
+        CloudSaves.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create, string group = "build")
@@ -145,6 +146,14 @@ public sealed class BuildData
     public string SyncFolder { get; set; } = "";
     public string SyncHash { get; set; } = "";
     public DateTime? SyncApplied { get; set; }
+
+    // cloud save copy (28.11): on, the cloud folder, archives kept per modlist, the last copy
+    public bool CloudOn { get; set; }
+    public string CloudFolder { get; set; } = "";
+    public int CloudKeep { get; set; } = 10;
+    public DateTime? CloudLast { get; set; }
+    public string CloudLastFile { get; set; } = "";
+    public string CloudError { get; set; } = "";
 
     public static void Load()
     {
