@@ -291,9 +291,12 @@ public partial class MainWindow : Window
     private static string? OpenId(string[] args)
     {
         var i = Array.IndexOf(args, "--open");
-        if (i < 0) i = Array.IndexOf(args, "--play"); // an older shortcut: just opens the modlist
+        if (i < 0) i = Array.IndexOf(args, "--play"); // a shortcut "straight into the game" (Tools → Modlist)
         if (i < 0 || i + 1 >= args.Length) return null;
-        return args[i + 1].Trim();
+        var id = args[i + 1].Trim();
+        if (!args.Contains("--play") || AppConfig.NexusEdition) return id; // the Nexus version: a shortcut only opens the modlist
+        var p = Array.IndexOf(args, "--profile");
+        return "play:" + id + (p >= 0 && p + 1 < args.Length ? "|" + args[p + 1].Trim() : "");
     }
 
     /// <summary>A second start while the launcher runs: leave the modlist id for the running window.</summary>
@@ -340,10 +343,26 @@ public partial class MainWindow : Window
 
     private void OpenModlist(string id)
     {
+        // "--play <id> [--profile <own profile>]": PLAY like the button (same checks and backup)
+        if (id.StartsWith("play:"))
+        {
+            var parts = id[5..].Split('|', 2);
+            if (Catalog.Find(parts[0]) is not { } pm) return;
+            if (Settings.IsInstalled(pm) && pm.Installer != "gta") { PlayNow(pm, parts.Length > 1 ? parts[1] : null); return; }
+            id = parts[0];
+        }
         if (Catalog.Find(id) is not { } m) return;
         Select(m);
         if (Settings.IsInstalled(m)) return; // installed: the library with PLAY is the right page
         ShowSetup();
+    }
+
+    /// <summary>PLAY of an installed modlist from outside the library (a shortcut, the tray).</summary>
+    public void PlayNow(Modlist m, string? profile = null)
+    {
+        if (_library.Playing) { Views.ScreenToast.Message("Funky Launcher", Loc.Lang == "en" ? "The game is already running." : "Игра уже запущена."); return; }
+        Select(m);
+        _library.Play(profile);
     }
 
     /// <summary>Selects a modlist in the library.</summary>

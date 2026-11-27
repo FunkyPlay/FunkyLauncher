@@ -52,6 +52,7 @@ public static class BuildTools
         Graphics.Start();
         MoveFile.Start();
         GameSettings.Start();
+        Shortcut.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create)

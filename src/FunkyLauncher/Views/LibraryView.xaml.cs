@@ -274,14 +274,26 @@ public partial class LibraryView : UserControl
         return card;
     }
 
-    public void Play() => MainButton_Click(this, new RoutedEventArgs());
+    /// <summary>PLAY from outside the page (a desktop shortcut, the tray); profile = an own profile folder the shortcut asked for.</summary>
+    public void Play(string? profile = null)
+    {
+        _askedProfile = profile;
+        MainButton_Click(this, new RoutedEventArgs());
+    }
+
+    private string? _askedProfile;
+
+    /// <summary>The game started from this page is still running.</summary>
+    public bool Playing => _watching;
 
 
     private async void MainButton_Click(object sender, RoutedEventArgs e)
     {
         var m = _main.Selected;
         var s = _main.Settings;
-        var profile = Services.Build.Profiles.PlayProfile(s, m); // the player's own profile (Tools → Modlist)
+        var asked = Services.Build.Shortcut.Checked(s, m, _askedProfile); // a shortcut "straight into the game" with its own profile
+        _askedProfile = null;
+        var profile = asked ?? Services.Build.Profiles.PlayProfile(s, m); // the player's own profile (Tools → Modlist)
         // 0.1.23: GTA V has no MO2 — its own page installs, plays and restores
         if (m.Installer == "gta") { Views.GtaWindow.Show(_main, s, m); Refresh(); return; }
         if (!s.IsInstalled(m)) { _main.ShowSetup(); return; }
