@@ -1027,7 +1027,7 @@ public partial class SetupView : UserControl
                 {
                     FillDone();
                     DoneTelegramText.Text = Loc.T("inst.done.telegram");
-                    DoneTelegram.Visibility = Loc.Lang == "en" ? Visibility.Collapsed : Visibility.Visible; // Russian channel: RU only
+                    DoneTelegram.Visibility = Loc.Lang == "en" || AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Russian channel: RU only; none in the Nexus version
                     try { await AfterInstallAsync(); }
                     catch (Exception ex) { ProgressText.Text += "\n" + ex.Message; }
                     if (firstInstall) SubscribeWindow.ShowOnce(_main); // once ever, after the first modlist install (not after an update)
