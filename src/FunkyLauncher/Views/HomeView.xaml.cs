@@ -109,6 +109,7 @@ public partial class HomeView : UserControl
         SupportButton.Content = Loc.T("start.support.write");
         ReportButton.Content = Loc.T("start.support.report");
         SupportButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no support chat
+        WhatsNewCard.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: its changes are on the Nexus page
 #if !NEXUS
         HelpButton.Content = Loc.T(_helpOn ? "help.stop" : "help.button");
         HelpButton.Visibility = RemoteHelp.Available ? Visibility.Visible : Visibility.Collapsed;
@@ -204,6 +205,7 @@ public partial class HomeView : UserControl
         var own = ThemeColors.IsDefault;
         string Hex(Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
         Tiles.Children.Add(Tile("🎮", "tile.mods", Hex(ThemeColors.Pink), () => _main.ShowLibrary()));
+        if (!AppConfig.NexusEdition) // Nexus version: no Software page
         Tiles.Children.Add(Tile("🧰", "tile.soft", Hex(ThemeColors.Cyan), () => _main.ShowSoft()));
         if (!AppConfig.NexusEdition) Tiles.Children.Add(Tile("▶", "tile.video", own ? "#B9A2F2" : Hex(ThemeColors.Mix(ThemeColors.Pink, ThemeColors.Cyan, 0.5)), () => PlayService.OpenUrl(Catalog.YouTube)));
     }

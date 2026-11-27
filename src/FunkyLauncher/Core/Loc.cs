@@ -282,6 +282,7 @@ public static class Loc
 
         ["lib.title"] = ("Библиотека", "Library"),
         ["lib.subtitle"] = ("Сборки by Funky. Новые появляются здесь сами — лаунчер обновлять не нужно.", "Modlists by Funky. New ones appear here automatically — no need to update the launcher."),
+        ["lib.subtitle.nexus"] = ("Сборки by Funky. Новые версии сборок выходят вместе с новым файлом лаунчера на Nexus Mods.", "Modlists by Funky. New modlist versions come with a new launcher file on Nexus Mods."),
         ["lib.more"] = ("Подробнее ▾", "More ▾"),
         ["lib.less"] = ("Свернуть ▴", "Less ▴"),
         ["lib.requirements"] = ("Требования", "Requirements"),

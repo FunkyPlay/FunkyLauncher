@@ -24,7 +24,7 @@ public partial class LibraryView : UserControl
     public void Refresh()
     {
         PageTitle.Text = Loc.T("lib.title");
-        Subtitle.Text = Loc.T("lib.subtitle");
+        Subtitle.Text = Loc.T(AppConfig.NexusEdition ? "lib.subtitle.nexus" : "lib.subtitle");
         Cards.Children.Clear();
         foreach (var m in Catalog.Items) Cards.Children.Add(Card(m));
         RefreshSelected();
