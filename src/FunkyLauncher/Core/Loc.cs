@@ -12,7 +12,7 @@ public static class Loc
 
     public static void Set(string lang)
     {
-        Lang = lang == "en" ? "en" : "ru";
+        Lang = lang == "en" || AppConfig.NexusEdition ? "en" : "ru"; // Funky 27.11: the Nexus version is English only
         Changed?.Invoke();
     }
 

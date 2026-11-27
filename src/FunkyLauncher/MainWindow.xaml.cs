@@ -39,6 +39,7 @@ public partial class MainWindow : Window
         _settingsView = new SettingsView(this);
 
         (Loc.Lang == "en" ? LangEn : LangRu).IsChecked = true;
+        if (AppConfig.NexusEdition) LangSwitch.Visibility = Visibility.Collapsed; // English only, no RU/EN switch
         Loc.Changed += ApplyTexts;
         ApplyTexts();
         Page.Content = _home;
