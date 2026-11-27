@@ -220,7 +220,8 @@ public static class Addons
     public static AddonFile? Adult(string modlistId) => Load(modlistId, "adult");
 
     /// <summary>The Russian pack (mod translations on top of the English base), or null if the modlist has none.</summary>
-    public static AddonFile? Russian(string modlistId) => Load(modlistId, "ru");
+    // the Nexus version is for the English-speaking audience: no Russian pack and no voice-over packs (Legal 27.11)
+    public static AddonFile? Russian(string modlistId) => AppConfig.NexusEdition ? null : Load(modlistId, "ru");
 
     /// <summary>The base of a modlist installed from a plain Nexus list (Starfield) instead of a .wabbajack file.</summary>
     public static AddonFile? Base(string modlistId) => Load(modlistId, "main");
@@ -234,7 +235,8 @@ public static class Addons
     public static readonly string[] ExtraKinds = { "hd", "upscaling", "voice", "heavy", "high" };
 
     public static IEnumerable<(string Kind, AddonFile Pack)> Extras(string modlistId) =>
-        ExtraKinds.Select(k => (k, Load(modlistId, k))).Where(x => x.Item2 != null).Select(x => (x.k, x.Item2!));
+        ExtraKinds.Where(k => !(AppConfig.NexusEdition && k == "voice"))
+            .Select(k => (k, Load(modlistId, k))).Where(x => x.Item2 != null).Select(x => (x.k, x.Item2!));
 
     /// <summary>The pack of a kind ("ru", "adult", "hd", …) — for mods that come "onlyWith" another pack.</summary>
     public static AddonFile? OfKind(string modlistId, string kind) => Load(modlistId, kind);

@@ -240,6 +240,8 @@ public partial class MainWindow : Window
         SiteSideButton.Content = "🌐 funkylauncher.com";
         SiteSideButton.ToolTip = Loc.T("site.tip");
         SiteSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no link to our site
+        // Nexus version (Legal 27.11, Nexus rule on programs that go online): no Software page (winget), no built-in browser
+        NavSoft.Visibility = BrowserButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
         var ok = WabbajackService.IsNexusLoggedIn;
         NexusStatus.Text = "● " + Loc.T(ok ? "check.nexus.ok" : "check.nexus.no");
         NexusStatus.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, ok ? "Cyan" : "Pink"); // 0.1.22: follows a theme switched later
@@ -373,7 +375,7 @@ public partial class MainWindow : Window
     {
         if (_hwnd == IntPtr.Zero) return true;
         foreach (var id in new[] { ScreenAreaId, ScreenFullId, ScreenRecId }) UnregisterHotKey(_hwnd, id);
-        if (!Settings.ScreenHotkeys) return true;
+        if (!Settings.ScreenHotkeys || AppConfig.NexusEdition) return true; // no Funky Screen in the Nexus version
         const uint mods = 0x2 | 0x4 | 0x4000; // CONTROL | SHIFT | NOREPEAT
         var ok = RegisterHotKey(_hwnd, ScreenAreaId, mods, 0x53);
         ok &= RegisterHotKey(_hwnd, ScreenFullId, mods, 0x46);
