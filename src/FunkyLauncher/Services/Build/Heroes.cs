@@ -54,8 +54,8 @@ public static class Heroes
             if (bad.Count == 0) return;
             BuildTools.Log("broken saves: " + string.Join(", ", bad.Select(b => b.Name)));
             BuildTools.Notify(Ui.T("Есть повреждённое сохранение", "A damaged save found"),
-                Ui.T($"«{bad[0].Name}»: {bad[0].Broken}. Не загружай его — верни из бэкапа: Инструменты → Мои сохранения → «Бэкапы» → «Вернуть одно».",
-                     $"\"{bad[0].Name}\": {bad[0].Broken}. Don't load it — put it back from a backup: Tools → My saves → \"Backups\" → \"Put back one\"."));
+                Ui.T($"«{bad[0].Name}»: {bad[0].Broken}. Не загружай его — верни из бэкапа: Библиотека → сборка → «Сохранения» → «Бэкапы» → «Вернуть одно».",
+                     $"\"{bad[0].Name}\": {bad[0].Broken}. Don't load it — put it back from a backup: Library → the modlist → \"Saves\" → \"Backups\" → \"Put back one\"."));
         }
         catch (Exception ex) { BuildTools.Log("broken check: " + ex.Message); }
     }

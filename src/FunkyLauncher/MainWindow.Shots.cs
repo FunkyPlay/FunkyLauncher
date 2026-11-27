@@ -97,9 +97,11 @@ public partial class MainWindow
                     ("12-tools-pc", () => { NavTools.IsChecked = true; _tools.ShowPc(); _tools.RunPcCheck(); }, 1100),
                 }.ToList();
                 foreach (var t in Services.Build.BuildTools.List) // 27.11: the free "Modlist" tools; 28.11: "My saves", Settings
-                    if (t.Group == "saves") pages.Add(("13s-saves-" + t.Id, () => { NavTools.IsChecked = true; _tools.ShowSaves(t.Id); }, 1100));
+                    if (t.Group == "saves") pages.Add(("13s-saves-" + t.Id, () => { NavLibrary.IsChecked = true; _library.ShowTab("saves", t.Id); }, 1100));
                     else if (t.Group == "build") pages.Add(("13-build-" + t.Id, () => { NavTools.IsChecked = true; _tools.ShowBuild(t.Id); }, 1100));
                     else if (t.Group == "settings") pages.Add(("08c-settings-" + t.Id, () => { NavSettings.IsChecked = true; _settingsView.ShowTool(t.Id); }, 1000));
+                pages.Add(("03b-library-mods", () => { NavLibrary.IsChecked = true; _library.ShowTab("build"); }, 1000)); // 28.11: the modlist page's tabs
+                pages.Add(("03-library", () => { NavLibrary.IsChecked = true; _library.ShowTab("overview"); }, 800)); // back to Overview for the pages after
                 foreach (var (name, show, height) in pages)
                 {
                     try

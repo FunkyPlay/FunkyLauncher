@@ -30,11 +30,50 @@ public partial class LibraryView : UserControl
         RefreshSelected();
     }
 
+    // 28.11 layout: the modlist page's tab ("overview" / "build" = Mods / "saves") and the tool picked in it
+    private string _tab = "overview";
+    private string? _tabTool;
+
+    /// <summary>Opens a tab of the modlist page (id = a tool in it, null = the first).</summary>
+    public void ShowTab(string tab, string? id = null) { _tab = tab; _tabTool = id; RefreshSelected(); }
+
+    private void RefreshTabs(bool installed, Modlist m)
+    {
+        var on = installed && m.Installer != "gta" && !AppConfig.NexusEdition;
+        if (!on) _tab = "overview";
+        LibTabs.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+        LibTabs.Children.Clear();
+        if (on)
+            foreach (var (id, ru, en) in new[] { ("overview", "Обзор", "Overview"), ("build", "Моды", "Mods"), ("saves", "Сохранения", "Saves") })
+            {
+                if (id != "overview" && Services.Build.BuildTools.Group(id).Count == 0) continue;
+                var b = new Button { Content = Loc.Lang == "en" ? en : ru, Height = 34, Padding = new Thickness(16, 0, 16, 0), Margin = new Thickness(0, 0, 8, 0), FontSize = 13.5,
+                    Style = (Style)FindResource(_tab == id ? "PrimaryButton" : "SecondaryButton") };
+                var tab = id;
+                b.Click += (_, _) => ShowTab(tab);
+                LibTabs.Children.Add(b);
+            }
+        var overview = _tab == "overview";
+        OverviewGrid.Visibility = overview ? Visibility.Visible : Visibility.Collapsed;
+        LibToolScroll.Visibility = overview ? Visibility.Collapsed : Visibility.Visible;
+        if (overview) { LibToolHost.Content = null; return; }
+        UIElement? top = null;
+        if (_tab == "saves") // "Back up now" right on top (also Ctrl+Alt+F9 by default)
+        {
+            var key = Services.Build.SaveKeys.Text(Services.Build.SaveKeys.Get("backup"));
+            var now = new Button { Content = (Loc.Lang == "en" ? "Back up now" : "Бэкап сейчас") + (Services.Build.SaveKeys.Get("backup").Length > 0 ? "  ·  " + key : ""), Height = 34, Padding = new Thickness(14, 0, 14, 0), Margin = new Thickness(0, 0, 0, 14), HorizontalAlignment = HorizontalAlignment.Left, Style = (Style)FindResource("SecondaryButton") };
+            now.Click += async (_, _) => await Services.Build.SaveKeys.BackupNowAsync();
+            top = now;
+        }
+        LibToolHost.Content = ToolsView.ToolTabs(this, _tab, _tabTool, id => { _tabTool = id; RefreshSelected(); }, top);
+    }
+
     private void RefreshSelected()
     {
         var s = _main.Settings;
         var m = _main.Selected;
         var installed = m.IsReleased && s.IsInstalled(m);
+        RefreshTabs(installed, m);
         BuildLibraryHost.Children.Clear(); // 27.11: own profiles under PLAY, free
         if (installed && m.Installer != "gta") { BuildLibraryHost.Children.Add(Services.Build.Profiles.LibraryRow()); BuildLibraryHost.Children.Add(Services.Build.Changes.LibraryLine()); }
         var img = Images.Load(m.Banner);

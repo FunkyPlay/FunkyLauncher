@@ -26,7 +26,7 @@ public static class CloudSaves
             () => { var r = new StackPanel(); Fill(r); return r; }, "saves");
         // the copy is on, but its folder is gone (cloud app removed, disk letter changed): say so once at start
         if (FolderMissing && !Environment.GetCommandLineArgs().Any(a => a.Equals("--shots", StringComparison.OrdinalIgnoreCase)))
-            Application.Current?.Dispatcher.BeginInvoke(() => { try { BuildTools.Notify("Funky Launcher", Ui.T($"Папка облака не найдена: {BuildData.Current.CloudFolder}. Копии сохранений в облако не идут — выбери папку: Инструменты → Мои сохранения → «Облако».", $"The cloud folder isn't found: {BuildData.Current.CloudFolder}. Save copies don't go to the cloud — pick a folder: Tools → My saves → \"Cloud\".")); } catch { } });
+            Application.Current?.Dispatcher.BeginInvoke(() => { try { BuildTools.Notify("Funky Launcher", Ui.T($"Папка облака не найдена: {BuildData.Current.CloudFolder}. Копии сохранений в облако не идут — выбери папку: Библиотека → сборка → «Сохранения» → «Облако».", $"The cloud folder isn't found: {BuildData.Current.CloudFolder}. Save copies don't go to the cloud — pick a folder: Library → the modlist → \"Saves\" → \"Cloud\".")); } catch { } });
     }
 
     public static bool FolderMissing => BuildData.Current.CloudOn && BuildData.Current.CloudFolder.Length > 0 && !Directory.Exists(BuildData.Current.CloudFolder);

@@ -18,8 +18,15 @@
             <StackPanel x:Name="Cards" Orientation="Horizontal"/>
         </ScrollViewer>
 
-        <!-- Selected modlist -->
-        <Grid Grid.Row="2">
+        <!-- Selected modlist. 28.11 layout (Design, Funky): tabs Overview / Mods / Saves for an installed modlist -->
+        <DockPanel Grid.Row="2">
+        <WrapPanel x:Name="LibTabs" DockPanel.Dock="Top" Margin="0,0,0,12" Visibility="Collapsed"/>
+        <ScrollViewer x:Name="LibToolScroll" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+            <Border Style="{StaticResource CardBorder}" Padding="22,18">
+                <ContentControl x:Name="LibToolHost"/>
+            </Border>
+        </ScrollViewer>
+        <Grid x:Name="OverviewGrid">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="2*"/>
                 <ColumnDefinition Width="22"/>
@@ -104,5 +111,6 @@
                 </DockPanel>
             </Border>
         </Grid>
+        </DockPanel>
     </Grid>
 </UserControl>

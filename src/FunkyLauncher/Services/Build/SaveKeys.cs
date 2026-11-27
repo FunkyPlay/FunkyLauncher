@@ -60,7 +60,7 @@ public static class SaveKeys
     }
 
     /// <summary>A manual backup (never pruned) of the running game's modlist, or of the selected one.</summary>
-    private static async Task BackupNowAsync()
+    public static async Task BackupNowAsync()
     {
         var m = BuildTools.Playing ?? BuildTools.Selected;
         if (m == null || Catalog.Find(m.Id) is not { } ml) { BuildTools.Notify("Funky Launcher", Ui.T("Выбери установленную сборку в Библиотеке.", "Pick an installed modlist in Library.")); return; }
