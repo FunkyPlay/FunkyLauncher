@@ -37,7 +37,7 @@ public partial class LibraryView : UserControl
         var installed = m.IsReleased && s.IsInstalled(m);
         if (installed) ProPanels.Fill(ProLibraryHost, ProPlace.Library); else ProLibraryHost.Children.Clear();
         BuildLibraryHost.Children.Clear(); // 27.11: own profiles under PLAY, free
-        if (installed && m.Installer != "gta") BuildLibraryHost.Children.Add(Services.Build.Profiles.LibraryRow());
+        if (installed && m.Installer != "gta") { BuildLibraryHost.Children.Add(Services.Build.Profiles.LibraryRow()); BuildLibraryHost.Children.Add(Services.Build.Changes.LibraryLine()); }
         var img = Images.Load(m.Banner);
         Banner.Background = img != null
             ? new ImageBrush(img) { Stretch = Stretch.UniformToFill, AlignmentY = AlignmentY.Center }

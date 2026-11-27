@@ -48,6 +48,7 @@ public static class BuildTools
         Profiles.Start();
         OwnMods.Start(); // after Profiles: own mods go into the rebuilt profiles
         Mover.Start();
+        Changes.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create)
@@ -93,6 +94,9 @@ public sealed class BuildData
 
     // own mods on top of the modlist: modlist id → mods (files in DataDir\ownmods\<id>)
     public Dictionary<string, List<global::FunkyLauncher.Services.Build.OwnMods.Entry>> OwnMods { get; set; } = new();
+
+    // what changed in the modlist: modlist id → one entry per update
+    public Dictionary<string, List<ChangeEntry>> Changes { get; set; } = new();
 
     public static void Load()
     {
