@@ -61,6 +61,22 @@ for f in files:
                 x = re.sub(r"\n- Modlist version: Russian or English[^\n]*", "", x)
                 x = re.sub(r" ?Версия сборки — русская или английская\.", "", x)
                 x = re.sub(r"\n- Версия сборки: русская или английская[^\n]*", "", x)
+                # Legal 27.11 (check 5): no Russian voice-overs, no playground.ru links, no Russian-translation counts
+                x = x.replace("400+ in the base (more with the Russian translations)", "400+")
+                x = x.replace("400+ в основе (с русскими переводами ещё больше)", "400+")
+                x = x.replace(", Russian voice-over: ~10 GB", "").replace(", русская озвучка — ~10 ГБ", "")
+                x = x.replace(" (the Russian version); the English version has not been launched yet",
+                              " (with the Russian add-on); the English-only setup has not been launched yet")
+                x = x.replace(" (русская версия); английская версия в игре ещё не запускалась",
+                              " (с русским дополнением); вариант только с английским в игре ещё не запускался")
+                # a whole "Russian voice-over" section: its heading and its paragraph
+                x = re.sub(r"(^|\n)(Russian voice-over|Русская озвучка)\n[^\n]+", "", x)
+                drop = (r"The DreamVoice Russian voice-over", r"Русская озвучка Phantom Liberty DreamVoice",
+                        r"- Версия сборки: «Русская» или «Английская»", r"- Russian voice-over for the whole game",
+                        r"- Русская нейроозвучка всей игры", r"Russian voice-over for the game — install it separately",
+                        r"Русская озвучка игры")
+                x = "\n".join(l for l in x.split("\n") if not l.startswith(drop))
+                x = re.sub(r"\n{3,}", "\n\n", x).strip("\n") if "\n" in x else x
             return x
         o = clean(o)
         open(d, "wb").write((b"\xef\xbb\xbf" if bom else b"") + (json.dumps(o, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
