@@ -16,6 +16,8 @@ os.makedirs(out, exist_ok=True)
 files = subprocess.run(["git", "-C", src, "ls-files"], capture_output=True, text=True, check=True).stdout.splitlines()
 skip = (".github/", "tools/nexus-edition.py", "tools/nexus/", "src/FunkySetup/")  # FunkySetup: the small installer of the regular version
 drop = {"src/FunkyLauncher/Services/RemoteHelp.cs"}
+# voice-overs that are not on Nexus Mods (Legal 27.11): their lists are not part of the Nexus version
+def dropped(f): return f in drop or (f.startswith("addons/") and f.endswith("-voice.json"))
 
 def strip_cs(text):
     res, mode = [], None  # None | "cut" (inside #if !NEXUS) | "keep-else" | "nexus" | "drop-else"
@@ -31,7 +33,7 @@ def strip_cs(text):
     return "".join(res)
 
 for f in files:
-    if f.startswith(skip) or f in drop: continue
+    if f.startswith(skip) or dropped(f): continue
     s, d = os.path.join(src, f), os.path.join(out, f)
     os.makedirs(os.path.dirname(d), exist_ok=True)
     if f.endswith(".cs"):
@@ -49,6 +51,7 @@ for f in files:
     elif f.endswith(".json") and os.path.basename(f).startswith("catalog"):
         raw = open(s, "rb").read(); bom = raw.startswith(b"\xef\xbb\xbf")
         o = json.loads(raw.decode("utf-8-sig")); o.pop("remoteHelp", None)
+        for m in (o.get("modlists", []) if isinstance(o, dict) else []): m.pop("voiceLink", None)
         open(d, "wb").write((b"\xef\xbb\xbf" if bom else b"") + (json.dumps(o, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     else:
         shutil.copy2(s, d)
@@ -63,12 +66,12 @@ for name in ("README.md", "PRIVACY.md"):
     v = os.path.join(src, "tools", "nexus", name)
     if os.path.exists(v): shutil.copy2(v, os.path.join(out, name))
 
-left = [f for f in files if f not in drop and not f.startswith(skip)]
+left = [f for f in files if not dropped(f) and not f.startswith(skip)]
 bad = []
 for root, _, fs in os.walk(out):
     for n in fs:
         if n.endswith((".cs", ".xaml", ".md", ".json", ".txt")):
             t = open(os.path.join(root, n), encoding="utf-8-sig", errors="replace").read()
-            if re.search(r"RustDesk|Funky Pro|funky help", t, re.I): bad.append(os.path.relpath(os.path.join(root, n), out))
+            if re.search(r"RustDesk|Funky Pro|funky help|boosty|voiceLink", t, re.I): bad.append(os.path.relpath(os.path.join(root, n), out))
 print(f"{len(left)} files written to {out}")
 if bad: print("still mentions remote help or Pro:", *bad, sep="\n  ")
