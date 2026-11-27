@@ -65,7 +65,9 @@ public partial class LibraryView : UserControl
             now.Click += async (_, _) => await Services.Build.SaveKeys.BackupNowAsync();
             top = now;
         }
-        LibToolHost.Content = ToolsView.ToolTabs(this, _tab, _tabTool, id => { _tabTool = id; RefreshSelected(); }, top);
+        var content = ToolsView.ToolTabs(this, _tab, _tabTool, id => { _tabTool = id; RefreshSelected(); }, top);
+        if (_tab == "saves" && content is Panel p) p.Children.Add(Services.Build.PlayTime.WeekBlock()); // 28.11: the "Play time" block under Saves
+        LibToolHost.Content = content;
     }
 
     /// <summary>28.11 layout: the "···" menu next to PLAY — the free tools of the "menu" group.</summary>
@@ -137,7 +139,7 @@ public partial class LibraryView : UserControl
         var installed = m.IsReleased && s.IsInstalled(m);
         RefreshTabs(installed, m);
         BuildLibraryHost.Children.Clear(); // 27.11: own profiles under PLAY, free
-        if (installed && m.Installer != "gta") { BuildLibraryHost.Children.Add(Services.Build.Profiles.LibraryRow()); BuildLibraryHost.Children.Add(Services.Build.Changes.LibraryLine()); }
+        if (installed && m.Installer != "gta") { BuildLibraryHost.Children.Add(Services.Build.Profiles.LibraryRow()); BuildLibraryHost.Children.Add(Services.Build.Changes.LibraryLine()); BuildLibraryHost.Children.Add(Services.Build.PlayTime.LibraryLine()); }
         var img = Images.Load(m.Banner);
         Banner.Background = img != null
             ? new ImageBrush(img) { Stretch = Stretch.UniformToFill, AlignmentY = AlignmentY.Center }

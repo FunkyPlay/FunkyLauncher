@@ -69,6 +69,7 @@ public static class BuildTools
         ShareSave.Start();
         SaveKeys.Start();
         AfterGame.Start();
+        PlayTime.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create, string group = "build")
@@ -174,6 +175,9 @@ public sealed class BuildData
     public string AfterGame { get; set; } = "none";
     public bool AfterBackup { get; set; } = true;
     public bool AfterOnce { get; set; }
+
+    // play time (28.11): modlist id → sessions started with PLAY
+    public Dictionary<string, PlayStats> Play { get; set; } = new();
 
     public static void Load()
     {
