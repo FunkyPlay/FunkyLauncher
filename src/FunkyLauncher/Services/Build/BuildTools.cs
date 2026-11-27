@@ -66,6 +66,7 @@ public static class BuildTools
         CloudSaves.Start();
         PlayBackup.Start();
         Pinned.Start();
+        ShareSave.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create, string group = "build")
