@@ -1,0 +1,70 @@
+# Makes the open source of the Nexus Mods version from this tree (Nexus rules 27.11):
+#   python tools/nexus-edition.py <out folder>
+# - drops Funky Help (remote help) and its texts: Services/RemoteHelp.cs, "#if !NEXUS" blocks, NEXUS-CUT blocks in XAML,
+#   "remoteHelp" in the catalogs;
+# - keeps "#if NEXUS" parts, so the result builds the Nexus version by default (NexusEdition=true in the project);
+# - README and PRIVACY: the Nexus variants from tools/nexus/ (no links to our site, channels or the regular version);
+# - no GitHub Actions (the Nexus version is built from the main branch).
+import json, os, re, shutil, subprocess, sys
+
+src = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+out = os.path.abspath(sys.argv[1])
+if os.path.exists(out) and os.listdir(out):
+    sys.exit("the out folder must be empty")
+os.makedirs(out, exist_ok=True)
+
+files = subprocess.run(["git", "-C", src, "ls-files"], capture_output=True, text=True, check=True).stdout.splitlines()
+skip = (".github/", "tools/nexus-edition.py", "tools/nexus/")
+drop = {"src/FunkyLauncher/Services/RemoteHelp.cs"}
+
+def strip_cs(text):
+    res, mode = [], None  # None | "cut" (inside #if !NEXUS) | "keep-else" | "nexus" | "drop-else"
+    for line in text.splitlines(keepends=True):
+        t = line.strip()
+        if t == "#if !NEXUS": mode = "cut"; continue
+        if t == "#if NEXUS": mode = "nexus"; continue
+        if t == "#else" and mode in ("cut", "nexus"): mode = "keep-else" if mode == "cut" else "drop-else"; continue
+        if t == "#endif" and mode: mode = None; continue
+        if mode in ("cut", "drop-else"): continue
+        res.append(line)
+    if mode: raise SystemExit("unclosed #if")
+    return "".join(res)
+
+for f in files:
+    if f.startswith(skip) or f in drop: continue
+    s, d = os.path.join(src, f), os.path.join(out, f)
+    os.makedirs(os.path.dirname(d), exist_ok=True)
+    if f.endswith(".cs"):
+        raw = open(s, "rb").read(); bom = raw.startswith(b"\xef\xbb\xbf")
+        text = strip_cs(raw.decode("utf-8-sig"))
+        open(d, "wb").write((b"\xef\xbb\xbf" if bom else b"") + text.encode("utf-8"))
+    elif f.endswith(".xaml"):
+        raw = open(s, "rb").read(); bom = raw.startswith(b"\xef\xbb\xbf")
+        text = re.sub(r"[ \t]*<!-- NEXUS-CUT-START.*?NEXUS-CUT-END -->\r?\n", "", raw.decode("utf-8-sig"), flags=re.S)
+        open(d, "wb").write((b"\xef\xbb\xbf" if bom else b"") + text.encode("utf-8"))
+    elif f.endswith(".json") and os.path.basename(f).startswith("catalog"):
+        raw = open(s, "rb").read(); bom = raw.startswith(b"\xef\xbb\xbf")
+        o = json.loads(raw.decode("utf-8-sig")); o.pop("remoteHelp", None)
+        open(d, "wb").write((b"\xef\xbb\xbf" if bom else b"") + (json.dumps(o, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    else:
+        shutil.copy2(s, d)
+
+# the project builds the Nexus version by default
+proj = os.path.join(out, "src", "FunkyLauncher", "FunkyLauncher.csproj")
+raw = open(proj, "rb").read(); bom = raw.startswith(b"\xef\xbb\xbf"); p = raw.decode("utf-8-sig")
+p = p.replace("<PropertyGroup>", "<PropertyGroup>\n    <NexusEdition Condition=\"'$(NexusEdition)' == ''\">true</NexusEdition>", 1)
+open(proj, "wb").write((b"\xef\xbb\xbf" if bom else b"") + p.encode("utf-8"))
+
+for name in ("README.md", "PRIVACY.md"):
+    v = os.path.join(src, "tools", "nexus", name)
+    if os.path.exists(v): shutil.copy2(v, os.path.join(out, name))
+
+left = [f for f in files if f not in drop and not f.startswith(skip)]
+bad = []
+for root, _, fs in os.walk(out):
+    for n in fs:
+        if n.endswith((".cs", ".xaml", ".md", ".json", ".txt")):
+            t = open(os.path.join(root, n), encoding="utf-8-sig", errors="replace").read()
+            if re.search(r"RustDesk|Funky Pro|funky help", t, re.I): bad.append(os.path.relpath(os.path.join(root, n), out))
+print(f"{len(left)} files written to {out}")
+if bad: print("still mentions remote help or Pro:", *bad, sep="\n  ")
