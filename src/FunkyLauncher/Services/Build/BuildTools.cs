@@ -53,6 +53,7 @@ public static class BuildTools
         MoveFile.Start();
         GameSettings.Start();
         Shortcut.Start();
+        Sync.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create)
@@ -109,6 +110,12 @@ public sealed class BuildData
     public bool SettingsAuto { get; set; } = true;
     public Dictionary<string, List<string>> SettingsExtra { get; set; } = new();
     public Dictionary<string, string> SettingsStamp { get; set; } = new();
+
+    // settings sync between PCs: on, the cloud folder, the last written state, the date of the last file taken or written (UTC)
+    public bool SyncOn { get; set; }
+    public string SyncFolder { get; set; } = "";
+    public string SyncHash { get; set; } = "";
+    public DateTime? SyncApplied { get; set; }
 
     public static void Load()
     {

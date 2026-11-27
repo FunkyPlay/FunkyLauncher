@@ -23,7 +23,7 @@ public static class MoveFile
     {
         "Language", "AutoBackup", "ShootIcons", "ShootWallpaper", "ShootWindows", "ShootTaskbar", "ScreenHotkeys",
         "GameApps", "GameTorrents", "GamePower", "GameOneDrive", "GameRelaunch", "GameOnPlay", "LoadNews", "UpdateCatalog",
-        "ModlistLang", "Addons", "AdultWanted",
+        "ModlistLang", "Addons", "AdultWanted", "ThemeAccent", "ThemeBase", "TrayPlay",
     };
 
     public static void Start()
@@ -33,7 +33,7 @@ public static class MoveFile
             () => { var r = new StackPanel(); Fill(r); return r; });
     }
 
-    private static JsonObject PortableSettings()
+    internal static JsonObject PortableSettings()
     {
         var o = new JsonObject();
         foreach (var name in Portable)
@@ -42,7 +42,7 @@ public static class MoveFile
         return o;
     }
 
-    private static void ApplySettings(JsonObject o)
+    internal static void ApplySettings(JsonObject o)
     {
         foreach (var name in Portable)
             if (typeof(Settings).GetProperty(name) is { CanWrite: true } p && o[name] is { } v)
@@ -51,7 +51,7 @@ public static class MoveFile
     }
 
     /// <summary>The modlist tools' choices that mean the same on another PC (own profiles, presets, space check).</summary>
-    private static JsonObject PortableTools()
+    internal static JsonObject PortableTools()
     {
         var d = BuildData.Current;
         return new JsonObject
@@ -62,7 +62,7 @@ public static class MoveFile
         };
     }
 
-    private static void ApplyTools(JsonObject o)
+    internal static void ApplyTools(JsonObject o)
     {
         var d = BuildData.Current;
         // profiles: the other PC's ones are added, a profile with the same name here stays as it is
@@ -139,7 +139,7 @@ public static class MoveFile
     public static async Task<string> ImportAsync(string file)
     {
         var (man, _) = Peek(file);
-        if (man["settings"] is JsonObject so) ApplySettings(so);
+        if (man["settings"] is JsonObject so) { ApplySettings(so); Looks.Apply(BuildTools.Settings); }
         if (man["tools"] is JsonObject to) ApplyTools(to);
         int added = 0, kept = 0;
         await Task.Run(() =>
