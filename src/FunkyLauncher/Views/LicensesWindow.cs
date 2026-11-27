@@ -30,7 +30,7 @@ public sealed class LicensesWindow : Window
         return r.ReadToEnd();
     }
 
-    public static string SourceUrl => $"{AppConfig.GitHubUrl}/tree/v{AppConfig.Version.Split('+')[0]}";
+    public static string SourceUrl => AppConfig.NexusEdition ? $"{AppConfig.GitHubUrl}/tree/{AppConfig.SourceBranch}" : $"{AppConfig.GitHubUrl}/tree/v{AppConfig.Version.Split('+')[0]}";
 
     /// <summary>Writes the texts to DataDir\licenses and returns the folder.</summary>
     public static string Extract()

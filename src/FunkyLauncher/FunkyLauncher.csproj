@@ -18,6 +18,11 @@
     <Copyright>Copyright (C) 2026 Funky. GPL-3.0-or-later.</Copyright>
   </PropertyGroup>
 
+  <!-- The Nexus Mods version (Nexus rules 27.11): dotnet publish -p:NexusEdition=true (same exe name: game mode keeps "FunkyLauncher" running) -->
+  <PropertyGroup Condition="'$(NexusEdition)' == 'true'">
+    <DefineConstants>$(DefineConstants);NEXUS</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup>
     <Resource Include="Assets\banner.jpg" />
     <Resource Include="Assets\banner-starfield.jpg" />

@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Net;
 using System.Net.Http;
 using System.Text.RegularExpressions;
@@ -28,6 +28,7 @@ public static partial class NewsService
 
     public static async Task<List<NewsPost>> LoadAsync(int count, CancellationToken token)
     {
+        if (AppConfig.NexusEdition) return new(); // no Telegram news in the Nexus version
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 FunkyLauncher");
         var html = await http.GetStringAsync("https://t.me/s/" + AppConfig.TelegramChannel, token);

@@ -105,11 +105,12 @@ public partial class HomeView : UserControl
         WhatsNewTitle.Text = Loc.F("start.whatsnew", AppConfig.Version);
         RenderWhatsNew();
         SupportTitle.Text = Loc.T("start.support");
-        SupportText.Text = Loc.T("start.support.text");
+        SupportText.Text = Loc.T(AppConfig.NexusEdition ? "start.support.text.nexus" : "start.support.text");
         SupportButton.Content = Loc.T("start.support.write");
         ReportButton.Content = Loc.T("start.support.report");
         HelpButton.Content = Loc.T(_helpOn ? "help.stop" : "help.button");
         HelpButton.Visibility = RemoteHelp.Available ? Visibility.Visible : Visibility.Collapsed;
+        GitHubButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no link to the regular version
         HelpSendButton.Content = Loc.T("help.send");
         HelpSendButton.Visibility = _helpOn ? Visibility.Visible : Visibility.Collapsed;
         RenderNews();
@@ -127,7 +128,8 @@ public partial class HomeView : UserControl
         TelegramButton.Visibility = en ? Visibility.Collapsed : Visibility.Visible;
         InstagramButton.Visibility = en && Catalog.Social.Instagram.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         TikTokButton.Visibility = en && Catalog.Social.TikTok.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-        NewsPanel.Visibility = en ? Visibility.Collapsed : Visibility.Visible;
+        NewsPanel.Visibility = en || AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
+        SocialButtons.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no links to our channels
         Grid.SetColumn(SidePanel, en ? 0 : 2);
         Grid.SetColumnSpan(SidePanel, en ? 3 : 1);
         SideCol2.Width = en ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
@@ -192,7 +194,7 @@ public partial class HomeView : UserControl
         string Hex(Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
         Tiles.Children.Add(Tile("🎮", "tile.mods", Hex(ThemeColors.Pink), () => _main.ShowLibrary()));
         Tiles.Children.Add(Tile("🧰", "tile.soft", Hex(ThemeColors.Cyan), () => _main.ShowSoft()));
-        Tiles.Children.Add(Tile("▶", "tile.video", own ? "#B9A2F2" : Hex(ThemeColors.Mix(ThemeColors.Pink, ThemeColors.Cyan, 0.5)), () => PlayService.OpenUrl(Catalog.YouTube)));
+        if (!AppConfig.NexusEdition) Tiles.Children.Add(Tile("▶", "tile.video", own ? "#B9A2F2" : Hex(ThemeColors.Mix(ThemeColors.Pink, ThemeColors.Cyan, 0.5)), () => PlayService.OpenUrl(Catalog.YouTube)));
     }
 
     /// <summary>
@@ -324,7 +326,7 @@ public partial class HomeView : UserControl
     private void YouTube_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(Catalog.YouTube);
     private void Instagram_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(Catalog.Social.Instagram);
     private void TikTok_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(Catalog.Social.TikTok);
-    private void GitHub_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(AppConfig.GitHubUrl);
+    private void GitHub_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(AppConfig.GitHubUrl + "/tree/" + AppConfig.SourceBranch);
     private void AllNews_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => PlayService.OpenUrl(AppConfig.Telegram);
 
     private static bool? _whatsNewFresh;

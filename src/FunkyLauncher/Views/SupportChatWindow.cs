@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -106,7 +106,7 @@ public sealed class SupportChatWindow : Window
         var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(Loc.T("chat.telegram"))) { Foreground = R("Cyan") };
         link.Click += (_, _) => PlayService.OpenUrl(AppConfig.SupportBotUrl);
         tg.Inlines.Add(link);
-        bottom.Children.Add(tg);
+        if (!AppConfig.NexusEdition) bottom.Children.Add(tg); // Nexus version: the chat only, no Telegram link
         DockPanel.SetDock(bottom, Dock.Bottom);
         root.Children.Add(bottom);
 

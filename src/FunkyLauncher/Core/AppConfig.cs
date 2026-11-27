@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 namespace FunkyLauncher.Core;
 
 /// <summary>Launcher-wide settings. Everything about a specific modlist lives in catalog.json.</summary>
@@ -21,7 +21,16 @@ public static class AppConfig
     public const string SupportApi = "https://api.funkylauncher.com/support";
     public const string SupportBotUrl = "https://t.me/" + SupportBotName;
     public const string GitHubUrl = "https://github.com/FunkyPlay/FunkyLauncher";
-    public const string PrivacyUrl = GitHubUrl + "/blob/main/PRIVACY.md";
+#if NEXUS
+    /// <summary>The Nexus Mods version (built with -p:NexusEdition=true, Nexus rules 27.11): no self-update, no remote help,
+    /// no links to our site, Telegram or the regular version; its open code is the "nexus-edition" branch.</summary>
+    public const bool NexusEdition = true;
+    public const string SourceBranch = "nexus-edition";
+#else
+    public const bool NexusEdition = false;
+    public const string SourceBranch = "main";
+#endif
+    public const string PrivacyUrl = GitHubUrl + "/blob/" + SourceBranch + "/PRIVACY.md";
     /// <summary>Start page of the built-in browser.</summary>
     public const string BrowserHome = "https://www.nexusmods.com/games/cyberpunk2077";
 

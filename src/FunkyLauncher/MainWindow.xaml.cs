@@ -239,6 +239,7 @@ public partial class MainWindow : Window
         SupportSideButton.Content = "💬 " + Loc.T("start.support.write");
         SiteSideButton.Content = "🌐 funkylauncher.com";
         SiteSideButton.ToolTip = Loc.T("site.tip");
+        SiteSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no link to our site
         var ok = WabbajackService.IsNexusLoggedIn;
         NexusStatus.Text = "● " + Loc.T(ok ? "check.nexus.ok" : "check.nexus.no");
         NexusStatus.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, ok ? "Cyan" : "Pink"); // 0.1.22: follows a theme switched later

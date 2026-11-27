@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using System.Net.Http;
 using System.Security.Cryptography;
@@ -39,6 +39,7 @@ public static class LauncherUpdate
     /// <summary>The newer release, or null if this one is the latest or GitHub can't be reached.</summary>
     public static async Task<Release?> NewerAsync(CancellationToken token)
     {
+        if (AppConfig.NexusEdition) return null; // the Nexus version updates only through its Nexus Mods page
         try
         {
             using var http = Http(10);

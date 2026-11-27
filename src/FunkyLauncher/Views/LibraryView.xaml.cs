@@ -51,7 +51,7 @@ public partial class LibraryView : UserControl
         LessLink.Text = Loc.T("lib.less");
         DetailsTitle.Text = m.Title;
         DetailsText.Text = details;
-        var page = SiteLinks.Modlist(m.Title);
+        var page = AppConfig.NexusEdition ? null : SiteLinks.Modlist(m.Title);
         DetailsSite.Text = page != null ? "🌐 " + Loc.T("site.modlist") + " ↗" : "";
         DetailsSite.Visibility = page != null ? Visibility.Visible : Visibility.Collapsed;
         DetailsSite.Tag = page;

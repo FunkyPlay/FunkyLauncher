@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -169,7 +169,7 @@ public sealed class FlawWindow : Window
         _agreeText.Inlines.Add(new System.Windows.Documents.Run(Loc.T(mod ? "mod.agree" : "flaw.agree")));
         var legal = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run("funkylauncher.com/legal")) { Foreground = R("Cyan") };
         legal.Click += (_, _) => PlayService.OpenUrl("https://funkylauncher.com/legal");
-        _agreeText.Inlines.Add(legal);
+        if (!AppConfig.NexusEdition) _agreeText.Inlines.Add(legal);
         if (mod) _agreeText.Inlines.Add(new System.Windows.Documents.Run("."));
         _send.Content = Loc.T(mod ? "mod.send" : "flaw.send");
         ShowShotBlock();

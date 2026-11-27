@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using System.Security.Cryptography;
 using FunkyLauncher.Core;
@@ -18,7 +18,7 @@ public static class RemoteHelp
 
     private static string ExeFor(RemoteHelpSource s) => Path.Combine(Dir, $"rustdesk-host={s.Host},key={s.Key},.exe");
 
-    public static bool Available => Catalog.RemoteHelp != null;
+    public static bool Available => !AppConfig.NexusEdition && Catalog.RemoteHelp != null;
 
     public static async Task StartAsync(IProgress<int> progress, CancellationToken ct)
     {

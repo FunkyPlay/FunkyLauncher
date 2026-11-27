@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -61,7 +61,7 @@ public sealed class SubscribeWindow : Window
     public static void ShowOnce(MainWindow main)
     {
         var s = main.Settings;
-        if (s.SubscribeShown || main.ShotsMode || !main.IsLoaded || !main.IsVisible) return;
+        if (AppConfig.NexusEdition || s.SubscribeShown || main.ShotsMode || !main.IsLoaded || !main.IsVisible) return;
         s.SubscribeShown = true;
         s.Save();
         new SubscribeWindow(main).ShowDialog();

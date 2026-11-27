@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using FunkyLauncher.Core;
 
@@ -31,7 +31,21 @@ public static class PlayService
         if (Directory.Exists(dir)) Process.Start(new ProcessStartInfo("explorer.exe", $"\"{dir}\"") { UseShellExecute = true });
     }
 
-    public static void OpenUrl(string url) => Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+    public static void OpenUrl(string url)
+    {
+        if (AppConfig.NexusEdition && IsOwnLink(url)) { AppLog.Write("nexus version: link not opened " + url); return; }
+        Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+    }
+
+    /// <summary>The Nexus version opens no link to our own site, channels or the regular version — only its own open code.</summary>
+    public static bool IsOwnLink(string url)
+    {
+        var u = url.ToLowerInvariant();
+        if (u.StartsWith(AppConfig.GitHubUrl.ToLowerInvariant() + "/blob/" + AppConfig.SourceBranch + "/")
+            || u.StartsWith(AppConfig.GitHubUrl.ToLowerInvariant() + "/tree/" + AppConfig.SourceBranch)) return false;
+        return u.Contains("funkylauncher.com") || u.Contains("t.me/") || u.StartsWith("tg:") || u.Contains("youtube.com/")
+            || u.Contains("github.com/funkyplay") || u.Contains("boosty.to/funky");
+    }
 
     /// <summary>
     /// Opens the support bot with <paramref name="text"/> already typed in the message box (Telegram app first,

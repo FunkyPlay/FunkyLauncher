@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -22,9 +22,9 @@ public partial class SoftView : UserControl
         PageTitle.Text = Loc.T("soft.title");
         Subtitle.Text = Loc.T("soft.subtitle");
         WeeklyText.Text = Loc.T("soft.weekly");
-        WeeklyLine.Visibility = Loc.Lang == "en" ? Visibility.Collapsed : Visibility.Visible; // Russian channel: RU only
+        WeeklyLine.Visibility = Loc.Lang == "en" || AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Russian channel: RU only
         Items.Children.Clear();
-        foreach (var s in Catalog.Software.Where(x => x.Langs.Count == 0 || x.Langs.Contains(Loc.Lang))) Items.Children.Add(Card(s));
+        foreach (var s in Catalog.Software.Where(x => (x.Langs.Count == 0 || x.Langs.Contains(Loc.Lang)) && !(AppConfig.NexusEdition && PlayService.IsOwnLink(x.Url)))) Items.Children.Add(Card(s));
     }
 
     private Border Card(SoftwareItem s)

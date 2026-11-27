@@ -30,12 +30,14 @@ public partial class SettingsView : UserControl
         NewsCheck.Content = Loc.T("settings.news");
         CatalogCheck.Content = Loc.T("settings.catalog");
         NewsCheck.IsChecked = _main.Settings.LoadNews;
+        NewsCheck.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no Telegram news
         CatalogCheck.IsChecked = _main.Settings.UpdateCatalog;
         PrivacyText.Text = Loc.T("settings.privacy.text");
         PrivacyLink.Text = Loc.T("settings.privacy.link");
         // 27.11 (Funky, Nexus rules): launcher betas are free — the launcher only, never modlists
         BetaCheck.Content = Loc.Lang == "en" ? "Get launcher beta versions" : "Получать бета-версии лаунчера";
         BetaCheck.IsChecked = _main.Settings.LauncherBeta;
+        BetaCheck.Visibility = BetaText.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no self-update
         BetaText.Text = Loc.Lang == "en"
             ? "A beta comes earlier through the same \"New version\" window on Home and may have bugs — found one, write to support. Only the launcher itself: modlists and fixes come to everyone at once. Turn it off — the next regular version comes as usual."
             : "Бета приходит раньше в том же окне «Новая версия» на Главной и может быть с ошибками — нашёл, напиши в поддержку. Только сам лаунчер: сборки и исправления приходят всем сразу. Выключишь — следующая обычная версия придёт как всегда.";
@@ -45,7 +47,7 @@ public partial class SettingsView : UserControl
         AboutNotice.Text = Loc.T("settings.about.notice");
         AboutThirdParty.Text = Loc.T("settings.about.thirdparty");
         AboutLinks.Inlines.Clear();
-        foreach (var (text, url) in new[] { ("🌐 " + Loc.T("site.name"), SiteLinks.Home), ("✈ Telegram", SiteLinks.Telegram), ("▶ YouTube", SiteLinks.YouTube) })
+        foreach (var (text, url) in AppConfig.NexusEdition ? Array.Empty<(string, string)>() : new[] { ("🌐 " + Loc.T("site.name"), SiteLinks.Home), ("✈ Telegram", SiteLinks.Telegram), ("▶ YouTube", SiteLinks.YouTube) })
         {
             if (AboutLinks.Inlines.Count > 0) AboutLinks.Inlines.Add(new System.Windows.Documents.Run("     "));
             var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(text)) { Foreground = (System.Windows.Media.Brush)FindResource("Cyan"), TextDecorations = null };
