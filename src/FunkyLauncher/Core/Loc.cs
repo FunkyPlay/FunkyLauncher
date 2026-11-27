@@ -944,6 +944,8 @@ public static class Loc
         ["gta.version.high.hint"] = ("высокая — с NaturalVision Enhanced: новая графика, паки машин, реальные здания и люди.", "high — with NaturalVision Enhanced: new graphics, car packs, real buildings and people."),
         ["gta.version.ultra.hint"] = ("ультра — всё из высокой плюс пресет ReShade.", "ultra — everything from High plus a ReShade preset."),
         ["gta.version.nonve"] = ("Высокая и Ультра — с NaturalVision Enhanced. Поставьте его по инструкции автора (шаг ниже), и выбор откроется.", "High and Ultra need NaturalVision Enhanced. Install it per the author's guide (step below) and the choice opens."),
+        ["gta.version.ours"] = ("Настроено нами: {0} С вопросами об этих настройках — к нам, не к авторам модов.",
+                                "Set by us: {0} Questions about these settings go to us, not to the mods' authors."),
         ["gta.version.authors"] = ("Авторы: {0}. Всё скачивается со страниц авторов.", "Authors: {0}. Everything is downloaded from the authors' pages."),
         ["gta.beta.badge"] = ("Бета", "Beta"),
         ["gta.beta.text"] = ("Сборка GTA V в бета-версии: мы продолжаем над ней работать. Нашли ошибку — нажмите «Сообщить о недочёте», это очень помогает.",

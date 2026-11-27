@@ -62,6 +62,9 @@ public static class GtaInstallService
         [JsonPropertyName("nested")] public Dictionary<string, List<List<string>>> Nested { get; set; } = new();
         [JsonPropertyName("iniSet")] public Dictionary<string, Dictionary<string, Dictionary<string, string>>> IniSet { get; set; } = new();
         [JsonPropertyName("jsonSet")] public Dictionary<string, Dictionary<string, JsonElement>> JsonSet { get; set; } = new();
+        // iniSet only into a file this install creates: an update or a repair keeps what the player chose (Legal 27.11, Bare Minimum)
+        [JsonPropertyName("iniOnce")] public bool IniOnce { get; set; }
+        [JsonPropertyName("settingsNote")] public LocText SettingsNote { get; set; } = new();
         [JsonPropertyName("userArchive")] public UserArchive? UserArchive { get; set; }
         [JsonPropertyName("mapAfterPick")] public List<List<string>> MapAfterPick { get; set; } = new();
         [JsonPropertyName("when")] public string? When { get; set; }
@@ -341,6 +344,9 @@ public static class GtaInstallService
                     await Archives.ExtractAsync(archive, tmp, token);
                 }
                 var map = x.UserArchive != null ? x.MapAfterPick : x.Install.Map;
+                var keep = x.IniOnce
+                    ? x.IniSet.Keys.Where(rel => FindModFile(x, plan, game, rel) != null).ToHashSet(StringComparer.OrdinalIgnoreCase)
+                    : null;
                 foreach (var pair in map)
                 {
                     if (pair.Count < 2) continue;
@@ -354,13 +360,16 @@ public static class GtaInstallService
                     }
                     if (pair[1].StartsWith("{merge}/", StringComparison.Ordinal)) continue; // inputs of a paused merge
                     var dst = Expand(pair[1], plan.Main, game, downloads, plan.Nve);
+                    // iniOnce: the settings file already there is the player's (his menu writes it too) - not laid over again
+                    if (keep != null && File.Exists(dst)
+                        && keep.Any(rel => dst.EndsWith("\\" + rel.Replace('/', '\\'), StringComparison.OrdinalIgnoreCase))) continue;
                     if (File.Exists(src)) log.Put(src, dst, x.NoOverwrite);
                     else if (Directory.Exists(src))
                         foreach (var f in Directory.EnumerateFiles(src, "*", SearchOption.AllDirectories))
                             log.Put(f, Path.Combine(dst, Path.GetRelativePath(src, f)), x.NoOverwrite);
                     else errors.Add(Loc.F("addon.err.unpack", name, "missing " + pair[0]));
                 }
-                ApplySettings(x, plan, game, log);
+                ApplySettings(x, plan, game, log, keep);
                 if (x.UserArchive != null) dispatchDir = tmp; else if (looseDir == null) TryDeleteDir(tmp);
                 done++;
             }
@@ -442,16 +451,21 @@ public static class GtaInstallService
 
     private static readonly Regex NveCond = new(@"\{nve\?([^:}]*):([^}]*)\}", RegexOptions.CultureInvariant);
 
-    private static void ApplySettings(Mod x, Plan plan, string game, InstallLog log)
+    // "{ru?ru:en-GB}": the launcher's language (Bare Minimum's menu, Legal 27.11: Russian only in the Russian version)
+    private static readonly Regex LangCond = new(@"\{ru\?([^:}]*):([^}]*)\}", RegexOptions.CultureInvariant);
+
+    private static void ApplySettings(Mod x, Plan plan, string game, InstallLog log, HashSet<string>? keep = null)
     {
         foreach (var (rel, sections) in x.IniSet)
         {
+            if (keep != null && keep.Contains(rel)) continue;         // the player's file from before: left as he set it
             var file = FindModFile(x, plan, game, rel);
             if (file == null) { AppLog.Write($"gta ini: {rel} not found"); continue; }
             var lines = File.ReadAllLines(file).ToList();
             foreach (var (section, keys) in sections)
                 foreach (var (key, raw) in keys)
-                    SetIni(lines, section, key, NveCond.Replace(raw, m => plan.Nve ? m.Groups[1].Value : m.Groups[2].Value));
+                    SetIni(lines, section, key, LangCond.Replace(NveCond.Replace(raw, m => plan.Nve ? m.Groups[1].Value : m.Groups[2].Value),
+                                                                 m => Loc.Lang == "ru" ? m.Groups[1].Value : m.Groups[2].Value));
             log.Edit(file);
             File.Delete(file);                                        // written anew: never into a hard-linked original
             File.WriteAllLines(file, lines);

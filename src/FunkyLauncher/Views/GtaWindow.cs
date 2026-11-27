@@ -170,6 +170,11 @@ public sealed class GtaWindow : Window
             .Select(x => $"{(x.DisplayName.Length > 0 ? x.DisplayName : x.Id)} — {x.Author}")
             .Distinct().ToList();
         if (credits.Count > 0) ver.Children.Add(Muted(Loc.F("gta.version.authors", string.Join(" · ", credits))));
+        // 0.1.25 (Legal 27.11): settings we change in a mod's own file are named here, with how to change them back
+        var ours = new[] { "main", "high", "heavy" }.Take(Level + 1)
+            .SelectMany(k => GtaInstallService.LoadPack(k)?.Mods ?? new())
+            .Select(x => x.SettingsNote.ToString()).Where(t => t.Length > 0).Distinct().ToList();
+        if (ours.Count > 0) ver.Children.Add(Muted(Loc.F("gta.version.ours", string.Join(" ", ours))));
         _body.Children.Add(Wrap(ver));
 
         // the steps the player does himself

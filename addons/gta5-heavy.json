@@ -4,7 +4,7 @@
  "addonId": "gta5-heavy",
  "listVersion": "0.1.0",
  "forMainVersion": "0.1.0",
- "generated": "2026-11-26",
+ "generated": "2026-11-27",
  "default": true,
  "requires": "gta5-high",
  "mods": [
@@ -695,7 +695,7 @@
    "noOverwrite": true,
    "note": "branch archive: sha256 changes when the repo updates; pin a commit before release",
    "author": "Pascal Gilcher (Marty McFly)",
-   "legal": "Юридические 26.11: только скачиванием из репозитория автора у игрока, не храним, не меняем, не в Pro; авторы в описании Ультры",
+   "legal": "Юридические 26.11: только скачиванием из репозитория автора у игрока, не храним, не меняем, не в Pro; авторы в описании Ультры; qUINT: разрешено автором 27.11 (письменно, пока мод бесплатный, с указанием авторства)",
    "order": 7,
    "modFolder": "qUINT"
   },
