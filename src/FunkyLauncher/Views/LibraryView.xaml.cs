@@ -74,7 +74,8 @@ public partial class LibraryView : UserControl
     private void MoreButton_Click(object sender, RoutedEventArgs e)
     {
         var menu = new ContextMenu { PlacementTarget = MoreButton, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
-        foreach (var t in Services.Build.BuildTools.Group("menu"))
+        var order = new[] { "shortcut", "gamemode", "after", "hang" }; // as in Design's sample 28.11
+        foreach (var t in Services.Build.BuildTools.Group("menu").OrderBy(x => Array.IndexOf(order, x.Id) is var i && i < 0 ? 99 : i))
         {
             var tool = t;
             var item = new MenuItem { Header = t.Icon + "  " + t.Title + "  —  " + MenuHint(t.Id) };
@@ -100,6 +101,7 @@ public partial class LibraryView : UserControl
             "shutdown" => Loc.Lang == "en" ? "shut down the PC" : "выключить ПК",
             _ => Loc.Lang == "en" ? "nothing" : "ничего",
         },
+        "hang" => Services.Build.SaveKeys.Text(Services.Build.SaveKeys.Get("restart")) + (Loc.Lang == "en" ? " twice" : " дважды"),
         _ => "",
     };
 
@@ -512,8 +514,10 @@ public partial class LibraryView : UserControl
             }
             _watching = false;
             PlayMessage.Text = "";
+            var ours = Services.Build.BuildTools.ExpectedExit; // "Game hung" ended it: no crash window
+            Services.Build.BuildTools.ExpectedExit = false;
             Services.Build.BuildTools.RaiseGameExited(s, m, report); // 28.11: free save tools (after the game)
-            if (report.Result != LaunchResult.Ok) await HandleProblemAsync(m, report);
+            if (report.Result != LaunchResult.Ok && !ours) await HandleProblemAsync(m, report);
         }
         catch (Exception ex)
         {

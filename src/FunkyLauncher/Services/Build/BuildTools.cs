@@ -42,6 +42,9 @@ public static class BuildTools
     public static event Action<ModlistInfo, int>? GameStarted;
     public static event Action<ModlistInfo, LaunchReport>? GameExited;
 
+    /// <summary>The next game exit is ours ("Game hung" restarts it): no crash window for it.</summary>
+    public static bool ExpectedExit { get; set; }
+
     /// <summary>The modlist PLAY started and whose game still runs (null = none).</summary>
     public static ModlistInfo? Playing { get; private set; }
 
@@ -71,6 +74,7 @@ public static class BuildTools
         AfterGame.Start();
         PlayTime.Start();
         GamePlus.Start();
+        Hang.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create, string group = "build")
@@ -183,6 +187,9 @@ public sealed class BuildData
     // game mode+ (28.11): modlist id → its own programs to close at PLAY; a high priority for the game
     public Dictionary<string, List<string>> GameLists { get; set; } = new();
     public bool GameHighPriority { get; set; }
+
+    // game hung (28.11): a pop-up after ~30 s without an answer
+    public bool HangNotify { get; set; } = true;
 
     public static void Load()
     {

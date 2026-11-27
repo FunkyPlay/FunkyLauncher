@@ -20,9 +20,10 @@ public static class SaveKeys
         if (AppConfig.NexusEdition) return;
         Actions.Clear();
         Actions.Add(new("backup", "Бэкап сохранений сейчас", "Back up saves now", "3:120", () => _ = BackupNowAsync())); // Ctrl+Alt+F9
+        Actions.Add(new("restart", "Перезапуск зависшей игры (нажать дважды)", "Restart a hung game (press twice)", "3:122", Hang.RestartPressed)); // Ctrl+Alt+F11
         foreach (var a in Actions) Apply(a);
         BuildTools.Add("keys", "⌨", () => Ui.T("Горячие клавиши", "Hotkeys"),
-            () => Ui.T("Бэкап сохранений одной клавишей — прямо из игры.", "Back up your saves with one key — right from the game."),
+            () => Ui.T("Бэкап сохранений и перезапуск зависшей игры — одной клавишей, прямо из игры.", "Back up your saves and restart a hung game — with one key, right from the game."),
             () => { var r = new StackPanel(); Fill(r); return r; }, "settings"); // 28.11: in Settings
     }
 
