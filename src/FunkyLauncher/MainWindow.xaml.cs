@@ -176,7 +176,7 @@ public partial class MainWindow : Window
     private void ShowPrivacyNoticeOnce()
     {
         if (Settings.PrivacyNoticeShown) return;
-        Views.Dialog.Show(this, Loc.T("privacy.notice"), Loc.T("settings.privacy"), MessageBoxButton.OK, MessageBoxImage.Information);
+        Views.Dialog.Show(this, Loc.T(AppConfig.NexusEdition ? "privacy.notice.nexus" : "privacy.notice"), Loc.T("settings.privacy"), MessageBoxButton.OK, MessageBoxImage.Information);
         Settings.PrivacyNoticeShown = true;
         Settings.Save();
     }
@@ -184,6 +184,7 @@ public partial class MainWindow : Window
     private async Task RefreshCatalogAsync()
     {
         if (!Settings.UpdateCatalog) return; // privacy: use the cached / built-in catalog only
+        if (AppConfig.NexusEdition) return; // Nexus version (Funky 27.11): modlists update only with a new launcher file on Nexus
         if (await Catalog.RefreshAsync(CancellationToken.None))
         {
             _home.Refresh();

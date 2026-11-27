@@ -293,7 +293,7 @@ public static class Catalog
         BuiltInSoftware = builtIn.Software.Where(x => x.Winget.Length > 0 || x.Langs.Count > 0).GroupBy(SoftKey).ToDictionary(g => g.Key, g => g.First());
         Apply(builtIn);
         Source = "built-in";
-        if (File.Exists(CachePath))
+        if (!AppConfig.NexusEdition && File.Exists(CachePath)) // the Nexus version uses only its own built-in catalog
         {
             try
             {

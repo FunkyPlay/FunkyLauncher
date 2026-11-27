@@ -462,7 +462,7 @@ public static class Addons
                 if (pinned == null) return null; // the installed version had no such pack
                 a = JsonSerializer.Deserialize<AddonFile>(pinned);
             }
-            else if (File.Exists(cached))
+            else if (!AppConfig.NexusEdition && File.Exists(cached)) // Nexus version: only the lists built into this file
                 try { a = JsonSerializer.Deserialize<AddonFile>(File.ReadAllText(cached)); } catch { a = null; }
             if (a == null || a.ModlistId != modlistId)
             {
