@@ -65,6 +65,7 @@ public static class BuildTools
         Heroes.Start(); // 28.11: "My saves"
         CloudSaves.Start();
         PlayBackup.Start();
+        Pinned.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create, string group = "build")
@@ -159,6 +160,9 @@ public sealed class BuildData
     // backup during play (28.11): every N minutes (0 = off), a pop-up after it
     public int PlayBackupMinutes { get; set; }
     public bool PlayBackupNotify { get; set; }
+
+    // pinned backups (28.11): modlist id → backup folder names with a note; rotation never removes them
+    public Dictionary<string, List<PinnedBackup>> Pinned { get; set; } = new();
 
     public static void Load()
     {

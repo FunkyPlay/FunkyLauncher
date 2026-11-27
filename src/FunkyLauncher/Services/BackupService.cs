@@ -40,6 +40,9 @@ public static class BackupService
     /// <summary>Automatic backups kept.</summary>
     public static int KeepAuto => FreeKeepAuto;
 
+    /// <summary>(modlist id, backup folder) → true = never pruned (pinned in Tools → My saves → Backups, 28.11).</summary>
+    public static Func<string, string, bool>? Keep;
+
     /// <summary>A backup was made: (modlist id, modlist title, backup folder).</summary>
     public static event Action<string, string, string>? Created;
     private const string InfoName = "backup.json";
@@ -206,10 +209,15 @@ public static class BackupService
     /// <summary>Keeps the newest automatic backups only. Manual and "before restore" backups are never pruned.</summary>
     private static void PruneAuto(Settings s, Modlist m)
     {
-        foreach (var old in List(s, m).Where(x => x.Kind == BackupKind.Auto).Skip(KeepAuto))
+        foreach (var old in List(s, m).Where(x => x.Kind == BackupKind.Auto && !Kept(m, x)).Skip(KeepAuto))
         {
             try { Delete(s, m, old); } catch { /* try again next time */ }
         }
+    }
+
+    private static bool Kept(Modlist m, BackupInfo b)
+    {
+        try { return Keep?.Invoke(m.Id, b.Dir) == true; } catch { return false; }
     }
 
     private static bool Unchanged(FileInfo f, string old)
