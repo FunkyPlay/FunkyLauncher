@@ -15,7 +15,7 @@ public static class AppConfig
     public static string Telegram => Loc.Lang == "en" ? TelegramEnUrl : TelegramUrl;
     /// <summary>Launcher news: the Telegram channel of the player's language.</summary>
     public static string LauncherNewsUrl => Telegram;
-    /// <summary>The support bot (Funky Help sends the RustDesk ID here).</summary>
+    /// <summary>The support bot.</summary>
     public const string SupportBotName = "FunkyLauncherBot";
     /// <summary>Support chat inside the launcher (same queue as the bot). The catalog's "supportApi" overrides it.</summary>
     public const string SupportApi = "https://api.funkylauncher.com/support";

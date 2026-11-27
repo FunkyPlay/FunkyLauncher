@@ -108,11 +108,15 @@ public partial class HomeView : UserControl
         SupportText.Text = Loc.T(AppConfig.NexusEdition ? "start.support.text.nexus" : "start.support.text");
         SupportButton.Content = Loc.T("start.support.write");
         ReportButton.Content = Loc.T("start.support.report");
+#if !NEXUS
         HelpButton.Content = Loc.T(_helpOn ? "help.stop" : "help.button");
         HelpButton.Visibility = RemoteHelp.Available ? Visibility.Visible : Visibility.Collapsed;
+#endif
         GitHubButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no link to the regular version
+#if !NEXUS
         HelpSendButton.Content = Loc.T("help.send");
         HelpSendButton.Visibility = _helpOn ? Visibility.Visible : Visibility.Collapsed;
+#endif
         RenderNews();
         RenderUpdate();
         ApplyAudience();
@@ -138,6 +142,7 @@ public partial class HomeView : UserControl
         SupportCard.Margin = en ? new Thickness(12, 0, 0, 0) : new Thickness(0, 12, 0, 0);
     }
 
+#if !NEXUS
     private bool _helpOn;
 
     /// <summary>
@@ -184,6 +189,11 @@ public partial class HomeView : UserControl
         catch (Exception ex) { ReportText.Text = Loc.F("help.error", ex.Message); }
         HelpButton.IsEnabled = true;
     }
+#else
+    // the Nexus version has no Funky Help; these keep the regular page markup compiling (the snapshot drops the buttons)
+    private void HelpSend_Click(object sender, RoutedEventArgs e) { }
+    private void Help_Click(object sender, RoutedEventArgs e) { }
+#endif
 
     /// <summary>Three FunkyPlay directions: modlists, software, videos.</summary>
     private void RenderTiles()

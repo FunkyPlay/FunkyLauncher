@@ -22,6 +22,9 @@
   <PropertyGroup Condition="'$(NexusEdition)' == 'true'">
     <DefineConstants>$(DefineConstants);NEXUS</DefineConstants>
   </PropertyGroup>
+  <ItemGroup Condition="'$(NexusEdition)' == 'true'">
+    <Compile Remove="Services\RemoteHelp.cs" />
+  </ItemGroup>
 
   <ItemGroup>
     <Resource Include="Assets\banner.jpg" />

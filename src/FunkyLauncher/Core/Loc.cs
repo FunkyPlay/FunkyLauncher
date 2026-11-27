@@ -55,6 +55,7 @@ public static class Loc
         ["tray.showall"] = ("Показать все значки и выключить Desktops", "Show all icons and turn off Desktops"),
         ["tray.exit"] = ("Выход", "Exit"),
         ["tray.hint"] = ("Funky Desktops работает в трее. Выйти — правый клик по значку.", "Funky Desktops keeps running in the tray. Right-click the icon to exit."),
+#if !NEXUS
         ["help.button"] = ("🛟 Funky Помощь — дать доступ", "🛟 Funky Help — give access"),
         ["help.stop"] = ("Закрыть доступ", "End access"),
         ["help.title"] = ("Funky Помощь", "Funky Help"),
@@ -67,6 +68,7 @@ public static class Loc
         ["help.send.noid"] = ("Здравствуйте! Нужна помощь с Funky Launcher.\nЧто случилось: \n\nFunky Помощь — ID: \nПароль: ", "Hello! I need help with Funky Launcher.\nWhat happened: \n\nFunky Help — ID: \nPassword: "),
         ["help.send.done"] = ("Открыл чат поддержки, сообщение с твоим ID уже вписано. Допиши, что случилось, и «Одноразовый пароль» из окна RustDesk — и отправь. (Если текста нет — вставь его: Ctrl+V.)", "Opened the support chat with your ID already typed in. Add what happened and the \"One-time password\" from the RustDesk window, then send. (No text? Paste it: Ctrl+V.)"),
         ["help.send.done.noid"] = ("Открыл чат поддержки, сообщение уже вписано. Допиши, что случилось, ID и «Одноразовый пароль» из окна RustDesk — и отправь. (Если текста нет — Ctrl+V.)", "Opened the support chat with the message typed in. Add what happened, the ID and the \"One-time password\" from the RustDesk window, then send. (No text? Ctrl+V.)"),
+#endif
         ["report.send.text"] = ("Здравствуйте! Отправляю отчёт об ошибке ({0}) — файл прикреплю.\nЧто случилось: ", "Hello! Sending an error report ({0}) — the file is attached.\nWhat happened: "),
         ["support.write.text"] = ("Здравствуйте! Вопрос по Funky Launcher.\nЧто случилось: ", "Hello! A question about Funky Launcher.\nWhat happened: "),
         ["update.bar"] = ("Вышла новая версия Funky Launcher — {0} (у тебя {1}).", "A new Funky Launcher is out — {0} (you have {1})."),
@@ -81,9 +83,11 @@ public static class Loc
         ["update.restart"] = ("Готово — перезапускаю лаунчер…", "Done — restarting the launcher…"),
         ["update.gamerunning"] = ("Сначала закрой игру — обновим после выхода из неё.", "Close the game first — update after you quit it."),
         ["update.error"] = ("Не получилось обновить ({0}). Текущая версия на месте — можно скачать новую с сайта.", "Couldn't update ({0}). The current version is untouched — you can get the new one from the website."),
+#if !NEXUS
         ["help.error"] = ("Не получилось открыть помощь: {0}", "Couldn't start help: {0}"),
         ["help.err.nosource"] = ("в каталоге нет адреса сервера помощи", "the catalog has no help server"),
         ["help.err.hash"] = ("файл RustDesk не совпал с контрольной суммой — запуск отменён", "the RustDesk file failed the checksum — cancelled"),
+#endif
         ["tools.player"] = ("Funky Плеер", "Funky Player"),
         ["tools.player.text"] = ("Любые видео, кадр за кадром: сохранить кадр или вырезать отрывок.", "Any video, frame by frame: save a frame or cut a clip."),
         ["tools.screen"] = ("Funky Скрин", "Funky Screen"),

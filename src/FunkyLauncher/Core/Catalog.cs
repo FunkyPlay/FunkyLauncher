@@ -207,8 +207,10 @@ public sealed class CatalogFile
     [JsonPropertyName("software")] public List<SoftwareItem> Software { get; set; } = new();
     /// <summary>Where the player engine is downloaded from (can be updated on GitHub without a new launcher).</summary>
     [JsonPropertyName("playerEngine")] public PlayerEngineSources? PlayerEngine { get; set; }
+#if !NEXUS
     /// <summary>"Funky Help": the official RustDesk client and our own RustDesk server (address + public key).</summary>
     [JsonPropertyName("remoteHelp")] public RemoteHelpSource? RemoteHelp { get; set; }
+#endif
     /// <summary>Social links for the English audience (Instagram, TikTok) — can change without a new launcher (e.g. a new nickname).</summary>
     [JsonPropertyName("social")] public SocialLinks? Social { get; set; }
     [JsonPropertyName("mo2")] public Mo2Source? Mo2 { get; set; }
@@ -223,6 +225,7 @@ public sealed class SocialLinks
     [JsonPropertyName("youtubeEn")] public string YouTubeEn { get; set; } = "";
 }
 
+#if !NEXUS
 public sealed class RemoteHelpSource
 {
     [JsonPropertyName("url")] public string Url { get; set; } = "";
@@ -232,6 +235,7 @@ public sealed class RemoteHelpSource
     /// <summary>The server's PUBLIC key (safe to publish): clients refuse servers without it.</summary>
     [JsonPropertyName("key")] public string Key { get; set; } = "";
 }
+#endif
 
 /// <summary>One downloadable part of the player engine: URL, SHA-256 and what to take out of the archive.</summary>
 public sealed class EngineFile
@@ -261,8 +265,10 @@ public static class Catalog
     /// <summary>Player engine sources: online/cached catalog first, else the ones built into this launcher.</summary>
     public static PlayerEngineSources? PlayerEngine { get; private set; }
     private static PlayerEngineSources? BuiltInPlayerEngine;
+#if !NEXUS
     public static RemoteHelpSource? RemoteHelp { get; private set; }
     private static RemoteHelpSource? BuiltInRemoteHelp;
+#endif
     /// <summary>Instagram / TikTok: online/cached catalog first, each link falls back to the built-in one.</summary>
     public static SocialLinks Social { get; private set; } = new();
     private static SocialLinks BuiltInSocial = new();
@@ -279,7 +285,9 @@ public static class Catalog
         BuiltInPcChecks = builtIn.Modlists.Where(m => m.PcCheck != null).ToDictionary(m => m.Id, m => m.PcCheck!);
         BuiltInLoaders = builtIn.Modlists.Where(m => m.GameLoaders.Count > 0).ToDictionary(m => m.Id, m => (m.GameLoaders, m.GameCleanup));
         BuiltInPlayerEngine = builtIn.PlayerEngine;
+#if !NEXUS
         BuiltInRemoteHelp = builtIn.RemoteHelp;
+#endif
         BuiltInMo2 = builtIn.Mo2;
         BuiltInSocial = builtIn.Social ?? new();
         BuiltInSoftware = builtIn.Software.Where(x => x.Winget.Length > 0 || x.Langs.Count > 0).GroupBy(SoftKey).ToDictionary(g => g.Key, g => g.First());
@@ -331,7 +339,9 @@ public static class Catalog
             TikTok = c.Social?.TikTok is { } tt && tt.StartsWith("https://") ? tt : BuiltInSocial.TikTok,
             YouTubeEn = c.Social?.YouTubeEn is { } ye && ye.StartsWith("https://") ? ye : BuiltInSocial.YouTubeEn.StartsWith("https://") ? BuiltInSocial.YouTubeEn : AppConfig.YouTubeEnUrl,
         };
+#if !NEXUS
         RemoteHelp = c.RemoteHelp is { Url.Length: > 0, Host.Length: > 0 } ? c.RemoteHelp : BuiltInRemoteHelp;
+#endif
         Mo2 = c.Mo2 is { Url.Length: > 0, Sha256.Length: > 0 } ? c.Mo2 : BuiltInMo2;
         SupportApi = c.SupportApi is { } api && api.StartsWith("https://") ? api : null;
     }
