@@ -7,7 +7,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>One tool on the free "Modlist" page in Tools (a tab).</summary>
-/// <summary>Group (28.11 layout): "build" = Tools → Modlist, "saves" = the modlist page → Saves, "settings" = Settings, "menu" = the "···" menu next to PLAY.</summary>
+/// <summary>Group (28.11 layout): "build" = Tools → Modlist (and the modlist page → Mods), "saves" = the modlist page → Saves, "gallery" = → Gallery, "settings" = Settings, "menu" = the "···" menu next to PLAY.</summary>
 public sealed record BuildTool(string Id, string Icon, Func<string> TitleOf, Func<string> TextOf, Func<FrameworkElement> Create, string Group = "build")
 {
     public string Title => TitleOf();
@@ -75,6 +75,7 @@ public static class BuildTools
         PlayTime.Start();
         GamePlus.Start();
         Hang.Start();
+        Gallery.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create, string group = "build")

@@ -44,7 +44,7 @@ public partial class LibraryView : UserControl
         LibTabs.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
         LibTabs.Children.Clear();
         if (on)
-            foreach (var (id, ru, en) in new[] { ("overview", "Обзор", "Overview"), ("build", "Моды", "Mods"), ("saves", "Сохранения", "Saves") })
+            foreach (var (id, ru, en) in new[] { ("overview", "Обзор", "Overview"), ("build", "Моды", "Mods"), ("saves", "Сохранения", "Saves"), ("gallery", "Галерея", "Gallery") })
             {
                 if (id != "overview" && Services.Build.BuildTools.Group(id).Count == 0) continue;
                 var b = new Button { Content = Loc.Lang == "en" ? en : ru, Height = 34, Padding = new Thickness(16, 0, 16, 0), Margin = new Thickness(0, 0, 8, 0), FontSize = 13.5,

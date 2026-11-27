@@ -39,7 +39,7 @@ public partial class ToolsView
         FrameworkElement el;
         try { el = panel.Create(); }
         catch (Exception ex) { el = new TextBlock { Text = ex.Message, TextWrapping = TextWrapping.Wrap }; }
-        box.Children.Add(tabs);
+        if (tools.Count > 1) box.Children.Add(tabs); // one tool (Gallery): no row of tabs
         box.Children.Add(new TextBlock { Text = panel.Text, FontSize = 13, Foreground = (Brush)owner.FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10) });
         box.Children.Add(el);
         return box;
