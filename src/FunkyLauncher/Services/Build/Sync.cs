@@ -28,7 +28,7 @@ public static class Sync
         if (AppConfig.NexusEdition) return;
         BuildTools.Add("sync", "⇄", () => Ui.T("Синхронизация между ПК", "Sync between PCs"),
             () => Ui.T("Настройки лаунчера, твои профили и пресеты — одинаковые на всех твоих ПК через папку облака.", "Launcher settings, your profiles and presets — the same on all your PCs through a cloud folder."),
-            () => { var r = new StackPanel(); Fill(r); return r; });
+            () => { var r = new StackPanel(); Fill(r); return r; }, "settings"); // 28.11: in Settings
         if (Shots) return; // --shots only draws the pages
         var t = new DispatcherTimer { Interval = TimeSpan.FromMinutes(15) };
         t.Tick += (_, _) => { try { Out(); } catch (Exception ex) { BuildTools.Log("sync out: " + ex.Message); } };

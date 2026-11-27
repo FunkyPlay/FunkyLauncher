@@ -23,7 +23,7 @@ public static class SaveKeys
         foreach (var a in Actions) Apply(a);
         BuildTools.Add("keys", "⌨", () => Ui.T("Горячие клавиши", "Hotkeys"),
             () => Ui.T("Бэкап сохранений одной клавишей — прямо из игры.", "Back up your saves with one key — right from the game."),
-            () => { var r = new StackPanel(); Fill(r); return r; }, "saves");
+            () => { var r = new StackPanel(); Fill(r); return r; }, "settings"); // 28.11: in Settings
     }
 
     public static string Get(string id) =>

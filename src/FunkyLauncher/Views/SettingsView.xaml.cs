@@ -30,6 +30,7 @@ public partial class SettingsView : UserControl
         // 27.11 (free, Funky): themes and the home wallpaper; not in the Nexus version
         LooksLabel.Text = Loc.Lang == "en" ? "Look" : "Оформление";
         LooksLabel.Visibility = LooksCard.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
+        FillTools();
         if (!AppConfig.NexusEdition)
             Services.Looks.Fill(LooksHost, _main.Settings, f => { try { _main.SetHomeBackground(f); } catch { } }, () => _main.RefreshPages());
         NewsCheck.Content = Loc.T("settings.news");
@@ -64,6 +65,29 @@ public partial class SettingsView : UserControl
         var lic = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run("📄 " + Loc.T("lic.title"))) { Foreground = (System.Windows.Media.Brush)FindResource("Cyan"), TextDecorations = null };
         lic.Click += (_, _) => LicensesWindow.Open(Window.GetWindow(this));
         AboutLinks.Inlines.Add(lic);
+    }
+
+    /// <summary>28.11 layout: the free tools that belong to Settings — each as a heading and a card like the others.</summary>
+    private void FillTools()
+    {
+        ToolsHost.Children.Clear();
+        foreach (var t in Services.Build.BuildTools.Group("settings"))
+        {
+            ToolsHost.Children.Add(new TextBlock { Text = t.Title, FontSize = 14, FontWeight = FontWeights.SemiBold, Foreground = (System.Windows.Media.Brush)FindResource("Muted"), Margin = new Thickness(0, 32, 0, 8) });
+            var box = new StackPanel();
+            box.Children.Add(new TextBlock { Text = t.Text, FontSize = 12.5, Foreground = (System.Windows.Media.Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10) });
+            FrameworkElement el;
+            try { el = t.Create(); } catch (Exception ex) { el = new TextBlock { Text = ex.Message, TextWrapping = TextWrapping.Wrap }; }
+            box.Children.Add(el);
+            var card = new Border { Style = (Style)FindResource("CardBorder"), Child = box, Tag = t.Id };
+            ToolsHost.Children.Add(card);
+        }
+    }
+
+    /// <summary>Scrolls to a tool card in Settings (for --shots).</summary>
+    public void ShowTool(string id)
+    {
+        foreach (var c in ToolsHost.Children.OfType<Border>()) if (c.Tag as string == id) { c.BringIntoView(); return; }
     }
 
     /// <summary>Scrolls to Look (for --shots).</summary>

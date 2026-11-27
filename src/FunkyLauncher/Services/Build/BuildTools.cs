@@ -7,7 +7,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>One tool on the free "Modlist" page in Tools (a tab).</summary>
-/// <summary>Group: "build" = Tools → Modlist, "saves" = Tools → My saves (28.11).</summary>
+/// <summary>Group (28.11 layout): "build" = Tools → Modlist, "saves" = the modlist page → Saves, "settings" = Settings, "menu" = the "···" menu next to PLAY.</summary>
 public sealed record BuildTool(string Id, string Icon, Func<string> TitleOf, Func<string> TextOf, Func<FrameworkElement> Create, string Group = "build")
 {
     public string Title => TitleOf();

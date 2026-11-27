@@ -16,9 +16,13 @@ public static class Shortcut
     public static void Start()
     {
         if (AppConfig.NexusEdition) return;
-        BuildTools.Add("shortcut", "↗", () => Ui.T("Сразу в игру", "Straight into the game"),
-            () => Ui.T("Запуск игры ярлыком на рабочем столе или из значка у часов — с нужным профилем.", "Start the game from a desktop shortcut or the tray icon — with the profile you want."),
-            () => { var r = new StackPanel(); Fill(r); return r; });
+        // 28.11 layout (Design, Funky): the shortcut is in the "···" menu next to PLAY, "Play …" in the tray is in Settings
+        BuildTools.Add("shortcut", "↗", () => Ui.T("Ярлык «сразу в игру»", "\"Straight into the game\" shortcut"),
+            () => Ui.T("Запуск игры ярлыком на рабочем столе — с нужным профилем.", "Start the game from a desktop shortcut — with the profile you want."),
+            () => { var r = new StackPanel(); Fill(r); return r; }, "menu");
+        BuildTools.Add("tray", "▶", () => Ui.T("Значок у часов", "Tray icon"),
+            () => Ui.T("Запуск игры из меню значка лаунчера у часов.", "Start a game from the launcher's tray icon menu."),
+            () => { var r = new StackPanel(); FillTray(r); return r; }, "settings");
     }
 
     /// <summary>The MO2 profile folder a shortcut may ask for: the modlist's own or one of the player's own profiles.</summary>
@@ -48,16 +52,19 @@ public static class Shortcut
         return lnk;
     }
 
-    private static void Fill(StackPanel root)
+    private static void FillTray(StackPanel root)
     {
         root.Children.Clear();
-        root.Children.Add(Ui.Title(Ui.T("Из значка у часов", "From the tray icon")));
         var tray = new CheckBox { Content = Ui.T("Пункты «Играть в …» в меню значка лаунчера у часов (правый клик)", "\"Play …\" items in the launcher's tray icon menu (right-click)"), IsChecked = BuildTools.Settings.TrayPlay };
         tray.Click += (_, _) => { BuildTools.Settings.TrayPlay = tray.IsChecked == true; BuildTools.Settings.Save(); BuildTools.Log("tray play: " + BuildTools.Settings.TrayPlay); BuildTools.RefreshUi(); };
         root.Children.Add(tray);
         root.Children.Add(Ui.Text(Ui.T("Крестик закрывает окно в трей, лаунчер остаётся у часов. Выйти совсем — правый клик по значку → «Выход».",
-            "The close button sends the window to the tray, the launcher stays by the clock. To quit — right-click the icon → Exit."), 12, top: 4, bottom: 14));
-        root.Children.Add(Ui.Title(Ui.T("Ярлык на рабочем столе", "Desktop shortcut")));
+            "The close button sends the window to the tray, the launcher stays by the clock. To quit — right-click the icon → Exit."), 12, top: 4));
+    }
+
+    private static void Fill(StackPanel root)
+    {
+        root.Children.Clear();
         var list = BuildTools.Modlists();
         if (list.Count == 0) { root.Children.Add(Ui.Text(Ui.T("Нет установленных сборок.", "No installed modlists."))); return; }
         root.Children.Add(Ui.Text(Ui.T("Ярлык открывает лаунчер, тот проверяет игру, делает бэкап сохранений и запускает её — как кнопка ИГРАТЬ. Профиль — твой набор модов (Мои профили сборки).",
