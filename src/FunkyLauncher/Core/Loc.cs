@@ -54,6 +54,8 @@ public static class Loc
         ["tray.open"] = ("Открыть Funky Launcher", "Open Funky Launcher"),
         ["tray.showall"] = ("Показать все значки и выключить Desktops", "Show all icons and turn off Desktops"),
         ["tray.exit"] = ("Выход", "Exit"),
+        ["tray.play"] = ("▶ Играть в {0}", "▶ Play {0}"),
+        ["tray.hint.play"] = ("Лаунчер работает в трее: правый клик по значку у часов — «Играть» или «Выход».", "The launcher keeps running in the tray: right-click the icon by the clock for Play or Exit."),
         ["tray.hint"] = ("Funky Desktops работает в трее. Выйти — правый клик по значку.", "Funky Desktops keeps running in the tray. Right-click the icon to exit."),
 #if !NEXUS
         ["help.button"] = ("🛟 Funky Помощь — дать доступ", "🛟 Funky Help — give access"),

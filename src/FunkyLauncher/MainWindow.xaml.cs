@@ -55,7 +55,7 @@ public partial class MainWindow : Window
         {
             if (!_shotsMode) SaveWindow();
             // the launcher closes for good (not to the tray): recording mode must not outlive it
-            if ((!Settings.DesktopsOn || _exiting) && RecordingMode.IsActive)
+            if ((!TrayOn || _exiting) && RecordingMode.IsActive)
             {
                 try
                 {
@@ -66,8 +66,8 @@ public partial class MainWindow : Window
                 }
                 catch { }
             }
-            // Funky Desktops keeps working in the tray when the window is closed
-            if (Settings.DesktopsOn && !_exiting) { e.Cancel = true; Hide(); ShowTrayHintOnce(); }
+            // Funky Desktops and "Play …" keep working in the tray when the window is closed
+            if (TrayOn && !_exiting) { e.Cancel = true; Hide(); ShowTrayHintOnce(); }
         };
         ContentRendered += (_, _) =>
         {
@@ -86,6 +86,8 @@ public partial class MainWindow : Window
         // Funky Desktops is a test only for Funky: turned on once with --enable-desktops
         if (args.Contains("--enable-desktops") && !Settings.DesktopsBeta) { Settings.DesktopsBeta = true; Settings.Save(); }
         if (!AppConfig.NexusEdition) StartDesktops(); // no Funky Desktops in the Nexus version
+        RebuildTray(); // "Play …" in the tray (free since 27.11)
+        Settings.Installed += (_, _, _, _) => Dispatcher.BeginInvoke(RebuildTray);
         var i = Array.IndexOf(args, "--test-manual");
         // "--test-manual N big" → N-1 smallest files + one file of about 500 MB (slow download test)
         // developer test: FunkyLauncher.exe --test-problem → shows the "game crashed" window
@@ -495,11 +497,15 @@ public partial class MainWindow : Window
         catch { /* never break the launcher because of the desktop */ }
     }
 
-    /// <summary>The tray icon: shown while Funky Desktops is on; the menu is built again each time.</summary>
+    /// <summary>"Play …" in the tray menu (free since 27.11, not in the Nexus version).</summary>
+    private bool TrayPlayOn => Settings.TrayPlay && !AppConfig.NexusEdition;
+    private bool TrayOn => Settings.DesktopsOn || TrayPlayOn;
+
+    /// <summary>The tray icon: shown while Funky Desktops or "Play …" is on; the menu is built again each time.</summary>
     private bool _trayExitHooked;
-    private void RebuildTray()
+    public void RebuildTray()
     {
-        if (!Settings.DesktopsOn) { _tray?.Dispose(); _tray = null; return; }
+        if (!TrayOn) { _tray?.Dispose(); _tray = null; return; }
         if (_tray == null)
         {
             System.Drawing.Icon? icon = null;
@@ -511,6 +517,13 @@ public partial class MainWindow : Window
         _tray.Text = Settings.DesktopsOn ? "Funky Launcher · Desktops" : "Funky Launcher";
         var menu = new System.Windows.Forms.ContextMenuStrip();
         menu.Items.Add(Loc.T("tray.open"), null, (_, _) => ShowFromTray());
+        if (TrayPlayOn)
+            foreach (var m in Catalog.Items.Where(x => x.Installer != "gta" && Settings.IsInstalled(x)).Take(6))
+            {
+                var own = Services.Build.BuildData.Current.ActiveProfile.TryGetValue(m.Id, out var p) && p.Length > 0 ? $" ({p})" : "";
+                var ml = m; // the window comes up too: the checks before PLAY may ask something
+                menu.Items.Add(Loc.F("tray.play", m.Title + own), null, (_, _) => Dispatcher.Invoke(() => { try { ShowFromTray(); PlayNow(ml); } catch (Exception ex) { AppLog.Write("tray play: " + ex.Message); } }));
+            }
         if (Settings.DesktopsOn)
             menu.Items.Add(Loc.T("tray.showall"), null, (_, _) => Dispatcher.Invoke(() => { SetDesktops(false); _tools.Refresh(); }));
         menu.Items.Add(Loc.T("tray.exit"), null, (_, _) => Dispatcher.Invoke(ExitApp));
@@ -522,6 +535,7 @@ public partial class MainWindow : Window
     /// <summary>Rebuilds the pages after a modlist tool changed what they show.</summary>
     public void RefreshPages()
     {
+        RebuildTray(); // an own profile picked: the tray item shows it
         _library.Refresh();
         _tools.Refresh();
         _settingsView.Refresh();
@@ -534,7 +548,7 @@ public partial class MainWindow : Window
     {
         if (_trayHintShown || _tray == null) return;
         _trayHintShown = true;
-        _tray.ShowBalloonTip(4000, "Funky Desktops", Loc.T("tray.hint"), System.Windows.Forms.ToolTipIcon.Info);
+        _tray.ShowBalloonTip(4000, Settings.DesktopsOn ? "Funky Desktops" : "Funky Launcher", Loc.T(Settings.DesktopsOn ? "tray.hint" : "tray.hint.play"), System.Windows.Forms.ToolTipIcon.Info);
     }
 
     /// <summary>Real exit (from the tray): icons back, tray gone.</summary>

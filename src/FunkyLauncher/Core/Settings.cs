@@ -51,6 +51,8 @@ public sealed class Settings
     /// <summary>Also offer beta versions of the launcher (prereleases on GitHub) — the player's choice in Settings.</summary>
     public bool LauncherBeta { get; set; }
     public bool DesktopsOn { get; set; }
+    /// <summary>27.11 (free, Funky): "Play …" items in the tray icon menu; the window closes to the tray.</summary>
+    public bool TrayPlay { get; set; }
     public Dictionary<string, List<string>> DesktopHide { get; set; } = new();
 
     /// <summary>Privacy: load Telegram news on start / refresh the modlist catalog from GitHub on start.</summary>
