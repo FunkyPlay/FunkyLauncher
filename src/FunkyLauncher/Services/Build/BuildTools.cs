@@ -67,6 +67,7 @@ public static class BuildTools
         PlayBackup.Start();
         Pinned.Start();
         ShareSave.Start();
+        SaveKeys.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create, string group = "build")
@@ -164,6 +165,9 @@ public sealed class BuildData
 
     // pinned backups (28.11): modlist id → backup folder names with a note; rotation never removes them
     public Dictionary<string, List<PinnedBackup>> Pinned { get; set; } = new();
+
+    // own hotkeys (28.11): action id → "mods:vk" ("" = none; missing = the default)
+    public Dictionary<string, string> Keys { get; set; } = new();
 
     public static void Load()
     {

@@ -423,8 +423,10 @@ public partial class MainWindow : Window
         if (!AppConfig.NexusEdition) RegisterHotKey(src.Handle, ShootHotkeyId, 0x1 | 0x2 | 0x4000, 0x7B); // no recording mode in the Nexus version
         _hwnd = src.Handle;
         ApplyScreenHotkeys();
+        Services.Hotkeys.Attach(_hwnd); // 28.11: the player's own keys (Tools → My saves → Hotkeys)
         src.AddHook((IntPtr hwnd, int msg, IntPtr wp, IntPtr lp, ref bool handled) =>
         {
+            if (msg == 0x0312 && Services.Hotkeys.Pressed(wp.ToInt32())) { handled = true; return IntPtr.Zero; }
             if (msg == 0x0312 && wp.ToInt32() is >= ScreenAreaId and <= ScreenRecId) // Funky Screen
             {
                 switch (wp.ToInt32())
