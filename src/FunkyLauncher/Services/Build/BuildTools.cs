@@ -51,6 +51,7 @@ public static class BuildTools
         Changes.Start();
         Graphics.Start();
         MoveFile.Start();
+        GameSettings.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create)
@@ -102,6 +103,11 @@ public sealed class BuildData
 
     // graphics presets: modlist id → "quality" / "balance" / "performance"
     public Dictionary<string, string> Preset { get; set; } = new();
+
+    // copy of the game's own settings: at PLAY when changed, extra files the player added, the last copied state
+    public bool SettingsAuto { get; set; } = true;
+    public Dictionary<string, List<string>> SettingsExtra { get; set; } = new();
+    public Dictionary<string, string> SettingsStamp { get; set; } = new();
 
     public static void Load()
     {
