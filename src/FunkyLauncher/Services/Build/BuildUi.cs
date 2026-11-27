@@ -54,7 +54,7 @@ internal static class Ui
 
     public static string Hours(TimeSpan t) =>
         t.TotalHours >= 1 ? T($"{(int)t.TotalHours} ч {t.Minutes} мин", $"{(int)t.TotalHours} h {t.Minutes} min")
-        : T($"{Math.Max(1, t.Minutes)} мин", $"{Math.Max(1, t.Minutes)} min");
+        : T($"{Math.Max(0, t.Minutes)} мин", $"{Math.Max(0, t.Minutes)} min");
 
     public static bool Ask(string text, string title = "Funky Launcher") =>
         Views.Dialog.Show(Application.Current?.MainWindow, text, title, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
