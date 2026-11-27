@@ -58,6 +58,7 @@ public partial class App : Application
 
         // every launcher window gets a dark title bar, whatever the Windows theme is
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler((s, _) => DarkTitleBar((Window)s)));
+        Services.Looks.Apply(Core.Settings.Load()); // the theme: before the main window takes its colours
         base.OnStartup(e);
     }
 

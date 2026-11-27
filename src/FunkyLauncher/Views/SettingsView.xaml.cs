@@ -27,6 +27,11 @@ public partial class SettingsView : UserControl
         ModlistBrowse.Content = Loc.T("setup.browse");
         ModlistBox.Text = _main.Settings.ResolveWabbajack(m) ?? "—";
         PrivacyLabel.Text = Loc.T("settings.privacy");
+        // 27.11 (free, Funky): themes and the home wallpaper; not in the Nexus version
+        LooksLabel.Text = Loc.Lang == "en" ? "Look" : "Оформление";
+        LooksLabel.Visibility = LooksCard.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
+        if (!AppConfig.NexusEdition)
+            Services.Looks.Fill(LooksHost, _main.Settings, f => { try { _main.SetHomeBackground(f); } catch { } }, () => _main.RefreshPages());
         NewsCheck.Content = Loc.T("settings.news");
         CatalogCheck.Content = Loc.T("settings.catalog");
         NewsCheck.IsChecked = _main.Settings.LoadNews;
@@ -60,6 +65,9 @@ public partial class SettingsView : UserControl
         lic.Click += (_, _) => LicensesWindow.Open(Window.GetWindow(this));
         AboutLinks.Inlines.Add(lic);
     }
+
+    /// <summary>Scrolls to Look (for --shots).</summary>
+    public void ShowLooks() => LooksCard.BringIntoView();
 
     private void Beta_Changed(object sender, RoutedEventArgs e)
     {

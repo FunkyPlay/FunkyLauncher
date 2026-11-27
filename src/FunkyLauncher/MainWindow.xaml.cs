@@ -87,6 +87,7 @@ public partial class MainWindow : Window
         if (args.Contains("--enable-desktops") && !Settings.DesktopsBeta) { Settings.DesktopsBeta = true; Settings.Save(); }
         if (!AppConfig.NexusEdition) StartDesktops(); // no Funky Desktops in the Nexus version
         RebuildTray(); // "Play …" in the tray (free since 27.11)
+        if (!AppConfig.NexusEdition && Settings.HomeBg.Length > 0) try { _home.SetHeroBackground(Settings.HomeBg); } catch { } // the player's own home wallpaper
         Settings.Installed += (_, _, _, _) => Dispatcher.BeginInvoke(RebuildTray);
         var i = Array.IndexOf(args, "--test-manual");
         // "--test-manual N big" → N-1 smallest files + one file of about 500 MB (slow download test)
@@ -531,6 +532,9 @@ public partial class MainWindow : Window
         _tray.ContextMenuStrip = menu;
         old?.Dispose();
     }
+
+    /// <summary>The player's own picture or video behind the home header (null = ours).</summary>
+    public void SetHomeBackground(string? file) => _home.SetHeroBackground(file);
 
     /// <summary>Rebuilds the pages after a modlist tool changed what they show.</summary>
     public void RefreshPages()

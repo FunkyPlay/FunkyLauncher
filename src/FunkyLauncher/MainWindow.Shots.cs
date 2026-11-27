@@ -90,6 +90,7 @@ public partial class MainWindow
                     ("06-soft", () => NavSoft.IsChecked = true, 800),
                     ("07-tools", () => { NavTools.IsChecked = true; _tools.Refresh(); }, 800),
                     ("08-settings", () => NavSettings.IsChecked = true, 800),
+                    ("08b-settings-looks", () => { NavSettings.IsChecked = true; _settingsView.ShowLooks(); }, 1000), // 27.11: themes, free
                     ("09-tools-backup", () => { NavTools.IsChecked = true; _tools.ShowBackup(); }, 1000),
                     ("10-tools-shoot", () => { NavTools.IsChecked = true; _tools.ShowShoot(); }, 1000),
                     ("11-tools-game", () => { NavTools.IsChecked = true; _tools.ShowGame(); }, 1000),

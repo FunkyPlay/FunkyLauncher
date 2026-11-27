@@ -53,6 +53,10 @@ public sealed class Settings
     public bool DesktopsOn { get; set; }
     /// <summary>27.11 (free, Funky): "Play …" items in the tray icon menu; the window closes to the tray.</summary>
     public bool TrayPlay { get; set; }
+    /// <summary>27.11 (free, Funky): launcher theme — accent ("neon" = ours) and background ("dark" = the theme's own), home wallpaper ("" = ours).</summary>
+    public string ThemeAccent { get; set; } = "neon";
+    public string ThemeBase { get; set; } = "dark";
+    public string HomeBg { get; set; } = "";
     public Dictionary<string, List<string>> DesktopHide { get; set; } = new();
 
     /// <summary>Privacy: load Telegram news on start / refresh the modlist catalog from GitHub on start.</summary>
