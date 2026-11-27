@@ -47,6 +47,7 @@ public static class BuildTools
         GameWatch.Start();
         Profiles.Start();
         OwnMods.Start(); // after Profiles: own mods go into the rebuilt profiles
+        Mover.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create)
