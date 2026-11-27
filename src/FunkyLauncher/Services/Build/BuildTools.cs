@@ -45,6 +45,7 @@ public static class BuildTools
         Space.Start();
         BeforeUpdate.Start();
         GameWatch.Start();
+        Profiles.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create)
@@ -83,6 +84,10 @@ public sealed class BuildData
     public bool GameWatch { get; set; } = true;
     public bool GameWatchBackup { get; set; } = true;
     public Dictionary<string, string> GameSeen { get; set; } = new();
+
+    // own modlist profiles: modlist id → profiles, and the one PLAY starts ("" = the modlist's own)
+    public Dictionary<string, List<OwnProfile>> Profiles { get; set; } = new();
+    public Dictionary<string, string> ActiveProfile { get; set; } = new();
 
     public static void Load()
     {

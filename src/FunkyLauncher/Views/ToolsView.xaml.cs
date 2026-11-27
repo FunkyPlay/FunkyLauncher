@@ -20,7 +20,7 @@ public partial class ToolsView : UserControl
     {
         InitializeComponent();
         _main = main;
-        Services.Build.BuildTools.Init(main.Settings, () => main.Selected, () => { if (_tool == "build" || _tool.StartsWith("build:")) Refresh(); }); // 27.11: modlist tools, free
+        Services.Build.BuildTools.Init(main.Settings, () => main.Selected, () => ((IProUi)main).RefreshPages()); // 27.11: modlist tools, free
         Loc.Changed += Refresh;
         ToolCards.SizeChanged += (_, e) => { if (e.WidthChanged) UpdateColumns(); };
         Refresh();

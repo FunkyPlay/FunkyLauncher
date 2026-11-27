@@ -36,6 +36,8 @@ public partial class LibraryView : UserControl
         var m = _main.Selected;
         var installed = m.IsReleased && s.IsInstalled(m);
         if (installed) ProPanels.Fill(ProLibraryHost, ProPlace.Library); else ProLibraryHost.Children.Clear();
+        BuildLibraryHost.Children.Clear(); // 27.11: own profiles under PLAY, free
+        if (installed && m.Installer != "gta") BuildLibraryHost.Children.Add(Services.Build.Profiles.LibraryRow());
         var img = Images.Load(m.Banner);
         Banner.Background = img != null
             ? new ImageBrush(img) { Stretch = Stretch.UniformToFill, AlignmentY = AlignmentY.Center }
@@ -284,7 +286,7 @@ public partial class LibraryView : UserControl
     {
         var m = _main.Selected;
         var s = _main.Settings;
-        var profile = _playProfile ?? ProModules.PlayProfile(m); _playProfile = null; // Funky Pro: the player's own profile
+        var profile = _playProfile ?? Services.Build.Profiles.PlayProfile(s, m) ?? ProModules.PlayProfile(m); _playProfile = null; // Funky Pro: the player's own profile
         // 0.1.23: GTA V has no MO2 — its own page installs, plays and restores
         if (m.Installer == "gta") { Views.GtaWindow.Show(_main, s, m); Refresh(); return; }
         if (!s.IsInstalled(m)) { _main.ShowSetup(); return; }
