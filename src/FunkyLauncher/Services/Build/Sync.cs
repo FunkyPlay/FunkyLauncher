@@ -111,8 +111,8 @@ public static class Sync
     {
         root.Children.Clear();
         var d = BuildData.Current;
-        root.Children.Add(Ui.Text(Ui.T("Настройки лаунчера, твои профили сборок и пресеты графики лежат одним файлом в папке облака. Другой ПК с тем же облаком подхватит их при запуске. Пути, сохранения и папки сборок у каждого ПК свои и никуда не уходят. Сервера нет: файл загружает само приложение облака.",
-            "Launcher settings, your modlist profiles and graphics presets lie as one file in a cloud folder. Another PC with the same cloud takes them at start. Paths, saves and modlist folders stay on each PC. There is no server: the cloud app uploads the file."), bottom: 8));
+        root.Children.Add(Ui.Text(Ui.T("Пути, сохранения и папки сборок у каждого ПК свои. Сервера нет: файл загружает само приложение облака.",
+            "Paths, saves and modlist folders stay on each PC. There is no server: the cloud app uploads the file."), bottom: 8));
         var on = new CheckBox { Content = Ui.T("Синхронизировать настройки", "Sync settings"), IsChecked = d.SyncOn };
         root.Children.Add(on);
         var folderText = Ui.Text(Ui.T("Папка: ", "Folder: ") + (d.SyncFolder.Length > 0 ? d.SyncFolder : Ui.T("не выбрана", "not picked")), 12.5, top: 4);
