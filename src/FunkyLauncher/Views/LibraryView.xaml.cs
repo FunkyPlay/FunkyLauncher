@@ -91,6 +91,8 @@ public partial class LibraryView : UserControl
     private static string MenuHint(string id) => id switch
     {
         "shortcut" => Loc.Lang == "en" ? "to the desktop" : "на рабочий стол",
+        "gamemode" => Services.Build.BuildTools.Selected is { } g && Services.Build.BuildData.Current.GameLists.TryGetValue(g.Id, out var gl) && gl.Count > 0
+            ? (Loc.Lang == "en" ? $"{gl.Count} programs" : $"программ: {gl.Count}") : (Loc.Lang == "en" ? "for this modlist" : "для этой сборки"),
         "after" => Services.Build.BuildData.Current.AfterGame switch
         {
             "close" => Loc.Lang == "en" ? "close the launcher" : "закрыть лаунчер",
@@ -173,7 +175,7 @@ public partial class LibraryView : UserControl
         FolderButton.IsEnabled = Mo2Button.IsEnabled = installed;
         FolderButton.Visibility = Mo2Button.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;
         MoreButton.Visibility = installed && m.Installer != "gta" && Services.Build.BuildTools.Group("menu").Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-        MoreButton.ToolTip = Loc.Lang == "en" ? "More: a desktop shortcut, after the game" : "Ещё: ярлык на рабочий стол, после игры";
+        MoreButton.ToolTip = Loc.Lang == "en" ? "More: a desktop shortcut, game mode+, after the game, game hung" : "Ещё: ярлык, игровой режим+, после игры, зависла игра";
         StatusTitle.Text = installed ? Loc.T("home.ready") : Loc.T("home.notready");
         var update = s.NeedsUpdate(m);
         SetupButton.Content = update ? Loc.F("lib.update", m.Version) : Loc.T("lib.setup");

@@ -70,6 +70,7 @@ public static class BuildTools
         SaveKeys.Start();
         AfterGame.Start();
         PlayTime.Start();
+        GamePlus.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create, string group = "build")
@@ -178,6 +179,10 @@ public sealed class BuildData
 
     // play time (28.11): modlist id → sessions started with PLAY
     public Dictionary<string, PlayStats> Play { get; set; } = new();
+
+    // game mode+ (28.11): modlist id → its own programs to close at PLAY; a high priority for the game
+    public Dictionary<string, List<string>> GameLists { get; set; } = new();
+    public bool GameHighPriority { get; set; }
 
     public static void Load()
     {
