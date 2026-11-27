@@ -64,6 +64,7 @@ public static class BuildTools
         Sync.Start();
         Heroes.Start(); // 28.11: "My saves"
         CloudSaves.Start();
+        PlayBackup.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create, string group = "build")
@@ -154,6 +155,10 @@ public sealed class BuildData
     public DateTime? CloudLast { get; set; }
     public string CloudLastFile { get; set; } = "";
     public string CloudError { get; set; } = "";
+
+    // backup during play (28.11): every N minutes (0 = off), a pop-up after it
+    public int PlayBackupMinutes { get; set; }
+    public bool PlayBackupNotify { get; set; }
 
     public static void Load()
     {
