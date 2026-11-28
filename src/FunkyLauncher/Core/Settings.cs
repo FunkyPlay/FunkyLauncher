@@ -57,6 +57,8 @@ public sealed class Settings
     public string ThemeAccent { get; set; } = "neon";
     public string ThemeBase { get; set; } = "dark";
     public string HomeBg { get; set; } = "";
+    /// <summary>28.11: the voting server (https://…); empty = voting off until the bots team builds it (after 1.12).</summary>
+    public string VoteServer { get; set; } = "";
     public Dictionary<string, List<string>> DesktopHide { get; set; } = new();
 
     /// <summary>Privacy: load Telegram news on start / refresh the modlist catalog from GitHub on start.</summary>

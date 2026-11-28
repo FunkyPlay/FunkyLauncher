@@ -77,6 +77,7 @@ public static class BuildTools
         Hang.Start();
         Gallery.Start();
         Wishlist.Start();
+        Vote.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create, string group = "build")
@@ -195,6 +196,10 @@ public sealed class BuildData
 
     // wishlist (28.11): the player's own games, kept only on this PC
     public List<WishGame> Wish { get; set; } = new();
+
+    // voting (28.11): a random number of this launcher and its key, made at the first press
+    public string VoteInstall { get; set; } = "";
+    public string VoteKey { get; set; } = "";
 
     public static void Load()
     {
