@@ -15,6 +15,9 @@ public partial class ToolsView
     private static string BuildCardText => T("Профили, свои моды, место на диске, перенос и что изменилось после обновления.", "Profiles, your own mods, disk space, moving and what changed after an update.");
 
     public void ShowBuild(string? id = null) { _tool = id == null ? "build" : "build:" + id; Refresh(); }
+    public void ShowCommunity(string? id = null) { _tool = id == null ? "community" : "community:" + id; Refresh(); }
+    private static string CommunityCardTitle => T("Сообщество", "Community");
+    private static string CommunityCardText => T("Список желаемых игр со скидками и голосование: что Funky сделает дальше.", "A wishlist with discounts and a vote on what Funky makes next.");
 
     /// <summary>
     /// The tools of one group as tabs (a row of buttons, the picked tool's text and panel). Used by Tools → Modlist and,
@@ -47,6 +50,13 @@ public partial class ToolsView
 
     private void RefreshBuild()
     {
+        if (_tool.StartsWith("community")) // 28.11: wishlist and voting — not about one modlist
+        {
+            BuildTitle.Text = CommunityCardTitle;
+            BuildInfo.Text = CommunityCardText;
+            BuildHost.Content = ToolTabs(this, "community", _tool.StartsWith("community:") ? _tool[10..] : null, id => { _tool = "community:" + id; Refresh(); });
+            return;
+        }
         BuildTitle.Text = BuildCardTitle;
         var m = BuildTools.SelectedModlist;
         BuildInfo.Text = BuildTools.Selected != null

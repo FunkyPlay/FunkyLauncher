@@ -58,13 +58,15 @@ public partial class ToolsView : UserControl
         ToolCards.Children.Add(ToolCard("◳", Loc.T("tools.screen"), Loc.T("tools.screen.text"), "#FF8FE3", "screen",
             FunkyScreen.Recording ? Loc.T("screen.rec.badge") : null));
         ToolCards.Children.Add(ToolCard("☰", BuildCardTitle, BuildCardText, "#5FF0D0", "build", null)); // 27.11: modlist tools, free
+        if (Services.Build.BuildTools.Group("community").Count > 0) // 28.11: wishlist and voting; not in the Nexus version
+            ToolCards.Children.Add(ToolCard("♡", CommunityCardTitle, CommunityCardText, "#FF8FE3", "community", null));
         if (S.DesktopsBeta && !AppConfig.NexusEdition) // a test, turned on with --enable-desktops
             ToolCards.Children.Add(ToolCard("▦", Loc.T("tools.desktops"), Loc.T("tools.desktops.text"), "#FFFFFF", "desktops",
                 S.DesktopsOn ? Loc.T("tools.on") : null));
         if (_tool == "pro" || _tool.StartsWith("pro:")) _tool = "backup"; // an old saved page
         UpdateColumns();
         if (_tool == "saves" || _tool.StartsWith("saves:")) _tool = "build"; // 28.11: the save tools moved to the modlist page
-        var isBuild = _tool == "build" || _tool.StartsWith("build:");
+        var isBuild = _tool == "build" || _tool.StartsWith("build:") || _tool == "community" || _tool.StartsWith("community:");
         BuildPanel.Visibility = isBuild ? Visibility.Visible : Visibility.Collapsed;
         if (isBuild) RefreshBuild();
         DeskPanel.Visibility = _tool == "desktops" ? Visibility.Visible : Visibility.Collapsed;

@@ -76,6 +76,7 @@ public static class BuildTools
         GamePlus.Start();
         Hang.Start();
         Gallery.Start();
+        Wishlist.Start();
     }
 
     public static void Add(string id, string icon, Func<string> title, Func<string> text, Func<FrameworkElement> create, string group = "build")
@@ -191,6 +192,9 @@ public sealed class BuildData
 
     // game hung (28.11): a pop-up after ~30 s without an answer
     public bool HangNotify { get; set; } = true;
+
+    // wishlist (28.11): the player's own games, kept only on this PC
+    public List<WishGame> Wish { get; set; } = new();
 
     public static void Load()
     {
