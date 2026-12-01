@@ -82,6 +82,15 @@ public static class ThemeColors
     }
 }
 
+/// <summary>Style v5: a fully round pill — the corner radius is half of the element's height (WPF does not clamp a big radius).</summary>
+public sealed class PillConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
+        new System.Windows.CornerRadius(value is double h && h > 0 ? h / 2 : 0);
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
+}
+
 /// <summary>Button background → text colour (dark on light accents). Used by the PrimaryButton template.</summary>
 public sealed class OnAccentConverter : IValueConverter
 {

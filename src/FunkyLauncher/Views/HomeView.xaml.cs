@@ -249,13 +249,12 @@ public partial class HomeView : UserControl
         var accent = (Brush)new BrushConverter().ConvertFrom(color)!;
         var iconBox = new Border
         {
-            Width = 46, Height = 46, CornerRadius = new CornerRadius(12), Margin = new Thickness(0, 0, 14, 0),
-            Background = new SolidColorBrush(((SolidColorBrush)accent).Color) { Opacity = 0.18 },
-            BorderBrush = accent, BorderThickness = new Thickness(1),
+            Width = 46, Height = 46, CornerRadius = new CornerRadius(14), Margin = new Thickness(0, 0, 14, 0),
+            Background = new SolidColorBrush(((SolidColorBrush)accent).Color) { Opacity = 0.16 }, // style v5: no outline
             Child = new TextBlock { Text = icon, FontSize = 20, Foreground = accent, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
         };
         var texts = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        texts.Children.Add(new TextBlock { Text = Loc.T(key), FontSize = 16, FontWeight = FontWeights.Bold });
+        texts.Children.Add(new TextBlock { Text = Loc.T(key), FontSize = 17, FontWeight = FontWeights.SemiBold, FontFamily = (FontFamily)FindResource("TitleFont") });
         texts.Children.Add(new TextBlock { Text = Loc.T(key + ".text"), FontSize = 12.5, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
         var row = new DockPanel();
         DockPanel.SetDock(iconBox, Dock.Left);
@@ -263,12 +262,12 @@ public partial class HomeView : UserControl
         row.Children.Add(texts);
         var tile = new Border
         {
-            Style = (Style)FindResource("CardBorder"), Padding = new Thickness(18, 14, 18, 14), Margin = new Thickness(0, 0, 14, 0),
+            Style = (Style)FindResource("CardBorder"), Padding = new Thickness(20, 18, 20, 18), Margin = new Thickness(0, 0, 16, 0),
             Cursor = System.Windows.Input.Cursors.Hand, Child = row,
-            BorderBrush = (Brush)new BrushConverter().ConvertFrom("#2A2A36")!, BorderThickness = new Thickness(1),
         };
-        tile.MouseEnter += (_, _) => tile.BorderBrush = accent;
-        tile.MouseLeave += (_, _) => tile.BorderBrush = (Brush)new BrushConverter().ConvertFrom("#2A2A36")!;
+        var line = (Brush)FindResource("Line");
+        tile.MouseEnter += (_, _) => tile.BorderBrush = new SolidColorBrush(((SolidColorBrush)accent).Color) { Opacity = 0.5 }; // style v5: a soft accent edge
+        tile.MouseLeave += (_, _) => tile.BorderBrush = line;
         tile.MouseLeftButtonUp += (_, _) => open();
         return tile;
     }

@@ -7,38 +7,57 @@
         Background="{DynamicResource Bg}" FontFamily="{StaticResource UiFont}">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="232"/>
+            <ColumnDefinition Width="292"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Sidebar -->
-        <Border Grid.Column="0" Background="{DynamicResource Panel}" Padding="16,24">
+        <!-- style v5: two soft spots over the background — pink top right (20%), cyan bottom left (13%), no animation -->
+        <Rectangle Grid.ColumnSpan="2" IsHitTestVisible="False">
+            <Rectangle.Fill>
+                <RadialGradientBrush Center="0.95,0" GradientOrigin="0.95,0" RadiusX="0.55" RadiusY="0.7">
+                    <GradientStop Color="#33FF3FD2" Offset="0"/>
+                    <GradientStop Color="#00FF3FD2" Offset="1"/>
+                </RadialGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Rectangle Grid.ColumnSpan="2" IsHitTestVisible="False">
+            <Rectangle.Fill>
+                <RadialGradientBrush Center="0.05,1" GradientOrigin="0.05,1" RadiusX="0.5" RadiusY="0.65">
+                    <GradientStop Color="#217AE8FF" Offset="0"/>
+                    <GradientStop Color="#007AE8FF" Offset="1"/>
+                </RadialGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <!-- Sidebar: a card of its own (style v5: 14 from the window edges, width 264, radius 26) -->
+        <Border Grid.Column="0" Background="{DynamicResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="26" Margin="14" Padding="14,20">
             <DockPanel LastChildFill="False">
-                <DockPanel DockPanel.Dock="Top" Margin="8,0,0,24">
-                    <Button x:Name="BrowserButton" DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Width="40" Height="40" Padding="0"
-                            Content="🌐" FontSize="18" VerticalAlignment="Center" Click="Browser_Click"/>
+                <DockPanel DockPanel.Dock="Top" Margin="6,0,0,22">
+                    <Button x:Name="BrowserButton" DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Width="36" Height="36" Padding="0"
+                            Content="🌐" FontSize="16" VerticalAlignment="Center" Click="Browser_Click"/>
+                    <!-- the logo: the F icon, FUNKY and the LAUNCHER plate in the brand gradient (as before, not redrawn) -->
                     <StackPanel Orientation="Horizontal">
-                        <Image Source="/Assets/icon.png" Width="40" Height="40" RenderOptions.BitmapScalingMode="HighQuality"/>
-                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="FUNKY" FontFamily="{StaticResource TitleFont}" FontWeight="SemiBold" FontSize="16"/>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="LAUNCHER" FontSize="11" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </StackPanel>
+                        <Image Source="/Assets/icon.png" Width="34" Height="34" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <TextBlock Text="FUNKY" FontFamily="{StaticResource TitleFont}" FontWeight="Black" FontStyle="Italic" FontSize="16" Margin="10,0,8,0" VerticalAlignment="Center"/>
+                        <Border Background="{StaticResource BrandGradient}" CornerRadius="6" Padding="6,1" VerticalAlignment="Center">
+                            <TextBlock Text="LAUNCHER" FontFamily="{StaticResource TitleFont}" FontWeight="Black" FontStyle="Italic" FontSize="13" Foreground="#12020E"/>
+                        </Border>
                     </StackPanel>
                 </DockPanel>
 
-                <RadioButton x:Name="NavHome" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" IsChecked="True" Checked="Nav_Checked" Click="Nav_Click"/>
-                <RadioButton x:Name="NavLibrary" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Click="Nav_Click"/>
-                <RadioButton x:Name="NavSoft" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Click="Nav_Click"/>
-                <RadioButton x:Name="NavTools" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Click="Nav_Click"/>
-                <RadioButton x:Name="NavSettings" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Click="Nav_Click"/>
+                <RadioButton x:Name="NavHome" Tag="&#xE80F;" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" IsChecked="True" Checked="Nav_Checked" Click="Nav_Click"/>
+                <RadioButton x:Name="NavLibrary" Tag="&#xF0E2;" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Click="Nav_Click"/>
+                <RadioButton x:Name="NavSoft" Tag="&#xE821;" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Click="Nav_Click"/>
+                <RadioButton x:Name="NavTools" Tag="&#xE90F;" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Click="Nav_Click"/>
+                <RadioButton x:Name="NavSettings" Tag="&#xE713;" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Click="Nav_Click"/>
 
-                <UniformGrid x:Name="LangSwitch" DockPanel.Dock="Bottom" Columns="2" Margin="0,10,0,0">
-                    <RadioButton x:Name="LangRu" Content="RU" Style="{StaticResource LangButton}" GroupName="lang" Margin="0,0,3,0" Checked="Lang_Checked"/>
-                    <RadioButton x:Name="LangEn" Content="EN" Style="{StaticResource LangButton}" GroupName="lang" Margin="3,0,0,0" Checked="Lang_Checked"/>
-                </UniformGrid>
-                <Border x:Name="NexusCard" DockPanel.Dock="Bottom" Style="{StaticResource CardBorder}" Padding="14" Cursor="Hand" MouseLeftButtonUp="Nexus_Click">
+                <Border x:Name="LangSwitch" DockPanel.Dock="Bottom" Style="{StaticResource SegmentHost}" Margin="0,10,0,0">
+                    <UniformGrid Columns="2">
+                        <RadioButton x:Name="LangRu" Content="RU" Style="{StaticResource LangButton}" GroupName="lang" Checked="Lang_Checked"/>
+                        <RadioButton x:Name="LangEn" Content="EN" Style="{StaticResource LangButton}" GroupName="lang" Checked="Lang_Checked"/>
+                    </UniformGrid>
+                </Border>
+                <Border x:Name="NexusCard" DockPanel.Dock="Bottom" Style="{StaticResource CardBorder}" CornerRadius="16" Background="#0DFFFFFF" Padding="14,12" Cursor="Hand" MouseLeftButtonUp="Nexus_Click">
                     <StackPanel>
                         <TextBlock Text="Nexus Mods" FontSize="12" Foreground="{StaticResource Muted}"/>
                         <TextBlock x:Name="NexusStatus" FontSize="13" FontWeight="SemiBold" Margin="0,4,0,0"/>
@@ -46,13 +65,13 @@
                     </StackPanel>
                 </Border>
                 <!-- always in sight: the support chat inside the launcher -->
-                <Button x:Name="SupportSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="40" FontSize="12.5" Padding="6,0,6,0" Margin="0,0,0,10" Click="SupportSide_Click"/>
+                <Button x:Name="SupportSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="42" FontSize="13" Padding="6,0,6,0" Margin="0,10,0,0" Click="SupportSide_Click"/>
                 <!-- 28.11 (Funky via Design): "Mod authors" (variant B) comes here in stage 4 — below About, above support; not in the Nexus version -->
-                <Button x:Name="AuthorsSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="40" FontSize="12.5" Padding="6,0,6,0" Margin="0,0,0,8" Visibility="Collapsed" Click="AuthorsSide_Click"/>
+                <Button x:Name="AuthorsSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Margin="0,0,0,8" Visibility="Collapsed" Click="AuthorsSide_Click"/>
                 <!-- 27.11 (Funky): "About" — the site page about the project; 28.11 layout: right above support. Not in the Nexus version -->
-                <Button x:Name="AboutSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="40" FontSize="12.5" Padding="6,0,6,0" Margin="0,0,0,8" Click="AboutSide_Click"/>
+                <Button x:Name="AboutSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Click="AboutSide_Click"/>
                 <!-- Funky 24.11: our site always in sight -->
-                <Button x:Name="SiteSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="40" FontSize="12.5" Padding="6,0,6,0" Margin="0,0,0,8" Click="SiteSide_Click"/>
+                <Button x:Name="SiteSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Click="SiteSide_Click"/>
             </DockPanel>
         </Border>
 

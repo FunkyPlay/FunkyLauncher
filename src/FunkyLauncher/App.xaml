@@ -44,6 +44,7 @@
             <GradientStop Color="#127AE8FF" Offset="1"/>
         </LinearGradientBrush>
 
+        <v:PillConverter x:Key="Pill"/>
         <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI</FontFamily>
         <!-- v5: Segoe UI Variable Display (Windows 11) with SemiBold set where it is used; Windows 10 falls back to Segoe UI -->
         <FontFamily x:Key="TitleFont">Segoe UI Variable Display, Segoe UI</FontFamily>
@@ -68,12 +69,12 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Grid>
-                            <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="999">
+                            <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource Pill}}">
                                 <Border.Effect>
                                     <DropShadowEffect Color="{Binding Background.Color, RelativeSource={RelativeSource TemplatedParent}}" BlurRadius="40" ShadowDepth="10" Direction="270" Opacity="0.35"/>
                                 </Border.Effect>
                             </Border>
-                            <Border x:Name="hover" Background="#FFFFFF" Opacity="0" CornerRadius="999"/>
+                            <Border x:Name="hover" Background="#FFFFFF" Opacity="0" CornerRadius="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource Pill}}"/>
                             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <ContentPresenter.Resources>
                                     <v:OnAccentConverter x:Key="OnAccent"/>
@@ -119,7 +120,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.5" CornerRadius="999" Padding="{TemplateBinding Padding}">
+                        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.5" CornerRadius="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource Pill}}" Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -174,7 +175,7 @@
                     <ControlTemplate TargetType="RadioButton">
                         <Border x:Name="b" Background="Transparent" CornerRadius="12" Padding="14,0">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock x:Name="icon" Text="{TemplateBinding Tag}" FontSize="17" Width="30" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" TextWrapping="NoWrap"/>
+                                <TextBlock x:Name="icon" Text="{TemplateBinding Tag}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="17" Width="32" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" TextWrapping="NoWrap"/>
                                 <ContentPresenter VerticalAlignment="Center"/>
                             </StackPanel>
                         </Border>
@@ -205,7 +206,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="b" CornerRadius="999" Background="Transparent">
+                        <Border x:Name="b" CornerRadius="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource Pill}}" Background="Transparent">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -218,9 +219,35 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!-- a quiet row in the side column: text, a "›" on the right (About, For mod authors, the site) -->
+        <Style x:Key="SideRow" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource Text2}"/>
+            <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" Background="Transparent" CornerRadius="12" Padding="14,0">
+                            <DockPanel VerticalAlignment="Center">
+                                <TextBlock DockPanel.Dock="Right" Text="›" FontSize="16" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#12FFFFFF"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <Style x:Key="SegmentHost" TargetType="Border">
             <Setter Property="Background" Value="#12FFFFFF"/>
-            <Setter Property="CornerRadius" Value="999"/>
+            <Setter Property="CornerRadius" Value="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource Pill}}"/>
             <Setter Property="Padding" Value="4"/>
         </Style>
         <!-- a tab of a segment made of plain buttons (built in code): Primary = picked, this = the rest -->

@@ -260,14 +260,14 @@ public partial class MainWindow : Window
 
     public void RefreshNexus()
     {
-        SupportSideButton.Content = "💬 " + Loc.T("start.support.write");
-        SiteSideButton.Content = "🌐 funkylauncher.com";
+        SupportSideButton.Content = Loc.T("start.support.write");
+        SiteSideButton.Content = "funkylauncher.com";
         SiteSideButton.ToolTip = Loc.T("site.tip");
         SiteSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no link to our site
-        AboutSideButton.Content = "ℹ " + Loc.T("about.side");
+        AboutSideButton.Content = Loc.T("about.side");
         AboutSideButton.ToolTip = Loc.T("about.side.tip");
         AboutSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Legal 27.11: never in the Nexus version
-        AuthorsSideButton.Content = "♥ " + (Loc.Lang == "en" ? "For mod authors" : "Авторам модов"); // stage 4 (Design variant B, Funky 28.11)
+        AuthorsSideButton.Content = Loc.Lang == "en" ? "For mod authors" : "Авторам модов"; // stage 4 (Design variant B, Funky 28.11)
         AuthorsSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Legal 27.11: never in the Nexus version
         // Nexus version (Legal 27.11, Nexus rule on programs that go online): no Software page (winget), no built-in browser
         NavSoft.Visibility = BrowserButton.Visibility = SupportSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
