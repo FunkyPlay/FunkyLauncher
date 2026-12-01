@@ -76,7 +76,7 @@ public sealed class AboutView : UserControl
         foreach (var (k, v) in new[]
         {
             (T("Отряд", "Party"), T("соло, в помощниках — нейросети и бот поддержки", "solo, with AI tools and a support bot as helpers")),
-            (T("Локации", "Locations"), "Cyberpunk 2077 · Starfield · Fallout 4"),
+            (T("Локации", "Locations"), "Starfield · Fallout 4 · Cyberpunk 2077 · GTA V"), // the home order (Funky: not about Cyberpunk)
             (T("Главный квест", "Main quest"), T("чтобы моды ставились без мучений и игра не падала", "mods that install without pain and a game that doesn't crash")),
             (T("Цена", "Price"), T("лаунчер и сборки бесплатные", "the launcher and the modlists are free")),
         })
@@ -87,10 +87,10 @@ public sealed class AboutView : UserControl
             sheet.Children.Add(new Border { BorderBrush = Res("Line"), BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(0, 11, 0, 11), Child = row });
         }
         var left = Card(sheet, special: true);
-        left.VerticalAlignment = VerticalAlignment.Top;
+        left.VerticalAlignment = VerticalAlignment.Stretch; // Design 01.12: both top cards the same height
         grid.Children.Add(left);
 
-        var right = new StackPanel();
+        var right = new Grid();
         // Level 2 · What this is (+ Level 3 behind "Read more")
         var what = new StackPanel();
         what.Children.Add(Kicker(T("Уровень 2 · Что это такое", "Level 2 · What this is")));
@@ -112,7 +112,9 @@ public sealed class AboutView : UserControl
             }) what.Children.Add(Para("•  " + line, 6));
         }
         what.Children.Add(Link(_more ? T("Свернуть ▴", "Show less ▴") : T("Читать дальше ▾", "Read more ▾"), () => { _more = !_more; Refresh(); }));
-        right.Children.Add(Card(what));
+        var whatCard = Card(what);
+        whatCard.Margin = new Thickness(0, 0, 0, 16);
+        right.Children.Add(whatCard);
 
         Grid.SetColumn(right, 2);
         grid.Children.Add(right);
