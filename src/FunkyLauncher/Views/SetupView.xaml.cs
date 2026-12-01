@@ -128,9 +128,9 @@ public partial class SetupView : UserControl
     private void RenderComposition()
     {
         var s = _main.Settings;
-        var ru = ForThisVersion(Addons.Russian(Ml.Id));
-        var adult = ForThisVersion(Addons.Adult(Ml.Id));
-        var extras = Addons.Extras(Ml.Id).Select(x => (x.Kind, Pack: ForThisVersion(x.Pack))).Where(x => x.Pack != null).ToList();
+        var ru = ForThisVersion(Packs(() => Addons.Russian(Ml.Id)));
+        var adult = ForThisVersion(Packs(() => Addons.Adult(Ml.Id)));
+        var extras = Packs(() => Addons.Extras(Ml.Id).ToList()).Select(x => (x.Kind, Pack: ForThisVersion(x.Pack))).Where(x => x.Pack != null).ToList();
         CompositionPanel.Children.Clear();
         var installed = Installed && !Updating;
         if (ru == null && adult == null && extras.Count == 0) { CompositionBox.Visibility = ApplyButton.Visibility = Visibility.Collapsed; return; }
@@ -263,8 +263,18 @@ public partial class SetupView : UserControl
     private AddonFile? ForThisVersion(AddonFile? a)
     {
         if (a == null) return null;
-        var v = Installed ? _main.Settings.InstalledVersion(Ml) ?? Ml.Version : Ml.Version;
+        // 01.12 (the Fallout 4 chat): an update installs the catalog's version — its packs are compared with that version,
+        // not the installed one (else RU / High / Ultra / 18+ vanished from an update 0.1.2 → 0.1.3)
+        var v = Updating ? Ml.Version : Installed ? _main.Settings.InstalledVersion(Ml) ?? Ml.Version : Ml.Version;
         return a.ForMainVersion.Length == 0 || a.ForMainVersion == v ? a : null;
+    }
+
+    /// <summary>A pack of this modlist: while an update is offered — the new version's (not the pinned copy of the installed one).</summary>
+    private T Packs<T>(Func<T> get)
+    {
+        var prev = Addons.CurrentFor;
+        Addons.CurrentFor = Updating ? Ml.Id : prev;
+        try { return get(); } finally { Addons.CurrentFor = prev; }
     }
 
     private Grid Row(string title, string hint, out Border right) => Row(title, hint, out right, false);
@@ -316,7 +326,7 @@ public partial class SetupView : UserControl
 
     private void PickLang(string lang)
     {
-        var ru = ForThisVersion(Addons.Russian(Ml.Id));
+        var ru = ForThisVersion(Packs(() => Addons.Russian(Ml.Id)));
         if (Installed && !Updating && ru != null) _pendingLang = lang == AppliedLang(ru) ? null : lang;
         else { _main.Settings.ModlistLang[Ml.Id] = lang; _main.Settings.Save(); }
         RenderComposition();
@@ -554,7 +564,7 @@ public partial class SetupView : UserControl
 
     private async void Apply_Click(object sender, RoutedEventArgs e)
     {
-        var ru = ForThisVersion(Addons.Russian(Ml.Id));
+        var ru = ForThisVersion(Packs(() => Addons.Russian(Ml.Id)));
         if (ru == null || _pendingLang == null) return;
         var lang = _pendingLang;
         if (lang == "ru" && !DiskSpace.Confirm(_main, _main.Settings, Ml, new[] { ru })) return;
@@ -600,7 +610,7 @@ public partial class SetupView : UserControl
     private async Task AfterInstallAsync()
     {
         var s = _main.Settings;
-        var ru = ForThisVersion(Addons.Russian(Ml.Id));
+        var ru = ForThisVersion(Packs(() => Addons.Russian(Ml.Id)));
         if (ru != null)
         {
             var lang = s.LangOf(Ml.Id);
@@ -615,7 +625,7 @@ public partial class SetupView : UserControl
         // Neon Nights (Wabbajack install wipes extra mods): ticked optional packs go on top again — the Russian
         // voice-over only with the Russian version. Nexus-list modlists got theirs during the install itself.
         if (!Mo2Profile.IsNexusList(Ml))
-            foreach (var (kind, pack) in Addons.Extras(Ml.Id))
+            foreach (var (kind, pack) in Packs(() => Addons.Extras(Ml.Id).ToList()))
             {
                 var p = ForThisVersion(pack);
                 if (p == null || !AddonService.Prefs(s, p).On || (kind == "voice" && s.LangOf(Ml.Id) != "ru")) continue;
@@ -627,7 +637,7 @@ public partial class SetupView : UserControl
                     if (r.NeedManual.Any(i => i.Done)) await AddonService.InstallAsync(s, Ml, p, level2: false, progress, CancellationToken.None);
                 }
             }
-        var adult = ForThisVersion(Addons.Adult(Ml.Id));
+        var adult = ForThisVersion(Packs(() => Addons.Adult(Ml.Id)));
         if (adult != null && (s.AdultWanted.Contains(Ml.Id) || AddonService.Prefs(s, adult).On))
         {
             s.AdultWanted.Remove(Ml.Id);
