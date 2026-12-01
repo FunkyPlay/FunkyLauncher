@@ -34,7 +34,7 @@ public static class Loc
         ["tools.title"] = ("Инструменты", "Tools"),
         ["tools.subtitle"] = ("Бесплатные инструменты Funky Launcher для игр с модами.", "Free Funky Launcher tools for modded games."),
         ["tools.backup"] = ("Бэкап сохранений", "Save backup"),
-        ["tools.backup.text"] = ("Копия сохранений перед каждым запуском и возврат в один клик.", "A copy of your saves before every launch, restored in one click."),
+        ["tools.backup.text"] = ("Копия перед запуском игры и возврат из копии.", "A copy before you play, and restore from it."), // Copywriter (Legal: can), 02.12
         ["tools.shoot"] = ("Режим съёмки", "Recording mode"),
         ["tools.shoot.text"] = ("Чистый рабочий стол для записи и стримов одной кнопкой.", "A clean desktop for recording and streaming in one click."),
         ["tools.soon"] = ("Скоро", "Soon"),
