@@ -740,9 +740,7 @@ public static class Loc
         ["chat.send"] = ("Отправить", "Send"),
         ["chat.attach"] = ("Приложить файл", "Attach file"),
         ["chat.attach.filter"] = ("Скриншот или отчёт|*.png;*.jpg;*.jpeg;*.zip|Все файлы|*.*", "Screenshot or report|*.png;*.jpg;*.jpeg;*.zip|All files|*.*"),
-        ["chat.empty"] = ("Напиши вопрос, пожелание или что не работает — поддержка ответит здесь.
-Отвечать может ИИ-помощник.", "Write a question, a wish or what doesn't work — support answers here.
-Replies may come from an AI assistant."), // Funky 01.12: say an AI may answer (no product name)
+        ["chat.empty"] = ("Напиши вопрос, пожелание или что не работает — поддержка ответит здесь.\nОтвечать может ИИ-помощник.", "Write a question, a wish or what doesn't work — support answers here.\nReplies may come from an AI assistant."), // Funky 01.12: say an AI may answer (no product name)
         ["chat.you"] = ("Ты", "You"),
         ["chat.support"] = ("Поддержка FunkyPlay", "FunkyPlay support"),
         ["chat.sending"] = ("Отправляю…", "Sending…"),
