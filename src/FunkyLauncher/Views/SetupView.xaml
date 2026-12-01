@@ -29,11 +29,14 @@
             <!-- Checks: one card — the summary on top, the checks as rows -->
             <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="24,20" VerticalAlignment="Top">
             <DockPanel>
-                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
-                    <Button x:Name="RecheckButton" DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Height="38" Click="Recheck_Click"/>
-                    <Button x:Name="GameFolderButton" DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Height="38" Margin="0,0,10,0" Visibility="Collapsed" Click="GameFolder_Click"/>
-                    <TextBlock x:Name="CheckTitle" FontFamily="{StaticResource TitleFont}" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                </DockPanel>
+                <!-- Design 01.12: the title on its own line, the two smaller buttons under it -->
+                <StackPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+                    <TextBlock x:Name="CheckTitle" FontFamily="{StaticResource TitleFont}" FontSize="22" FontWeight="SemiBold" TextWrapping="NoWrap"/>
+                    <WrapPanel Margin="0,10,0,0">
+                        <Button x:Name="GameFolderButton" Style="{StaticResource SecondaryButton}" Height="34" FontSize="13" Padding="16,0" Margin="0,0,8,0" Visibility="Collapsed" Click="GameFolder_Click"/>
+                        <Button x:Name="RecheckButton" Style="{StaticResource SecondaryButton}" Height="34" FontSize="13" Padding="16,0" Click="Recheck_Click"/>
+                    </WrapPanel>
+                </StackPanel>
                 <Border x:Name="CheckSummary" DockPanel.Dock="Top" CornerRadius="14" Padding="16,12" Margin="0,0,0,6" Visibility="Collapsed">
                     <TextBlock x:Name="CheckSummaryText" FontSize="14.5" FontWeight="SemiBold"/>
                 </Border>

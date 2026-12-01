@@ -55,7 +55,7 @@ public static class Shortcut
     private static void FillTray(StackPanel root)
     {
         root.Children.Clear();
-        var tray = new CheckBox { Content = new TextBlock { Text = Ui.T("Пункты «Играть в …» в меню значка лаунчера у часов (правый клик)", "\"Play …\" items in the launcher's tray icon menu (right-click)"), TextWrapping = TextWrapping.Wrap, MaxWidth = 460 }, IsChecked = BuildTools.Settings.TrayPlay };
+        var tray = new CheckBox { Content = new TextBlock { Text = Ui.T("Пункты «Играть в …» в меню значка лаунчера у часов (правый клик)", "\"Play …\" items in the launcher's tray icon menu (right-click)"), TextWrapping = TextWrapping.Wrap }, IsChecked = BuildTools.Settings.TrayPlay, Style = Application.Current?.TryFindResource("SwitchRowApp") as Style }; // style v5: name left, switch right
         tray.Click += (_, _) => { BuildTools.Settings.TrayPlay = tray.IsChecked == true; BuildTools.Settings.Save(); BuildTools.Log("tray play: " + BuildTools.Settings.TrayPlay); BuildTools.RefreshUi(); };
         root.Children.Add(tray);
         root.Children.Add(Ui.Text(Ui.T("Крестик закрывает окно в трей, лаунчер остаётся у часов. Выйти совсем — правый клик по значку → «Выход».",

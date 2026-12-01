@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using FunkyLauncher.Core;
 
 namespace FunkyLauncher.Services.Build;
@@ -138,7 +139,8 @@ public static class Profiles
             row.Children.Add(Ui.Button((active == name ? "✓ " : "") + (name.Length == 0 ? Ui.T("Сборка целиком", "Whole modlist") : name), () =>
             {
                 BuildData.Current.ActiveProfile[m.Id] = name; BuildData.Save(); BuildTools.RefreshUi();
-            }, primary: active == name, height: 30));
+            }, height: 30));
+        foreach (var b in row.Children.OfType<Button>()) if ((b.Content as string)?.StartsWith("✓") == true) b.Background = new SolidColorBrush(Color.FromArgb(0x29, 0xFF, 0xFF, 0xFF));
         return row;
     }
 
@@ -161,10 +163,12 @@ public static class Profiles
             var box = new StackPanel();
             box.Children.Add(new TextBlock { Text = (active == name ? "● " : "○ ") + (name.Length == 0 ? Ui.T("Сборка целиком (как у Funky)", "Whole modlist (as Funky made it)") : name), FontSize = 14, FontWeight = FontWeights.SemiBold });
             if (p != null) box.Children.Add(Ui.Text(Ui.T($"выключено модов: {p.Off.Count}", $"mods off: {p.Off.Count}"), 12.5, top: 2));
-            var row = Ui.Row(Ui.Button(active == name ? Ui.T("✓ Играть этим", "✓ Playing this") : Ui.T("Играть этим", "Play this"), () =>
+            var pick = Ui.Button(active == name ? Ui.T("✓ Играть этим", "✓ Playing this") : Ui.T("Играть этим", "Play this"), () =>
             {
                 BuildData.Current.ActiveProfile[m.Id] = name; BuildData.Save(); BuildTools.RefreshUi(); Fill(root);
-            }, primary: active == name, height: 30));
+            }, height: 30);
+            if (active == name) pick.Background = new SolidColorBrush(Color.FromArgb(0x29, 0xFF, 0xFF, 0xFF)); // Design 01.12: grey with a check, not pink (PLAY above is the pink one)
+            var row = Ui.Row(pick);
             if (p != null)
             {
                 var editor = new StackPanel { Visibility = Visibility.Collapsed, Margin = new Thickness(0, 8, 0, 0) };
@@ -187,7 +191,13 @@ public static class Profiles
                 box.Children.Add(editor);
             }
             else box.Children.Add(row);
-            root.Children.Add(Ui.Card(box));
+            var card = Ui.Card(box);
+            if (active == name) // the picked profile: a soft pink→cyan fill and a 50% pink edge (style v5)
+            {
+                card.Background = new LinearGradientBrush(Color.FromArgb(0x33, 0xFF, 0x3F, 0xD2), Color.FromArgb(0x14, 0x7A, 0xE8, 0xFF), 0);
+                card.BorderBrush = new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0x3F, 0xD2));
+            }
+            root.Children.Add(card);
         }
 
         root.Children.Add(new Border { Height = 10 });

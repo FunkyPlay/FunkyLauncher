@@ -362,7 +362,7 @@ public static class Loc
         ["soft.open.tg"] = ("Открыть в Telegram", "Open in Telegram"),
 
         ["setup.back"] = ("← Библиотека", "← Library"),
-        ["setup.update"] = ("ОБНОВИТЬ ДО {0}", "UPDATE TO {0}"),
+        ["setup.update"] = ("Обновить до {0}", "Update to {0}"),
         ["setup.update.note"] = ("Новая версия {0} поставится в отдельную папку {1}. Текущая версия {2} останется — если новая не запустится, в библиотеке можно вернуться к старой. Уже скачанные моды повторно не качаются.", "The new version {0} goes into a separate folder {1}. The current version {2} stays — if the new one does not start, you can go back in the library. Mods you already downloaded are not downloaded again."),
         ["setup.verify.small"] = ("Проверить файлы", "Verify files"),
         ["inst.update.done"] = ("Готово! Версия {0} установлена. Прошлая версия сохранена — к ней можно вернуться в библиотеке.", "Done! Version {0} is installed. The previous version is kept — you can go back to it in the library."),
@@ -494,6 +494,7 @@ public static class Loc
         ["lib.installed"] = ("Установлено", "Installed"),
         ["lib.beta"] = ("Бета", "Beta"),
         ["lib.available"] = ("Доступно · {0} ГБ", "Available · {0} GB"),
+        ["lib.available.nosize"] = ("Доступно", "Available"),
         ["lib.soon"] = ("Скоро", "Coming soon"),
         ["lib.open"] = ("Открыть", "Open"),
         ["lib.mods"] = ("{0} модов", "{0} mods"),

@@ -56,14 +56,14 @@ public partial class LibraryView : UserControl
         var installed = m.IsReleased && s.IsInstalled(m);
         var img = Images.Load(BannerOf(m));
         var (chip, chipFg) = !m.IsReleased ? (Loc.T("lib.soon"), "Text2")
-            : installed ? (Loc.T("lib.installed") + (s.InstalledVersion(m) is { Length: > 0 } v ? " · " + v : ""), "Cyan") : (Loc.F("lib.available", m.SizeGb), "Pink");
+            : installed ? (Loc.T("lib.installed") + (s.InstalledVersion(m) is { Length: > 0 } v ? " · " + v : ""), "Cyan") : (m.SizeGb > 0 ? Loc.F("lib.available", m.SizeGb) : Loc.T("lib.available.nosize"), "Pink");
         if (m.Beta && m.IsReleased) chip += " · " + Loc.T("lib.beta");
         var grid = new Grid();
         grid.Children.Add(new Border { CornerRadius = new CornerRadius(30), Background = new LinearGradientBrush(Color.FromArgb(0x00, 6, 6, 9), Color.FromArgb(0xF2, 6, 6, 9), 90) { StartPoint = new Point(0, 0.25), EndPoint = new Point(0, 1) } });
         grid.Children.Add(new Border
         {
             HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(26, 24, 0, 0), CornerRadius = new CornerRadius(14), Padding = new Thickness(12, 4, 12, 4),
-            Background = new SolidColorBrush(Color.FromArgb(0x99, 0x0A, 0x0A, 0x10)), BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(1),
+            Background = new SolidColorBrush(Color.FromArgb(0xD9, 0x0A, 0x0A, 0x10)), BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(1), // Design 01.12: readable over bright lights
             Child = new TextBlock { Text = chip, FontSize = 12.5, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource(chipFg) },
         });
         var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(28, 0, 28, 26) };
