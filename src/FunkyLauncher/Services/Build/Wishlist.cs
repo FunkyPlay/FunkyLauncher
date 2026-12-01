@@ -116,8 +116,25 @@ public static class Wishlist
         var d = BuildData.Current;
         var status = Ui.Text("", 12.5, Ui.Cyan, top: 4);
 
+        // style v5 (Design launcher_wish, Funky "да, берём" 01.12): "My list" with "Update prices ›" on top, the search inside the card
+        var head = new DockPanel { Margin = new Thickness(0, 0, 0, 12) };
+        if (d.Wish.Count > 0)
+        {
+            var upd = new TextBlock { Text = Ui.T("Обновить цены", "Update prices"), FontSize = 13.5, FontWeight = FontWeights.SemiBold, Foreground = Ui.Cyan, Cursor = System.Windows.Input.Cursors.Hand, VerticalAlignment = VerticalAlignment.Center };
+            upd.MouseLeftButtonUp += async (_, _) =>
+            {
+                status.Text = Ui.T("Обновляю цены…", "Updating prices…");
+                await RefreshAsync();
+                Fill(root);
+            };
+            DockPanel.SetDock(upd, Dock.Right);
+            head.Children.Add(upd);
+        }
+        head.Children.Add(new TextBlock { Text = Ui.T("Мой список", "My list"), FontFamily = (FontFamily)Application.Current.FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 22 });
+        root.Children.Add(head);
+
         // find and add
-        var search = new TextBox { Width = 300, Height = 30, FontSize = 13, VerticalContentAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0), ToolTip = Ui.T("Название игры", "Game title") };
+        var search = new TextBox { Height = 44, FontSize = 13.5, VerticalContentAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0), ToolTip = Ui.T("Название игры", "Game title") };
         var found = new StackPanel();
         async void Find()
         {
@@ -139,25 +156,16 @@ public static class Wishlist
             }
         }
         search.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter) Find(); };
-        root.Children.Add(Ui.Row(search, Ui.Button(Ui.T("Найти игру", "Find a game"), Find, height: 30)));
+        var find = Ui.Button(Ui.T("Найти игру", "Find a game"), Find, height: 44);
+        find.Margin = new Thickness(0);
+        var searchRow = new DockPanel();
+        DockPanel.SetDock(find, Dock.Right);
+        searchRow.Children.Add(find);
+        searchRow.Children.Add(search);
+        root.Children.Add(searchRow);
         root.Children.Add(found);
         root.Children.Add(status);
-
-        root.Children.Add(new Border { Height = 12 });
-        var head = new DockPanel();
-        if (d.Wish.Count > 0)
-        {
-            var upd = Ui.Button(Ui.T("Обновить цены", "Update prices"), async () =>
-            {
-                status.Text = Ui.T("Обновляю цены…", "Updating prices…");
-                await RefreshAsync();
-                Fill(root);
-            }, height: 30);
-            DockPanel.SetDock(upd, Dock.Right);
-            head.Children.Add(upd);
-        }
-        head.Children.Add(Ui.Title(Ui.T("Мой список", "My list")));
-        root.Children.Add(head);
+        root.Children.Add(new Border { Height = 1, Background = (Brush)Application.Current.FindResource("Line"), Margin = new Thickness(0, 12, 0, 0) });
         if (d.Wish.Count == 0) root.Children.Add(Ui.Text(Ui.T("Пусто — найди игру выше.", "Empty — find a game above."), top: 4));
         string[] colors = { "#FF3FD2", "#7AE8FF", "#FFB25C", "#8B7BFF", "#7CE38B" };
         foreach (var g in d.Wish)
@@ -168,11 +176,12 @@ public static class Wishlist
                 Child = new TextBlock { Text = g.Title.Length > 0 ? g.Title[..1].ToUpperInvariant() : "?", FontSize = 18, FontWeight = FontWeights.Bold, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
             DockPanel.SetDock(tile, Dock.Left);
             row.Children.Add(tile);
-            var del = Ui.Button("✕", () => { d.Wish.Remove(g); BuildData.Save(); Fill(root); }, height: 30);
+            var del = Ui.Button("✕", () => { d.Wish.Remove(g); BuildData.Save(); Fill(root); }, height: 34);
+            del.Width = 34; del.Padding = new Thickness(0); del.Margin = new Thickness(10, 0, 0, 0);
             del.ToolTip = Ui.T("Убрать из списка", "Remove from the list");
             DockPanel.SetDock(del, Dock.Right);
             row.Children.Add(del);
-            var tg = Ui.Button(Ui.T("Скидки в Telegram", "Discounts in Telegram"), () => { try { Process.Start(new ProcessStartInfo(Bot) { UseShellExecute = true }); } catch { } }, primary: true, height: 30);
+            var tg = Ui.Button(Ui.T("Скидки в Telegram", "Discounts in Telegram"), () => { try { Process.Start(new ProcessStartInfo(Bot) { UseShellExecute = true }); } catch { } }, height: 38); // style v5: a grey second button
             DockPanel.SetDock(tg, Dock.Right);
             row.Children.Add(tg);
             var info = new StackPanel { VerticalAlignment = VerticalAlignment.Center };

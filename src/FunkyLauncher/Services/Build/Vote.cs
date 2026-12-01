@@ -57,8 +57,10 @@ public static class Vote
     private static void Fill(StackPanel root)
     {
         root.Children.Clear();
-        root.Children.Add(Ui.Text(Ui.T("Funky учтёт голоса, решает сам. Голос бесплатный и ни с чем не связан: ни донат, ни что-то ещё не даёт лишних голосов.",
-            "Funky takes the votes into account and decides himself. Voting is free and tied to nothing: no donation or anything else gives extra votes."), 12.5, bottom: 8));
+        // style v5 (Design launcher_vote, Funky "да, берём" 01.12)
+        root.Children.Add(new TextBlock { Text = Ui.T("Что делаем дальше?", "What do we make next?"), FontFamily = (System.Windows.Media.FontFamily)Application.Current.FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 22, Margin = new Thickness(0, 0, 0, 8) });
+        root.Children.Add(Ui.Text(Ui.T("Funky учтёт голоса, решает сам. Ни донат, ни что-то ещё не даёт лишних голосов.",
+            "Funky takes the votes into account and decides himself. No donation or anything else gives extra votes."), 14, Ui.TextBrush, bottom: 14));
         if (!On)
         {
             root.Children.Add(Ui.Title(Ui.T("Скоро", "Soon")));
@@ -67,7 +69,9 @@ public static class Vote
         }
         var status = Ui.Text("", 12.5, Ui.Cyan, top: 6);
         var box = new StackPanel();
-        root.Children.Add(Ui.Row(Ui.Button(Ui.T("Показать голосование", "Show the vote"), async () => await LoadAsync(box, status), primary: true, height: 32)));
+        var show = Ui.Button(Ui.T("Показать голосование", "Show the vote"), async () => await LoadAsync(box, status), primary: true, height: 46);
+        show.Style = (Style)Application.Current.FindResource("MainButton"); show.HorizontalAlignment = HorizontalAlignment.Left;
+        root.Children.Add(show);
         root.Children.Add(Ui.Text(Ui.T("По нажатию отправим на наш сервер случайный номер лаунчера и язык — чтобы считать один голос с лаунчера. Имя и почта не нужны.",
             "On press we send our server a random launcher number and the language — to count one vote per launcher. No name or email."), 12, top: 4));
         root.Children.Add(box);

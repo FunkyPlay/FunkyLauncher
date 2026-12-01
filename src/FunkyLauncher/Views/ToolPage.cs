@@ -31,7 +31,7 @@ public sealed class ToolPage : UserControl
         root.Children.Add(new TextBlock { Text = t.Text, FontSize = 14, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 18) });
         FrameworkElement el;
         try { el = t.Create(); } catch (Exception ex) { el = new TextBlock { Text = ex.Message, TextWrapping = TextWrapping.Wrap }; }
-        root.Children.Add(new Border { Style = (Style)FindResource("CardBorder"), Padding = new Thickness(24, 20, 24, 20), Child = el });
+        root.Children.Add(new Border { Style = (Style)FindResource(_id == "vote" ? "SpecialCardBorder" : "CardBorder"), Padding = new Thickness(24, 22, 24, 22), Child = el }); // style v5: voting is a special card
         Content = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = root };
     }
 }
