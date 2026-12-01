@@ -323,44 +323,6 @@
    "touchesOutsideModFolder": false
   },
   {
-   "id": "CCXL - Nipple Piercings - VTK Angel Body",
-   "level": 1,
-   "displayName": {
-    "ru": "Украшения для тела",
-    "en": "Body jewelry"
-   },
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 26634,
-    "fileId": 147016,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/26634?tab=files&file_id=147016"
-   },
-   "archive": {
-    "localFileName": "CCXL - Nipple Piercings - VTK Angel Body-26634-1-3-1780085219.zip",
-    "size": 746599,
-    "sha256": "fa09ff1d4ffde0198b7d48bd49697663d7d7376194aa5fc133a411ad19a447fc",
-    "wabbajackXxHash64": null
-   },
-   "modFolder": "CCXL - Nipple Piercings - VTK Angel Body",
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "expectedTopFolders": [
-     "archive",
-     "r6"
-    ],
-    "fileCount": 3
-   },
-   "modlist": {
-    "insertAbove": "More Head and Body Meshes",
-    "fallbackInsertBelow": "Hyst_Angel_BodyMod 14896 3.0.0 2026"
-   },
-   "dependsOn": [],
-   "touchesOutsideModFolder": false
-  },
-  {
    "id": "Naughty Animations - Sexy dances",
    "level": 2,
    "displayName": {
@@ -642,6 +604,144 @@
    },
    "dependsOn": [],
    "touchesOutsideModFolder": false
+  },
+  {
+   "id": "Peachu Bikini 7131 1.1 2026",
+   "level": 1,
+   "displayName": {
+    "ru": "Бикини Peachu",
+    "en": "Peachu bikini"
+   },
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 7131,
+    "fileId": 79863,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/7131?tab=files&file_id=79863"
+   },
+   "archive": {
+    "localFileName": "Peachu Bikini - Archive XL-7131-1-1-1718044913.zip",
+    "size": 12440223,
+    "sha256": "221efaa011b4d361f19f98c4d979d77027b28f8f9d117923fcae7013c9314062",
+    "wabbajackXxHash64": null
+   },
+   "modFolder": "Peachu Bikini 7131 1.1 2026",
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/Hyst_Bikini_Peachu_XL.archive",
+      "archive/pc/mod/Hyst_Bikini_Peachu_XL.archive"
+     ],
+     [
+      "archive/pc/mod/peachu_bikini_XL.xl",
+      "archive/pc/mod/peachu_bikini_XL.xl"
+     ],
+     [
+      "r6/tweaks/peachu_xl/peachu_bikini.yaml",
+      "r6/tweaks/peachu_xl/peachu_bikini.yaml"
+     ]
+    ]
+   },
+   "modlist": {
+    "insertAbove": "Veegee Shoes pack RB - FEM V",
+    "fallbackInsertBelow": "French Lingerie XL"
+   },
+   "dependsOn": [
+    "PeachuHyst AtelierStore 6943 1.09 2026"
+   ],
+   "touchesOutsideModFolder": false
+  },
+  {
+   "id": "PeachuHyst AtelierStore 6943 1.09 2026",
+   "level": 1,
+   "displayName": {
+    "ru": "Магазин одежды PeachuHyst",
+    "en": "PeachuHyst clothing store"
+   },
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 6943,
+    "fileId": 47938,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6943?tab=files&file_id=47938"
+   },
+   "archive": {
+    "localFileName": "PeachuHyst_AtelierStore-6943-1-09-1692276284.zip",
+    "size": 16117,
+    "sha256": "13223933300924ec52c58f950ccc1cd36637c9d6aa6d684a8cd8d0e0514fee89",
+    "wabbajackXxHash64": null
+   },
+   "modFolder": "PeachuHyst AtelierStore 6943 1.09 2026",
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/PeachuHystAtelierStore.archive",
+      "archive/pc/mod/PeachuHystAtelierStore.archive"
+     ],
+     [
+      "r6/scripts/PeachuHystVirtualStore-atelier-store.reds",
+      "r6/scripts/PeachuHystVirtualStore-atelier-store.reds"
+     ]
+    ]
+   },
+   "modlist": {
+    "insertAbove": "Peachu Bikini 7131 1.1 2026",
+    "fallbackInsertBelow": "French Lingerie XL"
+   },
+   "dependsOn": [],
+   "touchesOutsideModFolder": false
+  },
+  {
+   "id": "V's sexy piercings Part 2 ANGEL v2 15975 2.0 2026",
+   "level": 1,
+   "displayName": {
+    "ru": "Пирсинг для тела Angel",
+    "en": "Body piercings for Angel"
+   },
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 15975,
+    "fileId": 92254,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/15975?tab=files&file_id=92254"
+   },
+   "archive": {
+    "localFileName": "V's sexy piercings - Part 2 - (ANGEL v2.x)-15975-2-0-1731791560.zip",
+    "size": 9062882,
+    "sha256": "02012b8aaa808424d80999137a65eb0bbe649891ff92c8a98becd08e329da251",
+    "wabbajackXxHash64": null
+   },
+   "modFolder": "V's sexy piercings Part 2 ANGEL v2 15975 2.0 2026",
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/V_intimate_piercings_part2.xl",
+      "archive/pc/mod/V_intimate_piercings_part2.xl"
+     ],
+     [
+      "archive/pc/mod/V_intimate_piercings_part2_ANGEL_v2x.archive",
+      "archive/pc/mod/V_intimate_piercings_part2_ANGEL_v2x.archive"
+     ],
+     [
+      "codes.txt",
+      "codes.txt"
+     ],
+     [
+      "piercings_pt2_items.png",
+      "piercings_pt2_items.png"
+     ],
+     [
+      "r6/tweaks/V_intimate_piercings_part2.yaml",
+      "r6/tweaks/V_intimate_piercings_part2.yaml"
+     ]
+    ]
+   },
+   "modlist": {
+    "insertAbove": "More Head and Body Meshes",
+    "fallbackInsertBelow": "Hyst_Angel_BodyMod 14896 3.0.0 2026"
+   },
+   "dependsOn": [],
+   "touchesOutsideModFolder": false
   }
  ],
  "changes": [
@@ -651,6 +751,7 @@
   "12.11: порядок модов в файле приведён к порядку личного профиля (Hyst_NPCs выше Judy, как в 0.1.0)",
   "12.11: версия под 0.1.1 — якоря пересчитаны по английской основе 0.1.1; Naughty Animations blocked (первый выпуск без сцен); Hotscenes и Hotscenes Add в дополнение не входят совсем.",
   "14.11: под 0.1.2 — якоря без изменений (проверено по профилю Wabbajack 0.1.2).",
-  "0.1.3 (2026-11-17): без изменений состава, версия под 0.1.3."
+  "0.1.3 (2026-11-17): без изменений состава, версия под 0.1.3.",
+  "01.12.2026 (следующая версия Neon): +Peachu Bikini 7131, +PeachuHyst Atelier Store 6943 (нужен бикини), +V's sexy piercings Part 2 ANGEL 15975; −CCXL Nipple Piercings 26634 (автор в чёрном списке, Юридические 27.11). Тест Funky 28.11."
  ]
 }

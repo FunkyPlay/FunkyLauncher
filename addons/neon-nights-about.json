@@ -143,12 +143,6 @@
    "en": "Asterina hairstyle with hair physics",
    "author": "wingdeer"
   },
-  "AtomiicXHyst Summer Laces Bikini": {
-   "ru": "Кружевной купальник, 18 вариантов",
-   "en": "Lace bikini, 18 variants",
-   "author": "LxRHyst",
-   "authorId": 114587558
-  },
   "Audioware 12001 1.11.0 2026": {
    "ru": "Свои звуки в игре без REDmod",
    "en": "Custom sounds in game without REDmod",
@@ -538,21 +532,6 @@
    "ru": "30+ своих номерных знаков на машинах",
    "en": "30+ custom licence plates on cars",
    "author": "keen"
-  },
-  "ef - Barghest Stash": {
-   "ru": "Тайник с оружием «Баргеста» в Догтауне",
-   "en": "Hidden Barghest weapon stash in Dogtown",
-   "author": "Eva_Fan"
-  },
-  "ef_Coronado_Safehouse 32504 1.2 2026": {
-   "ru": "Убежище в Ранчо-Коронадо",
-   "en": "A safehouse in Rancho Coronado",
-   "author": "Eva_Fan"
-  },
-  "ef_dependencies_v": {
-   "ru": "Мебель и предметы для других модов",
-   "en": "Furniture and props other mods need",
-   "author": "eva_fan"
   },
   "EKT_Preem_hair_Wingdeer_hair_Patch": {
    "ru": "Улучшенные причёски WINGDEER (Preem hair)",
@@ -1405,11 +1384,6 @@
    "author": "Deceptious",
    "authorId": 4035601
   },
-  "Night Story hair CCXL": {
-   "ru": "Причёска Night Story для женской Ви",
-   "en": "Night Story hairstyle for female V",
-   "author": "Atomiic"
-  },
   "NightCityVisualsNulled": {
    "ru": "Исправляет освещение города для модов света",
    "en": "Fixes city lighting for lighting mods",
@@ -1577,21 +1551,6 @@
    "author": "sabbath7991",
    "authorId": 95259598
   },
-  "PMU - Bombshell Set - Vol 1": {
-   "ru": "22 позы для женской Ви",
-   "en": "22 poses for female V",
-   "author": "Zwei - Rev"
-  },
-  "PMU - Bombshell Set - Vol 2": {
-   "ru": "24 позы для женской Ви",
-   "en": "24 poses for female V",
-   "author": "Zwei - Rev"
-  },
-  "PMU - Bombshell Set - Vol 3": {
-   "ru": "31 поза для женской Ви и парные позы",
-   "en": "31 poses for female V plus paired poses",
-   "author": "Zwei - Rev"
-  },
   "Porsche 911 GT3 RS White_Black": {
    "ru": "Porsche 911 GT3 RS 2023",
    "en": "2023 Porsche 911 GT3 RS",
@@ -1753,11 +1712,6 @@
    "en": "V reacts to events, Johnny comments on the road",
    "author": "MisterChedda",
    "authorId": 185259609
-  },
-  "Rev's Poses - Covergirl Pack": {
-   "ru": "26 модных поз для фоторежима",
-   "en": "26 fashion poses for photo mode",
-   "author": "Rev - Zwei - Veegee"
   },
   "Rev's Poses - Pictures of You": {
    "ru": "21 поза для портретов женской Ви",
@@ -2247,11 +2201,6 @@
    "author": "Kvalyr",
    "authorId": 3606798
   },
-  "Zwei Custom PMU Pose Packs Core": {
-   "ru": "Основа для наборов поз Zwei",
-   "en": "Core for Zwei pose packs",
-   "author": "Zwei"
-  },
   "Curbside 35922 1.0.1 2026": {
    "ru": "Вызванная машина подъезжает прямо к вам и едет следом",
    "en": "Your summoned car pulls up right next to you and follows",
@@ -2283,6 +2232,86 @@
    "ru": "Русский перевод настроек Curbside (перевод infinitirusorg)",
    "en": "Russian translation of Curbside settings (by infinitirusorg)",
    "author": "infinitirusorg"
+  },
+  "Stealthrunner 7616 1.11.6 2026": {
+   "ru": "Задания «призрак» и «без убийств» почти в каждом квесте, награды и своя ветка навыков (выключен, включается в «Моды сборки»)",
+   "en": "Ghost / no-kill objectives in most quests, rewards and its own skill tree (off by default, switch on in Mods of the modlist)",
+   "author": "RMK"
+  },
+  "Melee Attack Variety 32817 1.1.2 2026": {
+   "ru": "Больше разных ударов в ближнем бою из неиспользованных анимаций игры (выключен)",
+   "en": "More melee attack variety from the game's unused animations (off by default)",
+   "author": "dnbnhlp"
+  },
+  "Lean Anywhere 9938 1.1 2026": {
+   "ru": "Облокотиться и выглянуть почти везде: перила, балконы, края крыш (выключен)",
+   "en": "Lean and peek almost anywhere: railings, balconies, roof edges (off by default)",
+   "author": "keanuWheeze"
+  },
+  "No Crowd Panic from Stealth 7360 1.0.0 2026": {
+   "ru": "Прохожие не разбегаются от тихих захватов и переноски тел",
+   "en": "Passers-by don't panic at stealth grabs and body carrying",
+   "author": "anygoodname"
+  },
+  "Ragdoll Execution Fix 23206 1.0.2 2026": {
+   "ru": "Лежачие враги не дёргаются при добивании",
+   "en": "Downed enemies no longer twitch during finishers",
+   "author": "Lain"
+  },
+  "Finisher Grace Fix 34456 1.0.0 2026": {
+   "ru": "Добивание больше не срывается из-за скрытой механики игры",
+   "en": "Finishers no longer fail because of a hidden game mechanic",
+   "author": "dnbnhlp"
+  },
+  "Melee Finisher Camera Fix 32173 1 2026": {
+   "ru": "Камера не залипает на убитом после добивания",
+   "en": "The camera no longer sticks to the body after a finisher",
+   "author": "dnbnhlp"
+  },
+  "Machete Finisher Kill Fix 34454 1 2026": {
+   "ru": "Добивание мачете убивает, а не оглушает",
+   "en": "Machete finishers kill instead of knocking out",
+   "author": "dnbnhlp"
+  },
+  "Gorilla Arms Aerial Takedown Fix 34044 1.0.1 2026": {
+   "ru": "Добивание в прыжке становится смертельным",
+   "en": "Aerial takedowns become lethal",
+   "author": "dnbnhlp"
+  },
+  "Mantis Blades Aerial Takedown Fix 34044 1.0.1 2026": {
+   "ru": "Добивание в прыжке становится смертельным",
+   "en": "Aerial takedowns become lethal",
+   "author": "dnbnhlp"
+  },
+  "The Assassins Of Night City PM 11465 2.2.3 2026": {
+   "ru": "Позы для фоторежима «Убийцы Найт-Сити»",
+   "en": "Photo mode poses: The Assassins of Night City",
+   "author": "busyvampire"
+  },
+  "Action Pose Pack 8698 1.01 2026": {
+   "ru": "Позы для фоторежима: экшен и оружие",
+   "en": "Photo mode poses: action and weapons",
+   "author": "Subleader"
+  },
+  "V's Santo Domingo Safehouse 24408 1.3 2026": {
+   "ru": "Убежище Ви в Ранчо Коронадо: гараж, дом, кровать, душ, гардероб",
+   "en": "V's safehouse in Rancho Coronado: garage, house, bed, shower, wardrobe",
+   "author": "ThaFunktopus"
+  },
+  "Peachu Bikini 7131 1.1 2026": {
+   "ru": "Бикини Peachu (18+)",
+   "en": "Peachu bikini (18+)",
+   "author": "Hyst - Peachu"
+  },
+  "PeachuHyst AtelierStore 6943 1.09 2026": {
+   "ru": "Магазин одежды PeachuHyst в компьютере (18+)",
+   "en": "PeachuHyst clothing store on the computer (18+)",
+   "author": "Hyst - Peachu"
+  },
+  "V's sexy piercings Part 2 ANGEL v2 15975 2.0 2026": {
+   "ru": "Пирсинг для тела Angel (18+)",
+   "en": "Body piercings for the Angel body (18+)",
+   "author": "Tonydiz"
   }
  }
 }
