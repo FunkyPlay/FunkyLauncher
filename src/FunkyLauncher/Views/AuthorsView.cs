@@ -84,6 +84,9 @@ public sealed class AuthorsView : UserControl
 
     public void Refresh()
     {
+        // the list and the form live on between redraws: take them out of the old page first (else a language switch crashed)
+        if (_list.Parent is Panel lp) lp.Children.Remove(_list);
+        if (_form.Parent is Border fb) fb.Child = null;
         _all ??= Collect(_main.Settings);
         var outer = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         var root = new StackPanel { Margin = new Thickness(6, 22, 26, 26) };
