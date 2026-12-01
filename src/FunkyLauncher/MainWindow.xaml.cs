@@ -216,6 +216,19 @@ public partial class MainWindow : Window
         try { Services.PlayService.OpenUrl(SiteLinks.Home); } catch { }
     }
 
+    private Views.AuthorsView? _authors;
+
+    /// <summary>Stage 4: the "Mod authors" page (not one of the menu pages).</summary>
+    public void ShowAuthors()
+    {
+        _authors ??= new Views.AuthorsView(this);
+        foreach (var n in new[] { NavHome, NavLibrary, NavSoft, NavTools, NavSettings }) n.IsChecked = false;
+        _authors.Refresh();
+        Page.Content = _authors;
+    }
+
+    private void AuthorsSide_Click(object sender, RoutedEventArgs e) => ShowAuthors();
+
     private void AboutSide_Click(object sender, RoutedEventArgs e)
     {
         try { Services.PlayService.OpenUrl(SiteLinks.About); } catch { }
@@ -254,6 +267,8 @@ public partial class MainWindow : Window
         AboutSideButton.Content = "ℹ " + Loc.T("about.side");
         AboutSideButton.ToolTip = Loc.T("about.side.tip");
         AboutSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Legal 27.11: never in the Nexus version
+        AuthorsSideButton.Content = "♥ " + (Loc.Lang == "en" ? "For mod authors" : "Авторам модов"); // stage 4 (Design variant B, Funky 28.11)
+        AuthorsSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Legal 27.11: never in the Nexus version
         // Nexus version (Legal 27.11, Nexus rule on programs that go online): no Software page (winget), no built-in browser
         NavSoft.Visibility = BrowserButton.Visibility = SupportSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
         var ok = WabbajackService.IsNexusLoggedIn;

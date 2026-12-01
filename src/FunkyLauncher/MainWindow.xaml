@@ -48,7 +48,7 @@
                 <!-- always in sight: the support chat inside the launcher -->
                 <Button x:Name="SupportSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="40" FontSize="12.5" Padding="6,0,6,0" Margin="0,0,0,10" Click="SupportSide_Click"/>
                 <!-- 28.11 (Funky via Design): "Mod authors" (variant B) comes here in stage 4 — below About, above support; not in the Nexus version -->
-                <Button x:Name="AuthorsSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="40" FontSize="12.5" Padding="6,0,6,0" Margin="0,0,0,8" Visibility="Collapsed"/>
+                <Button x:Name="AuthorsSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="40" FontSize="12.5" Padding="6,0,6,0" Margin="0,0,0,8" Visibility="Collapsed" Click="AuthorsSide_Click"/>
                 <!-- 27.11 (Funky): "About" — the site page about the project; 28.11 layout: right above support. Not in the Nexus version -->
                 <Button x:Name="AboutSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="40" FontSize="12.5" Padding="6,0,6,0" Margin="0,0,0,8" Click="AboutSide_Click"/>
                 <!-- Funky 24.11: our site always in sight -->
