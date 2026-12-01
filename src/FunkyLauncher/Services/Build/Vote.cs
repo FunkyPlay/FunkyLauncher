@@ -95,6 +95,9 @@ public static class Vote
             var opts = (o["options"] as JsonArray)?.OfType<JsonObject>().ToList() ?? new();
             var sum = opts.Sum(x => x["votes"]?.GetValue<int>() ?? 0);
             var total = o["total"]?.GetValue<int>() is int t && t >= sum ? t : sum;
+            // the vote kept on this PC counts only while the server still has a vote for that answer (a reset poll forgets it)
+            if (mine.Length > 0 && o["my"] == null && !opts.Any(x => x["id"]?.ToString() == mine && (x["votes"]?.GetValue<int>() ?? 0) > 0))
+            { mine = ""; d.VoteMine = ""; BuildData.Save(); }
             var voted = mine.Length > 0 && opts.Any(x => x["id"]?.ToString() == mine);
             if (voted)
                 box.Children.Add(new TextBlock { Text = "✓ " + Ui.T("Твой голос: ", "Your vote: ") + opts.First(x => x["id"]?.ToString() == mine)["title"] + Ui.T(". Можно поменять до конца голосования.", ". You can change it until the vote ends."),
