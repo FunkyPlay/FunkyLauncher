@@ -66,4 +66,40 @@ public static class Archives
         }
         if (!Directory.EnumerateFileSystemEntries(outDir).Any()) throw new InvalidOperationException("empty archive");
     }, token);
+
+    /// <summary>
+    /// 01.12: takes ONE file out of an archive — the shortest entry whose path ends with <paramref name="relPath"/>
+    /// ("red4ext/RED4ext.dll" also matches "RED4ext 1.31/red4ext/RED4ext.dll"). Written next to <paramref name="dst"/>
+    /// first and then moved into place. Returns the entry used, or null when the archive has no such file.
+    /// </summary>
+    public static string? ExtractOne(string archive, string relPath, string dst)
+    {
+        var want = "/" + relPath.Replace('\\', '/').Trim('/');
+        bool Match(string? key) => key != null && ("/" + key.Replace('\\', '/').Trim('/')).EndsWith(want, StringComparison.OrdinalIgnoreCase);
+        using var a = ArchiveFactory.OpenArchive(archive);
+        var key = a.Entries.Where(e => !e.IsDirectory && Match(e.Key)).Select(e => e.Key!).OrderBy(k => k.Length).FirstOrDefault();
+        if (key == null) return null;
+        Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
+        var tmp = dst + ".funky-part";
+        if (a.IsSolid || a.Type == ArchiveType.SevenZip)
+        {
+            using var reader = a.ExtractAllEntries();
+            while (reader.MoveToNextEntry())
+            {
+                if (reader.Entry.Key != key) continue;
+                using (var fs = File.Create(tmp)) reader.WriteEntryTo(fs);
+                break;
+            }
+        }
+        else
+        {
+            var e = a.Entries.First(x => x.Key == key);
+            using var fs = File.Create(tmp);
+            using var src = e.OpenEntryStream();
+            src.CopyTo(fs);
+        }
+        if (!File.Exists(tmp)) return null;
+        File.Move(tmp, dst, overwrite: true);
+        return key;
+    }
 }

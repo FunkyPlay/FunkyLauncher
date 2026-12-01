@@ -111,16 +111,28 @@ public static class GameLoaders
     /// Puts the loaders into the game folder. <paramref name="replaceOwn"/>: the player agreed to replace
     /// their own different files (they are backed up). Returns the loaders that could not be found in the modlist.
     /// </summary>
-    public static List<string> Ensure(Settings s, Modlist ml, string gamePath, bool replaceOwn)
+    public static List<string> Ensure(Settings s, Modlist ml, string gamePath, bool replaceOwn) => Ensure(s, ml, gamePath, replaceOwn, out _);
+
+    /// <summary>The same; <paramref name="restored"/> = loaders that were gone from the modlist folder and came back from their archive.</summary>
+    public static List<string> Ensure(Settings s, Modlist ml, string gamePath, bool replaceOwn, out List<string> restored)
     {
         var man = Load(ml);
         if (!string.Equals(man.GamePath, gamePath, StringComparison.OrdinalIgnoreCase) && man.Files.Count == 0) man.GamePath = gamePath;
         var enabled = EnabledMods(s, ml);
         var missing = new List<string>();
+        restored = new List<string>();
+        AppLog.Write($"loaders {ml.Id}: {ml.GameLoaders.Count} files → game folder {gamePath}");
         foreach (var l in ml.GameLoaders)
         {
             var src = Source(s, ml, l, enabled);
-            if (src == null) { missing.Add(l.Path); continue; }
+            if (src == null)
+            {
+                LogMissing(s, ml, l);
+                // 01.12 (player 041: an antivirus removed RED4ext.dll and CET from the modlist folder): take the file
+                // back out of the mod's own archive in downloads. Not in the Nexus version.
+                if (!AppConfig.NexusEdition && Repair(s, ml, l, enabled) is { } back) { src = back; restored.Add(l.Path); }
+                else { missing.Add(l.Path); continue; }
+            }
             var dst = System.IO.Path.Combine(gamePath, Norm(l.Path));
             var srcHash = Hash(src);
             var ours = man.Files.FirstOrDefault(e => e.Path.Equals(l.Path, StringComparison.OrdinalIgnoreCase));
@@ -158,6 +170,68 @@ public static class GameLoaders
         Save(ml, man);
         return missing;
     }
+
+    /// <summary>01.12 (Cyberpunk chat, player 041): which file was not found and where it was looked for.</summary>
+    private static void LogMissing(Settings s, Modlist ml, GameLoader l)
+    {
+        try
+        {
+            var mods = System.IO.Path.Combine(s.InstallDir(ml), "mods");
+            var dirs = Directory.Exists(mods)
+                ? Directory.GetDirectories(mods).Where(d => System.IO.Path.GetFileName(d).StartsWith(l.Mod, StringComparison.OrdinalIgnoreCase)).ToList()
+                : new List<string>();
+            AppLog.Write($"loader missing: {l.Path} (mod \"{l.Mod}*\") — " + (dirs.Count == 0
+                ? $"no folder {mods}\\{l.Mod}*" + (Directory.Exists(mods) ? "" : " (no mods folder)")
+                : "looked in " + string.Join(" | ", dirs.Select(d => System.IO.Path.Combine(d, Norm(l.Path))))));
+        }
+        catch (Exception ex) { AppLog.Write($"loader missing: {l.Path} — {ex.Message}"); }
+    }
+
+    /// <summary>
+    /// The loader is gone from its mod folder: find the mod's archive in the downloads folder (meta.ini installationFile,
+    /// or an archive named like the mod) and take just that file out of it into the mod folder. null = not possible.
+    /// </summary>
+    private static string? Repair(Settings s, Modlist ml, GameLoader l, HashSet<string> enabled)
+    {
+        try
+        {
+            var mods = System.IO.Path.Combine(s.InstallDir(ml), "mods");
+            var dir = Directory.Exists(mods) ? Directory.GetDirectories(mods)
+                .Where(d => System.IO.Path.GetFileName(d).StartsWith(l.Mod, StringComparison.OrdinalIgnoreCase))
+                .OrderByDescending(d => enabled.Contains(System.IO.Path.GetFileName(d))).FirstOrDefault() : null;
+            if (dir == null) { AppLog.Write($"loader repair {l.Path}: no mod folder"); return null; }
+            var downloads = s.DownloadsDir(ml);
+            var candidates = new List<string>();
+            var meta = System.IO.Path.Combine(dir, "meta.ini");
+            if (File.Exists(meta) && File.ReadLines(meta).FirstOrDefault(x => x.StartsWith("installationFile=", StringComparison.OrdinalIgnoreCase)) is { } line)
+            {
+                var name = System.IO.Path.GetFileName(line[17..].Trim().Replace('/', '\\')); // the path is from the modlist author's PC: the name only
+                if (name.Length > 0) candidates.Add(System.IO.Path.Combine(downloads, name));
+            }
+            if (Directory.Exists(downloads))
+                candidates.AddRange(Directory.EnumerateFiles(downloads)
+                    .Where(f => Letters(System.IO.Path.GetFileName(f)).StartsWith(Letters(l.Mod), StringComparison.Ordinal)) // "RED4ext 2380" ↔ "RED4ext-2380-176919.zip"
+                    .Where(f => System.IO.Path.GetExtension(f).ToLowerInvariant() is ".zip" or ".7z" or ".rar"));
+            var dst = System.IO.Path.Combine(dir, Norm(l.Path));
+            foreach (var a in candidates.Distinct(StringComparer.OrdinalIgnoreCase).Where(File.Exists))
+            {
+                try
+                {
+                    if (Archives.ExtractOne(a, l.Path, dst) is { } key)
+                    {
+                        AppLog.Write($"loader repaired: {l.Path} ← {System.IO.Path.GetFileName(a)} ({key}) → {dst}");
+                        return dst;
+                    }
+                }
+                catch (Exception ex) { AppLog.Write($"loader repair {l.Path} from {System.IO.Path.GetFileName(a)}: {ex.Message}"); }
+            }
+            AppLog.Write($"loader repair {l.Path}: no archive with it in {downloads} (tried {candidates.Distinct(StringComparer.OrdinalIgnoreCase).Count(File.Exists)})");
+        }
+        catch (Exception ex) { AppLog.Write($"loader repair {l.Path}: {ex.Message}"); }
+        return null;
+    }
+
+    private static string Letters(string x) => new(x.Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant).ToArray());
 
     /// <summary>Something of ours is in the game folder.</summary>
     public static bool Placed(Modlist ml) => Load(ml).Files.Count > 0;

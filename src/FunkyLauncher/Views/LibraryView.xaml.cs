@@ -443,7 +443,10 @@ public partial class LibraryView : UserControl
                     m.Title, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.Yes) == MessageBoxResult.Yes;
                 try
                 {
-                    var missing = await Task.Run(() => GameLoaders.Ensure(s, m, game.Path, replace));
+                    List<string> restored = new();
+                    var missing = await Task.Run(() => GameLoaders.Ensure(s, m, game.Path, replace, out restored));
+                    if (restored.Count > 0) // 01.12: an antivirus probably took them — they are back from the archives
+                        Views.ScreenToast.Message(Loc.T("loaders.restored.title"), Loc.F("loaders.restored", string.Join(", ", restored.Select(System.IO.Path.GetFileName))));
                     if (missing.Count > 0)
                         Views.Dialog.Show(_main, Loc.F("loaders.missing", string.Join("\n", missing.Select(x => "• " + x))),
                             m.Title, MessageBoxButton.OK, MessageBoxImage.Warning);
