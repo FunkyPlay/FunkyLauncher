@@ -46,6 +46,13 @@
                         <RadioButton x:Name="LangEn" Content="EN" Style="{StaticResource LangButton}" GroupName="lang" Checked="Lang_Checked"/>
                     </UniformGrid>
                 </Border>
+                <!-- 01.12 Funky (16): the site at the bottom, between the Nexus login and the languages, with our F and a pink edge -->
+                <Button x:Name="SiteSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="42" FontSize="13.5" Margin="0,10,0,0" BorderBrush="#80FF3FD2" Click="SiteSide_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Assets/icon.png" Width="20" Height="20" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="SiteSideText" Text="funkylauncher.com" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
                 <Border x:Name="NexusCard" DockPanel.Dock="Bottom" Style="{StaticResource CardBorder}" CornerRadius="16" Background="#0DFFFFFF" Padding="14,12" Cursor="Hand" MouseLeftButtonUp="Nexus_Click">
                     <StackPanel>
                         <TextBlock Text="Nexus Mods" FontSize="12" Foreground="{StaticResource Muted}"/>
@@ -63,7 +70,6 @@
                 <!-- Funky 24.11: our site always in sight -->
                 <Button x:Name="VoteSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="VoteSide_Click"/>
                 <Button x:Name="WishSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="WishSide_Click"/>
-                <Button x:Name="SiteSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Click="SiteSide_Click"/>
             </DockPanel>
         </Border>
 

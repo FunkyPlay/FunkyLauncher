@@ -276,7 +276,6 @@ public partial class MainWindow : Window
     public void RefreshNexus()
     {
         SupportSideButton.Content = Loc.T("start.support.write");
-        SiteSideButton.Content = "funkylauncher.com";
         SiteSideButton.ToolTip = Loc.T("site.tip");
         SiteSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no link to our site
         AboutSideButton.Content = Loc.T("about.side");
