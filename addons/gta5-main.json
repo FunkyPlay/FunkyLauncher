@@ -2270,9 +2270,16 @@
     }
    },
    "iniOnce": true,
+   "iniIf": {
+    "scripts/STEAVNVehicleHUD.ini": {
+     "Controls": {
+      "MenuKey": "F10>F5"
+     }
+    }
+   },
    "settingsNote": {
-    "ru": "язык приборов STEAVN Vehicle HUD (поменять — F10).",
-    "en": "the STEAVN Vehicle HUD language (change it with F10)."
+    "ru": "язык приборов STEAVN Vehicle HUD и клавиша их меню F5 вместо F10 (F10 занята модом SPA II).",
+    "en": "the STEAVN Vehicle HUD language and its menu key F5 instead of F10 (F10 is taken by SPA II)."
    },
    "legal": "Юридические 27.11: можно, только строка Language при первой установке; автор против — убираем",
    "order": 37,
