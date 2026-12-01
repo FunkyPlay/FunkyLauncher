@@ -7,7 +7,8 @@ namespace FunkyLauncher.Services;
 /// <summary>Starts the game through Mod Organizer 2 with the modlist profile.</summary>
 public static class PlayService
 {
-    public static void Play(Settings settings, Modlist ml, string? mo2Profile = null)
+    /// <summary>Starts the game through MO2; returns MO2's process (01.12: written to the launch log with its arguments).</summary>
+    public static Process? Play(Settings settings, Modlist ml, string? mo2Profile = null)
     {
         var dir = settings.InstallDir(ml);
         var profile = string.IsNullOrWhiteSpace(mo2Profile) ? ml.Mo2Profile : mo2Profile;
@@ -17,7 +18,13 @@ public static class PlayService
             WorkingDirectory = dir,
             UseShellExecute = false,
         };
-        Process.Start(psi);
+        try
+        {
+            var p = Process.Start(psi);
+            LaunchLog.Mo2Started(psi, p);
+            return p;
+        }
+        catch (Exception ex) { LaunchLog.Mo2Failed(psi, ex); throw; }
     }
 
     public static void OpenMo2(Settings settings, Modlist ml)

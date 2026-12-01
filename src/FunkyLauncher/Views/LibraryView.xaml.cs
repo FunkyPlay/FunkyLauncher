@@ -498,14 +498,15 @@ public partial class LibraryView : UserControl
             }
 
             // 4) start and watch
-            PlayService.Play(s, m, profile);
+            Services.LaunchLog.Pressed(s, m, profile); // 01.12: the launch log
+            var mo2Process = PlayService.Play(s, m, profile);
             PlayMessage.Text = backupNote == null ? Loc.T("play.watch") : backupNote + "\n" + Loc.T("play.watch");
             _watching = true;
             LaunchReport report;
             try
             {
                 report = await LaunchWatcher.WatchAsync(s, m, CancellationToken.None,
-                    pid => Dispatcher.Invoke(() => Services.Build.BuildTools.RaiseGameStarted(s, m, pid))); // 28.11: free save tools
+                    pid => Dispatcher.Invoke(() => Services.Build.BuildTools.RaiseGameStarted(s, m, pid)), mo2Process); // 28.11: free save tools; 01.12: MO2's answer in the log
             }
             finally
             {

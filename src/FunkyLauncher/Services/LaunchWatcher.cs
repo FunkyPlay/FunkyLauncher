@@ -17,11 +17,13 @@ public static class LaunchWatcher
     private static readonly TimeSpan StartTimeout = TimeSpan.FromMinutes(3);
     private static readonly TimeSpan EarlyExit = TimeSpan.FromSeconds(60);
 
-    public static async Task<LaunchReport> WatchAsync(Settings settings, Modlist ml, CancellationToken token, Action<int>? started = null)
+    public static async Task<LaunchReport> WatchAsync(Settings settings, Modlist ml, CancellationToken token, Action<int>? started = null, Process? mo2Process = null)
     {
         var launched = DateTime.Now;
         var name = Path.GetFileNameWithoutExtension(ml.GameExe);
-        if (string.IsNullOrEmpty(name)) return new LaunchReport(LaunchResult.Ok, TimeSpan.Zero, null);
+        if (string.IsNullOrEmpty(name)) { LaunchLog.Write("no game exe in the catalog: not watched"); return new LaunchReport(LaunchResult.Ok, TimeSpan.Zero, null); }
+        var dir = settings.InstallDir(ml);
+        var mo2Gone = false;
 
         // MO2's splash and "waiting for the game to close" window are hidden while we watch
         var mo2 = new Mo2Windows(settings.InstallDir(ml));
@@ -33,14 +35,19 @@ public static class LaunchWatcher
             mo2.HideAll();
             game = Process.GetProcessesByName(name).FirstOrDefault();
             if (game != null) break;
+            // 01.12 launch log: MO2 ended before the game appeared — say what it answered (once)
+            if (!mo2Gone && mo2Process != null) { try { mo2Gone = mo2Process.HasExited; } catch { } if (mo2Gone) LaunchLog.Mo2Answer(mo2Process, dir, launched, $"MO2 ended before {name}.exe appeared"); }
             if (DateTime.Now - launched > StartTimeout)
             {
                 mo2.ShowAll(); // the game never started — MO2 may be showing an error, let the player see it
-                return new LaunchReport(LaunchResult.NotStarted, TimeSpan.Zero, FindCrash(settings, ml, launched));
+                var c = FindCrash(settings, ml, launched);
+                LaunchLog.Mo2Answer(mo2Process, dir, launched, $"{name}.exe did not appear in {StartTimeout.TotalMinutes:0} min" + (c != null ? " · crash file " + c : ""));
+                return new LaunchReport(LaunchResult.NotStarted, TimeSpan.Zero, c);
             }
             await Task.Delay(300, token);
         }
 
+        LaunchLog.Write($"{name}.exe started pid {game.Id} after {(DateTime.Now - launched).TotalSeconds:0} s");
         try { started?.Invoke(game.Id); } catch { /* a listener never breaks the watch */ }
 
         // 2) wait for it to close
@@ -56,9 +63,10 @@ public static class LaunchWatcher
         await Task.Delay(3000, token); // crash reporters write their files right after the exit
         mo2.ShowAll(); // MO2 normally exits with the game; if it is still there, it should be visible again
         var crash = FindCrash(settings, ml, launched);
-        if (crash != null) return new LaunchReport(LaunchResult.Crashed, runTime, crash);
-        if (runTime < EarlyExit) return new LaunchReport(LaunchResult.ClosedEarly, runTime, null);
-        return new LaunchReport(LaunchResult.Ok, runTime, null);
+        var result = crash != null ? LaunchResult.Crashed : runTime < EarlyExit ? LaunchResult.ClosedEarly : LaunchResult.Ok;
+        LaunchLog.Write($"{name}.exe closed after {runTime.TotalMinutes:0.#} min · {result}" + (crash != null ? " · crash file " + crash : ""));
+        if (result != LaunchResult.Ok) LaunchLog.Mo2Answer(mo2Process, dir, launched, "after the problem");
+        return new LaunchReport(result, runTime, crash);
     }
 
     /// <summary>A crash report written after the launch: mod crash handlers in overwrite, or the game's own crash reporter.</summary>
