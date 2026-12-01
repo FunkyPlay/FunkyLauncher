@@ -6,7 +6,11 @@ using FunkyLauncher.Core;
 
 namespace FunkyLauncher.Services;
 
-public sealed record NewsPost(DateTimeOffset? Date, string Text, string Url);
+public sealed record NewsPost(DateTimeOffset? Date, string Text, string Url)
+{
+    /// <summary>The post's picture (or a video's cover) on the channel page; "" if none (Design 01.12: shown on top of the card).</summary>
+    public string Image { get; init; } = "";
+}
 
 /// <summary>Reads the latest posts from the public web page of the Telegram channel (t.me/s/...).</summary>
 public static partial class NewsService
@@ -19,6 +23,9 @@ public static partial class NewsService
 
     [GeneratedRegex("<time datetime=\"(?<dt>[^\"]+)\"")]
     private static partial Regex TimeTag();
+
+    [GeneratedRegex("tgme_widget_message_(?:photo_wrap|video_thumb)[^>]*?background-image:url\\('(?<img>https://[^']+)'\\)", RegexOptions.Singleline)]
+    private static partial Regex Picture();
 
     [GeneratedRegex("<br\\s*/?>")]
     private static partial Regex Br();
@@ -45,7 +52,8 @@ public static partial class NewsService
             if (text.Length > 220) text = text[..220].TrimEnd() + "…";
             var dt = TimeTag().Match(body);
             DateTimeOffset? date = dt.Success && DateTimeOffset.TryParse(dt.Groups["dt"].Value, out var d) ? d : null;
-            posts.Add(new NewsPost(date, text, "https://t.me/" + block.Groups["post"].Value));
+            var pic = Picture().Match(body);
+            posts.Add(new NewsPost(date, text, "https://t.me/" + block.Groups["post"].Value) { Image = pic.Success ? WebUtility.HtmlDecode(pic.Groups["img"].Value) : "" });
         }
         // the page lists oldest first
         return posts.AsEnumerable().Reverse().Take(count).ToList();

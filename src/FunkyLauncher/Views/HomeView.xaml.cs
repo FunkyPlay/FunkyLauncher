@@ -329,12 +329,37 @@ public partial class HomeView : UserControl
         if (!_main.Settings.LoadNews) { NewsGrid.Children.Add(NewsCard(null, Loc.T("home.news.off"), null)); return; }
         if (_news == null && !_newsFailed) { NewsGrid.Children.Add(NewsCard(null, Loc.T("home.news.loading"), null)); return; }
         if (_news == null || _news.Count == 0) { NewsGrid.Children.Add(NewsCard(null, Loc.T("home.news.empty"), null)); return; }
-        foreach (var p in _news.Take(NewsGrid.Columns == 2 && _news.Count > 1 ? _news.Count / 2 * 2 : _news.Count)) NewsGrid.Children.Add(NewsCard(p.Date, p.Text, p.Url)); // two in a row: whole rows only
+        foreach (var p in _news.Take(NewsGrid.Columns == 2 && _news.Count > 1 ? _news.Count / 2 * 2 : _news.Count)) NewsGrid.Children.Add(NewsCard(p.Date, p.Text, p.Url, p.Image)); // two in a row: whole rows only
     }
 
-    private Border NewsCard(DateTimeOffset? date, string text, string? url)
+    private Border NewsCard(DateTimeOffset? date, string text, string? url, string image = "")
     {
         var panel = new StackPanel();
+        // Design 01.12: the post's picture on top (16:9, radius 16), then the date, the title line and 3 lines of text
+        if (image.Length > 0 && FullHome)
+        {
+            var pic = new Border { CornerRadius = new CornerRadius(16), Margin = new Thickness(0, 0, 0, 12), Background = (Brush)FindResource("CardActive"), ClipToBounds = true };
+            try
+            {
+                var bi = new System.Windows.Media.Imaging.BitmapImage();
+                bi.BeginInit(); bi.UriSource = new Uri(image); bi.DecodePixelWidth = 640; bi.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad; bi.EndInit();
+                pic.Background = new ImageBrush(bi) { Stretch = Stretch.UniformToFill };
+            }
+            catch { }
+            pic.SizeChanged += (_, e) => { if (e.WidthChanged) pic.Height = e.NewSize.Width * 9 / 16; };
+            panel.Children.Add(pic);
+        }
+        if (FullHome && date != null)
+        {
+            panel.Children.Add(new TextBlock { Text = date.Value.ToLocalTime().ToString("dd.MM.yyyy"), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Pink"), Margin = new Thickness(0, 0, 0, 6) });
+            var lines = text.Split('\n', 2, StringSplitOptions.TrimEntries);
+            panel.Children.Add(new TextBlock { Text = lines[0], FontSize = 15, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, MaxHeight = 44, TextTrimming = TextTrimming.WordEllipsis });
+            if (lines.Length > 1 && lines[1].Trim().Length > 0)
+                panel.Children.Add(new TextBlock { Text = lines[1].Trim(), FontSize = 13, LineHeight = 19, LineStackingStrategy = LineStackingStrategy.BlockLineHeight, MaxHeight = 57, TextWrapping = TextWrapping.Wrap, TextTrimming = TextTrimming.WordEllipsis, Foreground = (Brush)FindResource("Text2"), Margin = new Thickness(0, 6, 0, 0) });
+            var c = new Border { Style = (Style)FindResource("CardBorder"), Margin = new Thickness(0, 0, 14, 14), Child = panel };
+            if (url != null) { c.Cursor = System.Windows.Input.Cursors.Hand; c.MouseLeftButtonUp += (_, _) => PlayService.OpenUrl(url); }
+            return c;
+        }
         if (date != null)
             panel.Children.Add(new TextBlock { Text = date.Value.ToLocalTime().ToString("dd.MM.yyyy"), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = ThemeColors.Brush(ThemeColors.IsDefault ? Color.FromRgb(0xFF, 0x7A, 0xD9) : ThemeColors.Mix(ThemeColors.Pink, Colors.White, 0.25)), Margin = new Thickness(0, 0, 0, 6) });
         panel.Children.Add(new TextBlock { Text = text, FontSize = 13, LineHeight = 19, TextWrapping = TextWrapping.Wrap, TextTrimming = TextTrimming.WordEllipsis, Foreground = new SolidColorBrush(Color.FromRgb(0xE2, 0xE2, 0xEA)) });
@@ -483,8 +508,8 @@ public partial class HomeView : UserControl
         foreach (var b in SocialButtons.Children.OfType<Button>())
         {
             if (b.Visibility != Visibility.Visible && b.Name is "InstagramButton" or "TikTokButton" && Loc.Lang != "en") continue;
-            var copy = (Button)System.Windows.Markup.XamlReader.Parse(System.Windows.Markup.XamlWriter.Save(b));
-            copy.Name = ""; copy.Margin = new Thickness(8, 4, 0, 4);
+            var copy = new Button { Style = (Style)FindResource("SecondaryButton"), Height = b.Height, FontSize = b.FontSize, Padding = b.Padding, Margin = new Thickness(8, 4, 0, 4),
+                Content = b.Content is UIElement ce ? System.Windows.Markup.XamlReader.Parse(System.Windows.Markup.XamlWriter.Save(ce)) : b.Content }; // Design 01.12: pills like in the header
             var src = b;
             copy.Click += (_, _) => src.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
             copy.SetBinding(VisibilityProperty, new System.Windows.Data.Binding("Visibility") { Source = src });
@@ -519,8 +544,7 @@ public partial class HomeView : UserControl
         var fresh = _whatsNewFresh == true;
         WhatsNewBadge.Visibility = fresh ? Visibility.Visible : Visibility.Collapsed;
         WhatsNewBadgeText.Text = Loc.T("start.whatsnew.badge");
-        if (fresh) { WhatsNewCard.BorderBrush = (Brush)FindResource("Pink"); WhatsNewCard.BorderThickness = new Thickness(2); }
-        else { WhatsNewCard.ClearValue(Border.BorderBrushProperty); WhatsNewCard.ClearValue(Border.BorderThicknessProperty); }
+        // Design 01.12 (v5): no bright pink edge any more — the "NEW" badge alone marks a fresh version
 
         WhatsNewText.Inlines.Clear();
         var lines = Loc.T("start.whatsnew.items").Split('\n', StringSplitOptions.RemoveEmptyEntries);

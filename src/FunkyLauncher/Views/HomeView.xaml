@@ -106,16 +106,16 @@
                 <ColumnDefinition Width="16"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Border x:Name="SupportCard" Style="{StaticResource CardBorder}" Padding="24,22">
+            <Border x:Name="SupportCard" Style="{StaticResource CardBorder}" Padding="24,22" VerticalAlignment="Top">
                 <StackPanel>
                     <TextBlock x:Name="SupportTitle" FontFamily="{StaticResource TitleFont}" FontSize="21" FontWeight="SemiBold" Margin="0,0,0,8"/>
                     <TextBlock x:Name="SupportText" FontSize="13.5" LineHeight="20" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,0,0,10"/>
                     <StackPanel x:Name="SupportRows" Margin="0,0,0,14"/>
                     <WrapPanel>
-                        <Button x:Name="SupportButton" Style="{StaticResource PrimaryButton}" Height="42" FontSize="14" Padding="20,0" Margin="0,0,10,8" Click="Support_Click"/>
-                        <Button x:Name="ReportButton" Style="{StaticResource SecondaryButton}" Height="42" Padding="20,0" Margin="0,0,10,8" Click="Report_Click"/>
+                        <Button x:Name="SupportButton" Style="{StaticResource PrimaryButton}" Height="40" FontSize="13.5" Padding="16,0" Margin="0,0,8,8" Click="Support_Click"/>
+                        <Button x:Name="ReportButton" Style="{StaticResource SecondaryButton}" Height="40" FontSize="13" Padding="16,0" Margin="0,0,8,8" Click="Report_Click"/>
                         <!-- NEXUS-CUT-START: Funky Help (remote help) is not in the Nexus version -->
-                        <Button x:Name="HelpButton" Style="{StaticResource SecondaryButton}" Height="42" Padding="20,0" Margin="0,0,10,8" Click="Help_Click"/>
+                        <Button x:Name="HelpButton" Style="{StaticResource SecondaryButton}" Height="40" FontSize="13" Padding="16,0" Margin="0,0,8,8" Click="Help_Click"/>
                         <Button x:Name="HelpSendButton" Style="{StaticResource PrimaryButton}" Height="42" FontSize="14" Padding="20,0" Margin="0,0,10,8" Visibility="Collapsed" Click="HelpSend_Click"/>
                         <!-- NEXUS-CUT-END -->
                     </WrapPanel>
@@ -139,7 +139,7 @@
                     <TextBlock x:Name="TouchTitle" FontFamily="{StaticResource TitleFont}" FontSize="21" FontWeight="SemiBold"/>
                     <TextBlock x:Name="TouchText" FontSize="13.5" LineHeight="20" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,6,0,12"/>
                     <WrapPanel x:Name="TouchButtons" Margin="-8,0,0,0"/>
-                    <Button x:Name="AboutLink" Style="{StaticResource LinkButton}" HorizontalAlignment="Left" Margin="0,10,0,0" Click="About_Click"/>
+                    <Button x:Name="AboutLink" Style="{StaticResource LinkButton}" Foreground="{DynamicResource Cyan}" FontWeight="SemiBold" HorizontalAlignment="Left" Margin="0,10,0,0" Click="About_Click"/>
                 </StackPanel>
             </Border>
             </StackPanel>
@@ -166,7 +166,14 @@
             <Grid x:Name="SidePanel" Grid.Column="2" VerticalAlignment="Top">
                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition x:Name="SideCol2" Width="0"/></Grid.ColumnDefinitions>
-                <Border x:Name="WhatsNewCard" Style="{StaticResource SpecialCardBorder}" Padding="22,18">
+                <Border x:Name="WhatsNewCard" Style="{StaticResource CardBorder}" BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="22,18">
+                    <!-- Design 01.12 (v5 rules): pink 16 % → cyan 7 %, no bright edge -->
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#29FF3FD2" Offset="0"/>
+                            <GradientStop Color="#127AE8FF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
                     <StackPanel>
                         <Border x:Name="WhatsNewBadge" HorizontalAlignment="Left" CornerRadius="10" Padding="10,2" Margin="0,0,0,6" Background="{DynamicResource Pink}" Visibility="Collapsed">
                             <TextBlock x:Name="WhatsNewBadgeText" FontSize="11" FontWeight="Bold" Foreground="{StaticResource OnPink}"/>
