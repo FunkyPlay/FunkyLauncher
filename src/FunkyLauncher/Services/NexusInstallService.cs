@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Security.Cryptography;
 using FunkyLauncher.Core;
 
@@ -30,7 +30,7 @@ public static class NexusInstallService
         if (order.OwnFiles.Length == 0 || folder.Length == 0) return false;
         try
         {
-            var res = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/addons/" + order.OwnFiles.Replace('\\', '/')));
+            var res = (DevLocal.OpenAddon(order.OwnFiles) is { } dl ? new System.Windows.Resources.StreamResourceInfo(dl, "application/zip") : System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/addons/" + order.OwnFiles.Replace('\\', '/'))));
             if (res == null) return false;
             var prefix = "mods/" + folder + "/";
             using var zip = new System.IO.Compression.ZipArchive(res.Stream);
@@ -55,7 +55,7 @@ public static class NexusInstallService
         if (order.OwnFiles.Length == 0 || folder.Length == 0) return false;
         try
         {
-            var res = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/addons/" + order.OwnFiles.Replace('\\', '/')));
+            var res = (DevLocal.OpenAddon(order.OwnFiles) is { } dl ? new System.Windows.Resources.StreamResourceInfo(dl, "application/zip") : System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/addons/" + order.OwnFiles.Replace('\\', '/'))));
             if (res == null) return false;
             var root = Path.GetFullPath(installDir).TrimEnd('\\') + "\\";
             var prefix = "mods/" + folder + "/";
@@ -86,7 +86,7 @@ public static class NexusInstallService
         if (order.OwnFiles.Length > 0)
             try
             {
-                var res = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/addons/" + order.OwnFiles.Replace('\\', '/')))
+                var res = (DevLocal.OpenAddon(order.OwnFiles) is { } dl ? new System.Windows.Resources.StreamResourceInfo(dl, "application/zip") : System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/addons/" + order.OwnFiles.Replace('\\', '/'))))
                     ?? throw new FileNotFoundException(order.OwnFiles);
                 using var zip = new System.IO.Compression.ZipArchive(res.Stream);
                 foreach (var e in zip.Entries)

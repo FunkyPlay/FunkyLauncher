@@ -325,7 +325,7 @@ public static class Addons
     /// </summary>
     public static async Task RefreshOnlineAsync(IEnumerable<string> modlistIds, CancellationToken token)
     {
-        using var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(15) };
+        using var http = new System.Net.Http.HttpClient(DevLocal.Handler()) { Timeout = TimeSpan.FromSeconds(15) }; // DevLocal: tests from a local folder
         foreach (var id in modlistIds)
             foreach (var kind in new[] { "ru", "adult", "main", "order" }.Concat(ExtraKinds))
             {
