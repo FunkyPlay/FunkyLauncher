@@ -95,7 +95,7 @@ public sealed class PillConverter : IValueConverter
 public sealed class OnAccentConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
-        ThemeColors.Brush(value is SolidColorBrush b ? ThemeColors.OnAccent(b.Color) : Colors.White);
+        ThemeColors.Brush(value is SolidColorBrush b ? Services.Looks.OnAccentFor(b.Color) ?? ThemeColors.OnAccent(b.Color) : Colors.White); // style v5: Design's choice per theme
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }

@@ -14,18 +14,12 @@
         <!-- style v5: two soft spots over the background — pink top right (20%), cyan bottom left (13%), no animation -->
         <Rectangle Grid.ColumnSpan="2" IsHitTestVisible="False">
             <Rectangle.Fill>
-                <RadialGradientBrush Center="0.95,0" GradientOrigin="0.95,0" RadiusX="0.55" RadiusY="0.7">
-                    <GradientStop Color="#33FF3FD2" Offset="0"/>
-                    <GradientStop Color="#00FF3FD2" Offset="1"/>
-                </RadialGradientBrush>
+                <RadialGradientBrush Center="0.95,0" GradientOrigin="0.95,0" RadiusX="0.55" RadiusY="0.7" GradientStops="{DynamicResource SpotA}"/>
             </Rectangle.Fill>
         </Rectangle>
         <Rectangle Grid.ColumnSpan="2" IsHitTestVisible="False">
             <Rectangle.Fill>
-                <RadialGradientBrush Center="0.05,1" GradientOrigin="0.05,1" RadiusX="0.5" RadiusY="0.65">
-                    <GradientStop Color="#217AE8FF" Offset="0"/>
-                    <GradientStop Color="#007AE8FF" Offset="1"/>
-                </RadialGradientBrush>
+                <RadialGradientBrush Center="0.05,1" GradientOrigin="0.05,1" RadiusX="0.5" RadiusY="0.65" GradientStops="{DynamicResource SpotB}"/>
             </Rectangle.Fill>
         </Rectangle>
 

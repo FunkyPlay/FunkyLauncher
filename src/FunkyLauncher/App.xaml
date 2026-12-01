@@ -45,6 +45,15 @@
         </LinearGradientBrush>
 
         <v:PillConverter x:Key="Pill"/>
+        <!-- the window's soft spots (Looks sets them to the theme's accents; OLED — none) -->
+        <GradientStopCollection x:Key="SpotA">
+            <GradientStop Color="#33FF3FD2" Offset="0"/>
+            <GradientStop Color="#00FF3FD2" Offset="1"/>
+        </GradientStopCollection>
+        <GradientStopCollection x:Key="SpotB">
+            <GradientStop Color="#217AE8FF" Offset="0"/>
+            <GradientStop Color="#007AE8FF" Offset="1"/>
+        </GradientStopCollection>
         <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI</FontFamily>
         <!-- v5: Segoe UI Variable Display (Windows 11) with SemiBold set where it is used; Windows 10 falls back to Segoe UI -->
         <FontFamily x:Key="TitleFont">Segoe UI Variable Display, Segoe UI</FontFamily>
