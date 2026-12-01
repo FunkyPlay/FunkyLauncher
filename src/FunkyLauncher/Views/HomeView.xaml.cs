@@ -212,8 +212,8 @@ public partial class HomeView : UserControl
             var img = Images.Load(banner);
             var tag = m.Tag.ToString();
             var game = tag.IndexOf(" · ", StringComparison.Ordinal) is var gi && gi > 0 ? tag[..gi] : m.Game;
-            if (game.StartsWith("Grand Theft Auto V", StringComparison.Ordinal)) game = "GTA V"; // the long name does not fit a quarter card
-            var title = m.Title.StartsWith("Grand Theft Auto", StringComparison.OrdinalIgnoreCase) ? "Enhanced" : m.Title == m.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(m.Title.ToLowerInvariant()) : m.Title;
+            if (game.StartsWith("Grand Theft Auto V", StringComparison.Ordinal)) game = "GTA V Enhanced"; // Copywriter 01.12
+            var title = m.Title.StartsWith("Grand Theft Auto", StringComparison.OrdinalIgnoreCase) ? Loc.T("home.r2.gta.sub") : m.Title == m.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(m.Title.ToLowerInvariant()) : m.Title;
             var (chip, fg) = !m.IsReleased ? (Loc.T("lib.soon"), "Text2") : installed ? (Loc.T("lib.installed"), "Cyan") : (m.Beta ? Loc.T("lib.beta") : Loc.T("lib.available.nosize"), "Pink");
             var grid = new Grid();
             grid.Children.Add(new Border { CornerRadius = new CornerRadius(26), Background = new LinearGradientBrush(Color.FromArgb(0, 6, 6, 9), Color.FromArgb(0xF2, 6, 6, 9), 90) { StartPoint = new Point(0, 0.35), EndPoint = new Point(0, 1) } });
@@ -383,6 +383,7 @@ public partial class HomeView : UserControl
     }
 
     private void AllTools_Click(object sender, RoutedEventArgs e) => _main.ShowTools();
+    private void About_Click(object sender, RoutedEventArgs e) => _main.ShowAbout();
     private void Authors_Click(object sender, RoutedEventArgs e) => _main.ShowAuthors();
 
     private static string GameName(Modlist m)
@@ -412,7 +413,7 @@ public partial class HomeView : UserControl
 
     /// <summary>Design r2_home (Funky 01.12): How it works, What the launcher does, Free tools, We are close, We keep in touch, the bottom line.</summary>
     /// <summary>false until Funky says "yes" to the full home (Design 01.12).</summary>
-    private const bool FullHome = false;
+    private const bool FullHome = true; // Funky 01.12 via Design: «Ну, включай, я все вместе буду смотреть»
 
     private void RenderSections()
     {
@@ -429,6 +430,9 @@ public partial class HomeView : UserControl
 
         // Design 01.12: the full home (r2_home_full: what it does, tools, we're here, stay in touch) waits for Funky's "yes";
         // until then the short r2_home — the support card stays next to "What's new"
+        // the full home (r2_home_full): news across the page, the support card in "We're here", no "What's new" card
+        WhatsNewCard.Visibility = FullHome ? Visibility.Collapsed : WhatsNewCard.Visibility;
+        if (FullHome) { SidePanel.Visibility = Visibility.Collapsed; Grid.SetColumnSpan(NewsPanel, 3); }
         foreach (var el in new UIElement[] { DoesTitle, DoesGrid, ToolsHead, ToolsGrid, NearTitle, NearGrid, TouchCard, Disclaimer })
             el.Visibility = FullHome ? Visibility.Visible : Visibility.Collapsed;
         if (!FullHome && SupportCard.Parent is Grid g0 && g0 != SidePanel)
@@ -458,7 +462,7 @@ public partial class HomeView : UserControl
 
         NearTitle.Text = Loc.T("home.r2.near");
         SupportRows.Children.Clear();
-        foreach (var k in nx ? new[] { "home.r2.sup2" } : new[] { "home.r2.sup1", "home.r2.sup2", "home.r2.sup3" })
+        foreach (var k in nx ? new[] { "home.r2.sup2" } : new[] { "home.r2.sup1", "home.r2.sup4", "home.r2.sup2", "home.r2.sup3" })
         {
             var t = new TextBlock { FontSize = 13, TextWrapping = TextWrapping.Wrap, Foreground = (Brush)FindResource("Text2") };
             var parts = Loc.T(k).Split('|');
@@ -475,6 +479,7 @@ public partial class HomeView : UserControl
         TouchCard.Visibility = nx ? Visibility.Collapsed : Visibility.Visible;
         TouchTitle.Text = Loc.T("home.r2.touch");
         TouchText.Text = Loc.T("home.r2.touch.text");
+        AboutLink.Content = Loc.T("home.r2.about.link");
         TouchButtons.Children.Clear();
         foreach (var b in SocialButtons.Children.OfType<Button>())
         {

@@ -122,7 +122,8 @@
                     <TextBlock x:Name="ReportText" FontSize="12" Foreground="{DynamicResource Cyan}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                 </StackPanel>
             </Border>
-            <Border x:Name="ModdersCard" Grid.Column="2" Style="{StaticResource CardBorder}" Padding="24,22" VerticalAlignment="Top">
+            <StackPanel Grid.Column="2" VerticalAlignment="Top">
+            <Border x:Name="ModdersCard" Style="{StaticResource SpecialCardBorder}" Padding="24,22">
                 <StackPanel>
                     <TextBlock x:Name="ModdersTitle" FontFamily="{StaticResource TitleFont}" FontSize="21" FontWeight="SemiBold" Margin="0,0,0,8"/>
                     <TextBlock x:Name="ModdersText" FontSize="13.5" LineHeight="20" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,0,0,14"/>
@@ -132,18 +133,19 @@
                     </WrapPanel>
                 </StackPanel>
             </Border>
+            <!-- Stay in touch (Copywriter 01.12, third edition): the channels, "About ›"; the video part waits for the bot -->
+            <Border x:Name="TouchCard" Style="{StaticResource CardBorder}" Padding="24,20" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock x:Name="TouchTitle" FontFamily="{StaticResource TitleFont}" FontSize="21" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="TouchText" FontSize="13.5" LineHeight="20" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,6,0,12"/>
+                    <WrapPanel x:Name="TouchButtons" Margin="-8,0,0,0"/>
+                    <Button x:Name="AboutLink" Style="{StaticResource LinkButton}" HorizontalAlignment="Left" Margin="0,10,0,0" Click="About_Click"/>
+                </StackPanel>
+            </Border>
+            </StackPanel>
         </Grid>
 
-        <!-- we keep in touch -->
-        <Border x:Name="TouchCard" Style="{StaticResource CardBorder}" Padding="24,18" Margin="0,16,0,0">
-            <DockPanel>
-                <WrapPanel x:Name="TouchButtons" DockPanel.Dock="Right" VerticalAlignment="Center"/>
-                <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                    <TextBlock x:Name="TouchTitle" FontFamily="{StaticResource TitleFont}" FontSize="21" FontWeight="SemiBold"/>
-                    <TextBlock x:Name="TouchText" FontSize="13.5" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,4,0,0"/>
-                </StackPanel>
-            </DockPanel>
-        </Border>
+
 
         <!-- News | What's new + Support -->
         <Grid Margin="0,26,0,0">
