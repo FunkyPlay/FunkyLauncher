@@ -21,20 +21,42 @@ public static class Dialog
         var result = buttons is MessageBoxButton.YesNo or MessageBoxButton.YesNoCancel ? MessageBoxResult.No
                    : buttons == MessageBoxButton.OKCancel ? MessageBoxResult.Cancel : MessageBoxResult.OK;
 
+        // style v5 (Design 01.12): a card of its own — width 560, radius 28, #1B1B22, no Windows frame; the launcher behind it is dimmed 55%
         var win = new Window
         {
             Title = title, Owner = owner is { IsLoaded: true } ? owner : null,
             WindowStartupLocation = owner is { IsLoaded: true } ? WindowStartupLocation.CenterOwner : WindowStartupLocation.CenterScreen,
-            SizeToContent = SizeToContent.WidthAndHeight, ResizeMode = ResizeMode.NoResize, ShowInTaskbar = owner == null,
-            MinWidth = 420, MaxWidth = 620,
-            Background = Res("Bg", new SolidColorBrush(Color.FromRgb(0x0F, 0x0F, 0x14))),
+            SizeToContent = SizeToContent.Height, Width = 560, ResizeMode = ResizeMode.NoResize, ShowInTaskbar = owner == null,
+            WindowStyle = WindowStyle.None, AllowsTransparency = true, Background = Brushes.Transparent,
             Foreground = Res("Text", Brushes.White),
         };
         if (app?.TryFindResource("UiFont") is FontFamily font) win.FontFamily = font;
-        win.Content = Body(text, title, buttons, icon, defaultResult, r => { result = r; win.Close(); }, yesText, noText);
+        win.Content = Card(Body(text, title, buttons, icon, defaultResult, r => { result = r; win.Close(); }, yesText, noText));
         win.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Escape) win.Close(); };
-        win.ShowDialog();
+        win.MouseLeftButtonDown += (_, e) => { try { if (e.ButtonState == System.Windows.Input.MouseButtonState.Pressed) win.DragMove(); } catch { } };
+        var dim = Dim(win.Owner);
+        try { win.ShowDialog(); }
+        finally { dim?.Invoke(); }
         return result;
+    }
+
+    /// <summary>The dialog card: #1B1B22, radius 28, a 1 px line, a soft shadow.</summary>
+    public static Border Card(UIElement body) => new()
+    {
+        CornerRadius = new CornerRadius(28), Background = new SolidColorBrush(Color.FromRgb(0x1B, 0x1B, 0x22)),
+        BorderBrush = Application.Current?.TryFindResource("Line") as Brush ?? Brushes.DimGray, BorderThickness = new Thickness(1),
+        Margin = new Thickness(24), Child = body,
+        Effect = new System.Windows.Media.Effects.DropShadowEffect { Color = Colors.Black, BlurRadius = 40, ShadowDepth = 12, Direction = 270, Opacity = 0.55 },
+    };
+
+    /// <summary>Dims the owner window 55% while a dialog is open; returns how to undo it (null = nothing dimmed).</summary>
+    public static Action? Dim(Window? owner)
+    {
+        if (owner?.Content is not Panel p) return null;
+        var veil = new System.Windows.Shapes.Rectangle { Fill = new SolidColorBrush(Color.FromArgb(0x8C, 0, 0, 0)), IsHitTestVisible = false };
+        Grid.SetColumnSpan(veil, 99); Grid.SetRowSpan(veil, 99); Panel.SetZIndex(veil, 999);
+        p.Children.Add(veil);
+        return () => p.Children.Remove(veil);
     }
 
     /// <summary>For --shots: the dialog's content in a dark frame of the dialog's width, not shown on screen.</summary>
@@ -44,8 +66,8 @@ public static class Dialog
         var app = Application.Current;
         var b = new Border
         {
-            Width = 620, Background = app?.TryFindResource("Bg") as Brush ?? Brushes.Black,
-            Child = Body(text, title, buttons, icon, defaultResult, _ => { }, yesText, noText),
+            Width = 608, Background = app?.TryFindResource("Bg") as Brush ?? Brushes.Black,
+            Child = Card(Body(text, title, buttons, icon, defaultResult, _ => { }, yesText, noText)),
         };
         if (app?.TryFindResource("UiFont") is FontFamily font) TextElement.SetFontFamily(b, font);
         TextElement.SetForeground(b, app?.TryFindResource("Text") as Brush ?? Brushes.White);
@@ -66,31 +88,29 @@ public static class Dialog
             MessageBoxImage.Information => "i",
             _ => "",
         };
-        var root = new StackPanel { Margin = new Thickness(26, 22, 26, 22) };
-        var head = new DockPanel { Margin = new Thickness(0, 0, 0, 12) };
+        // style v5: a round icon above the title, the title, the text, the buttons on the right — the grey ones first, the pink main one last
+        var root = new StackPanel { Margin = new Thickness(30, 28, 30, 26) };
         if (mark.Length > 0)
-        {
-            var badge = new Border
+            root.Children.Add(new Border
             {
-                Width = 30, Height = 30, CornerRadius = new CornerRadius(15), Margin = new Thickness(0, 0, 12, 0),
-                Background = icon is MessageBoxImage.Warning or MessageBoxImage.Error ? Res("Pink", Brushes.HotPink) : Res("CardActive", Brushes.DimGray),
-                Child = new TextBlock { Text = mark, FontWeight = FontWeights.Bold, FontSize = 15, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
-            };
-            DockPanel.SetDock(badge, Dock.Left);
-            head.Children.Add(badge);
-        }
-        head.Children.Add(new TextBlock { Text = title, FontSize = 17, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
-        root.Children.Add(head);
-        root.Children.Add(new TextBlock { Text = text, FontSize = 14, LineHeight = 21, TextWrapping = TextWrapping.Wrap, Foreground = Res("Text", Brushes.White) });
+                Width = 46, Height = 46, CornerRadius = new CornerRadius(23), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 16),
+                Background = icon is MessageBoxImage.Warning or MessageBoxImage.Error
+                    ? new LinearGradientBrush(Color.FromArgb(0xCC, 0xFF, 0x3F, 0xD2), Color.FromArgb(0x88, 0xFF, 0x3F, 0xD2), 45)
+                    : new LinearGradientBrush(Color.FromArgb(0x66, 0xFF, 0x3F, 0xD2), Color.FromArgb(0x44, 0x7A, 0xE8, 0xFF), 45),
+                Child = new TextBlock { Text = mark, FontWeight = FontWeights.Bold, FontSize = 18, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
+            });
+        root.Children.Add(new TextBlock { Text = title, FontSize = 24, FontWeight = FontWeights.Bold, FontFamily = app?.TryFindResource("TitleFont") as FontFamily ?? new FontFamily("Segoe UI"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) });
+        root.Children.Add(new TextBlock { Text = text, FontSize = 14.5, LineHeight = 22, TextWrapping = TextWrapping.Wrap, Foreground = Res("Text2", Brushes.White) });
 
-        var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 20, 0, 0) };
+        var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 22, 0, 0) };
+        var added = new List<(Button B, bool Primary)>();
         void Add(string label, MessageBoxResult r, bool primary)
         {
-            var b = new Button { Content = label, MinWidth = 110, Height = 38, Margin = new Thickness(10, 0, 0, 0), Padding = new Thickness(16, 0, 16, 0) };
-            if (app?.TryFindResource(primary ? "PrimaryButton" : "SecondaryButton") is Style st) b.Style = st;
+            var b = new Button { Content = label, MinWidth = 90, Height = 44, Margin = new Thickness(10, 0, 0, 0), Padding = new Thickness(22, 0, 22, 0), FontSize = 14.5 };
+            if (app?.TryFindResource(primary ? "MainButton" : "SecondaryButton") is Style st) b.Style = st;
             b.Click += (_, _) => done(r);
             if (primary) b.IsDefault = true;
-            row.Children.Add(b);
+            added.Add((b, primary));
         }
         var ru = Core.Loc.Lang != "en";
         switch (buttons)
@@ -110,6 +130,7 @@ public static class Dialog
                 Add("OK", MessageBoxResult.OK, true);
                 break;
         }
+        foreach (var (b, _) in added.OrderBy(x => x.Primary)) row.Children.Add(b); // the main (pink) button on the right
         root.Children.Add(row);
         return root;
     }
