@@ -275,8 +275,8 @@
         "en": "A \"vanilla+\" modlist for Fallout 4 1.11.240 + all 6 DLC: 180+ mods — more beautiful, stable and handy, without turning it into a different game. A new interface, settlements, quests and locations. The modlist version is Russian or English."
       },
       "requirements": {
-        "ru": "Игра: Fallout 4 версии 1.11.240 + все 6 дополнений\n\nПК — рекомендуемые Bethesda:\n• Windows 10/11 64-bit\n• Core i7-4790 или Ryzen (аналог)\n• GTX 780 3 ГБ / R9 290X\n• 8 ГБ ОЗУ (для сборки лучше 16 ГБ)\n• SSD: игра + ~90 ГБ сборка и архивы модов (18⁠+ — ещё ~25 ГБ, русская озвучка — ~10 ГБ)\n\nЗагрузчик модов F4SE лаунчер кладёт в папку игры сам (2 файла). Вернуть чистую игру можно одной кнопкой.",
-        "en": "Game: Fallout 4 version 1.11.240 + all 6 DLC\n\nPC — Bethesda recommended:\n• Windows 10/11 64-bit\n• Core i7-4790 or an AMD equivalent\n• GTX 780 3 GB / R9 290X\n• 8 GB RAM (16 GB is better for the modlist)\n• SSD: the game + ~90 GB modlist and mod archives (18⁠+: ~25 GB more, Russian voice-over: ~10 GB)\n\nThe launcher puts the F4SE mod loader into the game folder itself (2 files). \"Restore clean game\" brings the clean game back in one click."
+        "ru": "Игра: Fallout 4 версии 1.11.240 + все 6 дополнений\n\nПК — рекомендуемые Bethesda:\n• Windows 10/11 64-bit\n• Core i7-4790 или Ryzen (аналог)\n• GTX 780 3 ГБ / R9 290X\n• 8 ГБ ОЗУ (для сборки лучше 16 ГБ)\n• SSD: игра + ~90 ГБ сборка и архивы модов (18⁠+ — ещё ~25 ГБ, русская озвучка — ~10 ГБ)\n\nЗагрузчик модов F4SE лаунчер кладёт в папку игры сам (2 файла). Кнопка «Вернуть чистую игру» убирает то, что поставил лаунчер.",
+        "en": "Game: Fallout 4 version 1.11.240 + all 6 DLC\n\nPC — Bethesda recommended:\n• Windows 10/11 64-bit\n• Core i7-4790 or an AMD equivalent\n• GTX 780 3 GB / R9 290X\n• 8 GB RAM (16 GB is better for the modlist)\n• SSD: the game + ~90 GB modlist and mod archives (18⁠+: ~25 GB more, Russian voice-over: ~10 GB)\n\nThe launcher puts the F4SE mod loader into the game folder itself (2 files). The \"Restore clean game\" button removes what the launcher added."
       },
       "banner": "res:/Assets/banner-fallout4.jpg",
       "installer": "nexus",
@@ -494,8 +494,8 @@
         "en": "A Starfield 1.16.244 + Shattered Space modlist: 400+ mods — a handier interface, ship building, outposts, livelier cities, smarter enemies, a fresh look. The modlist version is Russian or English."
       },
       "requirements": {
-        "ru": "Игра: Starfield версии 1.16.244 + Shattered Space\n\nПК — рекомендуемые Bethesda:\n• Windows 10/11 64-bit\n• Ryzen 5 3600X или Core i5-10600K\n• RX 6800 XT или RTX 2080\n• 16 ГБ ОЗУ\n• SSD: игра + ~50 ГБ сборка и архивы модов (HD-планеты — ещё ~21 ГБ)\n\nЗагрузчик модов SFSE лаунчер кладёт в папку игры сам (2 файла). Вернуть чистую игру можно одной кнопкой.",
-        "en": "Game: Starfield version 1.16.244 + Shattered Space\n\nPC — Bethesda recommended:\n• Windows 10/11 64-bit\n• Ryzen 5 3600X or Core i5-10600K\n• RX 6800 XT or RTX 2080\n• 16 GB RAM\n• SSD: the game + ~50 GB modlist and mod archives (HD planets: ~21 GB more)\n\nThe launcher puts the SFSE mod loader into the game folder itself (2 files). \"Restore clean game\" brings the clean game back in one click."
+        "ru": "Игра: Starfield версии 1.16.244 + Shattered Space\n\nПК — рекомендуемые Bethesda:\n• Windows 10/11 64-bit\n• Ryzen 5 3600X или Core i5-10600K\n• RX 6800 XT или RTX 2080\n• 16 ГБ ОЗУ\n• SSD: игра + ~50 ГБ сборка и архивы модов (HD-планеты — ещё ~21 ГБ)\n\nЗагрузчик модов SFSE лаунчер кладёт в папку игры сам (2 файла). Кнопка «Вернуть чистую игру» убирает то, что поставил лаунчер.",
+        "en": "Game: Starfield version 1.16.244 + Shattered Space\n\nPC — Bethesda recommended:\n• Windows 10/11 64-bit\n• Ryzen 5 3600X or Core i5-10600K\n• RX 6800 XT or RTX 2080\n• 16 GB RAM\n• SSD: the game + ~50 GB modlist and mod archives (HD planets: ~21 GB more)\n\nThe launcher puts the SFSE mod loader into the game folder itself (2 files). The \"Restore clean game\" button removes what the launcher added."
       },
       "voiceLink": "https://www.playground.ru/starfield/file/starfield_russkaya_ozvuchka_v6_0_ngc404_dlc-1670529",
       "banner": "res:/Assets/banner-starfield.jpg",

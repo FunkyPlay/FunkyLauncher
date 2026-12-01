@@ -328,6 +328,26 @@
             </Setter>
         </Style>
 
+        <!-- 02.12 (Design, the video recording): tooltips were the white system ones — "a white box over the text" -->
+        <Style TargetType="ToolTip">
+            <Setter Property="Foreground" Value="{StaticResource Text}"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="HasDropShadow" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToolTip">
+                        <Border Background="#F21B1B22" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10" Padding="10,6" MaxWidth="420">
+                            <ContentPresenter TextBlock.Foreground="{TemplateBinding Foreground}">
+                                <ContentPresenter.Resources>
+                                    <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <Style x:Key="SegmentHost" TargetType="Border">
             <Setter Property="Background" Value="#12FFFFFF"/>
             <Setter Property="CornerRadius" Value="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource Pill}}"/>
