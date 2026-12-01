@@ -346,6 +346,7 @@ public static class Loc
         ["home.r2.touch.text"] = ("FunkyPlay делает один человек. Лучшая помощь — отзыв, подписка и твой клип.", "FunkyPlay is made by one person. The best help is a review, a follow and your clip."),
         ["home.r2.disclaimer"] = ("Неофициальные фанатские сборки, не одобрены и не поддерживаются правообладателями игр. Названия игр — товарные знаки их владельцев. Моды принадлежат их авторам.", "Unofficial fan-made modlists, not endorsed or supported by the game rights holders. Game names are trademarks of their owners. Mods belong to their authors."),
         ["check.download.cf"] = ("Моды этой сборки скачиваются с CurseForge — лаунчер ведёт по шагам.", "The mods of this modlist download from CurseForge — the launcher guides you step by step."),
+        ["home.r2.need"] = ("Нужны сама игра и дополнения, указанные у сборки.", "You need the game itself and the add-ons listed for the modlist."),
         ["start.title"] = ("FUNKY LAUNCHER", "FUNKY LAUNCHER"),
         ["start.brand"] = ("FunkyPlay · игры · моды · софт", "FunkyPlay · games · mods · software"),
         ["start.brand.nexus"] = ("FunkyPlay · игры · моды", "FunkyPlay · games · mods"),

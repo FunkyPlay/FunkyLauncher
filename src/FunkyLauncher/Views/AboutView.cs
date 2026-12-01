@@ -150,8 +150,8 @@ public sealed class AboutView : UserControl
         root.Children.Add(grid);
 
         root.Children.Add(new TextBlock { Text = T("Спасибо, что пробуешь, пишешь и ждёшь обновления. Увидимся в игре!", "Thanks for trying, writing and waiting for updates. See you in the game!"), FontSize = 14, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 8, 0, 10) });
-        root.Children.Add(new TextBlock { Text = T("Неофициальные фанатские сборки, не одобрены и не поддерживаются CD PROJEKT RED, Bethesda Game Studios, Bethesda Softworks и ZeniMax Media. Cyberpunk 2077 — товарный знак CD PROJEKT S.A.; Starfield и Fallout — товарные знаки Bethesda Softworks LLC. Моды принадлежат их авторам.",
-            "Unofficial fan-made modlists, not endorsed or supported by CD PROJEKT RED, Bethesda Game Studios, Bethesda Softworks or ZeniMax Media. Cyberpunk 2077 is a trademark of CD PROJEKT S.A.; Starfield and Fallout are trademarks of Bethesda Softworks LLC. Mods belong to their authors."),
+        root.Children.Add(new TextBlock { Text = T("Funky Launcher — независимая неофициальная программа, сборки — фанатские. Они не одобрены и не поддерживаются CD PROJEKT RED, Bethesda Game Studios, Bethesda Softworks, ZeniMax Media, Rockstar Games, Take-Two Interactive, Nexus Mods и Wabbajack. Названия игр и товарные знаки принадлежат их владельцам. Моды принадлежат их авторам.",
+            "Funky Launcher is an independent, unofficial app; the modlists are fan-made. They are not approved or endorsed by CD PROJEKT RED, Bethesda Game Studios, Bethesda Softworks, ZeniMax Media, Rockstar Games, Take-Two Interactive, Nexus Mods or Wabbajack. All game names and trademarks belong to their owners. Mods belong to their authors."),
             FontSize = 11.5, Foreground = Res("Muted"), TextWrapping = TextWrapping.Wrap });
         // the donation block (Level 6) is not shown until Funky's command
 

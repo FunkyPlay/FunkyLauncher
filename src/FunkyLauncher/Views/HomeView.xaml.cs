@@ -102,9 +102,8 @@ public partial class HomeView : UserControl
         StartText.Text = Loc.T("start.text");
         PremiumText.Text = Loc.T("start.premium");
         FreeText.Text = Loc.T("start.free");
-        PremiumLine.Text = Loc.T("home.v5.premium");
-        RenderHeroPlay();
-        AllGamesButton.Content = Loc.T("home.r2.allgames");
+        LibraryButton.Content = Loc.T("start.library");
+        PremiumLine.Text = Loc.T("home.r2.need");
         RenderSections();
         NewsTitle.Text = Loc.T("home.news");
         AllNews.Text = Loc.T("home.news.all");
@@ -205,7 +204,8 @@ public partial class HomeView : UserControl
     {
         Tiles.Children.Clear();
         var s = _main.Settings;
-        foreach (var m in Catalog.Items.Take(4))
+        string[] order = { "starfield", "fallout4", "neon-nights", "gta5" }; // Funky 01.12: not Cyberpunk first
+        foreach (var m in Catalog.Items.OrderBy(x => Array.IndexOf(order, x.Id) is var i && i < 0 ? 99 : i).Take(4))
         {
             var installed = m.IsReleased && s.IsInstalled(m);
             var banner = string.IsNullOrEmpty(m.Banner) && m.Installer == "gta" ? "res:/Assets/banner-gta.jpg" : m.Banner;
@@ -380,25 +380,6 @@ public partial class HomeView : UserControl
         }
         catch { }
         return _main.Selected is { } sel && inst.Contains(sel) ? sel : inst[0];
-    }
-
-    private void RenderHeroPlay()
-    {
-        var m = HeroModlist();
-        if (m == null) { HeroPlayText.Text = Loc.T("home.r2.choose"); HeroPlaySub.Visibility = Visibility.Collapsed; return; }
-        HeroPlayText.Text = Loc.F("home.r2.play", GameName(m));
-        if (_heroVideo == null && _main.Settings.HomeBg.Length == 0 && Images.Load(string.IsNullOrEmpty(m.Banner) && m.Installer == "gta" ? "res:/Assets/banner-gta.jpg" : m.Banner) is { } cover)
-            Hero.Background = new ImageBrush(cover) { Stretch = Stretch.UniformToFill, AlignmentY = AlignmentY.Center };
-        string? last = null;
-        try { if (Services.Build.PlayTime.Summary(m.Id).Last is { } d) last = Services.Build.PlayTime.Ago(d); } catch { }
-        HeroPlaySub.Text = TitleOf(m) + (last != null ? " · " + Loc.F("home.r2.lastrun", last) : "");
-        HeroPlaySub.Visibility = Visibility.Visible;
-    }
-
-    private void HeroPlay_Click(object sender, RoutedEventArgs e)
-    {
-        if (HeroModlist() is { } m) _main.Select(m); // its page with PLAY
-        else _main.ShowLibrary();
     }
 
     private void AllTools_Click(object sender, RoutedEventArgs e) => _main.ShowTools();

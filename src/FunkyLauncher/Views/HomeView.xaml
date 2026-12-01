@@ -25,7 +25,8 @@
         <Border x:Name="Hero" CornerRadius="30" ClipToBounds="True" MinHeight="360">
             <Border.Background>
                 <!-- style v5 (Design launcher.png, Funky 01.12): a game cover behind the header, dark on the left -->
-                <ImageBrush ImageSource="/Assets/banner-starfield.jpg" Stretch="UniformToFill" AlignmentY="Center"/>
+                <!-- Funky 01.12: our own home_bg.jpg — no game behind the header -->
+                <ImageBrush ImageSource="/Assets/home_bg.jpg" Stretch="UniformToFill" AlignmentY="Center"/>
             </Border.Background>
             <Grid x:Name="HeroGrid">
                 <Border CornerRadius="30">
@@ -47,16 +48,11 @@
                     <TextBlock x:Name="StartText" FontSize="15" LineHeight="23" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,14,0,0" MaxWidth="620" HorizontalAlignment="Left"/>
                     <!-- 01.12 Funky (6 → A+B, Design r2_home): "Play <game>" when a modlist is installed, else "Choose a modlist"; "All games" next to it -->
                     <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
-                        <Button x:Name="LibraryButton" Style="{StaticResource MainButton}" Height="64" Padding="30,6" Click="HeroPlay_Click">
-                            <StackPanel>
-                                <TextBlock x:Name="HeroPlayText" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                <TextBlock x:Name="HeroPlaySub" FontSize="12" Opacity="0.75" HorizontalAlignment="Center" Margin="0,1,0,0"/>
-                            </StackPanel>
-                        </Button>
-                        <Button x:Name="AllGamesButton" Style="{StaticResource SecondaryButton}" Height="44" FontSize="14" Padding="20,0" Margin="14,0,0,0" VerticalAlignment="Center" Click="Library_Click"/>
+                        <!-- Funky 01.12: "Open library" again, no game on the home button -->
+                        <Button x:Name="LibraryButton" Style="{StaticResource MainButton}" Click="Library_Click"/>
                     </StackPanel>
-                    <!-- 01.12 Funky (4): the Nexus Premium hints live only on the pages of the Nexus modlists -->
-                    <TextBlock x:Name="PremiumLine" Visibility="Collapsed"/>
+                    <!-- 01.12 Funky (4): no Nexus here; one neutral line (Design r2_home) -->
+                    <TextBlock x:Name="PremiumLine" FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,12,0,0"/>
                     <!-- kept for the code (theme colours), not shown in v5 -->
                     <Border x:Name="PremiumBox" Visibility="Collapsed"><TextBlock x:Name="PremiumText"/></Border>
                     <Border x:Name="FreeBox" Visibility="Collapsed"><TextBlock x:Name="FreeText"/></Border>

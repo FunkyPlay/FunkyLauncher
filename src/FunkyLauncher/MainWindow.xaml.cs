@@ -289,7 +289,7 @@ public partial class MainWindow : Window
         AboutSideButton.Content = Loc.T("about.side");
         AboutSideButton.ToolTip = Loc.T("about.side.tip");
         AboutSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Legal 27.11: never in the Nexus version
-        AuthorsSideButton.Content = Loc.Lang == "en" ? "For mod authors" : "Авторам модов"; // stage 4 (Design variant B, Funky 28.11)
+        AuthorsSideButton.Content = Loc.Lang == "en" ? "Mod authors" : "Авторы модов"; // Design 01.12 // stage 4 (Design variant B, Funky 28.11)
         AuthorsSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Legal 27.11: never in the Nexus version
         WishSideButton.Content = Loc.Lang == "en" ? "Game deals" : "Скидки на игры"; // Funky 01.12 (15 → A)
         VoteSideButton.Content = Loc.Lang == "en" ? "Voting" : "Голосование";
