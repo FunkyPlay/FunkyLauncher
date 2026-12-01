@@ -298,8 +298,13 @@ public static class Addons
     }
 
     /// <summary>The installed version's own copy of a list: (true, text or null if that version had no such pack) or (false, _) = not pinned.</summary>
+    /// <summary>01.12 (update check): while the install page offers an update of this modlist, its packs are the catalog's
+    /// (the new version's), not the installed version's pinned copies.</summary>
+    [ThreadStatic] public static string? CurrentFor;
+
     private static (bool Pinned, string? Json) Pinned(string modlistId, string kind)
     {
+        if (CurrentFor == modlistId) return (false, null);
         if (InstalledListsDir?.Invoke(modlistId) is not { } dir) return (false, null);
         var f = Path.Combine(dir, $"{modlistId}-{kind}.json");
         try { return (true, File.Exists(f) ? File.ReadAllText(f) : null); } catch { return (false, null); }
