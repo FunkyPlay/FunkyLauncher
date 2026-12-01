@@ -44,7 +44,7 @@ public sealed class AuthorsView : UserControl
 
     /// <summary>One author from the modlists' data: the name as on the mod's page (not split or guessed, Legal 01.12),
     /// their mods (game, name, page) and, from the server, the "verified" mark and the support link.</summary>
-    private sealed record Entry(string Nick, List<(string Game, string Title, string Url)> Mods);
+    private sealed record Entry(string Nick, List<(string Game, string Title, string Url)> Mods) { public long AuthorId { get; set; } }
 
     private List<Entry>? _all;
     private bool _formOpen;
@@ -61,10 +61,17 @@ public sealed class AuthorsView : UserControl
             if (game == null) continue;
             List<Services.ModChoices.Item> items;
             try { items = Services.ModChoices.Items(st, m); } catch { continue; }
-            foreach (var i in items.Where(i => i.Author.Length > 0))
+            var info = Addons.AuthorInfo(m.Id);
+            foreach (var i in items)
             {
-                if (!map.TryGetValue(i.Author, out var e)) map[i.Author] = e = new Entry(i.Author, new());
-                if (!e.Mods.Any(x => x.Title == i.Name && x.Game == game)) e.Mods.Add((game, i.Name, i.Url));
+                // the names split by hand (Legal: never guessed); one name — maybe the uploader's page
+                var (names, authorId) = info.TryGetValue(i.Folder, out var x) ? x : (i.Author.Length > 0 ? new[] { i.Author } : Array.Empty<string>(), 0L);
+                foreach (var nick in names)
+                {
+                    if (!map.TryGetValue(nick, out var e)) map[nick] = e = new Entry(nick, new());
+                    if (authorId > 0 && e.AuthorId == 0) e.AuthorId = authorId;
+                    if (!e.Mods.Any(y => y.Title == i.Name && y.Game == game)) e.Mods.Add((game, i.Name, i.Url));
+                }
             }
         }
         return map.Values.OrderByDescending(e => e.Mods.Count).ThenBy(e => e.Nick, StringComparer.CurrentCultureIgnoreCase).ToList();
@@ -83,12 +90,14 @@ public sealed class AuthorsView : UserControl
         outer.Content = root;
 
         // the counter (Д): numbers counted from the data only
-        var modsTotal = _all.Sum(e => e.Mods.Count);
+        // counted from the data: a mod by two authors is one mod; authors removed on request are not counted
+        var shownAuthors = _all.Where(e => !_hidden.Contains(e.Nick)).ToList();
+        var modsTotal = shownAuthors.SelectMany(e => e.Mods.Select(x => (x.Game, x.Title))).Distinct().Count();
         var head = new TextBlock { FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.Bold, FontSize = 44, TextWrapping = TextWrapping.Wrap };
         head.Inlines.Add(new System.Windows.Documents.Run(modsTotal.ToString()) { Foreground = Res("BrandGradient") });
         head.Inlines.Add(new System.Windows.Documents.Run(" " + (Loc.Lang == "en" ? $"mod{(modsTotal == 1 ? "" : "s")} by " : Mods(modsTotal)[(modsTotal.ToString().Length + 1)..] + " от ")));
-        head.Inlines.Add(new System.Windows.Documents.Run(_all.Count.ToString()) { Foreground = Res("BrandGradient") });
-        head.Inlines.Add(new System.Windows.Documents.Run(" " + AuthorsWord(_all.Count)));
+        head.Inlines.Add(new System.Windows.Documents.Run(shownAuthors.Count.ToString()) { Foreground = Res("BrandGradient") });
+        head.Inlines.Add(new System.Windows.Documents.Run(" " + AuthorsWord(shownAuthors.Count)));
         root.Children.Add(head);
         root.Children.Add(new TextBlock { Text = T("Авторы модов из наших сборок. Сборки стоят на их работе — спасибо им.", "Mod authors from our modlists. The modlists stand on their work — thank you."), FontSize = 14, Foreground = Res("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 18) });
 
@@ -144,8 +153,23 @@ public sealed class AuthorsView : UserControl
         return o!;
     }
 
+    /// <summary>Authors removed on request (Legal 01.12: within 10 working days, no new launcher) — the bots' server keeps the list.</summary>
+    private HashSet<string> _hidden = new(StringComparer.OrdinalIgnoreCase);
+
+    private async Task LoadHiddenAsync()
+    {
+        try
+        {
+            var o = await PostAsync("/authors/hidden", new JsonObject());
+            _hidden = new HashSet<string>((o["hidden"] as JsonArray)?.Select(x => x?.GetValue<string>() ?? "").Where(x => x.Length > 0) ?? Enumerable.Empty<string>(), StringComparer.OrdinalIgnoreCase);
+            Dispatcher.Invoke(Refresh);
+        }
+        catch (Exception ex) { Services.AppLog.Write("authors hidden: " + ex.Message); }
+    }
+
     private async Task LoadAsync()
     {
+        _ = LoadHiddenAsync();
         try { _authors = (await PostAsync("/authors/list", new JsonObject()))["authors"] as JsonArray ?? new JsonArray(); _listError = null; }
         catch (Exception ex) { _listError = ex.Message; Services.AppLog.Write("authors list: " + ex.Message); }
         FillList();
@@ -162,12 +186,12 @@ public sealed class AuthorsView : UserControl
         foreach (var a in _authors?.OfType<JsonObject>() ?? Enumerable.Empty<JsonObject>())
             if (a["nick"]?.GetValue<string>() is { Length: > 0 } n) verified[n] = a["support"]?.GetValue<string>();
         var cards = new List<Border>();
-        foreach (var e in _all ?? new())
+        foreach (var e in (_all ?? new()).Where(e => !_hidden.Contains(e.Nick)))
         {
             var mods = e.Mods.Where(x => _game.Length == 0 || x.Game == _game).ToList();
             if (mods.Count == 0) continue;
             if (_query.Length > 0 && !e.Nick.Contains(_query, StringComparison.OrdinalIgnoreCase) && !mods.Any(x => x.Title.Contains(_query, StringComparison.OrdinalIgnoreCase))) continue;
-            cards.Add(Card(e.Nick, mods, verified.ContainsKey(e.Nick), verified.TryGetValue(e.Nick, out var sup) ? sup : null));
+            cards.Add(Card(e.Nick, mods, verified.ContainsKey(e.Nick), verified.TryGetValue(e.Nick, out var sup) ? sup : null, e.AuthorId));
         }
         // rows of three, each row as tall as its own tallest card (one grid made every card as tall as the tallest of all)
         var grid = new StackPanel { Margin = new Thickness(0, 0, -16, 0) };
@@ -187,7 +211,7 @@ public sealed class AuthorsView : UserControl
 
     private static readonly Dictionary<string, string> Short = new() { ["Cyberpunk 2077"] = "CP", ["Starfield"] = "SF", ["Fallout 4"] = "FO4" };
 
-    private Border Card(string nick, List<(string Game, string Title, string Url)> mods, bool isVerified, string? support)
+    private Border Card(string nick, List<(string Game, string Title, string Url)> mods, bool isVerified, string? support, long authorId)
     {
         var body = new StackPanel();
         var top = new DockPanel();
@@ -231,6 +255,15 @@ public sealed class AuthorsView : UserControl
             b.Click += (_, _) => { try { Process.Start(new ProcessStartInfo(support!) { UseShellExecute = true }); } catch { } };
             DockPanel.SetDock(b, Dock.Right);
             foot.Children.Add(b);
+        }
+        // "Author's page" only from the uploader's memberId when the author is the uploader (Legal 01.12); otherwise the mod pages
+        if (authorId > 0)
+        {
+            var page = new TextBlock { Text = T("Страница автора ↗", "Author's page ↗"), FontSize = 13, Foreground = Res("Text2"), Cursor = Cursors.Hand, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 0, 0, 0) };
+            var url = "https://www.nexusmods.com/users/" + authorId;
+            page.MouseLeftButtonUp += (_, _) => Services.PlayService.OpenUrl(url);
+            DockPanel.SetDock(page, Dock.Right);
+            foot.Children.Add(page);
         }
         if (mods.Count > 3)
         {

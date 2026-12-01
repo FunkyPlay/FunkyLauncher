@@ -12,12 +12,14 @@
   "105.1 SyberLilly FM": {
    "ru": "Новая радиостанция с каверами и демо",
    "en": "A new radio station with covers and demos",
-   "author": "chroniclerealm"
+   "author": "chroniclerealm",
+   "authorId": 159582118
   },
   "808.9 Afterworks Radio": {
    "ru": "Радиостанция: хард-техно, эсид, шранц",
    "en": "Radio station: hard techno, acid, schranz",
-   "author": "FKNPLEB"
+   "author": "FKNPLEB",
+   "authorId": 61866381
   },
   "8ug Suit - Archive XL": {
    "ru": "Костюм нетраннера 8ug в 10 расцветках",
@@ -27,7 +29,8 @@
   "afterlife unit a - apartment 28425 2 2026": {
    "ru": "Квартира над баром «Посмертие»",
    "en": "An apartment above the Afterlife bar",
-   "author": "thumbsuckerr"
+   "author": "thumbsuckerr",
+   "authorId": 179343804
   },
   "AldecaldosHighStakes": {
    "ru": "Новое задание: засада на конвой «Арасаки» с Альдекальдо",
@@ -37,13 +40,15 @@
   "Alex Romanced 30777 2.0.1 2026": {
    "ru": "Роман с Алекс из «Мотылька» в задании «Птицы с подрезанными крыльями»",
    "en": "Romance Alex at The Moth during Birds with Broken Wings",
-   "author": "deceptious"
+   "author": "deceptious",
+   "authorId": 4035601
   },
   "All Guns": {
    "required": true,
    "ru": "30 видов оружия в стиле Call of Duty",
    "en": "30 Call of Duty style guns",
-   "author": "sabbath7991"
+   "author": "sabbath7991",
+   "authorId": 95259598
   },
   "All in One": {
    "ru": "21 новая причёска для женской Ви",
@@ -53,12 +58,14 @@
   "All Vehicles Can Steer": {
    "ru": "Все машины поворачивают с реалистичным радиусом",
    "en": "Every vehicle turns with a realistic radius",
-   "author": "Seijax"
+   "author": "Seijax",
+   "authorId": 53009476
   },
   "ALL_in_one_clothes_for_fem_V_pack_1": {
    "ru": "Набор одежды для женской Ви (часть 1)",
    "en": "Clothing pack for female V (part 1)",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "Always First Equip 2557 2.2.1 2026": {
    "ru": "Анимация осмотра оружия при каждом взятии в руки",
@@ -68,57 +75,68 @@
   "ANGEL Body - Full Vanilla Refit": {
    "ru": "Обычная и DLC-одежда подогнана под тело ANGEL",
    "en": "Vanilla and DLC clothes refitted for the ANGEL body",
-   "author": "xBaebsae"
+   "author": "xBaebsae",
+   "authorId": 74174073
   },
   "Angy Pose Packs - Cute and Sexy": {
    "ru": "56 милых и откровенных поз для фоторежима",
    "en": "56 cute and sexy poses for photo mode",
-   "author": "xBaebsae"
+   "author": "xBaebsae",
+   "authorId": 74174073
   },
   "Apartments Enhanced - H10 addon 19521 2.04 2026": {
    "ru": "Обновлённая квартира в мегаздании H10",
    "en": "Overhauled apartment in Megabuilding H10",
-   "author": "Ak3nax"
+   "author": "Ak3nax",
+   "authorId": 31485055
   },
   "Apartments Enhanced - Japantown addon 19521 2.04 2026": {
    "ru": "Обновлённая квартира в Джапантауне",
    "en": "Overhauled Japantown apartment",
-   "author": "Ak3nax"
+   "author": "Ak3nax",
+   "authorId": 31485055
   },
   "Apartments Enhanced - Smartframe pack 19521 1.07 2026": {
    "ru": "Наборы «умных» картин для квартир",
    "en": "Smart frame pack for the apartments",
-   "author": "Ak3nax"
+   "author": "Ak3nax",
+   "authorId": 31485055
   },
   "Apartments Enhanced CORE - Install first 19521 2.04 2026": {
    "ru": "Основа обновлённых квартир",
    "en": "Core of the apartment overhaul",
-   "author": "Ak3nax"
+   "author": "Ak3nax",
+   "authorId": 31485055
   },
   "Apartments Enhanced Corpo Plaza Addon 19521 2.04 2026": {
    "ru": "Обновлённая квартира в Корпо-Плазе",
    "en": "Overhauled Corpo Plaza apartment",
-   "author": "Ak3nax"
+   "author": "Ak3nax",
+   "authorId": 31485055
   },
   "Appearance Menu Mod 790 2.17.0 2026": {
    "ru": "AMM: фоторежим, спутники, смена внешности, обустройство дома",
    "en": "AMM: photo mode, companions, appearances, home decor",
-   "author": "MaximiliumM"
+   "author": "MaximiliumM",
+   "authorId": 1677940
   },
   "Appearance Runtime Plugin 35126 1.9.0 2026": {
    "ru": "Нужен AMM для смены внешности персонажей в игре",
    "en": "Lets AMM change characters' looks in game",
-   "author": "MaximiliumM"
+   "author": "MaximiliumM",
+   "authorId": 1677940
   },
   "ArchiveXL 1.28.8 + FunkyPlay crash fix": {
    "ru": "Загрузчик модов-архивов, с нашим исправлением вылета",
    "en": "Archive mod loader, with our crash fix",
-   "author": "psiberx"
+   "author": "psiberx",
+   "authorId": 108159138
   },
   "ArchiveXL 4198 1.28.8 2026": {
    "ru": "Загрузчик модов-архивов",
    "en": "Archive mod loader",
-   "author": "psiberx"
+   "author": "psiberx",
+   "authorId": 108159138
   },
   "Asterina Hair - PHYSCIS ENABLED": {
    "ru": "Причёска Asterina с физикой волос",
@@ -128,12 +146,14 @@
   "AtomiicXHyst Summer Laces Bikini": {
    "ru": "Кружевной купальник, 18 вариантов",
    "en": "Lace bikini, 18 variants",
-   "author": "LxRHyst"
+   "author": "LxRHyst",
+   "authorId": 114587558
   },
   "Audioware 12001 1.11.0 2026": {
    "ru": "Свои звуки в игре без REDmod",
    "en": "Custom sounds in game without REDmod",
-   "author": "Roms1383"
+   "author": "Roms1383",
+   "authorId": 163516183
   },
   "Auto Drive Enhanced 23157 0.0.0.22 2026": {
    "ru": "Улучшенный автопилот машины",
@@ -143,12 +163,17 @@
   "Autoloot 5202 3.14.0 2026": {
    "ru": "Автоматический сбор добычи",
    "en": "Loots items automatically",
-   "author": "keanuWheeze and anygoodname"
+   "author": "keanuWheeze and anygoodname",
+   "authors": [
+    "keanuWheeze",
+    "anygoodname"
+   ]
   },
   "Avamicrodetails": {
    "ru": "Новые оттенки кожи для женской Ви и NPC",
    "en": "New skin complexions for female V and NPCs",
-   "author": "Avallonkao"
+   "author": "Avallonkao",
+   "authorId": 5486137
   },
   "Backpack Search": {
    "ru": "Поиск в тайнике и рюкзаке",
@@ -158,12 +183,14 @@
   "BDF_DRe_ArchV4_Mirrors": {
    "ru": "Семейство мотоциклов Arch V4, 52 модели",
    "en": "Arch V4 bike family, 52 bikes",
-   "author": "DennisReactive"
+   "author": "DennisReactive",
+   "authorId": 105149023
   },
   "Better Loot Markers 3486 1.4.1 2026": {
    "ru": "Значки на контейнерах показывают, что внутри",
    "en": "Container markers show what loot is inside",
-   "author": "rodikh"
+   "author": "rodikh",
+   "authorId": 1759661
   },
   "Big Bun": {
    "ru": "Причёска Big Bun для женской Ви",
@@ -183,12 +210,14 @@
   "Bmw M1000RR": {
    "ru": "Мотоцикл BMW M1000RR",
    "en": "BMW M1000RR motorbike",
-   "author": "aalexbug"
+   "author": "aalexbug",
+   "authorId": 145892223
   },
   "BMW M5 Competition F90 V1.101 37119 3 2026": {
    "ru": "BMW M5 Competition F90 с открывающимися дверями",
    "en": "BMW M5 Competition F90 with opening doors",
-   "author": "Kingospawno"
+   "author": "Kingospawno",
+   "authorId": 246719912
   },
   "Braided Bob": {
    "ru": "Причёска Braided Bob для женской Ви",
@@ -198,27 +227,35 @@
   "Brainfunk radio": {
    "ru": "Радиостанция драм-н-бейса, 23 трека",
    "en": "Drum and bass radio station, 23 tracks",
-   "author": "bovineblitz"
+   "author": "bovineblitz",
+   "authorId": 1975059
   },
   "BrowserExtensionFramework": {
    "ru": "Добавляет новые сайты в браузер игры",
    "en": "Adds new sites to the in-game browser",
-   "author": "r457 and gh057"
+   "author": "r457 and gh057",
+   "authors": [
+    "r457",
+    "gh057"
+   ]
   },
   "Buttslinger Quickmelee": {
    "ru": "Удар прикладом оглушает врага для захвата и добивания",
    "en": "Gun melee stuns enemies for grabs and finishers",
-   "author": "Seijax"
+   "author": "Seijax",
+   "authorId": 53009476
   },
   "Californication": {
    "ru": "Новое задание с Джуди",
    "en": "New quest with Judy",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "CallList-VehicleDetailsOverlay-CET": {
    "ru": "Характеристики машины в списке вызова транспорта",
    "en": "Vehicle stats in the vehicle call list",
-   "author": "TheArtificialEnhancer"
+   "author": "TheArtificialEnhancer",
+   "authorId": 167315753
   },
   "Casual Style Outfit Pt20 - Main": {
    "ru": "Повседневный наряд для женской Ви (ч. 20)",
@@ -238,12 +275,17 @@
   "CC Cyberpunk. High-Tech - Eyes pack. FIX": {
    "ru": "Киберимпланты глаз в редакторе персонажа",
    "en": "Cyber eye implants in the character creator",
-   "author": "BenedictClarkson"
+   "author": "BenedictClarkson",
+   "authorId": 103089408
   },
   "CC Fix - Remake": {
    "ru": "Исправляет макияж глаз и губ в редакторе",
    "en": "Fixes eye and lip makeup in the character creator",
-   "author": "NoraLee and Samuel4El"
+   "author": "NoraLee and Samuel4El",
+   "authors": [
+    "NoraLee",
+    "Samuel4El"
+   ]
   },
   "CCXL Sub Hair Pack - AllInOne": {
    "ru": "Новые причёски в редакторе для женской Ви",
@@ -263,7 +305,8 @@
   "Choom Memory Booster 31975 0.05.0 2026": {
    "ru": "Чистит память CET, меньше вылетов в большой сборке",
    "en": "Cleans CET memory, fewer crashes in big modlists",
-   "author": "SIIIN3YUM1"
+   "author": "SIIIN3YUM1",
+   "authorId": 140017328
   },
   "ChopDocsSupplier 36733 2.1.0 2026": {
    "ru": "Поставки тел риперам: новая подработка",
@@ -293,12 +336,14 @@
   "Clothing Brands Virtual Ateliers 22968 1.1.0 2026": {
    "ru": "Магазины брендов одежды в сети",
    "en": "Clothing brand stores on the Net",
-   "author": "Anthanael"
+   "author": "Anthanael",
+   "authorId": 150024928
   },
   "Codeware 7780 1.21.4 2026": {
    "ru": "Расширения скриптов, нужны другим модам",
    "en": "Script extensions other mods need",
-   "author": "psiberx"
+   "author": "psiberx",
+   "authorId": 108159138
   },
   "Commissioner Hair - PHYSCIS ENABLED": {
    "ru": "Причёска Commissioner с физикой волос",
@@ -308,7 +353,8 @@
   "Computer Anywhere": {
    "ru": "Компьютер с доступом к сети где угодно",
    "en": "A computer with Net access anywhere",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Conflict Begone": {
    "ru": "Проверка конфликтов между модами-архивами",
@@ -318,27 +364,32 @@
   "Cosplay Bright Eyes CCXL by protossvoid": {
    "ru": "39 ярких цветов глаз в редакторе",
    "en": "39 bright eye colours in the creator",
-   "author": "protossvoid"
+   "author": "protossvoid",
+   "authorId": 177128976
   },
   "Crazy Alice (ANGEL)": {
    "ru": "Наряд и нож Безумной Алисы",
    "en": "Crazy Alice outfit and knife",
-   "author": "Tonydiz"
+   "author": "Tonydiz",
+   "authorId": 203335256
   },
   "Custom Perk Framework 26771 2.14 2026": {
    "ru": "Общее меню для дополнительных веток навыков",
    "en": "One menu for extra perk trees",
-   "author": "0nlyQ"
+   "author": "0nlyQ",
+   "authorId": 24453889
   },
   "Cyber Engine Tweaks 107 1.38.1 2026": {
    "ru": "Основа для модов и мелкие исправления игры",
    "en": "Mod framework and game quality-of-life fixes",
-   "author": "yamashi"
+   "author": "yamashi",
+   "authorId": 3386513
   },
   "Cyber Sight 38193 0.3.7 2026": {
    "ru": "Бой и стрельба от третьего лица",
    "en": "Third-person combat and gunplay",
-   "author": "Kocoala"
+   "author": "Kocoala",
+   "authorId": 74813868
   },
   "Cyberscript 6475 5.1.4 2026": {
    "ru": "Основа для модов с новыми заданиями и диалогами",
@@ -353,12 +404,14 @@
   "Cyberware-EX 9429 1.7.0 2026": {
    "ru": "Больше слотов: кибердека, Сандевистан и Берсерк вместе",
    "en": "More slots: cyberdeck, Sandevistan and Berserk together",
-   "author": "psiberx"
+   "author": "psiberx",
+   "authorId": 108159138
   },
   "CyberwareEx-ExtendedMode": {
    "ru": "Расширенный режим Cyberware-EX",
    "en": "Cyberware-EX extended mode",
-   "author": "psiberx"
+   "author": "psiberx",
+   "authorId": 108159138
   },
   "Dani Hair - PHYSCIS ENABLED": {
    "ru": "Причёска Dani с физикой волос",
@@ -368,7 +421,8 @@
   "Dash Fix 16272 1.0.1 2026": {
    "ru": "Рывок в бою без телепортов по карте",
    "en": "Combat dash without map teleports",
-   "author": "Seijax"
+   "author": "Seijax",
+   "authorId": 53009476
   },
   "Dave x Veegee Assassin Outfit Pt2_Solo Arms": {
    "ru": "Наряд ассасина для женской Ви",
@@ -388,7 +442,8 @@
   "DEADLINK_Baddie Set AXL 34562 1 2026": {
    "ru": "Набор одежды Baddie для женской Ви",
    "en": "Baddie outfit set for female V",
-   "author": "PeachuHime"
+   "author": "PeachuHime",
+   "authorId": 109777063
   },
   "DEADLINK_Sold Out Set AXL": {
    "ru": "Топ и шорты Sold Out для женской Ви",
@@ -403,12 +458,14 @@
   "Deceptious Bug Fixes 18318 1.4.3 2026": {
    "ru": "Сборник исправлений ошибок игры",
    "en": "A collection of game bug fixes",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Deceptious Quest Core 7831 3.3.3 2026": {
    "ru": "Основа для модов с заданиями",
    "en": "Framework for quest mods",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Devel Sixteen ver. A": {
    "ru": "Суперкар Devel Sixteen",
@@ -418,7 +475,8 @@
   "DigitalVixenCore 28390 4.9.13 2026": {
    "ru": "Основа для модов DigitalVixen",
    "en": "Core for DigitalVixen mods",
-   "author": "DigitalVixen"
+   "author": "DigitalVixen",
+   "authorId": 1602025
   },
   "Dirt Begone - 1.3.0d - DLSS": {
    "ru": "Чистые зеркала, отражения в полном разрешении DLSS",
@@ -428,12 +486,14 @@
   "Diviner Drugs radio": {
    "ru": "Радиостанция драм-н-бейса, 50+ треков",
    "en": "Drum and bass radio station, 50+ tracks",
-   "author": "bovineblitz"
+   "author": "bovineblitz",
+   "authorId": 1975059
   },
   "DMC_BTF_MainFile": {
    "ru": "DeLorean из «Назад в будущее»",
    "en": "Back to the Future DeLorean",
-   "author": "SDH0"
+   "author": "SDH0",
+   "authorId": 7484287
   },
   "Dodging Fix": {
    "ru": "Враги уклоняются правильно",
@@ -443,27 +503,36 @@
   "Dog Town Visuals Nulled": {
    "ru": "Исправляет освещение Догтауна для модов света",
    "en": "Fixes Dogtown lighting for lighting mods",
-   "author": "nullsilv and NeHooYeY and robber804"
+   "author": "nullsilv and NeHooYeY and robber804",
+   "authors": [
+    "nullsilv",
+    "NeHooYeY",
+    "robber804"
+   ]
   },
   "Dusty CammyOutfitS": {
    "ru": "Наряд Кэмми для женской Ви",
    "en": "Cammy outfit for female V",
-   "author": "Dusty2077"
+   "author": "Dusty2077",
+   "authorId": 113705328
   },
   "Dusty UltimateHaileySuit": {
    "ru": "Костюм Хейли для женской Ви",
    "en": "Hailey suit for female V",
-   "author": "Dusty2077"
+   "author": "Dusty2077",
+   "authorId": 113705328
   },
   "Dusty Virtual Atelier 14797 75 2026": {
    "ru": "Магазин одежды Dusty в сети",
    "en": "Dusty clothing store on the Net",
-   "author": "Dusty2077"
+   "author": "Dusty2077",
+   "authorId": 113705328
   },
   "Dusty_HarrisOutfit": {
    "ru": "Наряд Харрис для женской Ви",
    "en": "Harris outfit for female V",
-   "author": "Dusty2077"
+   "author": "Dusty2077",
+   "authorId": 113705328
   },
   "Dynamic License Plates": {
    "ru": "30+ своих номерных знаков на машинах",
@@ -503,12 +572,14 @@
   "Empty Store Checker 35634 2.0.0 2026": {
    "ru": "Показывает, какого мода не хватает пустому магазину",
    "en": "Shows which mod an empty store is missing",
-   "author": "ICarteiroCosmico"
+   "author": "ICarteiroCosmico",
+   "authorId": 284106362
   },
   "Enable_Advert_Animations": {
    "ru": "Рекламные экраны в городе снова анимированы",
    "en": "Animated ads play everywhere in the city",
-   "author": "EmreHQ"
+   "author": "EmreHQ",
+   "authorId": 89775888
   },
   "Enhanced Craft 4378 4.2.0 2026": {
    "ru": "При создании оружия можно выбрать раскраску и имя",
@@ -518,37 +589,47 @@
   "Enhanced Cyberware Capacity": {
    "ru": "Снимает предел ёмкости киберимплантов",
    "en": "Removes the cyberware capacity cap",
-   "author": "dnbnhlp"
+   "author": "dnbnhlp",
+   "authorId": 92073158
   },
   "Equipment-EX 6945 1.3.1 2026": {
    "ru": "Трансмог и сохранение нарядов",
    "en": "Transmog and outfit manager",
-   "author": "psiberx and DJ_Kovrik"
+   "author": "psiberx and DJ_Kovrik",
+   "authors": [
+    "psiberx",
+    "DJ_Kovrik"
+   ]
   },
   "ESDE 33925 4.4.0 2026": {
    "ru": "Рывок и Сандевистан со звуком, как в «Бегущих по краю»",
    "en": "Edgerunners-style dash and Sandevistan with sound",
-   "author": "Farik2307"
+   "author": "Farik2307",
+   "authorId": 175512645
   },
   "Everyday Outfit": {
    "ru": "Повседневный наряд для женской Ви",
    "en": "Everyday outfit for female V",
-   "author": "Tonydiz"
+   "author": "Tonydiz",
+   "authorId": 203335256
   },
   "Expanded Dual Wielding - IFP patch 35626 1 2026": {
    "ru": "Совместимость двух пистолетов в руках с IFP",
    "en": "Dual wielding patch for IFP",
-   "author": "JericoHellden"
+   "author": "JericoHellden",
+   "authorId": 195579278
   },
   "Expanded Dual Wielding 35626 3.8 2026": {
    "ru": "Оружие в обеих руках, много сочетаний",
    "en": "Dual wield many weapon combinations",
-   "author": "JericoHellden"
+   "author": "JericoHellden",
+   "authorId": 195579278
   },
   "Eyes LOD Fix - No more disappearing eyes": {
    "ru": "Глаза больше не пропадают при отдалении камеры",
    "en": "Eyes no longer vanish when the camera is far away",
-   "author": "JohnsonsStuff"
+   "author": "JohnsonsStuff",
+   "authorId": 49231818
   },
   "Farmer's Market Outfit - Core": {
    "ru": "Летний наряд с сумкой и очками для обеих Ви",
@@ -558,17 +639,20 @@
   "Fighting Gangs Allowed - Reasonable Police": {
    "ru": "Полиция не нападает, когда ты бьёшь банды",
    "en": "Police stay calm while you fight gangs",
-   "author": "Valour549"
+   "author": "Valour549",
+   "authorId": 3241203
   },
   "Ford Mustang GT Fastback 2p2": {
    "ru": "Ford Mustang 1968 со скрытыми пулемётами",
    "en": "1968 Ford Mustang with hidden machine guns",
-   "author": "cornmilf"
+   "author": "cornmilf",
+   "authorId": 177255294
   },
   "Frame Generation Crash Guard 36360 1.05 2026": {
    "ru": "Нет вылетов при загрузке с генерацией кадров",
    "en": "No load crashes with frame generation",
-   "author": "sholto24"
+   "author": "sholto24",
+   "authorId": 26515444
   },
   "FrameFlow CPU V": {
    "ru": "Снижает нагрузку на процессор, меньше просадок FPS",
@@ -593,12 +677,14 @@
   "Fresh Start 18223 1.6.1 2026": {
    "ru": "Новое начало игры: Ви — бывший корпорат и кочевник",
    "en": "New lifepath intro: V is ex-corpo and ex-nomad",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Gambling Props": {
    "ru": "Фишки и карты для покера в AMM",
    "en": "Poker chips and playing cards for AMM",
-   "author": "Boe6"
+   "author": "Boe6",
+   "authorId": 39188975
   },
   "Glam Blowout": {
    "ru": "Причёска Glam Blowout для женской Ви",
@@ -608,17 +694,23 @@
   "Goth Girl Outfit and Footwear": {
    "ru": "Готический наряд и 4 пары обуви",
    "en": "Goth outfit and 4 pairs of shoes",
-   "author": "Tonydiz"
+   "author": "Tonydiz",
+   "authorId": 203335256
   },
   "Gripped Up - VanillaPlus": {
    "ru": "Машины лучше держат дорогу",
    "en": "Better grip for all vehicles",
-   "author": "YokaiDealer"
+   "author": "YokaiDealer",
+   "authorId": 5417716
   },
   "Hair Profiles CCXL 1.02": {
    "ru": "45 новых цветов волос, бровей и бороды",
    "en": "45 new hair, brow and beard colours",
-   "author": "island_dancer and psiberx"
+   "author": "island_dancer and psiberx",
+   "authors": [
+    "island_dancer",
+    "psiberx"
+   ]
   },
   "Hime Long Jelly - CCXL": {
    "ru": "Длинная причёска Hime в редакторе",
@@ -638,7 +730,8 @@
   "HunterFM": {
    "ru": "Бразильские радиостанции HunterFM",
    "en": "HunterFM radio stations from Brazil",
-   "author": "Soncomander"
+   "author": "Soncomander",
+   "authorId": 7060401
   },
   "Hyst_Angel_BodyMod 14896 3.0.0 2026": {
    "ru": "Тело ANGEL для женской Ви",
@@ -658,37 +751,44 @@
   "Immersive Bartenders": {
    "ru": "Бармены наливают напитки с анимацией",
    "en": "Bartenders serve drinks with animations",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Immersive Bartenders - Dogtown": {
    "ru": "Бармены Догтауна наливают с анимацией",
    "en": "Dogtown bartenders serve drinks with animations",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Immersive Cockpits Realistic version": {
    "ru": "Реалистичная камера из салона машин",
    "en": "Realistic cockpit camera for vehicles",
-   "author": "saul0097"
+   "author": "saul0097",
+   "authorId": 208376217
   },
   "Immersive First Person 2675 2.2.0 2026": {
    "ru": "Улучшенная камера от первого лица и рост Ви",
    "en": "Better first-person camera and V height",
-   "author": "Bonaniki"
+   "author": "Bonaniki",
+   "authorId": 109414063
   },
   "Immersive Fixers": {
    "ru": "Знакомство с фиксерами плавнее и живее",
    "en": "Smoother, more immersive fixer intros",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Immersive Food Vendors": {
    "ru": "Еда у торговцев с анимацией",
    "en": "Food vendors with eating animations",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Immersive Food Vendors - Dogtown": {
    "ru": "Еда у торговцев Догтауна с анимацией",
    "en": "Dogtown food vendors with eating animations",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Immersive Night City Fixes 20588 0.37 2026": {
    "ru": "Исправления мира Найт-Сити",
@@ -703,12 +803,14 @@
   "Immersive Rippers - Dogtown 10255 1.3.1 2026": {
    "ru": "Ви садится в кресло риперов в Догтауне",
    "en": "V sits in the ripper chair in Dogtown",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Immersive Rippers 7064 2.6.2 2026": {
    "ru": "Ви садится в кресло риперов",
    "en": "V sits in the ripper chair",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Immersive Timeskip 5115 2.2.3 2026": {
    "ru": "Пропуск времени выглядит естественнее",
@@ -718,17 +820,20 @@
   "Immersive V Dialogue Expanded 24377 1.1.0 2026": {
    "ru": "Ви говорит в бою, за рулём и при взломе",
    "en": "V talks in combat, while driving and hacking",
-   "author": "skyrayfox"
+   "author": "skyrayfox",
+   "authorId": 3120618
   },
   "Immersive Vik": {
    "ru": "Ви садится в кресло у Вика",
    "en": "V sits in Vik's chair",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "ImprovedSlide": {
    "ru": "Подкат в стороны и дальше, не сбивается на ступеньках",
    "en": "Side slides, longer slides, no stops on stairs",
-   "author": "zouzoulle"
+   "author": "zouzoulle",
+   "authorId": 1408962
   },
   "InplaceSectorsNulled 14197 0.14 2026": {
    "ru": "Нужен модам, которые меняют мир игры",
@@ -748,22 +853,29 @@
   "JOHNAUGUSTxVEEGEE_Chain_Boots - Female": {
    "ru": "Ботинки с цепями, 10 цветов",
    "en": "Chain boots in 10 colours",
-   "author": "John and Veegee"
+   "author": "John and Veegee",
+   "authors": [
+    "John",
+    "Veegee"
+   ]
   },
   "Judy Romanced Enhanced": {
    "ru": "Джуди после романа ведёт себя живее, объятия и поцелуи",
    "en": "Livelier romanced Judy, with hugs and kisses",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Juri Clothes EBB - XL": {
    "ru": "Наряд Джури из Street Fighter 6",
    "en": "Juri outfit from Street Fighter 6",
-   "author": "Dusty2077"
+   "author": "Dusty2077",
+   "authorId": 113705328
   },
   "KAFU UI for HUD Painter": {
    "ru": "Бело-бирюзовая тема интерфейса KAFU",
    "en": "KAFU white and teal HUD theme",
-   "author": "mift712"
+   "author": "mift712",
+   "authorId": 85735023
   },
   "Kala's Eyes Standalone": {
    "ru": "Новые текстуры глаз для Ви",
@@ -788,12 +900,14 @@
   "Kerry Romanced Enhanced": {
    "ru": "Керри после романа: гитара, объятия и поцелуи",
    "en": "Romanced Kerry: guitar, hugs and kisses",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Ket CombatTacticsTraining V1.3 36857 1.3 2026": {
    "ru": "Враги умнее: тактика отряда, гранаты, обходы",
    "en": "Smarter enemies: squad tactics, grenades, flanks",
-   "author": "Ketaroz"
+   "author": "Ketaroz",
+   "authorId": 4932365
   },
   "Kiroshi Night Vision Mod 2.1 8326 2.1 2026": {
    "ru": "Ночное зрение для глаз Kiroshi",
@@ -804,42 +918,53 @@
   "KRNLNIK Dodge Charger R T": {
    "ru": "Dodge Charger R/T 1969",
    "en": "1969 Dodge Charger R/T",
-   "author": "Cornmilf"
+   "author": "Cornmilf",
+   "authorId": 177255294
   },
   "KRNLNIK Ford Mustang Boss 302": {
    "ru": "Ford Mustang Boss 302 1969",
    "en": "1969 Ford Mustang Boss 302",
-   "author": "Cornmilf"
+   "author": "Cornmilf",
+   "authorId": 177255294
   },
   "KRNLNIK RTR Spec 5": {
    "ru": "Ford Mustang RTR Spec 5 2018",
    "en": "2018 Ford Mustang RTR Spec 5",
-   "author": "Cornmilf"
+   "author": "Cornmilf",
+   "authorId": 177255294
   },
   "Lamborghini Veneno": {
    "ru": "Суперкар Lamborghini Veneno",
    "en": "Lamborghini Veneno supercar",
-   "author": "aalexbug"
+   "author": "aalexbug",
+   "authorId": 145892223
   },
   "Law Enforcement Overhaul": {
    "ru": "Больше полиции: бронемашины SWAT, мехи, нетраннеры",
    "en": "Bigger police: SWAT trucks, mechs, netrunners",
-   "author": "Yorpie"
+   "author": "Yorpie",
+   "authorId": 45443307
   },
   "Law Enforcement Overhaul Reset - AIO 26045 1.3.1aio 2026": {
    "ru": "Совместимость полиции с другими модами",
    "en": "Police spawn compatibility with other mods",
-   "author": "Yorpie and ApoKrytia"
+   "author": "Yorpie and ApoKrytia",
+   "authors": [
+    "Yorpie",
+    "ApoKrytia"
+   ]
   },
   "Leather Outfit": {
    "ru": "Кожаный наряд для женской Ви",
    "en": "Leather outfit for female V",
-   "author": "Tonydiz"
+   "author": "Tonydiz",
+   "authorId": 203335256
   },
   "Leather Punk Outfit_Hyst_Big_Booba_Booty": {
    "ru": "Кожаный панк-наряд, 19 цветов",
    "en": "Leather punk outfit, 19 colours",
-   "author": "AlvarixPT"
+   "author": "AlvarixPT",
+   "authorId": 98058588
   },
   "Lee Hair - PHYSCIS ENABLED": {
    "ru": "Причёска Lee с физикой волос",
@@ -859,7 +984,8 @@
   "LiveALittle": {
    "ru": "Сюжет не торопит: есть время на прогулки",
    "en": "Main quest gives V time to explore",
-   "author": "DeepBlueFrog"
+   "author": "DeepBlueFrog",
+   "authorId": 68200
   },
   "Lizzy Wizzy": {
    "ru": "Причёска Lizzy Wizzy для женской Ви",
@@ -909,7 +1035,8 @@
   "M1_MainFile": {
    "ru": "Машина BMW M1",
    "en": "BMW M1 car",
-   "author": "SDH0"
+   "author": "SDH0",
+   "authorId": 7484287
   },
   "Material and Texture Override (REDmod)": {
    "ru": "Нужен модам с новыми материалами",
@@ -929,22 +1056,26 @@
   "Mercedes Maybach S680 2021 V1.4 36416 4 2026": {
    "ru": "Mercedes-Maybach S680 2021, покупается в сети",
    "en": "2021 Mercedes-Maybach S680, buy it on the Net",
-   "author": "Kingospawno"
+   "author": "Kingospawno",
+   "authorId": 246719912
   },
   "Mercedes One AMG Livery": {
    "ru": "Гиперкар Mercedes One AMG",
    "en": "Mercedes One AMG hypercar",
-   "author": "aalexbug"
+   "author": "aalexbug",
+   "authorId": 145892223
   },
   "Meredith Stout Romance Addon": {
    "ru": "Продолжение отношений с Мередит Стаут",
    "en": "Continue things with Meredith Stout",
-   "author": "GetTenSO"
+   "author": "GetTenSO",
+   "authorId": 234646541
   },
   "Mid-Century Mansion - All-In-One 36445 1.2.1 2026": {
    "ru": "Особняк в холмах Норт-Оука с видом на город",
    "en": "Mansion in the North Oak hills with a city view",
-   "author": "RedCatch22"
+   "author": "RedCatch22",
+   "authorId": 235511264
   },
   "Military Combat Armor": {
    "ru": "Военная броня из частей, 47 предметов",
@@ -954,12 +1085,14 @@
   "Military Combat Boots": {
    "ru": "Военные ботинки, 22 предмета",
    "en": "Military boots, 22 items",
-   "author": "ScorpionTank"
+   "author": "ScorpionTank",
+   "authorId": 59377041
   },
   "Military Pistol Holsters": {
    "ru": "Кобуры для двух пистолетов, 60 предметов",
    "en": "Dual pistol holsters, 60 items",
-   "author": "ScorpionTank"
+   "author": "ScorpionTank",
+   "authorId": 59377041
   },
   "Mina Hair": {
    "ru": "Причёска Mina для женской Ви",
@@ -969,7 +1102,11 @@
   "Misty's New Look No Lipstick": {
    "ru": "Мисти в готическом образе",
    "en": "Misty gets a goth look",
-   "author": "EKT and LadyBella"
+   "author": "EKT and LadyBella",
+   "authors": [
+    "EKT",
+    "LadyBella"
+   ]
   },
   "Mod Settings v0.2.30 for 2.50 4885 0.2.30 2026": {
    "ru": "Меню настроек для модов",
@@ -985,22 +1122,26 @@
   "Morph Texture Removal": {
    "ru": "Чище кожа лица Ви, без пикселей",
    "en": "Cleaner skin on V's face, no pixelation",
-   "author": "Halvkyrie"
+   "author": "Halvkyrie",
+   "authorId": 20119429
   },
   "MovementFixes 35942 1.0.1 2026": {
    "ru": "Исправления движения: выносливость, бег, рывок",
    "en": "Movement fixes: stamina, jogging, dash",
-   "author": "alx713"
+   "author": "alx713",
+   "authorId": 119978308
   },
   "Much Better Contracts 35142 2.4.6 2026": {
    "ru": "Бесконечные повторяемые заказы",
    "en": "Endless repeatable gigs",
-   "author": "0nlyQ"
+   "author": "0nlyQ",
+   "authorId": 24453889
   },
   "Mustang_GTD": {
    "ru": "Ford Mustang GTD",
    "en": "Ford Mustang GTD",
-   "author": "CyberDaaN"
+   "author": "CyberDaaN",
+   "authorId": 233030172
   },
   "Muted Markers": {
    "ru": "Настройка значков взаимодействия и добычи",
@@ -1027,177 +1168,221 @@
    "ru": "Боковое меню для настроек модов",
    "en": "Side menu for mod settings",
    "nexusModId": 16218,
-   "author": "anygoodname"
+   "author": "anygoodname",
+   "authorId": 105393778
   },
   "NCI Badlands and Pacifica 15138 2.0.2 2026": {
    "ru": "Выпивка с партнёром в Пустошах и Пасифике",
    "en": "Drinks with your partner in the Badlands and Pacifica",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "NCI City Center": {
    "ru": "Выпивка с партнёром в центре города",
    "en": "Drinks with your partner in the City Center",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "NCI Heywood": {
    "ru": "Выпивка с партнёром в Хейвуде",
    "en": "Drinks with your partner in Heywood",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "NCI Santo Domingo": {
    "ru": "Выпивка с партнёром в Санто-Доминго",
    "en": "Drinks with your partner in Santo Domingo",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "NCI Watson": {
    "ru": "Выпивка с партнёром в Уотсоне",
    "en": "Drinks with your partner in Watson",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "NCI Westbrook": {
    "ru": "Выпивка с партнёром в Уэстбруке",
    "en": "Drinks with your partner in Westbrook",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "ND_Accessories_store": {
    "ru": "Магазин аксессуаров Nola Dreamer",
    "en": "Nola Dreamer accessories store",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_After_Midnight_Outfit_FemV": {
    "ru": "Наряд After Midnight для женской Ви",
    "en": "After Midnight outfit for female V",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_Alt_jacket_and_pants_FemV": {
    "ru": "Куртка и брюки в стиле альт для женской Ви",
    "en": "Alt jacket and pants for female V",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_Aquelyras_rockergirl_outfit_FemV": {
    "ru": "Наряд рокерши для женской Ви",
    "en": "Rocker girl outfit for female V",
-   "author": "NolaDreamer and Aquelyras"
+   "author": "NolaDreamer and Aquelyras",
+   "authors": [
+    "NolaDreamer",
+    "Aquelyras"
+   ]
   },
   "ND_belly_chain_Hearts_FemV": {
    "ru": "Цепочка на талию с сердечками",
    "en": "Heart belly chain",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_Bracelets_Collection_FemV": {
    "ru": "15 браслетов в 3 цветах",
    "en": "15 bracelets in 3 colours",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_CocktailBabe_FemV": {
    "ru": "Коктейльный наряд, 8 цветов",
    "en": "Cocktail outfit, 8 colours",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_Eunji_Choi_hair_AXL": {
    "ru": "Причёска Eunji Choi с физикой волос",
    "en": "Eunji Choi hairstyle with hair physics",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_female_virtual_boutique 5114 7.6 2026": {
    "ru": "Магазин одежды Nola Dreamer в сети",
    "en": "Nola Dreamer clothing store on the Net",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_fishnet_stockings_and_socks_FemV": {
    "ru": "Сетчатые чулки и носки",
    "en": "Fishnet stockings and socks",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_fishnet_tights_FemV": {
    "ru": "Сетчатые колготки",
    "en": "Fishnet tights",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_Girlfriend_Oufit_FemV": {
    "ru": "Водолазка и юбка, 8 цветов",
    "en": "Turtleneck and skirt, 8 colours",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_Harmonia_Outfit_FemV": {
    "ru": "Наряд Harmonia с галстуком и маской",
    "en": "Harmonia outfit with tie and mask",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_heart_choker_garters_FemV": {
    "ru": "Чокер с сердцем и подвязки",
    "en": "Heart choker and garters",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_Lingerie_Bodysuit_FemV": {
    "ru": "Боди из белья, 8 вариантов",
    "en": "Lingerie bodysuit, 8 variants",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_Loose_outfit_FemV": {
    "ru": "Свободный наряд для женской Ви, 40 вариантов",
    "en": "Loose outfit for female V, 40 variants",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_Loose_outfit_MascV": {
    "ru": "Свободный наряд для мужского Ви, 40 вариантов",
    "en": "Loose outfit for male V, 40 variants",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_loose_top_and_plaid_mini_skirt_FemV": {
    "ru": "Свободный топ и мини-юбка в клетку",
    "en": "Loose top and plaid mini skirt",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_male_virtual_boutique": {
    "ru": "Магазин мужской одежды Nola Dreamer в сети",
    "en": "Nola Dreamer men's store on the Net",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_Meluminary_clothes_part_1_FemV": {
    "ru": "Набор одежды Nola и Meluminary, часть 1",
    "en": "Nola and Meluminary clothes, part 1",
-   "author": "NolaDreamer and Meluminary"
+   "author": "NolaDreamer and Meluminary",
+   "authors": [
+    "NolaDreamer",
+    "Meluminary"
+   ]
   },
   "ND_Meluminary_clothes_part_2_FemV": {
    "ru": "Набор одежды Nola и Meluminary, часть 2",
    "en": "Nola and Meluminary clothes, part 2",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_Meluminary_clothes_part_3_FemV": {
    "ru": "Набор одежды Nola и Meluminary, часть 3",
    "en": "Nola and Meluminary clothes, part 3",
-   "author": "NolaDreamer and Meluminary"
+   "author": "NolaDreamer and Meluminary",
+   "authors": [
+    "NolaDreamer",
+    "Meluminary"
+   ]
   },
   "ND_Moon_accessories_FemV": {
    "ru": "Украшения с луной: чокер, браслеты, анклеты",
    "en": "Moon jewellery: choker, bracelets, anklets",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_Nikki_hair_AXL прическа": {
    "ru": "Причёска Nikki с физикой волос",
    "en": "Nikki hairstyle with hair physics",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_one_shoulder_shirt_FemV": {
    "ru": "Рубашка на одно плечо",
    "en": "One-shoulder shirt",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_overknee_socks_FemV": {
    "ru": "Гольфы выше колена, 12 вариантов",
    "en": "Over-knee socks, 12 variants",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_Roxy_hair_AXL прическа": {
    "ru": "Причёска Roxy с физикой волос",
    "en": "Roxy hairstyle with hair physics",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "ND_Spiked_Collar_BothV": {
    "ru": "Ошейник с шипами для обеих Ви",
    "en": "Spiked collar for both Vs",
-   "author": "NolaDreamer"
+   "author": "NolaDreamer",
+   "authorId": 103558203
   },
   "Netrunner Suit Pt5 - DA": {
    "ru": "Костюм нетраннера для женской Ви",
@@ -1217,7 +1402,8 @@
   "Night City Interactions - Core 5519 4.1.1 2026": {
    "ru": "Основа «Взаимодействий Найт-Сити» и тур по местам «Бегущих по краю»",
    "en": "Night City Interactions core and the Edgerunners tour",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Night Story hair CCXL": {
    "ru": "Причёска Night Story для женской Ви",
@@ -1237,38 +1423,55 @@
   "NLD_MPAF_MultiPosePackAndAnimationFramework.zip": {
    "ru": "Несколько наборов поз и анимаций сразу",
    "en": "Use several pose and animation packs at once",
-   "author": "NoraLee"
+   "author": "NoraLee",
+   "authorId": 51356176
   },
   "Nokota Stingray - Dark Steel": {
    "required": true,
    "ru": "Машина Nokota Stingray",
    "en": "Nokota Stingray car",
-   "author": "sabbath7991"
+   "author": "sabbath7991",
+   "authorId": 95259598
   },
   "Nola_and_Meluminary_feminine_atelier": {
    "ru": "Магазин одежды Nola и Meluminary в сети",
    "en": "Nola and Meluminary store on the Net",
-   "author": "NolaDreamer and Meluminary"
+   "author": "NolaDreamer and Meluminary",
+   "authors": [
+    "NolaDreamer",
+    "Meluminary"
+   ]
   },
   "NolaXVeegee_Vintage_Outfit_FemV": {
    "ru": "Винтажный наряд для женской Ви",
    "en": "Vintage outfit for female V",
-   "author": "Nola x Veegee"
+   "author": "Nola x Veegee",
+   "authors": [
+    "Nola",
+    "Veegee"
+   ]
   },
   "NolaXVeegeeXAquelyras_lethal_outfit_FemV": {
    "ru": "Наряд Lethal с маской, 10 цветов",
    "en": "Lethal outfit with mask, 10 colours",
-   "author": "Nola x Veegee x Aquelyras"
+   "author": "Nola x Veegee x Aquelyras",
+   "authors": [
+    "Nola",
+    "Veegee",
+    "Aquelyras"
+   ]
   },
   "NoMoreMenuBackgrounds": {
    "ru": "Видно игру за меню, без фона",
    "en": "See the game behind menus, no background",
-   "author": "TheArtificialEnhancer"
+   "author": "TheArtificialEnhancer",
+   "authorId": 167315753
   },
   "northside garage flat 28911 2 2026": {
    "ru": "Квартира над гаражом в Нортсайде",
    "en": "Flat above a garage in Northside",
-   "author": "thumbsuckerr"
+   "author": "thumbsuckerr",
+   "authorId": 179343804
   },
   "Nova Rain": {
    "ru": "Реалистичный дождь, без ярких капель в темноте",
@@ -1288,22 +1491,26 @@
   "NPC Vehicle Reactions Fixed 19530 1.1.0 2026": {
    "ru": "Прохожие больше не прыгают под машину",
    "en": "NPCs no longer jump in front of your car",
-   "author": "icxrus"
+   "author": "icxrus",
+   "authorId": 103603868
   },
   "Okrasha_Shelby_Cobra_427": {
    "ru": "Shelby Cobra 427 1965",
    "en": "1965 Shelby Cobra 427",
-   "author": "Okrasha"
+   "author": "Okrasha",
+   "authorId": 133568488
   },
   "One More Light 7834 2.2.1 2026": {
    "ru": "Новое задание после поминок Джеки",
    "en": "New quest after Jackie's ofrenda",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Outdoor V - Canyon Forest": {
    "ru": "Лес в каньоне Восточных Пустошей",
    "en": "A forest in the Eastern Badlands canyon",
-   "author": "Kaoziun"
+   "author": "Kaoziun",
+   "authorId": 58975861
   },
   "Overclocked Lynx Paws": {
    "ru": "Бег по стенам, лазанье и перекаты с «Лапами рыси»",
@@ -1318,48 +1525,57 @@
   "Panam Conversations Addon 32507 1.1.3 2026": {
    "ru": "Новые разговоры с Панам после сюжета",
    "en": "New conversations with Panam after her story",
-   "author": "GetTenSO"
+   "author": "GetTenSO",
+   "authorId": 234646541
   },
   "Panam Romanced Enhanced 4626 2.6.3 2026": {
    "ru": "Панам после романа живёт в лагере: ест, спит, обнимается",
    "en": "Romanced Panam lives at camp: eats, sleeps, hugs",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Parking Spots Enhanced 15708 1.2.5 2026": {
    "ru": "Машина Ви появляется на парковке у дома",
    "en": "V's car spawns at a parking spot near home",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Perk Addition Framework 22758 1.0.1 2026": {
    "ru": "Нужен модам, которые добавляют навыки",
    "en": "Lets mods add perks to perk trees",
-   "author": "JonnesTT"
+   "author": "JonnesTT",
+   "authorId": 81816628
   },
   "Pet Your Cat": {
    "ru": "Можно гладить кошку Ви",
    "en": "Pet your cat",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Photo Mode Unlocker 2.3 XL": {
    "ru": "Фоторежим без ограничений и с новыми позами",
    "en": "Unrestricted photo mode with new poses",
-   "author": "SilverEzredes"
+   "author": "SilverEzredes",
+   "authorId": 75782263
   },
   "Photomode Facial Expression Mega Pack": {
    "ru": "195 выражений лица в фоторежиме",
    "en": "195 facial expressions in photo mode",
-   "author": "xBaebsae"
+   "author": "xBaebsae",
+   "authorId": 74174073
   },
   "Photomode NPCs Extended": {
    "ru": "Более 200 новых персонажей в фоторежиме",
    "en": "200+ more characters in photo mode",
-   "author": "xBaebsae"
+   "author": "xBaebsae",
+   "authorId": 74174073
   },
   "Pistol Pack": {
    "required": true,
    "ru": "12 новых пистолетов",
    "en": "12 new pistols",
-   "author": "sabbath7991"
+   "author": "sabbath7991",
+   "authorId": 95259598
   },
   "PMU - Bombshell Set - Vol 1": {
    "ru": "22 позы для женской Ви",
@@ -1379,7 +1595,8 @@
   "Porsche 911 GT3 RS White_Black": {
    "ru": "Porsche 911 GT3 RS 2023",
    "en": "2023 Porsche 911 GT3 RS",
-   "author": "aalexbug"
+   "author": "aalexbug",
+   "authorId": 145892223
   },
   "Preem Hair (2K) 8223 3.0.0b 2026": {
    "ru": "Более чёткие и мягкие волосы",
@@ -1424,7 +1641,8 @@
   "QuestWidget - RightAligned 17229 1.3 2026": {
    "ru": "Список заданий справа экрана",
    "en": "Quest widget on the right side",
-   "author": "Scream81"
+   "author": "Scream81",
+   "authorId": 94812848
   },
   "Quickhack Hotkeys 7238 2.3.3 2026": {
    "ru": "Скрипт-атаки на цифровых клавишах",
@@ -1444,27 +1662,32 @@
   "Really Want To Stay At Your House": {
    "ru": "Панам может пожить у Ви",
    "en": "Panam can stay at V's place",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Really Want To Stay At Your House - Judy": {
    "ru": "Джуди может пожить у Ви",
    "en": "Judy can stay at V's place",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Really Want To Stay At Your House - Kerry": {
    "ru": "Керри может пожить у Ви",
    "en": "Kerry can stay at V's place",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Really Want To Stay At Your House - River": {
    "ru": "Ривер может пожить у Ви",
    "en": "River can stay at V's place",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "RED4ext 2380 1.31.1 2026": {
    "ru": "Расширение движка игры, нужно другим модам",
    "en": "Game engine extender other mods need",
-   "author": "WopsS"
+   "author": "WopsS",
+   "authorId": 16475274
   },
   "RedData 14139 0.11.1 2026": {
    "ru": "Нужен другим модам для работы с данными",
@@ -1480,47 +1703,56 @@
   "RedFunctions 32312 0.16.0 2026": {
    "ru": "Нужен другим модам: дополнительные функции",
    "en": "Extra functions other mods need",
-   "author": "DigitalVixen"
+   "author": "DigitalVixen",
+   "authorId": 1602025
   },
   "REDGraph 34967 0.7.1 2026": {
    "ru": "Нужен другим модам для отрисовки",
    "en": "Render host other mods need",
-   "author": "dimkatet"
+   "author": "dimkatet",
+   "authorId": 107862918
   },
   "RedLogger 31920 1.5.0 2026": {
    "ru": "Журналы модов, видны прямо в игре",
    "en": "Mod logs, viewable in game",
-   "author": "DigitalVixen"
+   "author": "DigitalVixen",
+   "authorId": 1602025
   },
   "REDscope 30739 3.0 2026": {
    "ru": "Записывает причину вылета для разбора",
    "en": "Records crash details for diagnosis",
-   "author": "0nlyQ"
+   "author": "0nlyQ",
+   "authorId": 24453889
   },
   "redscript 1511 0.5.32 2026": {
    "ru": "Нужен скриптовым модам",
    "en": "Script compiler other mods need",
-   "author": "jac3km4"
+   "author": "jac3km4",
+   "authorId": 49982271
   },
   "Redscript Config Framework 30726 3.2.3 2026": {
    "ru": "Нужен модам для их настроек",
    "en": "Settings framework other mods need",
-   "author": "DigitalVixen"
+   "author": "DigitalVixen",
+   "authorId": 1602025
   },
   "Reset Attributes always available 9240 1.0.0.7 2026": {
    "ru": "Сброс характеристик сколько угодно раз",
    "en": "Reset attributes as many times as you like",
-   "author": "yakuzadeso"
+   "author": "yakuzadeso",
+   "authorId": 63907421
   },
   "responsive_npcs": {
    "ru": "Прохожие реагируют на твою одежду, машину и поступки",
    "en": "NPCs react to what you wear, drive and do",
-   "author": "MisterChedda"
+   "author": "MisterChedda",
+   "authorId": 185259609
   },
   "ResponsiveV": {
    "ru": "Ви реагирует на события, Джонни комментирует в пути",
    "en": "V reacts to events, Johnny comments on the road",
-   "author": "MisterChedda"
+   "author": "MisterChedda",
+   "authorId": 185259609
   },
   "Rev's Poses - Covergirl Pack": {
    "ru": "26 модных поз для фоторежима",
@@ -1535,12 +1767,14 @@
   "RIOT penthouse with garage 27515 2.1 2026": {
    "ru": "Пентхаус RIOT с гаражом и видом на город",
    "en": "RIOT penthouse with garage and city views",
-   "author": "thumbsuckerr"
+   "author": "thumbsuckerr",
+   "authorId": 179343804
   },
   "River Romanced Enhanced 4870 2.7.1 2026": {
    "ru": "Ривер после романа живёт у трейлера: ест, спит, обнимается",
    "en": "Romanced River lives at the trailer: eats, sleeps, hugs",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Rogue": {
    "ru": "Причёска Rogue для женской Ви",
@@ -1550,7 +1784,8 @@
   "Romance Hangouts Enhanced": {
    "ru": "Улучшенные встречи с партнёром после романа",
    "en": "Better romance hangouts",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "Running Man 26611 1.2.2 2026": {
    "ru": "3 новых навыка бега: бег в любую сторону и удары на бегу",
@@ -1560,23 +1795,27 @@
   "Sandevistan Fire Rate Restored 25489 1.2 2026": {
    "ru": "Возвращает скорострельность с Сандевистаном",
    "en": "Restores fire rate with the Sandevistan",
-   "author": "dnbnhlp"
+   "author": "dnbnhlp",
+   "authorId": 92073158
   },
   "Say Something Damn It 22228 1.18.1 2026": {
    "ru": "Ви благодарит торговцев и прощается с персонажами",
    "en": "V thanks vendors and says goodbye to characters",
    "nexusModId": 22228,
-   "author": "anygoodname"
+   "author": "anygoodname",
+   "authorId": 105393778
   },
   "SCPIT_compatible": {
    "ru": "Настройки движка и система дыхания",
    "en": "Engine tweaks and a breathing system",
-   "author": "biomax"
+   "author": "biomax",
+   "authorId": 3457336
   },
   "SFXToggle-V1.4 20421 1.4 2026": {
    "ru": "Можно выключить любые звуки и боевую музыку",
    "en": "Mute any sound effects and combat music",
-   "author": "MisterChedda"
+   "author": "MisterChedda",
+   "authorId": 185259609
   },
   "Short Choppy": {
    "ru": "Причёска Short Choppy для женской Ви",
@@ -1596,12 +1835,14 @@
   "SkillTrainers V-1-0-7.zip": {
    "ru": "Учителя поднимают навыки за плату",
    "en": "Trainers teach you skills",
-   "author": "prius310l"
+   "author": "prius310l",
+   "authorId": 74894353
   },
   "SmootherDodgeAndDash": {
    "ru": "Уклонение и рывок плавнее и чуть дальше",
    "en": "Smoother, slightly longer dodge and dash",
-   "author": "zouzoulle"
+   "author": "zouzoulle",
+   "authorId": 1408962
   },
   "Songbird": {
    "ru": "Причёска Songbird для женской Ви",
@@ -1631,7 +1872,8 @@
   "Speedometer Fixes": {
    "ru": "Спидометр показывает правильную скорость в км/ч",
    "en": "Speedometer shows correct speed in km/h",
-   "author": "Grapjasss"
+   "author": "Grapjasss",
+   "authorId": 61226316
   },
   "SPIDER'S LOOOONG HAIR": {
    "ru": "Очень длинные волосы для женской Ви",
@@ -1667,17 +1909,20 @@
   "Street outfit Vol 1": {
    "ru": "Уличный наряд для женской Ви, 11 цветов",
    "en": "Street outfit for female V, 11 colours",
-   "author": "Tottes"
+   "author": "Tottes",
+   "authorId": 19095549
   },
   "Taxi Work in Night City 15624 0.4.7-hotfix 2026": {
    "ru": "Подработка таксистом в Найт-Сити",
    "en": "Work as a taxi driver in Night City",
-   "author": "RollermineC"
+   "author": "RollermineC",
+   "authorId": 21279544
   },
   "Teko Font and Menus Recolor": {
    "ru": "Новый шрифт и цвет меню",
    "en": "New font and menu colours",
-   "author": "Vequa"
+   "author": "Vequa",
+   "authorId": 67798211
   },
   "The Gangs of Night City 7233 7.0.1 2026": {
    "ru": "Банды Найт-Сити живее: территории и события",
@@ -1687,17 +1932,20 @@
   "THE GLEN PROJECT - Garage Addon 20191 1.46 2026": {
    "ru": "Гараж для квартиры в Глене",
    "en": "Garage for the Glen apartment",
-   "author": "Ak3nax"
+   "author": "Ak3nax",
+   "authorId": 31485055
   },
   "THE GLEN PROJECT 20191 1.46 2026": {
    "ru": "Квартира в Глене: новый дизайн, лифт, гараж",
    "en": "Glen apartment overhaul: new design, elevator, garage",
-   "author": "Ak3nax"
+   "author": "Ak3nax",
+   "authorId": 31485055
   },
   "Tony Casual Store (Virtual Atelier) V4.4 19563 4.4 2026": {
    "ru": "Магазин одежды Tony в сети",
    "en": "Tony's clothing store on the Net",
-   "author": "Tonydiz"
+   "author": "Tonydiz",
+   "authorId": 203335256
   },
   "Tucked Back Long": {
    "ru": "Длинные убранные назад волосы",
@@ -1707,7 +1955,8 @@
   "TweakXL 4197 1.12.2 2026": {
    "ru": "Нужен модам, которые меняют данные игры",
    "en": "Lets mods change game data",
-   "author": "psiberx"
+   "author": "psiberx",
+   "authorId": 108159138
   },
   "Two Buns": {
    "ru": "Причёска с двумя пучками",
@@ -1717,7 +1966,8 @@
   "Unique Eyes - Core": {
    "ru": "Основа для новых глаз Ви, NPC не меняются",
    "en": "Core for custom V eyes, NPCs stay the same",
-   "author": "Halvkyrie"
+   "author": "Halvkyrie",
+   "authorId": 20119429
   },
   "Unlock Me The Mods 2.01": {
    "ru": "Можно снять модули с оружия и прицелы",
@@ -1767,7 +2017,8 @@
   "Veegee Shop": {
    "ru": "Магазин одежды Veegee в сети",
    "en": "Veegee clothing store on the Net",
-   "author": "VeegeeAlvarez"
+   "author": "VeegeeAlvarez",
+   "authorId": 120233618
   },
   "Veegee Shop 2": {
    "ru": "Второй магазин одежды Veegee в сети",
@@ -1792,12 +2043,14 @@
   "Vendor Search": {
    "ru": "Поиск в меню торговцев",
    "en": "Search in vendor menus",
-   "author": "deceptious"
+   "author": "deceptious",
+   "authorId": 4035601
   },
   "VendorsXL": {
    "ru": "Нужен модам с новыми торговцами",
    "en": "Lets mods add new vendors",
-   "author": "Deceptious"
+   "author": "Deceptious",
+   "authorId": 4035601
   },
   "VermillionForest X Veegee TECHWEAR SET - DA": {
    "ru": "Комплект техвира для женской Ви",
@@ -1812,12 +2065,17 @@
   "Villa V - Main File for 2.5 36764 1.3 2026": {
    "ru": "Вилла в Норт-Оуке: автосалон, галерея, кинозал",
    "en": "North Oak villa: car showroom, gallery, cinema",
-   "author": "FlyingNanoPenguin"
+   "author": "FlyingNanoPenguin",
+   "authorId": 199151438
   },
   "Virtual Atelier 2987 1.6.4 2026": {
    "ru": "Магазины одежды в сети и примерка на Ви",
    "en": "Online clothing stores and try-on for V",
-   "author": "Pacings and djkovrik"
+   "author": "Pacings and djkovrik",
+   "authors": [
+    "Pacings",
+    "djkovrik"
+   ]
   },
   "Virtual Car Dealer 4454 2.3.0 2026": {
    "ru": "Магазин машин в сети",
@@ -1827,17 +2085,20 @@
   "Visual Holsters 21936 1.4 2026": {
    "ru": "Оружие видно в кобуре, когда оно убрано",
    "en": "Holstered weapons stay visible",
-   "author": "ripperdoc"
+   "author": "ripperdoc",
+   "authorId": 103780253
   },
   "VSS-Vintorez-Black-Wolf 34518 1.0.4 2026": {
    "ru": "Снайперская винтовка ВСС «Винторез»",
    "en": "VSS Vintorez sniper rifle",
-   "author": "argisht"
+   "author": "argisht",
+   "authorId": 145184923
   },
   "VTK Vanilla HD - Head": {
    "ru": "Детальная голова женской Ви в высоком разрешении",
    "en": "HD head for female V",
-   "author": "xBaebsae"
+   "author": "xBaebsae",
+   "authorId": 74174073
   },
   "Wash Props 420 Smoking": {
    "ru": "Предметы для курения в AMM",
@@ -1847,7 +2108,8 @@
   "Who Was That Again": {
    "ru": "Крупные аватары контактов с лицами персонажей",
    "en": "Bigger contact avatars with character faces",
-   "author": "Wistipouf"
+   "author": "Wistipouf",
+   "authorId": 1602343
   },
   "Windswept - V hair blowing while driving bikes": {
    "ru": "Волосы Ви развеваются на мотоцикле",
@@ -1862,22 +2124,26 @@
   "Wolverine Claws - FEMALE Version 34078 4 2026": {
    "ru": "Когти Росомахи из кулаков",
    "en": "Wolverine claws from your fists",
-   "author": "AdamHartGaming"
+   "author": "AdamHartGaming",
+   "authorId": 141068473
   },
   "Zenitex Assault Helmet": {
    "ru": "Штурмовой шлем, 107 предметов",
    "en": "Assault helmet, 107 items",
-   "author": "ScorpionTank"
+   "author": "ScorpionTank",
+   "authorId": 59377041
   },
   "Zenitex Assault Vest": {
    "ru": "Тяжёлый штурмовой жилет для мужского Ви",
    "en": "Heavy assault vest for male V",
-   "author": "ScorpionTank"
+   "author": "ScorpionTank",
+   "authorId": 59377041
   },
   "Zenitex Caiman Ballistic Helmet": {
    "ru": "Тактический шлем Caiman, 63 предмета",
    "en": "Caiman tactical helmet, 63 items",
-   "author": "ScorpionTank"
+   "author": "ScorpionTank",
+   "authorId": 59377041
   },
   "Zenitex Combat Gloves": {
    "ru": "Боевые перчатки, 45 предметов",
@@ -1892,7 +2158,8 @@
   "Zenitex Combat Jacket": {
    "ru": "Военная куртка с закатанными рукавами",
    "en": "Military jacket with rolled-up sleeves",
-   "author": "ScorpionTank"
+   "author": "ScorpionTank",
+   "authorId": 59377041
   },
   "Zenitex Combat Pants": {
    "ru": "Военные брюки, 39 предметов",
@@ -1902,22 +2169,26 @@
   "Zenitex Core Dependency": {
    "ru": "Основа для военной одежды Zenitex",
    "en": "Core for Zenitex military gear",
-   "author": "ScorpionTank"
+   "author": "ScorpionTank",
+   "authorId": 59377041
   },
   "Zenitex Core Dependency - Black Decals": {
    "ru": "Чёрные нашивки для одежды Zenitex",
    "en": "Black decals for Zenitex gear",
-   "author": "ScorpionTank"
+   "author": "ScorpionTank",
+   "authorId": 59377041
   },
   "Zenitex Core Dependency - Coyote Set": {
    "ru": "Расцветка Coyote для одежды Zenitex",
    "en": "Coyote colour set for Zenitex gear",
-   "author": "ScorpionTank"
+   "author": "ScorpionTank",
+   "authorId": 59377041
   },
   "Zenitex Core Dependency - Verdant Set": {
    "ru": "Расцветка Verdant для одежды Zenitex",
    "en": "Verdant colour set for Zenitex gear",
-   "author": "ScorpionTank"
+   "author": "ScorpionTank",
+   "authorId": 59377041
   },
   "Zenitex Covert Leggings": {
    "ru": "Облегающие военные леггинсы",
@@ -1927,7 +2198,8 @@
   "Zenitex FM12 Respirator": {
    "ru": "Респиратор с цветным визором",
    "en": "Respirator with coloured visor",
-   "author": "ScorpionTank"
+   "author": "ScorpionTank",
+   "authorId": 59377041
   },
   "Zenitex Military Backpack": {
    "ru": "Военный рюкзак, 60 предметов",
@@ -1937,12 +2209,14 @@
   "Zenitex Panam Pants": {
    "ru": "Брюки как у Панам",
    "en": "Panam-style pants",
-   "author": "ScorpionTank"
+   "author": "ScorpionTank",
+   "authorId": 59377041
   },
   "Zenitex Sleeveless Turtleneck": {
    "ru": "Тактическая водолазка без рукавов",
    "en": "Sleeveless tactical turtleneck",
-   "author": "ScorpionTank"
+   "author": "ScorpionTank",
+   "authorId": 59377041
   },
   "Zenitex Stealthsuit": {
    "ru": "Комбинезон-невидимка для женской Ви",
@@ -1952,22 +2226,26 @@
   "Zenitex Tactical Harness": {
    "ru": "Тактическая разгрузка",
    "en": "Tactical harness",
-   "author": "ScorpionTank"
+   "author": "ScorpionTank",
+   "authorId": 59377041
   },
   "Zenitex Underwear": {
    "ru": "Военное бельё",
    "en": "Military underwear",
-   "author": "ScorpionTank"
+   "author": "ScorpionTank",
+   "authorId": 59377041
   },
   "Zenitex Virtual Atelier": {
    "ru": "Магазин снаряжения Zenitex в сети",
    "en": "Zenitex gear store on the Net",
-   "author": "ScorpionTank"
+   "author": "ScorpionTank",
+   "authorId": 59377041
   },
   "ZKV_StealthFinishers": {
    "ru": "Тихие добивания оружием ближнего боя",
    "en": "Stealth takedowns with melee weapons",
-   "author": "Kvalyr"
+   "author": "Kvalyr",
+   "authorId": 3606798
   },
   "Zwei Custom PMU Pose Packs Core": {
    "ru": "Основа для наборов поз Zwei",
@@ -1977,12 +2255,14 @@
   "Curbside 35922 1.0.1 2026": {
    "ru": "Вызванная машина подъезжает прямо к вам и едет следом",
    "en": "Your summoned car pulls up right next to you and follows",
-   "author": "RucaLT"
+   "author": "RucaLT",
+   "authorId": 275737381
   },
   "Advanced Crash Reporter 34403 1.6 2026": {
    "ru": "После вылета показывает, какой мод его вызвал",
    "en": "After a crash, shows which mod caused it",
-   "author": "Akiway"
+   "author": "Akiway",
+   "authorId": 6318603
   },
   "Taxi Work in Night City RU 16336 0.4.7": {
    "ru": "Русский перевод квеста «Работа в такси» (перевод ValikBLR)",

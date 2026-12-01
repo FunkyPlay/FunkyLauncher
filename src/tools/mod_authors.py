@@ -8,7 +8,12 @@ import time
 import urllib.request
 
 API = "https://api.nexusmods.com/v2/graphql"
-Q = "query($ids:[CompositeDomainWithIdInput!]!){legacyModsByDomain(ids:$ids){nodes{modId author uploader{name} game{domainName}}}}"
+Q = "query($ids:[CompositeDomainWithIdInput!]!){legacyModsByDomain(ids:$ids){nodes{modId author uploader{name memberId} game{domainName}}}}"
+
+# 01.12 (Legal): "A and B" strings are split only by the hand-made table next to this file; the uploader's memberId is kept
+# only when the (single) author is the uploader — then the launcher may link "Author's page"; otherwise only the mod's page.
+SPLIT = json.load(open("src/tools/authors_split.json", encoding="utf-8"))
+SPLIT_MAP = {k.lower(): v for k, v in SPLIT["split"].items()}
 
 
 def fetch(pairs):
@@ -20,9 +25,10 @@ def fetch(pairs):
         raise RuntimeError(data["errors"])
     out = {}
     for n in data["data"]["legacyModsByDomain"]["nodes"]:
-        name = (n.get("author") or "").strip() or ((n.get("uploader") or {}).get("name") or "").strip()
+        up = n.get("uploader") or {}
+        name = (n.get("author") or "").strip() or (up.get("name") or "").strip()
         if name:
-            out[(n["game"]["domainName"], n["modId"])] = name
+            out[(n["game"]["domainName"], n["modId"])] = (name, (up.get("name") or "").strip(), up.get("memberId"))
     return out
 
 
@@ -51,14 +57,24 @@ def run(modlist):
     added = 0
     missing = []
     for folder, key in want.items():
-        name = found.get(key)
-        if not name:
+        hit = found.get(key)
+        if not hit:
             missing.append(f"{folder} ({key[0]}/{key[1]})")
             continue
+        name, uploader, member = hit
         entry = mods.setdefault(folder, {})
         if entry.get("author") != name:
             entry["author"] = name
             added += 1
+        split = SPLIT_MAP.get(name.lower())
+        if split:
+            entry["authors"] = split
+        else:
+            entry.pop("authors", None)
+        if not split and member and uploader and uploader.lower() == name.lower():
+            entry["authorId"] = member
+        else:
+            entry.pop("authorId", None)
     # keep the file's own style (indent 1, its line ends), so the diff shows only the new lines
     text = (json.dumps(about, ensure_ascii=False, indent=1) + tail).replace("\n", nl)
     with open(about_path, "w", encoding="utf-8", newline="") as f:

@@ -440,6 +440,42 @@ public static class Addons
         return res;
     }
 
+    /// <summary>01.12 (Legal): per mod folder the authors as split by hand ("authors", src/tools/authors_split.json; else the one
+    /// "author" string as written on the mod's page) and the uploader's Nexus memberId ("authorId") — only when the single author
+    /// is the uploader, so "Author's page" never leads to someone else.</summary>
+    public static Dictionary<string, (string[] Names, long AuthorId)> AuthorInfo(string modlistId)
+    {
+        var res = new Dictionary<string, (string[], long)>(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            string? json = null;
+            var cached = CacheFile(modlistId, "about");
+            if (File.Exists(cached)) try { json = File.ReadAllText(cached); } catch { }
+            if (json == null || !IsAbout(json, modlistId))
+            {
+                var r = System.Windows.Application.GetResourceStream(new Uri($"pack://application:,,,/addons/{modlistId}-about.json"));
+                if (r == null) return res;
+                using var sr = new StreamReader(r.Stream);
+                json = sr.ReadToEnd();
+            }
+            using var d = JsonDocument.Parse(json);
+            if (!d.RootElement.TryGetProperty("mods", out var mods)) return res;
+            foreach (var p in mods.EnumerateObject())
+            {
+                string[]? names = null;
+                if (p.Value.TryGetProperty("authors", out var arr) && arr.ValueKind == JsonValueKind.Array)
+                    names = arr.EnumerateArray().Where(x => x.ValueKind == JsonValueKind.String).Select(x => x.GetString()!.Trim()).Where(x => x.Length > 0).ToArray();
+                if ((names == null || names.Length == 0) && p.Value.TryGetProperty("author", out var au) && au.ValueKind == JsonValueKind.String && au.GetString() is { Length: > 0 } who)
+                    names = new[] { who.Trim() };
+                if (names == null || names.Length == 0) continue;
+                var id = p.Value.TryGetProperty("authorId", out var ai) && ai.TryGetInt64(out var v) && v > 0 && names.Length == 1 ? v : 0;
+                res[p.Name] = (names, id);
+            }
+        }
+        catch { }
+        return res;
+    }
+
     private static bool IsAbout(string json, string modlistId)
     {
         try
