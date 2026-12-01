@@ -98,8 +98,8 @@ public partial class MainWindow
                 }.ToList();
                 foreach (var t in Services.Build.BuildTools.List) // 27.11: the free "Modlist" tools; 28.11: "My saves", Settings
                     if (t.Group == "saves") pages.Add(("13s-saves-" + t.Id, () => { NavLibrary.IsChecked = true; _library.ShowTab("saves", t.Id); }, 1100));
-                    else if (t.Group == "build") pages.Add(("13-build-" + t.Id, () => { NavTools.IsChecked = true; _tools.ShowBuild(t.Id); }, 1100));
-                    else if (t.Group == "community") pages.Add(("13c-community-" + t.Id, () => { NavTools.IsChecked = true; _tools.ShowCommunity(t.Id); }, 1100));
+                    else if (t.Group == "build") pages.Add(("13-build-" + t.Id, () => { if (Core.AppConfig.NexusEdition) { NavTools.IsChecked = true; _tools.ShowBuild(t.Id); } else { NavLibrary.IsChecked = true; _library.ShowTab("build", t.Id); } }, 1100)); // style v5: the Mods tab
+                    else if (t.Group == "community") pages.Add(("13c-community-" + t.Id, () => ShowToolPage(t.Id), 1100)); // style v5: side-column pages
                     else if (t.Group == "gallery") pages.Add(("03c-library-gallery", () => { NavLibrary.IsChecked = true; _library.ShowTab("gallery"); }, 1400));
                     else if (t.Group == "settings") pages.Add(("08c-settings-" + t.Id, () => { NavSettings.IsChecked = true; _settingsView.ShowTool(t.Id); }, 1000));
                 if (!Core.AppConfig.NexusEdition) pages.Add(("35-authors", () => ShowAuthors(), 1000)); // stage 4

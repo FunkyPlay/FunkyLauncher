@@ -229,6 +229,20 @@ public partial class MainWindow : Window
 
     private void AuthorsSide_Click(object sender, RoutedEventArgs e) => ShowAuthors();
 
+    private readonly Dictionary<string, Views.ToolPage> _toolPages = new();
+
+    /// <summary>Style v5: a free tool on a page of its own (the wishlist, voting) — opened from the side column.</summary>
+    public void ShowToolPage(string id)
+    {
+        if (!_toolPages.TryGetValue(id, out var p)) _toolPages[id] = p = new Views.ToolPage(id);
+        foreach (var n in new[] { NavHome, NavLibrary, NavSoft, NavTools, NavSettings }) n.IsChecked = false;
+        p.Refresh();
+        Page.Content = p;
+    }
+
+    private void WishSide_Click(object sender, RoutedEventArgs e) => ShowToolPage("wish");
+    private void VoteSide_Click(object sender, RoutedEventArgs e) => ShowToolPage("vote");
+
     private void AboutSide_Click(object sender, RoutedEventArgs e)
     {
         try { Services.PlayService.OpenUrl(SiteLinks.About); } catch { }
@@ -269,6 +283,10 @@ public partial class MainWindow : Window
         AboutSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Legal 27.11: never in the Nexus version
         AuthorsSideButton.Content = Loc.Lang == "en" ? "For mod authors" : "Авторам модов"; // stage 4 (Design variant B, Funky 28.11)
         AuthorsSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Legal 27.11: never in the Nexus version
+        WishSideButton.Content = Loc.Lang == "en" ? "Wishlist" : "Список желаемых";
+        VoteSideButton.Content = Loc.Lang == "en" ? "Voting" : "Голосование";
+        WishSideButton.Visibility = Services.Build.BuildTools.List.Any(t => t.Id == "wish") ? Visibility.Visible : Visibility.Collapsed; // off in the Nexus version
+        VoteSideButton.Visibility = Services.Build.BuildTools.List.Any(t => t.Id == "vote") ? Visibility.Visible : Visibility.Collapsed;
         // Nexus version (Legal 27.11, Nexus rule on programs that go online): no Software page (winget), no built-in browser
         NavSoft.Visibility = BrowserButton.Visibility = SupportSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
         var ok = WabbajackService.IsNexusLoggedIn;

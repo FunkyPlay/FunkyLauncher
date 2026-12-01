@@ -44,7 +44,7 @@ public sealed class AuthorsView : UserControl
 
     public void Refresh()
     {
-        var root = new Grid { Margin = new Thickness(40, 32, 40, 32) };
+        var root = new Grid { Margin = new Thickness(6, 22, 26, 26) };
         root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(22) });
         root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(380) });
@@ -52,24 +52,26 @@ public sealed class AuthorsView : UserControl
         root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
 
         var head = new DockPanel { Margin = new Thickness(0, 0, 0, 16) };
+        var filters = new DockPanel { Margin = new Thickness(0, 14, 0, 0) }; // style v5: the game segment and the search under the title
         var search = new TextBox { Width = 220, Height = 34, FontSize = 13, VerticalContentAlignment = VerticalAlignment.Center, Text = _query, ToolTip = T("Поиск автора или мода", "Search an author or a mod"), Margin = new Thickness(12, 0, 0, 0) };
         search.KeyUp += (_, _) => { _query = search.Text.Trim(); FillList(); };
         DockPanel.SetDock(search, Dock.Right);
-        head.Children.Add(search);
+        filters.Children.Add(search);
         var games = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
         foreach (var g in new[] { "" }.Concat(Games))
         {
             var on = _game == g;
-            var b = new Button { Content = g.Length == 0 ? T("Все игры", "All games") : g, Height = 34, Padding = new Thickness(14, 0, 14, 0), Margin = new Thickness(8, 0, 0, 0), FontSize = 13, Style = Style(on ? "PrimaryButton" : "SecondaryButton") };
+            var b = new Button { Content = g.Length == 0 ? T("Все игры", "All games") : g, Height = 34, Padding = new Thickness(16, 0, 16, 0), FontSize = 13, Style = Style(on ? "SegmentActive" : "SegmentButton") }; // style v5: a segment
             var game = g;
             b.Click += (_, _) => { _game = game; Refresh(); };
             games.Children.Add(b);
         }
-        DockPanel.SetDock(games, Dock.Right);
-        head.Children.Add(games);
+        var seg = new Border { Style = Style("SegmentHost"), Child = games, VerticalAlignment = VerticalAlignment.Top, HorizontalAlignment = HorizontalAlignment.Left };
+        filters.Children.Add(seg);
         var title = new StackPanel();
-        title.Children.Add(new TextBlock { Text = T("Авторы модов", "Mod authors"), FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 30 });
+        title.Children.Add(new TextBlock { Text = T("Авторы модов", "Mod authors"), FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.Bold, FontSize = 44 });
         title.Children.Add(new TextBlock { Text = T("Моды делают их авторы — им спасибо. Здесь авторы, которые сами оставили заявку.", "Mods are made by their authors — thank you. Here are the authors who applied themselves."), FontSize = 14, Foreground = Res("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) });
+        title.Children.Add(filters);
         head.Children.Add(title);
         Grid.SetColumnSpan(head, 3);
         root.Children.Add(head);
@@ -77,7 +79,7 @@ public sealed class AuthorsView : UserControl
         var listScroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = _list };
         Grid.SetRow(listScroll, 1);
         root.Children.Add(listScroll);
-        var formCard = new Border { Style = Style("CardBorder"), Padding = new Thickness(22, 18, 22, 18), VerticalAlignment = VerticalAlignment.Top,
+        var formCard = new Border { Style = Style("SpecialCardBorder"), Padding = new Thickness(24, 20, 24, 20), VerticalAlignment = VerticalAlignment.Top,
             Child = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = _form } };
         Grid.SetRow(formCard, 1); Grid.SetColumn(formCard, 2);
         root.Children.Add(formCard);
@@ -156,7 +158,7 @@ public sealed class AuthorsView : UserControl
         var link = sims ? page : SupportLinkOk(support) ? support : null;
         if (link != null)
         {
-            var b = new Button { Content = sims ? T("Страница автора", "Author's page") : "♥ " + T("Поддержать автора", "Support the author"), Height = 38, Padding = new Thickness(18, 0, 18, 0), VerticalAlignment = VerticalAlignment.Top, Style = Style("SecondaryButton"), ToolTip = link };
+            var b = new Button { Content = sims ? T("Страница автора", "Author's page") : "♥ " + T("Поддержать автора", "Support the author"), Height = 38, Padding = new Thickness(18, 0, 18, 0), VerticalAlignment = VerticalAlignment.Top, Style = Style(sims ? "SecondaryButton" : "OutlinePinkButton"), ToolTip = link }; // style v5: the one outlined button
             b.Click += (_, _) => { try { Process.Start(new ProcessStartInfo(link) { UseShellExecute = true }); } catch { } };
             DockPanel.SetDock(b, Dock.Right);
             grid.Children.Add(b);
@@ -195,7 +197,7 @@ public sealed class AuthorsView : UserControl
         UIElement Step(int n, string t)
         {
             var p = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 16, 0, 0) };
-            p.Children.Add(new Border { Width = 24, Height = 24, CornerRadius = new CornerRadius(12), Background = Res("Pink"), Margin = new Thickness(0, 0, 10, 0),
+            p.Children.Add(new Border { Width = 24, Height = 24, CornerRadius = new CornerRadius(12), Background = Res("BrandGradient"), Margin = new Thickness(0, 0, 10, 0),
                 Child = new TextBlock { Text = n.ToString(), FontSize = 12, FontWeight = FontWeights.Bold, Foreground = Brushes.Black, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } });
             p.Children.Add(new TextBlock { Text = t, FontSize = 13.5, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center });
             return p;
@@ -220,7 +222,7 @@ public sealed class AuthorsView : UserControl
         codeRow.Children.Add(new TextBlock { Text = _code, FontSize = 20, FontWeight = FontWeights.Bold, Foreground = Res("Cyan"), FontFamily = new FontFamily("Consolas"), VerticalAlignment = VerticalAlignment.Center });
         _form.Children.Add(new Border { BorderBrush = Res("Cyan"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10), Padding = new Thickness(14, 8, 10, 8), Margin = new Thickness(0, 8, 0, 0), Child = codeRow });
         _form.Children.Add(Text(T("Временно, в описание вашей страницы доната (не на Nexus). Человек сверит: ссылка на донат есть в вашем профиле с модами, а код — на странице доната.", "Temporarily, in the description of your donation page (not on Nexus). A person checks that the donation link is in your mods profile and the code is on the donation page."), 11.5, Res("Muted"), 6));
-        var agree = new CheckBox { Margin = new Thickness(0, 14, 0, 0), Content = new TextBlock { Text = T("Я автор этих модов и разрешаю показать мой ник и ссылку. Могу отозвать в любой момент. Налоги и правила моих площадок — на мне; FunkyPlay может убрать запись.", "I'm the author of these mods and allow showing my name and link. I can withdraw any time. Taxes and my platforms' rules are on me; FunkyPlay may remove the entry."), FontSize = 12.5, TextWrapping = TextWrapping.Wrap, MaxWidth = 300 } };
+        var agree = new CheckBox { Margin = new Thickness(0, 14, 0, 0), Content = new TextBlock { Text = T("Я автор этих модов и разрешаю показать мой ник и ссылку. Могу отозвать в любой момент. Налоги и правила моих площадок — на мне; FunkyPlay может убрать запись.", "I'm the author of these mods and allow showing my name and link. I can withdraw any time. Taxes and my platforms' rules are on me; FunkyPlay may remove the entry."), FontSize = 12.5, TextWrapping = TextWrapping.Wrap, MaxWidth = 270 } };
         _form.Children.Add(agree);
         var status = Text("", 12.5, Res("Cyan"), 8);
         var send = new Button { Content = T("Отправить на проверку", "Send for review"), Height = 46, Margin = new Thickness(0, 14, 0, 0), FontSize = 15, Style = Style("PrimaryButton") };

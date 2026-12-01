@@ -68,9 +68,12 @@
                 <Button x:Name="SupportSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="42" FontSize="13" Padding="6,0,6,0" Margin="0,10,0,0" Click="SupportSide_Click"/>
                 <!-- 28.11 (Funky via Design): "Mod authors" (variant B) comes here in stage 4 — below About, above support; not in the Nexus version -->
                 <Button x:Name="AuthorsSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Margin="0,0,0,8" Visibility="Collapsed" Click="AuthorsSide_Click"/>
+                <!-- style v5 (Design 01.12): the wishlist and voting as quiet rows above About. Not in the Nexus version -->
                 <!-- 27.11 (Funky): "About" — the site page about the project; 28.11 layout: right above support. Not in the Nexus version -->
                 <Button x:Name="AboutSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Click="AboutSide_Click"/>
                 <!-- Funky 24.11: our site always in sight -->
+                <Button x:Name="VoteSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="VoteSide_Click"/>
+                <Button x:Name="WishSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="WishSide_Click"/>
                 <Button x:Name="SiteSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Click="SiteSide_Click"/>
             </DockPanel>
         </Border>

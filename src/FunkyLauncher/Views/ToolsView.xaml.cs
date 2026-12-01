@@ -57,15 +57,16 @@ public partial class ToolsView : UserControl
         if (!AppConfig.NexusEdition)
         ToolCards.Children.Add(ToolCard("◳", Loc.T("tools.screen"), Loc.T("tools.screen.text"), "#FF8FE3", "screen",
             FunkyScreen.Recording ? Loc.T("screen.rec.badge") : null));
-        ToolCards.Children.Add(ToolCard("☰", BuildCardTitle, BuildCardText, "#5FF0D0", "build", null)); // 27.11: modlist tools, free
-        if (Services.Build.BuildTools.Group("community").Count > 0) // 28.11: wishlist and voting; not in the Nexus version
-            ToolCards.Children.Add(ToolCard("♡", CommunityCardTitle, CommunityCardText, "#FF8FE3", "community", null));
+        // style v5 (Design 01.12): Tools holds only the general tools — the modlist tools live on the modlist's page (Mods tab),
+        // the wishlist and voting in the side column. The Nexus version has no modlist-page tabs: its "Modlist" card stays here.
+        if (AppConfig.NexusEdition)
+            ToolCards.Children.Add(ToolCard("☰", BuildCardTitle, BuildCardText, "#5FF0D0", "build", null));
         if (S.DesktopsBeta && !AppConfig.NexusEdition) // a test, turned on with --enable-desktops
             ToolCards.Children.Add(ToolCard("▦", Loc.T("tools.desktops"), Loc.T("tools.desktops.text"), "#FFFFFF", "desktops",
                 S.DesktopsOn ? Loc.T("tools.on") : null));
         if (_tool == "pro" || _tool.StartsWith("pro:")) _tool = "backup"; // an old saved page
         UpdateColumns();
-        if (_tool == "saves" || _tool.StartsWith("saves:")) _tool = "build"; // 28.11: the save tools moved to the modlist page
+        if (_tool == "saves" || _tool.StartsWith("saves:") || (!AppConfig.NexusEdition && (_tool.StartsWith("build") || _tool.StartsWith("community")))) _tool = "backup"; // moved out of Tools (28.11, style v5)
         var isBuild = _tool == "build" || _tool.StartsWith("build:") || _tool == "community" || _tool.StartsWith("community:");
         BuildPanel.Visibility = isBuild ? Visibility.Visible : Visibility.Collapsed;
         if (isBuild) RefreshBuild();
@@ -132,26 +133,24 @@ public partial class ToolsView : UserControl
         var active = _tool == id || _tool.StartsWith(id + ":");
         var bc = new BrushConverter();
         var head = new DockPanel();
+        // style v5: a soft brand-gradient tile with a white icon, the title, a line, and a cyan status / "Open ›"
         var tile = new Border
         {
-            Width = 44, Height = 44, CornerRadius = new CornerRadius(12), Background = color == "gradient"
-                ? new LinearGradientBrush((Color)ColorConverter.ConvertFromString("#FF3FD2"), (Color)ColorConverter.ConvertFromString("#7AE8FF"), new Point(0, 0), new Point(1, 1)) // brand gradient, 135°
-                : (Brush)bc.ConvertFrom(color)!,
-            Child = new TextBlock { Text = icon, FontSize = 20, Foreground = (Brush)bc.ConvertFrom("#07070D")!, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
+            Width = 46, Height = 46, CornerRadius = new CornerRadius(14), HorizontalAlignment = HorizontalAlignment.Left,
+            Background = new LinearGradientBrush(Color.FromArgb(0x55, 0xFF, 0x3F, 0xD2), Color.FromArgb(0x30, 0x7A, 0xE8, 0xFF), new Point(0, 0), new Point(1, 1)),
+            Child = new TextBlock { Text = icon, FontSize = 20, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
         };
         DockPanel.SetDock(tile, Dock.Left);
         head.Children.Add(tile);
-        var names = new StackPanel { Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-        names.Children.Add(new TextBlock { Text = title, FontSize = 16, FontWeight = FontWeights.Bold });
-        if (badge != null) names.Children.Add(new TextBlock { Text = "● " + badge, FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Pink") });
-        head.Children.Add(names);
+        head.Children.Add(new TextBlock { Text = title, FontFamily = (FontFamily)FindResource("TitleFont"), FontSize = 19, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 0, 0, 0) });
         var body = new StackPanel();
         body.Children.Add(head);
-        body.Children.Add(new TextBlock { Text = text, FontSize = 13, Foreground = new SolidColorBrush(Color.FromRgb(0xC9, 0xC9, 0xD6)), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 0) });
+        body.Children.Add(new TextBlock { Text = text, FontSize = 13.5, Foreground = (Brush)FindResource("Text2"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 12, 0, 0) });
+        body.Children.Add(new TextBlock { Text = badge ?? (Loc.Lang == "en" ? "Open ›" : "Открыть ›"), FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = badge != null ? (Brush)FindResource("Pink") : (Brush)FindResource("Cyan"), Margin = new Thickness(0, 10, 0, 0) });
         var card = new Border
         {
-            Style = (Style)FindResource("CardBorder"), Padding = new Thickness(18, 16, 18, 16), Margin = new Thickness(0, 0, 16, 8),
-            BorderThickness = new Thickness(2), BorderBrush = active ? (Brush)FindResource("Pink") : Brushes.Transparent,
+            Style = (Style)FindResource(active ? "SpecialCardBorder" : "CardBorder"), Padding = new Thickness(20, 18, 20, 18), Margin = new Thickness(0, 0, 16, 16),
+            BorderBrush = active ? new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0x3F, 0xD2)) : (Brush)FindResource("Line"),
             Cursor = System.Windows.Input.Cursors.Hand, Child = body,
         };
         card.MouseLeftButtonUp += (_, _) =>
@@ -163,7 +162,7 @@ public partial class ToolsView : UserControl
     }
 
     /// <summary>Tool cards are at least ~250 px wide: a narrow window gets 3 per row (+ a second row), a wide one all in a row.</summary>
-    private const double MinCardWidth = 250;
+    private const double MinCardWidth = 280;
 
     private void UpdateColumns()
     {

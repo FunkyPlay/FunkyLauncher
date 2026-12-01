@@ -23,6 +23,7 @@ public partial class SettingsView : UserControl
     {
         var m = _main.Selected;
         PageTitle.Text = Loc.T("settings.title");
+        PageSub.Text = Loc.Lang == "en" ? "Everything general for the launcher. A modlist's own settings are on its page." : "Всё общее для лаунчера. Настройки одной сборки — на её странице.";
         ModlistLabel.Text = Loc.F("settings.modlist.for", m.Title);
         ModlistBrowse.Content = Loc.T("setup.browse");
         ModlistBox.Text = _main.Settings.ResolveWabbajack(m) ?? "—";
@@ -43,7 +44,7 @@ public partial class SettingsView : UserControl
         // 27.11 (Funky, Nexus rules): launcher betas are free — the launcher only, never modlists
         BetaCheck.Content = Loc.Lang == "en" ? "Get launcher beta versions" : "Получать бета-версии лаунчера";
         BetaCheck.IsChecked = _main.Settings.LauncherBeta;
-        BetaCheck.Visibility = BetaText.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no self-update
+        BetaCheck.Visibility = BetaText.Visibility = BetaLine.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no self-update
         BetaText.Text = Loc.Lang == "en"
             ? "A beta comes earlier through the same \"New version\" window on Home and may have bugs — found one, write to support. Only the launcher itself: modlists and fixes come to everyone at once. Turn it off — the next regular version comes as usual."
             : "Бета приходит раньше в том же окне «Новая версия» на Главной и может быть с ошибками — нашёл, напиши в поддержку. Только сам лаунчер: сборки и исправления приходят всем сразу. Выключишь — следующая обычная версия придёт как всегда.";
@@ -73,13 +74,13 @@ public partial class SettingsView : UserControl
         ToolsHost.Children.Clear();
         foreach (var t in Services.Build.BuildTools.Group("settings"))
         {
-            ToolsHost.Children.Add(new TextBlock { Text = t.Title, FontSize = 14, FontWeight = FontWeights.SemiBold, Foreground = (System.Windows.Media.Brush)FindResource("Muted"), Margin = new Thickness(0, 32, 0, 8) });
             var box = new StackPanel();
+            box.Children.Add(new TextBlock { Text = t.Title, Style = (Style)FindResource("GroupHead") }); // style v5: the heading inside the card
             box.Children.Add(new TextBlock { Text = t.Text, FontSize = 12.5, Foreground = (System.Windows.Media.Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10) });
             FrameworkElement el;
             try { el = t.Create(); } catch (Exception ex) { el = new TextBlock { Text = ex.Message, TextWrapping = TextWrapping.Wrap }; }
             box.Children.Add(el);
-            var card = new Border { Style = (Style)FindResource("CardBorder"), Child = box, Tag = t.Id };
+            var card = new Border { Style = (Style)FindResource("CardBorder"), Child = box, Tag = t.Id, Margin = new Thickness(0, 0, 0, 18) };
             ToolsHost.Children.Add(card);
         }
     }
