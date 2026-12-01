@@ -3714,16 +3714,16 @@
    "nexus": {
     "game": "starfield",
     "modId": 7072,
-    "fileId": 71826,
-    "filePage": "https://www.nexusmods.com/starfield/mods/7072?tab=files&file_id=71826"
+    "fileId": 74610,
+    "filePage": "https://www.nexusmods.com/starfield/mods/7072?tab=files&file_id=74610"
    },
-   "version": "2.6",
+   "version": "2.07",
    "adultOnNexus": false,
    "archive": {
-    "nexusFileName": "15/92/bd/1592bdaa-4958-43bb-8bed-ca302cd057ee",
-    "size": 149049141,
-    "sha256": "13c8ddd907c0a49fcdf4b97a5aa974a160fb95b3676ce8db9d23dddf559fbdc0",
-    "localFileName": "Varuun Cyber Runner (ZBB) 7072 2.6 2026-09-18T04-58Z 8XBgLNzw5.zip"
+    "nexusFileName": "42/bb/90/42bb9062-dd11-4633-9208-a4111efe1904",
+    "size": 149048735,
+    "sha256": "ca74dcb23f66577e5688d6fbeccad152b679602ffe4b4752d64686d6a2f01daf",
+    "localFileName": "Varuun Cyber Runner (ZBB) 7072 2.07 2026-11-18T23-49Z sVh6UPzxi.zip"
    },
    "plugins": [
     "Varuun_CR_Z.esm"
@@ -6910,16 +6910,16 @@
    "nexus": {
     "game": "starfield",
     "modId": 17829,
-    "fileId": 71423,
-    "filePage": "https://www.nexusmods.com/starfield/mods/17829?tab=files&file_id=71423"
+    "fileId": 74593,
+    "filePage": "https://www.nexusmods.com/starfield/mods/17829?tab=files&file_id=74593"
    },
-   "version": "1.3",
+   "version": "1.4",
    "adultOnNexus": false,
    "archive": {
-    "nexusFileName": "3b/f6/eb/3bf6ebd8-2d6d-4f39-801b-14d072c58f64",
-    "size": 13816,
-    "sha256": "155e2d1eae950385f287df036456383d1e4399fe39759fc875869091220b8153",
-    "localFileName": "Temple Quest Fixes 17829 1.3 2026-09-07T18-38Z AHEeGDPcd.7z"
+    "nexusFileName": "28/f6/3a/28f63a5b-fdeb-44cb-8735-75217697a22c",
+    "size": 14556,
+    "sha256": "15bc7c0b7809a5a5c4996b88f787116792af41082cfbae0af7c3385256ca29c3",
+    "localFileName": "Temple Quest Fixes 17829 1.4 2026-11-18T18-41Z eZwVkc2iO.7z"
    },
    "plugins": [
     "Aurie_TempleQuestFixes.esm"
@@ -7909,16 +7909,16 @@
    "nexus": {
     "game": "starfield",
     "modId": 10457,
-    "fileId": 73840,
-    "filePage": "https://www.nexusmods.com/starfield/mods/10457?tab=files&file_id=73840"
+    "fileId": 75137,
+    "filePage": "https://www.nexusmods.com/starfield/mods/10457?tab=files&file_id=75137"
    },
-   "version": "21.7",
+   "version": "21.8",
    "adultOnNexus": false,
    "archive": {
-    "nexusFileName": "27/50/fc/2750fc7e-4662-44c6-ba7c-b93bb6f3d5ed",
-    "size": 711656,
-    "sha256": "e42c4af6bab6169649157e876d253b4ac01fb523ea1921ed6fa28886d3ef385f",
-    "localFileName": "Starfield Engine Fixes - Game version 1.16.244 10457 21.7 2026-11-05T20-49Z OSHy3Qsu7.zip"
+    "nexusFileName": "c3/7a/6d/c37a6dd2-9ab4-4300-9a6c-f6f17cdf0ceb",
+    "size": 710426,
+    "sha256": "90d6e7996a91375fa5ccbc32a095975ad1703ad0d2d72895892d70158fa48db1",
+    "localFileName": "Starfield Engine Fixes - Game version 1.16.244 10457 21.8 2026-11-29T12-02Z UAPKhImoH.zip"
    },
    "plugins": [],
    "ru": "noText",
@@ -7940,16 +7940,16 @@
    "nexus": {
     "game": "starfield",
     "modId": 16771,
-    "fileId": 67870,
-    "filePage": "https://www.nexusmods.com/starfield/mods/16771?tab=files&file_id=67870"
+    "fileId": 74734,
+    "filePage": "https://www.nexusmods.com/starfield/mods/16771?tab=files&file_id=74734"
    },
-   "version": "1.2",
+   "version": "1.5",
    "adultOnNexus": false,
    "archive": {
-    "nexusFileName": "39/b8/fd/39b8fd6b-5f6c-4382-afd5-7f7942f45924",
-    "size": 5616,
-    "sha256": "15fb62b86cf72bd1df6d53b7203a2418d58bb9fdc40dca7107f7fc43ee021d7f",
-    "localFileName": "Disk Cache Enabler 16771 1.2 2026-06-13T20-49Z KeusfoocR.7z"
+    "nexusFileName": "ea/59/91/ea59918c-450f-491b-b20f-3764d60631da",
+    "size": 7027,
+    "sha256": "589ef2a2862eaabb11aa92903d8a0ff45e4adba59530d340eab7e099bcef19b7",
+    "localFileName": "Disk Cache Enabler 16771 1.5 2026-11-21T09-27Z sVh6UPzlP.zip"
    },
    "plugins": [],
    "ru": "noText",
@@ -8633,16 +8633,16 @@
    "nexus": {
     "game": "starfield",
     "modId": 14174,
-    "fileId": 69740,
-    "filePage": "https://www.nexusmods.com/starfield/mods/14174?tab=files&file_id=69740"
+    "fileId": 74756,
+    "filePage": "https://www.nexusmods.com/starfield/mods/14174?tab=files&file_id=74756"
    },
-   "version": "2.1.0",
+   "version": "2.1.1",
    "adultOnNexus": false,
    "archive": {
-    "nexusFileName": "f6/99/d5/f699d52b-b217-4a86-a832-307692c31c25",
-    "size": 28467925,
-    "sha256": "408c0f00890b7ace6e5d12aa69dd0f100b4dd967239a49611952d83555260584",
-    "localFileName": "Community Spaceship Expansion 14174 2.0.1 2026-07-26T14-40Z cjtExT1Lt.zip"
+    "nexusFileName": "d8/aa/9f/d8aa9f62-43c4-4609-9dcd-ccdc1c6b8806",
+    "size": 28654618,
+    "sha256": "5493cbf7ce02b5a5ce25c71af10e1887b344123a1ca1223998abc0077dce9c76",
+    "localFileName": "Community Spaceship Expansion 14174 2.1.1 2026-11-21T19-27Z i2dzCn3bo.zip"
    },
    "plugins": [
     "DWN_CommunitySpaceshipExpansion.esm"
@@ -8996,16 +8996,16 @@
    "nexus": {
     "game": "starfield",
     "modId": 13872,
-    "fileId": 72895,
-    "filePage": "https://www.nexusmods.com/starfield/mods/13872?tab=files&file_id=72895"
+    "fileId": 74679,
+    "filePage": "https://www.nexusmods.com/starfield/mods/13872?tab=files&file_id=74679"
    },
-   "version": "1.3.3",
+   "version": "1.3.4",
    "adultOnNexus": false,
    "archive": {
-    "nexusFileName": "b5/58/cb/b558cb69-0937-4378-aa89-bc76922ca653",
+    "nexusFileName": "0e/8e/83/0e8e8353-87f1-4996-95b0-7ca8e24779b5",
     "size": 80143641,
-    "sha256": "74fff528a89fa9b673bcf981c23f28eab1836eb5f5c33ff4a10baa1e3dc06a92",
-    "localFileName": "PDSW 528 - MEF - Small Master 13872 1.3.3 2026-10-17T09-15Z Keusfoi8t.zip"
+    "sha256": "57b93aeb270338abff4e9a93ccacdad2fbe034fe0f020be33522ac0b20d78253",
+    "localFileName": "PDSW 528 - MEF 13872 1.3.4 2026-11-19T16-50Z oc1PyZnH0.zip"
    },
    "plugins": [
     "PDSW528.esm"
@@ -9703,16 +9703,16 @@
    "nexus": {
     "game": "starfield",
     "modId": 10896,
-    "fileId": 73731,
-    "filePage": "https://www.nexusmods.com/starfield/mods/10896?tab=files&file_id=73731"
+    "fileId": 75128,
+    "filePage": "https://www.nexusmods.com/starfield/mods/10896?tab=files&file_id=75128"
    },
-   "version": "12.2",
+   "version": "12.3",
    "adultOnNexus": false,
    "archive": {
-    "nexusFileName": "25/ab/8f/25ab8f31-586b-4135-a871-bce535a700ab",
-    "size": 664258,
-    "sha256": "f66d43ce550a1c36c0eda0cf5d0e07ad5e62bfd30ca2da4f74243a54138242b0",
-    "localFileName": "Cassiopeia Papyrus Extender 10896 12.2 2026-11-04T00-42Z Clnmd6HBN.zip"
+    "nexusFileName": "c2/ab/c5/c2abc5a8-ffb8-40a0-9318-d8bd6fe89636",
+    "size": 666007,
+    "sha256": "90b3303f5d53294d60f02f658418c1dddd356edeba573746315c2eabc265c805",
+    "localFileName": "Cassiopeia Papyrus Extender 10896 12.3 2026-11-29T10-55Z i2dzCn30c.zip"
    },
    "plugins": [],
    "ru": "noText",
@@ -12677,16 +12677,16 @@
    "nexus": {
     "game": "starfield",
     "modId": 11132,
-    "fileId": 73535,
-    "filePage": "https://www.nexusmods.com/starfield/mods/11132?tab=files&file_id=73535"
+    "fileId": 74618,
+    "filePage": "https://www.nexusmods.com/starfield/mods/11132?tab=files&file_id=74618"
    },
-   "version": "1.9",
+   "version": "2.00",
    "adultOnNexus": false,
    "archive": {
-    "nexusFileName": "06/00/f7/0600f77d-b653-440a-97e4-b1fbfe58e404",
-    "size": 942332159,
-    "sha256": "2bbb447fac300717448dc3351d6a5b5c86a499870ff725511c5a8689f9eec981",
-    "localFileName": "ZoNE79 SpacesuitPack - Standalone ZBB 11132 1.9 2026-10-29T20-48Z xzTDtbMjI.zip"
+    "nexusFileName": "01/72/b0/0172b0dc-cd04-420c-9cce-6ca43f3fd1d5",
+    "size": 942325607,
+    "sha256": "056763125794804bb8e8cdacf034fc90cecfd7a7165267384eca5042552360da",
+    "localFileName": "ZoNE79 SpacesuitPack - Standalone ZBB 11132 2.00 2026-11-19T00-31Z 4Cgtq5AUe.zip"
    },
    "plugins": [
     "SpacesuitPack_Standalone_Z.esm"
