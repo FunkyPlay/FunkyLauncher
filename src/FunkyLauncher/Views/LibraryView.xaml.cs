@@ -460,6 +460,14 @@ public partial class LibraryView : UserControl
         b.Background = new SolidColorBrush(Color.FromArgb(0x12, c.R, c.G, c.B)); // r2_buttons: a barely visible fill
     }
 
+    /// <summary>For the shots: the "Other versions" list open.</summary>
+    public void OpenOtherVersions()
+    {
+        if (OtherVersionsLink.Visibility != Visibility.Visible) return;
+        OtherVersionsPanel.Visibility = Visibility.Visible;
+        OtherVersionsLink.Content = Loc.T("lib.versions.hide");
+    }
+
     private void OtherVersions_Click(object sender, RoutedEventArgs e)
     {
         OtherVersionsPanel.Visibility = OtherVersionsPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
