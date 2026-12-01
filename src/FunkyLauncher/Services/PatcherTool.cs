@@ -33,11 +33,32 @@ public static class PatcherTool
         Directory.CreateDirectory(dir);
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("FunkyLauncher/" + AppConfig.Version);
-        log("download " + ReleaseBase + "FunkyPatcher.exe");
-        var expected = (await http.GetStringAsync(ReleaseBase + "FunkyPatcher.exe.sha256", token)).Trim().Split(' ', '\t', '\r', '\n')[0];
+        // 02.12 (Atomic update test): a launcher whose own release is not on GitHub (a test build, or an asset not uploaded
+        // yet) got 404 here and the Russian names were lost. Then: the newest helper already on this PC, else the latest release's.
+        var bases = new[] { ReleaseBase, $"{AppConfig.GitHubUrl}/releases/latest/download/" };
+        string? expected = null, baseUrl = null;
+        foreach (var b in bases)
+        {
+            try
+            {
+                log("download " + b + "FunkyPatcher.exe");
+                expected = (await http.GetStringAsync(b + "FunkyPatcher.exe.sha256", token)).Trim().Split(' ', '\t', '\r', '\n')[0];
+                baseUrl = b;
+                break;
+            }
+            catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)
+            {
+                log("  not there (404)");
+            }
+        }
+        if (expected == null || baseUrl == null)
+        {
+            if (Newest() is { } had) { log("  using the helper already on this PC: " + had); return had; }
+            throw new InvalidOperationException("FunkyPatcher: no release with the helper");
+        }
         if (expected.Length != 64) throw new InvalidOperationException("FunkyPatcher: bad .sha256");
         var part = exe + ".part";
-        using (var resp = await http.GetAsync(ReleaseBase + "FunkyPatcher.exe", HttpCompletionOption.ResponseHeadersRead, token))
+        using (var resp = await http.GetAsync(baseUrl + "FunkyPatcher.exe", HttpCompletionOption.ResponseHeadersRead, token))
         {
             resp.EnsureSuccessStatusCode();
             await using var src = await resp.Content.ReadAsStreamAsync(token);
@@ -53,6 +74,19 @@ public static class PatcherTool
         }
         File.Move(part, exe, true);
         return exe;
+    }
+
+    /// <summary>The newest FunkyPatcher an earlier launcher version already downloaded (DataDir\tools\FunkyPatcher-x.y.z).</summary>
+    private static string? Newest()
+    {
+        try
+        {
+            return Directory.EnumerateDirectories(Path.Combine(AppConfig.DataDir, "tools"), "FunkyPatcher-*")
+                .Select(d => (Dir: d, V: Version.TryParse(Path.GetFileName(d)["FunkyPatcher-".Length..], out var v) ? v : null))
+                .Where(x => x.V != null && File.Exists(Path.Combine(x.Dir, "FunkyPatcher.exe")))
+                .OrderByDescending(x => x.V).Select(x => Path.Combine(x.Dir, "FunkyPatcher.exe")).FirstOrDefault();
+        }
+        catch { return null; }
     }
 
     /// <summary>Runs FunkyPatcher and reads its report. Its console lines go to <paramref name="log"/>.</summary>
