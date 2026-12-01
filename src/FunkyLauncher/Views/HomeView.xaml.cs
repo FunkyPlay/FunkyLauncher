@@ -430,9 +430,8 @@ public partial class HomeView : UserControl
 
         // Design 01.12: the full home (r2_home_full: what it does, tools, we're here, stay in touch) waits for Funky's "yes";
         // until then the short r2_home — the support card stays next to "What's new"
-        // the full home (r2_home_full): news across the page, the support card in "We're here", no "What's new" card
-        WhatsNewCard.Visibility = FullHome ? Visibility.Collapsed : WhatsNewCard.Visibility;
-        if (FullHome) { SidePanel.Visibility = Visibility.Collapsed; Grid.SetColumnSpan(NewsPanel, 3); }
+        // the full home (Design 01.12): the support card is in "We're here"; the news — two in a row on the left, "What's new" on the right
+        if (FullHome) NewsGrid.Columns = 2;
         foreach (var el in new UIElement[] { DoesTitle, DoesGrid, ToolsHead, ToolsGrid, NearTitle, NearGrid, TouchCard, Disclaimer })
             el.Visibility = FullHome ? Visibility.Visible : Visibility.Collapsed;
         if (!FullHome && SupportCard.Parent is Grid g0 && g0 != SidePanel)
