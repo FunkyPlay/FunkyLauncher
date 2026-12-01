@@ -329,7 +329,7 @@ public partial class HomeView : UserControl
         if (!_main.Settings.LoadNews) { NewsGrid.Children.Add(NewsCard(null, Loc.T("home.news.off"), null)); return; }
         if (_news == null && !_newsFailed) { NewsGrid.Children.Add(NewsCard(null, Loc.T("home.news.loading"), null)); return; }
         if (_news == null || _news.Count == 0) { NewsGrid.Children.Add(NewsCard(null, Loc.T("home.news.empty"), null)); return; }
-        foreach (var p in _news) NewsGrid.Children.Add(NewsCard(p.Date, p.Text, p.Url));
+        foreach (var p in _news.Take(NewsGrid.Columns == 2 && _news.Count > 1 ? _news.Count / 2 * 2 : _news.Count)) NewsGrid.Children.Add(NewsCard(p.Date, p.Text, p.Url)); // two in a row: whole rows only
     }
 
     private Border NewsCard(DateTimeOffset? date, string text, string? url)
