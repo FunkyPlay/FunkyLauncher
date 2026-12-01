@@ -244,10 +244,18 @@ public partial class MainWindow : Window
     private void WishSide_Click(object sender, RoutedEventArgs e) => ShowToolPage("wish");
     private void VoteSide_Click(object sender, RoutedEventArgs e) => ShowToolPage("vote");
 
-    private void AboutSide_Click(object sender, RoutedEventArgs e)
+    private Views.AboutView? _about;
+
+    /// <summary>01.12 Funky (17): "About" is a page inside the launcher (the site's text), not a link to the site.</summary>
+    public void ShowAbout()
     {
-        try { Services.PlayService.OpenUrl(SiteLinks.About); } catch { }
+        _about ??= new Views.AboutView(this);
+        foreach (var n in new[] { NavHome, NavLibrary, NavSoft, NavTools, NavSettings }) n.IsChecked = false;
+        _about.Refresh();
+        Page.Content = _about;
     }
+
+    private void AboutSide_Click(object sender, RoutedEventArgs e) => ShowAbout();
 
     private void SupportSide_Click(object sender, RoutedEventArgs e) =>
         PlayService.OpenSupportChat("", Settings, Selected);
