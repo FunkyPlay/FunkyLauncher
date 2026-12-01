@@ -363,7 +363,7 @@ public partial class LibraryView : UserControl
             Child = new TextBlock { Text = chipText, FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = (Brush)bc.ConvertFrom(chipFg)! },
         });
         var game = GameName(m).ToUpperInvariant();
-        info.Children.Add(new TextBlock { Text = game, FontFamily = (FontFamily)FindResource("TitleFont"), FontSize = game.Length > 16 ? 16 : 19, Margin = new Thickness(0, 6, 0, 1), TextWrapping = TextWrapping.Wrap });
+        info.Children.Add(new TextBlock { Text = game, FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = game.Length > 16 ? 16 : 19, Margin = new Thickness(0, 6, 0, 1), TextWrapping = TextWrapping.Wrap });
         info.Children.Add(new TextBlock { Text = SmallLine(m), FontSize = 11.5, Foreground = (Brush)FindResource("Muted"), TextTrimming = TextTrimming.CharacterEllipsis });
         grid.Children.Add(info);
 

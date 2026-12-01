@@ -4,29 +4,49 @@
              xmlns:v="clr-namespace:FunkyLauncher.Views"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <!-- Palette (Neon Nights) -->
-        <Color x:Key="BgColor">#0F0F14</Color>
-        <Color x:Key="PanelColor">#15151C</Color>
-        <Color x:Key="CardColor">#1D1D26</Color>
-        <Color x:Key="CardActiveColor">#262632</Color>
-        <Color x:Key="TextColor">#F2F2F7</Color>
-        <Color x:Key="MutedColor">#A3A3B5</Color>
+        <!-- Palette — style v5 "like Apple" (Design 01.12, Funky 28.11): darker, fewer lines, colour only on the main action -->
+        <Color x:Key="BgColor">#060609</Color>
+        <Color x:Key="PanelColor">#111116</Color>
+        <Color x:Key="CardColor">#16161B</Color>
+        <Color x:Key="CardActiveColor">#22222A</Color>
+        <Color x:Key="TextColor">#F5F5F7</Color>
+        <Color x:Key="Text2Color">#D4D4DC</Color>
+        <Color x:Key="MutedColor">#A1A1AA</Color>
         <Color x:Key="PinkColor">#FF3FD2</Color>
         <Color x:Key="CyanColor">#7AE8FF</Color>
+        <Color x:Key="OkColor">#34D399</Color>
         <SolidColorBrush x:Key="Bg" Color="{StaticResource BgColor}"/>
         <SolidColorBrush x:Key="Panel" Color="{StaticResource PanelColor}"/>
         <SolidColorBrush x:Key="Card" Color="{StaticResource CardColor}"/>
         <SolidColorBrush x:Key="CardActive" Color="{StaticResource CardActiveColor}"/>
         <SolidColorBrush x:Key="Text" Color="{StaticResource TextColor}"/>
+        <SolidColorBrush x:Key="Text2" Color="{StaticResource Text2Color}"/>
         <SolidColorBrush x:Key="Muted" Color="{StaticResource MutedColor}"/>
         <SolidColorBrush x:Key="Pink" Color="{StaticResource PinkColor}"/>
         <SolidColorBrush x:Key="Cyan" Color="{StaticResource CyanColor}"/>
+        <SolidColorBrush x:Key="Ok" Color="{StaticResource OkColor}"/>
         <SolidColorBrush x:Key="PinkSoft" Color="#2A1426"/>
-        <SolidColorBrush x:Key="Line" Color="#44445A"/>
-        <SolidColorBrush x:Key="OnPink" Color="#14000F"/>
+        <SolidColorBrush x:Key="Line" Color="#232329"/>
+        <SolidColorBrush x:Key="OnPink" Color="#12020E"/>
+        <!-- v5: white veils instead of outlines -->
+        <SolidColorBrush x:Key="Veil" Color="#1FFFFFFF"/>
+        <SolidColorBrush x:Key="VeilHover" Color="#33FFFFFF"/>
+        <SolidColorBrush x:Key="VeilSoft" Color="#12FFFFFF"/>
+        <SolidColorBrush x:Key="VeilActive" Color="#29FFFFFF"/>
+        <!-- the brand gradient: logo plate, one word of a big title, step numbers, play-time bars, hero circles -->
+        <LinearGradientBrush x:Key="BrandGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF3FD2" Offset="0"/>
+            <GradientStop Color="#7AE8FF" Offset="1"/>
+        </LinearGradientBrush>
+        <!-- a special card ("What's new", "Can my PC run it?", "I'm the author") -->
+        <LinearGradientBrush x:Key="SpecialCard" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#26FF3FD2" Offset="0"/>
+            <GradientStop Color="#127AE8FF" Offset="1"/>
+        </LinearGradientBrush>
 
         <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI</FontFamily>
-        <FontFamily x:Key="TitleFont">Segoe UI Black, Segoe UI</FontFamily>
+        <!-- v5: Segoe UI Variable Display (Windows 11) with SemiBold set where it is used; Windows 10 falls back to Segoe UI -->
+        <FontFamily x:Key="TitleFont">Segoe UI Variable Display, Segoe UI</FontFamily>
 
         <Style TargetType="TextBlock">
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
@@ -34,26 +54,26 @@
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
 
-        <!-- Big pink action button -->
+        <!-- The main pink action button (one per screen or card): a pill with a soft pink glow below -->
         <Style x:Key="PrimaryButton" TargetType="Button">
             <Setter Property="Foreground" Value="{StaticResource OnPink}"/>
             <Setter Property="Background" Value="{DynamicResource Pink}"/>
-            <Setter Property="FontFamily" Value="{StaticResource TitleFont}"/>
-            <Setter Property="FontSize" Value="18"/>
-            <Setter Property="Height" Value="54"/>
-            <Setter Property="Padding" Value="40,0"/>
+            <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Height" Value="52"/>
+            <Setter Property="Padding" Value="30,0"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <!-- 0.1.22 (Design): glow, hover and text follow the theme colour; text is dark on light accents -->
                         <Grid>
-                            <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="12">
+                            <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="999">
                                 <Border.Effect>
-                                    <DropShadowEffect Color="{Binding Background.Color, RelativeSource={RelativeSource TemplatedParent}}" BlurRadius="26" ShadowDepth="0" Opacity="0.55"/>
+                                    <DropShadowEffect Color="{Binding Background.Color, RelativeSource={RelativeSource TemplatedParent}}" BlurRadius="40" ShadowDepth="10" Direction="270" Opacity="0.35"/>
                                 </Border.Effect>
                             </Border>
-                            <Border x:Name="hover" Background="#FFFFFF" Opacity="0" CornerRadius="12"/>
+                            <Border x:Name="hover" Background="#FFFFFF" Opacity="0" CornerRadius="999"/>
                             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <ContentPresenter.Resources>
                                     <v:OnAccentConverter x:Key="OnAccent"/>
@@ -72,7 +92,7 @@
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="hover" Property="Opacity" Value="0.16"/>
+                                <Setter TargetName="hover" Property="Opacity" Value="0.14"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="b" Property="Background" Value="#3A2236"/>
@@ -85,26 +105,26 @@
             </Setter>
         </Style>
 
-        <!-- Outline button -->
+        <!-- The second button: a white veil, no outline (v5) -->
         <Style x:Key="SecondaryButton" TargetType="Button">
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
-            <Setter Property="Background" Value="#CC15151C"/>
-            <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+            <Setter Property="Background" Value="{StaticResource Veil}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Height" Value="48"/>
-            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Padding" Value="22,0"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.5" CornerRadius="999" Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Pink}"/>
+                                <Setter TargetName="b" Property="Background" Value="{StaticResource VeilHover}"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Opacity" Value="0.45"/>
@@ -115,29 +135,57 @@
             </Setter>
         </Style>
 
-        <!-- Sidebar navigation button -->
-        <Style x:Key="NavButton" TargetType="RadioButton">
-            <Setter Property="Foreground" Value="#C9C9D6"/>
+        <!-- "Support the author": the one outlined button left in v5 (pink outline 1.5) -->
+        <Style x:Key="OutlinePinkButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Pink}"/>
+        </Style>
+
+        <!-- A link: cyan SemiBold text with "›", no frame -->
+        <Style x:Key="LinkButton" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource Cyan}"/>
             <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter x:Name="c" VerticalAlignment="Center"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="c" Property="Opacity" Value="0.8"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Sidebar navigation: muted text; active — a white veil, white text, a pink icon (no stripe) -->
+        <Style x:Key="NavButton" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+            <Setter Property="FontWeight" Value="Medium"/>
             <Setter Property="FontSize" Value="15"/>
-            <Setter Property="Height" Value="46"/>
-            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="b" Background="Transparent" CornerRadius="10" Padding="14,0">
-                            <Grid>
-                                <Border x:Name="mark" Width="3" Height="20" HorizontalAlignment="Left" Margin="-10,0,0,0" CornerRadius="2" Background="{DynamicResource Pink}" Visibility="Collapsed"/>
+                        <Border x:Name="b" Background="Transparent" CornerRadius="12" Padding="14,0">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock x:Name="icon" Text="{TemplateBinding Tag}" FontSize="17" Width="30" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" TextWrapping="NoWrap"/>
                                 <ContentPresenter VerticalAlignment="Center"/>
-                            </Grid>
+                            </StackPanel>
                         </Border>
                         <ControlTemplate.Triggers>
+                            <Trigger Property="Tag" Value="{x:Null}">
+                                <Setter TargetName="icon" Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="b" Property="Background" Value="{DynamicResource CardActive}"/>
-                                <Setter TargetName="mark" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="b" Property="Background" Value="#1AFFFFFF"/>
                                 <Setter Property="Foreground" Value="{StaticResource Text}"/>
-                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter TargetName="icon" Property="Foreground" Value="{DynamicResource Pink}"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter Property="Foreground" Value="{StaticResource Text}"/>
@@ -148,7 +196,7 @@
             </Setter>
         </Style>
 
-        <!-- Language toggle -->
+        <!-- Segment (language, tabs): the parent gives a white 7% pill, the picked part is white 16% -->
         <Style x:Key="LangButton" TargetType="RadioButton">
             <Setter Property="Foreground" Value="{StaticResource Muted}"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -157,13 +205,12 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="b" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="8" Background="Transparent">
+                        <Border x:Name="b" CornerRadius="999" Background="Transparent">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Pink}"/>
-                                <Setter TargetName="b" Property="Background" Value="{DynamicResource PinkSoft}"/>
+                                <Setter TargetName="b" Property="Background" Value="{StaticResource VeilActive}"/>
                                 <Setter Property="Foreground" Value="{StaticResource Text}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -171,25 +218,60 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <Style x:Key="SegmentHost" TargetType="Border">
+            <Setter Property="Background" Value="#12FFFFFF"/>
+            <Setter Property="CornerRadius" Value="999"/>
+            <Setter Property="Padding" Value="4"/>
+        </Style>
+        <!-- a tab of a segment made of plain buttons (built in code): Primary = picked, this = the rest -->
+        <Style x:Key="SegmentButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+        </Style>
+        <Style x:Key="SegmentActive" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+            <Setter Property="Background" Value="{StaticResource VeilActive}"/>
+        </Style>
 
         <Style x:Key="CardBorder" TargetType="Border">
             <Setter Property="Background" Value="{DynamicResource Card}"/>
-            <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Padding" Value="16"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="24"/>
+            <Setter Property="Padding" Value="22"/>
+        </Style>
+        <Style x:Key="SpecialCardBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+            <Setter Property="Background" Value="{StaticResource SpecialCard}"/>
         </Style>
 
         <Style TargetType="TextBox">
-            <Setter Property="Background" Value="{DynamicResource Card}"/>
+            <Setter Property="Background" Value="{StaticResource VeilSoft}"/>
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
             <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
             <Setter Property="CaretBrush" Value="{StaticResource Text}"/>
             <Setter Property="FontSize" Value="15"/>
-            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Padding" Value="14,0"/>
             <Setter Property="Height" Value="48"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="14">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Pink}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
-        <!-- dark check boxes -->
+        <!-- v5: check boxes are switches 46×27 (on — pink, off — white 16%, a white knob 21) -->
         <Style TargetType="CheckBox">
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
             <Setter Property="FontSize" Value="14"/>
@@ -198,18 +280,19 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="CheckBox">
                         <StackPanel Orientation="Horizontal" Background="Transparent">
-                            <Border x:Name="Box" Width="20" Height="20" CornerRadius="5" BorderThickness="1"
-                                    BorderBrush="{StaticResource Line}" Background="{DynamicResource Panel}" VerticalAlignment="Center">
-                                <TextBlock x:Name="Mark" Text="✓" FontSize="13" FontWeight="Bold" Foreground="{StaticResource OnPink}"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                            <Border x:Name="Track" Width="46" Height="27" CornerRadius="13.5" Background="#29FFFFFF" VerticalAlignment="Center">
+                                <Ellipse x:Name="Knob" Width="21" Height="21" Fill="White" HorizontalAlignment="Left" Margin="3,0,0,0"/>
                             </Border>
-                            <ContentPresenter Margin="10,0,0,0" VerticalAlignment="Center"/>
+                            <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Box" Property="Background" Value="{DynamicResource Pink}"/>
-                                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Pink}"/>
-                                <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Track" Property="Background" Value="{DynamicResource Pink}"/>
+                                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+                                <Setter TargetName="Knob" Property="Margin" Value="0,0,3,0"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -222,7 +305,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Thumb">
-                        <Border CornerRadius="3" Background="{StaticResource Line}"/>
+                        <Border CornerRadius="3" Background="#3A3A44"/>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>

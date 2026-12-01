@@ -13,7 +13,7 @@
         <!-- recordings -->
         <Border Grid.Column="0" Background="{DynamicResource Panel}" Padding="16,18">
             <DockPanel>
-                <TextBlock x:Name="ListTitle" DockPanel.Dock="Top" FontFamily="{StaticResource TitleFont}" FontSize="18"/>
+                <TextBlock x:Name="ListTitle" DockPanel.Dock="Top" FontFamily="{StaticResource TitleFont}" FontWeight="SemiBold" FontSize="18"/>
                 <TextBlock x:Name="ListHint" DockPanel.Dock="Top" FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,10"/>
                 <Button x:Name="OpenButton" DockPanel.Dock="Top" Style="{StaticResource SecondaryButton}" Height="36" Margin="0,0,0,10" Click="Open_Click"/>
                 <ListBox x:Name="Files" Background="Transparent" BorderThickness="0" Foreground="{StaticResource Text}"
@@ -35,8 +35,8 @@
             <!-- first start: engine download -->
             <Border x:Name="SetupPanel" Grid.Row="0" Style="{StaticResource CardBorder}" Padding="28" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="560" Visibility="Collapsed">
                 <StackPanel>
-                    <TextBlock x:Name="SetupTitle" FontFamily="{StaticResource TitleFont}" FontSize="20"/>
-                    <TextBlock x:Name="SetupText" FontSize="13" Foreground="#C9C9D6" TextWrapping="Wrap" Margin="0,8,0,16"/>
+                    <TextBlock x:Name="SetupTitle" FontFamily="{StaticResource TitleFont}" FontWeight="SemiBold" FontSize="20"/>
+                    <TextBlock x:Name="SetupText" FontSize="13" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,8,0,16"/>
                     <Button x:Name="SetupButton" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Click="Setup_Click"/>
                     <ProgressBar x:Name="SetupProgress" Height="8" Margin="0,16,0,0" Maximum="100" Visibility="Collapsed"/>
                     <TextBlock x:Name="SetupStatus" FontSize="12.5" Foreground="{DynamicResource Cyan}" TextWrapping="Wrap" Margin="0,8,0,0"/>
@@ -44,7 +44,7 @@
             </Border>
 
             <DockPanel Grid.Row="1" Margin="0,12,0,0">
-                <TextBlock x:Name="TimeText" DockPanel.Dock="Right" FontSize="13" Foreground="#C9C9D6" Margin="12,0,0,0" VerticalAlignment="Center" FontFamily="Consolas"/>
+                <TextBlock x:Name="TimeText" DockPanel.Dock="Right" FontSize="13" Foreground="{StaticResource Text2}" Margin="12,0,0,0" VerticalAlignment="Center" FontFamily="Consolas"/>
                 <Slider x:Name="Timeline" IsMoveToPointEnabled="True" VerticalAlignment="Center"
                         PreviewMouseLeftButtonDown="Timeline_Down" PreviewMouseLeftButtonUp="Timeline_Up"/>
             </DockPanel>
@@ -62,7 +62,7 @@
 
             <StackPanel Grid.Row="3" Margin="0,6,0,0">
                 <WrapPanel>
-                    <TextBlock x:Name="MarksText" FontSize="13" Foreground="#C9C9D6" VerticalAlignment="Center" Margin="0,0,16,6"/>
+                    <TextBlock x:Name="MarksText" FontSize="13" Foreground="{StaticResource Text2}" VerticalAlignment="Center" Margin="0,0,16,6"/>
                     <Button x:Name="FastButton" Style="{StaticResource PrimaryButton}" Margin="0,0,10,6" Click="Fast_Click"/>
                     <Button x:Name="ExactButton" Style="{StaticResource SecondaryButton}" Height="42" Padding="16,0" Margin="0,0,10,6" Click="Exact_Click"/>
                     <CheckBox x:Name="MuteCheck" VerticalAlignment="Center" Margin="6,0,0,6"/>

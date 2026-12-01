@@ -20,7 +20,7 @@
                     <StackPanel Orientation="Horizontal">
                         <Image Source="/Assets/icon.png" Width="40" Height="40" RenderOptions.BitmapScalingMode="HighQuality"/>
                         <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="FUNKY" FontFamily="{StaticResource TitleFont}" FontSize="16"/>
+                            <TextBlock Text="FUNKY" FontFamily="{StaticResource TitleFont}" FontWeight="SemiBold" FontSize="16"/>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="LAUNCHER" FontSize="11" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
                             </StackPanel>

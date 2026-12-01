@@ -31,9 +31,9 @@
                     <TextBlock x:Name="BrandTag" FontSize="12" FontWeight="SemiBold" Foreground="#FF7AD9" Margin="0,0,0,8"/>
                     <StackPanel Orientation="Horizontal">
                         <Image Source="/Assets/icon.png" Width="52" Height="52" RenderOptions.BitmapScalingMode="HighQuality"/>
-                        <TextBlock x:Name="StartTitle" FontFamily="{StaticResource TitleFont}" FontSize="42" Margin="14,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="StartTitle" FontFamily="{StaticResource TitleFont}" FontWeight="SemiBold" FontSize="42" Margin="14,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
-                    <TextBlock x:Name="StartText" FontSize="14.5" LineHeight="21" Foreground="#D6D6E2" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                    <TextBlock x:Name="StartText" FontSize="14.5" LineHeight="21" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,12,0,0"/>
                     <Grid Margin="0,14,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -90,13 +90,13 @@
                             <TextBlock x:Name="WhatsNewBadgeText" FontSize="11" FontWeight="Bold" Foreground="#0F0F14"/>
                         </Border>
                         <TextBlock x:Name="WhatsNewTitle" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
-                        <TextBlock x:Name="WhatsNewText" FontSize="12.5" LineHeight="19" Foreground="#C9C9D6" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="WhatsNewText" FontSize="12.5" LineHeight="19" Foreground="{StaticResource Text2}" TextWrapping="Wrap"/>
                     </StackPanel>
                 </Border>
                 <Border x:Name="SupportCard" Grid.Row="1" Style="{StaticResource CardBorder}" Padding="18,12" Margin="0,12,0,0">
                     <StackPanel>
                         <TextBlock x:Name="SupportTitle" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
-                        <TextBlock x:Name="SupportText" FontSize="12.5" Foreground="#C9C9D6" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="SupportText" FontSize="12.5" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,0,0,10"/>
                         <Button x:Name="SupportButton" Style="{StaticResource SecondaryButton}" Height="38" Click="Support_Click"/>
                         <Button x:Name="ReportButton" Style="{StaticResource SecondaryButton}" Height="38" Margin="0,8,0,0" Click="Report_Click"/>
                         <!-- NEXUS-CUT-START: Funky Help (remote help) is not in the Nexus version -->

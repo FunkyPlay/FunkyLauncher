@@ -38,7 +38,7 @@ public partial class SoftView : UserControl
             Child = new TextBlock
             {
                 Text = s.Name.TrimStart('.').Substring(0, 1).ToUpperInvariant(),
-                FontFamily = (FontFamily)FindResource("TitleFont"), FontSize = 22, Foreground = Brushes.White,
+                FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 22, Foreground = Brushes.White,
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             },
         };

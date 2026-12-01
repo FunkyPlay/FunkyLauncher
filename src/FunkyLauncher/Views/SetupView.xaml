@@ -13,8 +13,8 @@
 
         <StackPanel Grid.Row="0" Margin="0,0,0,20">
             <TextBlock x:Name="BackLink" FontSize="13" Foreground="{DynamicResource Cyan}" Cursor="Hand" Margin="0,0,0,8" HorizontalAlignment="Left" MouseLeftButtonUp="Back_Click"/>
-            <TextBlock x:Name="PageTitle" FontFamily="{StaticResource TitleFont}" FontSize="30"/>
-            <TextBlock x:Name="Subtitle" FontSize="15" Foreground="#C9C9D6" Margin="0,6,0,0"/>
+            <TextBlock x:Name="PageTitle" FontFamily="{StaticResource TitleFont}" FontWeight="SemiBold" FontSize="30"/>
+            <TextBlock x:Name="Subtitle" FontSize="15" Foreground="{StaticResource Text2}" Margin="0,6,0,0"/>
         </StackPanel>
 
         <Grid Grid.Row="1">
@@ -66,7 +66,7 @@
         <!-- Progress -->
         <StackPanel Grid.Row="2" x:Name="ProgressPanel" Margin="0,18,0,0" Visibility="Collapsed">
             <DockPanel>
-                <TextBlock x:Name="ProgressPercent" DockPanel.Dock="Right" FontFamily="{StaticResource TitleFont}" FontSize="18" Foreground="#FF7AD9"/>
+                <TextBlock x:Name="ProgressPercent" DockPanel.Dock="Right" FontFamily="{StaticResource TitleFont}" FontWeight="SemiBold" FontSize="18" Foreground="#FF7AD9"/>
                 <TextBlock x:Name="ProgressText" FontSize="16" FontWeight="Bold" TextWrapping="Wrap"/>
             </DockPanel>
             <Border Height="12" CornerRadius="6" Background="{DynamicResource CardActive}" Margin="0,10,0,6" ClipToBounds="True">

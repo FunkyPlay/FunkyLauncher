@@ -30,8 +30,8 @@
                 </Border>
             </StackPanel>
             <StackPanel>
-                <TextBlock x:Name="TitleText" FontFamily="{StaticResource TitleFont}" FontSize="26"/>
-                <TextBlock x:Name="HintText" FontSize="14" Foreground="#C9C9D6" Margin="0,6,0,0"/>
+                <TextBlock x:Name="TitleText" FontFamily="{StaticResource TitleFont}" FontWeight="SemiBold" FontSize="26"/>
+                <TextBlock x:Name="HintText" FontSize="14" Foreground="{StaticResource Text2}" Margin="0,6,0,0"/>
             </StackPanel>
         </DockPanel>
 
@@ -45,7 +45,7 @@
             <Border Grid.Column="0" Background="{DynamicResource Panel}" CornerRadius="14" Padding="14">
                 <DockPanel>
                     <TextBlock x:Name="QueueTitle" DockPanel.Dock="Top" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Muted}" Margin="4,0,0,8"/>
-                    <TextBlock x:Name="TiredText" DockPanel.Dock="Bottom" FontSize="12" Foreground="#C9C9D6" Margin="4,10,0,0"/>
+                    <TextBlock x:Name="TiredText" DockPanel.Dock="Bottom" FontSize="12" Foreground="{StaticResource Text2}" Margin="4,10,0,0"/>
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel x:Name="QueueList"/>
                     </ScrollViewer>

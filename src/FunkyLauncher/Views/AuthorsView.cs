@@ -68,7 +68,7 @@ public sealed class AuthorsView : UserControl
         DockPanel.SetDock(games, Dock.Right);
         head.Children.Add(games);
         var title = new StackPanel();
-        title.Children.Add(new TextBlock { Text = T("Авторы модов", "Mod authors"), FontFamily = (FontFamily)FindResource("TitleFont"), FontSize = 30 });
+        title.Children.Add(new TextBlock { Text = T("Авторы модов", "Mod authors"), FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 30 });
         title.Children.Add(new TextBlock { Text = T("Моды делают их авторы — им спасибо. Здесь авторы, которые сами оставили заявку.", "Mods are made by their authors — thank you. Here are the authors who applied themselves."), FontSize = 14, Foreground = Res("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) });
         head.Children.Add(title);
         Grid.SetColumnSpan(head, 3);

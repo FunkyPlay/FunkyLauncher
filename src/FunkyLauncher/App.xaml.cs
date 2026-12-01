@@ -70,7 +70,7 @@ public partial class App : Application
             if (hwnd == IntPtr.Zero) return;
             var on = 1;
             DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, ref on, sizeof(int));
-            var color = 0x00140F0F; // COLORREF 0x00BBGGRR → #0F0F14, the launcher background
+            var color = 0x00090606; // COLORREF 0x00BBGGRR → #060609, the launcher background (style v5)
             DwmSetWindowAttribute(hwnd, DWMWA_CAPTION_COLOR, ref color, sizeof(int));
             // the first frame of a window (before WPF draws its content) is the launcher background, not white
             if (HwndSource.FromHwnd(hwnd)?.CompositionTarget is { } ct)
