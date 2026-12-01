@@ -21,13 +21,68 @@ public partial class LibraryView : UserControl
         Refresh();
     }
 
+    // style v5: the grid of modlists (true) or one modlist's page
+    private bool _grid = true;
+
+    /// <summary>The library grid (the menu item).</summary>
+    public void ShowGrid() { _grid = true; Refresh(); }
+
+    /// <summary>The selected modlist's own page.</summary>
+    public void ShowPage() { _grid = false; Refresh(); }
+
+    private void Back_Click(object sender, RoutedEventArgs e) => ShowGrid();
+
     public void Refresh()
     {
         PageTitle.Text = Loc.T("lib.title");
         Subtitle.Text = Loc.T(AppConfig.NexusEdition ? "lib.subtitle.nexus" : "lib.subtitle");
-        Cards.Children.Clear();
-        foreach (var m in Catalog.Items) Cards.Children.Add(Card(m));
+        BackLink.Content = "‹  " + Loc.T("lib.title");
+        PageTitle.Visibility = Subtitle.Visibility = GridScroll.Visibility = _grid ? Visibility.Visible : Visibility.Collapsed;
+        BackLink.Visibility = PageArea.Visibility = _grid ? Visibility.Collapsed : Visibility.Visible;
+        GridCards.Children.Clear();
+        if (_grid) foreach (var m in Catalog.Items) GridCards.Children.Add(BigCard(m));
         RefreshSelected();
+    }
+
+    /// <summary>A big modlist card (style v5): the game picture, status plate, game title, modlist name, a line, PLAY / Install and Open.</summary>
+    private Border BigCard(Modlist m)
+    {
+        var s = _main.Settings;
+        var installed = m.IsReleased && s.IsInstalled(m);
+        var img = Images.Load(m.Banner);
+        var (chip, chipFg) = !m.IsReleased ? (Loc.T("lib.soon"), "Text2")
+            : installed ? (Loc.T("lib.installed") + (s.InstalledVersion(m) is { Length: > 0 } v ? " · " + v : ""), "Cyan") : (Loc.F("lib.available", m.SizeGb), "Pink");
+        if (m.Beta && m.IsReleased) chip += " · " + Loc.T("lib.beta");
+        var grid = new Grid();
+        grid.Children.Add(new Border { CornerRadius = new CornerRadius(30), Background = new LinearGradientBrush(Color.FromArgb(0x00, 6, 6, 9), Color.FromArgb(0xF2, 6, 6, 9), 90) { StartPoint = new Point(0, 0.25), EndPoint = new Point(0, 1) } });
+        grid.Children.Add(new Border
+        {
+            HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(26, 24, 0, 0), CornerRadius = new CornerRadius(14), Padding = new Thickness(12, 4, 12, 4),
+            Background = new SolidColorBrush(Color.FromArgb(0x99, 0x0A, 0x0A, 0x10)), BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(1),
+            Child = new TextBlock { Text = chip, FontSize = 12.5, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource(chipFg) },
+        });
+        var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(28, 0, 28, 26) };
+        info.Children.Add(new Viewbox { StretchDirection = StretchDirection.DownOnly, HorizontalAlignment = HorizontalAlignment.Left,
+            Child = new TextBlock { Text = GameName(m), FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.Bold, FontSize = 40, TextWrapping = TextWrapping.NoWrap } });
+        info.Children.Add(new TextBlock { Text = m.Title == m.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(m.Title.ToLowerInvariant()) : m.Title, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Cyan"), Margin = new Thickness(0, 2, 0, 6) });
+        info.Children.Add(new TextBlock { Text = m.Description.ToString(), FontSize = 13.5, Foreground = (Brush)FindResource("Text2"), TextTrimming = TextTrimming.CharacterEllipsis, TextWrapping = TextWrapping.NoWrap });
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 14, 0, 0) };
+        var main = new Button { Content = installed ? Loc.T("home.play") : Loc.T("home.install"), Height = 44, Padding = new Thickness(22, 0, 22, 0), FontSize = 15, Margin = new Thickness(0, 0, 10, 0), Style = (Style)FindResource("PrimaryButton"), IsEnabled = m.IsReleased };
+        main.Click += (_, _) => { if (installed) _main.PlayNow(m); else { _main.Select(m); _main.ShowSetup(); } };
+        var open = new Button { Content = installed ? Loc.T("lib.open") : Loc.T("lib.more.short"), Height = 44, Padding = new Thickness(20, 0, 20, 0), FontSize = 14, Style = (Style)FindResource("SecondaryButton") };
+        open.Click += (_, _) => _main.Select(m);
+        row.Children.Add(main); row.Children.Add(open);
+        info.Children.Add(row);
+        grid.Children.Add(info);
+        var card = new Border
+        {
+            Height = 360, Margin = new Thickness(0, 0, 18, 18), CornerRadius = new CornerRadius(30), ClipToBounds = true, BorderThickness = new Thickness(1),
+            BorderBrush = m.Id == _main.Selected.Id ? new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0x3F, 0xD2)) : (Brush)FindResource("Line"),
+            Background = img != null ? new ImageBrush(img) { Stretch = Stretch.UniformToFill } : new LinearGradientBrush(Color.FromRgb(0x24, 0x18, 0x2C), Color.FromRgb(0x12, 0x12, 0x1A), 60),
+            Opacity = m.IsReleased ? 1 : 0.8, Cursor = Cursors.Hand, Child = grid,
+        };
+        card.MouseLeftButtonUp += (_, e) => { if (e.OriginalSource is not Button && (e.OriginalSource as FrameworkElement)?.TemplatedParent is not Button) _main.Select(m); };
+        return card;
     }
 
     // 28.11 layout: the modlist page's tab ("overview" / "build" = Mods / "saves") and the tool picked in it
@@ -35,20 +90,20 @@ public partial class LibraryView : UserControl
     private string? _tabTool;
 
     /// <summary>Opens a tab of the modlist page (id = a tool in it, null = the first).</summary>
-    public void ShowTab(string tab, string? id = null) { _tab = tab; _tabTool = id; RefreshSelected(); }
+    public void ShowTab(string tab, string? id = null) { _tab = tab; _tabTool = id; _grid = false; Refresh(); }
 
     private void RefreshTabs(bool installed, Modlist m)
     {
         var on = installed && m.Installer != "gta" && !AppConfig.NexusEdition;
         if (!on) _tab = "overview";
-        LibTabs.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+        LibTabsHost.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
         LibTabs.Children.Clear();
         if (on)
             foreach (var (id, ru, en) in new[] { ("overview", "Обзор", "Overview"), ("build", "Моды", "Mods"), ("saves", "Сохранения", "Saves"), ("gallery", "Галерея", "Gallery") })
             {
                 if (id != "overview" && Services.Build.BuildTools.Group(id).Count == 0) continue;
-                var b = new Button { Content = Loc.Lang == "en" ? en : ru, Height = 34, Padding = new Thickness(16, 0, 16, 0), Margin = new Thickness(0, 0, 8, 0), FontSize = 13.5,
-                    Style = (Style)FindResource(_tab == id ? "PrimaryButton" : "SecondaryButton") };
+                var b = new Button { Content = Loc.Lang == "en" ? en : ru, Height = 36, Padding = new Thickness(20, 0, 20, 0), FontSize = 13.5,
+                    Style = (Style)FindResource(_tab == id ? "SegmentActive" : "SegmentButton") }; // style v5: a segment
                 var tab = id;
                 b.Click += (_, _) => ShowTab(tab);
                 LibTabs.Children.Add(b);
@@ -143,13 +198,14 @@ public partial class LibraryView : UserControl
         var installed = m.IsReleased && s.IsInstalled(m);
         RefreshTabs(installed, m);
         BuildLibraryHost.Children.Clear(); // 27.11: own profiles under PLAY, free
-        if (installed && m.Installer != "gta") { BuildLibraryHost.Children.Add(Services.Build.Profiles.LibraryRow()); BuildLibraryHost.Children.Add(Services.Build.Changes.LibraryLine()); BuildLibraryHost.Children.Add(Services.Build.PlayTime.LibraryLine()); }
+        if (installed && m.Installer != "gta") { BuildLibraryHost.Children.Add(Services.Build.Profiles.LibraryRow()); BuildLibraryHost.Children.Add(Services.Build.Changes.LibraryLine()); }
+        RefreshChips(installed, m);
         var img = Images.Load(m.Banner);
         Banner.Background = img != null
             ? new ImageBrush(img) { Stretch = Stretch.UniformToFill, AlignmentY = AlignmentY.Center }
             : new LinearGradientBrush(Color.FromRgb(0x24, 0x18, 0x2C), Color.FromRgb(0x12, 0x12, 0x1A), 60);
         // Funky 24.11: the game name is big, our modlist name small (players look for the game first)
-        TitleText.Text = GameName(m).ToUpperInvariant();
+        TitleText.Text = GameName(m); // style v5: capitals only for the logo
         TagText.Text = SmallLine(m);
         Description.Text = m.Description.ToString();
         var details = m.Details?.ToString() ?? "";
@@ -337,50 +393,24 @@ public partial class LibraryView : UserControl
         return i > 0 ? title + " · " + t[(i + 3)..] : title;
     }
 
-    private Border Card(Modlist m)
+    /// <summary>Style v5 plates under the title: played, version, last start (an installed MO2 modlist).</summary>
+    private void RefreshChips(bool installed, Modlist m)
     {
-        var installed = m.IsReleased && _main.Settings.IsInstalled(m);
-        var selected = m.Id == _main.Selected.Id;
-        var img = Images.Load(m.Banner);
-
-        var (chipText, chipFg, chipBg) = !m.IsReleased
-            ? (Loc.T("lib.soon"), "#C9C9D6", "#CC33333F")
-            : installed ? (Loc.T("lib.installed"), "#9AF2FF", "#CC0F2A33") : (Loc.F("lib.available", m.SizeGb), "#FF7AD9", "#CC2A1426");
-        if (m.Beta && m.IsReleased) chipText += " · " + Loc.T("lib.beta");
-        var bc = new BrushConverter();
-
-        var grid = new Grid();
-        grid.Children.Add(new Border
+        Chips.Children.Clear();
+        if (!installed || m.Installer == "gta") { Chips.Visibility = Visibility.Collapsed; return; }
+        Chips.Visibility = Visibility.Visible;
+        void Chip(string label, string value)
         {
-            CornerRadius = new CornerRadius(13),
-            Background = new LinearGradientBrush(Color.FromArgb(0x10, 0x0F, 0x0F, 0x14), Color.FromArgb(0xF0, 0x0F, 0x0F, 0x14), 90),
-        });
-        var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(14, 0, 14, 12) };
-        info.Children.Add(new Border
-        {
-            HorizontalAlignment = HorizontalAlignment.Left, CornerRadius = new CornerRadius(8), Padding = new Thickness(8, 2, 8, 2),
-            Background = (Brush)bc.ConvertFrom(chipBg)!,
-            Child = new TextBlock { Text = chipText, FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = (Brush)bc.ConvertFrom(chipFg)! },
-        });
-        var game = GameName(m).ToUpperInvariant();
-        info.Children.Add(new TextBlock { Text = game, FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = game.Length > 16 ? 16 : 19, Margin = new Thickness(0, 6, 0, 1), TextWrapping = TextWrapping.Wrap });
-        info.Children.Add(new TextBlock { Text = SmallLine(m), FontSize = 11.5, Foreground = (Brush)FindResource("Muted"), TextTrimming = TextTrimming.CharacterEllipsis });
-        grid.Children.Add(info);
-
-        var card = new Border
-        {
-            Width = 226, Height = 124, Margin = new Thickness(0, 0, 16, 0), CornerRadius = new CornerRadius(14),
-            Background = img != null
-                ? new ImageBrush(img) { Stretch = Stretch.UniformToFill }
-                : new LinearGradientBrush(Color.FromRgb(0x24, 0x18, 0x2C), Color.FromRgb(0x12, 0x12, 0x1A), 60),
-            BorderThickness = new Thickness(2),
-            BorderBrush = selected ? (Brush)FindResource("Pink") : (Brush)bc.ConvertFrom("#2A2A36")!,
-            Opacity = m.IsReleased ? 1 : 0.75,
-            Cursor = Cursors.Hand,
-            Child = grid,
-        };
-        card.MouseLeftButtonUp += (_, _) => _main.Select(m);
-        return card;
+            var t = new TextBlock { FontSize = 13, FontWeight = FontWeights.SemiBold };
+            t.Inlines.Add(new System.Windows.Documents.Run(label + " "));
+            t.Inlines.Add(new System.Windows.Documents.Run(value) { Foreground = (Brush)FindResource("Cyan") });
+            Chips.Children.Add(new Border { CornerRadius = new CornerRadius(16), Padding = new Thickness(14, 6, 14, 6), Margin = new Thickness(0, 0, 8, 6),
+                Background = new SolidColorBrush(Color.FromArgb(0x99, 0x0A, 0x0A, 0x10)), BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(1), Child = t });
+        }
+        var (played, last) = Services.Build.PlayTime.Summary(m.Id);
+        if (!AppConfig.NexusEdition && played > TimeSpan.Zero) Chip(Loc.T("lib.chip.played"), Services.Build.PlayTime.Short(played));
+        Chip(Loc.T("lib.chip.version"), _main.Settings.InstalledVersion(m) ?? m.Version);
+        if (!AppConfig.NexusEdition && last is DateTime l) Chip(Loc.T("lib.chip.last"), Services.Build.PlayTime.Ago(l));
     }
 
     /// <summary>PLAY from outside the page (a desktop shortcut, the tray); profile = an own profile folder the shortcut asked for.</summary>

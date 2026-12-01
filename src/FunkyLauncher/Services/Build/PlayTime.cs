@@ -43,7 +43,17 @@ public static class PlayTime
     private static TimeSpan Sum(IEnumerable<PlaySession> s, DateTime since, DateTime? until = null) =>
         TimeSpan.FromMinutes(s.Where(x => x.Start >= since && (until == null || x.Start < until)).Sum(x => x.Minutes));
 
-    private static string Ago(DateTime d) => (DateTime.Today - d.Date).Days switch
+    /// <summary>Total time played and the last start of a modlist (the plates on its page).</summary>
+    public static (TimeSpan Played, DateTime? Last) Summary(string id)
+    {
+        var s = Sessions(id);
+        return (Sum(s, DateTime.MinValue), s.Count == 0 ? null : s.Max(x => x.Start));
+    }
+
+    /// <summary>"42 h" / "35 min" for a plate.</summary>
+    public static string Short(TimeSpan t) => t.TotalHours >= 1 ? Ui.T($"{(int)t.TotalHours} ч", $"{(int)t.TotalHours} h") : Ui.T($"{(int)t.TotalMinutes} мин", $"{(int)t.TotalMinutes} min");
+
+    public static string Ago(DateTime d) => (DateTime.Today - d.Date).Days switch
     {
         0 => Ui.T("сегодня", "today"),
         1 => Ui.T("вчера", "yesterday"),

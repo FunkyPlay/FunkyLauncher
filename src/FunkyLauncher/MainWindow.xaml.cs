@@ -399,6 +399,7 @@ public partial class MainWindow : Window
         Settings.Save();
         _setup.ResetForModlist();
         ShowLibrary();
+        _library.ShowPage(); // style v5: a selected modlist opens its own page
     }
 
     public void ShowSoft()
@@ -651,6 +652,7 @@ public partial class MainWindow : Window
     /// </summary>
     private void Nav_Click(object sender, RoutedEventArgs e)
     {
+        if (sender == NavLibrary) _library.ShowGrid(); // style v5: the menu item always shows the grid of modlists
         var target = sender == NavHome ? (object)_home : sender == NavLibrary ? _library : sender == NavSoft ? _soft : sender == NavTools ? _tools : _settingsView;
         if (!ReferenceEquals(Page.Content, target)) Nav_Checked(sender, e);
     }

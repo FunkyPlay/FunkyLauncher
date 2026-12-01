@@ -104,7 +104,7 @@ public partial class MainWindow
                     else if (t.Group == "settings") pages.Add(("08c-settings-" + t.Id, () => { NavSettings.IsChecked = true; _settingsView.ShowTool(t.Id); }, 1000));
                 if (!Core.AppConfig.NexusEdition) pages.Add(("35-authors", () => ShowAuthors(), 1000)); // stage 4
                 pages.Add(("03b-library-mods", () => { NavLibrary.IsChecked = true; _library.ShowTab("build"); }, 1000)); // 28.11: the modlist page's tabs
-                pages.Add(("03-library", () => { NavLibrary.IsChecked = true; _library.ShowTab("overview"); }, 800)); // back to Overview for the pages after
+                pages.Add(("03d-library-page", () => { NavLibrary.IsChecked = true; _library.ShowTab("overview"); }, 800)); // style v5: the modlist page (Overview); also back to Overview for the pages after
                 foreach (var (name, show, height) in pages)
                 {
                     try
