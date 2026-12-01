@@ -100,34 +100,54 @@ public static class Gallery
             var mine = all.Where(s => OfGame(s, game)).ToList();
             if (all.Count == 0) { root.Children.Add(Ui.Text(Ui.T("Скриншотов пока нет. Делай их клавишами Funky Скрин или Win+Alt+PrtScn.", "No screenshots yet. Take them with Funky Screen keys or Win+Alt+PrtScn."))); return; }
 
-            var top = new WrapPanel();
-            void Btn(string text, bool on, Action a) { var b = Ui.Button((on ? "✓ " : "") + text, a, primary: on, height: 30); b.Margin = new Thickness(0, 0, 8, 6); top.Children.Add(b); }
-            Btn((game.Length > 0 ? game : Ui.T("Эта игра", "This game")) + $" ({mine.Count})", onlyGame, () => Fill(root, true, days, query));
-            Btn(Ui.T("Все скриншоты", "All screenshots") + $" ({all.Count})", !onlyGame, () => Fill(root, false, days, query));
-            foreach (var (d, label) in new[] { (0, Ui.T("за всё время", "all time")), (7, Ui.T("7 дней", "7 days")), (30, Ui.T("30 дней", "30 days")) })
-                Btn(label, days == d, () => Fill(root, onlyGame, d, query));
-            root.Children.Add(top);
-            var row = Ui.Row();
-            var search = new TextBox { Text = query, Width = 220, Height = 28, FontSize = 13, VerticalContentAlignment = VerticalAlignment.Center, ToolTip = Ui.T("Поиск по имени файла", "Search by file name") };
+            // style v5 (Design 01.12, Funky "да, берём"): two segments, the search and "Open folder" on one line
+            var top = new DockPanel { Margin = new Thickness(0, 0, 0, 6) };
+            Border Segment(params (string Text, bool On, Action Click)[] items)
+            {
+                var p = new StackPanel { Orientation = Orientation.Horizontal };
+                foreach (var (text, on, click) in items)
+                {
+                    var b = new Button { Content = text, Height = 32, Padding = new Thickness(14, 0, 14, 0), FontSize = 13, Style = (Style)Application.Current.FindResource(on ? "SegmentActive" : "SegmentButton") };
+                    b.Click += (_, _) => click();
+                    p.Children.Add(b);
+                }
+                return new Border { Style = (Style)Application.Current.FindResource("SegmentHost"), Child = p, Margin = new Thickness(0, 0, 10, 6), VerticalAlignment = VerticalAlignment.Center };
+            }
+            var folder = Ui.Button(Ui.T("Открыть папку", "Open folder"), () =>
+            {
+                var dir = Roots().FirstOrDefault(d => (onlyGame ? mine : all).Any(s => s.File.StartsWith(d, StringComparison.OrdinalIgnoreCase))) ?? Roots().FirstOrDefault();
+                if (dir != null) try { Process.Start("explorer.exe", $"\"{dir}\""); } catch { }
+            }, height: 36);
+            folder.Margin = new Thickness(10, 0, 0, 6);
+            DockPanel.SetDock(folder, Dock.Right);
+            top.Children.Add(folder);
+            var search = new TextBox { Text = query, Width = 240, Height = 36, FontSize = 13, VerticalContentAlignment = VerticalAlignment.Center, ToolTip = Ui.T("Поиск по дате или названию", "Search by date or name"), Margin = new Thickness(0, 0, 0, 6) };
             search.KeyDown += (_, e) => { if (e.Key == Key.Enter) Fill(root, onlyGame, days, search.Text.Trim()); };
-            row.Children.Add(search);
-            row.Children.Add(Ui.Button(Ui.T("Найти", "Find"), () => Fill(root, onlyGame, days, search.Text.Trim()), height: 28));
-            root.Children.Add(row);
+            DockPanel.SetDock(search, Dock.Right);
+            top.Children.Add(search);
+            var segs = new WrapPanel();
+            segs.Children.Add(Segment((Ui.T("Эта игра", "This game") + " · " + mine.Count, onlyGame, () => Fill(root, true, days, query)),
+                                      (Ui.T("Все снимки", "All shots") + " · " + all.Count, !onlyGame, () => Fill(root, false, days, query))));
+            segs.Children.Add(Segment((Ui.T("За всё время", "All time"), days == 0, () => Fill(root, onlyGame, 0, query)),
+                                      (Ui.T("7 дней", "7 days"), days == 7, () => Fill(root, onlyGame, 7, query)),
+                                      (Ui.T("30 дней", "30 days"), days == 30, () => Fill(root, onlyGame, 30, query))));
+            top.Children.Add(segs);
+            root.Children.Add(top);
 
             var shown = (onlyGame ? mine : all).Where(s => (days == 0 || s.Date >= DateTime.Today.AddDays(-days + 1))
-                && (query.Length == 0 || Path.GetFileName(s.File).Contains(query, StringComparison.OrdinalIgnoreCase))).ToList();
+                && (query.Length == 0 || Path.GetFileName(s.File).Contains(query, StringComparison.OrdinalIgnoreCase) || s.Date.ToString("dd.MM.yyyy").Contains(query))).ToList();
             root.Children.Add(Ui.Text(Ui.T($"Найдено: {shown.Count}", $"Found: {shown.Count}") + (shown.Count > 60 ? Ui.T(" · показаны последние 60", " · showing the newest 60") : ""), 12.5, top: 6, bottom: 4));
             if (shown.Count == 0 && onlyGame)
                 root.Children.Add(Ui.Text(Ui.T("Скриншотов этой игры пока нет — во «Всех скриншотах» есть остальные. Снимки Funky Скрин подписаны как «Funky», они тоже там.", "No screenshots of this game yet — the rest are in \"All screenshots\". Funky Screen pictures are named \"Funky\" and are there too."), 12.5));
-            WrapPanel? grid = null;
+            System.Windows.Controls.Primitives.UniformGrid? grid = null;
             DateTime? lastDay = null;
             foreach (var s in shown.Take(60))
             {
                 if (lastDay != s.Date.Date || grid == null)
                 {
                     lastDay = s.Date.Date;
-                    root.Children.Add(new TextBlock { Text = s.Date.ToString(Ui.T("dd.MM.yyyy", "dd MMM yyyy")), FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 10, 0, 6), Foreground = Ui.Muted });
-                    grid = new WrapPanel();
+                    root.Children.Add(new TextBlock { Text = s.Date.ToString(Ui.T("d MMMM", "d MMMM"), System.Globalization.CultureInfo.GetCultureInfo(Ui.T("ru-RU", "en-US"))), FontSize = 13, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 12, 0, 8), Foreground = Ui.Muted });
+                    grid = new System.Windows.Controls.Primitives.UniformGrid { Columns = 4, HorizontalAlignment = HorizontalAlignment.Stretch };
                     root.Children.Add(grid);
                 }
                 grid.Children.Add(Tile(s));
@@ -138,17 +158,22 @@ public static class Gallery
     private static UIElement Tile(Shot s)
     {
         var img = new Image { Stretch = Stretch.UniformToFill };
-        var pic = new Border { Width = 220, Height = 124, CornerRadius = new CornerRadius(8), ClipToBounds = true, Background = new SolidColorBrush(Color.FromRgb(0x24, 0x18, 0x2C)), Child = img, Cursor = Cursors.Hand, ToolTip = s.File };
+        // style v5: a 16:9 picture, radius 16, the time as a plate on it; "Folder" under it
+        var shotGrid = new Grid();
+        shotGrid.Children.Add(img);
+        shotGrid.Children.Add(new Border { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(10), CornerRadius = new CornerRadius(8), Padding = new Thickness(7, 2, 7, 2),
+            Background = new SolidColorBrush(Color.FromArgb(0x99, 0x0A, 0x0A, 0x10)), Child = new TextBlock { Text = s.Date.ToString("HH:mm"), FontSize = 11.5, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White } });
+        var pic = new Border { Height = 150, CornerRadius = new CornerRadius(16), ClipToBounds = true, Background = new SolidColorBrush(Color.FromRgb(0x16, 0x16, 0x1B)), Child = shotGrid, Cursor = Cursors.Hand, ToolTip = s.File };
         pic.MouseLeftButtonUp += (_, _) => { try { Process.Start(new ProcessStartInfo(s.File) { UseShellExecute = true }); } catch { } };
         Task.Run(() => Thumb(s.File)).ContinueWith(t => { if (t.Result != null) img.Source = t.Result; }, TaskScheduler.FromCurrentSynchronizationContext());
-        var box = new StackPanel { Width = 220, Margin = new Thickness(0, 0, 12, 12) };
+        var box = new StackPanel { Margin = new Thickness(0, 0, 14, 14) };
         box.Children.Add(pic);
         var line = new DockPanel { Margin = new Thickness(0, 4, 0, 0) };
         var folder = Ui.Button(Ui.T("Папка", "Folder"), () => Process.Start("explorer.exe", $"/select,\"{s.File}\""), height: 24);
         folder.FontSize = 11.5; folder.Padding = new Thickness(8, 0, 8, 0); folder.Margin = new Thickness(6, 0, 0, 0);
         DockPanel.SetDock(folder, Dock.Right);
         line.Children.Add(folder);
-        line.Children.Add(new TextBlock { Text = $"{s.Game} · {s.Date:HH:mm}", FontSize = 11.5, Foreground = Ui.Muted, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis });
+        line.Children.Add(new TextBlock { Text = s.Game, FontSize = 11.5, Foreground = Ui.Muted, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis });
         box.Children.Add(line);
         return box;
     }
