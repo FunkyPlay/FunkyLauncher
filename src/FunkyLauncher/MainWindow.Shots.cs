@@ -120,6 +120,26 @@ public partial class MainWindow
                     catch (Exception e) { File.AppendAllText(Path.Combine(dir, "errors.txt"), $"{lang}-{name}: {e}\n"); }
                 }
                 Height = _shotBaseHeight + dh;
+                // the whole home page in one picture (taller than the screen, so its content is drawn by itself)
+                try
+                {
+                    NavHome.IsChecked = true;
+                    await Task.Delay(1500);
+                    if (_home.Content is System.Windows.Controls.ScrollViewer hsv && hsv.Content is FrameworkElement hc)
+                    {
+                        var tall = new System.Windows.Controls.Border { Background = (Brush)FindResource("Bg"), Width = hc.ActualWidth + 40, Padding = new Thickness(20) };
+                        hsv.Content = null;
+                        tall.Child = hc;
+                        tall.Measure(new Size(tall.Width, double.PositiveInfinity));
+                        tall.Arrange(new Rect(tall.DesiredSize));
+                        tall.UpdateLayout();
+                        await Task.Delay(500);
+                        SaveElement(tall, Path.Combine(dir, $"{lang}-02b-home-whole.png"));
+                        tall.Child = null;
+                        hsv.Content = hc;
+                    }
+                }
+                catch (Exception e) { File.AppendAllText(Path.Combine(dir, "errors.txt"), $"{lang}-home-whole: {e}\n"); }
                 // 0.1.22: the home page in other accent colours (design checks), then back
                 if (lang == "ru")
                 {
