@@ -4,7 +4,7 @@
  "addonId": "gta5-main",
  "listVersion": "0.1.0",
  "forMainVersion": "0.1.0",
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "game": "GTA V Enhanced",
  "gameVersion": "1.0.1158.16",
  "tokens": {
@@ -2273,13 +2273,13 @@
    "iniIf": {
     "scripts/STEAVNVehicleHUD.ini": {
      "Controls": {
-      "MenuKey": "F10>F5"
+      "MenuKey": "F10>Home"
      }
     }
    },
    "settingsNote": {
-    "ru": "язык приборов STEAVN Vehicle HUD и клавиша их меню F5 вместо F10 (F10 занята модом SPA II).",
-    "en": "the STEAVN Vehicle HUD language and its menu key F5 instead of F10 (F10 is taken by SPA II)."
+    "ru": "язык приборов STEAVN Vehicle HUD и клавиша их меню Home вместо F10 (F10 занята модом SPA II).",
+    "en": "the STEAVN Vehicle HUD language and its menu key Home instead of F10 (F10 is taken by SPA II)."
    },
    "legal": "Юридические 27.11: можно, только строка Language при первой установке; автор против — убираем",
    "order": 37,
