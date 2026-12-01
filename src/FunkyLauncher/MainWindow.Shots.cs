@@ -82,7 +82,7 @@ public partial class MainWindow
                 var pages = new (string Name, Action Show, double Height)[]
                 {
                     ("01-home", () => NavHome.IsChecked = true, 800),
-                    ("02-home-full", () => NavHome.IsChecked = true, 2150),
+                    ("02-home-full", () => NavHome.IsChecked = true, 3400),
                     ("03-library", () => { NavHome.IsChecked = true; NavLibrary.IsChecked = true; }, 800),
                     ("03b-library-more", () => { NavHome.IsChecked = true; NavLibrary.IsChecked = true; _library.ShowDetails(); }, 800),
                     ("04-setup", () => ShowSetup(), 800),
