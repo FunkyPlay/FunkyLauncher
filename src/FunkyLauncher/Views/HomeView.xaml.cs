@@ -94,6 +94,7 @@ public partial class HomeView : UserControl
     {
         ApplyThemeColors();
         BrandTag.Text = Loc.T(AppConfig.NexusEdition ? "start.brand.nexus" : "start.brand");
+        SiteText.Text = Loc.T("home.site");
         StartTitle.Text = Loc.T("home.v5.line1");
         StartTitle2.Text = Loc.T("home.v5.line2");
         HeroCaption.Text = Loc.T("home.v5.caption");
@@ -374,6 +375,8 @@ public partial class HomeView : UserControl
     private void YouTube_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(Catalog.YouTube);
     private void Instagram_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(Catalog.Social.Instagram);
     private void TikTok_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(Catalog.Social.TikTok);
+    private void Site_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(SiteLinks.Home); // funkylauncher.com, EN → /en/
+
     private void GitHub_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(AppConfig.GitHubUrl + "/tree/" + AppConfig.SourceBranch);
     private void AllNews_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => PlayService.OpenUrl(AppConfig.Telegram);
 

@@ -84,8 +84,9 @@ public partial class MainWindow : Window
         // developer tool: FunkyLauncher.exe --shots [folder] → PNG of the main pages (RU + EN) for the design team, then closes
         SetupShots(args);
         // Funky Desktops is a test only for Funky: turned on once with --enable-desktops
-        if (args.Contains("--enable-desktops") && !Settings.DesktopsBeta) { Settings.DesktopsBeta = true; Settings.Save(); }
-        if (!AppConfig.NexusEdition) StartDesktops(); // no Funky Desktops in the Nexus version
+        // 01.12 Funky: Funky Desktops is out of the launcher until it is redone — off for everyone, every icon we hid comes back
+        if (Settings.DesktopsOn) { Settings.DesktopsOn = false; Settings.Save(); }
+        StartDesktops(); // with DesktopsOn false this only puts back icons left hidden
         RebuildTray(); // "Play …" in the tray (free since 27.11)
         if (!AppConfig.NexusEdition && Settings.HomeBg.Length > 0) try { _home.SetHeroBackground(Settings.HomeBg); } catch { } // the player's own home wallpaper
         Settings.Installed += (_, _, _, _) => Dispatcher.BeginInvoke(RebuildTray);
@@ -283,7 +284,7 @@ public partial class MainWindow : Window
         AboutSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Legal 27.11: never in the Nexus version
         AuthorsSideButton.Content = Loc.Lang == "en" ? "For mod authors" : "Авторам модов"; // stage 4 (Design variant B, Funky 28.11)
         AuthorsSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Legal 27.11: never in the Nexus version
-        WishSideButton.Content = Loc.Lang == "en" ? "Wishlist" : "Список желаемых";
+        WishSideButton.Content = Loc.Lang == "en" ? "Game deals" : "Скидки на игры"; // Funky 01.12 (15 → A)
         VoteSideButton.Content = Loc.Lang == "en" ? "Voting" : "Голосование";
         WishSideButton.Visibility = Services.Build.BuildTools.List.Any(t => t.Id == "wish") ? Visibility.Visible : Visibility.Collapsed; // off in the Nexus version
         VoteSideButton.Visibility = Services.Build.BuildTools.List.Any(t => t.Id == "vote") ? Visibility.Visible : Visibility.Collapsed;

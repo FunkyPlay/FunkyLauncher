@@ -30,13 +30,8 @@
                     <Button x:Name="BrowserButton" DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Width="36" Height="36" Padding="0"
                             Content="🌐" FontSize="16" VerticalAlignment="Center" Click="Browser_Click"/>
                     <!-- the logo: the F icon, FUNKY and the LAUNCHER plate in the brand gradient (as before, not redrawn) -->
-                    <StackPanel Orientation="Horizontal">
-                        <Image Source="/Assets/icon.png" Width="34" Height="34" RenderOptions.BitmapScalingMode="HighQuality"/>
-                        <TextBlock Text="FUNKY" FontFamily="{StaticResource TitleFont}" FontWeight="Black" FontStyle="Italic" FontSize="16" Margin="10,0,8,0" VerticalAlignment="Center"/>
-                        <Border Background="{StaticResource BrandGradient}" CornerRadius="6" Padding="6,1" VerticalAlignment="Center">
-                            <TextBlock Text="LAUNCHER" FontFamily="{StaticResource TitleFont}" FontWeight="Black" FontStyle="Italic" FontSize="13" Foreground="#12020E"/>
-                        </Border>
-                    </StackPanel>
+                    <!-- Design 01.12 (Funky, variant 1): the F tile is the first letter — [F]UNKY + the LAUNCHER plate, no bigger than before -->
+                    <StackPanel Orientation="Horizontal"><Image Source="/Assets/icon.png" Width="30" Height="30" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/><TextBlock Text="UNKY" FontFamily="{StaticResource TitleFont}" FontWeight="Black" FontStyle="Italic" FontSize="21" Margin="2,0,8,0" VerticalAlignment="Center"/><Border Background="{StaticResource BrandGradient}" CornerRadius="7" Padding="7,0,8,1" VerticalAlignment="Center"><TextBlock Text="LAUNCHER" FontFamily="{StaticResource TitleFont}" FontWeight="Black" FontStyle="Italic" FontSize="15" Foreground="#12020E"/></Border></StackPanel>
                 </DockPanel>
 
                 <RadioButton x:Name="NavHome" Tag="&#xE80F;" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" IsChecked="True" Checked="Nav_Checked" Click="Nav_Click"/>

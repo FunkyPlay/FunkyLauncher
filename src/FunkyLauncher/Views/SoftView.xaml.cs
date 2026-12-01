@@ -24,7 +24,8 @@ public partial class SoftView : UserControl
         WeeklyText.Text = Loc.T("soft.weekly");
         WeeklyLine.Visibility = Loc.Lang == "en" || AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Russian channel: RU only
         Items.Children.Clear();
-        foreach (var s in Catalog.Software.Where(x => (x.Langs.Count == 0 || x.Langs.Contains(Loc.Lang)) && !(AppConfig.NexusEdition && PlayService.IsOwnLink(x.Url)))) Items.Children.Add(Card(s));
+        // 01.12 Funky (7): the FunkyDiscount bot moved to Tools
+        foreach (var s in Catalog.Software.Where(x => x.Id != "funkydiscount" && x.Url != Services.Build.Wishlist.Bot).Where(x => (x.Langs.Count == 0 || x.Langs.Contains(Loc.Lang)) && !(AppConfig.NexusEdition && PlayService.IsOwnLink(x.Url)))) Items.Children.Add(Card(s));
     }
 
     private Border Card(SoftwareItem s)

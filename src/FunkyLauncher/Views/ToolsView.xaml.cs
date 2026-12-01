@@ -61,7 +61,10 @@ public partial class ToolsView : UserControl
         // the wishlist and voting in the side column. The Nexus version has no modlist-page tabs: its "Modlist" card stays here.
         if (AppConfig.NexusEdition)
             ToolCards.Children.Add(ToolCard("☰", BuildCardTitle, BuildCardText, "#5FF0D0", "build", null));
-        if (S.DesktopsBeta && !AppConfig.NexusEdition) // a test, turned on with --enable-desktops
+        // 01.12 Funky (7): the FunkyDiscount bot lives in Tools now, not in Software (a click opens the bot in Telegram)
+        if (!AppConfig.NexusEdition)
+            ToolCards.Children.Add(ToolCard("%", Loc.T("tools.discount"), Loc.T("tools.discount.text"), "#FF3FD2", "discount", null));
+        if (false && S.DesktopsBeta && !AppConfig.NexusEdition) // 01.12 Funky: hidden until it is redone
             ToolCards.Children.Add(ToolCard("▦", Loc.T("tools.desktops"), Loc.T("tools.desktops.text"), "#FFFFFF", "desktops",
                 S.DesktopsOn ? Loc.T("tools.on") : null));
         if (_tool == "pro" || _tool.StartsWith("pro:")) _tool = "backup"; // an old saved page
@@ -156,6 +159,7 @@ public partial class ToolsView : UserControl
         card.MouseLeftButtonUp += (_, _) =>
         {
             if (id == "player") { OpenPlayer(); return; } // the player is its own window
+            if (id == "discount") { PlayService.OpenUrl(Services.Build.Wishlist.Bot); return; } // the bot is in Telegram
             _tool = id; Refresh();
         };
         return card;

@@ -24,7 +24,7 @@ public static class Wishlist
     public static void Start()
     {
         if (AppConfig.NexusEdition) return;
-        BuildTools.Add("wish", "♡", () => Ui.T("Список желаемых", "Wishlist"),
+        BuildTools.Add("wish", "♡", () => Ui.T("Скидки на игры", "Game deals"),
             () => Ui.T("Игры, которые ты добавил сам: цена в долларах и скидка. Лаунчер ничего не покупает.", "Games you added yourself: the price in dollars and the discount. The launcher buys nothing."),
             () => { var r = new StackPanel(); Fill(r); return r; }, "community");
     }

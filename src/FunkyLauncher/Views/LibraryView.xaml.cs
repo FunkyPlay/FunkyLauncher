@@ -162,7 +162,13 @@ public partial class LibraryView : UserControl
         foreach (var (ru, en, ids) in groups)
         {
             if (ids.Count == 0) continue;
-            list.Children.Add(new TextBlock { Text = Loc.Lang == "en" ? en : ru, FontSize = 12.5, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Muted"), Margin = new Thickness(12, list.Children.Count == 0 ? 0 : 14, 0, 6) });
+            // 01.12 Funky (10 → A): the group title stands out — bigger, white, bold, more space above, a thin line under it
+            list.Children.Add(new Border
+            {
+                Margin = new Thickness(12, list.Children.Count == 0 ? 0 : 22, 12, 8), Padding = new Thickness(0, 0, 0, 8),
+                BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(0, 0, 0, 1),
+                Child = new TextBlock { Text = Loc.Lang == "en" ? en : ru, FontFamily = (FontFamily)FindResource("TitleFont"), FontSize = 17, FontWeight = FontWeights.Bold, Foreground = (Brush)FindResource("Text") },
+            });
             foreach (var id in ids)
             {
                 var t = tools.FirstOrDefault(x => x.Id == id);
@@ -205,7 +211,10 @@ public partial class LibraryView : UserControl
         foreach (var t in Services.Build.BuildTools.Group("menu").OrderBy(x => Array.IndexOf(order, x.Id) is var i && i < 0 ? 99 : i))
         {
             var tool = t;
-            var item = new MenuItem { Header = t.Icon + "  " + t.Title + "  —  " + MenuHint(t.Id) };
+            var head = new TextBlock(); // 01.12 Funky (9): readable — the name white, the hint grey
+            head.Inlines.Add(new System.Windows.Documents.Run(t.Icon + "   " + t.Title) { FontWeight = FontWeights.SemiBold });
+            head.Inlines.Add(new System.Windows.Documents.Run("   " + MenuHint(t.Id)) { Foreground = (Brush)FindResource("Muted"), FontSize = 13 });
+            var item = new MenuItem { Header = head };
             item.Click += (_, _) =>
             {
                 if (tool.Id == "shortcut") { MakeShortcut(); return; }
