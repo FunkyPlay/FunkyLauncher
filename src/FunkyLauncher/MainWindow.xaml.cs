@@ -258,6 +258,8 @@ public partial class MainWindow : Window
 
     private void AboutSide_Click(object sender, RoutedEventArgs e) => ShowAbout();
 
+    private void PlayersChat_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(Catalog.Social.PlayersChat);
+
     private void SupportSide_Click(object sender, RoutedEventArgs e) =>
         PlayService.OpenSupportChat("", Settings, Selected);
 
@@ -286,6 +288,8 @@ public partial class MainWindow : Window
     {
         SupportSideButton.Content = Loc.Lang == "en" ? "Support" : "Поддержка"; // Design r3
         SiteSideText.Text = Loc.Lang == "en" ? "Website" : "Сайт";
+        PlayersChatButton.Content = Loc.Lang == "en" ? "Players' chat" : "Чат игроков";
+        PlayersChatButton.Visibility = !AppConfig.NexusEdition && Catalog.Social.PlayersChat.StartsWith("https://t.me/") ? Visibility.Visible : Visibility.Collapsed;
         SiteSideButton.ToolTip = Loc.T("site.tip");
         SiteSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no link to our site
         AboutSideButton.Content = Loc.T("about.side");

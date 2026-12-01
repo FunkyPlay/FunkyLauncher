@@ -68,6 +68,8 @@
                     </Border>
                 </Grid>
                 <Border DockPanel.Dock="Bottom" Height="1" Background="{StaticResource Line}" Margin="0,10,0,12"/>
+                <!-- Funky 01.12: the players' chat (Telegram group by language) next to support; not in the Nexus version -->
+                <Button x:Name="PlayersChatButton" Tag="&#xE902;" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="PlayersChat_Click"/>
                 <Button x:Name="SupportSideButton" Tag="&#xE8BD;" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Click="SupportSide_Click"/>
                 <Button x:Name="AuthorsSideButton" Tag="&#xE716;" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="AuthorsSide_Click"/>
                 <Button x:Name="AboutSideButton" Tag="&#xE946;" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Click="AboutSide_Click"/>

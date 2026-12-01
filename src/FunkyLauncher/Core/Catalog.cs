@@ -233,6 +233,10 @@ public sealed class SocialLinks
     [JsonPropertyName("tiktok")] public string TikTok { get; set; } = "";
     /// <summary>The English YouTube channel (the Russian one stays AppConfig.YouTubeUrl).</summary>
     [JsonPropertyName("youtubeEn")] public string YouTubeEn { get; set; } = "";
+    /// <summary>Funky 01.12: the players' chat groups in Telegram (the bots' chat gives the links); empty = no button.</summary>
+    [JsonPropertyName("playersChatRu")] public string PlayersChatRu { get; set; } = "";
+    [JsonPropertyName("playersChatEn")] public string PlayersChatEn { get; set; } = "";
+    public string PlayersChat => Core.Loc.Lang == "en" ? PlayersChatEn : PlayersChatRu;
 }
 
 #if !NEXUS
