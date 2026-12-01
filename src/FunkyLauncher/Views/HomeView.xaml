@@ -6,6 +6,7 @@
             <Setter Property="FontFamily" Value="{StaticResource TitleFont}"/>
             <Setter Property="FontSize" Value="22"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource Text}"/>
             <Setter Property="Margin" Value="0,26,0,12"/>
         </Style>
     </UserControl.Resources>
@@ -36,7 +37,7 @@
                         </LinearGradientBrush>
                     </Border.Background>
                 </Border>
-                <StackPanel VerticalAlignment="Center" Margin="48,86,48,40" MaxWidth="820" HorizontalAlignment="Left">
+                <StackPanel VerticalAlignment="Center" Margin="48,72,48,36" MaxWidth="820" HorizontalAlignment="Left">
                     <TextBlock x:Name="BrandTag" Visibility="Collapsed"/>
                     <!-- the title in two lines, the second in the brand gradient -->
                     <!-- Design 01.12 (Funky, variant 1): the title is the logo — [F]UNKY + the LAUNCHER plate (home_header.png) -->
@@ -46,7 +47,7 @@
                     <TextBlock x:Name="StartText" FontSize="15" LineHeight="23" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,14,0,0" MaxWidth="620" HorizontalAlignment="Left"/>
                     <!-- 01.12 Funky (6 → A+B, Design r2_home): "Play <game>" when a modlist is installed, else "Choose a modlist"; "All games" next to it -->
                     <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
-                        <Button x:Name="LibraryButton" Style="{StaticResource MainButton}" Padding="30,8" Click="HeroPlay_Click">
+                        <Button x:Name="LibraryButton" Style="{StaticResource MainButton}" Height="64" Padding="30,6" Click="HeroPlay_Click">
                             <StackPanel>
                                 <TextBlock x:Name="HeroPlayText" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center"/>
                                 <TextBlock x:Name="HeroPlaySub" FontSize="12" Opacity="0.75" HorizontalAlignment="Center" Margin="0,1,0,0"/>
