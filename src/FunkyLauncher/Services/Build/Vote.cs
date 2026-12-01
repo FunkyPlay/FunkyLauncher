@@ -49,6 +49,7 @@ public static class Vote
         using var h = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
         h.DefaultRequestHeaders.UserAgent.ParseAdd("FunkyLauncher/" + AppConfig.Version);
         using var r = await h.PostAsync(Server + path, new StringContent(body.ToJsonString(), System.Text.Encoding.UTF8, "application/json"));
+        if ((int)r.StatusCode == 429) throw new InvalidOperationException(Ui.T("Слишком часто — подожди пару минут и попробуй снова.", "Too often — wait a couple of minutes and try again.")); // the bots' limit: 60 per 10 min
         JsonNode? o = null;
         try { o = JsonNode.Parse(await r.Content.ReadAsStringAsync()); } catch { }
         if (!r.IsSuccessStatusCode || o?["ok"]?.GetValue<bool>() != true) throw new InvalidOperationException(o?["error"]?.GetValue<string>() ?? $"HTTP {(int)r.StatusCode}");
