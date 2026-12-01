@@ -232,6 +232,13 @@
           "path": "archive/pc/ep1/ep1.addcont_keystone",
           "size": 16
         }
+      ],
+      "sites": [
+        {
+          "name": "PlayGround",
+          "url": "https://www.playground.ru/cyberpunk_2077/file/cyberpunk_2077_bolshaya_sborka_iz_400_modov_neon_nights_0_1_3-1891778",
+          "lang": "ru"
+        }
       ]
     },
     {
@@ -434,6 +441,13 @@
             "8adb27458d10b1f09c5cd5c564af995a9d5a2e45b664418445b8063d3c8f7fb9"
           ]
         }
+      ],
+      "sites": [
+        {
+          "name": "PlayGround",
+          "url": "https://www.playground.ru/fallout_4/file/fallout_4_sborka_modov_atomic_nights_v_stile_vanilla-1891780",
+          "lang": "ru"
+        }
       ]
     },
     {
@@ -605,6 +619,13 @@
           "path": "Data/ShatteredSpace.esm",
           "size": 501394621
         }
+      ],
+      "sites": [
+        {
+          "name": "PlayGround",
+          "url": "https://www.playground.ru/starfield/file/starfield_nova_nights_sborka_iz_380_modov-1891781",
+          "lang": "ru"
+        }
       ]
     },
     {
@@ -619,7 +640,11 @@
       "gameExe": "GTA5_Enhanced.exe",
       "gameVersion": "1.0.1158.16",
       "steamAppId": "3240220",
-      "gameFolderHints": ["C:\\Program Files\\Rockstar Games\\Grand Theft Auto V Enhanced", "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Grand Theft Auto V Enhanced", "C:\\Games\\Grand Theft Auto V Enhanced"],
+      "gameFolderHints": [
+        "C:\\Program Files\\Rockstar Games\\Grand Theft Auto V Enhanced",
+        "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Grand Theft Auto V Enhanced",
+        "C:\\Games\\Grand Theft Auto V Enhanced"
+      ],
       "defaultInstallDir": "C:\\Games\\FunkyPlay-GTA5",
       "game": "Grand Theft Auto V Enhanced",
       "tag": {

@@ -18,12 +18,32 @@ public sealed class AboutView : UserControl
     private readonly MainWindow _main;
     private bool _more, _terms;
 
-    /// <summary>Quest 2: the modlists' pages on PlayGround (the files there; never replaced — new versions next to them).</summary>
-    private static (string Name, string Url)[] Rates => Loc.Lang == "en" ? Array.Empty<(string, string)>() : new[]
+    /// <summary>Quest 2 (Funky 01.12, 27): the sites of each modlist from the catalog ("sites"), in the home order; until the
+    /// online catalog has them — the PlayGround pages (Russian only).</summary>
+    private static (string Name, string Url)[] Rates
     {
-        ("Starfield · Nova Nights", "https://www.playground.ru/starfield/file/starfield_nova_nights_sborka_iz_380_modov-1891781"),
-        ("Fallout 4 · Atomic Nights", "https://www.playground.ru/fallout_4/file/fallout_4_sborka_modov_atomic_nights_v_stile_vanilla-1891780"),
-        ("Cyberpunk 2077 · Neon Nights", "https://www.playground.ru/cyberpunk_2077/file/cyberpunk_2077_bolshaya_sborka_iz_400_modov_neon_nights_0_1_3-1891778"),
+        get
+        {
+            string[] order = { "starfield", "fallout4", "neon-nights", "gta5" };
+            var list = Catalog.Items.OrderBy(m => Array.IndexOf(order, m.Id) is var i && i < 0 ? 99 : i)
+                .SelectMany(m => m.Sites.Where(s => s.Url.StartsWith("https://") && (s.Lang.Length == 0 || s.Lang == Loc.Lang))
+                    .Select(s => (GameOf(m) + " · " + s.Name, s.Url))).ToArray();
+            return list.Length > 0 ? list : Fallback;
+        }
+    }
+
+    private static string GameOf(Modlist m)
+    {
+        var tag = m.Tag.ToString();
+        var game = tag.IndexOf(" · ", StringComparison.Ordinal) is var gi && gi > 0 ? tag[..gi] : m.Game;
+        return game.StartsWith("Grand Theft Auto V", StringComparison.Ordinal) ? "GTA V" : game;
+    }
+
+    private static (string Name, string Url)[] Fallback => Loc.Lang == "en" ? Array.Empty<(string, string)>() : new[]
+    {
+        ("Starfield · PlayGround", "https://www.playground.ru/starfield/file/starfield_nova_nights_sborka_iz_380_modov-1891781"),
+        ("Fallout 4 · PlayGround", "https://www.playground.ru/fallout_4/file/fallout_4_sborka_modov_atomic_nights_v_stile_vanilla-1891780"),
+        ("Cyberpunk 2077 · PlayGround", "https://www.playground.ru/cyberpunk_2077/file/cyberpunk_2077_bolshaya_sborka_iz_400_modov_neon_nights_0_1_3-1891778"),
     };
 
     /// <summary>Quest 3: the bot in its "for the video" mode — empty until the bots' chat switches the intake on (then the button shows).</summary>
@@ -85,6 +105,15 @@ public sealed class AboutView : UserControl
             row.Children.Add(new TextBlock { Text = k, FontSize = 13, Foreground = Res("Muted"), Width = 110 });
             row.Children.Add(new TextBlock { Text = v, FontSize = 13.5, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Right });
             sheet.Children.Add(new Border { BorderBrush = Res("Line"), BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(0, 11, 0, 11), Child = row });
+            if (k == T("Локации", "Locations")) // Funky 01.12 (28): what comes next, and a way to have a say
+            {
+                var soon = new StackPanel { Margin = new Thickness(110, -4, 0, 10), HorizontalAlignment = HorizontalAlignment.Right };
+                soon.Children.Add(new TextBlock { Text = T("Скоро: The Witcher 3", "Coming: The Witcher 3"), FontSize = 13, Foreground = Res("Text2"), HorizontalAlignment = HorizontalAlignment.Right });
+                var vote = Link(T("Голосуй, какую игру делаем следующей →", "Vote for the next game →"), () => _main.ShowToolPage("vote"));
+                vote.Margin = new Thickness(0, 4, 0, 0); vote.HorizontalAlignment = HorizontalAlignment.Right;
+                soon.Children.Add(vote);
+                sheet.Children.Add(soon);
+            }
         }
         var left = Card(sheet, special: true);
         left.VerticalAlignment = VerticalAlignment.Stretch; // Design 01.12: both top cards the same height
@@ -136,7 +165,7 @@ public sealed class AboutView : UserControl
             if (extra is FrameworkElement fe) { fe.VerticalAlignment = VerticalAlignment.Bottom; dock.Children.Add(fe); }
             return Card(dock, special, new Thickness(0, 0, 16, 16));
         }
-        qs.Children.Add(Quest(1, T("Подпишись", "Follow"), T("С каждой подпиской проекту легче расти. А ты не пропустишь обновления.", "Every follower helps the project grow. And you won't miss updates."), BrandIcons.Follow()));
+        qs.Children.Add(Quest(1, T("Подпишись", "Follow"), T("Лаунчер делает один человек. Каждая подписка — знак, что это кому-то нужно, и повод делать дальше.", "The launcher is made by one person. Every follow shows it matters — and keeps it going."), BrandIcons.Follow()));
         Button? page = null;
         if (Rates.Length > 0)
         {

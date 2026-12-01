@@ -98,6 +98,9 @@ public sealed class Modlist
     [JsonPropertyName("myGamesFolder")] public string MyGamesFolder { get; set; } = "";
     /// <summary>A Russian voice-over we may only link to (its authors did not allow installing it): shown as a button for the Russian version.</summary>
     [JsonPropertyName("voiceLink")] public string VoiceLink { get; set; } = "";
+    /// <summary>Funky 01.12 (27): the sites where this modlist lies (PlayGround, VGTimes, ModDB, later Nexus) — "Rate the modlist
+    /// where you got it" in About lists them; a new site needs no new launcher. lang: "ru" / "en" / "" (both).</summary>
+    [JsonPropertyName("sites")] public List<ModlistSite> Sites { get; set; } = new();
     /// <summary>MO2 executables for a fresh instance; binary is relative to the game folder. The first one is PLAY.</summary>
     [JsonPropertyName("mo2Executables")] public List<Mo2Exe> Mo2Executables { get; set; } = new();
     /// <summary>Folders the game may be in when no store reports it (relative to drive roots, e.g. "Games\\Starfield").</summary>
@@ -215,6 +218,13 @@ public sealed class CatalogFile
     [JsonPropertyName("social")] public SocialLinks? Social { get; set; }
     [JsonPropertyName("mo2")] public Mo2Source? Mo2 { get; set; }
     [JsonPropertyName("supportApi")] public string? SupportApi { get; set; }
+}
+
+public sealed class ModlistSite
+{
+    [JsonPropertyName("name")] public string Name { get; set; } = "";
+    [JsonPropertyName("url")] public string Url { get; set; } = "";
+    [JsonPropertyName("lang")] public string Lang { get; set; } = "";
 }
 
 public sealed class SocialLinks
