@@ -341,7 +341,7 @@ public static class Loc
         ["home.r2.modders"] = ("Мододелам — спасибо", "Thanks to the modders"),
         ["home.r2.modders.text"] = ("Моды делают их авторы: без них не было бы ни одной сборки. Чужие моды мы не перезаливаем — лаунчер скачивает их со страниц авторов.", "Mods are made by their authors: without them there'd be no modlist. We never re-upload anyone's mods — the launcher downloads them from the authors' pages."),
         ["home.r2.modders.button"] = ("Авторы модов", "Mod authors"),
-        ["home.r2.modders.link"] = ("Это твой мод? Напиши нам ›", "Is it your mod? Write to us ›"),
+        ["home.r2.modders.link"] = ("Получи отметку ›", "Get verified ›"),
         ["home.r2.touch"] = ("Мы на связи", "Stay in touch"),
         ["home.r2.touch.text"] = ("FunkyPlay делает один человек. Лучшая помощь — отзыв, подписка и твой клип.", "FunkyPlay is made by one person. The best help is a review, a follow and your clip."),
         ["home.r2.disclaimer"] = ("Неофициальные фанатские сборки, не одобрены и не поддерживаются правообладателями игр. Названия игр — товарные знаки их владельцев. Моды принадлежат их авторам.", "Unofficial fan-made modlists, not endorsed or supported by the game rights holders. Game names are trademarks of their owners. Mods belong to their authors."),

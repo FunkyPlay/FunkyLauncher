@@ -102,7 +102,9 @@ public sealed class AuthorsView : UserControl
         head.Inlines.Add(new System.Windows.Documents.Run(shownAuthors.Count.ToString()) { Foreground = Res("BrandGradient") });
         head.Inlines.Add(new System.Windows.Documents.Run(" " + AuthorsWord(shownAuthors.Count)));
         root.Children.Add(head);
-        root.Children.Add(new TextBlock { Text = T("Авторы модов из наших сборок. Сборки стоят на их работе — спасибо им.", "Mod authors from our modlists. The modlists stand on their work — thank you."), FontSize = 14, Foreground = Res("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 18) });
+        root.Children.Add(new TextBlock { Text = T("Авторы модов из наших сборок. Сборки стоят на их работе — спасибо им.", "Mod authors from our modlists. The modlists stand on their work — thank you."), FontSize = 14, Foreground = Res("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 4) });
+        // Legal 01.12 (third edition): the support address on this page; removals stay with privacy@ (the line under the list)
+        root.Children.Add(new TextBlock { Text = T("Вопрос об авторах или своём моде: support@funkylauncher.com", "A question about the authors or your mod: support@funkylauncher.com"), FontSize = 13, Foreground = Res("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 18) });
 
         // the search (В), the game segment and "I'm a mod author" (Г) in one row
         var bar = new DockPanel { Margin = new Thickness(0, 0, 0, 18) };
