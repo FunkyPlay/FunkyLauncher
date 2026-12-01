@@ -10,8 +10,8 @@ namespace FunkyLauncher.Services.Build;
 /// <summary>
 /// №34 (free since 28.11, Funky; Legal 27.11) voting: what Funky makes next. Free and tied to nothing (no donations, no
 /// extra votes), only our ready answers, advisory ("Funky takes the votes into account and decides himself").
-/// The launcher part only: the server address is a setting (Settings.VoteServer) and stays empty — off — until the bots
-/// team builds the server part (after 1.12). Nothing is sent until the player presses a button.
+/// The server address is a setting (Settings.VoteServer; the bots team's server since 01.12, empty = off).
+/// Nothing is sent until the player presses a button.
 /// Not in the Nexus version.
 /// </summary>
 public static class Vote
