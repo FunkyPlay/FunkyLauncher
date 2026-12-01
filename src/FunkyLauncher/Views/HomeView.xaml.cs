@@ -99,7 +99,7 @@ public partial class HomeView : UserControl
         StartTitle2.Text = Loc.T("home.v5.line2");
         HeroCaption.Text = Loc.T("home.v5.caption");
         RenderTiles();
-        StartText.Text = Loc.T("start.text");
+        StartText.Text = Loc.T(AppConfig.NexusEdition ? "start.text" : "home.r2.lead"); // Funky 01.12 (Legal: can); the old Nexus Mods paragraph is off the home
         PremiumText.Text = Loc.T("start.premium");
         FreeText.Text = Loc.T("start.free");
         LibraryButton.Content = Loc.T("start.library");
