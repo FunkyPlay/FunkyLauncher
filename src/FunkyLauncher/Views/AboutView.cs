@@ -39,12 +39,18 @@ public sealed class AboutView : UserControl
         return game.StartsWith("Grand Theft Auto V", StringComparison.Ordinal) ? "GTA V" : game;
     }
 
-    private static (string Name, string Url)[] Fallback => Loc.Lang == "en" ? Array.Empty<(string, string)>() : new[]
+    private static (string Name, string Url)[] Fallback => new (string Lang, string Name, string Url)[]
     {
-        ("Starfield · PlayGround", "https://www.playground.ru/starfield/file/starfield_nova_nights_sborka_iz_380_modov-1891781"),
-        ("Fallout 4 · PlayGround", "https://www.playground.ru/fallout_4/file/fallout_4_sborka_modov_atomic_nights_v_stile_vanilla-1891780"),
-        ("Cyberpunk 2077 · PlayGround", "https://www.playground.ru/cyberpunk_2077/file/cyberpunk_2077_bolshaya_sborka_iz_400_modov_neon_nights_0_1_3-1891778"),
-    };
+        ("ru", "Starfield · PlayGround", "https://www.playground.ru/starfield/file/starfield_nova_nights_sborka_iz_380_modov-1891781"),
+        ("ru", "Starfield · VGTimes", "https://vgtimes.ru/games/starfield/files/100738-nova-nights-sborka-modov-dlja-starfield.html"),
+        ("", "Starfield · ModDB", "https://www.moddb.com/mods/nova-nights"),
+        ("ru", "Fallout 4 · PlayGround", "https://www.playground.ru/fallout_4/file/fallout_4_sborka_modov_atomic_nights_v_stile_vanilla-1891780"),
+        ("ru", "Fallout 4 · VGTimes", "https://vgtimes.ru/games/fallout-4/files/100739-atomic-nights-sborka-modov-vanilla-dlja.html"),
+        ("", "Fallout 4 · ModDB", "https://www.moddb.com/mods/atomic-nights"),
+        ("ru", "Cyberpunk 2077 · PlayGround", "https://www.playground.ru/cyberpunk_2077/file/cyberpunk_2077_bolshaya_sborka_iz_400_modov_neon_nights_0_1_3-1891778"),
+        ("ru", "Cyberpunk 2077 · VGTimes", "https://vgtimes.ru/games/cyberpunk-2077/files/100664-neon-nights-sborka-modov-dlja-cyberpunk.html"),
+        ("", "Cyberpunk 2077 · ModDB", "https://www.moddb.com/mods/neon-nights"),
+    }.Where(x => x.Lang.Length == 0 || x.Lang == Loc.Lang).Select(x => (x.Name, x.Url)).ToArray();
 
     /// <summary>Quest 3: the bot in its "for the video" mode — empty until the bots' chat switches the intake on (then the button shows).</summary>
     public const string ClipUrl = "https://t.me/FunkyLauncherBot?start=clip"; // the bots 01.12: the intake is on (Funky "да, включай")

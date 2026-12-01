@@ -238,6 +238,16 @@
           "name": "PlayGround",
           "url": "https://www.playground.ru/cyberpunk_2077/file/cyberpunk_2077_bolshaya_sborka_iz_400_modov_neon_nights_0_1_3-1891778",
           "lang": "ru"
+        },
+        {
+          "name": "VGTimes",
+          "url": "https://vgtimes.ru/games/cyberpunk-2077/files/100664-neon-nights-sborka-modov-dlja-cyberpunk.html",
+          "lang": "ru"
+        },
+        {
+          "name": "ModDB",
+          "url": "https://www.moddb.com/mods/neon-nights",
+          "lang": ""
         }
       ]
     },
@@ -447,6 +457,16 @@
           "name": "PlayGround",
           "url": "https://www.playground.ru/fallout_4/file/fallout_4_sborka_modov_atomic_nights_v_stile_vanilla-1891780",
           "lang": "ru"
+        },
+        {
+          "name": "VGTimes",
+          "url": "https://vgtimes.ru/games/fallout-4/files/100739-atomic-nights-sborka-modov-vanilla-dlja.html",
+          "lang": "ru"
+        },
+        {
+          "name": "ModDB",
+          "url": "https://www.moddb.com/mods/atomic-nights",
+          "lang": ""
         }
       ]
     },
@@ -625,6 +645,16 @@
           "name": "PlayGround",
           "url": "https://www.playground.ru/starfield/file/starfield_nova_nights_sborka_iz_380_modov-1891781",
           "lang": "ru"
+        },
+        {
+          "name": "VGTimes",
+          "url": "https://vgtimes.ru/games/starfield/files/100738-nova-nights-sborka-modov-dlja-starfield.html",
+          "lang": "ru"
+        },
+        {
+          "name": "ModDB",
+          "url": "https://www.moddb.com/mods/nova-nights",
+          "lang": ""
         }
       ]
     },
