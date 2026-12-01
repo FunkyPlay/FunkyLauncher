@@ -371,7 +371,7 @@ public static class Catalog
         if (string.IsNullOrWhiteSpace(AppConfig.CatalogUrl)) return false;
         try
         {
-            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+            using var http = new HttpClient(DevLocal.Handler()) { Timeout = TimeSpan.FromSeconds(10) }; // DevLocal: tests from a local folder
             http.DefaultRequestHeaders.UserAgent.ParseAdd("FunkyLauncher");
             var json = await http.GetStringAsync(AppConfig.CatalogUrl, token);
             using var ms = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(json));
