@@ -126,8 +126,11 @@
             <Border x:Name="ModdersCard" Style="{StaticResource SpecialCardBorder}" Padding="24,22">
                 <StackPanel>
                     <TextBlock x:Name="ModdersTitle" FontFamily="{StaticResource TitleFont}" FontSize="21" FontWeight="SemiBold" Margin="0,0,0,8"/>
-                    <TextBlock x:Name="ModdersText" FontSize="13.5" LineHeight="20" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                    <TextBlock x:Name="ModdersText" FontSize="13.5" LineHeight="20" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <!-- Funky 01.12 (30): a like or a thank-you costs nothing and matters a lot to the author -->
+                    <TextBlock x:Name="ModdersLike" FontSize="13.5" LineHeight="20" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,0,0,14"/>
                     <WrapPanel>
+                        <Button x:Name="FindModButton" Style="{StaticResource PrimaryButton}" Height="42" FontSize="14" Padding="20,0" Margin="0,0,10,8" Click="FindMod_Click"/>
                         <Button x:Name="ModdersButton" Style="{StaticResource SecondaryButton}" Height="42" Padding="20,0" Margin="0,0,14,0" Click="Authors_Click"/>
                         <Button x:Name="ModdersLink" Style="{StaticResource LinkButton}" VerticalAlignment="Center" Click="Authors_Click"/>
                     </WrapPanel>

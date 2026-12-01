@@ -410,6 +410,7 @@ public partial class HomeView : UserControl
     private void AllTools_Click(object sender, RoutedEventArgs e) => _main.ShowTools();
     private void About_Click(object sender, RoutedEventArgs e) => _main.ShowAbout();
     private void Authors_Click(object sender, RoutedEventArgs e) => _main.ShowAuthors();
+    private void FindMod_Click(object sender, RoutedEventArgs e) => _main.ShowAuthors(focusSearch: true);
 
     private static string GameName(Modlist m)
     {
@@ -498,6 +499,8 @@ public partial class HomeView : UserControl
         ModdersTitle.Text = Loc.T("home.r2.modders");
         ModdersText.Text = Loc.T("home.r2.modders.text");
         ModdersButton.Content = Loc.T("home.r2.modders.button");
+        ModdersLike.Text = Loc.T("home.r2.modders.like");
+        FindModButton.Content = Loc.T("home.r2.modders.find");
         ModdersLink.Content = Loc.T("home.r2.modders.link");
 
         TouchCard.Visibility = nx ? Visibility.Collapsed : Visibility.Visible;

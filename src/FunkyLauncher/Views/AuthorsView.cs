@@ -23,6 +23,10 @@ public sealed class AuthorsView : UserControl
     private readonly MainWindow _main;
     private string _game = "";
     private string _query = "";
+    private TextBox? _search;
+
+    /// <summary>"Find a mod" on the home page (Funky 01.12, 30): the cursor in the search box.</summary>
+    public void FocusSearch() => Dispatcher.BeginInvoke(() => { _search?.Focus(); System.Windows.Input.Keyboard.Focus(_search); }, System.Windows.Threading.DispatcherPriority.Input);
     private JsonArray? _authors;
     private string? _listError;
     private readonly StackPanel _list = new();
@@ -127,6 +131,7 @@ public sealed class AuthorsView : UserControl
         var search = new TextBox { Height = 44, FontSize = 14, VerticalContentAlignment = VerticalAlignment.Center, Text = _query, Padding = new Thickness(14, 0, 14, 0) };
         var hint = new TextBlock { Text = T("Найти автора или мод", "Find an author or a mod"), Foreground = Res("Muted"), FontSize = 14, Margin = new Thickness(18, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false, Visibility = _query.Length == 0 ? Visibility.Visible : Visibility.Collapsed };
         search.TextChanged += (_, _) => { _query = search.Text.Trim(); hint.Visibility = search.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed; FillList(); };
+        _search = search;
         searchHost.Children.Add(search);
         searchHost.Children.Add(hint);
         bar.Children.Add(searchHost);

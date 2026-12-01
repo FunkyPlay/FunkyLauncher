@@ -220,12 +220,13 @@ public partial class MainWindow : Window
     private Views.AuthorsView? _authors;
 
     /// <summary>Stage 4: the "Mod authors" page (not one of the menu pages).</summary>
-    public void ShowAuthors()
+    public void ShowAuthors(bool focusSearch = false)
     {
         _authors ??= new Views.AuthorsView(this);
         foreach (var n in new[] { NavHome, NavLibrary, NavSoft, NavTools, NavSettings }) n.IsChecked = false;
         _authors.Refresh();
         Page.Content = _authors;
+        if (focusSearch) _authors.FocusSearch();
     }
 
     private void AuthorsSide_Click(object sender, RoutedEventArgs e) => ShowAuthors();
