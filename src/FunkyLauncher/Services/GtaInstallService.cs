@@ -64,6 +64,7 @@ public static class GtaInstallService
         [JsonPropertyName("jsonSet")] public Dictionary<string, Dictionary<string, JsonElement>> JsonSet { get; set; } = new();
         // iniSet only into a file this install creates: an update or a repair keeps what the player chose (Legal 27.11, Bare Minimum)
         [JsonPropertyName("iniOnce")] public bool IniOnce { get; set; }
+        [JsonPropertyName("iniIf")] public Dictionary<string, Dictionary<string, Dictionary<string, string>>> IniIf { get; set; } = new();
         [JsonPropertyName("settingsNote")] public LocText SettingsNote { get; set; } = new();
         [JsonPropertyName("userArchive")] public UserArchive? UserArchive { get; set; }
         [JsonPropertyName("mapAfterPick")] public List<List<string>> MapAfterPick { get; set; } = new();
@@ -345,7 +346,7 @@ public static class GtaInstallService
                 }
                 var map = x.UserArchive != null ? x.MapAfterPick : x.Install.Map;
                 var keep = x.IniOnce
-                    ? x.IniSet.Keys.Where(rel => FindModFile(x, plan, game, rel) != null).ToHashSet(StringComparer.OrdinalIgnoreCase)
+                    ? x.IniSet.Keys.Concat(x.IniIf.Keys).Where(rel => FindModFile(x, plan, game, rel) != null).ToHashSet(StringComparer.OrdinalIgnoreCase)
                     : null;
                 foreach (var pair in map)
                 {
@@ -470,6 +471,28 @@ public static class GtaInstallService
             File.Delete(file);                                        // written anew: never into a hard-linked original
             File.WriteAllLines(file, lines);
         }
+        // iniIf "F11>F6": a key clash moved only while the value is still the author's one - the player's own choice stays
+        // (Legal 01.12, STEAVN Blinkers vs Bare Minimum); applied to a kept file too, so players who have the mod get it
+        foreach (var (rel, sections) in x.IniIf)
+        {
+            var file = FindModFile(x, plan, game, rel);
+            if (file == null) { AppLog.Write($"gta ini: {rel} not found"); continue; }
+            var lines = File.ReadAllLines(file).ToList();
+            var changed = false;
+            foreach (var (section, keys) in sections)
+                foreach (var (key, rule) in keys)
+                {
+                    var gt = rule.IndexOf('>');
+                    if (gt < 0) continue;
+                    if (!string.Equals(GetIni(lines, section, key), rule[..gt].Trim(), StringComparison.OrdinalIgnoreCase)) continue;
+                    SetIni(lines, section, key, rule[(gt + 1)..].Trim());
+                    changed = true;
+                }
+            if (!changed) continue;
+            log.Edit(file);
+            File.Delete(file);
+            File.WriteAllLines(file, lines);
+        }
         foreach (var (rel, values) in x.JsonSet)
         {
             var file = FindModFile(x, plan, game, rel);
@@ -505,6 +528,24 @@ public static class GtaInstallService
     }
 
     /// <summary>Only the value after "=" changes; a comment after ";" stays. Section "" = keys before any [section].</summary>
+    /// <summary>The value of a key (without a ";" comment), or null when the key is not there.</summary>
+    internal static string? GetIni(List<string> lines, string section, string key)
+    {
+        var inSection = section.Length == 0;
+        foreach (var line in lines)
+        {
+            var t = line.Trim();
+            if (t.StartsWith('[') && t.EndsWith(']')) { inSection = string.Equals(t[1..^1].Trim(), section, StringComparison.OrdinalIgnoreCase); continue; }
+            if (!inSection) continue;
+            var eq = line.IndexOf('=');
+            if (eq < 0 || !string.Equals(line[..eq].Trim(), key, StringComparison.OrdinalIgnoreCase)) continue;
+            var rest = line[(eq + 1)..];
+            var semi = rest.IndexOf(';');
+            return (semi >= 0 ? rest[..semi] : rest).Trim();
+        }
+        return null;
+    }
+
     internal static void SetIni(List<string> lines, string section, string key, string value)
     {
         var inSection = section.Length == 0;

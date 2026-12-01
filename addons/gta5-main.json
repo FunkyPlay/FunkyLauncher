@@ -4,7 +4,7 @@
  "addonId": "gta5-main",
  "listVersion": "0.1.0",
  "forMainVersion": "0.1.0",
- "generated": "2026-11-27",
+ "generated": "2026-12-01",
  "game": "GTA V Enhanced",
  "gameVersion": "1.0.1158.16",
  "tokens": {
@@ -503,6 +503,18 @@
       "{gameRoot}/scripts/STEAVNBlinkers.ini"
      ]
     ]
+   },
+   "iniIf": {
+    "scripts/STEAVNBlinkers.ini": {
+     "Keyboard": {
+      "SensitivityToggleKey": "F11>F6"
+     }
+    }
+   },
+   "iniOnce": true,
+   "settingsNote": {
+    "ru": "чувствительность поворотников STEAVN Blinkers — F6 вместо F11 (вернуть — SensitivityToggleKey в STEAVNBlinkers.ini).",
+    "en": "STEAVN Blinkers sensitivity toggle is F6 instead of F11 (change SensitivityToggleKey in STEAVNBlinkers.ini)."
    },
    "order": 12,
    "modFolder": "STEAVN Blinkers"
