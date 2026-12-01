@@ -298,7 +298,8 @@ public partial class MainWindow : Window
         // Nexus version (Legal 27.11, Nexus rule on programs that go online): no Software page (winget), no built-in browser
         NavSoft.Visibility = BrowserButton.Visibility = SupportSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
         var ok = WabbajackService.IsNexusLoggedIn;
-        NexusStatus.Text = "● " + Loc.T(ok ? "check.nexus.ok" : "check.nexus.no");
+        NexusStatus.Text = "● Nexus"; // 01.12 (23): short in the thin bottom line, the full words in the tooltip
+        NexusCard.ToolTip = Loc.T(ok ? "check.nexus.ok" : "check.nexus.no") + " · " + Loc.T(ok ? "nexus.logout" : "nexus.login");
         NexusStatus.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, ok ? "Cyan" : "Pink"); // 0.1.22: follows a theme switched later
         NexusAction.Text = Loc.T(ok ? "nexus.logout" : "nexus.login");
     }

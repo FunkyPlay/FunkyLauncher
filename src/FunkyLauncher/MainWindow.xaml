@@ -40,44 +40,35 @@
                 <RadioButton x:Name="NavTools" Tag="&#xE90F;" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Click="Nav_Click"/>
                 <RadioButton x:Name="NavSettings" Tag="&#xE713;" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Click="Nav_Click"/>
 
-                <Border x:Name="LangSwitch" DockPanel.Dock="Bottom" Style="{StaticResource SegmentHost}" Margin="0,10,0,0">
-                    <UniformGrid Columns="2">
-                        <RadioButton x:Name="LangRu" Content="RU" Style="{StaticResource LangButton}" GroupName="lang" Checked="Lang_Checked"/>
-                        <RadioButton x:Name="LangEn" Content="EN" Style="{StaticResource LangButton}" GroupName="lang" Checked="Lang_Checked"/>
-                    </UniformGrid>
-                </Border>
-                <!-- 01.12 Funky (16): the site at the bottom, between the Nexus login and the languages, with our F and a pink edge -->
-                <Button x:Name="SiteSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="44" FontSize="13.5" FontWeight="SemiBold" Margin="0,10,0,0" Padding="14,0" BorderBrush="#99FF3FD2" HorizontalContentAlignment="Stretch" Click="SiteSide_Click">
-                    <!-- Design r2: the pink→cyan fill 22 % / 14 %, a pink edge, our F and ↗ -->
-                    <Button.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                            <GradientStop Color="#38FF3FD2" Offset="0"/>
-                            <GradientStop Color="#247AE8FF" Offset="1"/>
-                        </LinearGradientBrush>
-                    </Button.Background>
-                    <DockPanel>
-                        <TextBlock Text="↗" DockPanel.Dock="Right" Foreground="{DynamicResource Cyan}" VerticalAlignment="Center"/>
-                        <Image Source="/Assets/icon.png" Width="22" Height="22" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="SiteSideText" Text="funkylauncher.com" Margin="10,0,0,0" VerticalAlignment="Center"/>
-                    </DockPanel>
-                </Button>
-                <Border x:Name="NexusCard" DockPanel.Dock="Bottom" Style="{StaticResource CardBorder}" CornerRadius="16" Background="#0DFFFFFF" Padding="14,12" Cursor="Hand" MouseLeftButtonUp="Nexus_Click">
-                    <StackPanel>
-                        <TextBlock Text="Nexus Mods" FontSize="12" Foreground="{StaticResource Muted}"/>
-                        <TextBlock x:Name="NexusStatus" FontSize="13" FontWeight="SemiBold" Margin="0,4,0,0"/>
-                        <TextBlock x:Name="NexusAction" FontSize="11.5" Foreground="{StaticResource Muted}" TextDecorations="Underline" Margin="0,4,0,0"/>
-                    </StackPanel>
-                </Border>
-                <!-- always in sight: the support chat inside the launcher -->
-                <Button x:Name="SupportSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="42" FontSize="13" Padding="6,0,6,0" Margin="0,10,0,0" Click="SupportSide_Click"/>
-                <!-- 28.11 (Funky via Design): "Mod authors" (variant B) comes here in stage 4 — below About, above support; not in the Nexus version -->
-                <Button x:Name="AuthorsSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Margin="0,0,0,8" Visibility="Collapsed" Click="AuthorsSide_Click"/>
-                <!-- style v5 (Design 01.12): the wishlist and voting as quiet rows above About. Not in the Nexus version -->
-                <!-- 27.11 (Funky): "About" — the site page about the project; 28.11 layout: right above support. Not in the Nexus version -->
-                <Button x:Name="AboutSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Click="AboutSide_Click"/>
-                <!-- Funky 24.11: our site always in sight -->
-                <Button x:Name="VoteSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="VoteSide_Click"/>
-                <Button x:Name="WishSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="WishSide_Click"/>
+                <!-- Funky 01.12 (23): the bottom of the side column in one style — one list with icons, then one thin line:
+                     the Nexus status · our site · RU/EN -->
+                <Grid x:Name="SideFooter" DockPanel.Dock="Bottom" Margin="6,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="NexusCard" Background="Transparent" Cursor="Hand" VerticalAlignment="Center" MouseLeftButtonUp="Nexus_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="NexusStatus" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="NexusAction" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+                    <Button x:Name="SiteSideButton" Grid.Column="1" Style="{StaticResource SecondaryButton}" Width="34" Height="34" Padding="0" Margin="0,0,8,0" Click="SiteSide_Click">
+                        <Image Source="/Assets/icon.png" Width="20" Height="20" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Button>
+                    <Border x:Name="LangSwitch" Grid.Column="2" Style="{StaticResource SegmentHost}" Width="104">
+                        <UniformGrid Columns="2">
+                            <RadioButton x:Name="LangRu" Content="RU" Style="{StaticResource LangButton}" GroupName="lang" Height="28" FontSize="12" Checked="Lang_Checked"/>
+                            <RadioButton x:Name="LangEn" Content="EN" Style="{StaticResource LangButton}" GroupName="lang" Height="28" FontSize="12" Checked="Lang_Checked"/>
+                        </UniformGrid>
+                    </Border>
+                </Grid>
+                <Button x:Name="SupportSideButton" Tag="&#xE8BD;" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Click="SupportSide_Click"/>
+                <Button x:Name="AuthorsSideButton" Tag="&#xE716;" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="AuthorsSide_Click"/>
+                <Button x:Name="AboutSideButton" Tag="&#xE946;" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Click="AboutSide_Click"/>
+                <Button x:Name="VoteSideButton" Tag="&#xE8E1;" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="VoteSide_Click"/>
+                <Button x:Name="WishSideButton" Tag="&#xE8EC;" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="WishSide_Click"/>
             </DockPanel>
         </Border>
 
