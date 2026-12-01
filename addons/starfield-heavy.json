@@ -3,7 +3,7 @@
  "modlistId": "starfield",
  "addonId": "starfield-heavy",
  "listVersion": "0.1.1",
- "forMainVersion": "0.1.1",
+ "forMainVersion": "0.1.2",
  "generated": "2026-11-21",
  "default": true,
  "mods": [
