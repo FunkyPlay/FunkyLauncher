@@ -157,7 +157,8 @@ public partial class SetupView : UserControl
         {
             if (ru != null) CompositionPanel.Children.Add(Separator());
             var on = AddonService.Prefs(s, adult).On;
-            var wanted = installed ? on : s.AdultWanted.Contains(Ml.Id);
+            // an update keeps 18+ if it is on now (installed with Prefs.On) — the tick shows that (the Fallout 4 chat, 01.12)
+            var wanted = installed ? on : Updating ? on || s.AdultWanted.Contains(Ml.Id) : s.AdultWanted.Contains(Ml.Id);
             var row = Row(Loc.T("comp.adult"), Loc.T(installed && on ? "comp.adult.hint.on" : "comp.adult.hint"), out var right);
             var box = new CheckBox { IsChecked = wanted, VerticalAlignment = VerticalAlignment.Center, IsEnabled = !_busy };
             box.Click += (_, _) => AdultClicked(adult, box.IsChecked == true);
@@ -337,8 +338,9 @@ public partial class SetupView : UserControl
         var s = _main.Settings;
         if (!(Installed && !Updating))
         {
-            // before the install: remember the wish; age confirmation and levels come right after the install
-            if (want) s.AdultWanted.Add(Ml.Id); else s.AdultWanted.Remove(Ml.Id);
+            // before the install: remember the wish; age confirmation and levels come right after the install.
+            // During an update an untick also switches the current 18+ off, so the update does not put it back.
+            if (want) s.AdultWanted.Add(Ml.Id); else { s.AdultWanted.Remove(Ml.Id); if (Updating) AddonService.Prefs(s, adult).On = false; }
             s.Save();
             RenderComposition();
             return;
