@@ -36,20 +36,25 @@ public partial class LibraryView : UserControl
     {
         PageTitle.Text = Loc.T("lib.title");
         Subtitle.Text = Loc.T(AppConfig.NexusEdition ? "lib.subtitle.nexus" : "lib.subtitle");
-        BackLink.Content = "‹  " + Loc.T("lib.title");
+        BackLink.Content = "‹ " + Loc.T("lib.title");
+        AboutTitle.Text = Loc.Lang == "en" ? "About the modlist" : "О сборке";
         PageTitle.Visibility = Subtitle.Visibility = GridScroll.Visibility = _grid ? Visibility.Visible : Visibility.Collapsed;
-        BackLink.Visibility = PageArea.Visibility = _grid ? Visibility.Collapsed : Visibility.Visible;
+        PageArea.Visibility = _grid ? Visibility.Collapsed : Visibility.Visible;
         GridCards.Children.Clear();
         if (_grid) foreach (var m in Catalog.Items) GridCards.Children.Add(BigCard(m));
         RefreshSelected();
     }
+
+    /// <summary>The modlist's picture; GTA V has none in the catalog — our own night-city frame (Design 01.12, Funky).</summary>
+    private static string? BannerOf(Modlist m) =>
+        string.IsNullOrEmpty(m.Banner) && m.Installer == "gta" ? "res:/Assets/banner-gta.jpg" : m.Banner;
 
     /// <summary>A big modlist card (style v5): the game picture, status plate, game title, modlist name, a line, PLAY / Install and Open.</summary>
     private Border BigCard(Modlist m)
     {
         var s = _main.Settings;
         var installed = m.IsReleased && s.IsInstalled(m);
-        var img = Images.Load(m.Banner);
+        var img = Images.Load(BannerOf(m));
         var (chip, chipFg) = !m.IsReleased ? (Loc.T("lib.soon"), "Text2")
             : installed ? (Loc.T("lib.installed") + (s.InstalledVersion(m) is { Length: > 0 } v ? " · " + v : ""), "Cyan") : (Loc.F("lib.available", m.SizeGb), "Pink");
         if (m.Beta && m.IsReleased) chip += " · " + Loc.T("lib.beta");
@@ -76,7 +81,7 @@ public partial class LibraryView : UserControl
         grid.Children.Add(info);
         var card = new Border
         {
-            Height = 360, Margin = new Thickness(0, 0, 18, 18), CornerRadius = new CornerRadius(30), ClipToBounds = true, BorderThickness = new Thickness(1),
+            Height = 390, Margin = new Thickness(0, 0, 18, 18), CornerRadius = new CornerRadius(30), ClipToBounds = true, BorderThickness = new Thickness(1),
             BorderBrush = m.Id == _main.Selected.Id ? new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0x3F, 0xD2)) : (Brush)FindResource("Line"),
             Background = img != null ? new ImageBrush(img) { Stretch = Stretch.UniformToFill } : new LinearGradientBrush(Color.FromRgb(0x24, 0x18, 0x2C), Color.FromRgb(0x12, 0x12, 0x1A), 60),
             Opacity = m.IsReleased ? 1 : 0.8, Cursor = Cursors.Hand, Child = grid,
@@ -120,9 +125,76 @@ public partial class LibraryView : UserControl
             now.Click += async (_, _) => await Services.Build.SaveKeys.BackupNowAsync();
             top = now;
         }
+        // style v5 (Design 01.12, Funky "да, берём"): Mods — a list in three groups on the left, the picked part on the right
+        var listLayout = _tab == "build";
+        LibToolCard.Background = listLayout ? Brushes.Transparent : (Brush)FindResource("Card");
+        LibToolCard.BorderThickness = new Thickness(listLayout ? 0 : 1);
+        LibToolCard.Padding = listLayout ? new Thickness(0) : new Thickness(24, 20, 24, 20);
+        if (listLayout) { LibToolHost.Content = ModsLayout(m); return; }
         var content = ToolsView.ToolTabs(this, _tab, _tabTool, id => { _tabTool = id; RefreshSelected(); }, top);
         if (_tab == "saves" && content is Panel p) p.Children.Add(Services.Build.PlayTime.WeekBlock()); // 28.11: the "Play time" block under Saves
         LibToolHost.Content = content;
+    }
+
+    // the Mods tab's groups (Design 01.12): "mods-window" opens the modlist's mods window
+    private static readonly (string Ru, string En, string[] Ids)[] ModsGroups =
+    {
+        ("Моды", "Mods", new[] { "mods-window", "profiles", "ownmods", "changes" }),
+        ("Место и перенос", "Space and moving", new[] { "space", "disk", "move", "move-pc" }),
+        ("Игра", "Game", new[] { "gamewatch", "beforeupdate", "graphics", "gamesettings" }),
+    };
+
+    /// <summary>Style v5: the Mods tab — the list of the modlist tools in three groups (left), the picked one in a card (right).</summary>
+    private FrameworkElement ModsLayout(Modlist m)
+    {
+        var tools = Services.Build.BuildTools.Group("build");
+        var known = ModsGroups.SelectMany(g => g.Ids).ToHashSet();
+        var groups = ModsGroups.Select(g => (g.Ru, g.En, Ids: g.Ids.Where(id => id == "mods-window" || tools.Any(t => t.Id == id)).ToList())).ToList();
+        var rest = tools.Where(t => !known.Contains(t.Id)).Select(t => t.Id).ToList(); // a tool added later lands in the last group
+        if (rest.Count > 0) groups[^1].Ids.AddRange(rest);
+        var current = tools.FirstOrDefault(t => t.Id == _tabTool) ?? tools.FirstOrDefault(t => t.Id == "profiles") ?? tools.FirstOrDefault();
+
+        var grid = new Grid();
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(290) });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(18) });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        var list = new StackPanel();
+        foreach (var (ru, en, ids) in groups)
+        {
+            if (ids.Count == 0) continue;
+            list.Children.Add(new TextBlock { Text = Loc.Lang == "en" ? en : ru, FontSize = 12.5, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Muted"), Margin = new Thickness(12, list.Children.Count == 0 ? 0 : 14, 0, 6) });
+            foreach (var id in ids)
+            {
+                var t = tools.FirstOrDefault(x => x.Id == id);
+                var title = id == "mods-window" ? (Loc.Lang == "en" ? "Modlist mods" : "Моды сборки") : t?.Title ?? id;
+                var on = t != null && t == current;
+                var row = new Border { CornerRadius = new CornerRadius(12), Padding = new Thickness(12, 9, 12, 9), Cursor = Cursors.Hand, Background = on ? (Brush)FindResource("VeilActive") : Brushes.Transparent,
+                    Child = new TextBlock { Text = title + (id == "mods-window" ? "  ↗" : ""), FontSize = 14.5, FontWeight = on ? FontWeights.SemiBold : FontWeights.Normal, Foreground = (Brush)FindResource(on ? "Text" : "Text2") } };
+                row.MouseEnter += (_, _) => { if (!on) row.Background = (Brush)FindResource("VeilSoft"); };
+                row.MouseLeave += (_, _) => { if (!on) row.Background = Brushes.Transparent; };
+                var tid = id;
+                row.MouseLeftButtonUp += (_, _) =>
+                {
+                    if (tid == "mods-window") { if (Views.ModsWindow.Show(_main, _main.Settings, m)) RefreshSelected(); return; }
+                    _tabTool = tid; RefreshSelected();
+                };
+                list.Children.Add(row);
+            }
+        }
+        grid.Children.Add(new Border { Style = (Style)FindResource("CardBorder"), Padding = new Thickness(14, 18, 14, 18), VerticalAlignment = VerticalAlignment.Top, Child = list });
+        var box = new StackPanel();
+        if (current != null)
+        {
+            box.Children.Add(new TextBlock { Text = current.Title, FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 22 });
+            box.Children.Add(new TextBlock { Text = current.Text, FontSize = 13.5, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 14) });
+            FrameworkElement el;
+            try { el = current.Create(); } catch (Exception ex) { el = new TextBlock { Text = ex.Message, TextWrapping = TextWrapping.Wrap }; }
+            box.Children.Add(el);
+        }
+        var right = new Border { Style = (Style)FindResource("CardBorder"), Padding = new Thickness(24, 20, 24, 20), VerticalAlignment = VerticalAlignment.Top, Child = box };
+        Grid.SetColumn(right, 2);
+        grid.Children.Add(right);
+        return grid;
     }
 
     /// <summary>28.11 layout: the "···" menu next to PLAY — the free tools of the "menu" group.</summary>
@@ -200,7 +272,8 @@ public partial class LibraryView : UserControl
         BuildLibraryHost.Children.Clear(); // 27.11: own profiles under PLAY, free
         if (installed && m.Installer != "gta") { BuildLibraryHost.Children.Add(Services.Build.Profiles.LibraryRow()); BuildLibraryHost.Children.Add(Services.Build.Changes.LibraryLine()); }
         RefreshChips(installed, m);
-        var img = Images.Load(m.Banner);
+        RefreshGameSwitch(m);
+        var img = Images.Load(BannerOf(m));
         Banner.Background = img != null
             ? new ImageBrush(img) { Stretch = Stretch.UniformToFill, AlignmentY = AlignmentY.Center }
             : new LinearGradientBrush(Color.FromRgb(0x24, 0x18, 0x2C), Color.FromRgb(0x12, 0x12, 0x1A), 60);
@@ -391,6 +464,23 @@ public partial class LibraryView : UserControl
         var t = m.Tag.ToString();
         var i = t.IndexOf(" · ", StringComparison.Ordinal);
         return i > 0 ? title + " · " + t[(i + 3)..] : title;
+    }
+
+    /// <summary>Style v5: the game switch on the page header — a plate per modlist, the open one highlighted.</summary>
+    private void RefreshGameSwitch(Modlist current)
+    {
+        GameSwitch.Children.Clear();
+        foreach (var m in Catalog.Items)
+        {
+            var on = m.Id == current.Id;
+            var name = GameName(m);
+            if (name.StartsWith("Grand Theft Auto V", StringComparison.OrdinalIgnoreCase)) name = "GTA V";
+            var b = new Button { Content = name, Height = 34, Padding = new Thickness(14, 0, 14, 0), Margin = new Thickness(8, 0, 0, 0), FontSize = 13,
+                Style = (Style)FindResource(on ? "SegmentActive" : "SegmentButton"), Background = on ? (Brush)FindResource("VeilActive") : new SolidColorBrush(Color.FromArgb(0x99, 0x0A, 0x0A, 0x10)) };
+            var ml = m;
+            b.Click += (_, _) => _main.Select(ml);
+            GameSwitch.Children.Add(b);
+        }
     }
 
     /// <summary>Style v5 plates under the title: played, version, last start (an installed MO2 modlist).</summary>

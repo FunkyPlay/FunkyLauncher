@@ -17,105 +17,114 @@
         <ScrollViewer x:Name="GridScroll" Grid.Row="1" Grid.RowSpan="2" VerticalScrollBarVisibility="Auto">
             <UniformGrid x:Name="GridCards" Columns="2" Margin="0,0,-18,0"/>
         </ScrollViewer>
-        <Button x:Name="BackLink" Grid.Row="0" Style="{StaticResource LinkButton}" HorizontalAlignment="Left" Margin="0,0,0,12" Visibility="Collapsed" Click="Back_Click"/>
-
-        <!-- The modlist's page. 28.11 layout (Design, Funky): tabs Overview / Mods / Saves / Gallery for an installed modlist -->
-        <DockPanel x:Name="PageArea" Grid.Row="1" Grid.RowSpan="2">
-        <Border x:Name="LibTabsHost" DockPanel.Dock="Top" Style="{StaticResource SegmentHost}" HorizontalAlignment="Left" Margin="0,0,0,14" Visibility="Collapsed">
-            <StackPanel x:Name="LibTabs" Orientation="Horizontal"/>
-        </Border>
-        <ScrollViewer x:Name="LibToolScroll" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
-            <Border Style="{StaticResource CardBorder}" Padding="22,18">
-                <ContentControl x:Name="LibToolHost"/>
-            </Border>
-        </ScrollViewer>
-        <Grid x:Name="OverviewGrid">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="2*"/>
-                <ColumnDefinition Width="22"/>
-                <ColumnDefinition Width="*" MinWidth="270" MaxWidth="360"/>
-            </Grid.ColumnDefinitions>
-
-            <Border x:Name="Banner" Grid.Column="0" CornerRadius="30" ClipToBounds="True" Background="{DynamicResource Card}">
+        <!-- The modlist's page (style v5, Design 01.12, Funky "да, берём"): a picture header with the game title, the modlist name,
+             plates, PLAY and "···", the game switch on the right; under it the tabs Overview / Mods / Saves / Gallery -->
+        <ScrollViewer x:Name="PageArea" Grid.Row="0" Grid.RowSpan="3" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+        <StackPanel>
+            <Border x:Name="Banner" CornerRadius="30" ClipToBounds="True" Height="280" Background="{DynamicResource Card}">
                 <Grid>
-                    <!-- full description, opened with "More ▾" -->
-                    <Border x:Name="DetailsPanel" Panel.ZIndex="2" CornerRadius="30" Background="#F2060609" Visibility="Collapsed" Padding="30,24">
-                        <DockPanel>
-                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
-                                <TextBlock x:Name="LessLink" DockPanel.Dock="Right" FontSize="13" Foreground="{DynamicResource Cyan}" Cursor="Hand" MouseLeftButtonUp="Details_Toggle"/>
-                                <TextBlock x:Name="DetailsTitle" FontFamily="{StaticResource TitleFont}" FontWeight="SemiBold" FontSize="24"/>
-                            </DockPanel>
-                            <TextBlock x:Name="DetailsSite" DockPanel.Dock="Bottom" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource Cyan}" Cursor="Hand" Margin="0,12,0,0" HorizontalAlignment="Left" MouseLeftButtonUp="DetailsSite_Click"/>
-                            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                                <TextBlock x:Name="DetailsText" FontSize="13.5" LineHeight="21" Foreground="{StaticResource Text2}" TextWrapping="Wrap"/>
-                            </ScrollViewer>
-                        </DockPanel>
-                    </Border>
                     <Border CornerRadius="30">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                <GradientStop Color="#F2060609" Offset="0"/>
-                                <GradientStop Color="#B0060609" Offset="0.45"/>
-                                <GradientStop Color="#10060609" Offset="0.85"/>
+                                <GradientStop Color="#EE060609" Offset="0"/>
+                                <GradientStop Color="#A0060609" Offset="0.45"/>
+                                <GradientStop Color="#10060609" Offset="0.9"/>
                             </LinearGradientBrush>
                         </Border.Background>
                     </Border>
-                    <StackPanel VerticalAlignment="Bottom" Margin="36,0,36,30">
-                        <TextBlock x:Name="TagText" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Cyan}"/>
+                    <Border CornerRadius="30">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#00060609" Offset="0.5"/>
+                                <GradientStop Color="#CC060609" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <!-- the game switch: plates top right -->
+                    <StackPanel x:Name="GameSwitch" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,20,22,0"/>
+                    <StackPanel VerticalAlignment="Top" Margin="48,18,48,0">
+                        <Button x:Name="BackLink" Style="{StaticResource LinkButton}" Foreground="{StaticResource Text2}" FontSize="13" HorizontalAlignment="Left" Click="Back_Click"/>
+                        <TextBlock x:Name="TagText" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Cyan}" Margin="0,10,0,0"/>
                         <!-- the title shrinks in a small window instead of wrapping -->
-                        <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,6,0,6">
-                            <TextBlock x:Name="TitleText" FontFamily="{StaticResource TitleFont}" FontWeight="Bold" FontSize="64" TextWrapping="NoWrap"/>
+                        <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,2,0,8">
+                            <TextBlock x:Name="TitleText" FontFamily="{StaticResource TitleFont}" FontWeight="Bold" FontSize="60" TextWrapping="NoWrap"/>
                         </Viewbox>
                         <!-- v5 plates: played, version, last start -->
-                        <WrapPanel x:Name="Chips" Margin="0,2,0,10"/>
-                        <TextBlock x:Name="Description" FontSize="14" Foreground="{StaticResource Text2}" TextWrapping="Wrap" MaxWidth="560" HorizontalAlignment="Left"/>
-                        <TextBlock x:Name="MoreLink" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Cyan}" Cursor="Hand" Margin="0,6,0,0" HorizontalAlignment="Left" MouseLeftButtonUp="Details_Toggle"/>
-                        <TextBlock x:Name="Sub" FontSize="13" Foreground="{StaticResource Muted}" Margin="0,6,0,0"/>
-                        <WrapPanel Orientation="Horizontal" Margin="0,16,0,0">
-                            <Button x:Name="MainButton" Style="{StaticResource MainButton}" Margin="0,0,12,8" Click="MainButton_Click"/>
-                            <!-- 28.11 layout: "···" next to PLAY — shortcut, after the game (stage 3: game mode+, hung game) -->
-                            <Button x:Name="MoreButton" Style="{StaticResource SecondaryButton}" Width="52" Height="52" Padding="0" Margin="0,0,12,8" FontSize="20" Content="···" Visibility="Collapsed" Click="MoreButton_Click"/>
-                            <Button x:Name="FolderButton" Style="{StaticResource SecondaryButton}" Height="52" Margin="0,0,12,8" Click="FolderButton_Click"/>
-                            <Button x:Name="Mo2Button" Style="{StaticResource SecondaryButton}" Height="52" Margin="0,0,12,8" Click="Mo2Button_Click"/>
-                            <Button x:Name="FlawButton" Style="{StaticResource SecondaryButton}" Height="52" Margin="0,0,0,8" Visibility="Collapsed" Click="FlawButton_Click"/>
-                        </WrapPanel>
-                        <TextBlock x:Name="FlawLine" FontSize="13" Foreground="{StaticResource Muted}" Margin="0,2,0,0" TextWrapping="Wrap" MaxWidth="640" HorizontalAlignment="Left" Visibility="Collapsed"/>
-                        <TextBlock x:Name="PlayMessage" FontSize="13" Foreground="{StaticResource Muted}" Margin="0,10,0,0" TextWrapping="Wrap"/>
-                        <StackPanel x:Name="BuildLibraryHost" Margin="0,8,0,0"/>
+                        <WrapPanel x:Name="Chips" Margin="0,0,0,14"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="MainButton" Style="{StaticResource MainButton}" Height="50" Margin="0,0,14,0" Click="MainButton_Click"/>
+                            <!-- 28.11 layout: "···" next to PLAY — shortcut, game mode+, after the game, game hung -->
+                            <Button x:Name="MoreButton" Style="{StaticResource SecondaryButton}" Background="#24FFFFFF" Width="50" Height="50" Padding="0" FontSize="20" Content="···" Visibility="Collapsed" Click="MoreButton_Click"/>
+                        </StackPanel>
                     </StackPanel>
                 </Grid>
             </Border>
 
-            <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="18,16">
-                <DockPanel>
-                    <Button x:Name="SetupButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="42" Click="Setup_Click"/>
-                    <Button x:Name="DeleteOldButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="38" Margin="0,0,0,8" Click="DeleteOld_Click"/>
-                    <Button x:Name="ShaderCacheButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="38" Margin="0,0,0,8" Visibility="Collapsed" Click="ShaderCache_Click"/>
-                    <Button x:Name="CleanGameButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="38" Margin="0,0,0,8" Click="CleanGame_Click"/>
-                    <Button x:Name="RollbackButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="38" Margin="0,0,0,8" Click="Rollback_Click"/>
-                    <!-- a gap and a soft fade above the buttons, so a long list never ends in a half-cut line. 0.1.22: a transparent
-                         background makes the fade measure the whole box (it faded the last lines of a short list), no focus frame -->
-                    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,0,12" Background="Transparent" FocusVisualStyle="{x:Null}">
-                        <ScrollViewer.OpacityMask>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                <GradientStop Color="Black" Offset="0"/>
-                                <GradientStop Color="Black" Offset="0.93"/>
-                                <GradientStop Color="Transparent" Offset="1"/>
-                            </LinearGradientBrush>
-                        </ScrollViewer.OpacityMask>
-                        <StackPanel Margin="0,0,0,18">
-                            <StackPanel x:Name="ReqPanel">
-                                <TextBlock x:Name="ReqTitle" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
-                                <TextBlock x:Name="ReqText" FontSize="12.5" LineHeight="18" Foreground="{StaticResource Text2}" TextWrapping="Wrap"/>
-                                <Border Height="1" Background="{StaticResource Line}" Margin="0,14,0,14"/>
-                            </StackPanel>
-                            <TextBlock x:Name="StatusTitle" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
-                            <StackPanel x:Name="StatusList"/>
-                        </StackPanel>
-                    </ScrollViewer>
-                </DockPanel>
+            <Border x:Name="LibTabsHost" Style="{StaticResource SegmentHost}" HorizontalAlignment="Left" Margin="0,18,0,18" Visibility="Collapsed">
+                <StackPanel x:Name="LibTabs" Orientation="Horizontal"/>
             </Border>
-        </Grid>
-        </DockPanel>
+            <ContentControl x:Name="LibToolScroll" Visibility="Collapsed">
+                <Border x:Name="LibToolCard" Style="{StaticResource CardBorder}" Padding="24,20">
+                    <ContentControl x:Name="LibToolHost"/>
+                </Border>
+            </ContentControl>
+
+            <Grid x:Name="OverviewGrid" Margin="0,18,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*"/>
+                    <ColumnDefinition Width="18"/>
+                    <ColumnDefinition Width="2*" MinWidth="300"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- About the modlist: the line, more, where it is, the buttons, own profiles, what changed -->
+                <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="24,20" VerticalAlignment="Top">
+                    <StackPanel>
+                        <TextBlock x:Name="AboutTitle" FontFamily="{StaticResource TitleFont}" FontWeight="SemiBold" FontSize="22" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="Description" FontSize="14.5" LineHeight="22" Foreground="{StaticResource Text2}" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="MoreLink" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Cyan}" Cursor="Hand" Margin="0,8,0,0" HorizontalAlignment="Left" MouseLeftButtonUp="Details_Toggle"/>
+                        <!-- the full description, opened with "More ▾" -->
+                        <Border x:Name="DetailsPanel" CornerRadius="18" Background="#0DFFFFFF" Visibility="Collapsed" Padding="20,16" Margin="0,12,0,0">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,10">
+                                    <TextBlock x:Name="LessLink" DockPanel.Dock="Right" FontSize="13" Foreground="{DynamicResource Cyan}" Cursor="Hand" MouseLeftButtonUp="Details_Toggle"/>
+                                    <TextBlock x:Name="DetailsTitle" FontFamily="{StaticResource TitleFont}" FontWeight="SemiBold" FontSize="18"/>
+                                </DockPanel>
+                                <TextBlock x:Name="DetailsText" FontSize="13.5" LineHeight="21" Foreground="{StaticResource Text2}" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="DetailsSite" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource Cyan}" Cursor="Hand" Margin="0,12,0,0" HorizontalAlignment="Left" MouseLeftButtonUp="DetailsSite_Click"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Height="1" Background="{StaticResource Line}" Margin="0,16,0,14"/>
+                        <TextBlock x:Name="Sub" FontSize="13" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="PlayMessage" FontSize="13" Foreground="{DynamicResource Cyan}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                        <WrapPanel Margin="0,14,0,0">
+                            <Button x:Name="FolderButton" Style="{StaticResource SecondaryButton}" Height="44" Margin="0,0,10,10" Click="FolderButton_Click"/>
+                            <Button x:Name="Mo2Button" Style="{StaticResource SecondaryButton}" Height="44" Margin="0,0,10,10" Click="Mo2Button_Click"/>
+                            <Button x:Name="FlawButton" Style="{StaticResource SecondaryButton}" Height="44" Margin="0,0,10,10" Visibility="Collapsed" Click="FlawButton_Click"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="FlawLine" FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Visibility="Collapsed"/>
+                        <StackPanel x:Name="BuildLibraryHost" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Requirements, ready-to-play checks, maintenance -->
+                <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="24,20" VerticalAlignment="Top">
+                    <StackPanel>
+                        <StackPanel x:Name="ReqPanel">
+                            <TextBlock x:Name="ReqTitle" FontFamily="{StaticResource TitleFont}" FontWeight="SemiBold" FontSize="22" Margin="0,0,0,10"/>
+                            <TextBlock x:Name="ReqText" FontSize="13" LineHeight="20" Foreground="{StaticResource Text2}" TextWrapping="Wrap"/>
+                            <Border Height="1" Background="{StaticResource Line}" Margin="0,16,0,14"/>
+                        </StackPanel>
+                        <TextBlock x:Name="StatusTitle" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <StackPanel x:Name="StatusList" Margin="0,0,0,14"/>
+                        <Button x:Name="SetupButton" Style="{StaticResource SecondaryButton}" Height="44" Margin="0,0,0,8" Click="Setup_Click"/>
+                        <Button x:Name="RollbackButton" Style="{StaticResource SecondaryButton}" Height="42" Margin="0,0,0,8" Click="Rollback_Click"/>
+                        <Button x:Name="CleanGameButton" Style="{StaticResource SecondaryButton}" Height="42" Margin="0,0,0,8" Click="CleanGame_Click"/>
+                        <Button x:Name="ShaderCacheButton" Style="{StaticResource SecondaryButton}" Height="42" Margin="0,0,0,8" Visibility="Collapsed" Click="ShaderCache_Click"/>
+                        <Button x:Name="DeleteOldButton" Style="{StaticResource SecondaryButton}" Height="42" Click="DeleteOld_Click"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+        </ScrollViewer>
     </Grid>
 </UserControl>
