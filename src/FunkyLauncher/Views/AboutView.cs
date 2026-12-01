@@ -114,55 +114,65 @@ public sealed class AboutView : UserControl
         what.Children.Add(Link(_more ? T("Свернуть ▴", "Show less ▴") : T("Читать дальше ▾", "Read more ▾"), () => { _more = !_more; Refresh(); }));
         right.Children.Add(Card(what));
 
-        // Level 3 · Side quests (Funky 01.12, round 2: "все да") — no money needed; "Feedback" is gone
-        Border Quest(int n, string title, string text, UIElement? extra = null)
-        {
-            var q = new StackPanel();
-            q.Children.Add(Kicker(T("Квест ", "Quest ") + n));
-            q.Children.Add(new TextBlock { Text = title, FontSize = 16, FontWeight = FontWeights.Bold });
-            q.Children.Add(new TextBlock { Text = text, FontSize = 13.5, LineHeight = 20, Foreground = Res("Text2"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 12) });
-            if (extra != null) q.Children.Add(extra);
-            return Card(q);
-        }
-        // Quest 1: follow — the round marks of our channels by language, then "Site · GitHub ⭐"
-        var follow = new StackPanel();
-        follow.Children.Add(BrandIcons.FollowRow());
-        follow.Children.Add(BrandIcons.SiteAndGitHub());
-        right.Children.Add(Quest(1, T("Подпишись", "Follow"), T("С каждой подпиской проекту легче расти. А ты не пропустишь обновления.", "Every follower helps the project grow. And you won't miss updates."), follow));
-        // Quest 2: rate the modlist where you downloaded it (PlayGround now; Nexus — when the collections are out)
-        var rate = new WrapPanel();
-        foreach (var (name, url) in Rates)
-        {
-            var b = new Button { Content = name + " ↗", Style = St("SecondaryButton"), Height = 38, FontSize = 13, Padding = new Thickness(16, 0, 16, 0), Margin = new Thickness(0, 0, 8, 8) };
-            var u = url;
-            b.Click += (_, _) => PlayService.OpenUrl(u);
-            rate.Children.Add(b);
-        }
-        right.Children.Add(Quest(2, T("Оцени сборку там, где скачал", "Rate the modlist where you got it"),
-            T("Оценка и пара слов на странице сборки помогают другим игрокам найти её, а мне — понять, что улучшить.", "A rating and a few words on the modlist's page help other players find it, and help me see what to improve."), rate));
-        // Quest 3: share a moment — "Send a clip" opens the bot in its "for the video" mode (only when the bot takes clips)
-        var clip = new StackPanel();
-        var clipRow = new WrapPanel();
-        if (ClipUrl.Length > 0)
-        {
-            var send = new Button { Content = T("Отправить клип", "Send a clip"), Style = St("PrimaryButton"), Height = 40, FontSize = 14, Padding = new Thickness(20, 0, 20, 0), Margin = new Thickness(0, 0, 14, 0) };
-            send.Click += (_, _) => PlayService.OpenUrl(ClipUrl);
-            clipRow.Children.Add(send);
-        }
-        var terms = Link(_terms ? T("Условия ▴", "Terms ▴") : T("Условия ▾", "Terms ▾"), () => { _terms = !_terms; Refresh(); });
-        terms.Margin = new Thickness(0); terms.VerticalAlignment = VerticalAlignment.Center;
-        clipRow.Children.Add(terms);
-        clip.Children.Add(clipRow);
-        if (_terms) // the conditions, word for word (Legal 27.11)
-            clip.Children.Add(Para(T("Отправляя клип или снимок с этой пометкой, ты подтверждаешь, что это записано тобой лично и тебе есть 18 лет, и бесплатно разрешаешь FunkyPlay показывать это в своих роликах и постах (можно обрезать и монтировать, даже если ролик приносит доход), с твоим ником, если он указан. Без личных данных, чужих ников и голосов, переписок, чужой музыки и 18+. Хочешь отозвать — напиши боту «убери мой клип»: перестанем использовать и уберём из опубликованного, где это возможно.",
-                "By sending a clip or screenshot with this mark you confirm that you recorded it yourself and are 18 or older, and you allow FunkyPlay, free of charge, to show it in its videos and posts (trimming and editing included, even if a video earns money), with your nickname if you gave one. No personal data, other people's names or voices, chats, third-party music or adult content. Changed your mind? Send the bot \"remove my clip\": we will stop using it and take it down from published material where possible."), 10));
-        right.Children.Add(Quest(3, T("Поделись моментом", "Share a moment"),
-            T("Есть красивый кадр или смешной случай из игры? Пришли клип или снимок в бота с пометкой «в ролик» и напиши, каким ником тебя назвать. Он может попасть в наше видео на YouTube.",
-              "Got a beautiful shot or a funny moment from the game? Send a clip or a screenshot to the bot, mark it \"for the video\" and tell us what nickname to credit. It may end up in our YouTube video."), clip));
-
         Grid.SetColumn(right, 2);
         grid.Children.Add(right);
         root.Children.Add(grid);
+
+        // Side quests (Funky 01.12, round 2; Design r3): three cards in a row, no "Feedback"
+        root.Children.Add(new TextBlock { Text = T("Побочные квесты: как помочь проекту", "Side quests: how to help the project"), FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.Bold, FontSize = 26, Margin = new Thickness(0, 14, 0, 2) });
+        root.Children.Add(new TextBlock { Text = T("Платить за это не нужно.", "None of these cost money."), FontSize = 13.5, Foreground = Res("Muted"), Margin = new Thickness(0, 0, 0, 14) });
+        var qs = new System.Windows.Controls.Primitives.UniformGrid { Columns = ClipUrl.Length > 0 ? 3 : 2, Margin = new Thickness(0, 0, -16, 0) };
+        Border Quest(int n, string title, string text, UIElement? extra, bool special = false)
+        {
+            var dock = new DockPanel();
+            var head = new StackPanel();
+            head.Children.Add(Kicker(T("Квест ", "Quest ") + n));
+            head.Children.Add(new TextBlock { Text = title, FontSize = 17, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap });
+            head.Children.Add(new TextBlock { Text = text, FontSize = 13.5, LineHeight = 20, Foreground = Res("Text2"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 14) });
+            DockPanel.SetDock(head, Dock.Top);
+            dock.Children.Add(head);
+            if (extra is FrameworkElement fe) { fe.VerticalAlignment = VerticalAlignment.Bottom; dock.Children.Add(fe); }
+            return Card(dock, special, new Thickness(0, 0, 16, 16));
+        }
+        qs.Children.Add(Quest(1, T("Подпишись", "Follow"), T("С каждой подпиской проекту легче расти. А ты не пропустишь обновления.", "Every follower helps the project grow. And you won't miss updates."), BrandIcons.Follow()));
+        Button? page = null;
+        if (Rates.Length > 0)
+        {
+            page = new Button { Content = T("Страница сборки ↗", "Modlist page ↗"), Style = St("SecondaryButton"), Height = 40, FontSize = 13.5, Padding = new Thickness(18, 0, 18, 0), HorizontalAlignment = HorizontalAlignment.Left };
+            var menu = new ContextMenu { PlacementTarget = page, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+            foreach (var (name, url) in Rates)
+            {
+                var u = url;
+                var mi = new MenuItem { Header = name };
+                mi.Click += (_, _) => PlayService.OpenUrl(u);
+                menu.Items.Add(mi);
+            }
+            page.Click += (_, _) => menu.IsOpen = true;
+        }
+        qs.Children.Add(Quest(2, T("Оцени сборку там, где скачал", "Rate the modlist where you got it"),
+            T("Оценка и пара слов на странице сборки помогают другим игрокам её найти.", "A rating and a few words on the modlist's page help other players find it."), page));
+        if (ClipUrl.Length > 0) // only while the bot takes clips (the bots' switch)
+        {
+            var clip = new StackPanel();
+            var send = new Button { Content = T("Отправить клип", "Send a clip"), Style = St("PrimaryButton"), Height = 42, FontSize = 14, Padding = new Thickness(22, 0, 22, 0), HorizontalAlignment = HorizontalAlignment.Left };
+            send.Click += (_, _) => PlayService.OpenUrl(ClipUrl);
+            clip.Children.Add(send);
+            var small = new TextBlock { FontSize = 11.5, Foreground = Res("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 0) };
+            small.Inlines.Add(new System.Windows.Documents.Run(T("Только своя запись, и тебе есть 18 лет. Отправляя, ты принимаешь ", "Your own recording only, and you are 18 or older. By sending it you accept the ")));
+            var terms = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(T("«Условия»", "Terms"))) { Foreground = Res("Cyan"), TextDecorations = null };
+            terms.Click += (_, _) => { _terms = !_terms; Refresh(); };
+            small.Inlines.Add(terms);
+            small.Inlines.Add(new System.Windows.Documents.Run("."));
+            clip.Children.Add(small);
+            qs.Children.Add(Quest(3, T("Поделись моментом", "Share a moment"), T("Красивый кадр или смешной случай из игры? Пришли клип или снимок — он может попасть в наше видео.", "A beautiful shot or a funny moment from the game? Send a clip or a screenshot — it may end up in our video."), clip, special: true));
+        }
+        root.Children.Add(qs);
+        if (_terms && ClipUrl.Length > 0) // the conditions, word for word (Legal 27.11)
+            root.Children.Add(Card(new StackPanel { Children = {
+                Kicker(T("Квест 3 · Условия", "Quest 3 · Terms")),
+                Para(T("Пришли клип или снимок в бота с пометкой «в ролик» и напиши, каким ником тебя назвать. Отправляя клип или снимок с этой пометкой, ты подтверждаешь, что это записано тобой лично и тебе есть 18 лет, и бесплатно разрешаешь FunkyPlay показывать это в своих роликах и постах (можно обрезать и монтировать, даже если ролик приносит доход), с твоим ником, если он указан. Без личных данных, чужих ников и голосов, переписок, чужой музыки и 18+. Хочешь отозвать — напиши боту «убери мой клип»: перестанем использовать и уберём из опубликованного, где это возможно.",
+                    "Send a clip or a screenshot to the bot, mark it \"for the video\" and tell us what nickname to credit. By sending a clip or screenshot with this mark you confirm that you recorded it yourself and are 18 or older, and you allow FunkyPlay, free of charge, to show it in its videos and posts (trimming and editing included, even if a video earns money), with your nickname if you gave one. No personal data, other people's names or voices, chats, third-party music or adult content. Changed your mind? Send the bot \"remove my clip\": we will stop using it and take it down from published material where possible."), 0),
+            } }));
 
         root.Children.Add(new TextBlock { Text = T("Спасибо, что пробуешь, пишешь и ждёшь обновления. Увидимся в игре!", "Thanks for trying, writing and waiting for updates. See you in the game!"), FontSize = 14, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 8, 0, 10) });
         root.Children.Add(new TextBlock { Text = T("Funky Launcher — независимая неофициальная программа, сборки — фанатские. Они не одобрены и не поддерживаются CD PROJEKT RED, Bethesda Game Studios, Bethesda Softworks, ZeniMax Media, Rockstar Games, Take-Two Interactive, Nexus Mods и Wabbajack. Названия игр и товарные знаки принадлежат их владельцам. Моды принадлежат их авторам.",

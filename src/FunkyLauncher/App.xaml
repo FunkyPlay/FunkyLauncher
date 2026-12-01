@@ -251,9 +251,8 @@
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="b" Background="Transparent" CornerRadius="12" Padding="14,0">
                             <DockPanel VerticalAlignment="Center">
-                                <TextBlock DockPanel.Dock="Right" Text="›" FontSize="16" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
-                                <!-- Funky 01.12 (23): one list with icons -->
-                                <TextBlock DockPanel.Dock="Left" Text="{TemplateBinding Tag}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Width="30" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+                                <!-- Funky 01.12 (23), Design r3: one list like the top menu — an 18 px icon and the text, no arrow -->
+                                <TextBlock DockPanel.Dock="Left" Text="{TemplateBinding Tag}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="18" Width="32" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
                                 <ContentPresenter VerticalAlignment="Center"/>
                             </DockPanel>
                         </Border>

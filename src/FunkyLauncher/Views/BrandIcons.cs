@@ -54,34 +54,46 @@ public static class BrandIcons
         }
     }
 
-    /// <summary>The round icons (44 px, dark fill, Line edge) with the platform name as a tooltip.</summary>
-    public static WrapPanel FollowRow()
+    /// <summary>Design r3 (Funky 01.12, 19+26): round 44 px buttons (white 8 % fill, white 12 % edge) with the 21 px mark,
+    /// no captions (the name on hover); under a thin line "Site · GitHub ⭐ give it a star" (+ "About ›" outside the About page).</summary>
+    public static StackPanel Follow(Action? about = null)
     {
+        var box = new StackPanel();
         var row = new WrapPanel();
         foreach (var (id, name, url) in Channels())
         {
-            if (Icon(id, 22) is not { } ic) continue;
-            var b = new Button { Width = 44, Height = 44, Padding = new Thickness(0), Margin = new Thickness(0, 0, 10, 8), ToolTip = name, Content = ic,
-                Style = Application.Current.TryFindResource("SecondaryButton") as Style };
+            if (Icon(id, 21) is not { } ic) continue;
+            var b = new Border { Width = 44, Height = 44, CornerRadius = new CornerRadius(22), Margin = new Thickness(0, 0, 10, 8), ToolTip = name, Cursor = System.Windows.Input.Cursors.Hand,
+                Background = new SolidColorBrush(Color.FromArgb(0x14, 0xFF, 0xFF, 0xFF)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x1F, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1),
+                Child = new Border { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Child = ic } };
             var u = url;
-            b.Click += (_, _) => PlayService.OpenUrl(u);
+            b.MouseEnter += (_, _) => b.Background = new SolidColorBrush(Color.FromArgb(0x26, 0xFF, 0xFF, 0xFF));
+            b.MouseLeave += (_, _) => b.Background = new SolidColorBrush(Color.FromArgb(0x14, 0xFF, 0xFF, 0xFF));
+            b.MouseLeftButtonUp += (_, _) => PlayService.OpenUrl(u);
             row.Children.Add(b);
         }
-        return row;
-    }
-
-    /// <summary>"Site · GitHub ⭐ give it a star" — a separate small line under the round icons.</summary>
-    public static TextBlock SiteAndGitHub()
-    {
-        var t = new TextBlock { FontSize = 13, Margin = new Thickness(0, 4, 0, 0) };
+        box.Children.Add(row);
+        box.Children.Add(new Border { Height = 1, Background = Application.Current.TryFindResource("Line") as Brush, Margin = new Thickness(0, 6, 0, 12) });
+        var t = new TextBlock { FontSize = 13, TextWrapping = TextWrapping.Wrap };
         var cyan = Application.Current.TryFindResource("Cyan") as Brush;
-        var site = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(Loc.Lang == "en" ? "Website" : "Сайт")) { Foreground = cyan, TextDecorations = null };
-        site.Click += (_, _) => PlayService.OpenUrl(SiteLinks.Home);
-        var gh = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(Loc.Lang == "en" ? "GitHub ⭐ give it a star" : "GitHub ⭐ поставь звезду")) { Foreground = cyan, TextDecorations = null };
-        gh.Click += (_, _) => PlayService.OpenUrl(AppConfig.GitHubUrl);
-        t.Inlines.Add(site);
-        t.Inlines.Add(new System.Windows.Documents.Run("  ·  ") { Foreground = Application.Current.TryFindResource("Muted") as Brush });
-        t.Inlines.Add(gh);
-        return t;
+        var muted = Application.Current.TryFindResource("Muted") as Brush;
+        System.Windows.Documents.Hyperlink Link(string text, Action click)
+        {
+            var h = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(text)) { Foreground = cyan, TextDecorations = null, FontWeight = FontWeights.SemiBold };
+            h.Click += (_, _) => click();
+            return h;
+        }
+        var en = Loc.Lang == "en";
+        t.Inlines.Add(Link(en ? "Website" : "Сайт", () => PlayService.OpenUrl(SiteLinks.Home)));
+        t.Inlines.Add(new System.Windows.Documents.Run(" · ") { Foreground = muted });
+        t.Inlines.Add(Link("GitHub", () => PlayService.OpenUrl(AppConfig.GitHubUrl)));
+        t.Inlines.Add(new System.Windows.Documents.Run(en ? " ⭐ give it a star" : " ⭐ поставь звезду") { Foreground = muted });
+        if (about != null)
+        {
+            t.Inlines.Add(new System.Windows.Documents.Run(" · ") { Foreground = muted });
+            t.Inlines.Add(Link(en ? "About — the full story ›" : "О проекте — всё подробно ›", about));
+        }
+        box.Children.Add(t);
+        return box;
     }
 }

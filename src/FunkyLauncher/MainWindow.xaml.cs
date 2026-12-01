@@ -283,7 +283,8 @@ public partial class MainWindow : Window
 
     public void RefreshNexus()
     {
-        SupportSideButton.Content = Loc.T("start.support.write");
+        SupportSideButton.Content = Loc.Lang == "en" ? "Support" : "Поддержка"; // Design r3
+        SiteSideText.Text = Loc.Lang == "en" ? "Website" : "Сайт";
         SiteSideButton.ToolTip = Loc.T("site.tip");
         SiteSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no link to our site
         AboutSideButton.Content = Loc.T("about.side");
@@ -300,7 +301,7 @@ public partial class MainWindow : Window
         var ok = WabbajackService.IsNexusLoggedIn;
         NexusStatus.Text = "● Nexus"; // 01.12 (23): short in the thin bottom line, the full words in the tooltip
         NexusCard.ToolTip = Loc.T(ok ? "check.nexus.ok" : "check.nexus.no") + " · " + Loc.T(ok ? "nexus.logout" : "nexus.login");
-        NexusStatus.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, ok ? "Cyan" : "Pink"); // 0.1.22: follows a theme switched later
+        NexusStatus.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, ok ? "Ok" : "Pink"); // Design r3: a green dot when logged in
         NexusAction.Text = Loc.T(ok ? "nexus.logout" : "nexus.login");
     }
 
