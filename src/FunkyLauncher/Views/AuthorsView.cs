@@ -161,15 +161,23 @@ public sealed class AuthorsView : UserControl
         var verified = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase); // nick → support link (server: authors who passed "I'm the author")
         foreach (var a in _authors?.OfType<JsonObject>() ?? Enumerable.Empty<JsonObject>())
             if (a["nick"]?.GetValue<string>() is { Length: > 0 } n) verified[n] = a["support"]?.GetValue<string>();
-        var grid = new System.Windows.Controls.Primitives.UniformGrid { Columns = 3, Margin = new Thickness(0, 0, -16, 0) };
+        var cards = new List<Border>();
         foreach (var e in _all ?? new())
         {
             var mods = e.Mods.Where(x => _game.Length == 0 || x.Game == _game).ToList();
             if (mods.Count == 0) continue;
             if (_query.Length > 0 && !e.Nick.Contains(_query, StringComparison.OrdinalIgnoreCase) && !mods.Any(x => x.Title.Contains(_query, StringComparison.OrdinalIgnoreCase))) continue;
-            grid.Children.Add(Card(e.Nick, mods, verified.ContainsKey(e.Nick), verified.TryGetValue(e.Nick, out var sup) ? sup : null));
+            cards.Add(Card(e.Nick, mods, verified.ContainsKey(e.Nick), verified.TryGetValue(e.Nick, out var sup) ? sup : null));
         }
-        if (grid.Children.Count == 0) _list.Children.Add(new TextBlock { Text = T("Никого не нашли.", "No one found."), FontSize = 13.5, Foreground = Res("Muted"), Margin = new Thickness(0, 0, 0, 12) });
+        // rows of three, each row as tall as its own tallest card (one grid made every card as tall as the tallest of all)
+        var grid = new StackPanel { Margin = new Thickness(0, 0, -16, 0) };
+        for (var i = 0; i < cards.Count; i += 3)
+        {
+            var row = new System.Windows.Controls.Primitives.UniformGrid { Columns = 3 };
+            foreach (var c in cards.Skip(i).Take(3)) row.Children.Add(c);
+            grid.Children.Add(row);
+        }
+        if (cards.Count == 0) _list.Children.Add(new TextBlock { Text = T("Никого не нашли.", "No one found."), FontSize = 13.5, Foreground = Res("Muted"), Margin = new Thickness(0, 0, 0, 12) });
         else _list.Children.Add(grid);
         // Legal 01.12: the line under the list, word for word
         _list.Children.Add(new TextBlock { Text = T("Сверху — у кого больше модов в сборках. «Проверенный автор» и «Поддержать» — только у тех, кто сам подтвердил свою страницу: деньги получает автор, FunkyPlay в этом не участвует и ничего не получает. Присутствие в списке не означает, что автор сотрудничает с FunkyPlay или одобряет лаунчер и сборки. Исправить или убрать запись: privacy@funkylauncher.com.",
@@ -204,7 +212,7 @@ public sealed class AuthorsView : UserControl
         var open = _expanded.Contains(nick);
         foreach (var m in mods.Take(open ? 200 : 3))
         {
-            var line = new TextBlock { FontSize = 13.5, Margin = new Thickness(0, 7, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
+            var line = new TextBlock { FontSize = 13.5, Margin = new Thickness(0, 7, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis, TextWrapping = TextWrapping.NoWrap };
             line.Inlines.Add(new System.Windows.Documents.Run((Short.TryGetValue(m.Game, out var sh) ? sh : m.Game) + "  ") { FontSize = 11, FontWeight = FontWeights.Bold, Foreground = Res("Cyan") });
             line.Inlines.Add(new System.Windows.Documents.Run(m.Title));
             if (m.Url.Length > 0) // the mod's own page — a link to a person is built only from Nexus data (memberId), not from the name
