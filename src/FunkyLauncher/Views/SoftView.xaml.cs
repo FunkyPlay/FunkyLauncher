@@ -34,7 +34,7 @@ public partial class SoftView : UserControl
 
         var tile = new Border
         {
-            Width = 48, Height = 48, CornerRadius = new CornerRadius(12), Background = color,
+            Width = 52, Height = 52, CornerRadius = new CornerRadius(15), Background = color, // style v5: the coloured letter stays
             Child = new TextBlock
             {
                 Text = s.Name.TrimStart('.').Substring(0, 1).ToUpperInvariant(),
@@ -45,29 +45,29 @@ public partial class SoftView : UserControl
         var head = new DockPanel();
         DockPanel.SetDock(tile, Dock.Left);
         head.Children.Add(tile);
-        var names = new StackPanel { Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-        names.Children.Add(new TextBlock { Text = s.Name, FontSize = 16, FontWeight = FontWeights.Bold, TextTrimming = TextTrimming.CharacterEllipsis });
-        names.Children.Add(new TextBlock { Text = s.Category.ToString(), FontSize = 12, Foreground = (Brush)FindResource("Muted") });
+        var names = new StackPanel { Margin = new Thickness(14, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        names.Children.Add(new TextBlock { Text = s.Name, FontFamily = (FontFamily)FindResource("TitleFont"), FontSize = 19, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis, TextWrapping = TextWrapping.NoWrap });
+        names.Children.Add(new TextBlock { Text = s.Category.ToString(), FontSize = 12.5, Foreground = (Brush)FindResource("Muted") });
         head.Children.Add(names);
 
         FrameworkElement buttons;
         if (s.Winget.Length > 0)
         {
             // One-click install via winget + a small Website button; falls back to the website if winget is missing.
-            var install = new Button { Content = Loc.T("soft.install"), Style = (Style)FindResource("SecondaryButton"), Height = 38 };
-            var site = new Button { Content = Loc.T("soft.site"), Style = (Style)FindResource("SecondaryButton"), Height = 38, Margin = new Thickness(8, 0, 0, 0), Padding = new Thickness(14, 0, 14, 0) };
+            // style v5 (Design 01.12): "Install" a grey second button, "Site ›" a cyan link; installed — green text with a check, no button
+            var install = new Button { Content = Loc.T("soft.install"), Style = (Style)FindResource("SecondaryButton"), Height = 40, Background = new SolidColorBrush(Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF)), HorizontalAlignment = HorizontalAlignment.Left };
+            var site = new Button { Content = Loc.T("soft.site").TrimEnd('…', '.', ' ') + " ›", Style = (Style)FindResource("LinkButton"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 0, 0, 0) };
             site.Click += (_, _) => PlayService.OpenUrl(s.Url);
             install.Click += async (_, _) => await InstallAsync(s, install);
-            var row = new DockPanel { Margin = new Thickness(0, 12, 0, 0) };
-            DockPanel.SetDock(site, Dock.Right);
-            row.Children.Add(site);
+            var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 12, 0, 0) };
             row.Children.Add(install);
+            row.Children.Add(site);
             buttons = row;
             _ = CheckInstalledAsync(s, install);
         }
         else
         {
-            var button = new Button { Content = Loc.T(s.Url.StartsWith("https://t.me/") ? "soft.open.tg" : "soft.open"), Style = (Style)FindResource("SecondaryButton"), Height = 38, Margin = new Thickness(0, 12, 0, 0) };
+            var button = new Button { Content = Loc.T(s.Url.StartsWith("https://t.me/") ? "soft.open.tg" : "soft.open"), Style = (Style)FindResource("SecondaryButton"), Height = 40, Margin = new Thickness(0, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, Background = new SolidColorBrush(Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF)) };
             button.Click += (_, _) => PlayService.OpenUrl(s.Url);
             buttons = button;
         }
@@ -77,12 +77,22 @@ public partial class SoftView : UserControl
         DockPanel.SetDock(buttons, Dock.Bottom);
         body.Children.Add(head);
         body.Children.Add(buttons);
-        body.Children.Add(new TextBlock { Text = s.Description.ToString(), FontSize = 13, LineHeight = 19, Foreground = new SolidColorBrush(Color.FromRgb(0xC9, 0xC9, 0xD6)), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 12, 0, 0) });
+        body.Children.Add(new TextBlock { Text = s.Description.ToString(), FontSize = 13.5, LineHeight = 20, Foreground = (Brush)FindResource("Text2"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 14, 0, 0) });
 
-        return new Border { Style = (Style)FindResource("CardBorder"), Padding = new Thickness(18, 16, 18, 16), Margin = new Thickness(0, 0, 16, 16), Height = 210, Child = body };
+        return new Border { Style = (Style)FindResource("CardBorder"), Padding = new Thickness(22, 20, 22, 20), Margin = new Thickness(0, 0, 16, 16), Height = 230, Child = body };
     }
 
     private static readonly SemaphoreSlim WingetLock = new(1, 1); // one winget at a time
+
+    /// <summary>Style v5: "Installed" — green text with a check instead of the button.</summary>
+    private static void Installed(Button install)
+    {
+        install.IsEnabled = false;
+        install.Style = (Style)Application.Current.FindResource("LinkButton");
+        install.Foreground = (Brush)Application.Current.FindResource("Ok");
+        install.Content = "✓ " + Loc.T("soft.installed");
+        install.Opacity = 1;
+    }
 
     private static async Task CheckInstalledAsync(SoftwareItem s, Button install)
     {
@@ -90,11 +100,7 @@ public partial class SoftView : UserControl
         await WingetLock.WaitAsync();
         try
         {
-            if (await WingetService.IsInstalledAsync(s.Winget, s.WingetSource))
-            {
-                install.Content = Loc.T("soft.installed");
-                install.IsEnabled = false;
-            }
+            if (await WingetService.IsInstalledAsync(s.Winget, s.WingetSource)) Installed(install);
         }
         finally { WingetLock.Release(); }
     }
@@ -123,7 +129,7 @@ public partial class SoftView : UserControl
         try { error = await WingetService.InstallAsync(s.Winget, s.WingetSource); }
         catch (Exception e) { error = e.Message; }
         finally { WingetLock.Release(); }
-        if (error == null) { install.Content = Loc.T("soft.installed"); return; }
+        if (error == null) { Installed(install); return; }
         install.Content = Loc.T("soft.install");
         install.IsEnabled = true;
         Views.Dialog.Show(Window.GetWindow(this), Loc.F("soft.install.fail", s.Name, error), s.Name, MessageBoxButton.OK, MessageBoxImage.Warning);
