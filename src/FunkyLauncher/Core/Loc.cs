@@ -514,7 +514,7 @@ public static class Loc
         ["home.folder"] = ("Папка сборки", "Modlist folder"),
         ["home.mo2"] = ("Открыть MO2", "Open MO2"),
         ["home.news"] = ("Новости FunkyPlay", "FunkyPlay news"),
-        ["home.news.all"] = ("Все в Telegram →", "All in Telegram →"),
+        ["home.news.all"] = ("Все новости в Telegram ›", "All news in Telegram ›"),
         ["home.news.loading"] = ("Загружаем новости…", "Loading news…"),
         ["home.news.empty"] = ("Новостей пока нет — канал скоро откроется.", "No news yet — the channel opens soon."),
         ["home.status"] = ("Статус", "Status"),

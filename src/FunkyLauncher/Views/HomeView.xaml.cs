@@ -102,6 +102,7 @@ public partial class HomeView : UserControl
         LibraryButton.Content = Loc.T("start.library");
         NewsTitle.Text = Loc.T("home.news");
         AllNews.Text = Loc.T("home.news.all");
+        AllNews.FontWeight = FontWeights.SemiBold;
         WhatsNewTitle.Text = Loc.F("start.whatsnew", AppConfig.Version);
         RenderWhatsNew();
         SupportTitle.Text = Loc.T("start.support");
@@ -131,7 +132,7 @@ public partial class HomeView : UserControl
     private void ApplyAudience()
     {
         var en = Loc.Lang == "en";
-        TelegramButton.Visibility = en ? Visibility.Collapsed : Visibility.Visible;
+        TelegramButton.Visibility = Visibility.Visible; // 01.12 (Funky: the news feed + more readers): EN → @FunkyLauncher, RU → @FunkyPlayTV
         InstagramButton.Visibility = en && Catalog.Social.Instagram.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         TikTokButton.Visibility = en && Catalog.Social.TikTok.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         NewsPanel.Visibility = en || AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
