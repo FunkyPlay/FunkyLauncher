@@ -15,7 +15,8 @@
         <!-- Hero: FunkyPlay brand, not tied to one game -->
         <Border x:Name="Hero" CornerRadius="30" ClipToBounds="True" Height="360">
             <Border.Background>
-                <ImageBrush ImageSource="/Assets/home_bg.jpg" Stretch="UniformToFill" AlignmentY="Center"/>
+                <!-- style v5 (Design launcher.png, Funky 01.12): a game cover behind the header, dark on the left -->
+                <ImageBrush ImageSource="/Assets/banner-starfield.jpg" Stretch="UniformToFill" AlignmentY="Center"/>
             </Border.Background>
             <Grid x:Name="HeroGrid">
                 <Border CornerRadius="30">
@@ -27,43 +28,38 @@
                         </LinearGradientBrush>
                     </Border.Background>
                 </Border>
-                <StackPanel VerticalAlignment="Center" Margin="48,0,170,0" MaxWidth="780" HorizontalAlignment="Left">
+                <StackPanel VerticalAlignment="Center" Margin="48,0,170,0" MaxWidth="820" HorizontalAlignment="Left">
                     <TextBlock x:Name="BrandTag" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Cyan}" Margin="0,0,0,10"/>
-                    <StackPanel Orientation="Horizontal">
-                        <Image Source="/Assets/icon.png" Width="52" Height="52" RenderOptions.BitmapScalingMode="HighQuality"/>
-                        <TextBlock x:Name="StartTitle" FontFamily="{StaticResource TitleFont}" FontWeight="Bold" FontSize="50" Margin="16,0,0,0" VerticalAlignment="Center"/>
-                    </StackPanel>
-                    <TextBlock x:Name="StartText" FontSize="15" LineHeight="23" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,12,0,0"/>
-                    <Grid Margin="0,14,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="10"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <Border x:Name="PremiumBox" CornerRadius="14" Background="#C02A1426" BorderBrush="#66FF3FD2" BorderThickness="1" Padding="12,7">
-                            <TextBlock x:Name="PremiumText" FontSize="12.5" Foreground="#FFC6EE" TextWrapping="Wrap"/>
-                        </Border>
-                        <Border x:Name="FreeBox" Grid.Column="2" CornerRadius="14" Background="#C00F2A33" BorderBrush="#667AE8FF" BorderThickness="1" Padding="12,7">
-                            <TextBlock x:Name="FreeText" FontSize="12.5" Foreground="#C6F7FF" TextWrapping="Wrap"/>
-                        </Border>
-                    </Grid>
+                    <!-- the title in two lines, the second in the brand gradient -->
+                    <TextBlock x:Name="StartTitle" FontFamily="{StaticResource TitleFont}" FontWeight="Bold" FontSize="50" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="StartTitle2" FontFamily="{StaticResource TitleFont}" FontWeight="Bold" FontSize="50" TextWrapping="Wrap" Foreground="{StaticResource BrandGradient}" Margin="0,-6,0,0"/>
+                    <TextBlock x:Name="StartText" FontSize="15" LineHeight="23" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,14,0,0" MaxWidth="620" HorizontalAlignment="Left"/>
                     <Button x:Name="LibraryButton" Style="{StaticResource MainButton}" HorizontalAlignment="Left" Margin="0,22,0,0" Click="Library_Click"/>
+                    <!-- Nexus Premium in one small line under the button (Design 01.12) -->
+                    <TextBlock x:Name="PremiumLine" FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,12,0,0" MaxWidth="640" HorizontalAlignment="Left"/>
+                    <!-- kept for the code (theme colours), not shown in v5 -->
+                    <Border x:Name="PremiumBox" Visibility="Collapsed"><TextBlock x:Name="PremiumText"/></Border>
+                    <Border x:Name="FreeBox" Visibility="Collapsed"><TextBlock x:Name="FreeText"/></Border>
                 </StackPanel>
 
-                <!-- corners of the picture -->
-                <Button x:Name="GitHubButton" Content="GitHub" Style="{StaticResource SecondaryButton}" Height="40" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,22,22,0" Click="GitHub_Click"/>
-                <StackPanel x:Name="SocialButtons" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,22,22">
-                    <Button x:Name="TelegramButton" Content="Telegram" Style="{StaticResource SecondaryButton}" Height="44" Margin="0,0,10,0" Click="Telegram_Click"/>
-                    <Button Content="YouTube" Style="{StaticResource SecondaryButton}" Height="44" Click="YouTube_Click"/>
+                <!-- GitHub / Telegram / YouTube (+ Instagram, TikTok in English) — grey, side by side, top right -->
+                <StackPanel x:Name="SocialButtons" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,22,22,0">
+                    <Button x:Name="GitHubButton" Content="GitHub" Style="{StaticResource SecondaryButton}" Height="38" FontSize="13" Padding="16,0" Margin="0,0,8,0" Click="GitHub_Click"/>
+                    <Button x:Name="TelegramButton" Content="Telegram" Style="{StaticResource SecondaryButton}" Height="38" FontSize="13" Padding="16,0" Margin="0,0,8,0" Click="Telegram_Click"/>
+                    <Button Content="YouTube" Style="{StaticResource SecondaryButton}" Height="38" FontSize="13" Padding="16,0" Click="YouTube_Click"/>
                     <!-- English only: Instagram and TikTok are for the English-speaking audience (links come from the catalog) -->
-                    <Button x:Name="InstagramButton" Content="Instagram" Style="{StaticResource SecondaryButton}" Height="44" Margin="10,0,0,0" Click="Instagram_Click"/>
-                    <Button x:Name="TikTokButton" Content="TikTok" Style="{StaticResource SecondaryButton}" Height="44" Margin="10,0,0,0" Click="TikTok_Click"/>
+                    <Button x:Name="InstagramButton" Content="Instagram" Style="{StaticResource SecondaryButton}" Height="38" FontSize="13" Padding="16,0" Margin="8,0,0,0" Click="Instagram_Click"/>
+                    <Button x:Name="TikTokButton" Content="TikTok" Style="{StaticResource SecondaryButton}" Height="38" FontSize="13" Padding="16,0" Margin="8,0,0,0" Click="TikTok_Click"/>
                 </StackPanel>
+                <!-- "on the picture" plate bottom right -->
+                <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,22,22" CornerRadius="14" Padding="14,6" Background="#D90A0A10" BorderBrush="{StaticResource Line}" BorderThickness="1">
+                    <TextBlock x:Name="HeroCaption" FontSize="12.5" FontWeight="SemiBold"/>
+                </Border>
             </Grid>
         </Border>
 
-        <!-- What FunkyPlay is about: three directions -->
-        <UniformGrid x:Name="Tiles" Columns="3" Margin="0,18,-16,0"/>
+        <!-- style v5 (Design launcher.png): a row of the four games — the game big, the modlist small, the status plate; a click opens its page -->
+        <UniformGrid x:Name="Tiles" Columns="4" Margin="0,18,-16,0"/>
 
         <!-- News | What's new + Support -->
         <Grid Margin="0,22,0,0">

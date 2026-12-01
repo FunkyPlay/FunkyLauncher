@@ -94,11 +94,14 @@ public partial class HomeView : UserControl
     {
         ApplyThemeColors();
         BrandTag.Text = Loc.T(AppConfig.NexusEdition ? "start.brand.nexus" : "start.brand");
-        StartTitle.Text = Loc.T("start.title");
+        StartTitle.Text = Loc.T("home.v5.line1");
+        StartTitle2.Text = Loc.T("home.v5.line2");
+        HeroCaption.Text = Loc.T("home.v5.caption");
         RenderTiles();
         StartText.Text = Loc.T("start.text");
         PremiumText.Text = Loc.T("start.premium");
         FreeText.Text = Loc.T("start.free");
+        PremiumLine.Text = PremiumText.Text + " " + FreeText.Text;
         LibraryButton.Content = Loc.T("start.library");
         NewsTitle.Text = Loc.T("home.news");
         AllNews.Text = Loc.T("home.news.all");
@@ -198,10 +201,41 @@ public partial class HomeView : UserControl
     private void Help_Click(object sender, RoutedEventArgs e) { }
 #endif
 
-    /// <summary>Three FunkyPlay directions: modlists, software, videos.</summary>
+    /// <summary>Style v5 (Design launcher.png, Funky 01.12): the four games as cards — the game big, the modlist small in cyan, the plate.</summary>
     private void RenderTiles()
     {
         Tiles.Children.Clear();
+        var s = _main.Settings;
+        foreach (var m in Catalog.Items.Take(4))
+        {
+            var installed = m.IsReleased && s.IsInstalled(m);
+            var banner = string.IsNullOrEmpty(m.Banner) && m.Installer == "gta" ? "res:/Assets/banner-gta.jpg" : m.Banner;
+            var img = Images.Load(banner);
+            var tag = m.Tag.ToString();
+            var game = tag.IndexOf(" · ", StringComparison.Ordinal) is var gi && gi > 0 ? tag[..gi] : m.Game;
+            var title = m.Title == m.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(m.Title.ToLowerInvariant()) : m.Title;
+            var (chip, fg) = !m.IsReleased ? (Loc.T("lib.soon"), "Text2") : installed ? (Loc.T("lib.installed"), "Cyan") : (m.Beta ? Loc.T("lib.beta") : Loc.T("lib.available.nosize"), "Pink");
+            var grid = new Grid();
+            grid.Children.Add(new Border { CornerRadius = new CornerRadius(26), Background = new LinearGradientBrush(Color.FromArgb(0, 6, 6, 9), Color.FromArgb(0xF2, 6, 6, 9), 90) { StartPoint = new Point(0, 0.35), EndPoint = new Point(0, 1) } });
+            grid.Children.Add(new Border { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(18, 18, 0, 0), CornerRadius = new CornerRadius(12), Padding = new Thickness(10, 3, 10, 3),
+                Background = new SolidColorBrush(Color.FromArgb(0xD9, 0x0A, 0x0A, 0x10)), BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(1),
+                Child = new TextBlock { Text = chip, FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource(fg) } });
+            var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(20, 0, 20, 18) };
+            info.Children.Add(new Viewbox { StretchDirection = StretchDirection.DownOnly, HorizontalAlignment = HorizontalAlignment.Left,
+                Child = new TextBlock { Text = game, FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.Bold, FontSize = 24, TextWrapping = TextWrapping.NoWrap } });
+            info.Children.Add(new TextBlock { Text = title, FontSize = 13.5, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Cyan"), Margin = new Thickness(0, 2, 0, 0) });
+            grid.Children.Add(info);
+            var card = new Border
+            {
+                Height = 280, Margin = new Thickness(0, 0, 16, 0), CornerRadius = new CornerRadius(26), ClipToBounds = true, BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(1),
+                Background = img != null ? new ImageBrush(img) { Stretch = Stretch.UniformToFill } : new LinearGradientBrush(Color.FromRgb(0x24, 0x18, 0x2C), Color.FromRgb(0x12, 0x12, 0x1A), 60),
+                Cursor = System.Windows.Input.Cursors.Hand, Child = grid,
+            };
+            var ml = m;
+            card.MouseLeftButtonUp += (_, _) => _main.Select(ml);
+            Tiles.Children.Add(card);
+        }
+        return;
         // 0.1.22: the icon frames follow the theme (accent, second colour, a mix of both); Neon keeps its own three
         var own = ThemeColors.IsDefault;
         string Hex(Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
@@ -232,7 +266,7 @@ public partial class HomeView : UserControl
         if (_heroVideo == null && Hero.Background is ImageBrush ib && (_heroDefault == null || ReferenceEquals(Hero.Background, _heroDefault) || _heroTinted))
         {
             _heroDefault ??= Hero.Background;
-            if (own) { Hero.Background = _heroDefault; _heroTinted = false; }
+            if (true) { Hero.Background = _heroDefault; _heroTinted = false; } // style v5: a theme changes only the accents, never the picture
             else if (((ImageBrush)_heroDefault).ImageSource is System.Windows.Media.Imaging.BitmapSource src)
                 try
                 {

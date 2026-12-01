@@ -291,6 +291,9 @@ public static class Loc
         ["lib.status"] = ("Статус", "Status"),
         ["lib.setup"] = ("Установка и проверка", "Install and verify"),
 
+        ["home.v5.line1"] = ("Сборки модов.", "Mod packs."),
+        ["home.v5.line2"] = ("Скачать, установить, играть.", "Download, install, play."),
+        ["home.v5.caption"] = ("На кадре: Starfield · Nova Nights", "On the picture: Starfield · Nova Nights"),
         ["start.title"] = ("FUNKY LAUNCHER", "FUNKY LAUNCHER"),
         ["start.brand"] = ("FunkyPlay · игры · моды · софт", "FunkyPlay · games · mods · software"),
         ["start.brand.nexus"] = ("FunkyPlay · игры · моды", "FunkyPlay · games · mods"),
