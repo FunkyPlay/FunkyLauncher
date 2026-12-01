@@ -505,7 +505,10 @@ public partial class HomeView : UserControl
         TouchText.Text = Loc.T("home.r2.touch.text");
         AboutLink.Content = Loc.T("home.r2.about.link");
         TouchButtons.Children.Clear();
-        foreach (var b in SocialButtons.Children.OfType<Button>())
+        // Funky 01.12 (19+26): one "Follow" block — round marks of our channels by language, then "Site · GitHub ⭐"
+        TouchButtons.Children.Add(BrandIcons.FollowRow());
+        TouchButtons.Children.Add(BrandIcons.SiteAndGitHub());
+        foreach (var b in FullHome ? Enumerable.Empty<Button>() : SocialButtons.Children.OfType<Button>())
         {
             if (b.Visibility != Visibility.Visible && b.Name is "InstagramButton" or "TikTokButton" && Loc.Lang != "en") continue;
             var copy = new Button { Style = (Style)FindResource("SecondaryButton"), Height = b.Height, FontSize = b.FontSize, Padding = b.Padding, Margin = new Thickness(8, 4, 0, 4),

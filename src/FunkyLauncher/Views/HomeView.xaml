@@ -138,7 +138,7 @@
                 <StackPanel>
                     <TextBlock x:Name="TouchTitle" FontFamily="{StaticResource TitleFont}" FontSize="21" FontWeight="SemiBold"/>
                     <TextBlock x:Name="TouchText" FontSize="13.5" LineHeight="20" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,6,0,12"/>
-                    <WrapPanel x:Name="TouchButtons" Margin="-8,0,0,0"/>
+                    <StackPanel x:Name="TouchButtons"/>
                     <Button x:Name="AboutLink" Style="{StaticResource LinkButton}" Foreground="{DynamicResource Cyan}" FontWeight="SemiBold" HorizontalAlignment="Left" Margin="0,10,0,0" Click="About_Click"/>
                 </StackPanel>
             </Border>

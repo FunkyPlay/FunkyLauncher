@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -17,6 +17,17 @@ public sealed class AboutView : UserControl
 {
     private readonly MainWindow _main;
     private bool _more, _terms;
+
+    /// <summary>Quest 2: the modlists' pages on PlayGround (the files there; never replaced — new versions next to them).</summary>
+    private static (string Name, string Url)[] Rates => Loc.Lang == "en" ? Array.Empty<(string, string)>() : new[]
+    {
+        ("Starfield · Nova Nights", "https://www.playground.ru/starfield/file/starfield_nova_nights_sborka_iz_380_modov-1891781"),
+        ("Fallout 4 · Atomic Nights", "https://www.playground.ru/fallout_4/file/fallout_4_sborka_modov_atomic_nights_v_stile_vanilla-1891780"),
+        ("Cyberpunk 2077 · Neon Nights", "https://www.playground.ru/cyberpunk_2077/file/cyberpunk_2077_bolshaya_sborka_iz_400_modov_neon_nights_0_1_3-1891778"),
+    };
+
+    /// <summary>Quest 3: the bot in its "for the video" mode — empty until the bots' chat switches the intake on (then the button shows).</summary>
+    private const string ClipUrl = "";
 
     public AboutView(MainWindow main)
     {
@@ -103,47 +114,51 @@ public sealed class AboutView : UserControl
         what.Children.Add(Link(_more ? T("Свернуть ▴", "Show less ▴") : T("Читать дальше ▾", "Read more ▾"), () => { _more = !_more; Refresh(); }));
         right.Children.Add(Card(what));
 
-        // Level 4 · Side quests (no money needed)
-        var quests = new System.Windows.Controls.Primitives.UniformGrid { Columns = 3, Margin = new Thickness(0, 0, -16, 0) };
-        Border Quest(int n, string title, string text, Action? click)
+        // Level 3 · Side quests (Funky 01.12, round 2: "все да") — no money needed; "Feedback" is gone
+        Border Quest(int n, string title, string text, UIElement? extra = null)
         {
             var q = new StackPanel();
             q.Children.Add(Kicker(T("Квест ", "Quest ") + n));
-            q.Children.Add(new TextBlock { Text = title, FontSize = 15.5, FontWeight = FontWeights.Bold });
-            q.Children.Add(new TextBlock { Text = text, FontSize = 13, LineHeight = 19, Foreground = Res("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0) });
-            var c = Card(q, margin: new Thickness(0, 0, 16, 16));
-            c.Padding = new Thickness(20, 18, 20, 18);
-            if (click != null) { c.Cursor = Cursors.Hand; c.MouseLeftButtonUp += (_, _) => click(); }
-            return c;
+            q.Children.Add(new TextBlock { Text = title, FontSize = 16, FontWeight = FontWeights.Bold });
+            q.Children.Add(new TextBlock { Text = text, FontSize = 13.5, LineHeight = 20, Foreground = Res("Text2"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 12) });
+            if (extra != null) q.Children.Add(extra);
+            return Card(q);
         }
-        quests.Children.Add(Quest(1, T("Подпишись", "Follow"), T("С каждой подпиской проекту легче расти. А ты не пропустишь обновления.", "Every follower helps the project grow. And you won't miss updates."),
-            () => PlayService.OpenUrl(AppConfig.Telegram)));
-        quests.Children.Add(Quest(2, T("Оставь отзыв", "Leave feedback"), T("Что нравится, что бесит, чего не хватает — по таким сообщениям сборки и становятся лучше.", "What you like, what annoys you, what's missing — messages like these make the modlists better."),
-            () => PlayService.OpenSupportChat("", _main.Settings, _main.Selected)));
-        quests.Children.Add(Quest(3, T("Поделись моментом", "Share a moment"), T("Пришли клип или снимок в бота с пометкой «в ролик» — он может попасть в наше видео.", "Send a clip or a screenshot to the bot marked \"for the video\" — it may end up in our video."),
-            () => { _terms = !_terms; Refresh(); }));
-        right.Children.Add(quests);
-        if (_terms) // the conditions of Quest 3, word for word (Legal 27.11)
-            right.Children.Add(Card(new StackPanel { Children = {
-                Kicker(T("Квест 3 · Условия", "Quest 3 · Terms")),
-                Para(T("Есть красивый кадр или смешной случай из игры? Пришли клип или снимок в бота с пометкой «в ролик» и напиши, каким ником тебя назвать. Он может попасть в наше видео на YouTube.",
-                    "Got a beautiful shot or a funny moment from the game? Send a clip or a screenshot to the bot, mark it \"for the video\" and tell us what nickname to credit. It may end up in our YouTube video."), 0),
-                Para(T("Отправляя клип или снимок с этой пометкой, ты подтверждаешь, что это записано тобой лично и тебе есть 18 лет, и бесплатно разрешаешь FunkyPlay показывать это в своих роликах и постах (можно обрезать и монтировать, даже если ролик приносит доход), с твоим ником, если он указан. Без личных данных, чужих ников и голосов, переписок, чужой музыки и 18+. Хочешь отозвать — напиши боту «убери мой клип»: перестанем использовать и уберём из опубликованного, где это возможно.",
-                    "By sending a clip or screenshot with this mark you confirm that you recorded it yourself and are 18 or older, and you allow FunkyPlay, free of charge, to show it in its videos and posts (trimming and editing included, even if a video earns money), with your nickname if you gave one. No personal data, other people's names or voices, chats, third-party music or adult content. Changed your mind? Send the bot \"remove my clip\": we will stop using it and take it down from published material where possible.")),
-            } }));
-
-        // Level 5 · Feedback
-        var fb = new DockPanel();
-        var btn = new Button { Content = T("Отзовик", "Feedback"), Style = St("MainButton"), Padding = new Thickness(34, 0, 34, 0), VerticalAlignment = VerticalAlignment.Center };
-        btn.Click += (_, _) => PlayService.OpenSupportChat("", _main.Settings, _main.Selected);
-        DockPanel.SetDock(btn, Dock.Right);
-        fb.Children.Add(btn);
-        var fbText = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 16, 0) };
-        fbText.Children.Add(Kicker(T("Уровень 5 · Отзовик", "Level 5 · Feedback")));
-        fbText.Children.Add(new TextBlock { Text = T("Сломалось, понравилось или есть идея? Жми кнопку.", "Something broke, you liked something, or you have an idea? Hit the button."), FontSize = 15, TextWrapping = TextWrapping.Wrap });
-        fbText.Children.Add(new TextBlock { Text = T("Нет Telegram — пиши на support@funkylauncher.com.", "No Telegram? Email support@funkylauncher.com."), FontSize = 12.5, Foreground = Res("Muted"), Margin = new Thickness(0, 6, 0, 0) });
-        fb.Children.Add(fbText);
-        right.Children.Add(Card(fb));
+        // Quest 1: follow — the round marks of our channels by language, then "Site · GitHub ⭐"
+        var follow = new StackPanel();
+        follow.Children.Add(BrandIcons.FollowRow());
+        follow.Children.Add(BrandIcons.SiteAndGitHub());
+        right.Children.Add(Quest(1, T("Подпишись", "Follow"), T("С каждой подпиской проекту легче расти. А ты не пропустишь обновления.", "Every follower helps the project grow. And you won't miss updates."), follow));
+        // Quest 2: rate the modlist where you downloaded it (PlayGround now; Nexus — when the collections are out)
+        var rate = new WrapPanel();
+        foreach (var (name, url) in Rates)
+        {
+            var b = new Button { Content = name + " ↗", Style = St("SecondaryButton"), Height = 38, FontSize = 13, Padding = new Thickness(16, 0, 16, 0), Margin = new Thickness(0, 0, 8, 8) };
+            var u = url;
+            b.Click += (_, _) => PlayService.OpenUrl(u);
+            rate.Children.Add(b);
+        }
+        right.Children.Add(Quest(2, T("Оцени сборку там, где скачал", "Rate the modlist where you got it"),
+            T("Оценка и пара слов на странице сборки помогают другим игрокам найти её, а мне — понять, что улучшить.", "A rating and a few words on the modlist's page help other players find it, and help me see what to improve."), rate));
+        // Quest 3: share a moment — "Send a clip" opens the bot in its "for the video" mode (only when the bot takes clips)
+        var clip = new StackPanel();
+        var clipRow = new WrapPanel();
+        if (ClipUrl.Length > 0)
+        {
+            var send = new Button { Content = T("Отправить клип", "Send a clip"), Style = St("PrimaryButton"), Height = 40, FontSize = 14, Padding = new Thickness(20, 0, 20, 0), Margin = new Thickness(0, 0, 14, 0) };
+            send.Click += (_, _) => PlayService.OpenUrl(ClipUrl);
+            clipRow.Children.Add(send);
+        }
+        var terms = Link(_terms ? T("Условия ▴", "Terms ▴") : T("Условия ▾", "Terms ▾"), () => { _terms = !_terms; Refresh(); });
+        terms.Margin = new Thickness(0); terms.VerticalAlignment = VerticalAlignment.Center;
+        clipRow.Children.Add(terms);
+        clip.Children.Add(clipRow);
+        if (_terms) // the conditions, word for word (Legal 27.11)
+            clip.Children.Add(Para(T("Отправляя клип или снимок с этой пометкой, ты подтверждаешь, что это записано тобой лично и тебе есть 18 лет, и бесплатно разрешаешь FunkyPlay показывать это в своих роликах и постах (можно обрезать и монтировать, даже если ролик приносит доход), с твоим ником, если он указан. Без личных данных, чужих ников и голосов, переписок, чужой музыки и 18+. Хочешь отозвать — напиши боту «убери мой клип»: перестанем использовать и уберём из опубликованного, где это возможно.",
+                "By sending a clip or screenshot with this mark you confirm that you recorded it yourself and are 18 or older, and you allow FunkyPlay, free of charge, to show it in its videos and posts (trimming and editing included, even if a video earns money), with your nickname if you gave one. No personal data, other people's names or voices, chats, third-party music or adult content. Changed your mind? Send the bot \"remove my clip\": we will stop using it and take it down from published material where possible."), 10));
+        right.Children.Add(Quest(3, T("Поделись моментом", "Share a moment"),
+            T("Есть красивый кадр или смешной случай из игры? Пришли клип или снимок в бота с пометкой «в ролик» и напиши, каким ником тебя назвать. Он может попасть в наше видео на YouTube.",
+              "Got a beautiful shot or a funny moment from the game? Send a clip or a screenshot to the bot, mark it \"for the video\" and tell us what nickname to credit. It may end up in our YouTube video."), clip));
 
         Grid.SetColumn(right, 2);
         grid.Children.Add(right);
