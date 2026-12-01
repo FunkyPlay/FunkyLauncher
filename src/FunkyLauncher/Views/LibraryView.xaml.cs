@@ -310,8 +310,9 @@ public partial class LibraryView : UserControl
             : Loc.F("home.sub.notinstalled", m.Author, m.Version);
         MainButton.Content = installed ? Loc.T("home.play") : !m.IsReleased ? Loc.T("lib.soon") : Loc.T("home.install");
         MainButton.IsEnabled = m.IsReleased;
-        FolderButton.Content = Loc.T("home.folder");
-        Mo2Button.Content = Loc.T("home.mo2");
+        // 01.12 Funky (12 → A): an icon + a coloured edge — folder yellow, MO2 cyan, report pink
+        Tint(FolderButton, "", Loc.T("home.folder"), "#FFD166");
+        Tint(Mo2Button, "", Loc.T("home.mo2"), "#7AE8FF");
         FolderButton.IsEnabled = Mo2Button.IsEnabled = installed;
         FolderButton.Visibility = Mo2Button.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;
         MoreButton.Visibility = installed && m.Installer != "gta" && Services.Build.BuildTools.Group("menu").Count > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -329,11 +330,21 @@ public partial class LibraryView : UserControl
         ShaderCacheButton.Visibility = installed && ShaderCache.Has(m) ? Visibility.Visible : Visibility.Collapsed;
 
         var prev = s.PreviousOf(m);
-        RollbackButton.Visibility = DeleteOldButton.Visibility = prev != null ? Visibility.Visible : Visibility.Collapsed;
-        if (prev != null)
+        // 01.12 Funky (11 → A): no backup copy — no link; the link opens "Back to the previous version" and "Delete the old copy (frees N GB)"
+        OtherVersionsLink.Visibility = prev != null ? Visibility.Visible : Visibility.Collapsed;
+        OtherVersionsLink.Content = Loc.T(OtherVersionsPanel.Visibility == Visibility.Visible ? "lib.versions.hide" : "lib.versions.other");
+        if (prev == null) OtherVersionsPanel.Visibility = Visibility.Collapsed;
+        else
         {
-            RollbackButton.Content = Loc.F("lib.rollback", prev.Version);
-            DeleteOldButton.Content = Loc.T("lib.deleteold");
+            RollbackButton.Content = Loc.F("lib.rollback.prev", prev.Version);
+            DeleteOldButton.Content = Loc.T("lib.deleteold.copy");
+            DeleteOldButton.Visibility = prev.InPlace ? Visibility.Collapsed : Visibility.Visible;
+            var dir = prev.Dir;
+            _ = Task.Run(() => { try { return new DirectoryInfo(dir).EnumerateFiles("*", SearchOption.AllDirectories).Sum(f => f.Length); } catch { return 0L; } })
+                .ContinueWith(t => Dispatcher.BeginInvoke(() =>
+                {
+                    if (t.Result > 0 && s.PreviousOf(m)?.Dir == dir) DeleteOldButton.Content = Loc.F("lib.deleteold.size", Math.Round(t.Result / 1073741824.0, 1));
+                }));
         }
 
         ShowFlawLine(m, installed);
@@ -385,7 +396,7 @@ public partial class LibraryView : UserControl
     private void ShowFlawLine(Modlist m, bool installed)
     {
         FlawButton.Visibility = FlawLine.Visibility = installed && !AppConfig.NexusEdition ? Visibility.Visible : Visibility.Collapsed;
-        FlawButton.Content = Loc.T("flaw.button");
+        Tint(FlawButton, "", Loc.T("flaw.button"), "#FF3FD2");
         FlawLine.Text = Loc.T("flaw.call") + " " + Loc.T("flaw.call.mod");
     }
 
@@ -435,8 +446,27 @@ public partial class LibraryView : UserControl
         if (DetailsSite.Tag is string url) try { PlayService.OpenUrl(url); } catch { }
     }
 
+    private static void Tint(Button b, string glyph, string text, string hex)
+    {
+        var c = (Color)ColorConverter.ConvertFromString(hex);
+        var row = new StackPanel { Orientation = Orientation.Horizontal };
+        row.Children.Add(new TextBlock { Text = glyph, FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 16, Foreground = new SolidColorBrush(c), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 9, 0) });
+        row.Children.Add(new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center });
+        b.Content = row;
+        b.BorderBrush = new SolidColorBrush(Color.FromArgb(0xB3, c.R, c.G, c.B));
+    }
+
+    private void OtherVersions_Click(object sender, RoutedEventArgs e)
+    {
+        OtherVersionsPanel.Visibility = OtherVersionsPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+        OtherVersionsLink.Content = Loc.T(OtherVersionsPanel.Visibility == Visibility.Visible ? "lib.versions.hide" : "lib.versions.other");
+    }
+
     private void PlaceSetupButton(bool update)
     {
+        // style v5 + 01.12 Funky (11 → A): "Update to X" is the one bright button; otherwise "Setup / check" stays grey
+        SetupButton.Style = (Style)FindResource(update ? "MainButton" : "SecondaryButton");
+        SetupButton.Height = update ? 52 : 44;
         if (SetupButton.Parent is not DockPanel dock) return;
         dock.Children.Remove(SetupButton);
         if (update)

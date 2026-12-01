@@ -117,10 +117,14 @@
                         <TextBlock x:Name="StatusTitle" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8"/>
                         <StackPanel x:Name="StatusList" Margin="0,0,0,14"/>
                         <Button x:Name="SetupButton" Style="{StaticResource SecondaryButton}" Height="44" Margin="0,0,0,8" Click="Setup_Click"/>
-                        <Button x:Name="RollbackButton" Style="{StaticResource SecondaryButton}" Height="42" Margin="0,0,0,8" Click="Rollback_Click"/>
+                        <!-- 01.12 Funky (11 → A): one bright "Update to X"; the other versions behind a small link -->
+                        <Button x:Name="OtherVersionsLink" Style="{StaticResource LinkButton}" HorizontalAlignment="Left" Margin="4,0,0,10" Click="OtherVersions_Click"/>
+                        <StackPanel x:Name="OtherVersionsPanel" Visibility="Collapsed" Margin="0,0,0,8">
+                            <Button x:Name="RollbackButton" Style="{StaticResource SecondaryButton}" Height="42" Margin="0,0,0,8" Click="Rollback_Click"/>
+                            <Button x:Name="DeleteOldButton" Style="{StaticResource SecondaryButton}" Height="42" Click="DeleteOld_Click"/>
+                        </StackPanel>
                         <Button x:Name="CleanGameButton" Style="{StaticResource SecondaryButton}" Height="42" Margin="0,0,0,8" Click="CleanGame_Click"/>
                         <Button x:Name="ShaderCacheButton" Style="{StaticResource SecondaryButton}" Height="42" Margin="0,0,0,8" Visibility="Collapsed" Click="ShaderCache_Click"/>
-                        <Button x:Name="DeleteOldButton" Style="{StaticResource SecondaryButton}" Height="42" Click="DeleteOld_Click"/>
                     </StackPanel>
                 </Border>
             </Grid>

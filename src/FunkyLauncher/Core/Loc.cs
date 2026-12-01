@@ -383,6 +383,11 @@ public static class Loc
         ["lib.rollback.done"] = ("Готово: теперь играем на версии {0}.", "Done: now playing version {0}."),
         // 0.1.19 (draft, for the Copywriter): a modlist updated in place goes back to the kept version
         ["lib.rollback.inplace"] = ("Вернуться к версии {0}?\n\nМоды, которые поменяло обновление, и порядок модов станут как в {0}. Ничего не скачивается.\n\nВерсия {1} останется на диске — на неё можно вернуться той же кнопкой или кнопкой «Обновить».", "Go back to version {0}?\n\nThe mods the update changed and the mod order become as in {0}. Nothing is downloaded.\n\nVersion {1} stays on disk — you can go back to it with the same button or with Update."),
+        ["lib.versions.other"] = ("Другие версии…", "Other versions…"),
+        ["lib.versions.hide"] = ("Скрыть другие версии", "Hide other versions"),
+        ["lib.rollback.prev"] = ("Вернуться к прошлой версии ({0})", "Back to the previous version ({0})"),
+        ["lib.deleteold.copy"] = ("Удалить старую копию", "Delete the old copy"),
+        ["lib.deleteold.size"] = ("Удалить старую копию (освободит {0} ГБ)", "Delete the old copy (frees {0} GB)"),
         ["lib.deleteold"] = ("Удалить прошлую версию", "Delete previous version"),
         ["lib.deleteold.confirm"] = ("Удалить прошлую версию {0}?\n\nПапка: {1}\n\nЭто нельзя отменить. Скачанные архивы модов не удаляются.", "Delete previous version {0}?\n\nFolder: {1}\n\nThis cannot be undone. Downloaded mod archives are kept."),
         ["lib.deleting"] = ("Удаляем прошлую версию…", "Deleting the previous version…"),
