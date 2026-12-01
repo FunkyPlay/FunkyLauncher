@@ -65,7 +65,12 @@ public partial class SetupView : UserControl
     private void ApplyTexts()
     {
         BackLink.Text = Loc.T("setup.back");
-        PageTitle.Text = Loc.F("setup.title", Ml.Title);
+        // style v5: the GAME big, the modlist small in cyan (Funky 01.12: game names bigger than ours)
+        var tag = Ml.Tag.ToString();
+        var game = tag.IndexOf(" · ", StringComparison.Ordinal) is var gi && gi > 0 ? tag[..gi] : Ml.Game;
+        PageTitle.Text = Loc.F("setup.title", game);
+        SetupTag.Text = (Ml.Title == Ml.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(Ml.Title.ToLowerInvariant()) : Ml.Title)
+            + (Ml.Version.Length > 0 ? (Loc.Lang == "en" ? " · version " : " · версия ") + Ml.Version : "");
         Subtitle.Text = Loc.T(Ml.GameLoaders.Count == 2 ? "setup.subtitle.2" : "setup.subtitle");
         CheckTitle.Text = Loc.T("setup.check");
         RecheckButton.Content = Loc.T("setup.recheck");
@@ -133,8 +138,8 @@ public partial class SetupView : UserControl
 
         CompositionPanel.Children.Add(new TextBlock
         {
-            Text = Loc.T("comp.title"), FontSize = 11, FontWeight = FontWeights.Bold, Foreground = (Brush)FindResource("Muted"),
-            Margin = new Thickness(0, 0, 0, 10),
+            Text = Loc.T("comp.title"), FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Muted"),
+            Margin = new Thickness(0, 0, 0, 12), // style v5: the group heading inside the card
         });
 
         if (ru != null)
@@ -144,7 +149,7 @@ public partial class SetupView : UserControl
             var seg = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
             seg.Children.Add(Segment(Loc.T("comp.lang.ru"), lang == "ru", () => PickLang("ru")));
             seg.Children.Add(Segment(Loc.T("comp.lang.en"), lang == "en", () => PickLang("en")));
-            right.Child = new Border { Background = (Brush)FindResource("CardActive"), CornerRadius = new CornerRadius(8), Padding = new Thickness(3), Child = seg };
+            right.Child = new Border { Style = (Style)FindResource("SegmentHost"), Child = seg };
             CompositionPanel.Children.Add(row);
         }
 
@@ -294,15 +299,15 @@ public partial class SetupView : UserControl
         return g;
     }
 
-    private Border Separator() => new() { Height = 1, Background = (Brush)FindResource("CardActive"), Margin = new Thickness(0, 10, 0, 10) };
+    private Border Separator() => new() { Height = 1, Background = (Brush)FindResource("Line"), Margin = new Thickness(0, 12, 0, 12) };
 
     /// <summary>One half of the Русский / English switch — a real button (mouse-up on a plain Border was lost after the install).</summary>
     private Button Segment(string text, bool selected, Action click)
     {
         var b = new Button
         {
-            Content = text, Style = (Style)FindResource(selected ? "PrimaryButton" : "SecondaryButton"),
-            Height = 32, MinWidth = 86, Padding = new Thickness(12, 0, 12, 0), Margin = new Thickness(2, 0, 2, 0),
+            Content = text, Style = (Style)FindResource(selected ? "SegmentActive" : "SegmentButton"), // style v5: a segment
+            Height = 32, MinWidth = 80, Padding = new Thickness(12, 0, 12, 0), Margin = new Thickness(0),
             FontSize = 13, FontWeight = FontWeights.SemiBold, IsEnabled = !_busy, // Design 21.11: the selected (pink) one as bold as the other
         };
         b.Click += (_, _) => click();
@@ -391,7 +396,7 @@ public partial class SetupView : UserControl
             seg.Children.Add(holder);
         }
         else seg.Children.Add(lite);
-        right.Child = new Border { Background = (Brush)FindResource("CardActive"), CornerRadius = new CornerRadius(8), Padding = new Thickness(3, 10, 3, 3), Child = seg };
+        right.Child = new Border { Style = (Style)FindResource("SegmentHost"), Child = seg };
         return row;
     }
 
@@ -443,7 +448,7 @@ public partial class SetupView : UserControl
             if (recommend == i && level != i) { b.BorderBrush = (Brush)FindResource("Cyan"); b.BorderThickness = new Thickness(1.5); }
             seg.Children.Add(b);
         }
-        right.Child = new Border { Background = (Brush)FindResource("CardActive"), CornerRadius = new CornerRadius(8), Padding = new Thickness(3, 10, 3, 3), Child = seg };
+        right.Child = new Border { Style = (Style)FindResource("SegmentHost"), Child = seg };
         return row;
     }
 
@@ -652,6 +657,15 @@ public partial class SetupView : UserControl
         }
         CheckList.Children.Clear();
         foreach (var c in _checks) CheckList.Children.Add(CheckRow(c));
+        // style v5: the summary on top — "All set: 8 of 8" in green, or how many need a fix
+        var ok = _checks.Count(c => c.State == CheckState.Ok);
+        var bad = _checks.Count(c => c.State == CheckState.Error);
+        CheckSummary.Visibility = _checks.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        CheckSummary.Background = new SolidColorBrush(bad == 0 ? Color.FromArgb(0x26, 0x34, 0xD3, 0x99) : Color.FromArgb(0x26, 0xFF, 0x3F, 0xD2));
+        CheckSummaryText.Foreground = bad == 0 ? (Brush)FindResource("Ok") : (Brush)FindResource("Pink");
+        CheckSummaryText.Text = bad == 0
+            ? (Loc.Lang == "en" ? $"✓ All set: {ok} of {_checks.Count}" : $"✓ Всё готово: {ok} из {_checks.Count}")
+            : (Loc.Lang == "en" ? $"! Needs a fix: {bad} of {_checks.Count}" : $"! Нужно поправить: {bad} из {_checks.Count}");
         ApplyMode();
         _main.RefreshNexus();
     }
@@ -660,19 +674,21 @@ public partial class SetupView : UserControl
     {
         if (c.Tool != null || c.Admin != null || c.PickGame || c.Copies != null) return ToolRow(c);
         var error = c.State == CheckState.Error;
+        // style v5: a row with a thin line under it; green check, cyan "i", pink "!"
+        var okState = c.State == CheckState.Ok;
         var icon = new Border
         {
-            Width = 28, Height = 28, CornerRadius = new CornerRadius(14), Margin = new Thickness(0, 0, 14, 0),
-            Background = error ? (Brush)FindResource("Pink") : new SolidColorBrush(Color.FromArgb(0x29, 0x7A, 0xE8, 0xFF)),
+            Width = 26, Height = 26, CornerRadius = new CornerRadius(13), Margin = new Thickness(0, 0, 14, 0), VerticalAlignment = VerticalAlignment.Center,
+            Background = error ? (Brush)FindResource("Pink") : okState ? new SolidColorBrush(Color.FromArgb(0x2E, 0x34, 0xD3, 0x99)) : new SolidColorBrush(Color.FromArgb(0x29, 0x7A, 0xE8, 0xFF)),
             Child = new TextBlock
             {
                 Text = c.State switch { CheckState.Ok => "✓", CheckState.Warning => "i", _ => "!" },
-                FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
-                Foreground = error ? (Brush)FindResource("OnPink") : (Brush)FindResource("Cyan"),
+                FontWeight = FontWeights.Bold, FontSize = 13, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+                Foreground = error ? (Brush)FindResource("OnPink") : okState ? (Brush)FindResource("Ok") : (Brush)FindResource("Cyan"),
             },
         };
-        var texts = new StackPanel();
-        texts.Children.Add(new TextBlock { Text = c.Title, FontWeight = FontWeights.SemiBold, FontSize = 14 });
+        var texts = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+        texts.Children.Add(new TextBlock { Text = c.Title, FontSize = 14.5, Foreground = error ? (Brush)FindResource("Pink") : (Brush)FindResource("Text") });
         if (!string.IsNullOrEmpty(c.Hint))
             texts.Children.Add(new TextBlock { Text = c.Hint, FontSize = 12, Foreground = (Brush)FindResource("Muted"), Margin = new Thickness(0, 2, 0, 0) });
         var row = new DockPanel();
@@ -681,8 +697,9 @@ public partial class SetupView : UserControl
         row.Children.Add(texts);
         return new Border
         {
-            Background = (Brush)FindResource(error ? "PinkSoft" : "Card"), CornerRadius = new CornerRadius(12), Padding = new Thickness(16, 12, 16, 12), Margin = new Thickness(0, 0, 0, 8),
-            BorderThickness = new Thickness(error ? 1 : 0), BorderBrush = (Brush)FindResource("Pink"),
+            Background = error ? new SolidColorBrush(Color.FromArgb(0x1F, 0xFF, 0x3F, 0xD2)) : Brushes.Transparent, CornerRadius = new CornerRadius(error ? 12 : 0),
+            Padding = new Thickness(error ? 12 : 0, 12, error ? 12 : 0, 12),
+            BorderThickness = new Thickness(0, 0, 0, 1), BorderBrush = (Brush)FindResource("Line"),
             Child = row,
         };
     }
@@ -733,8 +750,8 @@ public partial class SetupView : UserControl
         row.Children.Add(texts);
         return new Border
         {
-            Background = (Brush)FindResource("Card"), CornerRadius = new CornerRadius(12), Padding = new Thickness(16, 12, 14, 6), Margin = new Thickness(0, 0, 0, 8),
-            BorderThickness = new Thickness(1.5), BorderBrush = red, Child = row,
+            Background = new SolidColorBrush(notice ? Color.FromArgb(0x14, 0x7A, 0xE8, 0xFF) : Color.FromArgb(0x1F, 0xFF, 0x5A, 0x6A)), CornerRadius = new CornerRadius(14),
+            Padding = new Thickness(14, 12, 12, 6), Margin = new Thickness(0, 8, 0, 8), Child = row, // style v5: a soft tinted block instead of a red frame
         };
     }
 
