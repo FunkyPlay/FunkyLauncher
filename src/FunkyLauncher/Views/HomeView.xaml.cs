@@ -387,6 +387,8 @@ public partial class HomeView : UserControl
         var m = HeroModlist();
         if (m == null) { HeroPlayText.Text = Loc.T("home.r2.choose"); HeroPlaySub.Visibility = Visibility.Collapsed; return; }
         HeroPlayText.Text = Loc.F("home.r2.play", GameName(m));
+        if (_heroVideo == null && _main.Settings.HomeBg.Length == 0 && Images.Load(string.IsNullOrEmpty(m.Banner) && m.Installer == "gta" ? "res:/Assets/banner-gta.jpg" : m.Banner) is { } cover)
+            Hero.Background = new ImageBrush(cover) { Stretch = Stretch.UniformToFill, AlignmentY = AlignmentY.Center };
         string? last = null;
         try { if (Services.Build.PlayTime.Summary(m.Id).Last is { } d) last = Services.Build.PlayTime.Ago(d); } catch { }
         HeroPlaySub.Text = TitleOf(m) + (last != null ? " · " + Loc.F("home.r2.lastrun", last) : "");
@@ -428,6 +430,9 @@ public partial class HomeView : UserControl
     }
 
     /// <summary>Design r2_home (Funky 01.12): How it works, What the launcher does, Free tools, We are close, We keep in touch, the bottom line.</summary>
+    /// <summary>false until Funky says "yes" to the full home (Design 01.12).</summary>
+    private const bool FullHome = false;
+
     private void RenderSections()
     {
         HowTitle.Text = Loc.T("home.r2.how");
@@ -440,6 +445,19 @@ public partial class HomeView : UserControl
         DoesTitle.Text = Loc.T("home.r2.does");
         DoesGrid.Children.Clear();
         for (var i = 1; i <= 6; i++) DoesGrid.Children.Add(SmallCard(Loc.T($"home.r2.does{i}"), Loc.T($"home.r2.does{i}.text"), special: i == 6));
+
+        // Design 01.12: the full home (r2_home_full: what it does, tools, we're here, stay in touch) waits for Funky's "yes";
+        // until then the short r2_home — the support card stays next to "What's new"
+        foreach (var el in new UIElement[] { DoesTitle, DoesGrid, ToolsHead, ToolsGrid, NearTitle, NearGrid, TouchCard, Disclaimer })
+            el.Visibility = FullHome ? Visibility.Visible : Visibility.Collapsed;
+        if (!FullHome && SupportCard.Parent is Grid g0 && g0 != SidePanel)
+        {
+            g0.Children.Remove(SupportCard);
+            Grid.SetColumn(SupportCard, 0); Grid.SetRow(SupportCard, 1);
+            SupportCard.Margin = new Thickness(0, 16, 0, 0);
+            SidePanel.Children.Add(SupportCard);
+        }
+        if (!FullHome) return;
 
         // the free tools: not in the Nexus version (it has only a few of them)
         var nx = AppConfig.NexusEdition;

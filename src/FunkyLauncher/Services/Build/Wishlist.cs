@@ -21,6 +21,11 @@ public static class Wishlist
 {
     public const string Bot = "https://t.me/FunkyDiscountBot";
 
+    /// <summary>01.12 Funky (14), the Bots' format: ?start=s&lt;Steam appid&gt; opens the game's card in the bot at once;
+    /// no Steam id — the bot without a parameter. Only the store id goes into the link.</summary>
+    public static string BotFor(WishGame g) =>
+        g.Steam.Length is > 0 and <= 12 && g.Steam.All(char.IsAsciiDigit) ? Bot + "?start=s" + g.Steam : Bot;
+
     public static void Start()
     {
         if (AppConfig.NexusEdition) return;
@@ -181,7 +186,7 @@ public static class Wishlist
             del.ToolTip = Ui.T("Убрать из списка", "Remove from the list");
             DockPanel.SetDock(del, Dock.Right);
             row.Children.Add(del);
-            var tg = Ui.Button(Ui.T("Скидки в Telegram", "Discounts in Telegram"), () => { try { Process.Start(new ProcessStartInfo(Bot) { UseShellExecute = true }); } catch { } }, height: 38); // style v5: a grey second button
+            var tg = Ui.Button(Ui.T("Скидки в Telegram", "Discounts in Telegram"), () => { try { Process.Start(new ProcessStartInfo(BotFor(g)) { UseShellExecute = true }); } catch { } }, height: 38); // style v5: a grey second button
             DockPanel.SetDock(tg, Dock.Right);
             row.Children.Add(tg);
             var info = new StackPanel { VerticalAlignment = VerticalAlignment.Center };

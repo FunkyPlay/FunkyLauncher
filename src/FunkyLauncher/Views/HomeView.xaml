@@ -104,7 +104,7 @@
 
         <!-- we are close: support + thanks to the modders -->
         <TextBlock x:Name="NearTitle" Style="{StaticResource HomeH2}" Margin="0,26,0,12"/>
-        <Grid>
+        <Grid x:Name="NearGrid">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="16"/>

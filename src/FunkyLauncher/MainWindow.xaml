@@ -47,11 +47,19 @@
                     </UniformGrid>
                 </Border>
                 <!-- 01.12 Funky (16): the site at the bottom, between the Nexus login and the languages, with our F and a pink edge -->
-                <Button x:Name="SiteSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="42" FontSize="13.5" Margin="0,10,0,0" BorderBrush="#80FF3FD2" Click="SiteSide_Click">
-                    <StackPanel Orientation="Horizontal">
-                        <Image Source="/Assets/icon.png" Width="20" Height="20" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="SiteSideText" Text="funkylauncher.com" Margin="9,0,0,0" VerticalAlignment="Center"/>
-                    </StackPanel>
+                <Button x:Name="SiteSideButton" DockPanel.Dock="Bottom" Style="{StaticResource SecondaryButton}" Height="44" FontSize="13.5" FontWeight="SemiBold" Margin="0,10,0,0" Padding="14,0" BorderBrush="#99FF3FD2" HorizontalContentAlignment="Stretch" Click="SiteSide_Click">
+                    <!-- Design r2: the pink→cyan fill 22 % / 14 %, a pink edge, our F and ↗ -->
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#38FF3FD2" Offset="0"/>
+                            <GradientStop Color="#247AE8FF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+                    <DockPanel>
+                        <TextBlock Text="↗" DockPanel.Dock="Right" Foreground="{DynamicResource Cyan}" VerticalAlignment="Center"/>
+                        <Image Source="/Assets/icon.png" Width="22" Height="22" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="SiteSideText" Text="funkylauncher.com" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                    </DockPanel>
                 </Button>
                 <Border x:Name="NexusCard" DockPanel.Dock="Bottom" Style="{StaticResource CardBorder}" CornerRadius="16" Background="#0DFFFFFF" Padding="14,12" Cursor="Hand" MouseLeftButtonUp="Nexus_Click">
                     <StackPanel>
