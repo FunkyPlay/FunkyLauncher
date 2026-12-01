@@ -27,7 +27,7 @@ public sealed class AboutView : UserControl
     };
 
     /// <summary>Quest 3: the bot in its "for the video" mode — empty until the bots' chat switches the intake on (then the button shows).</summary>
-    private const string ClipUrl = "";
+    private const string ClipUrl = ""; // the bots: "https://t.me/FunkyLauncherBot?start=clip" — put it here when they say the intake is on
 
     public AboutView(MainWindow main)
     {
