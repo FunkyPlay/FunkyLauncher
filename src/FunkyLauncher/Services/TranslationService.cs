@@ -86,9 +86,26 @@ public static class TranslationService
         catch (OperationCanceledException) { throw; }
         catch (Exception ex)
         {
-            // the modlist works without the names: no half-made plugins stay in the load order
+            // 02.12 (Atomic update test): the plugins of the earlier build are not deleted any more — a save lists them, and
+            // their loss gave "missing content". After a failed rebuild each one becomes empty (no records, no masters: safe
+            // whatever the update changed) and stays in the load order; the names stay English until "Rebuild" works.
             Log(s, m, "FAILED " + ex);
-            try { if (Directory.Exists(target)) RemoveGenerated(target, spec.Prefix); Mo2Profile.Write(s, m, order); } catch { }
+            try
+            {
+                if (Directory.Exists(target))
+                {
+                    var kept = 0;
+                    foreach (var n in Generated(target, spec.Prefix))
+                    {
+                        var f = Path.Combine(target, n);
+                        if (EmptyFrom(File.ReadAllBytes(f)) is { } empty) { File.WriteAllBytes(f, empty); kept++; }
+                        else File.Delete(f);
+                    }
+                    if (kept > 0) Log(s, m, $"kept {kept} plugins of the earlier build as empty ones (saves list them)");
+                }
+                Mo2Profile.Write(s, m, order);
+            }
+            catch { }
             try { if (Directory.Exists(target + ".building")) Directory.Delete(target + ".building", true); } catch { }
             return new Result(false, false, 0, 0, ex.Message);
         }
