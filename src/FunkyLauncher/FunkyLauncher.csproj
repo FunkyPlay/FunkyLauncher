@@ -31,6 +31,7 @@
     <Resource Include="Assets\banner-starfield.jpg" />
     <Resource Include="Assets\banner-fallout4.jpg" />
     <Resource Include="Assets\banner-gta.jpg" />
+    <Resource Include="Assets\brand-dzen.png" />
     <Resource Include="Assets\launcher.ico" />
     <Resource Include="Assets\icon.png" />
     <Resource Include="Assets\welcome.jpg" />

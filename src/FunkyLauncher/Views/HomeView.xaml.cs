@@ -507,6 +507,24 @@ public partial class HomeView : UserControl
         TouchButtons.Children.Clear();
         // Funky 01.12 (19+26): one "Follow" block — round marks of our channels by language, then "Site · GitHub ⭐"
         TouchButtons.Children.Add(BrandIcons.Follow(() => _main.ShowAbout()));
+        // the video part (Copywriter's third edition; on since the bot takes clips, Funky's yes 01.12)
+        if (AboutView.ClipUrl.Length > 0)
+        {
+            var send = new Button { Content = Loc.T("home.r2.clip"), Style = (Style)FindResource("SecondaryButton"), Height = 40, FontSize = 13.5, Padding = new Thickness(18, 0, 18, 0), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 14, 0, 0) };
+            send.Click += (_, _) => PlayService.OpenUrl(AboutView.ClipUrl);
+            TouchButtons.Children.Add(send);
+            var small = new TextBlock { FontSize = 11.5, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0) };
+            small.Inlines.Add(new System.Windows.Documents.Run(Loc.T("home.r2.clip.small1")));
+            var terms = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(Loc.T("home.r2.clip.terms"))) { Foreground = (Brush)FindResource("Cyan"), TextDecorations = null };
+            terms.Click += (_, _) => _main.ShowAbout();
+            small.Inlines.Add(terms);
+            small.Inlines.Add(new System.Windows.Documents.Run(". "));
+            var policy = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(Loc.T("home.r2.clip.policy"))) { Foreground = (Brush)FindResource("Cyan"), TextDecorations = null };
+            policy.Click += (_, _) => PlayService.OpenUrl(Loc.Lang == "en" ? "https://funkylauncher.com/legal.html#clips-en" : "https://funkylauncher.com/legal.html#clips");
+            small.Inlines.Add(policy);
+            TouchButtons.Children.Add(small);
+            TouchText.Text = Loc.T("home.r2.touch.video");
+        }
         AboutLink.Visibility = Visibility.Collapsed; // inside the block now (Design r3)
         foreach (var b in FullHome ? Enumerable.Empty<Button>() : SocialButtons.Children.OfType<Button>())
         {
