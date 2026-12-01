@@ -41,9 +41,9 @@ public sealed class FlawWindow : Window
     private Button _addShot = null!;
     private bool _shotOpen;
 
-    private static readonly Brush Line = new SolidColorBrush(Color.FromRgb(0x34, 0x35, 0x4A));
-    private static readonly Brush Field = new SolidColorBrush(Color.FromRgb(0x15, 0x15, 0x1C));
-    private static readonly Brush Plate = new SolidColorBrush(Color.FromRgb(0x1D, 0x1D, 0x26));
+    private static readonly Brush Line = new SolidColorBrush(Color.FromRgb(0x2E, 0x2E, 0x36));
+    private static readonly Brush Field = new SolidColorBrush(Color.FromArgb(0x12, 0xFF, 0xFF, 0xFF)); // style v5: a white veil field
+    private static readonly Brush Plate = new SolidColorBrush(Color.FromRgb(0x22, 0x22, 0x2A));
     private static readonly Brush Soft = new SolidColorBrush(Color.FromRgb(0x9D, 0x9E, 0xB0));
     private static readonly Brush Small = new SolidColorBrush(Color.FromRgb(0x8D, 0x8E, 0xA0));
     private static readonly Brush Muted = new SolidColorBrush(Color.FromRgb(0xB4, 0xB5, 0xC4));
@@ -97,7 +97,7 @@ public sealed class FlawWindow : Window
         var g = new Grid();
         g.Children.Add(ph);
         g.Children.Add(box);
-        return new Border { Child = g, Margin = new Thickness(0, 7, 0, 0), CornerRadius = new CornerRadius(10), BorderBrush = Line, BorderThickness = new Thickness(1), Background = Field };
+        return new Border { Child = g, Margin = new Thickness(0, 7, 0, 0), CornerRadius = new CornerRadius(14), BorderBrush = Line, BorderThickness = new Thickness(1), Background = Field };
     }
 
     private static Brush R(string key) => (Brush)Application.Current.FindResource(key);
@@ -136,8 +136,8 @@ public sealed class FlawWindow : Window
         _addShot = Btn(Loc.T("mod.addshot"), false, (_, _) => { _shotOpen = true; ShowShotBlock(); }, small: true);
         _frame = new Border
         {
-            Width = 610, Padding = new Thickness(30, 26, 30, 24), Background = new SolidColorBrush(Color.FromRgb(0x10, 0x10, 0x16)),
-            BorderBrush = new SolidColorBrush(Color.FromRgb(0x2C, 0x2C, 0x3A)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(18),
+            Width = 610, Padding = new Thickness(30, 28, 30, 26), Background = new SolidColorBrush(Color.FromRgb(0x1B, 0x1B, 0x22)), // style v5 (Design 01.12): #1B1B22, radius 28
+            BorderBrush = new SolidColorBrush(Color.FromRgb(0x23, 0x23, 0x29)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(28),
             Margin = new Thickness(8),
         };
         _frame.Child = Form();
@@ -176,8 +176,8 @@ public sealed class FlawWindow : Window
         ShowShotBlock();
         if (_tabFlaw != null && _tabMod != null)
         {
-            _tabFlaw.Style = (Style)Application.Current.FindResource(mod ? "SecondaryButton" : "PrimaryButton");
-            _tabMod.Style = (Style)Application.Current.FindResource(mod ? "PrimaryButton" : "SecondaryButton");
+            _tabFlaw.Style = (Style)Application.Current.FindResource(mod ? "SegmentButton" : "SegmentActive"); // style v5: a segment
+            _tabMod.Style = (Style)Application.Current.FindResource(mod ? "SegmentActive" : "SegmentButton");
             _tabFlaw.Height = _tabMod.Height = 38;
             _tabFlaw.FontSize = _tabMod.FontSize = 14;
         }
@@ -224,7 +224,7 @@ public sealed class FlawWindow : Window
         var field = new Grid();
         field.Children.Add(_placeholder);
         field.Children.Add(_box);
-        root.Children.Add(new Border { Child = field, Margin = new Thickness(0, 7, 0, 0), CornerRadius = new CornerRadius(10), BorderBrush = Line, BorderThickness = new Thickness(1), Background = Field });
+        root.Children.Add(new Border { Child = field, Margin = new Thickness(0, 7, 0, 0), CornerRadius = new CornerRadius(14), BorderBrush = Line, BorderThickness = new Thickness(1), Background = Field });
 
         _addShot.HorizontalAlignment = HorizontalAlignment.Left;
         _addShot.Margin = new Thickness(0, 10, 0, 0);
