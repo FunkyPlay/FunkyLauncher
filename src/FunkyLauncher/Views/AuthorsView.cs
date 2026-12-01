@@ -36,7 +36,7 @@ public sealed class AuthorsView : UserControl
     public AuthorsView(MainWindow main)
     {
         _main = main;
-        Loc.Changed += Refresh;
+        Loc.Changed += () => { _authors = null; _listError = null; Refresh(); }; // Legal 01.12: no Russian line left on the English screen
     }
 
     private Brush Res(string key) => (Brush)FindResource(key);
@@ -222,10 +222,26 @@ public sealed class AuthorsView : UserControl
         codeRow.Children.Add(new TextBlock { Text = _code, FontSize = 20, FontWeight = FontWeights.Bold, Foreground = Res("Cyan"), FontFamily = new FontFamily("Consolas"), VerticalAlignment = VerticalAlignment.Center });
         _form.Children.Add(new Border { BorderBrush = Res("Cyan"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10), Padding = new Thickness(14, 8, 10, 8), Margin = new Thickness(0, 8, 0, 0), Child = codeRow });
         _form.Children.Add(Text(T("Временно, в описание вашей страницы доната (не на Nexus). Человек сверит: ссылка на донат есть в вашем профиле с модами, а код — на странице доната.", "Temporarily, in the description of your donation page (not on Nexus). A person checks that the donation link is in your mods profile and the code is on the donation page."), 11.5, Res("Muted"), 6));
-        var agree = new CheckBox { Margin = new Thickness(0, 14, 0, 0), Content = new TextBlock { Text = T("Я автор этих модов и разрешаю показать мой ник и ссылку. Могу отозвать в любой момент. Налоги и правила моих площадок — на мне; FunkyPlay может убрать запись.", "I'm the author of these mods and allow showing my name and link. I can withdraw any time. Taxes and my platforms' rules are on me; FunkyPlay may remove the entry."), FontSize = 12.5, TextWrapping = TextWrapping.Wrap, MaxWidth = 270 } };
-        _form.Children.Add(agree);
+        // Legal 01.12: PayPal has no page description for a code — then the check is by a letter
+        var paypal = Text(T("У PayPal нет описания страницы для кода. Мы проверим письмом: напишите нам с почты или аккаунта, указанных в вашем профиле с модами, и укажите этот код.", "PayPal has no page description for a code. We check by a letter: write to us from the e-mail or account shown in your mods profile and include this code."), 11.5, Res("Cyan"), 6);
+        paypal.Visibility = Visibility.Collapsed;
+        support.TextChanged += (_, _) => paypal.Visibility = support.Text.Contains("paypal", StringComparison.OrdinalIgnoreCase) ? Visibility.Visible : Visibility.Collapsed;
+        _form.Children.Add(paypal);
+        // Legal 01.12: the consent text is visible in full (the switch and the text side by side, the text wraps in the card)
+        var agree = new CheckBox { VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 2, 12, 0) };
+        var agreeText = new TextBlock { Text = T("Я автор этих модов и разрешаю показать мой ник, ссылку и список моих модов; почту не показывают. Могу отозвать в любой момент. Налоги и правила моих площадок — на мне; FunkyPlay может убрать запись.",
+            "I'm the author of these mods and allow showing my name, link and the list of my mods; my e-mail is not shown. I can withdraw any time. Taxes and my platforms' rules are on me; FunkyPlay may remove the entry."), FontSize = 12.5, TextWrapping = TextWrapping.Wrap, Cursor = Cursors.Hand };
+        agreeText.MouseLeftButtonUp += (_, _) => agree.IsChecked = agree.IsChecked != true;
+        var agreeRow = new DockPanel { Margin = new Thickness(0, 14, 0, 0) };
+        DockPanel.SetDock(agree, Dock.Left);
+        agreeRow.Children.Add(agree);
+        agreeRow.Children.Add(agreeText);
+        _form.Children.Add(agreeRow);
+        var policy = new TextBlock { Text = T("Политика конфиденциальности ›", "Privacy policy ›"), FontSize = 12.5, FontWeight = FontWeights.SemiBold, Foreground = Res("Cyan"), Cursor = Cursors.Hand, Margin = new Thickness(58, 6, 0, 0) };
+        policy.MouseLeftButtonUp += (_, _) => { try { Services.PlayService.OpenUrl(SiteLinks.AuthorsPrivacy); } catch { } };
+        _form.Children.Add(policy);
         var status = Text("", 12.5, Res("Cyan"), 8);
-        var send = new Button { Content = T("Отправить на проверку", "Send for review"), Height = 46, Margin = new Thickness(0, 14, 0, 0), FontSize = 15, Style = Style("PrimaryButton") };
+        var send = new Button { Content = T("Отправить на проверку", "Send for review"), Height = 46, Margin = new Thickness(0, 14, 0, 0), FontSize = 15, Style = Style("MainButton") };
         send.Click += async (_, _) =>
         {
             if (!Uri.TryCreate(profile.Text.Trim(), UriKind.Absolute, out _)) { status.Text = T("Вставьте ссылку на профиль с модами.", "Paste the link to your mods profile."); return; }
