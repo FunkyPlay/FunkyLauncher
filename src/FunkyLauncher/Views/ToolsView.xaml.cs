@@ -262,6 +262,7 @@ public partial class ToolsView : UserControl
     private List<RunningApp>? _apps;
 
     public void ShowGame() { _tool = "game"; Refresh(); }
+    public void ShowById(string id) { _tool = id; Refresh(); }
 
     private void RefreshGame()
     {

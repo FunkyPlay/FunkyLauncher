@@ -103,14 +103,16 @@ public partial class HomeView : UserControl
         PremiumText.Text = Loc.T("start.premium");
         FreeText.Text = Loc.T("start.free");
         PremiumLine.Text = Loc.T("home.v5.premium");
-        LibraryButton.Content = Loc.T("start.library");
+        RenderHeroPlay();
+        AllGamesButton.Content = Loc.T("home.r2.allgames");
+        RenderSections();
         NewsTitle.Text = Loc.T("home.news");
         AllNews.Text = Loc.T("home.news.all");
         AllNews.FontWeight = FontWeights.SemiBold;
         WhatsNewTitle.Text = Loc.F("start.whatsnew", AppConfig.Version);
         RenderWhatsNew();
-        SupportTitle.Text = Loc.T("start.support");
-        SupportText.Text = Loc.T(AppConfig.NexusEdition ? "start.support.text.nexus" : "start.support.text");
+        SupportTitle.Text = Loc.T("home.r2.support.title");
+        SupportText.Text = Loc.T(AppConfig.NexusEdition ? "start.support.text.nexus" : "home.r2.support.text");
         SupportButton.Content = Loc.T("start.support.write");
         ReportButton.Content = Loc.T("start.support.report");
         SupportButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no support chat
@@ -143,10 +145,6 @@ public partial class HomeView : UserControl
         SocialButtons.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no links to our channels
         Grid.SetColumn(SidePanel, en ? 0 : 2);
         Grid.SetColumnSpan(SidePanel, en ? 3 : 1);
-        SideCol2.Width = en ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
-        Grid.SetRow(SupportCard, en ? 0 : 1);
-        Grid.SetColumn(SupportCard, en ? 1 : 0);
-        SupportCard.Margin = en ? new Thickness(12, 0, 0, 0) : new Thickness(0, 12, 0, 0);
     }
 
 #if !NEXUS
@@ -229,7 +227,7 @@ public partial class HomeView : UserControl
             grid.Children.Add(info);
             var card = new Border
             {
-                Height = 280, Margin = new Thickness(0, 0, 16, 0), CornerRadius = new CornerRadius(26), ClipToBounds = true, BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(1),
+                Height = 210, Margin = new Thickness(0, 0, 16, 0), CornerRadius = new CornerRadius(26), ClipToBounds = true, BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(1),
                 Background = img != null ? new ImageBrush(img) { Stretch = Stretch.UniformToFill } : new LinearGradientBrush(Color.FromRgb(0x24, 0x18, 0x2C), Color.FromRgb(0x12, 0x12, 0x1A), 60),
                 Cursor = System.Windows.Input.Cursors.Hand, Child = grid,
             };
@@ -368,6 +366,129 @@ public partial class HomeView : UserControl
     }
 
     private void Library_Click(object sender, RoutedEventArgs e) => _main.ShowLibrary();
+
+    /// <summary>The modlist the big button plays: the one played last, else the selected installed one, else none.</summary>
+    private Modlist? HeroModlist()
+    {
+        var s = _main.Settings;
+        var inst = Catalog.Items.Where(m => m.IsReleased && s.IsInstalled(m)).ToList();
+        if (inst.Count == 0) return null;
+        try
+        {
+            var last = inst.Select(m => (m, Services.Build.PlayTime.Summary(m.Id).Last)).Where(x => x.Last != null).OrderByDescending(x => x.Last).FirstOrDefault();
+            if (last.m != null) return last.m;
+        }
+        catch { }
+        return _main.Selected is { } sel && inst.Contains(sel) ? sel : inst[0];
+    }
+
+    private void RenderHeroPlay()
+    {
+        var m = HeroModlist();
+        if (m == null) { HeroPlayText.Text = Loc.T("home.r2.choose"); HeroPlaySub.Visibility = Visibility.Collapsed; return; }
+        HeroPlayText.Text = Loc.F("home.r2.play", GameName(m));
+        string? last = null;
+        try { if (Services.Build.PlayTime.Summary(m.Id).Last is { } d) last = Services.Build.PlayTime.Ago(d); } catch { }
+        HeroPlaySub.Text = TitleOf(m) + (last != null ? " · " + Loc.F("home.r2.lastrun", last) : "");
+        HeroPlaySub.Visibility = Visibility.Visible;
+    }
+
+    private void HeroPlay_Click(object sender, RoutedEventArgs e)
+    {
+        if (HeroModlist() is { } m) _main.Select(m); // its page with PLAY
+        else _main.ShowLibrary();
+    }
+
+    private void AllTools_Click(object sender, RoutedEventArgs e) => _main.ShowTools();
+    private void Authors_Click(object sender, RoutedEventArgs e) => _main.ShowAuthors();
+
+    private static string GameName(Modlist m)
+    {
+        var tag = m.Tag.ToString();
+        var game = tag.IndexOf(" · ", StringComparison.Ordinal) is var gi && gi > 0 ? tag[..gi] : m.Game;
+        return game.StartsWith("Grand Theft Auto V", StringComparison.Ordinal) ? "GTA V" : game;
+    }
+
+    private static string TitleOf(Modlist m) =>
+        m.Title.StartsWith("Grand Theft Auto", StringComparison.OrdinalIgnoreCase) ? "Enhanced"
+        : m.Title == m.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(m.Title.ToLowerInvariant()) : m.Title;
+
+    private Border SmallCard(string title, string text, string? lead = null, bool special = false, Action? click = null)
+    {
+        var dock = new DockPanel();
+        if (lead != null)
+            dock.Children.Add(new TextBlock { Text = lead, FontFamily = (FontFamily)FindResource("TitleFont"), FontSize = 44, FontWeight = FontWeights.Bold, Foreground = (Brush)FindResource("BrandGradient"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 16, 0) });
+        var st = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+        st.Children.Add(new TextBlock { Text = title, FontSize = 15.5, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        st.Children.Add(new TextBlock { Text = text, FontSize = 13, LineHeight = 19, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 5, 0, 0) });
+        dock.Children.Add(st);
+        var b = new Border { Style = (Style)FindResource(special ? "SpecialCardBorder" : "CardBorder"), Padding = new Thickness(20, 18, 20, 18), Margin = new Thickness(0, 0, 16, 16), Child = dock };
+        if (click != null) { b.Cursor = System.Windows.Input.Cursors.Hand; b.MouseLeftButtonUp += (_, _) => click(); }
+        return b;
+    }
+
+    /// <summary>Design r2_home (Funky 01.12): How it works, What the launcher does, Free tools, We are close, We keep in touch, the bottom line.</summary>
+    private void RenderSections()
+    {
+        HowTitle.Text = Loc.T("home.r2.how");
+        HowGrid.Children.Clear();
+        for (var i = 1; i <= 3; i++) HowGrid.Children.Add(SmallCard(Loc.T($"home.r2.how{i}"), Loc.T($"home.r2.how{i}.text"), i.ToString()));
+
+        GamesTitle.Text = Loc.T("home.r2.games");
+        GamesLink.Text = Loc.T("home.r2.games.link");
+
+        DoesTitle.Text = Loc.T("home.r2.does");
+        DoesGrid.Children.Clear();
+        for (var i = 1; i <= 6; i++) DoesGrid.Children.Add(SmallCard(Loc.T($"home.r2.does{i}"), Loc.T($"home.r2.does{i}.text"), special: i == 6));
+
+        // the free tools: not in the Nexus version (it has only a few of them)
+        var nx = AppConfig.NexusEdition;
+        ToolsHead.Visibility = ToolsGrid.Visibility = nx ? Visibility.Collapsed : Visibility.Visible;
+        ToolsTitle.Text = Loc.T("home.r2.tools");
+        ToolsLink.Text = Loc.T("home.r2.tools.link");
+        ToolsGrid.Children.Clear();
+        if (!nx)
+        {
+            ToolsGrid.Children.Add(SmallCard(Loc.T("tools.backup"), Loc.T("home.r2.t.backup"), click: () => _main.ShowTool("backup")));
+            ToolsGrid.Children.Add(SmallCard(Loc.T("tools.game"), Loc.T("home.r2.t.game"), click: () => _main.ShowTool("game")));
+            ToolsGrid.Children.Add(SmallCard(Loc.T("tools.shoot"), Loc.T("home.r2.t.shoot"), click: () => _main.ShowTool("shoot")));
+            ToolsGrid.Children.Add(SmallCard(Loc.T("tools.screen"), Loc.T("home.r2.t.screen"), click: () => _main.ShowTool("screen")));
+            ToolsGrid.Children.Add(SmallCard(Loc.T("tools.player"), Loc.T("home.r2.t.player"), click: () => _main.ShowTool("player")));
+            ToolsGrid.Children.Add(SmallCard(Loc.T("nav.soft"), Loc.T("home.r2.t.soft"), click: () => _main.ShowSoft()));
+        }
+
+        NearTitle.Text = Loc.T("home.r2.near");
+        SupportRows.Children.Clear();
+        foreach (var k in nx ? new[] { "home.r2.sup2" } : new[] { "home.r2.sup1", "home.r2.sup2", "home.r2.sup3" })
+        {
+            var t = new TextBlock { FontSize = 13, TextWrapping = TextWrapping.Wrap, Foreground = (Brush)FindResource("Text2") };
+            var parts = Loc.T(k).Split('|');
+            t.Inlines.Add(new System.Windows.Documents.Run(parts[0]) { FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Text") });
+            if (parts.Length > 1) t.Inlines.Add(new System.Windows.Documents.Run(" — " + parts[1]));
+            SupportRows.Children.Add(new Border { BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(18, 9, 0, 9), Child = t });
+        }
+        ModdersCard.Visibility = nx ? Visibility.Collapsed : Visibility.Visible; // the authors page is not in the Nexus version
+        ModdersTitle.Text = Loc.T("home.r2.modders");
+        ModdersText.Text = Loc.T("home.r2.modders.text");
+        ModdersButton.Content = Loc.T("home.r2.modders.button");
+        ModdersLink.Content = Loc.T("home.r2.modders.link");
+
+        TouchCard.Visibility = nx ? Visibility.Collapsed : Visibility.Visible;
+        TouchTitle.Text = Loc.T("home.r2.touch");
+        TouchText.Text = Loc.T("home.r2.touch.text");
+        TouchButtons.Children.Clear();
+        foreach (var b in SocialButtons.Children.OfType<Button>())
+        {
+            if (b.Visibility != Visibility.Visible && b.Name is "InstagramButton" or "TikTokButton" && Loc.Lang != "en") continue;
+            var copy = (Button)System.Windows.Markup.XamlReader.Parse(System.Windows.Markup.XamlWriter.Save(b));
+            copy.Name = ""; copy.Margin = new Thickness(8, 4, 0, 4);
+            var src = b;
+            copy.Click += (_, _) => src.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            copy.SetBinding(VisibilityProperty, new System.Windows.Data.Binding("Visibility") { Source = src });
+            TouchButtons.Children.Add(copy);
+        }
+        Disclaimer.Text = Loc.T("home.r2.disclaimer");
+    }
     // "Contact support": the support bot with a ready message (was the news channel)
     private void Support_Click(object sender, RoutedEventArgs e) =>
         PlayService.OpenSupportChat(Loc.T("support.write.text"), _main.Settings, _main.Selected);

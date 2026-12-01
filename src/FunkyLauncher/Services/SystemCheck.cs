@@ -258,10 +258,15 @@ public static class SystemCheck
             : new CheckItem(CheckState.Error, Loc.T("check.nexus.no"), Loc.T("check.nexus.hint")));
 
         // honest note on how downloading works (wording checked by the legal chat): both ways, same weight, no sales pitch
-        if (!installed)
+        // 01.12 Funky (4): the Nexus Premium / Slow download note only for the modlists whose mods come from Nexus;
+        // a Sims modlist (CurseForge) gets its own note, GTA none
+        if (!installed && ml.Installer != "gta")
         {
             var files = nexusList ? Addons.Base(ml.Id)?.Mods.Count ?? ml.ModCount : ml.ModCount;
-            items.Add(new CheckItem(CheckState.Warning, Loc.T("check.download.how"), Loc.F("check.download.hint", files)));
+            if (ml.Game.Contains("Sims", StringComparison.OrdinalIgnoreCase))
+                items.Add(new CheckItem(CheckState.Warning, Loc.T("check.download.how"), Loc.T("check.download.cf")));
+            else
+                items.Add(new CheckItem(CheckState.Warning, Loc.T("check.download.how"), Loc.F("check.download.hint", files)));
         }
 
         return items;

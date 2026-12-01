@@ -649,6 +649,14 @@ public partial class MainWindow : Window
         else NavTools.IsChecked = true;
     }
 
+    /// <summary>A free tool from the home page: player is its own window, the rest are pages in Tools.</summary>
+    public void ShowTool(string id)
+    {
+        ShowTools();
+        if (id == "player") _tools.OpenPlayer(); else _tools.ShowById(id);
+    }
+
+
     public void ShowLibrary()
     {
         if (NavLibrary.IsChecked == true) { _library.Refresh(); Page.Content = _library; }

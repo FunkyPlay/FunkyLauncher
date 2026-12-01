@@ -305,6 +305,9 @@ public partial class LibraryView : UserControl
         ReqPanel.Visibility = req.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         ReqTitle.Text = Loc.T("lib.requirements");
         ReqText.Text = req;
+        var sims = m.Game.Contains("Sims", StringComparison.OrdinalIgnoreCase);
+        DownloadHint.Text = sims ? Loc.T("check.download.cf") : Loc.T("home.v5.premium");
+        DownloadHint.Visibility = m.IsReleased && !installed && m.Installer != "gta" && !AppConfig.NexusEdition ? Visibility.Visible : Visibility.Collapsed;
         Sub.Text = !m.IsReleased ? Loc.F("home.sub.soon", m.Author)
             : installed ? Loc.F("home.sub.installed", m.Author, m.Version, s.InstallDir(m))
             : Loc.F("home.sub.notinstalled", m.Author, m.Version);
@@ -312,7 +315,7 @@ public partial class LibraryView : UserControl
         MainButton.IsEnabled = m.IsReleased;
         // 01.12 Funky (12 → A): an icon + a coloured edge — folder yellow, MO2 cyan, report pink
         Tint(FolderButton, "", Loc.T("home.folder"), "#FFD166");
-        Tint(Mo2Button, "", Loc.T("home.mo2"), "#7AE8FF");
+        Tint(Mo2Button, "", Loc.T("home.mo2"), "#7AE8FF");
         FolderButton.IsEnabled = Mo2Button.IsEnabled = installed;
         FolderButton.Visibility = Mo2Button.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;
         MoreButton.Visibility = installed && m.Installer != "gta" && Services.Build.BuildTools.Group("menu").Count > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -396,7 +399,7 @@ public partial class LibraryView : UserControl
     private void ShowFlawLine(Modlist m, bool installed)
     {
         FlawButton.Visibility = FlawLine.Visibility = installed && !AppConfig.NexusEdition ? Visibility.Visible : Visibility.Collapsed;
-        Tint(FlawButton, "", Loc.T("flaw.button"), "#FF3FD2");
+        Tint(FlawButton, "", Loc.T("flaw.button"), "#FF3FD2");
         FlawLine.Text = Loc.T("flaw.call") + " " + Loc.T("flaw.call.mod");
     }
 
@@ -454,6 +457,7 @@ public partial class LibraryView : UserControl
         row.Children.Add(new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center });
         b.Content = row;
         b.BorderBrush = new SolidColorBrush(Color.FromArgb(0xB3, c.R, c.G, c.B));
+        b.Background = new SolidColorBrush(Color.FromArgb(0x12, c.R, c.G, c.B)); // r2_buttons: a barely visible fill
     }
 
     private void OtherVersions_Click(object sender, RoutedEventArgs e)

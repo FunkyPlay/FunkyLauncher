@@ -112,6 +112,8 @@
                         <StackPanel x:Name="ReqPanel">
                             <TextBlock x:Name="ReqTitle" FontFamily="{StaticResource TitleFont}" FontWeight="SemiBold" FontSize="22" Margin="0,0,0,10"/>
                             <TextBlock x:Name="ReqText" FontSize="13" LineHeight="20" Foreground="{StaticResource Text2}" TextWrapping="Wrap"/>
+                            <!-- 01.12 Funky (4): how the files download — only on the pages of the Nexus modlists (Sims: CurseForge) -->
+                            <TextBlock x:Name="DownloadHint" FontSize="12.5" LineHeight="19" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,10,0,0" Visibility="Collapsed"/>
                             <Border Height="1" Background="{StaticResource Line}" Margin="0,16,0,14"/>
                         </StackPanel>
                         <TextBlock x:Name="StatusTitle" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8"/>
