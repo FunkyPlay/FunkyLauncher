@@ -47,7 +47,7 @@
                             <TextBlock x:Name="FreeText" FontSize="12.5" Foreground="#C6F7FF" TextWrapping="Wrap"/>
                         </Border>
                     </Grid>
-                    <Button x:Name="LibraryButton" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,22,0,0" Click="Library_Click"/>
+                    <Button x:Name="LibraryButton" Style="{StaticResource MainButton}" HorizontalAlignment="Left" Margin="0,22,0,0" Click="Library_Click"/>
                 </StackPanel>
 
                 <!-- corners of the picture -->
