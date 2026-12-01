@@ -69,7 +69,7 @@ public static class Vote
         }
         var status = Ui.Text("", 12.5, Ui.Cyan, top: 6);
         var box = new StackPanel();
-        var show = Ui.Button(Ui.T("Показать голосование", "Show the vote"), async () => await LoadAsync(box, status), primary: true, height: 46);
+        var show = Ui.Button(Ui.T("Голосовать", "Vote"), async () => await LoadAsync(box, status), primary: true, height: 46);
         show.Style = (Style)Application.Current.FindResource("MainButton"); show.HorizontalAlignment = HorizontalAlignment.Left;
         root.Children.Add(show);
         root.Children.Add(Ui.Text(Ui.T("По нажатию отправим на наш сервер случайный номер лаунчера и язык — чтобы считать один голос с лаунчера. Имя и почта не нужны.",

@@ -137,6 +137,10 @@ public static class Wishlist
         }
         head.Children.Add(new TextBlock { Text = Ui.T("Мой список", "My list"), FontFamily = (FontFamily)Application.Current.FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 22 });
         root.Children.Add(head);
+        // Funky 01.12 (24): what this is and how it works, in two lines
+        root.Children.Add(new TextBlock { Text = Ui.T("Добавь игры, которые хочешь купить, — лаунчер покажет цену и скидку. Хочешь узнать, когда подешевеет, — жми «Скидки в Telegram», бот напишет сам.",
+            "Add the games you want to buy — the launcher shows the price and the discount. Want to know when it gets cheaper? Press \"Discounts in Telegram\" and the bot writes to you."),
+            FontSize = 13.5, LineHeight = 20, TextWrapping = TextWrapping.Wrap, Foreground = Ui.Muted, Margin = new Thickness(0, -4, 0, 14) });
 
         // find and add
         var search = new TextBox { Height = 44, FontSize = 13.5, VerticalContentAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0), ToolTip = Ui.T("Название игры", "Game title") };
@@ -166,7 +170,13 @@ public static class Wishlist
         var searchRow = new DockPanel();
         DockPanel.SetDock(find, Dock.Right);
         searchRow.Children.Add(find);
-        searchRow.Children.Add(search);
+        var hint = new TextBlock { Text = Ui.T("Название игры, например Cyberpunk 2077", "Game title, e.g. Cyberpunk 2077"), Foreground = Ui.Muted, FontSize = 13.5, Margin = new Thickness(14, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false };
+        search.TextChanged += (_, _) => hint.Visibility = search.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+        var searchHost = new Grid { Margin = new Thickness(0, 0, 10, 0) };
+        search.Margin = new Thickness(0);
+        searchHost.Children.Add(search);
+        searchHost.Children.Add(hint);
+        searchRow.Children.Add(searchHost);
         root.Children.Add(searchRow);
         root.Children.Add(found);
         root.Children.Add(status);
