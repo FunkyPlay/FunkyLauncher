@@ -101,7 +101,7 @@ public partial class HomeView : UserControl
         StartText.Text = Loc.T("start.text");
         PremiumText.Text = Loc.T("start.premium");
         FreeText.Text = Loc.T("start.free");
-        PremiumLine.Text = PremiumText.Text + " " + FreeText.Text;
+        PremiumLine.Text = Loc.T("home.v5.premium");
         LibraryButton.Content = Loc.T("start.library");
         NewsTitle.Text = Loc.T("home.news");
         AllNews.Text = Loc.T("home.news.all");
@@ -213,7 +213,8 @@ public partial class HomeView : UserControl
             var img = Images.Load(banner);
             var tag = m.Tag.ToString();
             var game = tag.IndexOf(" · ", StringComparison.Ordinal) is var gi && gi > 0 ? tag[..gi] : m.Game;
-            var title = m.Title == m.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(m.Title.ToLowerInvariant()) : m.Title;
+            if (game.StartsWith("Grand Theft Auto V", StringComparison.Ordinal)) game = "GTA V"; // the long name does not fit a quarter card
+            var title = m.Title.StartsWith("Grand Theft Auto", StringComparison.OrdinalIgnoreCase) ? "Enhanced" : m.Title == m.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(m.Title.ToLowerInvariant()) : m.Title;
             var (chip, fg) = !m.IsReleased ? (Loc.T("lib.soon"), "Text2") : installed ? (Loc.T("lib.installed"), "Cyan") : (m.Beta ? Loc.T("lib.beta") : Loc.T("lib.available.nosize"), "Pink");
             var grid = new Grid();
             grid.Children.Add(new Border { CornerRadius = new CornerRadius(26), Background = new LinearGradientBrush(Color.FromArgb(0, 6, 6, 9), Color.FromArgb(0xF2, 6, 6, 9), 90) { StartPoint = new Point(0, 0.35), EndPoint = new Point(0, 1) } });

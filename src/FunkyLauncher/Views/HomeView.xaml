@@ -13,7 +13,7 @@
         </Border>
 
         <!-- Hero: FunkyPlay brand, not tied to one game -->
-        <Border x:Name="Hero" CornerRadius="30" ClipToBounds="True" Height="360">
+        <Border x:Name="Hero" CornerRadius="30" ClipToBounds="True" MinHeight="360">
             <Border.Background>
                 <!-- style v5 (Design launcher.png, Funky 01.12): a game cover behind the header, dark on the left -->
                 <ImageBrush ImageSource="/Assets/banner-starfield.jpg" Stretch="UniformToFill" AlignmentY="Center"/>
@@ -28,7 +28,7 @@
                         </LinearGradientBrush>
                     </Border.Background>
                 </Border>
-                <StackPanel VerticalAlignment="Center" Margin="48,0,170,0" MaxWidth="820" HorizontalAlignment="Left">
+                <StackPanel VerticalAlignment="Center" Margin="48,40,170,40" MaxWidth="820" HorizontalAlignment="Left">
                     <TextBlock x:Name="BrandTag" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Cyan}" Margin="0,0,0,10"/>
                     <!-- the title in two lines, the second in the brand gradient -->
                     <TextBlock x:Name="StartTitle" FontFamily="{StaticResource TitleFont}" FontWeight="Bold" FontSize="50" TextWrapping="Wrap"/>

@@ -294,6 +294,7 @@ public static class Loc
         ["home.v5.line1"] = ("Сборки модов.", "Mod packs."),
         ["home.v5.line2"] = ("Скачать, установить, играть.", "Download, install, play."),
         ["home.v5.caption"] = ("На кадре: Starfield · Nova Nights", "On the picture: Starfield · Nova Nights"),
+        ["home.v5.premium"] = ("С Nexus Premium файлы качаются сами; без него — бесплатно, кнопкой «Slow download».", "With Nexus Premium files download by themselves; without it — free, with the \"Slow download\" button."),
         ["start.title"] = ("FUNKY LAUNCHER", "FUNKY LAUNCHER"),
         ["start.brand"] = ("FunkyPlay · игры · моды · софт", "FunkyPlay · games · mods · software"),
         ["start.brand.nexus"] = ("FunkyPlay · игры · моды", "FunkyPlay · games · mods"),
