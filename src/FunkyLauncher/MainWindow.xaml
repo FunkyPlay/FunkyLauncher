@@ -54,16 +54,16 @@
                             <TextBlock x:Name="NexusAction" Visibility="Collapsed"/>
                         </StackPanel>
                     </Border>
-                    <Button x:Name="SiteSideButton" Grid.Column="1" Style="{StaticResource SecondaryButton}" Height="30" Padding="10,0,12,0" FontSize="12.5" Margin="0,0,8,0" Click="SiteSide_Click">
+                    <Button x:Name="SiteSideButton" Grid.Column="1" Style="{StaticResource SecondaryButton}" Height="30" Padding="8,0,10,0" FontSize="12" Margin="6,0,6,0" Click="SiteSide_Click">
                         <StackPanel Orientation="Horizontal">
                             <Image Source="/Assets/icon.png" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
                             <TextBlock x:Name="SiteSideText" Margin="6,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
-                    <Border x:Name="LangSwitch" Grid.Column="2" Style="{StaticResource SegmentHost}" Width="104">
+                    <Border x:Name="LangSwitch" Grid.Column="2" Style="{StaticResource SegmentHost}" Width="78" Padding="3">
                         <UniformGrid Columns="2">
-                            <RadioButton x:Name="LangRu" Content="RU" Style="{StaticResource LangButton}" GroupName="lang" Height="28" FontSize="12" Checked="Lang_Checked"/>
-                            <RadioButton x:Name="LangEn" Content="EN" Style="{StaticResource LangButton}" GroupName="lang" Height="28" FontSize="12" Checked="Lang_Checked"/>
+                            <RadioButton x:Name="LangRu" Content="RU" Style="{StaticResource LangButton}" GroupName="lang" Height="26" FontSize="11.5" Checked="Lang_Checked"/>
+                            <RadioButton x:Name="LangEn" Content="EN" Style="{StaticResource LangButton}" GroupName="lang" Height="26" FontSize="11.5" Checked="Lang_Checked"/>
                         </UniformGrid>
                     </Border>
                 </Grid>
