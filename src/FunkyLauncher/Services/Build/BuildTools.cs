@@ -200,6 +200,8 @@ public sealed class BuildData
     // voting (28.11): a random number of this launcher and its key, made at the first press
     public string VoteInstall { get; set; } = "";
     public string VoteKey { get; set; } = "";
+    /// <summary>The answer this launcher voted for (kept here: the list is asked without the launcher's number).</summary>
+    public string VoteMine { get; set; } = "";
 
     public static void Load()
     {
