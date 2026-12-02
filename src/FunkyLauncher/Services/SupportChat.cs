@@ -281,8 +281,12 @@ public static class SupportChat
         try
         {
             using var http = Http();
-            var url = $"{Api}/messages?install={me.Install}&key={me.Key}&after={after}";
-            var fresh = await http.GetFromJsonAsync<List<ChatMessage>>(url, token) ?? new();
+            // the key goes in the body, not in the address (a server or proxy error log keeps addresses). Only a server
+            // without this path yet (404 / 405) gets the old GET; a network error never falls back to it
+            using var resp = await http.PostAsJsonAsync(Api + "/messages", new { install = me.Install, key = me.Key, after }, token);
+            var fresh = resp.StatusCode is System.Net.HttpStatusCode.NotFound or System.Net.HttpStatusCode.MethodNotAllowed
+                ? await http.GetFromJsonAsync<List<ChatMessage>>($"{Api}/messages?install={me.Install}&key={me.Key}&after={after}", token) ?? new()
+                : await resp.EnsureSuccessStatusCode().Content.ReadFromJsonAsync<List<ChatMessage>>(token) ?? new();
             if (fresh.Count > 0)
             {
                 history.AddRange(fresh.Where(f => history.All(h => h.Id != f.Id)));
