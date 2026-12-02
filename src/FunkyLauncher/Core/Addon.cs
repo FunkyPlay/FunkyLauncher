@@ -331,7 +331,8 @@ public static class Addons
             {
                 try
                 {
-                    var json = await http.GetStringAsync(OnlineBase + Uri.EscapeDataString($"{id}-{kind}.json"), token);
+                    var gta = id == Services.GtaInstallService.ModlistId;
+                    var json = await http.GetStringAsync(OnlineBase + Uri.EscapeDataString(gta ? Services.GtaInstallService.PackFile(kind) : $"{id}-{kind}.json"), token);
                     if (id == Services.GtaInstallService.ModlistId)
                     {
                         // 0.1.24: the GTA packs have their own shape (GtaInstallService.Pack) — the AddonFile check threw
@@ -352,7 +353,7 @@ public static class Addons
                         var a = JsonSerializer.Deserialize<AddonFile>(json);
                         if (a == null || a.ModlistId != id || a.Mods.Count == 0) continue;
                     }
-                    var file = CacheFile(id, kind);
+                    var file = gta ? Path.Combine(AppConfig.DataDir, "addons", Services.GtaInstallService.PackFile(kind)) : CacheFile(id, kind);
                     Directory.CreateDirectory(Path.GetDirectoryName(file)!);
                     await File.WriteAllTextAsync(file, json, token);
                 }

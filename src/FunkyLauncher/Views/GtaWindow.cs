@@ -204,6 +204,9 @@ public sealed class GtaWindow : Window
         if (nve && Level >= 1 && installed && GtaInstallService.MissingNveDlcItems(_game) is { } missing)
             // first in the list and marked as needed (Funky 26.11: at the bottom as "optional" it was missed)
             steps.Children.Insert(1, NveDlcStep(missing, GtaInstallService.NveDlclist(_game)));
+        // 0.1.25: the line of a pack we no longer install (Benny's, it hangs the game with SPA II) is taken out by the player too
+        if (nve && installed && GtaInstallService.StaleNveDlcItems(_game) is { Count: > 0 } stale)
+            steps.Children.Insert(1, NveDlcStep(stale, GtaInstallService.NveDlclist(_game), "gta.nvedlc.old"));
         // the player's own steps go right under the game folder: they decide whether INSTALL opens
         _body.Children.Insert(1, Wrap(steps));
 
@@ -268,10 +271,10 @@ public sealed class GtaWindow : Window
         return box;
     }
 
-    private FrameworkElement NveDlcStep(List<string> missing, string file)
+    private FrameworkElement NveDlcStep(List<string> missing, string file, string text = "gta.nvedlc")
     {
         var done = missing.Count == 0;
-        var step = (DockPanel)Step(Loc.T("gta.nvedlc.title"), Loc.F("gta.nvedlc.note", missing.Count), done, true, "", null);
+        var step = (DockPanel)Step(Loc.T(text + ".title"), Loc.F(text + ".note", text == "gta.nvedlc" ? missing.Count : string.Join(" ", missing)), done, true, "", null);
         if (done) return step;
         // three buttons: under the text, not beside it (the note is long)
         var actions = new WrapPanel { Margin = new Thickness(-8, 8, 0, 0) };

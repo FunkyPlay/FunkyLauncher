@@ -12,7 +12,7 @@ namespace FunkyLauncher.Services;
 
 /// <summary>
 /// 0.1.23: GTA V Enhanced — no MO2 here: the mods go straight into the game folder. Three versions from three packs
-/// (addons/gta5-main.json = Standard, + gta5-high.json = High, + gta5-heavy.json = Ultra; High and Ultra need
+/// (addons/gta5v2-main.json = Standard, + gta5v2-high.json = High, + gta5v2-heavy.json = Ultra; High and Ultra need
 /// NaturalVision Enhanced, which the player installs himself). Every file we write is listed in
 /// &lt;game&gt;\_FunkyPlay\installed.txt and every file we overwrite is kept in &lt;game&gt;\_FunkyPlay\backup, so
 /// "Restore clean game" puts the folder back exactly. NVE's own files are never edited or replaced (Legal 25.11):
@@ -21,6 +21,13 @@ namespace FunkyLauncher.Services;
 public static class GtaInstallService
 {
     public const string ModlistId = "gta5";
+
+    /// <summary>
+    /// The packs of 0.1.25 and later. Launchers up to 0.1.24.2 download gta5-*.json from main by themselves and know neither
+    /// iniOnce, "{ru?…}" nor retire: they would write these as they are and leave Benny's pack next to SPA II (endless
+    /// "GTA Online" loading, Funky test 02.12). So the new data has its own name and gta5-*.json stays as 0.1.24 left it.
+    /// </summary>
+    public static string PackFile(string kind) => $"gta5v2-{kind}.json";
     public const string GameExe = "GTA5_Enhanced.exe";
     /// <summary>Settings.InstallDirs key of the game folder (the modlist's own install folder keeps the downloads).</summary>
     public const string GameKey = "gta5-game";
@@ -74,6 +81,8 @@ public static class GtaInstallService
         [JsonPropertyName("default")] public bool? Default { get; set; }
         [JsonPropertyName("noOverwrite")] public bool NoOverwrite { get; set; }
         [JsonPropertyName("provides")] public string? Provides { get; set; }
+        // files of ours from an older version that must be gone before this mod is laid down (SPA II: Benny's bennys_sp pack)
+        [JsonPropertyName("retire")] public List<string> Retire { get; set; } = new();
 
         public bool OnHold => Hold is { ValueKind: JsonValueKind.Object };
         public bool IsManual => Install.Type == "manual";
@@ -108,11 +117,11 @@ public static class GtaInstallService
         try
         {
             string? json = null;
-            var cached = Path.Combine(AppConfig.DataDir, "addons", $"{ModlistId}-{kind}.json");
+            var cached = Path.Combine(AppConfig.DataDir, "addons", PackFile(kind));
             if (File.Exists(cached)) json = File.ReadAllText(cached);
             if (json == null)
             {
-                var r = System.Windows.Application.GetResourceStream(new Uri($"pack://application:,,,/addons/{ModlistId}-{kind}.json"));
+                var r = System.Windows.Application.GetResourceStream(new Uri($"pack://application:,,,/addons/{PackFile(kind)}"));
                 if (r == null) return null;
                 using var sr = new StreamReader(r.Stream);
                 json = sr.ReadToEnd();
@@ -151,6 +160,26 @@ public static class GtaInstallService
             .Where(item => text.IndexOf(item, StringComparison.OrdinalIgnoreCase) < 0)
             .Select(item => "\t\t<Item>" + item + "</Item>")
             .ToList();
+    }
+
+    /// <summary>
+    /// The lines of our retired packs (Benny's bennys_sp) the player once pasted into NVE's dlclist.xml: only read, never
+    /// edited (Legal 25/26.11) - the page shows them and he takes them out himself. A line of a pack still there is not ours to name.
+    /// </summary>
+    public static List<string> StaleNveDlcItems(string game)
+    {
+        var file = NveDlclist(game);
+        if (!File.Exists(file)) return new();
+        string text;
+        try { text = File.ReadAllText(file); } catch { return new(); }
+        return (LoadPack("main")?.Mods ?? new()).SelectMany(x => x.Retire)
+            .Where(r => r.StartsWith("{dlcpacks}/", StringComparison.Ordinal))
+            .Select(r => r["{dlcpacks}/".Length..].Split('/')[0])
+            .Where(p => !File.Exists(Path.Combine(game, "mods", "update", "x64", "dlcpacks", p, "dlc.rpf")))
+            .Select(p => "dlcpacks:/" + p + "/")
+            .Where(item => text.IndexOf(item, StringComparison.OrdinalIgnoreCase) >= 0)
+            .Select(item => "<Item>" + item + "</Item>")
+            .Distinct().ToList();
     }
 
     private static string OursDir(string game) => Path.Combine(game, "_FunkyPlay");
@@ -284,6 +313,7 @@ public static class GtaInstallService
             token.ThrowIfCancellationRequested();
             var x = plan.Install[i];
             var name = string.IsNullOrEmpty(x.DisplayName) ? x.Id : x.DisplayName;
+            var retired = new List<string>();
             try
             {
                 string archive = "";
@@ -345,6 +375,15 @@ public static class GtaInstallService
                     await Archives.ExtractAsync(archive, tmp, token);
                 }
                 var map = x.UserArchive != null ? x.MapAfterPick : x.Install.Map;
+                // right before the files, once the archive is here and checked: never a moment with both of them in the game
+                var foreign = x.Retire.Select(r => Expand(r, plan.Main, game, downloads, plan.Nve))
+                    .FirstOrDefault(f => File.Exists(f) && !log.IsOurs(f));
+                if (foreign != null) { errors.Add(Loc.F("gta.err.retire", name, Path.GetRelativePath(game, foreign))); continue; }
+                foreach (var f in x.Retire.Select(r => Expand(r, plan.Main, game, downloads, plan.Nve)).Where(File.Exists))
+                {
+                    log.Retire(f);
+                    retired.Add(f);
+                }
                 var keep = x.IniOnce
                     ? x.IniSet.Keys.Concat(x.IniIf.Keys).Where(rel => FindModFile(x, plan, game, rel) != null).ToHashSet(StringComparer.OrdinalIgnoreCase)
                     : null;
@@ -379,7 +418,16 @@ public static class GtaInstallService
                 done++;
             }
             catch (OperationCanceledException) { log.Save(); throw; }
-            catch (Exception ex) { errors.Add(Loc.F("addon.err.unpack", name, ex.Message)); }
+            catch (Exception ex)
+            {
+                errors.Add(Loc.F("addon.err.unpack", name, ex.Message));
+                // not laid down: the retired files come back (a mod whose dll is already in the game needs them gone)
+                var dllIn = x.Install.Map.Where(p => p.Count > 1 && p[1].EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
+                    .Any(p => File.Exists(Expand(p[1], plan.Main, game, downloads, plan.Nve)));
+                if (!dllIn)
+                    foreach (var f in retired)
+                        try { log.Unretire(f); } catch (Exception e) { AppLog.Write($"gta unretire {f}: {e.Message}"); }
+            }
             // after every mod: a crash or a closed launcher halfway must still leave every file we wrote on the list
             finally { log.Save(); }
         }
@@ -786,6 +834,43 @@ public static class GtaInstallService
         }
 
         private readonly HashSet<string> _written = new(StringComparer.OrdinalIgnoreCase);
+
+        private string Line(string file)
+        {
+            var root = Path.GetFullPath(_game).TrimEnd('\\') + "\\";
+            var full = Path.GetFullPath(file);
+            if (!full.StartsWith(root, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("outside the game folder: " + file);
+            return "+ " + full[root.Length..];
+        }
+
+        /// <summary>On our journal (laid down by this or an earlier install)?</summary>
+        public bool IsOurs(string file) => _known.Contains(Line(file));
+
+        private string RetiredCopy(string file) => Path.Combine(OursDir(_game), "retired", Line(file)[2..]);
+
+        /// <summary>A file of ours leaves the game: kept in _FunkyPlay\retired, its line leaves the journal.</summary>
+        public void Retire(string file)
+        {
+            var line = Line(file);
+            if (!_known.Contains(line)) throw new InvalidOperationException("not ours: " + file);
+            var to = RetiredCopy(file);
+            Directory.CreateDirectory(Path.GetDirectoryName(to)!);
+            File.Move(file, to, true);
+            Save();
+            File.WriteAllLines(InstalledList(_game), File.ReadAllLines(InstalledList(_game)).Where(l => !l.Equals(line, StringComparison.OrdinalIgnoreCase)));
+            _known.Remove(line);
+            AppLog.Write("gta retired " + line[2..]);
+        }
+
+        /// <summary>The mod that needed it gone was not installed: back where it was.</summary>
+        public void Unretire(string file)
+        {
+            var line = Line(file);
+            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+            File.Move(RetiredCopy(file), file);
+            _written.Add(line);
+            if (_known.Add(line)) _lines.Add(line);
+        }
 
         /// <summary>A file of ours that stays as the player has it (iniOnce): this version still has it, so Prune must not remove it.</summary>
         public void Keep(string file)
