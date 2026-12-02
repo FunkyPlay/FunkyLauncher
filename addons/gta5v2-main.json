@@ -861,7 +861,7 @@
      "{ov_platform}/data/carcols.ymt"
     ]
    ],
-   "legal": "автор FEAR2105 разрешил 25.11 (через Юридических): сводим у игрока, результат не раздаём, автор и ссылка указаны; файл игрок качает сам (gta5-mods)",
+   "legal": "автор FEAR2105: сводим у игрока, результат не раздаём, автор и ссылка указаны; файл игрок качает сам (gta5-mods)",
    "mapNote": "last 2 entries only while vehicles-merge is on hold (Drive V); when Drive V is allowed, drop them and use vehicles-merge",
    "order": 19,
    "modFolder": "Dispatch V FEAR Edition"
@@ -3920,18 +3920,11 @@
      }
     }
    },
-   "iniIf": {
-    "scripts/BareMinimum.ini": {
-     "Keys": {
-      "Bag": "F12>Apps"
-     }
-    }
-   },
    "iniOnce": true,
    "note": "hunger, sleep, thirst off by us; menu F11",
    "settingsNote": {
-    "ru": "в Bare Minimum выключены голод, сон и жажда, язык — русский (включить — меню мода F11 или BareMinimum.ini); карман мода — клавиша Apps (Menu) вместо F12.",
-    "en": "Bare Minimum has hunger, sleep and thirst switched off (switch on in its F11 menu or BareMinimum.ini); its pocket is the Apps (Menu) key instead of F12."
+    "ru": "в Bare Minimum выключены голод, сон и жажда, язык — русский (включить — меню мода F11 или BareMinimum.ini).",
+    "en": "Bare Minimum has hunger, sleep and thirst switched off (switch on in its F11 menu or BareMinimum.ini)."
    },
    "legal": "Юридические 27.11: можно, 3 строки Enabled + Language ru только в RU, только при первой установке; автор против — убираем",
    "order": 41,

@@ -695,7 +695,7 @@
    "noOverwrite": true,
    "note": "branch archive: sha256 changes when the repo updates; pin a commit before release",
    "author": "Pascal Gilcher (Marty McFly)",
-   "legal": "Юридические 26.11: только скачиванием из репозитория автора у игрока, не храним, не меняем, не в Pro; авторы в описании Ультры; qUINT: разрешено автором 27.11 (письменно, пока мод бесплатный, с указанием авторства)",
+   "legal": "Юридические 26.11: только скачиванием из репозитория автора у игрока, не храним, не меняем, не в Pro; авторы в описании Ультры",
    "order": 7,
    "modFolder": "qUINT"
   },
