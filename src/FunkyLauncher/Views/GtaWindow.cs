@@ -166,7 +166,7 @@ public sealed class GtaWindow : Window
         // 0.1.24 (Legal 26.11): the authors of what this version installs ("author" in the packs), e.g. the ReShade effects
         var credits = new[] { "main", "high", "heavy" }.Take(Level + 1)
             .SelectMany(k => GtaInstallService.LoadPack(k)?.Mods ?? new())
-            .Where(x => x.Author.Length > 0)
+            .Where(x => x.Author.Length > 0 && !(x.When == "nve" && !nve || x.When == "std" && nve)) // only what this game folder gets (Standard without NVE: no SPA II)
             .Select(x => $"{(x.DisplayName.Length > 0 ? x.DisplayName : x.Id)} — {x.Author}")
             .Distinct().ToList();
         if (credits.Count > 0) ver.Children.Add(Muted(Loc.F("gta.version.authors", string.Join(" · ", credits))));
