@@ -3439,15 +3439,15 @@
    "nexus": {
     "game": "fallout4",
     "modId": 46403,
-    "fileId": 421455,
-    "filePage": "https://www.nexusmods.com/fallout4/mods/46403?tab=files&file_id=421455"
+    "fileId": 421986,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/46403?tab=files&file_id=421986"
    },
-   "version": "81.10",
+   "version": "81.11",
    "archive": {
-    "nexusFileName": "03/99/8c/03998ccb-1e78-4859-a4b4-69f9f9f324c8",
-    "localFileName": "03/99/8c/03998ccb-1e78-4859-a4b4-69f9f9f324c8",
-    "size": 2258556586,
-    "sha256": "fe0180861118e9dbc0d58aa0a83a4364efd0a242fec5bf2b9e77c8567ce62a7d"
+    "nexusFileName": "71/6c/9d/716c9df2-4328-4065-8e23-fdaf68c9adac",
+    "localFileName": "71/6c/9d/716c9df2-4328-4065-8e23-fdaf68c9adac",
+    "size": 2258584975,
+    "sha256": "e6b38ffac3fe109c9976b31d37d3b857e12c99db34295435acaf0da21eebae08"
    },
    "plugins": [
     "ppf.esm",
