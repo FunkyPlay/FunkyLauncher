@@ -14,7 +14,7 @@ public sealed class BackupInfo
     public string Dir { get; set; } = "";
     public DateTime Date { get; set; }
     public BackupKind Kind { get; set; }
-    /// <summary>Number of saves (sub-folders) in the backup.</summary>
+    /// <summary>Number of saves in the backup: .sfs / .fos files, or sub-folders where a save is a folder.</summary>
     public int Saves { get; set; }
     public int Files { get; set; }
     /// <summary>Size of the save folder at backup time.</summary>
@@ -77,11 +77,20 @@ public static class BackupService
                 var info = JsonSerializer.Deserialize<BackupInfo>(File.ReadAllText(file));
                 if (info == null) continue;
                 info.Dir = d;
+                info.Saves = CountSaves(Path.Combine(d, "files")); // 02.12: older backups of .sfs / .fos saves have 0 written
                 list.Add(info);
             }
             catch { /* a broken backup.json: skip it */ }
         }
         return list.OrderByDescending(x => x.Date).ToList();
+    }
+
+    /// <summary>Starfield (.sfs) and Fallout 4 (.fos): a save is a file; otherwise (Cyberpunk 2077) a save is a folder.</summary>
+    internal static int CountSaves(string dir)
+    {
+        if (!Directory.Exists(dir)) return 0;
+        var files = Directory.EnumerateFiles(dir).Count(f => Path.GetExtension(f).ToLowerInvariant() is ".sfs" or ".fos");
+        return files > 0 ? files : Directory.EnumerateDirectories(dir).Count();
     }
 
     public static BackupInfo? Latest(Settings s, Modlist m) => List(s, m).FirstOrDefault();
@@ -142,7 +151,7 @@ public static class BackupService
             Date = stamp,
             Kind = kind,
             Files = files.Count,
-            Saves = Directory.EnumerateDirectories(source).Count(),
+            Saves = CountSaves(source),
             TotalBytes = total,
             NewBytes = written,
             Preview = NewestScreenshot(source),
