@@ -57,6 +57,22 @@ public sealed class AuthorsView : UserControl
 
     /// <summary>01.12 Funky (18 → all together) + Legal 01.12: every author of the mods in our released modlists (base lists only:
     /// the 18+ pack's mods are not listed), from the about files the launcher already has. No photos, no e-mails.</summary>
+    /// <summary>Legal 02.12: author lines that are not one clear name ("CDPR and Me" reads like CD PROJEKT) are not shown — the
+    /// same list as on the site's page; names split by hand later come through authors_split.json.</summary>
+    private static readonly HashSet<string> Unclear = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "brandoman neeher and cdante",
+        "cdpr and me",
+        "crash and many others",
+        "dear modding fo4 and doubleyouc",
+        "downfallnemesis and the great community",
+        "haplessaccreditation ghostfc3s and tenhats",
+        "matilija with a special thanks for inspiration from ljtiger69 and derekm17x and jmpz11 and edgiestswing23 without which this wouldnt be possible",
+        "nova and friends",
+        "nox and mrbill61 - with tpmg",
+        "thuggysmurf recluse and formado721",
+    };
+
     /// <param name="adult">with the mods marked 18+ on Nexus (only for a player who confirmed 18+, Legal 01.12).</param>
     private static List<Entry> Collect(Settings st, bool adult)
     {
@@ -75,6 +91,7 @@ public sealed class AuthorsView : UserControl
                 var (names, authorId) = info.TryGetValue(i.Folder, out var x) ? x : (i.Author.Length > 0 ? new[] { i.Author } : Array.Empty<string>(), 0L);
                 foreach (var nick in names)
                 {
+                    if (Unclear.Contains(nick)) continue;
                     if (!map.TryGetValue(nick, out var e)) map[nick] = e = new Entry(nick, new());
                     if (authorId > 0 && e.AuthorId == 0) e.AuthorId = authorId;
                     if (!e.Mods.Any(y => y.Title == i.Name && y.Game == game)) e.Mods.Add((game, i.Name, i.Url));
