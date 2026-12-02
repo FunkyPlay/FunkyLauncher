@@ -363,6 +363,58 @@
    }
   },
   {
+   "id": "RU - Darker Nights RU - 1.12p1",
+   "modFolder": "RU - Darker Nights RU - 1.12p1",
+   "displayName": {
+    "ru": "Darker Nights RU - 1.12p1",
+    "en": "Darker Nights RU - 1.12p1"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 99708,
+    "fileId": 379641,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/99708?tab=files&file_id=379641"
+   },
+   "version": "1.12p1",
+   "archive": {
+    "nexusFileName": "Darker Nights RU-99708-1-12p1-1767429877.zip",
+    "localFileName": "Darker Nights RU-99708-1-12p1-1767429877.zip",
+    "size": 3731721,
+    "sha256": "c8143f8fec0b0dc42fa3e41b152e9e9430640c7aca31c7f19cb01e574bb022af"
+   },
+   "plugins": [
+    "DarkerNights-TrueStorms.esp",
+    "DarkerNights.esp",
+    "DarkerNightsDetection.esp"
+   ],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "0000-0003-FarHarbor-NukaWorld/Level0-DarkSky",
+      ""
+     ],
+     [
+      "0001-0003-FarHarbor-NukaWorld-TrueStorms201/Level0-DarkSky",
+      ""
+     ],
+     [
+      "ZZZZ-0001-Detection/Level0",
+      ""
+     ]
+    ],
+    "fomod": true,
+    "choices": [
+     "Уровень темноты: Средняя (уровень 3)",
+     "Разное: -",
+     "Объединённые патчи DLC: DLC Far Harbor, DLC Nuka World",
+     "Отдельные патчи: Патч для True Storms 2.01",
+     "Обнаружение: Автоматически (рекомендуется)",
+     "Night Vision: Оригинал"
+    ]
+   }
+  },
+  {
    "id": "RU - Interiors Enhanced - Darker Ambient Light and Fog -RU- 2.0",
    "modFolder": "RU - Interiors Enhanced - Darker Ambient Light and Fog -RU- 2.0",
    "displayName": {
@@ -1382,6 +1434,35 @@
    }
   },
   {
+   "id": "RU - Cheat Terminal RU - 1.79",
+   "modFolder": "RU - Cheat Terminal RU - 1.79",
+   "displayName": {
+    "ru": "Cheat Terminal RU - 1.79",
+    "en": "Cheat Terminal RU - 1.79"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 109601,
+    "fileId": 418949,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/109601?tab=files&file_id=418949"
+   },
+   "version": "1.79",
+   "archive": {
+    "nexusFileName": "c8/27/ce/c827ce24-438d-484f-aa5d-c2063a5a00b4",
+    "localFileName": "c8/27/ce/c827ce24-438d-484f-aa5d-c2063a5a00b4",
+    "size": 633087,
+    "sha256": "4ca6bfd0c939947c59e0754afc89005cd222e237e7e899d1a003bf0c3290a592"
+   },
+   "plugins": [
+    "CheatTerminal.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false
+   }
+  },
+  {
    "id": "RU - Combined Arms - Modern Weapon Pack (Russian Translate) - Translate",
    "modFolder": "RU - Combined Arms - Modern Weapon Pack (Russian Translate) - Translate",
    "displayName": {
@@ -2082,6 +2163,33 @@
    }
   },
   {
+   "id": "RU - Full Body First Person - F4SE RU - 1.2.3",
+   "modFolder": "RU - Full Body First Person - F4SE RU - 1.2.3",
+   "displayName": {
+    "ru": "Full Body First Person - F4SE RU - 1.2.3",
+    "en": "Full Body First Person - F4SE RU - 1.2.3"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 109660,
+    "fileId": 414359,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/109660?tab=files&file_id=414359"
+   },
+   "version": "1.2.3",
+   "archive": {
+    "nexusFileName": "94/ea/9c/94ea9cec-5b29-4e08-8df9-b94bf1728d0e",
+    "localFileName": "94/ea/9c/94ea9cec-5b29-4e08-8df9-b94bf1728d0e",
+    "size": 4745,
+    "sha256": "0ea72dd6cf6ce19d9fc3c64537eeaccb034ff3148742a1cd0b3c626f4874ec21"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   }
+  },
+  {
    "id": "RU - Amazing Follower Tweaks - Russian Translation",
    "modFolder": "RU - Amazing Follower Tweaks - Russian Translation",
    "displayName": {
@@ -2524,6 +2632,40 @@
    }
   },
   {
+   "id": "RU - Blood Fixes RU - 1.02",
+   "modFolder": "RU - Blood Fixes RU - 1.02",
+   "displayName": {
+    "ru": "Blood Fixes RU - 1.02",
+    "en": "Blood Fixes RU - 1.02"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 109528,
+    "fileId": 413342,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/109528?tab=files&file_id=413342"
+   },
+   "version": "1.02",
+   "archive": {
+    "nexusFileName": "Blood Fixes - RU 109528 1.02 2026-09-28T20-54Z VZ2gWdOyB.zip",
+    "localFileName": "Blood Fixes - RU 109528 1.02 2026-09-28T20-54Z VZ2gWdOyB.zip",
+    "size": 993701,
+    "sha256": "7bf5fe6a84b04d041065ff27e423226500107922d4c809cfb37a2f2c66be1aa7"
+   },
+   "plugins": [
+    "BloodFixes.esm"
+   ],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "*/BloodFixes.esm",
+      "BloodFixes.esm"
+     ]
+    ],
+    "fomod": false
+   }
+  },
+  {
    "id": "RU - Flutter Flicker Fixer For Foliage - RU",
    "modFolder": "RU - Flutter Flicker Fixer For Foliage - RU",
    "displayName": {
@@ -2620,6 +2762,38 @@
      [
       "*/BrotherhoodInfantryArmor.esp",
       "BrotherhoodInfantryArmor.esp"
+     ]
+    ],
+    "fomod": false
+   }
+  },
+  {
+   "id": "RU - Companion Status HUD - MCM Settings Menu RU",
+   "modFolder": "RU - Companion Status HUD - MCM Settings Menu RU",
+   "displayName": {
+    "ru": "Companion Status HUD - MCM Settings Menu RU",
+    "en": "Companion Status HUD - MCM Settings Menu RU"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 99575,
+    "fileId": 379194,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/99575?tab=files&file_id=379194"
+   },
+   "version": "1.0",
+   "archive": {
+    "nexusFileName": "Companion Status HUD - MCM Settings Menu RU-99575-1-0-1767120077.zip",
+    "localFileName": "Companion Status HUD - MCM Settings Menu RU-99575-1-0-1767120077.zip",
+    "size": 1357,
+    "sha256": "71fcb6845a5533299d90d9dfe0e1678cd743d0904a0c46cd338144c23a60fcfc"
+   },
+   "plugins": [],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "MCM/Config/CompanionStatusHUD/Translation/MCM_CompanionStatusHUD_ru.txt",
+      "MCM/Config/CompanionStatusHUD/Translation/MCM_CompanionStatusHUD_ru.txt"
      ]
     ],
     "fomod": false
