@@ -38,6 +38,7 @@ public static partial class NewsService
     public static async Task<List<NewsPost>> LoadAsync(int count, CancellationToken token)
     {
         if (AppConfig.NexusEdition) return new(); // no Telegram news in the Nexus version
+        if (Loc.Lang == "en") return new(); // 02.12: the feed (Russian) is not shown in English, so nothing is asked
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 FunkyLauncher");
         var html = await http.GetStringAsync("https://t.me/s/" + AppConfig.TelegramChannel, token);

@@ -48,6 +48,7 @@ public partial class HomeView : UserControl
         _main = main;
         Loc.Changed += Refresh;
         Refresh();
+        Loc.Changed += () => { if (Loc.Lang != "en" && _news == null) _ = LoadNewsAsync(); }; // switched to Russian: now the feed is shown
         _ = LoadNewsAsync();
         _ = CheckUpdateAsync();
     }
@@ -318,6 +319,7 @@ public partial class HomeView : UserControl
     private async Task LoadNewsAsync()
     {
         if (!_main.Settings.LoadNews) { RenderNews(); return; } // privacy: news turned off
+        if (Loc.Lang == "en") return; // the feed is hidden in English: no request
         try { _news = await NewsService.LoadAsync(3, CancellationToken.None); }
         catch { _newsFailed = true; }
         RenderNews();
