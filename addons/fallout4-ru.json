@@ -2632,6 +2632,45 @@
    }
   },
   {
+   "id": "RU - Previsibines Repair Pack - PRP RU - 81.11",
+   "modFolder": "RU - Previsibines Repair Pack - PRP RU - 81.11",
+   "displayName": {
+    "ru": "Previsibines Repair Pack - PRP RU - 81.11",
+    "en": "Previsibines Repair Pack - PRP RU - 81.11"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 109162,
+    "fileId": 422900,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/109162?tab=files&file_id=422900"
+   },
+   "version": "81.11",
+   "archive": {
+    "nexusFileName": "3a/20/a7/3a20a738-a7db-46d0-8696-815fc10553af",
+    "localFileName": "3a/20/a7/3a20a738-a7db-46d0-8696-815fc10553af",
+    "size": 69016673,
+    "sha256": "13859ae603f5ddf3979ed8d82b1b43b98670d82e70c99f177e817828b32d43bb"
+   },
+   "plugins": [
+    "ppf.esm",
+    "prp.esp"
+   ],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "payload/main_81_10/prp.esp",
+      "prp.esp"
+     ],
+     [
+      "payload/main_81_10/ppf.esm",
+      "ppf.esm"
+     ]
+    ],
+    "fomod": false
+   }
+  },
+  {
    "id": "RU - Blood Fixes RU - 1.02",
    "modFolder": "RU - Blood Fixes RU - 1.02",
    "displayName": {
