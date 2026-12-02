@@ -51,12 +51,14 @@ public sealed class AuthorsView : UserControl
     private sealed record Entry(string Nick, List<(string Game, string Title, string Url)> Mods) { public long AuthorId { get; set; } }
 
     private List<Entry>? _all;
+    private bool _adult; // the list was collected with the 18+ mods in it
     private bool _formOpen;
     private readonly HashSet<string> _expanded = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>01.12 Funky (18 → all together) + Legal 01.12: every author of the mods in our released modlists (base lists only:
     /// the 18+ pack's mods are not listed), from the about files the launcher already has. No photos, no e-mails.</summary>
-    private static List<Entry> Collect(Settings st)
+    /// <param name="adult">with the mods marked 18+ on Nexus (only for a player who confirmed 18+, Legal 01.12).</param>
+    private static List<Entry> Collect(Settings st, bool adult)
     {
         var map = new Dictionary<string, Entry>(StringComparer.OrdinalIgnoreCase);
         foreach (var m in Catalog.Items.Where(x => x.IsReleased && x.Installer != "gta"))
@@ -68,6 +70,7 @@ public sealed class AuthorsView : UserControl
             var info = Addons.AuthorInfo(m.Id);
             foreach (var i in items)
             {
+                if (!adult && Services.AdultMods.Is(i)) continue;
                 // the names split by hand (Legal: never guessed); one name — maybe the uploader's page
                 var (names, authorId) = info.TryGetValue(i.Folder, out var x) ? x : (i.Author.Length > 0 ? new[] { i.Author } : Array.Empty<string>(), 0L);
                 foreach (var nick in names)
@@ -91,7 +94,8 @@ public sealed class AuthorsView : UserControl
         // the list and the form live on between redraws: take them out of the old page first (else a language switch crashed)
         if (_list.Parent is Panel lp) lp.Children.Remove(_list);
         if (_form.Parent is Border fb) fb.Child = null;
-        _all ??= Collect(_main.Settings);
+        var adult = Services.AdultMods.Allowed(_main.Settings); // asked on every open: the tick may have been taken off
+        if (_all == null || _adult != adult) (_all, _adult) = (Collect(_main.Settings, adult), adult);
         var outer = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         var root = new StackPanel { Margin = new Thickness(6, 22, 26, 26) };
         outer.Content = root;

@@ -19,6 +19,7 @@ public static class ModChoices
         public string Url { get; init; } = "";
         /// <summary>0.1.24: the mod's author on Nexus, empty if unknown.</summary>
         public string Author { get; init; } = "";
+        public bool AdultOnNexus { get; init; }
     }
 
     /// <summary>Frameworks the other mods stand on, when the order file has no "core" list (game chats can override).</summary>
@@ -56,6 +57,7 @@ public static class ModChoices
             list.Add(new Item(x.ModFolder, name.Length > 0 ? name : x.ModFolder, def, on, core, x.Plugins.Count > 0)
             {
                 About = about.TryGetValue(x.ModFolder, out var a) ? a : "",
+                AdultOnNexus = x.AdultOnNexus == true,
                 Author = authors.TryGetValue(x.ModFolder, out var who) ? who : "",
                 Url = x.Nexus is { ModId: > 0, Game.Length: > 0 } n
                     ? $"https://www.nexusmods.com/{n.Game}/mods/{(nexusIds.TryGetValue(x.ModFolder, out var fixedId) ? fixedId : n.ModId)}" : "",

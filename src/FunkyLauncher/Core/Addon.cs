@@ -52,6 +52,8 @@ public sealed class AddonMod
     [JsonPropertyName("onlyWith")] public string? OnlyWith { get; set; }
     /// <summary>0.1.23: only while that pack is OFF (e.g. "ru": a mod with no Russian translation, English version only).</summary>
     [JsonPropertyName("onlyWithout")] public string? OnlyWithout { get; set; }
+    /// <summary>The "adult content" mark of the mod's Nexus page, where the list has it.</summary>
+    [JsonPropertyName("adultOnNexus")] public bool? AdultOnNexus { get; set; }
     /// <summary>A file not on Nexus: the page where the player presses the site's download button (the launcher installs the file).</summary>
     [JsonPropertyName("url")] public string? Url { get; set; }
     /// <summary>Our own small file (a FunkyPlay compatibility patch) built into the launcher: "files/starfield/X.esm".</summary>
