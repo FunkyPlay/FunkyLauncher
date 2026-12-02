@@ -294,7 +294,7 @@ public static class Catalog
     private static SocialLinks BuiltInSocial = new();
     public static string Source { get; private set; } = "";
 
-    private static string CachePath => Path.Combine(AppConfig.DataDir, "catalog.json");
+    private static string CachePath => Path.Combine(OnlineData.CacheDir, "catalog.json");
 
     public static void LoadBuiltIn()
     {
@@ -374,18 +374,19 @@ public static class Catalog
     /// <summary>Tries to refresh from the internet. Returns true if the list changed source.</summary>
     public static async Task<bool> RefreshAsync(CancellationToken token)
     {
-        if (string.IsNullOrWhiteSpace(AppConfig.CatalogUrl)) return false;
         try
         {
             using var http = new HttpClient(DevLocal.Handler()) { Timeout = TimeSpan.FromSeconds(10) }; // DevLocal: tests from a local folder
             http.DefaultRequestHeaders.UserAgent.ParseAdd("FunkyLauncher");
-            var json = await http.GetStringAsync(AppConfig.CatalogUrl, token);
+            if (await OnlineData.FetchCatalogAsync(http, token) is not { } got) return false;
+            var json = got.Json;
             using var ms = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(json));
             var items = Parse(ms);
             if (items.Modlists.Count == 0) return false;
+            OnlineData.Use(got.Branch); // before Apply: the packs must come from the same branch as the catalog
             Apply(items);
             Source = "online";
-            Directory.CreateDirectory(AppConfig.DataDir);
+            Directory.CreateDirectory(OnlineData.CacheDir);
             File.WriteAllText(CachePath, json);
             return true;
         }

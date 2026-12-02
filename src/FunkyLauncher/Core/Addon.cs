@@ -318,14 +318,10 @@ public static class Addons
         catch { return (false, null); }
     }
 
-    /// <summary>FUNKYLAUNCHER_ADDONS_BRANCH (developer tests only): read the packs from a test branch instead of main.</summary>
-    private static string OnlineBase =>
-        "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/"
-        + (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_ADDONS_BRANCH") is { Length: > 0 } b && b.All(c => char.IsLetterOrDigit(c) || c is '-' or '_' or '.') ? b : "main")
-        + "/addons/";
+    private static string OnlineBase => OnlineData.AddonsUrl;
     private static readonly JsonSerializerOptions GtaJson = new() { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip };
     private static string CacheFile(string modlistId, string kind) =>
-        Path.Combine(AppConfig.DataDir, "addons", $"{modlistId}-{kind}.json");
+        Path.Combine(OnlineData.AddonsCache, $"{modlistId}-{kind}.json");
 
     /// <summary>
     /// Downloads the current packs from GitHub (same files as built in) into the data folder, so a fixed list reaches
@@ -361,11 +357,11 @@ public static class Addons
                         var a = JsonSerializer.Deserialize<AddonFile>(json);
                         if (a == null || a.ModlistId != id || a.Mods.Count == 0) continue;
                     }
-                    var file = gta ? Path.Combine(AppConfig.DataDir, "addons", Services.GtaInstallService.PackFile(kind)) : CacheFile(id, kind);
+                    var file = gta ? Path.Combine(OnlineData.AddonsCache, Services.GtaInstallService.PackFile(kind)) : CacheFile(id, kind);
                     Directory.CreateDirectory(Path.GetDirectoryName(file)!);
                     await File.WriteAllTextAsync(file, json, token);
                 }
-                catch { /* offline, 404 (no such pack) — keep what we have */ }
+                catch { /* offline, 404 (no such pack) — keep what we have, never a file of another branch */ }
             }
         // 0.1.22: the descriptions of the mods ("Mods of the modlist" window)
         foreach (var id in modlistIds)

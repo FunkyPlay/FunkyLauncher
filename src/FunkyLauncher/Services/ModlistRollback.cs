@@ -271,32 +271,41 @@ public static class ModlistRollback
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
             http.DefaultRequestHeaders.UserAgent.ParseAdd("FunkyLauncher/" + AppConfig.Version);
-            var commits = JsonDocument.Parse(await http.GetStringAsync($"https://api.github.com/repos/{Repo}/commits?path=catalog2.json&per_page=60", token)).RootElement;
-            foreach (var c in commits.EnumerateArray().Take(60))
+            // main first (the versions of the launchers before 0.1.26), then data2: the versions only it has
+            foreach (var branch in new[] { OnlineData.Main, OnlineData.Data2 })
             {
-                var sha = c.GetProperty("sha").GetString()!;
-                var cat = JsonDocument.Parse(await http.GetStringAsync($"https://raw.githubusercontent.com/{Repo}/{sha}/catalog2.json", token)).RootElement;
-                var lists = cat.ValueKind == JsonValueKind.Array ? cat : cat.GetProperty("modlists");
-                var ml = lists.EnumerateArray().FirstOrDefault(x => x.TryGetProperty("id", out var id) && id.GetString() == m.Id);
-                if (ml.ValueKind != JsonValueKind.Object || !ml.TryGetProperty("version", out var v) || v.GetString() != version) continue;
-                Directory.CreateDirectory(into);
-                var covered = new List<string>();
-                foreach (var kind in ListKinds)
-                    try
-                    {
-                        var json = await http.GetStringAsync($"https://raw.githubusercontent.com/{Repo}/{sha}/addons/{Uri.EscapeDataString($"{m.Id}-{kind}.json")}", token);
-                        File.WriteAllText(Path.Combine(into, $"{m.Id}-{kind}.json"), json);
-                        covered.Add(kind);
-                    }
-                    // 404 = no such pack in that version; a network error says nothing about the pack
-                    catch (HttpRequestException ex) { if (ex.StatusCode == System.Net.HttpStatusCode.NotFound) covered.Add(kind); }
-                if (!File.Exists(Path.Combine(into, $"{m.Id}-main.json")) || !covered.Contains("order")) { Directory.Delete(into, true); return; }
-                File.WriteAllLines(Path.Combine(into, KindsFile), covered);
-                AppLog.Write($"rollback: lists of {m.Id} {version} taken from {sha[..7]}");
-                return;
+                string log;
+                try { log = await http.GetStringAsync($"https://api.github.com/repos/{Repo}/commits?sha={branch}&path=catalog2.json&per_page=60", token); }
+                catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound) { continue; } // no such branch
+                foreach (var c in JsonDocument.Parse(log).RootElement.EnumerateArray().Take(60))
+                    if (await TakeListsAsync(http, c.GetProperty("sha").GetString()!, m, version, into, token)) return;
             }
             AppLog.Write($"rollback: no lists of {m.Id} {version} in the history");
         }
         catch (Exception ex) when (ex is not OperationCanceledException) { AppLog.Write("rollback: old lists not found: " + ex.Message); }
+    }
+
+    /// <summary>True = this commit has the version (its lists are in the folder, or it turned out to have no full set).</summary>
+    private static async Task<bool> TakeListsAsync(HttpClient http, string sha, Modlist m, string version, string into, CancellationToken token)
+    {
+        var cat = JsonDocument.Parse(await http.GetStringAsync($"https://raw.githubusercontent.com/{Repo}/{sha}/catalog2.json", token)).RootElement;
+        var lists = cat.ValueKind == JsonValueKind.Array ? cat : cat.GetProperty("modlists");
+        var ml = lists.EnumerateArray().FirstOrDefault(x => x.TryGetProperty("id", out var id) && id.GetString() == m.Id);
+        if (ml.ValueKind != JsonValueKind.Object || !ml.TryGetProperty("version", out var v) || v.GetString() != version) return false;
+        Directory.CreateDirectory(into);
+        var covered = new List<string>();
+        foreach (var kind in ListKinds)
+            try
+            {
+                var json = await http.GetStringAsync($"https://raw.githubusercontent.com/{Repo}/{sha}/addons/{Uri.EscapeDataString($"{m.Id}-{kind}.json")}", token);
+                File.WriteAllText(Path.Combine(into, $"{m.Id}-{kind}.json"), json);
+                covered.Add(kind);
+            }
+            // 404 = no such pack in that version; a network error says nothing about the pack
+            catch (HttpRequestException ex) { if (ex.StatusCode == System.Net.HttpStatusCode.NotFound) covered.Add(kind); }
+        if (!File.Exists(Path.Combine(into, $"{m.Id}-main.json")) || !covered.Contains("order")) { Directory.Delete(into, true); return true; }
+        File.WriteAllLines(Path.Combine(into, KindsFile), covered);
+        AppLog.Write($"rollback: lists of {m.Id} {version} taken from {sha[..7]}");
+        return true;
     }
 }

@@ -173,7 +173,7 @@ public static class TranslationService
         }
     }
 
-    private static string CacheFile(TranslationDict d) => Path.Combine(AppConfig.DataDir, "addons", d.Path.Replace('/', Path.DirectorySeparatorChar));
+    private static string CacheFile(TranslationDict d) => Path.Combine(OnlineData.AddonsCache, d.Path.Replace('/', Path.DirectorySeparatorChar));
 
     private static bool HashIs(byte[] data, string sha) =>
         string.IsNullOrEmpty(sha) || Convert.ToHexString(SHA256.HashData(data)).Equals(sha, StringComparison.OrdinalIgnoreCase);

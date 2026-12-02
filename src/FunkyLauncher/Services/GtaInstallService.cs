@@ -117,7 +117,7 @@ public static class GtaInstallService
         try
         {
             string? json = null;
-            var cached = Path.Combine(AppConfig.DataDir, "addons", PackFile(kind));
+            var cached = Path.Combine(OnlineData.AddonsCache, PackFile(kind));
             if (File.Exists(cached)) json = File.ReadAllText(cached);
             if (json == null)
             {
