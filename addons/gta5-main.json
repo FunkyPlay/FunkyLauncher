@@ -507,14 +507,14 @@
    "iniIf": {
     "scripts/STEAVNBlinkers.ini": {
      "Keyboard": {
-      "SensitivityToggleKey": "F11>F6"
+      "SensitivityToggleKey": "F11>Delete"
      }
     }
    },
    "iniOnce": true,
    "settingsNote": {
-    "ru": "чувствительность поворотников STEAVN Blinkers — F6 вместо F11 (вернуть — SensitivityToggleKey в STEAVNBlinkers.ini).",
-    "en": "STEAVN Blinkers sensitivity toggle is F6 instead of F11 (change SensitivityToggleKey in STEAVNBlinkers.ini)."
+    "ru": "чувствительность поворотников STEAVN Blinkers — Delete вместо F11 (вернуть — SensitivityToggleKey в STEAVNBlinkers.ini).",
+    "en": "STEAVN Blinkers sensitivity toggle is Delete instead of F11 (change SensitivityToggleKey in STEAVNBlinkers.ini)."
    },
    "order": 12,
    "modFolder": "STEAVN Blinkers"
@@ -714,9 +714,21 @@
    "iniSet": {
     "ArmyChaosASI.ini": {
      "General": {
-      "Hotkey": "118"
+      "Hotkey": "19"
      }
     }
+   },
+   "iniIf": {
+    "ArmyChaosASI.ini": {
+     "General": {
+      "Hotkey": "118>19"
+     }
+    }
+   },
+   "iniOnce": true,
+   "settingsNote": {
+    "ru": "клавиша Army Chaos — Pause (поменять — Hotkey в ArmyChaosASI.ini).",
+    "en": "the Army Chaos key is Pause (change Hotkey in ArmyChaosASI.ini)."
    },
    "order": 16,
    "modFolder": "Army Chaos"
@@ -1654,8 +1666,9 @@
     ]
    },
    "when": "nve",
-   "note": "apartments, mansions, nightclubs, Arcadius office; F10 hides its blips. Authors: Teamhimes (Enhanced port), I'm Not Mental / qiangqiang101 (SPA II, GPL-3.0)",
-   "legal": "Юридические 30.11: автор Teamhimes разрешил, файлы не меняем, авторы в описании; тест Funky 02.12",
+   "author": "Teamhimes (Enhanced), ImNotMentaL (SPA II)",
+   "note": "apartments, mansions, nightclubs, Arcadius office; F10 hides its blips",
+   "legal": "Юридические 02.12: можно (скачивание у игрока, файлы не меняем, авторы указаны); тест Funky 02.12",
    "order": 29,
    "modFolder": "GTA SPA II"
   },
@@ -1745,11 +1758,23 @@
    "iniSet": {
     "CollectiblesOnMap.ini": {
      "Keybinds": {
-      "ToggleKey": "120"
+      "ToggleKey": "79"
      }
     }
    },
-   "note": "F11 -> F9 (F11 = FrameView)",
+   "iniIf": {
+    "CollectiblesOnMap.ini": {
+     "Keybinds": {
+      "ToggleKey": "120>79"
+     }
+    }
+   },
+   "iniOnce": true,
+   "settingsNote": {
+    "ru": "клавиша Collectibles on Map — O (поменять — ToggleKey в CollectiblesOnMap.ini).",
+    "en": "the Collectibles on Map key is O (change ToggleKey in CollectiblesOnMap.ini)."
+   },
+   "note": "F11 -> O",
    "order": 32,
    "modFolder": "Collectibles on Map and Radar"
   },
@@ -2230,6 +2255,18 @@
       "{gameRoot}/scripts/ImmersiveVehicleEntry.ini"
      ]
     ]
+   },
+   "iniIf": {
+    "scripts/ImmersiveVehicleEntry.ini": {
+     "Interface": {
+      "MenuKey": "F7>F6"
+     }
+    }
+   },
+   "iniOnce": true,
+   "settingsNote": {
+    "ru": "меню Immersive Vehicle Entry — F6 вместо F7 (поменять — MenuKey в ImmersiveVehicleEntry.ini).",
+    "en": "the Immersive Vehicle Entry menu is F6 instead of F7 (change MenuKey in ImmersiveVehicleEntry.ini)."
    },
    "note": "lockpick / smash the window to steal a parked car",
    "legal": "Юридические 26.11: можно (скачивание у игрока, автор и ссылка в описании); тест Funky 27.11",
@@ -3880,11 +3917,18 @@
      }
     }
    },
+   "iniIf": {
+    "scripts/BareMinimum.ini": {
+     "Keys": {
+      "Bag": "F12>Apps"
+     }
+    }
+   },
    "iniOnce": true,
    "note": "hunger, sleep, thirst off by us; menu F11",
    "settingsNote": {
-    "ru": "в Bare Minimum выключены голод, сон и жажда, язык — русский (включить — меню мода F11 или BareMinimum.ini).",
-    "en": "Bare Minimum has hunger, sleep and thirst switched off (switch on in its F11 menu or BareMinimum.ini)."
+    "ru": "в Bare Minimum выключены голод, сон и жажда, язык — русский (включить — меню мода F11 или BareMinimum.ini); карман мода — клавиша Apps (Menu) вместо F12.",
+    "en": "Bare Minimum has hunger, sleep and thirst switched off (switch on in its F11 menu or BareMinimum.ini); its pocket is the Apps (Menu) key instead of F12."
    },
    "legal": "Юридические 27.11: можно, 3 строки Enabled + Language ru только в RU, только при первой установке; автор против — убираем",
    "order": 41,

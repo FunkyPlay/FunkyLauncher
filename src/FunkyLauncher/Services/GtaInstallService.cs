@@ -363,7 +363,11 @@ public static class GtaInstallService
                     var dst = Expand(pair[1], plan.Main, game, downloads, plan.Nve);
                     // iniOnce: the settings file already there is the player's (his menu writes it too) - not laid over again
                     if (keep != null && File.Exists(dst)
-                        && keep.Any(rel => dst.EndsWith("\\" + rel.Replace('/', '\\'), StringComparison.OrdinalIgnoreCase))) continue;
+                        && keep.Any(rel => dst.EndsWith("\\" + rel.Replace('/', '\\'), StringComparison.OrdinalIgnoreCase)))
+                    {
+                        log.Keep(dst);
+                        continue;
+                    }
                     if (File.Exists(src)) log.Put(src, dst, x.NoOverwrite);
                     else if (Directory.Exists(src))
                         foreach (var f in Directory.EnumerateFiles(src, "*", SearchOption.AllDirectories))
@@ -782,6 +786,16 @@ public static class GtaInstallService
         }
 
         private readonly HashSet<string> _written = new(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>A file of ours that stays as the player has it (iniOnce): this version still has it, so Prune must not remove it.</summary>
+        public void Keep(string file)
+        {
+            var root = Path.GetFullPath(_game).TrimEnd('\\') + "\\";
+            var full = Path.GetFullPath(file);
+            if (!full.StartsWith(root, StringComparison.OrdinalIgnoreCase)) return;
+            var line = "+ " + full[root.Length..];
+            if (_known.Contains(line)) _written.Add(line);            // not on our list = the player's own file, Prune never sees it
+        }
 
         /// <summary>Before we change a file in place: one that is not ours (the player's / NVE's) goes to the backup first.</summary>
         public void Edit(string file)
