@@ -172,7 +172,8 @@ public static class PcCheck
         return (guess, true);
     }
 
-    public static PcResult Evaluate(HardwareInfo h, PcRequirements r, Modlist m, bool installed, DateTime now)
+    /// <param name="level">the chosen version (0 Standard, 1 High, 2 Ultra) — its size is checked against the free space.</param>
+    public static PcResult Evaluate(HardwareInfo h, PcRequirements r, Modlist m, bool installed, DateTime now, int level = 0)
     {
         var rows = new List<PcRow>();
         var (tier, guessed) = Tier(h.Gpu, h.VramGb, r);
@@ -209,7 +210,7 @@ public static class PcCheck
             rs == CheckState.Ok ? null : Loc.T("pc.advice.close")));
 
         // disk
-        var need = installed ? 0 : m.RequiredFreeBytes;
+        var need = installed ? 0 : m.RequiredFreeBytesAt(level);
         var free = h.FreeBytes / (double)(1L << 30);
         var ds = h.FreeBytes == 0 ? CheckState.Warning : h.FreeBytes < need ? CheckState.Error : h.Ssd == false ? CheckState.Warning : CheckState.Ok;
         var diskText = Loc.F("pc.disk", h.Drive, free.ToString("0"), h.Ssd == true ? "SSD" : h.Ssd == false ? "HDD" : "?");

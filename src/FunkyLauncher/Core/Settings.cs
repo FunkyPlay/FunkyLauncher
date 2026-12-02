@@ -154,6 +154,10 @@ public sealed class Settings
     /// <summary>Installed = Mod Organizer is there AND the launcher put it there (marker file).</summary>
     public static bool IsInstalledIn(string dir) => HasMo2(dir) && File.Exists(Path.Combine(dir, MarkerName));
 
+    /// <summary>The chosen version of a modlist with High / Ultra packs: 0 Standard, 1 High, 2 Ultra (the packs' switches).</summary>
+    public int VersionLevel(Modlist m) =>
+        Addons.TryGetValue(m.Id + "-heavy", out var u) && u.On ? 2 : Addons.TryGetValue(m.Id + "-high", out var h) && h.On ? 1 : 0;
+
     public bool IsInstalled(Modlist m) =>
         m.Installer == "gta" ? Services.GtaInstallService.IsInstalled(this) : IsInstalledIn(InstallDir(m));
 

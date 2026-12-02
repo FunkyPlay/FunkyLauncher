@@ -41,6 +41,16 @@ public static class DiskSpace
         void Add(string dir, long bytes) { var d = Root(dir); need[d] = need.GetValueOrDefault(d) + bytes; }
 
         var list = packs?.ToList();
+        if (list == null && m.SizesGb.Count > 0)
+        {
+            // 02.12: a modlist with a size per version (GTA V): the chosen version's size already counts its packs.
+            // About 2/5 is installed, 3/5 the archives (Ultra measured: ~16 + ~23 GB).
+            var size = m.SizeGbAt(s.VersionLevel(m)) * Gb;
+            var game = m.Installer == "gta" && s.InstallDirs.TryGetValue(GtaInstallService.GameKey, out var gd) && gd.Length > 0 ? gd : installDir;
+            Add(game, size * 2 / 5);
+            Add(downloads, size * 3 / 5);
+            return need;
+        }
         if (list == null)
         {
             // the whole modlist: the base (Nexus list) and the ticked optional packs (the voice-over only in Russian)
