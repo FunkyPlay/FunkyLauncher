@@ -329,23 +329,16 @@ public partial class HomeView : UserControl
         if (!_main.Settings.LoadNews) { NewsGrid.Children.Add(NewsCard(null, Loc.T("home.news.off"), null)); return; }
         if (_news == null && !_newsFailed) { NewsGrid.Children.Add(NewsCard(null, Loc.T("home.news.loading"), null)); return; }
         if (_news == null || _news.Count == 0) { NewsGrid.Children.Add(NewsCard(null, Loc.T("home.news.empty"), null)); return; }
-        foreach (var p in _news.Take(NewsGrid.Columns == 2 && _news.Count > 1 ? _news.Count / 2 * 2 : _news.Count)) NewsGrid.Children.Add(NewsCard(p.Date, p.Text, p.Url, p.Image)); // two in a row: whole rows only
+        foreach (var p in _news.Take(NewsGrid.Columns == 2 && _news.Count > 1 ? _news.Count / 2 * 2 : _news.Count)) NewsGrid.Children.Add(NewsCard(p.Date, p.Text, p.Url, p.Picture)); // two in a row: whole rows only
     }
 
-    private Border NewsCard(DateTimeOffset? date, string text, string? url, string image = "")
+    private Border NewsCard(DateTimeOffset? date, string text, string? url, ImageSource? image = null)
     {
         var panel = new StackPanel();
         // Design 01.12: the post's picture on top (16:9, radius 16), then the date, the title line and 3 lines of text
-        if (image.Length > 0 && FullHome)
+        if (image != null && FullHome)
         {
-            var pic = new Border { CornerRadius = new CornerRadius(16), Margin = new Thickness(0, 0, 0, 12), Background = (Brush)FindResource("CardActive"), ClipToBounds = true };
-            try
-            {
-                var bi = new System.Windows.Media.Imaging.BitmapImage();
-                bi.BeginInit(); bi.UriSource = new Uri(image); bi.DecodePixelWidth = 640; bi.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad; bi.EndInit();
-                pic.Background = new ImageBrush(bi) { Stretch = Stretch.UniformToFill };
-            }
-            catch { }
+            var pic = new Border { CornerRadius = new CornerRadius(16), Margin = new Thickness(0, 0, 0, 12), ClipToBounds = true, Background = new ImageBrush(image) { Stretch = Stretch.UniformToFill } };
             pic.SizeChanged += (_, e) => { if (e.WidthChanged) pic.Height = e.NewSize.Width * 9 / 16; };
             panel.Children.Add(pic);
         }

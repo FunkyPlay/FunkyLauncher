@@ -10,6 +10,8 @@ public sealed record NewsPost(DateTimeOffset? Date, string Text, string Url)
 {
     /// <summary>The post's picture (or a video's cover) on the channel page; "" if none (Design 01.12: shown on top of the card).</summary>
     public string Image { get; init; } = "";
+    /// <summary>The picture itself, downloaded once with the post (02.12: a card made its own download on every open and stayed empty).</summary>
+    public System.Windows.Media.ImageSource? Picture { get; init; }
 }
 
 /// <summary>Reads the latest posts from the public web page of the Telegram channel (t.me/s/...).</summary>
@@ -55,7 +57,31 @@ public static partial class NewsService
             var pic = Picture().Match(body);
             posts.Add(new NewsPost(date, text, "https://t.me/" + block.Groups["post"].Value) { Image = pic.Success ? WebUtility.HtmlDecode(pic.Groups["img"].Value) : "" });
         }
-        // the page lists oldest first
-        return posts.AsEnumerable().Reverse().Take(count).ToList();
+        // the page lists oldest first. Funky: a post without a picture is not shown — none on the page, or it did not load
+        var res = new List<NewsPost>();
+        foreach (var p in posts.AsEnumerable().Reverse().Where(p => p.Image.Length > 0))
+        {
+            if (res.Count == count) break;
+            if (await PictureAsync(http, p.Image, token) is { } pic) res.Add(p with { Picture = pic });
+        }
+        return res;
+    }
+
+    private static async Task<System.Windows.Media.ImageSource?> PictureAsync(HttpClient http, string url, CancellationToken token)
+    {
+        try
+        {
+            var bytes = await http.GetByteArrayAsync(url, token);
+            var bi = new System.Windows.Media.Imaging.BitmapImage();
+            bi.BeginInit();
+            bi.StreamSource = new MemoryStream(bytes);
+            bi.DecodePixelWidth = 640;
+            bi.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+            bi.EndInit();
+            bi.Freeze();
+            return bi;
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
+        catch (Exception ex) { AppLog.Write("news picture: " + ex.Message); return null; }
     }
 }
