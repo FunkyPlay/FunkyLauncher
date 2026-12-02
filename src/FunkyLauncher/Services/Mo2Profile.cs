@@ -172,9 +172,13 @@ public static partial class Mo2Profile
     public static bool TierProfilesOn(Settings s) =>
         s.TierProfiles || File.Exists(Path.Combine(AppConfig.DataDir, "tier-profiles.on"));
 
-    public static void Write(Settings s, Modlist m, ModOrder order)
+    /// <param name="full">an install or update: the profile is written from the lists whatever version is recorded.</param>
+    /// <param name="changed">the mod folders the player just switched (when the installed version's lists are unknown, only
+    /// these change their state).</param>
+    public static void Write(Settings s, Modlist m, ModOrder order, bool full = false, IEnumerable<string>? changed = null)
     {
-        Write(s, m, order, ProfileDir(s, m), null);
+        var keep = !full && ModlistRollback.ListsUnknown(s, m) ? new HashSet<string>(changed ?? [], StringComparer.OrdinalIgnoreCase) : null;
+        Write(s, m, order, ProfileDir(s, m), null, keep);
         // 0.1.23: with "TierProfiles" on (the author's own PC) the three public versions are kept as profiles of their own,
         // each exactly as in the modlist (no single-mod choices); the author's personal profile is never touched
         if (!TierProfilesOn(s) || !Addons.Extras(m.Id).Any(x => x.Kind == "heavy")) return;
@@ -190,12 +194,13 @@ public static partial class Mo2Profile
                     foreach (var f in Directory.EnumerateFiles(main))
                         File.Copy(f, Path.Combine(dir, Path.GetFileName(f)), true);
                 }
-                Write(s, m, order, dir, t);
+                Write(s, m, order, dir, t, keep);
             }
             catch (Exception ex) { AppLog.Write($"tier profile {TierProfileNames[t]}: {ex.Message}"); }
     }
 
-    private static void Write(Settings s, Modlist m, ModOrder order, string profile, int? tier)
+    /// <param name="keep">not null = the lists are another version's: the order and states of the profile stay, only these folders change.</param>
+    private static void Write(Settings s, Modlist m, ModOrder order, string profile, int? tier, HashSet<string>? keep)
     {
         Directory.CreateDirectory(profile);
         var modsDir = Path.Combine(s.InstallDir(m), "mods");
@@ -219,6 +224,7 @@ public static partial class Mo2Profile
         if (tr != null && tr.ModFolder.Length > 0 && OnDisk(tr.ModFolder))
         {
             wanted[tr.ModFolder] = ruOn;
+            keep?.Add(tr.ModFolder);
             RememberOurs(s, m, tr.ModFolder);
         }
 
@@ -233,7 +239,26 @@ public static partial class Mo2Profile
         var lines = new List<string> { Header };
         var ours = Ours(s, m);
         var olds = OldVersions(order);
-        foreach (var l in old)
+        // 02.12: the state a mod had in the profile — for mods no known list describes (see ModlistRollback.Covers / ListsUnknown)
+        var was = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+        foreach (var l in old) if (l.Length > 1 && l[0] is '+' or '-') was[l[1..]] = l[0] == '+';
+        var partial = ModlistRollback.InstalledLists(s, m) is { } snap && ModlistRollback.Partial(snap, m.Id);
+        bool On(string f) =>
+            keep != null && !keep.Contains(f) && was.TryGetValue(f, out var k) ? k
+            : wanted.TryGetValue(f, out var w) ? w
+            : partial && was.TryGetValue(f, out var h) && h;
+        if (keep != null)
+        {
+            // the lists of the installed version are unknown: nothing is reordered, nothing is switched off by itself
+            var seq = old.Where(l => l.Length > 1 && !l.StartsWith('#') && !(inOrder.Contains(l[1..]) && !OnDisk(l[1..]))).ToList();
+            var names = seq.Select(l => l[1..]).ToList();
+            foreach (var folder in order.Modlist.Concat(wanted.Keys).Where(OnDisk))
+                if (!names.Contains(folder, StringComparer.OrdinalIgnoreCase)) InsertByOrder(names, order.Modlist, folder, top: true);
+            var other = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var l in seq) if (l[0] is not ('+' or '-')) other[l[1..]] = l;
+            lines.AddRange(names.Select(n => other.TryGetValue(n, out var l) ? l : (On(n) ? "+" : "-") + n));
+        }
+        else foreach (var l in old)
         {
             // the player's own mods and MO2's own lines ("*Unmanaged: …") stay as they were, on top;
             // a mod we installed that a newer list dropped is switched off (its files stay), and so is an older
@@ -244,10 +269,13 @@ public static partial class Mo2Profile
             lines.Add((ours.Contains(name) || olds(name)) && l[0] == '+' ? "-" + name : l);
         }
         // pack mods the order file forgot: on top too, so they win (and show up in a report)
-        foreach (var (folder, w) in wanted)
-            if (!inOrder.Contains(folder) && OnDisk(folder)) lines.Add((w ? "+" : "-") + folder);
-        foreach (var folder in order.Modlist)
-            if (OnDisk(folder)) lines.Add((wanted.TryGetValue(folder, out var w) && w ? "+" : "-") + folder);
+        if (keep == null)
+        {
+            foreach (var (folder, w) in wanted)
+                if (!inOrder.Contains(folder) && OnDisk(folder)) lines.Add((w ? "+" : "-") + folder);
+            foreach (var folder in order.Modlist)
+                if (OnDisk(folder)) lines.Add((On(folder) ? "+" : "-") + folder);
+        }
         WriteIfChanged(listPath, lines);
 
         // ---- plugins.txt / loadorder.txt
@@ -267,10 +295,26 @@ public static partial class Mo2Profile
         var plugins = new List<string> { Header };
         var order2 = new List<string>();
         var off = new HashSet<string>(order.PluginsOff, StringComparer.OrdinalIgnoreCase);
-        foreach (var p in order.Plugins)
+        // the installed version's lists are unknown: the profile's own plugin order and states stay, missing ones by the order file
+        var sequence = order.Plugins.ToList();
+        var pWas = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+        if (keep != null)
+        {
+            string[] ReadList(string f)
+            {
+                var x = Path.Combine(profile, f);
+                return File.Exists(x) ? File.ReadAllLines(x).Where(l => l.Length > 1 && l[0] != '#').ToArray() : [];
+            }
+            var loadorder = ReadList("loadorder.txt");
+            foreach (var l in ReadList("plugins.txt")) pWas[l.TrimStart('*')] = l[0] == '*';
+            sequence = loadorder.Concat(pWas.Keys).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            foreach (var p in order.Plugins)
+                if (!sequence.Contains(p, StringComparer.OrdinalIgnoreCase)) InsertByOrder(sequence, order.Plugins, p, top: false);
+        }
+        foreach (var p in sequence)
         {
             if (!available.Contains(p) && !InGame(p)) continue;
-            plugins.Add(off.Contains(p) ? p : "*" + p);
+            plugins.Add((pWas.TryGetValue(p, out var pOn) ? pOn : !off.Contains(p)) ? "*" + p : p);
             order2.Add(p);
         }
         // the patch plugins we generated (Russian names): switched on, at the very end of the load order
@@ -371,6 +415,19 @@ public static partial class Mo2Profile
             if (!File.Exists(file + ".orig")) File.Copy(file, file + ".orig");
             File.WriteAllLines(file, lines, new UTF8Encoding(false));
         }
+    }
+
+    /// <summary>Puts an item before the next one of the reference that the list has (none: at the end; not in the reference: top or end).</summary>
+    private static void InsertByOrder(List<string> seq, List<string> reference, string item, bool top)
+    {
+        var i = reference.FindIndex(x => x.Equals(item, StringComparison.OrdinalIgnoreCase));
+        if (i < 0 && top) { seq.Insert(0, item); return; }
+        for (var j = i + 1; i >= 0 && j < reference.Count; j++)
+        {
+            var at = seq.FindIndex(x => x.Equals(reference[j], StringComparison.OrdinalIgnoreCase));
+            if (at >= 0) { seq.Insert(at, item); return; }
+        }
+        seq.Add(item);
     }
 
     private static bool IsPlugin(string f)

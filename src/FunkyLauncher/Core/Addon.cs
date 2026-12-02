@@ -307,7 +307,13 @@ public static class Addons
         if (CurrentFor == modlistId) return (false, null);
         if (InstalledListsDir?.Invoke(modlistId) is not { } dir) return (false, null);
         var f = Path.Combine(dir, $"{modlistId}-{kind}.json");
-        try { return (true, File.Exists(f) ? File.ReadAllText(f) : null); } catch { return (false, null); }
+        try
+        {
+            if (File.Exists(f)) return (true, File.ReadAllText(f));
+            // no file: "that version had no such pack" only when the snapshot looked for this kind at all
+            return (Services.ModlistRollback.Covers(dir, kind), null);
+        }
+        catch { return (false, null); }
     }
 
     /// <summary>FUNKYLAUNCHER_ADDONS_BRANCH (developer tests only): read the packs from a test branch instead of main.</summary>

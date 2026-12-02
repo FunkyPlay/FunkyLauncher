@@ -178,7 +178,7 @@ public static class NexusInstallService
                 before += pack.Mods.Count;
             }
             ApplyOwnFiles(installDir, order, LastErrors);
-            Mo2Profile.Write(s, ml, order);
+            Mo2Profile.Write(s, ml, order, full: true);
 
             if (LastManual.Count > 0) return (InstallOutcome.NeedsManualDownloads, 3, LastManual.Count);
             if (LastErrors.Count > 0) return (InstallOutcome.Failed, LastErrors.Count, 0);

@@ -20,7 +20,28 @@ public static class ModlistRollback
     /// <summary>The lists (main, packs, order) the current install was made from: written after every successful install.</summary>
     public const string ListsName = "_funky-lists";
 
-    private static readonly string[] ListKinds = { "main", "order", "ru", "adult", "hd", "upscaling", "voice", "heavy" };
+    private static readonly string[] ListKinds = { "main", "order", "ru", "adult", "hd", "upscaling", "voice", "heavy", "high" };
+    /// <summary>The kinds a snapshot looked for (one per line). One without this file was made before 02.12: "high" was
+    /// forgotten, and a pack could appear later without a new version (Atomic Nights 0.1.2: heavy, high) — so there a missing
+    /// optional pack does not mean "that version had no such pack".</summary>
+    private const string KindsFile = "kinds.txt";
+
+    /// <summary>Did this snapshot look for the kind (then a missing file = that version had no such pack)?</summary>
+    public static bool Covers(string listsDir, string kind)
+    {
+        var f = Path.Combine(listsDir, KindsFile);
+        return File.Exists(f) ? File.ReadAllLines(f).Contains(kind) : kind is "main" or "order";
+    }
+
+    /// <summary>Some pack of the installed version is missing from its snapshot without being known to not exist.</summary>
+    public static bool Partial(string listsDir, string modlistId) =>
+        ListKinds.Any(k => !Covers(listsDir, k) && !File.Exists(Path.Combine(listsDir, $"{modlistId}-{k}.json")));
+
+    /// <summary>The version installed is not the catalog's and its own lists were not kept: the current lists describe
+    /// another version, so a profile write must not reorder or switch off what is on (see Mo2Profile.Write).</summary>
+    public static bool ListsUnknown(Settings s, Modlist m) =>
+        _updating != m.Id && Mo2Profile.IsNexusList(m) && s.IsInstalled(m)
+        && s.InstalledVersion(m) is { Length: > 0 } v && v != m.Version && !Directory.Exists(Path.Combine(s.InstallDir(m), ListsName));
     private static readonly string[] ProfileFiles = { "modlist.txt", "plugins.txt", "loadorder.txt", "lockedorder.txt", "settings.ini" };
 
     /// <summary>The modlist being updated right now (its old state goes into the store); null when none.</summary>
@@ -71,6 +92,7 @@ public static class ModlistRollback
             Directory.CreateDirectory(dir);
             foreach (var kind in ListKinds)
                 if (Addons.RawJson(m.Id, kind) is { } json) File.WriteAllText(Path.Combine(dir, $"{m.Id}-{kind}.json"), json);
+            File.WriteAllLines(Path.Combine(dir, KindsFile), ListKinds);
         }
         catch (Exception ex) { AppLog.Write("rollback: lists not kept: " + ex.Message); }
     }
@@ -258,14 +280,18 @@ public static class ModlistRollback
                 var ml = lists.EnumerateArray().FirstOrDefault(x => x.TryGetProperty("id", out var id) && id.GetString() == m.Id);
                 if (ml.ValueKind != JsonValueKind.Object || !ml.TryGetProperty("version", out var v) || v.GetString() != version) continue;
                 Directory.CreateDirectory(into);
+                var covered = new List<string>();
                 foreach (var kind in ListKinds)
                     try
                     {
                         var json = await http.GetStringAsync($"https://raw.githubusercontent.com/{Repo}/{sha}/addons/{Uri.EscapeDataString($"{m.Id}-{kind}.json")}", token);
                         File.WriteAllText(Path.Combine(into, $"{m.Id}-{kind}.json"), json);
+                        covered.Add(kind);
                     }
-                    catch (HttpRequestException) { /* no such pack in that version */ }
-                if (!File.Exists(Path.Combine(into, $"{m.Id}-main.json"))) { Directory.Delete(into, true); return; }
+                    // 404 = no such pack in that version; a network error says nothing about the pack
+                    catch (HttpRequestException ex) { if (ex.StatusCode == System.Net.HttpStatusCode.NotFound) covered.Add(kind); }
+                if (!File.Exists(Path.Combine(into, $"{m.Id}-main.json")) || !covered.Contains("order")) { Directory.Delete(into, true); return; }
+                File.WriteAllLines(Path.Combine(into, KindsFile), covered);
                 AppLog.Write($"rollback: lists of {m.Id} {version} taken from {sha[..7]}");
                 return;
             }

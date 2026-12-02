@@ -126,6 +126,11 @@ public static class TestInstall
                 Modlist.InstallDirOf = m => ps.InstallDir(m);
                 var pml = Catalog.Find(args[2]) ?? throw new InvalidOperationException("no modlist " + args[2]);
                 ps.SetInstallDir(pml, Path.GetFullPath(args[3]));
+                Addons.InstalledListsDir = id => Catalog.Find(id) is { } il ? ModlistRollback.InstalledLists(ps, il) : null; // like the window
+                // "--swap": back to the kept version first; "--snapshot": keep the lists like after an install
+                if (args.Contains("--swap")) PLog("swapped to " + ModlistRollback.Swap(ps, pml));
+                if (args.Contains("--snapshot")) { ModlistRollback.SnapshotLists(ps, pml); PLog("lists kept"); }
+                PLog($"installed {ps.InstalledVersion(pml)}, catalog {pml.Version}, unknown lists {ModlistRollback.ListsUnknown(ps, pml)}, high pack {Addons.OfKind(pml.Id, "high")?.Mods.Count ?? 0}");
                 var order = Addons.Order(pml.Id) ?? throw new InvalidOperationException("no order file");
                 foreach (var f in NifFixer.Apply(Path.Combine(ps.InstallDir(pml), "mods"), order.NifFixes, PLog))
                     PLog("fixed folder: " + f);

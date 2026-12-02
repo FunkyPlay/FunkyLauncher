@@ -335,7 +335,11 @@ public static class AddonService
             pr.On = on;
             pr.Level2 = on && level2;
             s.Save();
-            Mo2Profile.Write(s, m, order);
+            // the pack's own mods, what they replace and what goes only with / without this pack
+            var kind = a.AddonId.StartsWith(m.Id + "-", StringComparison.OrdinalIgnoreCase) ? a.AddonId[(m.Id.Length + 1)..] : "";
+            bool Tied(string? k) => !string.IsNullOrEmpty(k) && k.Equals(kind, StringComparison.OrdinalIgnoreCase);
+            Mo2Profile.Write(s, m, order, changed: a.Mods.Select(x => x.ModFolder).Concat(a.Mods.SelectMany(x => x.Replaces))
+                .Concat(Addons.All(m.Id).SelectMany(p => p.Mods).Where(x => Tied(x.OnlyWith) || Tied(x.OnlyWithout)).Select(x => x.ModFolder)));
             return;
         }
         var path = ModlistTxt(s, m);

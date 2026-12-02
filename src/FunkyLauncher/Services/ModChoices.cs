@@ -71,12 +71,14 @@ public static class ModChoices
         var map = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
         foreach (var (folder, on) in wanted)
             if (items.TryGetValue(folder, out var i) && !i.Core && on != i.DefaultOn) map[folder] = on;
+        var before = s.ModChoices.TryGetValue(m.Id, out var b) ? b : new();
         if (map.Count == 0) s.ModChoices.Remove(m.Id); else s.ModChoices[m.Id] = map;
         s.Save();
         if (s.IsInstalled(m) && Addons.Order(m.Id) is { } order)
         {
             if (AddonService.Mo2Running(s, m)) throw new InvalidOperationException(Loc.T("addon.err.mo2"));
-            Mo2Profile.Write(s, m, order);
+            Mo2Profile.Write(s, m, order, changed: map.Keys.Concat(before.Keys)
+                .Where(f => !(map.TryGetValue(f, out var x) && before.TryGetValue(f, out var y) && x == y)));
         }
     }
 }
