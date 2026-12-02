@@ -288,7 +288,7 @@ public sealed class GtaWindow : Window
         open.Click += (_, _) => { try { Process.Start("explorer.exe", $"/select,\"{file}\""); } catch { } };
         var check = new Button { Content = Loc.T("gta.nvedlc.check"), Style = St("SecondaryButton"), Height = 32, Padding = new Thickness(12, 0, 12, 0), Margin = new Thickness(8, 0, 0, 0) };
         check.Click += (_, _) => { if (!_busy) Render(); };
-        actions.Children.Add(copy);
+        if (text == "gta.nvedlc") actions.Children.Add(copy);     // the old line is taken out, not pasted
         actions.Children.Add(open);
         actions.Children.Add(check);
         return step;
