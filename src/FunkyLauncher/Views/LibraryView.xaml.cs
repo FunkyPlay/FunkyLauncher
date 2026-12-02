@@ -56,7 +56,7 @@ public partial class LibraryView : UserControl
         var installed = m.IsReleased && s.IsInstalled(m);
         var img = Images.Load(BannerOf(m));
         var (chip, chipFg) = !m.IsReleased ? (Loc.T("lib.soon"), "Text2")
-            : installed ? (Loc.T("lib.installed") + (s.InstalledVersion(m) is { Length: > 0 } v ? " · " + v : ""), "Cyan") : (m.SizeGb > 0 ? Loc.F("lib.available", m.SizeGb) : Loc.T("lib.available.nosize"), "Pink");
+            : installed ? (Loc.T("lib.installed") + (s.InstalledVersion(m) is { Length: > 0 } v ? " · " + v : ""), "Cyan") : (m.SizeGbAt(2) > 0 ? Loc.F("lib.available", m.SizeText) : Loc.T("lib.available.nosize"), "Pink");
         if (m.Beta && m.IsReleased) chip += " · " + Loc.T("lib.beta");
         var grid = new Grid();
         grid.Children.Add(new Border { CornerRadius = new CornerRadius(30), Background = new LinearGradientBrush(Color.FromArgb(0x00, 6, 6, 9), Color.FromArgb(0xF2, 6, 6, 9), 90) { StartPoint = new Point(0, 0.25), EndPoint = new Point(0, 1) } });

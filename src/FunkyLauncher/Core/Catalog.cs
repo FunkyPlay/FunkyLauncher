@@ -156,7 +156,13 @@ public sealed class Modlist
     [JsonPropertyName("readyFrom")] public string ReadyFrom { get; set; } = "";
     /// <summary>0.1.24 (Funky 26.11): a modlist out as a beta (GTA V) — "Beta" next to its chip in the Library.</summary>
     [JsonPropertyName("beta")] public bool Beta { get; set; }
-    public long RequiredFreeBytes => (SizeGb + 5L) * 1024 * 1024 * 1024;
+    /// <summary>02.12: the size per version — [Standard, High, Ultra] (GTA V: 4 / 36 / 39 GB). Empty = one size, SizeGb.
+    /// Launchers before this field skip it and keep reading sizeGb.</summary>
+    [JsonPropertyName("sizesGb")] public List<int> SizesGb { get; set; } = new();
+    public int SizeGbAt(int level) => SizesGb.Count > 0 ? SizesGb[Math.Clamp(level, 0, SizesGb.Count - 1)] : SizeGb;
+    /// <summary>For the Library plate: "40", or "4–39" when the versions differ (nothing is chosen there yet).</summary>
+    public string SizeText => SizesGb.Count > 0 && SizesGb.Min() != SizesGb.Max() ? $"{SizesGb.Min()}–{SizesGb.Max()}" : SizeGbAt(0).ToString();
+    public long RequiredFreeBytesAt(int level) => (SizeGbAt(level) + 5L) * 1024 * 1024 * 1024;
 }
 
 public sealed class Mo2Exe

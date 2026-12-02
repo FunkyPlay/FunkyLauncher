@@ -249,9 +249,10 @@ public static class SystemCheck
 
         var (free, drive) = FreeSpace(installDir);
         var gb = free / (1024 * 1024 * 1024);
-        items.Add(free >= ml.RequiredFreeBytes || installed
+        var level = settings.VersionLevel(ml); // 02.12: the size of the chosen version
+        items.Add(free >= ml.RequiredFreeBytesAt(level) || installed
             ? new CheckItem(CheckState.Ok, Loc.F("check.disk.ok", gb, drive))
-            : new CheckItem(CheckState.Error, Loc.F("check.disk.no", gb, drive, ml.SizeGb + 5), Loc.T("check.disk.hint")));
+            : new CheckItem(CheckState.Error, Loc.F("check.disk.no", gb, drive, ml.SizeGbAt(level) + 5), Loc.T("check.disk.hint")));
 
         items.Add(WabbajackService.IsNexusLoggedIn
             ? new CheckItem(CheckState.Ok, Loc.T("check.nexus.ok"))

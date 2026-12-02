@@ -669,6 +669,7 @@
       "readyFrom": "0.1.24",
       "beta": true,
       "installer": "gta",
+      "sizesGb": [4, 36, 39],
       "gameExe": "GTA5_Enhanced.exe",
       "gameVersion": "1.0.1158.16",
       "steamAppId": "3240220",

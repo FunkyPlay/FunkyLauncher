@@ -425,7 +425,7 @@ public partial class ToolsView : UserControl
         try
         {
             var hw = await Task.Run(() => PcCheck.Read(dir));
-            _pcResult = PcCheck.Evaluate(hw, m.PcCheck, m, installed, DateTime.Now);
+            _pcResult = PcCheck.Evaluate(hw, m.PcCheck, m, installed, DateTime.Now, S.VersionLevel(m));
             _pcResultFor = m.Id;
             ShowPcResult(_pcResult);
         }
