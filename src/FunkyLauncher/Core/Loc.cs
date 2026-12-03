@@ -934,7 +934,7 @@ public static class Loc
         ["lic.folder"] = ("Открыть папку", "Open folder"),
         ["lic.close"] = ("Закрыть", "Close"),
         // 0.1.23: GTA V Enhanced page (texts: draft for the Copywriter)
-        ["gta.intro"] = ("Сборка ставится прямо в папку игры. Лаунчер записывает каждый свой файл, поэтому «Вернуть чистую игру» вернёт папку как было. Только сюжетный режим: в GTA Online с модами не заходите.", "The modlist goes straight into the game folder. The launcher records every file it adds, so “Restore clean game” puts the folder back as it was. Story mode only: don't go into GTA Online with mods."),
+        ["gta.intro"] = ("Сборка ставится прямо в папку игры, лаунчер записывает каждый свой файл. «Вернуть чистую игру» убирает файлы, которые поставил лаунчер. Могут остаться файл ng_encrypt_material.bin и строка -forcewin32 в commandline.txt: их создаёт мод Simple Mods Loader, строку -forcewin32 можно удалить вручную. Только сюжетный режим: в GTA Online с модами не заходите.", "The modlist goes straight into the game folder, and the launcher records every file it adds. “Restore clean game” removes the files the launcher installed. The file ng_encrypt_material.bin and the -forcewin32 line in commandline.txt may stay: the Simple Mods Loader mod creates them, and you can delete the -forcewin32 line by hand. Story mode only: don't go into GTA Online with mods."),
         ["gta.folder.title"] = ("Папка игры", "Game folder"),
         ["gta.folder.pick"] = ("Выбрать папку…", "Choose folder…"),
         ["gta.folder.none"] = ("Игра не найдена. Укажите папку, где лежит GTA5_Enhanced.exe.", "Game not found. Choose the folder with GTA5_Enhanced.exe."),
