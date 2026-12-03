@@ -1,6 +1,6 @@
 # Privacy policy — Funky Launcher
 
-*Last updated: 2026-12-02*
+*Last updated: 2026-12-03*
 
 Funky Launcher does **not** collect personal data on its own, has **no telemetry** and sends **no usage statistics**.
 Data is sent only when you yourself use the optional functions described below (support chat, “Report a flaw”, Funky Help, voting, the “I’m the author” application), apart from the ordinary requests listed below (they can see your IP address, as on any website, and some of them the launcher version).
@@ -73,7 +73,7 @@ Since 0.1.20 the report may also include REDscope crash files of the game (the 3
 
 # Политика конфиденциальности — Funky Launcher
 
-*Обновлено: 02.12.2026*
+*Обновлено: 03.12.2026*
 
 Лаунчер сам **не собирает** личные данные, **не отправляет** статистику и телеметрию, своих аккаунтов у него нет. Данные передаются только когда вы сами пользуетесь необязательными функциями ниже (чат поддержки, «Сообщить о недочёте», Funky Помощь, голосование, заявка «Я автор»), кроме обычных запросов, перечисленных ниже (на них виден ваш IP-адрес, как на любом сайте, а на некоторых и версия лаунчера).
 
