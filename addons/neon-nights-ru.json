@@ -1324,12 +1324,50 @@
     "ru": "Русские названия вещей из модов",
     "en": "Russian names of mod items"
    }
+  },
+  {
+   "id": "Project Capricorn RU 37250 1.3.2 2026",
+   "modFolder": "Project Capricorn RU 37250 1.3.2 2026",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 37250,
+    "fileId": 183027,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/37250?tab=files&file_id=183027"
+   },
+   "version": "1.3.2",
+   "translates": [
+    {
+     "modId": 36701,
+     "name": "Project Capricorn"
+    }
+   ],
+   "modlist": {
+    "insertAbove": "Project Capricorn 36701 1.3.3 2026",
+    "fallbackInsertBelow": "Buttslinger Quickmelee"
+   },
+   "archive": {
+    "localFileName": "Project Capricorn RU 37250 1.3.2 2026-11-23T19-31Z ujWojT40i.zip",
+    "size": 96950363,
+    "sha256": "d43892c9a3785e4c1ef7dd667ff64537c32b77269a617d8b6c81add737b78803"
+   },
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false
+   },
+   "notes": "Полная копия мода с русским текстом и голосом (версия 1.3.2 поверх 1.3.3 основы). Проверено Funky 01.12: работает.",
+   "displayName": {
+    "ru": "Project Capricorn — русский перевод",
+    "en": "Project Capricorn — Russian translation"
+   }
   }
  ],
  "changes": [
   "14.11: под 0.1.2 — якоря DigitalVixenCore, RedFunctions, Lizzie's Braindances переименованы на новые версии.",
   "0.1.3 (2026-11-17): +5 переводов к новым модам — Better Loot Markers RU, Autoloot RU, Load Begone RU, Say Something Damn It RU, Immersive V Dialogue Expanded RU (русская озвучка).",
   "0.1.4 (2026-11-19): +Auto Drive Enhanced RU 23229; +Neon Nights - RU Names — наш перевод названий предметов модов (3 517 строк, ИИ), новый тип установки 'bundled'.",
-  "26.11: +4 перевода людей с Nexus (у игрока скачиваются с Nexus, проверка sha256): Taxi Work in Night City RU 16336 (ValikBLR), Night City Interactions - Core RU 18452 (Masuryan), CallList-VehicleDetailsOverlay-CET-RU 20424 (Lavallet), Curbside RU 39020 (infinitirusorg). Сверены с нашими версиями модов (ключи/код). ИИ-строки Taxi Work 15624 из RU Names убраны."
+  "26.11: +4 перевода людей с Nexus (у игрока скачиваются с Nexus, проверка sha256): Taxi Work in Night City RU 16336 (ValikBLR), Night City Interactions - Core RU 18452 (Masuryan), CallList-VehicleDetailsOverlay-CET-RU 20424 (Lavallet), Curbside RU 39020 (infinitirusorg). Сверены с нашими версиями модов (ключи/код). ИИ-строки Taxi Work 15624 из RU Names убраны.",
+  "04.12: +Project Capricorn RU 37250 (LIGINBILI) к Project Capricorn 36701; разрешение — Юридические 01.12."
  ]
 }

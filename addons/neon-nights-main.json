@@ -84856,9 +84856,2956 @@
    }
   },
   {
+   "id": "Project Capricorn 36701 1.3.3 2026",
+   "modFolder": "Project Capricorn 36701 1.3.3 2026",
+   "order": 284,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 36701,
+    "fileId": 183710,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/36701?tab=files&file_id=183710"
+   },
+   "archive": {
+    "localFileName": "Project Capricorn 1.3.3 36701 1.3.3 2026-11-25T10-52Z OCk3C58XS.zip",
+    "size": 96839233,
+    "sha256": "e2f74dd9fc525038076491049e6cdad1cc768650b1492d3a6f944ea9fa94b470"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_0_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_0_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_0_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_0_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_0_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_0_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_0_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_0_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_0_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_0_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_1_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_1_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_1_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_1_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_1_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_1_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_1_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_1_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_2_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_2_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_2_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_2_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_2_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_2_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_2_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_2_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_3_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_3_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_3_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_3_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_3_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_3_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_3_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_3_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_4_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_4_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_4_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_4_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_4_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_4_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_4_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_4_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_5_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_5_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_5_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_5_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_5_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_5_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_5_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_5_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_fallback.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_fallback.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/call_ripper_failed.mp3",
+      "r6/audioware/ProjectCapricorn/voices/call_ripper_failed.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_000.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_000.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_001.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_001.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_002.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_002.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_003.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_003.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_004.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_004.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_005.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_005.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_006.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_006.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_007.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_007.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_008.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_008.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_009.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_009.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_010.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_010.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_011.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_011.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_012.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_012.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_013.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_013.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_014.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_014.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_015.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_015.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_016.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_016.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_017.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_017.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_018.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_018.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_019.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_019.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_020.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_020.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_021.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_021.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_022.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_022.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_023.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_023.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_024.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_024.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_025.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_025.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_026.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_026.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_027.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_027.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_028.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_028.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_029.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_029.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_030.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_030.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_031.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_031.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_032.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_032.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_033.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_033.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_034.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_034.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_035.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_035.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_036.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_036.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_037.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_037.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_038.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_038.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_039.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_039.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_040.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_040.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_041.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_041.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_042.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_042.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_043.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_043.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_044.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_044.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_045.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_045.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_046.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_046.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_047.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_047.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_048.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_048.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/original_049.mp3",
+      "r6/audioware/ProjectCapricorn/voices/original_049.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_0_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_0_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_0_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_0_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_0_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_0_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_0_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_0_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_0_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_0_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_100_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_100_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_100_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_100_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_100_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_100_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_100_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_100_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_100_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_100_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_101_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_101_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_101_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_101_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_101_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_101_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_101_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_101_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_101_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_101_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_102_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_102_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_102_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_102_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_102_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_102_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_102_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_102_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_102_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_102_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_103_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_103_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_103_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_103_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_103_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_103_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_103_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_103_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_103_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_103_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_104_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_104_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_104_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_104_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_104_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_104_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_104_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_104_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_104_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_104_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_105_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_105_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_105_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_105_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_105_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_105_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_105_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_105_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_105_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_105_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_106_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_106_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_106_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_106_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_106_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_106_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_106_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_106_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_106_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_106_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_107_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_107_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_107_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_107_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_107_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_107_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_107_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_107_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_107_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_107_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_108_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_108_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_108_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_108_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_108_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_108_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_108_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_108_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_108_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_108_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_109_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_109_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_109_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_109_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_109_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_109_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_109_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_109_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_109_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_109_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_10_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_10_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_10_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_10_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_10_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_10_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_10_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_10_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_10_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_10_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_110_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_110_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_110_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_110_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_110_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_110_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_110_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_110_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_110_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_110_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_111_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_111_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_111_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_111_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_111_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_111_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_111_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_111_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_111_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_111_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_112_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_112_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_112_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_112_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_112_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_112_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_112_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_112_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_112_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_112_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_113_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_113_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_113_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_113_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_113_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_113_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_113_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_113_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_113_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_113_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_114_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_114_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_114_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_114_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_114_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_114_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_114_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_114_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_114_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_114_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_115_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_115_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_115_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_115_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_115_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_115_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_115_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_115_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_115_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_115_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_116_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_116_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_116_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_116_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_116_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_116_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_116_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_116_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_116_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_116_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_117_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_117_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_117_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_117_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_117_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_117_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_117_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_117_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_117_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_117_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_118_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_118_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_118_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_118_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_118_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_118_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_118_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_118_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_118_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_118_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_119_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_119_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_119_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_119_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_119_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_119_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_119_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_119_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_119_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_119_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_11_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_11_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_11_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_11_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_11_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_11_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_11_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_11_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_11_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_11_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_120_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_120_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_120_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_120_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_120_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_120_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_120_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_120_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_120_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_120_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_121_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_121_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_121_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_121_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_121_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_121_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_121_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_121_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_121_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_121_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_122_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_122_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_122_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_122_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_122_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_122_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_122_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_122_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_122_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_122_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_123_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_123_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_123_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_123_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_123_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_123_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_123_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_123_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_123_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_123_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_124_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_124_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_124_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_124_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_124_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_124_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_124_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_124_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_124_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_124_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_125_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_125_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_125_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_125_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_125_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_125_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_125_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_125_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_125_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_125_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_126_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_126_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_126_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_126_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_126_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_126_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_126_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_126_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_126_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_126_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_127_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_127_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_127_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_127_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_127_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_127_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_127_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_127_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_127_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_127_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_12_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_12_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_12_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_12_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_12_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_12_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_12_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_12_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_12_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_12_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_13_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_13_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_13_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_13_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_13_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_13_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_13_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_13_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_13_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_13_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_14_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_14_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_14_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_14_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_14_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_14_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_14_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_14_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_14_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_14_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_15_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_15_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_15_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_15_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_15_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_15_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_15_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_15_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_15_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_15_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_16_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_16_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_16_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_16_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_16_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_16_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_16_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_16_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_16_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_16_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_17_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_17_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_17_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_17_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_17_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_17_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_17_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_17_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_17_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_17_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_18_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_18_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_18_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_18_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_18_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_18_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_18_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_18_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_18_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_18_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_19_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_19_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_19_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_19_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_19_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_19_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_19_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_19_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_19_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_19_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_1_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_1_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_1_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_1_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_1_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_1_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_1_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_1_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_1_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_1_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_20_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_20_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_20_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_20_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_20_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_20_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_20_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_20_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_20_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_20_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_21_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_21_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_21_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_21_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_21_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_21_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_21_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_21_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_21_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_21_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_22_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_22_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_22_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_22_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_22_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_22_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_22_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_22_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_22_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_22_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_23_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_23_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_23_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_23_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_23_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_23_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_23_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_23_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_23_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_23_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_24_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_24_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_24_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_24_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_24_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_24_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_24_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_24_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_24_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_24_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_25_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_25_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_25_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_25_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_25_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_25_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_25_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_25_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_25_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_25_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_26_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_26_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_26_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_26_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_26_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_26_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_26_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_26_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_26_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_26_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_27_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_27_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_27_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_27_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_27_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_27_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_27_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_27_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_27_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_27_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_28_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_28_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_28_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_28_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_28_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_28_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_28_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_28_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_28_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_28_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_29_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_29_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_29_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_29_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_29_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_29_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_29_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_29_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_29_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_29_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_2_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_2_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_2_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_2_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_2_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_2_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_2_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_2_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_2_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_2_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_30_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_30_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_30_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_30_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_30_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_30_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_30_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_30_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_30_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_30_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_31_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_31_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_31_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_31_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_31_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_31_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_31_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_31_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_31_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_31_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_32_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_32_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_32_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_32_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_32_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_32_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_32_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_32_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_32_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_32_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_33_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_33_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_33_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_33_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_33_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_33_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_33_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_33_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_33_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_33_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_34_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_34_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_34_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_34_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_34_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_34_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_34_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_34_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_34_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_34_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_35_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_35_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_35_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_35_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_35_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_35_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_35_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_35_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_35_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_35_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_36_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_36_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_36_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_36_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_36_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_36_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_36_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_36_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_36_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_36_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_37_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_37_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_37_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_37_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_37_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_37_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_37_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_37_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_37_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_37_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_38_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_38_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_38_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_38_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_38_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_38_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_38_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_38_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_38_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_38_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_39_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_39_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_39_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_39_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_39_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_39_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_39_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_39_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_39_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_39_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_3_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_3_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_3_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_3_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_3_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_3_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_3_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_3_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_3_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_3_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_40_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_40_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_40_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_40_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_40_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_40_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_40_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_40_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_40_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_40_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_41_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_41_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_41_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_41_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_41_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_41_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_41_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_41_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_41_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_41_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_42_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_42_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_42_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_42_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_42_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_42_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_42_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_42_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_42_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_42_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_43_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_43_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_43_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_43_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_43_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_43_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_43_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_43_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_43_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_43_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_44_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_44_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_44_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_44_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_44_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_44_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_44_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_44_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_44_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_44_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_45_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_45_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_45_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_45_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_45_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_45_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_45_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_45_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_45_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_45_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_46_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_46_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_46_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_46_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_46_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_46_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_46_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_46_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_46_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_46_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_47_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_47_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_47_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_47_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_47_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_47_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_47_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_47_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_47_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_47_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_48_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_48_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_48_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_48_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_48_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_48_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_48_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_48_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_48_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_48_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_49_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_49_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_49_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_49_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_49_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_49_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_49_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_49_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_49_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_49_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_4_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_4_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_4_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_4_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_4_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_4_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_4_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_4_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_4_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_4_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_50_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_50_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_50_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_50_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_50_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_50_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_50_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_50_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_50_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_50_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_51_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_51_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_51_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_51_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_51_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_51_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_51_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_51_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_51_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_51_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_52_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_52_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_52_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_52_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_52_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_52_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_52_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_52_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_52_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_52_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_53_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_53_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_53_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_53_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_53_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_53_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_53_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_53_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_53_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_53_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_54_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_54_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_54_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_54_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_54_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_54_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_54_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_54_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_54_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_54_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_55_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_55_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_55_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_55_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_55_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_55_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_55_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_55_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_55_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_55_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_56_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_56_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_56_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_56_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_56_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_56_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_56_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_56_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_56_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_56_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_57_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_57_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_57_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_57_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_57_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_57_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_57_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_57_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_57_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_57_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_58_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_58_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_58_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_58_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_58_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_58_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_58_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_58_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_58_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_58_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_59_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_59_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_59_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_59_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_59_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_59_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_59_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_59_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_59_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_59_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_5_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_5_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_5_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_5_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_5_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_5_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_5_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_5_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_5_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_5_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_60_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_60_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_60_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_60_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_60_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_60_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_60_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_60_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_60_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_60_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_61_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_61_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_61_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_61_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_61_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_61_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_61_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_61_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_61_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_61_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_62_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_62_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_62_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_62_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_62_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_62_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_62_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_62_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_62_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_62_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_63_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_63_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_63_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_63_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_63_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_63_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_63_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_63_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_63_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_63_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_64_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_64_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_64_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_64_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_64_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_64_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_64_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_64_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_64_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_64_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_65_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_65_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_65_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_65_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_65_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_65_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_65_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_65_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_65_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_65_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_66_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_66_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_66_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_66_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_66_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_66_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_66_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_66_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_66_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_66_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_67_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_67_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_67_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_67_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_67_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_67_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_67_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_67_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_67_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_67_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_68_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_68_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_68_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_68_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_68_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_68_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_68_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_68_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_68_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_68_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_69_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_69_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_69_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_69_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_69_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_69_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_69_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_69_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_69_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_69_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_6_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_6_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_6_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_6_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_6_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_6_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_6_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_6_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_6_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_6_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_70_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_70_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_70_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_70_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_70_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_70_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_70_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_70_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_70_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_70_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_71_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_71_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_71_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_71_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_71_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_71_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_71_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_71_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_71_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_71_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_72_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_72_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_72_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_72_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_72_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_72_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_72_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_72_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_72_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_72_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_73_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_73_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_73_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_73_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_73_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_73_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_73_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_73_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_73_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_73_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_74_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_74_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_74_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_74_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_74_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_74_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_74_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_74_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_74_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_74_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_75_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_75_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_75_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_75_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_75_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_75_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_75_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_75_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_75_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_75_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_76_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_76_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_76_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_76_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_76_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_76_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_76_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_76_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_76_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_76_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_77_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_77_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_77_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_77_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_77_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_77_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_77_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_77_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_77_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_77_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_78_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_78_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_78_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_78_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_78_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_78_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_78_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_78_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_78_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_78_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_79_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_79_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_79_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_79_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_79_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_79_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_79_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_79_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_79_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_79_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_7_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_7_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_7_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_7_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_7_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_7_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_7_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_7_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_7_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_7_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_80_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_80_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_80_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_80_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_80_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_80_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_80_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_80_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_80_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_80_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_81_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_81_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_81_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_81_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_81_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_81_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_81_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_81_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_81_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_81_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_82_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_82_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_82_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_82_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_82_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_82_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_82_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_82_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_82_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_82_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_83_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_83_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_83_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_83_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_83_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_83_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_83_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_83_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_83_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_83_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_84_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_84_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_84_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_84_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_84_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_84_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_84_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_84_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_84_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_84_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_85_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_85_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_85_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_85_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_85_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_85_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_85_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_85_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_85_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_85_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_86_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_86_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_86_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_86_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_86_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_86_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_86_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_86_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_86_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_86_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_87_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_87_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_87_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_87_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_87_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_87_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_87_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_87_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_87_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_87_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_88_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_88_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_88_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_88_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_88_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_88_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_88_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_88_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_88_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_88_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_89_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_89_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_89_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_89_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_89_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_89_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_89_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_89_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_89_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_89_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_8_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_8_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_8_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_8_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_8_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_8_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_8_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_8_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_8_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_8_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_90_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_90_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_90_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_90_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_90_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_90_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_90_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_90_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_90_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_90_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_91_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_91_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_91_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_91_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_91_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_91_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_91_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_91_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_91_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_91_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_92_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_92_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_92_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_92_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_92_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_92_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_92_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_92_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_92_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_92_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_93_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_93_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_93_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_93_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_93_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_93_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_93_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_93_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_93_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_93_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_94_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_94_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_94_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_94_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_94_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_94_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_94_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_94_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_94_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_94_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_95_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_95_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_95_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_95_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_95_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_95_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_95_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_95_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_95_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_95_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_96_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_96_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_96_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_96_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_96_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_96_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_96_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_96_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_96_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_96_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_97_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_97_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_97_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_97_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_97_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_97_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_97_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_97_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_97_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_97_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_98_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_98_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_98_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_98_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_98_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_98_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_98_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_98_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_98_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_98_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_99_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_99_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_99_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_99_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_99_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_99_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_99_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_99_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_99_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_99_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_9_0.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_9_0.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_9_1.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_9_1.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_9_2.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_9_2.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_9_3.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_9_3.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices/reactive_9_4.mp3",
+      "r6/audioware/ProjectCapricorn/voices/reactive_9_4.mp3"
+     ],
+     [
+      "r6/audioware/ProjectCapricorn/voices.yaml",
+      "r6/audioware/ProjectCapricorn/voices.yaml"
+     ],
+     [
+      "r6/input/ProjectCapricorn.xml",
+      "r6/input/ProjectCapricorn.xml"
+     ],
+     [
+      "r6/scripts/Capricorn/CapricornCall.reds",
+      "r6/scripts/Capricorn/CapricornCall.reds"
+     ],
+     [
+      "r6/scripts/Capricorn/CapricornCallVoiceDurations.reds",
+      "r6/scripts/Capricorn/CapricornCallVoiceDurations.reds"
+     ],
+     [
+      "r6/scripts/Capricorn/CapricornDialogue.reds",
+      "r6/scripts/Capricorn/CapricornDialogue.reds"
+     ],
+     [
+      "r6/scripts/Capricorn/CapricornLocalization.reds",
+      "r6/scripts/Capricorn/CapricornLocalization.reds"
+     ],
+     [
+      "r6/scripts/Capricorn/CapricornOriginalVoiceDurations.reds",
+      "r6/scripts/Capricorn/CapricornOriginalVoiceDurations.reds"
+     ],
+     [
+      "r6/scripts/Capricorn/CapricornReactiveVoiceDurations.reds",
+      "r6/scripts/Capricorn/CapricornReactiveVoiceDurations.reds"
+     ],
+     [
+      "r6/tweaks/Capricorn.yaml",
+      "r6/tweaks/Capricorn.yaml"
+     ],
+     [
+      "archive/pc/mod/Capricorn.archive",
+      "archive/pc/mod/Capricorn.archive"
+     ],
+     [
+      "archive/pc/mod/Capricorn.archive.xl",
+      "archive/pc/mod/Capricorn.archive.xl"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Capricorn/db.sqlite3",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Capricorn/db.sqlite3"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Capricorn/init.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Capricorn/init.lua"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 730
+   },
+   "displayName": {
+    "ru": "Project Capricorn",
+    "en": "Project Capricorn"
+   }
+  },
+  {
    "id": "Purple Force",
    "modFolder": "Purple Force",
-   "order": 284,
+   "order": 285,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 19191,
@@ -84893,7 +87840,7 @@
   {
    "id": "QuestWidget - RightAligned 17229 1.3 2026",
    "modFolder": "QuestWidget - RightAligned 17229 1.3 2026",
-   "order": 285,
+   "order": 286,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 17229,
@@ -84924,7 +87871,7 @@
   {
    "id": "Quickhack Hotkeys 7238 2.3.3 2026",
    "modFolder": "Quickhack Hotkeys 7238 2.3.3 2026",
-   "order": 286,
+   "order": 287,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 7238,
@@ -84963,7 +87910,7 @@
   {
    "id": "RadioExt 2.92 4591 2.92 2026",
    "modFolder": "RadioExt 2.92 4591 2.92 2026",
-   "order": 287,
+   "order": 288,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 4591,
@@ -85099,7 +88046,7 @@
   {
    "id": "Ragdoll Execution Fix 23206 1.0.2 2026",
    "modFolder": "Ragdoll Execution Fix 23206 1.0.2 2026",
-   "order": 288,
+   "order": 289,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 23206,
@@ -85130,7 +88077,7 @@
   {
    "id": "Real Vendor Names 4941 2.1.1 2026",
    "modFolder": "Real Vendor Names 4941 2.1.1 2026",
-   "order": 289,
+   "order": 290,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 4941,
@@ -85161,7 +88108,7 @@
   {
    "id": "Really Want To Stay At Your House",
    "modFolder": "Really Want To Stay At Your House",
-   "order": 290,
+   "order": 291,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 8775,
@@ -85196,7 +88143,7 @@
   {
    "id": "Really Want To Stay At Your House - Judy",
    "modFolder": "Really Want To Stay At Your House - Judy",
-   "order": 291,
+   "order": 292,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 8753,
@@ -85231,7 +88178,7 @@
   {
    "id": "Really Want To Stay At Your House - Kerry",
    "modFolder": "Really Want To Stay At Your House - Kerry",
-   "order": 292,
+   "order": 293,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 8806,
@@ -85266,7 +88213,7 @@
   {
    "id": "Really Want To Stay At Your House - River",
    "modFolder": "Really Want To Stay At Your House - River",
-   "order": 293,
+   "order": 294,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 8826,
@@ -85301,7 +88248,7 @@
   {
    "id": "RED4ext 2380 1.31.1 2026",
    "modFolder": "RED4ext 2380 1.31.1 2026",
-   "order": 294,
+   "order": 295,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 2380,
@@ -85344,7 +88291,7 @@
   {
    "id": "RedData 14139 0.11.1 2026",
    "modFolder": "RedData 14139 0.11.1 2026",
-   "order": 295,
+   "order": 296,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 14139,
@@ -85387,7 +88334,7 @@
   {
    "id": "RedFileSystem 13378 0.16.0 2026",
    "modFolder": "RedFileSystem 13378 0.16.0 2026",
-   "order": 296,
+   "order": 297,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 14139,
@@ -85449,7 +88396,7 @@
   {
    "id": "RedFunctions 32312 0.16.0 2026",
    "modFolder": "RedFunctions 32312 0.16.0 2026",
-   "order": 297,
+   "order": 298,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 32312,
@@ -85532,7 +88479,7 @@
   {
    "id": "REDGraph 34967 0.7.1 2026",
    "modFolder": "REDGraph 34967 0.7.1 2026",
-   "order": 298,
+   "order": 299,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 34967,
@@ -85571,7 +88518,7 @@
   {
    "id": "RedLogger 31920 1.5.0 2026",
    "modFolder": "RedLogger 31920 1.5.0 2026",
-   "order": 299,
+   "order": 300,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 31920,
@@ -85630,7 +88577,7 @@
   {
    "id": "REDscope 30739 3.0 2026",
    "modFolder": "REDscope 30739 3.0 2026",
-   "order": 300,
+   "order": 301,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 30739,
@@ -85773,7 +88720,7 @@
   {
    "id": "redscript 1511 0.5.32 2026",
    "modFolder": "redscript 1511 0.5.32 2026",
-   "order": 301,
+   "order": 302,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 1511,
@@ -85816,7 +88763,7 @@
   {
    "id": "Redscript Config Framework 30726 3.2.3 2026",
    "modFolder": "Redscript Config Framework 30726 3.2.3 2026",
-   "order": 302,
+   "order": 303,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 30726,
@@ -86047,7 +88994,7 @@
   {
    "id": "Reset Attributes always available 9240 1.0.0.7 2026",
    "modFolder": "Reset Attributes always available 9240 1.0.0.7 2026",
-   "order": 303,
+   "order": 304,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 9240,
@@ -86078,7 +89025,7 @@
   {
    "id": "responsive_npcs",
    "modFolder": "responsive_npcs",
-   "order": 304,
+   "order": 305,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 14800,
@@ -86125,7 +89072,7 @@
   {
    "id": "ResponsiveV",
    "modFolder": "ResponsiveV",
-   "order": 305,
+   "order": 306,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 22694,
@@ -86184,7 +89131,7 @@
   {
    "id": "Rev's Poses - Pictures of You",
    "modFolder": "Rev's Poses - Pictures of You",
-   "order": 306,
+   "order": 307,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 11028,
@@ -86223,7 +89170,7 @@
   {
    "id": "RIOT penthouse with garage 27515 2.1 2026",
    "modFolder": "RIOT penthouse with garage 27515 2.1 2026",
-   "order": 307,
+   "order": 308,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 27515,
@@ -86270,7 +89217,7 @@
   {
    "id": "River Romanced Enhanced 4870 2.7.1 2026",
    "modFolder": "River Romanced Enhanced 4870 2.7.1 2026",
-   "order": 308,
+   "order": 309,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 4870,
@@ -86309,7 +89256,7 @@
   {
    "id": "Rogue",
    "modFolder": "Rogue",
-   "order": 309,
+   "order": 310,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 19191,
@@ -86344,7 +89291,7 @@
   {
    "id": "Romance Hangouts Enhanced",
    "modFolder": "Romance Hangouts Enhanced",
-   "order": 310,
+   "order": 311,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 11590,
@@ -86379,7 +89326,7 @@
   {
    "id": "Running Man 26611 1.2.2 2026",
    "modFolder": "Running Man 26611 1.2.2 2026",
-   "order": 311,
+   "order": 312,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 26611,
@@ -86438,7 +89385,7 @@
   {
    "id": "Sandevistan Fire Rate Restored 25489 1.2 2026",
    "modFolder": "Sandevistan Fire Rate Restored 25489 1.2 2026",
-   "order": 312,
+   "order": 313,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 25489,
@@ -86477,7 +89424,7 @@
   {
    "id": "Say Something Damn It 22228 1.18.1 2026",
    "modFolder": "Say Something Damn It 22228 1.18.1 2026",
-   "order": 313,
+   "order": 314,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 5202,
@@ -86631,7 +89578,7 @@
   {
    "id": "SCPIT_compatible",
    "modFolder": "SCPIT_compatible",
-   "order": 314,
+   "order": 315,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 21313,
@@ -86666,7 +89613,7 @@
   {
    "id": "SFXToggle-V1.4 20421 1.4 2026",
    "modFolder": "SFXToggle-V1.4 20421 1.4 2026",
-   "order": 315,
+   "order": 316,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 20421,
@@ -86705,7 +89652,7 @@
   {
    "id": "Short Choppy",
    "modFolder": "Short Choppy",
-   "order": 316,
+   "order": 317,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 19191,
@@ -86763,7 +89710,7 @@
   {
    "id": "Silent Silencers and Throwing Knives 4070 1.6.3 2026",
    "modFolder": "Silent Silencers and Throwing Knives 4070 1.6.3 2026",
-   "order": 317,
+   "order": 318,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 4070,
@@ -86845,7 +89792,7 @@
   {
    "id": "Simple Flashlight 2913 2.6 2026",
    "modFolder": "Simple Flashlight 2913 2.6 2026",
-   "order": 318,
+   "order": 319,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 2913,
@@ -86941,7 +89888,7 @@
   {
    "id": "SkillTrainers V-1-0-7.zip",
    "modFolder": "SkillTrainers V-1-0-7.zip",
-   "order": 319,
+   "order": 320,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 12689,
@@ -87040,7 +89987,7 @@
   {
    "id": "SmootherDodgeAndDash",
    "modFolder": "SmootherDodgeAndDash",
-   "order": 320,
+   "order": 321,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 9331,
@@ -87071,7 +90018,7 @@
   {
    "id": "Songbird",
    "modFolder": "Songbird",
-   "order": 321,
+   "order": 322,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 19191,
@@ -87106,7 +90053,7 @@
   {
    "id": "Songbird Messy",
    "modFolder": "Songbird Messy",
-   "order": 322,
+   "order": 323,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 19191,
@@ -87141,7 +90088,7 @@
   {
    "id": "Songbird Tucked",
    "modFolder": "Songbird Tucked",
-   "order": 323,
+   "order": 324,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 19191,
@@ -87199,7 +90146,7 @@
   {
    "id": "Sonora Apex 25999 1.0.4 2026",
    "modFolder": "Sonora Apex 25999 1.0.4 2026",
-   "order": 324,
+   "order": 325,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 25999,
@@ -87482,7 +90429,7 @@
   {
    "id": "Spark Hair",
    "modFolder": "Spark Hair",
-   "order": 325,
+   "order": 326,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 21766,
@@ -87517,7 +90464,7 @@
   {
    "id": "Speedometer Fixes",
    "modFolder": "Speedometer Fixes",
-   "order": 326,
+   "order": 327,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 9713,
@@ -87552,7 +90499,7 @@
   {
    "id": "SPIDER'S LOOOONG HAIR",
    "modFolder": "SPIDER'S LOOOONG HAIR",
-   "order": 327,
+   "order": 328,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 6072,
@@ -87587,7 +90534,7 @@
   {
    "id": "Stash Search",
    "modFolder": "Stash Search",
-   "order": 328,
+   "order": 329,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 14264,
@@ -87618,7 +90565,7 @@
   {
    "id": "Stealthrunner 7616 1.11.6 2026",
    "modFolder": "Stealthrunner 7616 1.11.6 2026",
-   "order": 329,
+   "order": 330,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 7616,
@@ -88089,7 +91036,7 @@
   {
    "id": "Stella",
    "modFolder": "Stella",
-   "order": 330,
+   "order": 331,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 19191,
@@ -88124,7 +91071,7 @@
   {
    "id": "Stellar Hair",
    "modFolder": "Stellar Hair",
-   "order": 331,
+   "order": 332,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 21766,
@@ -88159,7 +91106,7 @@
   {
    "id": "Steward Dress - Archive XL",
    "modFolder": "Steward Dress - Archive XL",
-   "order": 332,
+   "order": 333,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 6238,
@@ -88198,7 +91145,7 @@
   {
    "id": "Streaming Bug Workaround",
    "modFolder": "Streaming Bug Workaround",
-   "order": 333,
+   "order": 334,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 21912,
@@ -88270,7 +91217,7 @@
   {
    "id": "Street outfit Vol 1",
    "modFolder": "Street outfit Vol 1",
-   "order": 334,
+   "order": 335,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 15216,
@@ -88313,7 +91260,7 @@
   {
    "id": "Taxi Work in Night City 15624 0.4.7-hotfix 2026",
    "modFolder": "Taxi Work in Night City 15624 0.4.7-hotfix 2026",
-   "order": 335,
+   "order": 336,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 15624,
@@ -88404,7 +91351,7 @@
   {
    "id": "Teko Font and Menus Recolor",
    "modFolder": "Teko Font and Menus Recolor",
-   "order": 336,
+   "order": 337,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 15307,
@@ -88435,7 +91382,7 @@
   {
    "id": "The Assassins Of Night City PM 11465 2.2.3 2026",
    "modFolder": "The Assassins Of Night City PM 11465 2.2.3 2026",
-   "order": 337,
+   "order": 338,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 11465,
@@ -88482,7 +91429,7 @@
   {
    "id": "The Gangs of Night City 7233 7.0.1 2026",
    "modFolder": "The Gangs of Night City 7233 7.0.1 2026",
-   "order": 338,
+   "order": 339,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 7233,
@@ -93382,7 +96329,7 @@
   {
    "id": "THE GLEN PROJECT - Garage Addon 20191 1.46 2026",
    "modFolder": "THE GLEN PROJECT - Garage Addon 20191 1.46 2026",
-   "order": 339,
+   "order": 340,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 20191,
@@ -93421,7 +96368,7 @@
   {
    "id": "THE GLEN PROJECT 20191 1.46 2026",
    "modFolder": "THE GLEN PROJECT 20191 1.46 2026",
-   "order": 340,
+   "order": 341,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 20191,
@@ -93464,7 +96411,7 @@
   {
    "id": "Tony Casual Store (Virtual Atelier) V4.4 19563 4.4 2026",
    "modFolder": "Tony Casual Store (Virtual Atelier) V4.4 19563 4.4 2026",
-   "order": 341,
+   "order": 342,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 19563,
@@ -93499,7 +96446,7 @@
   {
    "id": "Tucked Back Long",
    "modFolder": "Tucked Back Long",
-   "order": 342,
+   "order": 343,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 19191,
@@ -93557,7 +96504,7 @@
   {
    "id": "TweakXL 4197 1.12.2 2026",
    "modFolder": "TweakXL 4197 1.12.2 2026",
-   "order": 343,
+   "order": 344,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 4197,
@@ -93635,7 +96582,7 @@
   {
    "id": "Two Buns",
    "modFolder": "Two Buns",
-   "order": 344,
+   "order": 345,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 19191,
@@ -93670,7 +96617,7 @@
   {
    "id": "Unique Eyes - Core",
    "modFolder": "Unique Eyes - Core",
-   "order": 345,
+   "order": 346,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 1937,
@@ -93707,9 +96654,48 @@
    }
   },
   {
+   "id": "Unique Eyes - Core Legacy 1937 3.0.0-Beta-3 2026",
+   "modFolder": "Unique Eyes - Core Legacy 1937 3.0.0-Beta-3 2026",
+   "order": 347,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 1937,
+    "fileId": 184373,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/1937?tab=files&file_id=184373"
+   },
+   "archive": {
+    "localFileName": "Unique Eyes - Core Legacy V3.0.0-Beta-3 1937 3.0.0-Beta-3 2026-11-26T21-56Z LACBAIo9G.zip",
+    "size": 16706872,
+    "sha256": "ddb111a4c045eec8e450454a30fe6005fdbfa052361fd0b3f7a2d30339bd8dc3"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/100_Halvkyrie_UniqueEyes_Core.archive",
+      "archive/pc/mod/100_Halvkyrie_UniqueEyes_Core.archive"
+     ],
+     [
+      "archive/pc/mod/110_Halvkyrie_UniqueEyes_Material_Default.archive",
+      "archive/pc/mod/110_Halvkyrie_UniqueEyes_Material_Default.archive"
+     ],
+     [
+      "archive/pc/mod/zzz_Halvkyrie_UniqueEyes_Placeholders.archive",
+      "archive/pc/mod/zzz_Halvkyrie_UniqueEyes_Placeholders.archive"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 3
+   },
+   "displayName": {
+    "ru": "Unique Eyes - Core 3.0",
+    "en": "Unique Eyes - Core 3.0"
+   }
+  },
+  {
    "id": "Unlock Me The Mods 2.01",
    "modFolder": "Unlock Me The Mods 2.01",
-   "order": 346,
+   "order": 348,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 9349,
@@ -93752,7 +96738,7 @@
   {
    "id": "Unzipped Tactical Suit - Archive XL",
    "modFolder": "Unzipped Tactical Suit - Archive XL",
-   "order": 347,
+   "order": 349,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 5776,
@@ -93791,7 +96777,7 @@
   {
    "id": "V's Loooong Hair",
    "modFolder": "V's Loooong Hair",
-   "order": 348,
+   "order": 350,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 6072,
@@ -93826,7 +96812,7 @@
   {
    "id": "V's Santo Domingo Safehouse 24408 1.3 2026",
    "modFolder": "V's Santo Domingo Safehouse 24408 1.3 2026",
-   "order": 349,
+   "order": 351,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 24408,
@@ -93877,7 +96863,7 @@
   {
    "id": "Valentine Hair - PHYSCIS ENABLED",
    "modFolder": "Valentine Hair - PHYSCIS ENABLED",
-   "order": 350,
+   "order": 352,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 6072,
@@ -93912,7 +96898,7 @@
   {
    "id": "Valeria Hair - PHYSCIS ENABLED",
    "modFolder": "Valeria Hair - PHYSCIS ENABLED",
-   "order": 351,
+   "order": 353,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 6072,
@@ -93947,7 +96933,7 @@
   {
    "id": "Veegee Cyber Mask Pt2",
    "modFolder": "Veegee Cyber Mask Pt2",
-   "order": 352,
+   "order": 354,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 16127,
@@ -93990,7 +96976,7 @@
   {
    "id": "Veegee JK Suit",
    "modFolder": "Veegee JK Suit",
-   "order": 353,
+   "order": 355,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 20186,
@@ -94033,7 +97019,7 @@
   {
    "id": "Veegee Rings - MALE Only",
    "modFolder": "Veegee Rings - MALE Only",
-   "order": 354,
+   "order": 356,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 8668,
@@ -94076,7 +97062,7 @@
   {
    "id": "Veegee Shoes pack RB - FEM V",
    "modFolder": "Veegee Shoes pack RB - FEM V",
-   "order": 355,
+   "order": 357,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 12712,
@@ -94119,7 +97105,7 @@
   {
    "id": "Veegee Shop",
    "modFolder": "Veegee Shop",
-   "order": 356,
+   "order": 358,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 8183,
@@ -94154,7 +97140,7 @@
   {
    "id": "Veegee Shop 2",
    "modFolder": "Veegee Shop 2",
-   "order": 357,
+   "order": 359,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 13870,
@@ -94189,7 +97175,7 @@
   {
    "id": "Veegee X Efgrank Cyborg Skull Mask",
    "modFolder": "Veegee X Efgrank Cyborg Skull Mask",
-   "order": 358,
+   "order": 360,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 15980,
@@ -94232,7 +97218,7 @@
   {
    "id": "Vehicle Lights 5082 2.8 2026",
    "modFolder": "Vehicle Lights 5082 2.8 2026",
-   "order": 359,
+   "order": 361,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 5082,
@@ -94263,7 +97249,7 @@
   {
    "id": "Vehicle Summon Tweaks - Dismiss",
    "modFolder": "Vehicle Summon Tweaks - Dismiss",
-   "order": 360,
+   "order": 362,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 4658,
@@ -94306,7 +97292,7 @@
   {
    "id": "Vendor Search",
    "modFolder": "Vendor Search",
-   "order": 361,
+   "order": 363,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 26188,
@@ -94337,7 +97323,7 @@
   {
    "id": "VendorsXL",
    "modFolder": "VendorsXL",
-   "order": 362,
+   "order": 364,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 19679,
@@ -94380,7 +97366,7 @@
   {
    "id": "VermillionForest X Veegee TECHWEAR SET - DA",
    "modFolder": "VermillionForest X Veegee TECHWEAR SET - DA",
-   "order": 363,
+   "order": 365,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 15532,
@@ -94423,7 +97409,7 @@
   {
    "id": "Versalife X Veegee Daisho Set - Both V",
    "modFolder": "Versalife X Veegee Daisho Set - Both V",
-   "order": 364,
+   "order": 366,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 15774,
@@ -94466,7 +97452,7 @@
   {
    "id": "Villa V - Main File for 2.5 36764 1.3 2026",
    "modFolder": "Villa V - Main File for 2.5 36764 1.3 2026",
-   "order": 365,
+   "order": 367,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 36764,
@@ -94537,7 +97523,7 @@
   {
    "id": "Virtual Atelier 2987 1.6.4 2026",
    "modFolder": "Virtual Atelier 2987 1.6.4 2026",
-   "order": 366,
+   "order": 368,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 2987,
@@ -94764,7 +97750,7 @@
   {
    "id": "Virtual Car Dealer 4454 2.3.0 2026",
    "modFolder": "Virtual Car Dealer 4454 2.3.0 2026",
-   "order": 367,
+   "order": 369,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 4454,
@@ -94883,7 +97869,7 @@
   {
    "id": "Visual Holsters 21936 1.4 2026",
    "modFolder": "Visual Holsters 21936 1.4 2026",
-   "order": 368,
+   "order": 370,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 21936,
@@ -94966,7 +97952,7 @@
   {
    "id": "VSS-Vintorez-Black-Wolf 34518 1.0.4 2026",
    "modFolder": "VSS-Vintorez-Black-Wolf 34518 1.0.4 2026",
-   "order": 369,
+   "order": 371,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 34518,
@@ -95021,7 +98007,7 @@
   {
    "id": "VTK Vanilla HD - Head",
    "modFolder": "VTK Vanilla HD - Head",
-   "order": 370,
+   "order": 372,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 7054,
@@ -95060,7 +98046,7 @@
   {
    "id": "Wash Props 420 Smoking",
    "modFolder": "Wash Props 420 Smoking",
-   "order": 371,
+   "order": 373,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 27622,
@@ -95103,7 +98089,7 @@
   {
    "id": "Who Was That Again",
    "modFolder": "Who Was That Again",
-   "order": 372,
+   "order": 374,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 18885,
@@ -95138,7 +98124,7 @@
   {
    "id": "Windswept - V hair blowing while driving bikes",
    "modFolder": "Windswept - V hair blowing while driving bikes",
-   "order": 373,
+   "order": 375,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 9060,
@@ -95169,7 +98155,7 @@
   {
    "id": "WINGDEER_Manavortex Hair",
    "modFolder": "WINGDEER_Manavortex Hair",
-   "order": 374,
+   "order": 376,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 6072,
@@ -95204,7 +98190,7 @@
   {
    "id": "Wolverine Claws - FEMALE Version 34078 4 2026",
    "modFolder": "Wolverine Claws - FEMALE Version 34078 4 2026",
-   "order": 375,
+   "order": 377,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 34078,
@@ -95251,7 +98237,7 @@
   {
    "id": "Zenitex Assault Helmet",
    "modFolder": "Zenitex Assault Helmet",
-   "order": 376,
+   "order": 378,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 30320,
@@ -95294,7 +98280,7 @@
   {
    "id": "Zenitex Assault Vest",
    "modFolder": "Zenitex Assault Vest",
-   "order": 377,
+   "order": 379,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 26025,
@@ -95337,7 +98323,7 @@
   {
    "id": "Zenitex Caiman Ballistic Helmet",
    "modFolder": "Zenitex Caiman Ballistic Helmet",
-   "order": 378,
+   "order": 380,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 30124,
@@ -95380,7 +98366,7 @@
   {
    "id": "Zenitex Combat Gloves",
    "modFolder": "Zenitex Combat Gloves",
-   "order": 379,
+   "order": 381,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 19432,
@@ -95423,7 +98409,7 @@
   {
    "id": "Zenitex Combat Goggles",
    "modFolder": "Zenitex Combat Goggles",
-   "order": 380,
+   "order": 382,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 17049,
@@ -95466,7 +98452,7 @@
   {
    "id": "Zenitex Combat Jacket",
    "modFolder": "Zenitex Combat Jacket",
-   "order": 381,
+   "order": 383,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 19119,
@@ -95509,7 +98495,7 @@
   {
    "id": "Zenitex Combat Pants",
    "modFolder": "Zenitex Combat Pants",
-   "order": 382,
+   "order": 384,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 20479,
@@ -95552,7 +98538,7 @@
   {
    "id": "Zenitex Core Dependency",
    "modFolder": "Zenitex Core Dependency",
-   "order": 383,
+   "order": 385,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 16356,
@@ -95591,7 +98577,7 @@
   {
    "id": "Zenitex Core Dependency - Black Decals",
    "modFolder": "Zenitex Core Dependency - Black Decals",
-   "order": 384,
+   "order": 386,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 16356,
@@ -95622,7 +98608,7 @@
   {
    "id": "Zenitex Core Dependency - Coyote Set",
    "modFolder": "Zenitex Core Dependency - Coyote Set",
-   "order": 385,
+   "order": 387,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 16356,
@@ -95653,7 +98639,7 @@
   {
    "id": "Zenitex Core Dependency - Verdant Set",
    "modFolder": "Zenitex Core Dependency - Verdant Set",
-   "order": 386,
+   "order": 388,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 16356,
@@ -95684,7 +98670,7 @@
   {
    "id": "Zenitex Covert Leggings",
    "modFolder": "Zenitex Covert Leggings",
-   "order": 387,
+   "order": 389,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 24373,
@@ -95727,7 +98713,7 @@
   {
    "id": "Zenitex FM12 Respirator",
    "modFolder": "Zenitex FM12 Respirator",
-   "order": 388,
+   "order": 390,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 27908,
@@ -95770,7 +98756,7 @@
   {
    "id": "Zenitex Military Backpack",
    "modFolder": "Zenitex Military Backpack",
-   "order": 389,
+   "order": 391,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 18152,
@@ -95813,7 +98799,7 @@
   {
    "id": "Zenitex Panam Pants",
    "modFolder": "Zenitex Panam Pants",
-   "order": 390,
+   "order": 392,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 10842,
@@ -95856,7 +98842,7 @@
   {
    "id": "Zenitex Sleeveless Turtleneck",
    "modFolder": "Zenitex Sleeveless Turtleneck",
-   "order": 391,
+   "order": 393,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 22082,
@@ -95899,7 +98885,7 @@
   {
    "id": "Zenitex Stealthsuit",
    "modFolder": "Zenitex Stealthsuit",
-   "order": 392,
+   "order": 394,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 16172,
@@ -95942,7 +98928,7 @@
   {
    "id": "Zenitex Tactical Harness",
    "modFolder": "Zenitex Tactical Harness",
-   "order": 393,
+   "order": 395,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 9774,
@@ -95985,7 +98971,7 @@
   {
    "id": "Zenitex Underwear",
    "modFolder": "Zenitex Underwear",
-   "order": 394,
+   "order": 396,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 20394,
@@ -96028,7 +99014,7 @@
   {
    "id": "Zenitex Virtual Atelier",
    "modFolder": "Zenitex Virtual Atelier",
-   "order": 395,
+   "order": 397,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 10090,
@@ -96063,7 +99049,7 @@
   {
    "id": "ZKV_StealthFinishers",
    "modFolder": "ZKV_StealthFinishers",
-   "order": 396,
+   "order": 398,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 9360,
