@@ -727,7 +727,67 @@ public static class GtaInstallService
     {
         "DSOUND.log", "ScriptHookV.log", "ScriptHookVDotNet.log", "SHVDN.log", "TweaksV.log", "asiloader.log",
         "iFruitAddon2.log", "SPA II.log", "SPA II.txt", "SimpleTaxiMission.log", "ReShade2.ini",
+        // 0.1.27 (GTA chat 04.12): Simple Mods Loader's one-time cache of the RPF encryption tables (~44 MB); with the
+        // mods back it builds it again in ~30 s
+        "ng_encrypt_material.bin",
     };
+
+    // ---------- commandline.txt (0.1.27, GTA chat 04.12) ----------
+    // Simple Mods Loader (DSOUND.dll without NVE, SimpleModsLoader.asi with it) writes "-forcewin32" into
+    // <game>\commandline.txt at every start of the game: without a file it creates one, a file without the line gets it.
+    // The line is the same as a player's own, so the first install notes what was there before (journal, "x" lines
+    // that older launchers skip). "Restore clean game" then takes the line away only when it was not there before us,
+    // and only once the loader itself is gone (with the loader in the folder the next start would write it again).
+    private const string CmdFile = "commandline.txt", ForceWin32 = "-forcewin32";
+    private const string CmdNone = "x " + CmdFile + ":none", CmdLines = "x " + CmdFile + ":lines", CmdHad = "x " + CmdFile + ":forcewin32";
+    private static readonly string[] SmlFiles = { "SimpleModsLoader.asi", "DSOUND.dll" };
+
+    private static bool IsForceWin32(string line) => line.Trim().Equals(ForceWin32, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>The journal line for commandline.txt as it is before our first install.</summary>
+    private static string CmdBefore(string game)
+    {
+        var f = Path.Combine(game, CmdFile);
+        return !File.Exists(f) ? CmdNone : File.ReadAllLines(f).Any(IsForceWin32) ? CmdHad : CmdLines;
+    }
+
+    /// <summary>
+    /// Takes our "-forcewin32" out of commandline.txt: a file left with nothing else goes to the leftovers folder (moved,
+    /// not deleted), a file with the player's own lines is written anew without it (never into a hard-linked original).
+    /// </summary>
+    private static void RestoreCommandLine(string game, string[] journal, string leftovers, List<string> errors, ref int moved)
+    {
+        var f = Path.Combine(game, CmdFile);
+        if (!File.Exists(f)) return;
+        var set = new HashSet<string>(journal, StringComparer.OrdinalIgnoreCase);
+        if (!SmlFiles.Any(s => set.Contains("+ " + s))) return;                   // not our loader: not our line
+        if (SmlFiles.Any(s => File.Exists(Path.Combine(game, s)))) return;        // the loader is still there: it writes it back
+        if (set.Contains(CmdHad)) return;                                         // the player had the line before us
+        try
+        {
+            var lines = File.ReadAllLines(f);
+            if (!lines.Any(IsForceWin32)) return;
+            var keep = lines.Where(l => !IsForceWin32(l)).ToList();
+            var known = set.Contains(CmdNone) || set.Contains(CmdLines);
+            // an install before 0.1.27 has no note: the line counts as ours only when the file holds nothing else
+            if (!known && keep.Any(l => l.Trim().Length > 0)) return;
+            if (keep.All(l => l.Trim().Length == 0))
+            {
+                var dst = Path.Combine(leftovers, CmdFile);
+                Directory.CreateDirectory(leftovers);
+                File.Copy(f, dst, true);
+                File.Delete(f);
+                moved++;
+            }
+            else
+            {
+                File.Delete(f);
+                File.WriteAllLines(f, keep);
+            }
+            AppLog.Write($"gta restore: {ForceWin32} taken out of {CmdFile} ({(keep.Any(l => l.Trim().Length > 0) ? "the player's lines kept" : "file moved to the leftovers")})");
+        }
+        catch (Exception ex) { errors.Add(CmdFile + ": " + ex.Message); }
+    }
 
     /// <summary>
     /// "Restore clean game" also takes away what the mods created while the game ran. Nothing is deleted: it is
@@ -756,6 +816,7 @@ public static class GtaInstallService
         }
         foreach (var d in LeftoverDirs) if (!before.Contains(d)) Move(d, true);
         foreach (var f in LeftoverFiles) Move(f, false);
+        RestoreCommandLine(game, File.Exists(list) ? File.ReadAllLines(list) : Array.Empty<string>(), to, errors, ref moved);
         if (moved > 0) AppLog.Write($"gta restore: {moved} leftovers moved to {to}");
         return moved;
     }
@@ -802,8 +863,12 @@ public static class GtaInstallService
                 : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             // first install into this folder: note the mod folders the player already had ("Restore" leaves them)
             if (_known.Count == 0)
+            {
                 foreach (var d in LeftoverDirs)
                     if (Directory.Exists(Path.Combine(game, d))) { _known.Add("x " + d); _lines.Add("x " + d); }
+                var cmd = CmdBefore(game); // 0.1.27: was commandline.txt there, and with "-forcewin32"?
+                _known.Add(cmd); _lines.Add(cmd);
+            }
         }
 
         public void Put(string src, string dst, bool noOverwrite)
