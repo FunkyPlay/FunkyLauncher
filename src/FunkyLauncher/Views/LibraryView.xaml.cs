@@ -229,7 +229,7 @@ public partial class LibraryView : UserControl
     {
         "shortcut" => Loc.Lang == "en" ? "to the desktop" : "на рабочий стол",
         "gamemode" => Services.Build.BuildTools.Selected is { } g && Services.Build.BuildData.Current.GameLists.TryGetValue(g.Id, out var gl) && gl.Count > 0
-            ? (Loc.Lang == "en" ? $"{gl.Count} programs" : $"программ: {gl.Count}") : (Loc.Lang == "en" ? "for this modlist" : "для этой сборки"),
+            ? (Loc.Lang == "en" ? $"{gl.Count} program{(gl.Count == 1 ? "" : "s")}" : $"программ: {gl.Count}") : (Loc.Lang == "en" ? "for this modlist" : "для этой сборки"),
         "after" => Services.Build.BuildData.Current.AfterGame switch
         {
             "close" => Loc.Lang == "en" ? "close the launcher" : "закрыть лаунчер",

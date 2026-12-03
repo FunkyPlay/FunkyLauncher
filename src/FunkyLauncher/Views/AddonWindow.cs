@@ -158,7 +158,7 @@ public sealed class AddonWindow : Window
             var lines = new List<string>();
             if (manualLeft > 0) lines.Add(Loc.F("addon.notdownloaded", manualLeft));
             if (r.Errors.Count > 0) lines.Add(Loc.F("addon.errors", string.Join("\n", r.Errors)));
-            Status(lines.Count == 0 ? Loc.F("addon.done", r.Installed) : string.Join("\n\n", lines));
+            Status(lines.Count == 0 ? Loc.F("addon.done", Loc.Mods(r.Installed)) : string.Join("\n\n", lines));
             if (manualLeft > 0) _body.Children.Add(NexusLink());
         }
         catch (Exception ex)

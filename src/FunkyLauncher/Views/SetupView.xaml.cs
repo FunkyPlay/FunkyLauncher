@@ -618,7 +618,7 @@ public partial class SetupView : UserControl
             win.ShowDialog();
             if (r.NeedManual.Any(i => i.Done)) r = await AddonService.InstallAsync(s, Ml, ru, level2: false, progress, CancellationToken.None);
         }
-        var lines = new List<string> { Loc.F("comp.lang.done.ru", r.Installed) };
+        var lines = new List<string> { Loc.F("comp.lang.done.ru", Loc.Translations(r.Installed)) };
         if (r.NeedManual.Count > 0) lines.Add(Loc.F("comp.lang.notdownloaded", r.NeedManual.Count));
         if (r.Errors.Count > 0) lines.Add(Loc.F("addon.errors", string.Join("\n", r.Errors)));
         return string.Join("\n", lines);

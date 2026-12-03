@@ -85,7 +85,7 @@ public static class Changes
     }
 
     private static string Short(ChangeEntry e) =>
-        $"{e.From} → {e.To}: " + Ui.T($"+{e.Added.Count} модов, −{e.Removed.Count}, обновлено {e.Updated.Count}", $"+{e.Added.Count} mods, −{e.Removed.Count}, updated {e.Updated.Count}");
+        $"{e.From} → {e.To}: " + "+" + Core.Loc.Count(e.Added.Count, "мод", "мода", "модов", "mod", "mods") + Ui.T($", −{e.Removed.Count}, обновлено {e.Updated.Count}", $", −{e.Removed.Count}, updated {e.Updated.Count}");
 
     /// <summary>One line under PLAY in Library about the last update.</summary>
     public static FrameworkElement LibraryLine()

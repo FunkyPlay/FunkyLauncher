@@ -83,7 +83,7 @@ public static class Mover
             progress(Ui.T("Проверяю копию…", "Checking the copy…"));
             var (f2, b2) = await Task.Run(() => Count(newDir));
             if (f2 != files || b2 != bytes)
-                throw new InvalidOperationException(Ui.T($"Копия не совпала ({f2} из {files} файлов) — старая папка не тронута, новую удали вручную: ", $"The copy doesn't match ({f2} of {files} files) — the old folder is untouched, delete the new one by hand: ") + newDir);
+                throw new InvalidOperationException(Ui.T($"Копия не совпала ({f2} из {Core.Loc.Count((int)files, "файла", "файлов", "файлов", "file", "files")}) — старая папка не тронута, новую удали вручную: ", $"The copy doesn't match ({f2} of {Core.Loc.Count((int)files, "файла", "файлов", "файлов", "file", "files")}) — the old folder is untouched, delete the new one by hand: ") + newDir);
         }
 
         FixIni(Path.Combine(newDir, "ModOrganizer.ini"), oldDir, newDir);

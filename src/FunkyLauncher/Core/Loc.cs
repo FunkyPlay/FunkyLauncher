@@ -24,9 +24,14 @@ public static class Loc
 
     public static string F(string key, params object[] args) => string.Format(T(key), args);
 
+    /// <summary>A number with its word in the right form: Count(5, "мод", "мода", "модов", "mod", "mods") = "5 модов".</summary>
+    public static string Count(int n, string one, string few, string many, string enOne, string enMany) =>
+        $"{n} {(Lang == "en" ? (n == 1 ? enOne : enMany) : n % 10 == 1 && n % 100 != 11 ? one : n % 10 is >= 2 and <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many)}";
+
     /// <summary>"1 сохранение / 2 сохранения / 5 сохранений", "1 save / 2 saves".</summary>
-    public static string Saves(int n) => Lang == "en" ? $"{n} save{(n == 1 ? "" : "s")}"
-        : $"{n} {(n % 10 == 1 && n % 100 != 11 ? "сохранение" : n % 10 is >= 2 and <= 4 && (n % 100 < 12 || n % 100 > 14) ? "сохранения" : "сохранений")}";
+    public static string Saves(int n) => Count(n, "сохранение", "сохранения", "сохранений", "save", "saves");
+    public static string Mods(int n) => Count(n, "мод", "мода", "модов", "mod", "mods");
+    public static string Translations(int n) => Count(n, "перевод", "перевода", "переводов", "translation", "translations");
 
     /// <summary>A text written for one modlist ("key.modlistId") when there is one, the common text otherwise.</summary>
     public static string For(string key, string modlistId) => Texts.ContainsKey(key + "." + modlistId) ? key + "." + modlistId : key;
@@ -493,9 +498,9 @@ public static class Loc
         ["trans.failed"] = ("Русские названия не собрались, сборка работает, но эти названия останутся на английском. Причина записана в отчёт об ошибке. ({0})", "The Russian names could not be built. The modlist works, but those names stay in English. The reason is saved in the error report. ({0})"),
         ["trans.err.mo2"] = ("Закройте Mod Organizer 2 и нажмите «Пересобрать русские названия».", "Close Mod Organizer 2 and press \"Rebuild the Russian names\"."),
         ["comp.lang.working"] = ("Ставлю русскую версию…", "Installing the Russian version…"),
-        ["comp.lang.done.ru"] = ("Готово: русская версия включена ({0} переводов). Можно играть.", "Done: Russian is on ({0} translations). You can play."),
+        ["comp.lang.done.ru"] = ("Готово: русская версия включена ({0}). Можно играть.", "Done: Russian is on ({0}). You can play."),
         ["comp.lang.done.en"] = ("Готово: английская версия сборки. Переводы выключены, файлы остались — вернуть русскую можно в любой момент.", "Done: the modlist is in English. Translations are off (files kept) — switch back any time."),
-        ["comp.lang.notdownloaded"] = ("Не удалось скачать {0} переводов — эти моды останутся на английском. Нажмите «Применить изменения» ещё раз позже.", "Could not download {0} translations — those mods stay in English. Try \"Apply changes\" again later."),
+        ["comp.lang.notdownloaded"] = ("Не удалось скачать переводов: {0} — эти моды останутся на английском. Нажмите «Применить изменения» ещё раз позже.", "Translations not downloaded: {0} — those mods stay in English. Try \"Apply changes\" again later."),
         ["addon.about"] = ("Контент для взрослых к сборке {0}. Выключено по умолчанию. Только для игроков старше 18 лет.", "Adult content for the {0} modlist. Off by default. For players aged 18 or older only."),
         ["addon.enable"] = ("Включить…", "Enable…"),
         ["addon.confirm.title"] = ("Контент для взрослых (18+)", "Adult content (18+)"),
@@ -521,9 +526,9 @@ public static class Loc
         ["addon.checking"] = ("Проверяю {0} из {1}: {2}…", "Checking {0} of {1}: {2}…"),
         ["addon.unpacking"] = ("Распаковываю {0} из {1}: {2}…", "Unpacking {0} of {1}: {2}…"),
         ["addon.enabling"] = ("Включаю моды в сборке…", "Switching the mods on in the modlist…"),
-        ["addon.done"] = ("Готово: дополнение включено ({0} модов). Можно играть.", "Done: the add-on is on ({0} mods). You can play."),
+        ["addon.done"] = ("Готово: дополнение включено ({0}). Можно играть.", "Done: the add-on is on ({0}). You can play."),
         ["addon.disabled"] = ("Дополнение выключено. Файлы модов остались на диске — включить снова можно без скачивания.", "The add-on is off. Mod files stay on disk — you can turn it on again without downloading."),
-        ["addon.notdownloaded"] = ("Не удалось скачать {0} модов для взрослых. Скорее всего, в вашем аккаунте Nexus Mods выключен показ контента для взрослых. Включите его: значок профиля → Site preferences → Content blocking → «Show adult content», затем нажмите «Установить и включить» ещё раз. Остальная сборка установлена и работает без этих модов.",
+        ["addon.notdownloaded"] = ("Не удалось скачать моды для взрослых: {0}. Скорее всего, в вашем аккаунте Nexus Mods выключен показ контента для взрослых. Включите его: значок профиля → Site preferences → Content blocking → «Show adult content», затем нажмите «Установить и включить» ещё раз. Остальная сборка установлена и работает без этих модов.",
                                   "{0} adult mods could not be downloaded. Most likely adult content is turned off in your Nexus Mods account. Turn it on: profile icon → Site preferences → Content blocking → “Show adult content”, then click “Install and enable” again. The rest of the modlist is installed and works without these mods."),
         ["addon.errors"] = ("Не получилось:\n{0}", "Didn't work:\n{0}"),
         ["addon.err.mo2"] = ("Закройте Mod Organizer 2 и попробуйте снова: пока он открыт, он перезапишет список модов.", "Close Mod Organizer 2 and try again: while it is open it overwrites the mod list."),
@@ -655,7 +660,7 @@ public static class Loc
         ["shader.reset"] = ("Сбросить кэш шейдеров", "Reset shader cache"),
         ["shader.confirm"] = ("Удалить кэш шейдеров игры и видеодрайвера?\n\nПомогает от фризов и чёрных или битых текстур после смены модов или драйвера. Сохранения и настройки не трогаются.\n\nПри следующем запуске игра несколько минут заново соберёт шейдеры. Другие игры тоже один раз пересоберут свои.", "Delete the game's and the graphics driver's shader cache?\n\nHelps against stutter and black or broken textures after changing mods or drivers. Saves and settings are not touched.\n\nOn the next start the game spends a few minutes building shaders again. Other games rebuild theirs once too."),
         ["shader.running"] = ("Сначала закрой игру", "Close the game first"),
-        ["shader.done"] = ("Кэш шейдеров сброшен: удалено файлов — {0} ({1} МБ). Первый запуск будет дольше.", "Shader cache reset: {0} files deleted ({1} MB). The first start will take longer."),
+        ["shader.done"] = ("Кэш шейдеров сброшен: удалено файлов — {0} ({1} МБ). Первый запуск будет дольше.", "Shader cache reset: files deleted — {0} ({1} MB). The first start will take longer."),
         ["shader.skipped"] = ("Занятых файлов пропущено: {0}.", "Files in use skipped: {0}."),
         ["shader.empty"] = ("Кэш шейдеров уже пустой", "The shader cache is already empty"),
         // 0.1.19: full graphics / light version — texts by the Copywriter 21.11, the badge from the Design mock-up
@@ -984,7 +989,7 @@ public static class Loc
         ["gta.play"] = ("Играть", "Play"),
         ["gta.restore"] = ("Вернуть чистую игру", "Restore clean game"),
         ["gta.restore.ask"] = ("Убрать все моды сборки из папки игры и вернуть заменённые файлы? Скачанные архивы останутся, поставить заново можно в любой момент.", "Remove all modlist mods from the game folder and put back the files they replaced? Downloaded archives stay, you can install again any time."),
-        ["gta.restore.done"] = ("Готово: убрано файлов — {0}, возвращено оригиналов — {1}.", "Done: {0} files removed, {1} originals put back."),
+        ["gta.restore.done"] = ("Готово: убрано файлов — {0}, возвращено оригиналов — {1}.", "Done: files removed — {0}, originals put back — {1}."),
         ["gta.restore.errors"] = ("Не всё удалось вернуть:\n{0}", "Not everything could be put back:\n{0}"),
         ["gta.err.running"] = ("Игра запущена. Закройте GTA V и повторите.", "The game is running. Close GTA V and try again."),
         ["gta.done"] = ("Готово! Сборка установлена.", "Done! The modlist is installed."),
