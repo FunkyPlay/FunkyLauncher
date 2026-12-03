@@ -621,9 +621,10 @@ public static class Loc
         ["inst.found.ok"] = ("Сборка проверена — всё совпадает с оригиналом. Можно играть!", "The modlist is checked — everything matches the original. You can play!"),
         ["inst.found.fail"] = ("В найденной сборке есть проблемы ({0}). Лучше нажать «Установить заново».", "The found modlist has problems ({0}). Better press “Install again”."),
         ["lib.found"] = ("Найдена сборка в {0} — откройте «Установка и проверка»", "A modlist was found in {0} — open “Install & check”"),
-        ["setup.subtitle"] = ("Сборка ставится в отдельную папку. В папку игры лаунчер добавит только 6 служебных файлов-загрузчиков.", "The modlist goes into its own folder. The launcher adds only 6 small loader files to the game folder."),
+        // 0.1.27: the number comes from the catalog (gameLoaders) with its word form: Loc.Count
+        ["setup.subtitle"] = ("Сборка ставится в отдельную папку. В папку игры лаунчер добавит только {0}.", "The modlist goes into its own folder. The launcher adds only {0} to the game folder."),
+        ["setup.subtitle.none"] = ("Сборка ставится в отдельную папку. Файлы в папке игры лаунчер не меняет.", "The modlist goes into its own folder. The launcher does not change files in the game folder."),
         ["setup.check"] = ("Проверка компьютера", "Computer check"),
-        ["setup.subtitle.2"] = ("Сборка ставится в отдельную папку. В папку игры лаунчер добавит только 2 файла загрузчика модов.", "The modlist goes into its own folder. The launcher adds only 2 mod loader files to the game folder."),
         ["setup.recheck"] = ("Проверить ещё раз", "Check again"),
         ["setup.gamefolder"] = ("Папка игры…", "Game folder…"),
         ["setup.gamefolder.title"] = ("Где установлена {0}? Выбери папку, в которой лежит {1}", "Where is {0} installed? Pick the folder with {1}"),

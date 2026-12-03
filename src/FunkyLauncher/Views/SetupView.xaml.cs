@@ -71,7 +71,8 @@ public partial class SetupView : UserControl
         PageTitle.Text = Loc.F("setup.title", game);
         SetupTag.Text = (Ml.Title == Ml.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(Ml.Title.ToLowerInvariant()) : Ml.Title)
             + (Ml.Version.Length > 0 ? (Loc.Lang == "en" ? " · version " : " · версия ") + Ml.Version : "");
-        Subtitle.Text = Loc.T(Ml.GameLoaders.Count == 2 ? "setup.subtitle.2" : "setup.subtitle");
+        Subtitle.Text = Ml.GameLoaders.Count == 0 ? Loc.T("setup.subtitle.none")
+            : Loc.F("setup.subtitle", Loc.Count(Ml.GameLoaders.Count, "служебный файл", "служебных файла", "служебных файлов", "small file", "small files"));
         CheckTitle.Text = Loc.T("setup.check");
         RecheckButton.Content = Loc.T("setup.recheck");
         GameFolderButton.Content = Loc.T("setup.gamefolder");
