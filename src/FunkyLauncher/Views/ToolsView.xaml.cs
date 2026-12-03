@@ -707,7 +707,7 @@ public partial class ToolsView : UserControl
         var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
         text.Children.Add(new TextBlock { Text = When(b.Date), FontSize = 15, FontWeight = FontWeights.Bold });
         text.Children.Add(new TextBlock { Text = Kind(b.Kind), FontSize = 12, Foreground = b.Kind == BackupKind.Auto ? (Brush)FindResource("Muted") : (Brush)FindResource("Cyan"), Margin = new Thickness(0, 2, 0, 0) });
-        text.Children.Add(new TextBlock { Text = Loc.F("backup.line", b.Saves, Size(b.TotalBytes), Size(b.NewBytes)), FontSize = 12, Foreground = (Brush)FindResource("Muted"), Margin = new Thickness(0, 2, 0, 0) });
+        text.Children.Add(new TextBlock { Text = Loc.F("backup.line", Loc.Saves(b.Saves), Size(b.TotalBytes), Size(b.NewBytes)), FontSize = 12, Foreground = (Brush)FindResource("Muted"), Margin = new Thickness(0, 2, 0, 0) });
         Grid.SetColumn(text, 1);
         grid.Children.Add(text);
 
@@ -771,7 +771,7 @@ public partial class ToolsView : UserControl
         try
         {
             var b = await BackupService.CreateAsync(S, m, BackupKind.Manual, CancellationToken.None);
-            msg = b == null ? Loc.T("backup.nosaves") : Loc.F("backup.done", b.Saves);
+            msg = b == null ? Loc.T("backup.nosaves") : Loc.F("backup.done", Loc.Saves(b.Saves));
         }
         catch (Exception ex) { msg = Loc.F("backup.error", ex.Message); }
         SetBusy(false, msg);

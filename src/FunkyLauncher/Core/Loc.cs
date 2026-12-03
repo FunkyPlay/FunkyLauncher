@@ -24,6 +24,10 @@ public static class Loc
 
     public static string F(string key, params object[] args) => string.Format(T(key), args);
 
+    /// <summary>"1 сохранение / 2 сохранения / 5 сохранений", "1 save / 2 saves".</summary>
+    public static string Saves(int n) => Lang == "en" ? $"{n} save{(n == 1 ? "" : "s")}"
+        : $"{n} {(n % 10 == 1 && n % 100 != 11 ? "сохранение" : n % 10 is >= 2 and <= 4 && (n % 100 < 12 || n % 100 > 14) ? "сохранения" : "сохранений")}";
+
     /// <summary>A text written for one modlist ("key.modlistId") when there is one, the common text otherwise.</summary>
     public static string For(string key, string modlistId) => Texts.ContainsKey(key + "." + modlistId) ? key + "." + modlistId : key;
 
@@ -260,12 +264,12 @@ public static class Loc
         ["backup.kind.auto"] = ("Авто, перед запуском", "Auto, before launch"),
         ["backup.kind.manual"] = ("Вручную", "Manual"),
         ["backup.kind.beforerestore"] = ("Перед восстановлением", "Before restore"),
-        ["backup.line"] = ("{0} сохранений · {1} · новых данных {2}", "{0} saves · {1} · {2} new data"),
+        ["backup.line"] = ("{0} · {1} · новых данных {2}", "{0} · {1} · {2} new data"),
         ["backup.restore"] = ("Восстановить", "Restore"),
         ["backup.open"] = ("Открыть", "Open"),
         ["backup.delete"] = ("Удалить", "Delete"),
         ["backup.working"] = ("Делаю бэкап сохранений…", "Backing up saves…"),
-        ["backup.done"] = ("Бэкап готов: {0} сохранений.", "Backup done: {0} saves."),
+        ["backup.done"] = ("Бэкап готов: {0}.", "Backup done: {0}."),
         ["backup.nochange"] = ("Сохранения не менялись с последнего бэкапа — новый не нужен.", "Saves haven't changed since the last backup — no new one needed."),
         ["backup.nosaves"] = ("Сохранений пока нет — бэкапить нечего.", "No saves yet — nothing to back up."),
         ["backup.error"] = ("Не получилось сделать бэкап: {0}", "Backup failed: {0}"),
