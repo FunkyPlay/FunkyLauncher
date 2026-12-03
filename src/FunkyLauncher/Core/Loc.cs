@@ -438,6 +438,8 @@ public static class Loc
         ["setup.back"] = ("← Библиотека", "← Library"),
         ["setup.update"] = ("Обновить до {0}", "Update to {0}"),
         ["setup.update.note"] = ("Новая версия {0} поставится в отдельную папку {1}. Текущая версия {2} останется — если новая не запустится, в библиотеке можно вернуться к старой. Уже скачанные моды повторно не качаются.", "The new version {0} goes into a separate folder {1}. The current version {2} stays — if the new one does not start, you can go back in the library. Mods you already downloaded are not downloaded again."),
+        // 0.1.27 (draft, waits for the Copywriter, Legal and Funky): a Nexus-list modlist updates in place, in the same folder
+        ["setup.update.note.inplace"] = ("Сборка обновится до версии {0} на месте, в той же папке {1}: заново скачаются только изменённые моды. Прошлая версия {2} сохранится внутри сборки — если новая не запустится, в библиотеке можно вернуться к ней.", "The modlist updates to version {0} in place, in the same folder {1}: only the changed mods are downloaded again. The previous version {2} is kept inside the modlist — if the new one does not start, you can go back to it in the library."),
         ["setup.verify.small"] = ("Проверить файлы", "Verify files"),
         ["inst.update.done"] = ("Готово! Версия {0} установлена. Прошлая версия сохранена — к ней можно вернуться в библиотеке.", "Done! Version {0} is installed. The previous version is kept — you can go back to it in the library."),
 

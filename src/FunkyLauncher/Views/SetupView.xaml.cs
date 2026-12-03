@@ -96,7 +96,10 @@ public partial class SetupView : UserControl
             : found ? Loc.T("setup.found.use") : Loc.T("setup.install");
         InstalledNote.Visibility = installed || found ? Visibility.Visible : Visibility.Collapsed;
         InstalledText.Text = updating
-            ? Loc.F("setup.update.note", Ml.Version, _main.Settings.UpdateDir(Ml), _main.Settings.InstalledVersion(Ml) ?? "")
+            // a Nexus-list modlist updates in place (InstallAsync drops the new folder for it); the others go into a new folder
+            ? Mo2Profile.IsNexusList(Ml)
+                ? Loc.F("setup.update.note.inplace", Ml.Version, _main.Settings.InstallDir(Ml), _main.Settings.InstalledVersion(Ml) ?? "")
+                : Loc.F("setup.update.note", Ml.Version, _main.Settings.UpdateDir(Ml), _main.Settings.InstalledVersion(Ml) ?? "")
             : found ? Loc.F("setup.found", _main.Settings.InstallDir(Ml))
             : Loc.T("setup.installed");
         InstalledText.TextWrapping = TextWrapping.Wrap;
