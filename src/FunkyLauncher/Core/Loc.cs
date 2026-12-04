@@ -933,6 +933,9 @@ public static class Loc
         ["manual.stalled.why.idle"] = ("нет данных {0} с", "no data for {0} s"),
         ["manual.stalled.why.net"] = ("сеть", "network"),
         ["manual.stalled.why.server"] = ("сервер", "server"),
+        // 0.1.28 — DRAFT for the Copywriter and Legal: the Nexus page did not open (limit, block, no connection). No VPN advice (Support rule)
+        ["manual.limit"] = ("Nexus временно ограничил заходы с этого подключения (код {0}). Со сборкой всё в порядке. Нажми «Продолжить позже» и вернись через 30–60 минут — продолжим с этого места.", "Nexus has limited visits from this connection for a while (code {0}). The modlist is fine. Press “Continue later” and come back in 30–60 minutes — we continue from this place."),
+        ["manual.nonet"] = ("Сайт Nexus ответил ошибкой ({0}). Со сборкой всё в порядке: это на стороне Nexus. Нажми «Повторить» через минуту или «Продолжить позже».", "The Nexus site answered with an error ({0}). The modlist is fine: this is on the Nexus side. Press “Try again” in a minute or “Continue later”."),
         ["check.webview.ok"] = ("Встроенный браузер готов (WebView2 {0})", "Built-in browser ready (WebView2 {0})"),
         ["check.webview.no"] = ("Нет встроенного браузера WebView2", "The WebView2 built-in browser is missing"),
         ["check.webview.hint"] = ("Он нужен, чтобы скачивать моды с бесплатным аккаунтом Nexus. Поставь его бесплатно с сайта Microsoft: go.microsoft.com/fwlink/p/?LinkId=2124703", "It's needed to download mods with a free Nexus account. Install it for free from Microsoft: go.microsoft.com/fwlink/p/?LinkId=2124703"),

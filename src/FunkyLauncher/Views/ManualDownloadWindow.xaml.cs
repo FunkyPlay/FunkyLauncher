@@ -82,8 +82,9 @@ public partial class ManualDownloadWindow : Window
         core.NewWindowRequested += (_, e) => { e.Handled = true; core.Navigate(e.Uri); };
         core.SourceChanged += (_, _) => AddressText.Text = core.Source;
         // after logging in Nexus lands on its home page — go back to the current mod's file page
-        core.NavigationCompleted += (_, _) =>
+        core.NavigationCompleted += async (_, e) =>
         {
+            await PageFailedAsync(core, e);
             if (_current == null || !Uri.TryCreate(core.Source, UriKind.Absolute, out var u)) return;
             if (u.Host == "www.nexusmods.com" && u.AbsolutePath.Trim('/') is "" or "cyberpunk2077")
                 core.Navigate(_current.PageUrl);
@@ -165,6 +166,37 @@ public partial class ManualDownloadWindow : Window
                   : "Nexus сейчас не выдаёт ссылки на файлы. Со сборкой всё в порядке. Нажмите «Продолжить позже» и вернитесь через 30–60 минут — продолжим с этого места.")
             : (en ? "Nexus did not give the download link for this file — this is on its side, the modlist is fine. Press \"Try again\" or \"Skip\"; what is downloaded stays."
                   : "Nexus не выдал ссылку на этот файл — это на его стороне, со сборкой всё в порядке. Нажмите «Повторить» или «Пропустить»: скачанное сохранено.");
+        RetryButton.Visibility = Visibility.Visible;
+    }
+
+    /// <summary>
+    /// 0.1.28 (players 04.12: "after ~40 mods the site stops opening", "it does not open without VPN"): the page of the
+    /// current mod did not open. Before, the window showed an empty or an error page with no word from us.
+    /// 429, or an error page saying "too many requests" / "blocked" — Nexus limits visits: come back later. A server error (5xx)
+    /// — the site, try again later. No connection at all is WebGuard's own "The page didn't open" panel. A Cloudflare check
+    /// ("Just a moment…", also 403) is left alone: the player passes it in the page. Text is looked at on error pages only
+    /// (a mod description may say "rate limit").
+    /// </summary>
+    private async Task PageFailedAsync(CoreWebView2 core, CoreWebView2NavigationCompletedEventArgs e)
+    {
+        if (_current == null || _refusalShown) return;
+        var code = e.HttpStatusCode;
+        var text = "";
+        try
+        {
+            text = await core.ExecuteScriptAsync("((document.body&&document.body.innerText)||'').slice(0,3000).toLowerCase()");
+        }
+        catch { }
+        if (text.Contains("just a moment") || text.Contains("verify you are human") || text.Contains("checking your browser")) return;
+        var limited = code == 429 || (code >= 400 && (text.Contains("too many requests") || text.Contains("rate limit")
+                      || text.Contains("access denied") || text.Contains("you have been blocked") || text.Contains("error 1015") || text.Contains("error 1020")));
+        string? msg = null;
+        if (limited) msg = Loc.F("manual.limit", code);
+        else if (code >= 500) msg = Loc.F("manual.nonet", code);
+        AppLog.Write($"manual page {(_items.IndexOf(_current) + 1)}/{_items.Count} {_current.ModName}: http {code}, {(e.IsSuccess ? "ok" : e.WebErrorStatus.ToString())}{(msg != null ? " — told the player" : "")}");
+        if (msg == null) return;
+        _refusalShown = true;
+        StatusText.Text = msg;
         RetryButton.Visibility = Visibility.Visible;
     }
 
