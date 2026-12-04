@@ -927,6 +927,12 @@ public static class Loc
         // 0.1.28 (players 04.12, downloading from Nexus) — DRAFT for the Copywriter and Legal: pauses between mods
         ["manual.pause"] = ("Файл сохранён. Следующий мод откроется через {0} с — паузы нужны, чтобы Nexus не ограничил заходы.", "File saved. The next mod opens in {0} s — the pauses keep Nexus from limiting visits."),
         ["manual.pause.long"] = ("Скачано файлов подряд: {0}. Пауза, чтобы Nexus не ограничил заходы: следующий мод откроется сам через {1}. Окно можно не трогать.", "Files downloaded in a row: {0}. A pause so Nexus does not limit visits: the next mod opens by itself in {1}. You can leave the window as it is."),
+        // 0.1.28 — DRAFT for the Copywriter and Legal: a download that broke off or stopped moving
+        ["manual.stalled"] = ("Загрузка файла оборвалась ({0}). Страница мода открыта заново — нажми «Slow download» ещё раз. Уже скачанные файлы сохранены.", "The file download broke off ({0}). The mod page is open again — click “Slow download” once more. Files already downloaded are kept."),
+        ["manual.stalled.again"] = ("Загрузка снова оборвалась ({0}). Обычно это сеть или сервер файлов Nexus, со сборкой всё в порядке. Нажми «Повторить» или «Продолжить позже» — продолжим с этого места.", "The download broke off again ({0}). It is usually the network or the Nexus file server; the modlist is fine. Press “Try again” or “Continue later” — we continue from this place."),
+        ["manual.stalled.why.idle"] = ("нет данных {0} с", "no data for {0} s"),
+        ["manual.stalled.why.net"] = ("сеть", "network"),
+        ["manual.stalled.why.server"] = ("сервер", "server"),
         ["check.webview.ok"] = ("Встроенный браузер готов (WebView2 {0})", "Built-in browser ready (WebView2 {0})"),
         ["check.webview.no"] = ("Нет встроенного браузера WebView2", "The WebView2 built-in browser is missing"),
         ["check.webview.hint"] = ("Он нужен, чтобы скачивать моды с бесплатным аккаунтом Nexus. Поставь его бесплатно с сайта Microsoft: go.microsoft.com/fwlink/p/?LinkId=2124703", "It's needed to download mods with a free Nexus account. Install it for free from Microsoft: go.microsoft.com/fwlink/p/?LinkId=2124703"),

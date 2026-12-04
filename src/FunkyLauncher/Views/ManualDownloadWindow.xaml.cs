@@ -33,6 +33,14 @@ public partial class ManualDownloadWindow : Window
     private readonly System.Windows.Threading.DispatcherTimer _pauseTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private int _pauseLeft, _inARow;
     private bool _longPause;
+    // 0.1.28 (players 04.12: "stuck at 42%"): a download that broke off or stopped moving was only written to the journal,
+    // the window kept showing the old percent. Now: the page opens again once by itself, then the player is told and can retry.
+    private CoreWebView2DownloadOperation? _op;
+    private ManualItem? _opItem;
+    private DateTime _lastBytes;
+    private bool _cancelledByUs;
+    private readonly HashSet<ManualItem> _autoRetried = new();
+    internal static int StallSeconds = 60;
     internal static int ShortPause = 6, LongPause = 120, LongEvery = 25;
 
     public bool AllDone => _items.All(i => i.Done);
@@ -49,7 +57,7 @@ public partial class ManualDownloadWindow : Window
         SkipButton.Content = Loc.T("manual.skip");
         CloseButton.Content = Loc.T("manual.close");
         RetryButton.Content = Loc.Lang == "en" ? "Try again" : "Повторить";
-        _nexusWatch.Tick += async (_, _) => await CheckNexusRefusalAsync();
+        _nexusWatch.Tick += async (_, _) => { CheckStall(); await CheckNexusRefusalAsync(); };
         _downloadsWatch.Tick += async (_, _) => await TakeFromDownloadsAsync();
         _pauseTimer.Tick += (_, _) => PauseTick();
         Closed += (_, _) => { _nexusWatch.Stop(); _downloadsWatch.Stop(); _pauseTimer.Stop(); };
@@ -160,6 +168,39 @@ public partial class ManualDownloadWindow : Window
         RetryButton.Visibility = Visibility.Visible;
     }
 
+    /// <summary>A download that has received nothing for StallSeconds: cancelled and handled like a broken one.</summary>
+    private void CheckStall()
+    {
+        if (_op is not { } op || _opItem is not { } item || StallSeconds <= 0) return;
+        try
+        {
+            if (op.State != CoreWebView2DownloadState.InProgress || (DateTime.Now - _lastBytes).TotalSeconds < StallSeconds) return;
+            AppLog.Write($"manual download stalled: {item.ArchiveName}, no data for {StallSeconds} s at {op.BytesReceived} of {item.Size} bytes");
+            _op = null;
+            _cancelledByUs = true;
+            op.Cancel();
+        }
+        catch { return; }
+        Stalled(item, Loc.F("manual.stalled.why.idle", StallSeconds));
+    }
+
+    /// <summary>The file did not come: the first time the page opens again by itself, then the player decides (Try again).</summary>
+    private void Stalled(ManualItem item, string why)
+    {
+        if (item != _current || item.Done) return;
+        if (_autoRetried.Add(item))
+        {
+            AppLog.Write($"manual download: {item.ArchiveName} — the page opens again ({why})");
+            StatusText.Text = Loc.F("manual.stalled", why);
+            Open(item);
+            return;
+        }
+        AppLog.Write($"manual download: {item.ArchiveName} broke off again ({why}) — waiting for the player");
+        _refusalShown = true; // the refusal watch must not replace this text
+        StatusText.Text = Loc.F("manual.stalled.again", why);
+        RetryButton.Visibility = Visibility.Visible;
+    }
+
     private void ClearRefusal()
     {
         _refusalShown = false;
@@ -250,15 +291,27 @@ public partial class ManualDownloadWindow : Window
         AppLog.Write("manual download to " + target);
         e.Handled = true; // hide the browser's own download bubble
         var op = e.DownloadOperation;
+        _op = op; _opItem = item; _lastBytes = DateTime.Now; _cancelledByUs = false;
         op.BytesReceivedChanged += (_, _) =>
         {
+            if (op != _op) return; // a download we cancelled (stalled) still reports: its old percent must not cover the message
+            _lastBytes = DateTime.Now;
             var pct = item.Size > 0 ? (int)(op.BytesReceived * 100 / item.Size) : 0;
             StatusText.Text = Loc.F("manual.saving", item.ArchiveName, Math.Min(100, pct));
         };
         op.StateChanged += (_, _) =>
         {
+            if (op.State != CoreWebView2DownloadState.InProgress && _op == op) _op = null;
             if (op.State == CoreWebView2DownloadState.Interrupted)
-                AppLog.Write($"manual download interrupted: {item.ArchiveName} ({op.InterruptReason}) → {op.ResultFilePath}");
+            {
+                AppLog.Write($"manual download interrupted: {item.ArchiveName} ({op.InterruptReason}, {op.BytesReceived} of {item.Size} bytes) → {op.ResultFilePath}");
+                if (_cancelledByUs) { _cancelledByUs = false; return; } // our own cancel after a stall: Stalled() already ran
+                var reason = op.InterruptReason.ToString();
+                var why = reason.StartsWith("Network") ? Loc.T("manual.stalled.why.net")
+                    : reason.StartsWith("Server") ? Loc.T("manual.stalled.why.server") : reason;
+                if (op.InterruptReason != CoreWebView2DownloadInterruptReason.UserCanceled) Stalled(item, why);
+                return;
+            }
             if (op.State != CoreWebView2DownloadState.Completed) return;
             if (ManualQueue.IsPresent(_downloadsDir, item.ArchiveName, item.Size))
             {
