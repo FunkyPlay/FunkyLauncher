@@ -54,8 +54,10 @@ public partial class LibraryView : UserControl
     {
         var s = _main.Settings;
         var installed = m.IsReleased && s.IsInstalled(m);
+        var stopped = m.IsReleased && !installed && s.Interrupted(m); // 0.1.27: an install that stopped — CONTINUE
         var img = Images.Load(BannerOf(m));
         var (chip, chipFg) = !m.IsReleased ? (Loc.T("lib.soon"), "Text2")
+            : stopped ? (Loc.T("lib.stopped"), "Pink")
             : installed ? (Loc.T("lib.installed") + (s.InstalledVersion(m) is { Length: > 0 } v ? " · " + v : ""), "Cyan") : (m.SizeGbAt(2) > 0 ? Loc.F("lib.available", m.SizeText) : Loc.T("lib.available.nosize"), "Pink");
         if (m.Beta && m.IsReleased) chip += " · " + Loc.T("lib.beta");
         var grid = new Grid();
@@ -72,7 +74,7 @@ public partial class LibraryView : UserControl
         info.Children.Add(new TextBlock { Text = m.Title == m.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(m.Title.ToLowerInvariant()) : m.Title, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Cyan"), Margin = new Thickness(0, 2, 0, 6) });
         info.Children.Add(new TextBlock { Text = m.Description.ToString(), FontSize = 13.5, Foreground = (Brush)FindResource("Text2"), TextTrimming = TextTrimming.CharacterEllipsis, TextWrapping = TextWrapping.NoWrap });
         var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 14, 0, 0) };
-        var main = new Button { Content = installed ? Loc.T("home.play") : Loc.T("home.install"), Height = 44, Padding = new Thickness(22, 0, 22, 0), FontSize = 15, Margin = new Thickness(0, 0, 10, 0), Style = (Style)FindResource("PrimaryButton"), IsEnabled = m.IsReleased };
+        var main = new Button { Content = installed ? Loc.T("home.play") : stopped ? Loc.T("lib.continue") : Loc.T("home.install"), Height = 44, Padding = new Thickness(22, 0, 22, 0), FontSize = 15, Margin = new Thickness(0, 0, 10, 0), Style = (Style)FindResource("PrimaryButton"), IsEnabled = m.IsReleased };
         main.Click += (_, _) => { if (installed) _main.PlayNow(m); else { _main.Select(m); _main.ShowSetup(); } };
         var open = new Button { Content = installed ? Loc.T("lib.open") : Loc.T("lib.more.short"), Height = 44, Padding = new Thickness(20, 0, 20, 0), FontSize = 14, Style = (Style)FindResource("SecondaryButton") };
         open.Click += (_, _) => _main.Select(m);
@@ -311,7 +313,7 @@ public partial class LibraryView : UserControl
         Sub.Text = !m.IsReleased ? Loc.F("home.sub.soon", m.Author)
             : installed ? Loc.F("home.sub.installed", m.Author, m.Version, s.InstallDir(m))
             : Loc.F("home.sub.notinstalled", m.Author, m.Version);
-        MainButton.Content = installed ? Loc.T("home.play") : !m.IsReleased ? Loc.T("lib.soon") : Loc.T("home.install");
+        MainButton.Content = installed ? Loc.T("home.play") : !m.IsReleased ? Loc.T("lib.soon") : s.Interrupted(m) ? Loc.T("lib.continue") : Loc.T("home.install");
         MainButton.IsEnabled = m.IsReleased;
         // 01.12 Funky (12 → A): an icon + a coloured edge — folder yellow, MO2 cyan, report pink
         Tint(FolderButton, "", Loc.T("home.folder"), "#FFD166");

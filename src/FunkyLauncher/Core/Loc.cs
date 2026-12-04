@@ -625,6 +625,8 @@ public static class Loc
         ["setup.resume"] = ("Продолжить установку", "Continue install"),
         ["setup.resume.note"] = ("Установка в папку {0} остановилась, не закончив. Нажми «Продолжить установку»: уже скачанные моды повторно не качаются, лаунчер докачает остальное и доделает сборку.", "The install into {0} stopped before it finished. Press “Continue install”: mods already downloaded are not downloaded again, the launcher gets the rest and finishes the modlist."),
         ["lib.resume"] = ("Установка остановилась — продолжи её в «Установка и проверка»", "The install stopped — continue it in “Install & check”"),
+        ["lib.stopped"] = ("Установка остановлена", "Install stopped"),
+        ["lib.continue"] = ("Продолжить", "Continue"),
         // 0.1.27: the number comes from the catalog (gameLoaders) with its word form: Loc.Count
         ["setup.subtitle"] = ("Сборка лежит в своей папке, отдельно от папки игры. В папку игры лаунчер добавит только {0}.", "The modlist lives in its own folder, apart from the game folder. The launcher adds only {0} to the game folder."),
         ["setup.subtitle.none"] = ("Сборка лежит в своей папке, отдельно от папки игры. Файлы в папке игры лаунчер не меняет.", "The modlist lives in its own folder, apart from the game folder. The launcher does not change files in the game folder."),
