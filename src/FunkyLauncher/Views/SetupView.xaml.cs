@@ -561,13 +561,13 @@ public partial class SetupView : UserControl
                     new ManualDownloadWindow(r.NeedManual, s.DownloadsDir(Ml)) { Owner = _main }.ShowDialog();
                     if (r.NeedManual.Any(i => i.Done)) r = await AddonService.InstallAsync(s, Ml, hd, level2: false, progress, _cts!.Token);
                 }
-                ProgressText.Text = r.Errors.Count > 0 ? Loc.F("addon.errors", string.Join(Environment.NewLine, r.Errors))
+                ProgressText.Text = r.Errors.Count > 0 ? Failure(Loc.F("addon.errors", string.Join(Environment.NewLine, r.Errors)), string.Join(Environment.NewLine, r.Errors.Take(8)))
                     : r.NeedManual.Any(i => !i.Done) ? Loc.F("comp.lang.notdownloaded", r.NeedManual.Count(i => !i.Done))
                     : Loc.T("comp.extra.on");
             }
         }
         catch (OperationCanceledException) { ProgressText.Text = Loc.T("inst.stopped"); }
-        catch (Exception ex) { ProgressText.Text = ex.Message; }
+        catch (Exception ex) { ProgressText.Text = Failure(ex.Message, NetErrors.Describe(ex)); }
         finally { await EndBusyAsync(); }
     }
 
@@ -909,7 +909,7 @@ public partial class SetupView : UserControl
             }
             catch (Exception ex)
             {
-                ProgressText.Text = Loc.F("inst.failed", ex.Message);
+                ProgressText.Text = Failure(Loc.F("inst.failed", ex.Message), NetErrors.Describe(ex));
                 NexusButton.IsEnabled = true;
                 return;
             }
@@ -961,6 +961,7 @@ public partial class SetupView : UserControl
         _busy = true;
         ContinueHint.Text = Loc.T("inst.continue");
         DoneTelegram.Visibility = Visibility.Collapsed;
+        DetailsLink.Visibility = DetailsText.Visibility = Visibility.Collapsed;
         _cts = new CancellationTokenSource();
         RecheckButton.IsEnabled = BrowseButton.IsEnabled = FolderBox.IsEnabled = false;
         CancelButton.Visibility = Visibility.Visible;
@@ -1079,6 +1080,9 @@ public partial class SetupView : UserControl
                         Loc.F("addon.errors", string.Join(Environment.NewLine, NexusInstallService.LastErrors.Take(8))),
                     _ => Loc.F("inst.failed", code),
                 };
+                if (outcome == InstallOutcome.Failed) // 0.1.27: an SSL failure gets plain steps, the raw text goes under "More"
+                    ProgressText.Text = Failure(ProgressText.Text, nexus ? string.Join(Environment.NewLine, NexusInstallService.LastErrors.Take(8))
+                        : InstallService.LastNetError ?? $"Wabbajack exit code {code}");
                 if (outcome == InstallOutcome.Success)
                 {
                     FillDone();
@@ -1097,12 +1101,34 @@ public partial class SetupView : UserControl
         }
         catch (Exception ex)
         {
-            ProgressText.Text = Loc.F("inst.failed", ex.Message);
+            ProgressText.Text = Failure(Loc.F("inst.failed", ex.Message), NetErrors.Describe(ex));
         }
         finally
         {
             await EndBusyAsync();
         }
+    }
+
+    /// <summary>
+    /// 0.1.27: an error for the progress line. A failed secure connection (SSL) shows plain steps and puts the technical
+    /// text under "More"; every error goes into the launcher journal, so it is in the error report.
+    /// </summary>
+    private string Failure(string shown, string raw)
+    {
+        var text = NetErrors.Friendly(shown, raw, "install");
+        var ssl = !ReferenceEquals(text, shown);
+        DetailsText.Text = ssl ? raw : "";
+        DetailsText.Visibility = Visibility.Collapsed;
+        DetailsLinkText.Text = Loc.T("lib.more");
+        DetailsLink.Visibility = ssl ? Visibility.Visible : Visibility.Collapsed;
+        return text;
+    }
+
+    private void Details_Click(object sender, RoutedEventArgs e)
+    {
+        var open = DetailsText.Visibility != Visibility.Visible;
+        DetailsText.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+        DetailsLinkText.Text = open ? Loc.T("lib.less") : Loc.T("lib.more");
     }
 
     /// <summary>Shows the manual download window. True = every missing file is now downloaded.</summary>
@@ -1152,7 +1178,7 @@ public partial class SetupView : UserControl
         }
         catch (Exception ex)
         {
-            ProgressText.Text = Loc.F("inst.failed", ex.Message);
+            ProgressText.Text = Failure(Loc.F("inst.failed", ex.Message), NetErrors.Describe(ex));
         }
         finally
         {

@@ -38,9 +38,13 @@ public static partial class InstallService
     }
 
     /// <param name="targetDir">Install folder; null = the current one. Updates go into a new folder.</param>
+    /// <summary>0.1.27: the last Wabbajack line about a failed secure connection (SSL) in this install, if any.</summary>
+    public static string? LastNetError { get; private set; }
+
     public static async Task<(InstallOutcome Outcome, int ExitCode, int Manual)> RunAsync(
         Settings settings, Modlist ml, IProgress<InstallProgress> progress, CancellationToken token, string? targetDir = null)
     {
+        LastNetError = null;
         string file;
         try { file = await PrepareAsync(settings, ml, progress, token); }
         catch (OperationCanceledException) { return (InstallOutcome.Cancelled, -1, 0); }
@@ -72,6 +76,7 @@ public static partial class InstallService
                     if (m.Groups["state"].Value == "Downloaded") downloaded.Add(name);
                     else if (m.Groups["state"].Value == "ManualRequired") manual.Add(name);
                 }
+                if (NetErrors.IsSsl(line)) LastNetError = line; // 0.1.27: shown as plain steps if the install fails
                 progress.Report(new InstallProgress(Loc.T("inst.running"), downloaded.Count, total, line));
             }, token);
         }

@@ -335,7 +335,7 @@ public sealed class GtaWindow : Window
     {
         if (_game == null) return;
         try { GtaInstallService.InstallScriptHook(_game, zip); }
-        catch (Exception ex) { Dialog.Show(this, Loc.F("inst.failed", ex.Message), Title); }
+        catch (Exception ex) { Dialog.Show(this, NetErrors.Friendly(Loc.F("inst.failed", ex.Message), NetErrors.Describe(ex), "gta"), Title); }
         Render();
     }
 
@@ -403,7 +403,7 @@ public sealed class GtaWindow : Window
                 return;
             }
         }
-        catch (Exception ex) { _status.Text = Loc.F("inst.failed", ex.Message); AppLog.Write("gta install failed: " + ex); }
+        catch (Exception ex) { AppLog.Write("gta install failed: " + ex); _status.Text = NetErrors.Friendly(Loc.F("inst.failed", ex.Message), NetErrors.Describe(ex), "gta"); }
         _busy = false;
         Render();
     }
@@ -434,6 +434,6 @@ public sealed class GtaWindow : Window
             AppLog.Write("gta play: " + exe);
             Close();
         }
-        catch (Exception ex) { Dialog.Show(this, Loc.F("inst.failed", ex.Message), Title); }
+        catch (Exception ex) { Dialog.Show(this, NetErrors.Friendly(Loc.F("inst.failed", ex.Message), NetErrors.Describe(ex), "gta"), Title); }
     }
 }
