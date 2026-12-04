@@ -93,15 +93,18 @@ public partial class SetupView : UserControl
         var installed = Installed;
         var updating = Updating;
         var found = Found;
+        // 0.1.27: an install this launcher started and that stopped — one CONTINUE button, no "someone else's modlist"
+        var resume = !installed && !updating && !found && _main.Settings.Interrupted(Ml);
         InstallButton.Content = updating ? Loc.F("setup.update", Ml.Version) : installed ? Loc.T("setup.verify")
-            : found ? Loc.T("setup.found.use") : Loc.T("setup.install");
-        InstalledNote.Visibility = installed || found ? Visibility.Visible : Visibility.Collapsed;
+            : found ? Loc.T("setup.found.use") : resume ? Loc.T("setup.resume") : Loc.T("setup.install");
+        InstalledNote.Visibility = installed || found || resume ? Visibility.Visible : Visibility.Collapsed;
         InstalledText.Text = updating
             // a Nexus-list modlist updates in place (InstallAsync drops the new folder for it); the others go into a new folder
             ? Mo2Profile.IsNexusList(Ml)
                 ? Loc.F("setup.update.note.inplace", Ml.Version, _main.Settings.InstallDir(Ml), _main.Settings.InstalledVersion(Ml) ?? "")
                 : Loc.F("setup.update.note", Ml.Version, _main.Settings.UpdateDir(Ml), _main.Settings.InstalledVersion(Ml) ?? "")
             : found ? Loc.F("setup.found", _main.Settings.InstallDir(Ml))
+            : resume ? Loc.F("setup.resume.note", _main.Settings.InstallDir(Ml))
             : Loc.T("setup.installed");
         InstalledText.TextWrapping = TextWrapping.Wrap;
         // 0.1.27 (Copywriter + Legal 04.12): next to "updates in place" the line about the modlist's own folder reads as
@@ -1042,6 +1045,7 @@ public partial class SetupView : UserControl
         if (!DiskSpace.Confirm(_main, _main.Settings, Ml, update: Installed)) return;
         BeginBusy();
         var firstInstall = !Installed; // an update of an installed modlist is not "the first install"
+        if (firstInstall && Ml.Installer != "gta") _main.Settings.MarkStarted(Ml); // 0.1.27: a stop shows CONTINUE, not "someone else's"
         try
         {
             while (true)

@@ -165,7 +165,34 @@ public sealed class Settings
     /// A modlist folder the launcher did not install (left from an old launcher version or copied by hand):
     /// no PLAY button for it — the player either verifies it ("check and use") or installs again.
     /// </summary>
-    public bool FoundUnknown(Modlist m) => HasMo2(InstallDir(m)) && !IsInstalled(m);
+    public bool FoundUnknown(Modlist m) => HasMo2(InstallDir(m)) && !IsInstalled(m) && !Interrupted(m);
+
+    /// <summary>0.1.27: a first install the launcher started, per modlist id (folder). Cleared when the install finishes.</summary>
+    public Dictionary<string, string> InstallStarted { get; set; } = new();
+
+    public void MarkStarted(Modlist m) { InstallStarted[m.Id] = InstallDir(m); Save(); }
+
+    /// <summary>
+    /// 0.1.27 (PlayGround 01.12): the launcher started installing this modlist into its folder and the install stopped
+    /// (Stop, closed launcher, error). Not "someone else's modlist": one CONTINUE button, already downloaded mods are reused.
+    /// Installs started by 0.1.26 and older left no note: then the mod archives folder the launcher fixed at that first
+    /// install inside this folder, with no version ever installed, says the same.
+    /// </summary>
+    public bool Interrupted(Modlist m)
+    {
+        if (m.Installer == "gta" || IsInstalled(m)) return false;
+        var dir = InstallDir(m);
+        if (string.IsNullOrWhiteSpace(dir) || !Directory.Exists(dir)) return false;
+        if (InstallStarted.TryGetValue(m.Id, out var d) && SameDir(d, dir)) return true;
+        return !InstalledVersions.ContainsKey(m.Id) && DownloadDirs.TryGetValue(m.Id, out var dl)
+            && SameDir(Path.GetDirectoryName(dl.TrimEnd('\\', '/')) ?? "", dir);
+    }
+
+    private static bool SameDir(string a, string b)
+    {
+        try { return string.Equals(Path.GetFullPath(a).TrimEnd('\\', '/'), Path.GetFullPath(b).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase); }
+        catch { return false; }
+    }
 
     /// <summary>Remembers that this folder holds a working modlist of this version.</summary>
     public void MarkInstalled(Modlist m, string dir, string version, bool notify = true)
@@ -175,6 +202,7 @@ public sealed class Settings
             new { modlist = m.Id, version, date = DateTime.Now.ToString("yyyy-MM-dd HH:mm") },
             new JsonSerializerOptions { WriteIndented = true }));
         InstalledVersions[m.Id] = version;
+        InstallStarted.Remove(m.Id);
         Save();
         if (notify) try { Installed?.Invoke(this, m, old, version); } catch { /* a listener never breaks an install */ }
     }
