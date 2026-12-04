@@ -899,15 +899,15 @@ public static class Loc
         ["inst.continue"] = ("Можно закрыть лаунчер — при следующем запуске установка продолжится с того же места.", "You can close the launcher — next time the install continues where it left off."),
 
         ["manual.title"] = ("Ручная загрузка модов", "Manual mod download"),
-        ["manual.hint"] = ("Бесплатный аккаунт Nexus: нажмите «Slow download» на странице справа. Файл сохранится сам, и откроется следующий мод. Если Nexus попросит войти — войдите один раз прямо здесь.", "Free Nexus account: click “Slow download” on the page on the right. The file is saved automatically and the next mod opens. If Nexus asks you to log in, log in once right here."),
+        ["manual.hint"] = ("Бесплатный аккаунт Nexus: нажимай «Slow download» на странице справа. Файл сохранится сам, и откроется следующий мод. Если Nexus попросит войти — войди один раз прямо здесь.", "Free Nexus account: click “Slow download” on the page on the right. The file is saved automatically and the next mod opens. If Nexus asks you to log in, log in once right here."),
         ["manual.progress"] = ("Скачано {0} из {1}", "Downloaded {0} of {1}"),
         ["manual.queue"] = ("Очередь", "Queue"),
         ["manual.saving"] = ("Сохраняем: {0}… {1}%", "Saving: {0}… {1}%"),
-        ["manual.wrongsize"] = ("Скачался не тот файл ({0}). Нажмите «Slow download» у нужного файла ещё раз.", "Wrong file downloaded ({0}). Click “Slow download” for the right file again."),
+        ["manual.wrongsize"] = ("Скачался не тот файл ({0}). Нажми «Slow download» у нужного файла ещё раз.", "Wrong file downloaded ({0}). Click “Slow download” for the right file again."),
         ["manual.done"] = ("Все файлы скачаны! Продолжаем установку…", "All files downloaded! Continuing the install…"),
         ["manual.skip"] = ("Пропустить", "Skip"),
         ["manual.close"] = ("Продолжить позже", "Continue later"),
-        ["manual.tired"] = ("Устали? Закройте окно — продолжим с этого места. С Nexus Premium всё скачается само.", "Tired? Close the window — we continue from here. With Nexus Premium everything downloads by itself."),
+        ["manual.tired"] = ("Устал? Закрой окно — продолжим с этого места. С Nexus Premium всё скачается само.", "Tired? Close the window — we continue from here. With Nexus Premium everything downloads by itself."),
         ["manual.nowebview"] = ("Не удалось открыть встроенный браузер (WebView2): {0}", "Could not open the built-in browser (WebView2): {0}"),
         // 0.1.17: the built-in browser can't work — a clear message (Copywriter 20.11)
         ["web.fail.runtime.title"] = ("Не хватает встроенного браузера", "The built-in browser is missing"),
@@ -924,18 +924,23 @@ public static class Loc
         ["web.fail.outside"] = ("Открыть в обычном браузере", "Open in normal browser"),
         ["manual.outside.note"] = ("Если скачаешь мод в обычном браузере, лаунчер сам заберёт файл из папки «Загрузки».", "If you download the mod in your normal browser, the launcher picks up the file from your Downloads folder by itself."),
         ["manual.outside.status"] = ("Скачай файл в обычном браузере («Slow download»). Лаунчер ждёт его в папке «Загрузки» и сам откроет следующий мод.", "Download the file in your normal browser (“Slow download”). The launcher waits for it in your Downloads folder and opens the next mod by itself."),
-        // 0.1.28 (players 04.12, downloading from Nexus) — DRAFT for the Copywriter and Legal: pauses between mods
-        ["manual.pause"] = ("Файл сохранён. Следующий мод откроется через {0} с — паузы нужны, чтобы Nexus не ограничил заходы.", "File saved. The next mod opens in {0} s — the pauses keep Nexus from limiting visits."),
-        ["manual.pause.long"] = ("Скачано файлов подряд: {0}. Пауза, чтобы Nexus не ограничил заходы: следующий мод откроется сам через {1}. Окно можно не трогать.", "Files downloaded in a row: {0}. A pause so Nexus does not limit visits: the next mod opens by itself in {1}. You can leave the window as it is."),
-        // 0.1.28 — DRAFT for the Copywriter and Legal: a download that broke off or stopped moving
-        ["manual.stalled"] = ("Загрузка файла оборвалась ({0}). Страница мода открыта заново — нажми «Slow download» ещё раз. Уже скачанные файлы сохранены.", "The file download broke off ({0}). The mod page is open again — click “Slow download” once more. Files already downloaded are kept."),
-        ["manual.stalled.again"] = ("Загрузка снова оборвалась ({0}). Обычно это сеть или сервер файлов Nexus, со сборкой всё в порядке. Нажми «Повторить» или «Продолжить позже» — продолжим с этого места.", "The download broke off again ({0}). It is usually the network or the Nexus file server; the modlist is fine. Press “Try again” or “Continue later” — we continue from this place."),
+        // 0.1.28 (players 04.12, downloading from Nexus) — Copywriter + Legal 04.12: pauses between mods
+        ["manual.pause"] = ("Файл сохранён. Следующий мод откроется через {0} с.", "File saved. The next mod opens in {0} s."),
+        ["manual.pause.long"] = ("Скачано файлов подряд: {0}. Небольшая пауза: следующий мод откроется сам через {1}. Окно можно не трогать.", "Files downloaded in a row: {0}. A short pause: the next mod opens by itself in {1}. You can leave the window as it is."),
+        // 0.1.28 — Copywriter + Legal 04.12: a download that broke off or stopped moving
+        ["manual.stalled"] = ("Загрузка файла оборвалась ({0}). Страница мода открыта заново — нажми «Slow download» ещё раз.{1}", "The file download broke off ({0}). The mod page is open again — click “Slow download” once more.{1}"),
+        ["manual.stalled.again"] = ("Загрузка снова оборвалась ({0}). Это может быть сеть или сервер файлов Nexus{1}. Нажми «Повторить» или «Продолжить позже» — продолжим с этого места.", "The download broke off again ({0}). It may be your network or the Nexus file server{1}. Press “Try again” or “Continue later” — we continue from this place."),
+        ["manual.hint.premium"] = ("Для этих файлов Nexus просит Premium. Без него на странице справа нажимай «Slow download»: файл сохранится сам, и откроется следующий мод. Если Nexus попросит войти — войди один раз прямо здесь.", "Nexus asks for Premium for these files. Without it, click “Slow download” on the page on the right: the file is saved automatically and the next mod opens. If Nexus asks you to log in, log in once right here."),
+        // {1} of stalled / limit / nonet: said only while every file downloaded in the window is still in place (Legal 04.12)
+        ["manual.kept"] = (" Уже скачанные файлы сохранены.", " Files already downloaded are kept."),
+        ["manual.kept.again"] = ("; скачанные файлы сохранены", "; downloaded files are kept"),
+        ["manual.kept.short"] = (" Скачанные файлы сохранены.", " Downloaded files are kept."),
         ["manual.stalled.why.idle"] = ("нет данных {0} с", "no data for {0} s"),
         ["manual.stalled.why.net"] = ("сеть", "network"),
         ["manual.stalled.why.server"] = ("сервер", "server"),
-        // 0.1.28 — DRAFT for the Copywriter and Legal: the Nexus page did not open (limit, block, no connection). No VPN advice (Support rule)
-        ["manual.limit"] = ("Nexus временно ограничил заходы с этого подключения (код {0}). Со сборкой всё в порядке. Нажми «Продолжить позже» и вернись через 30–60 минут — продолжим с этого места.", "Nexus has limited visits from this connection for a while (code {0}). The modlist is fine. Press “Continue later” and come back in 30–60 minutes — we continue from this place."),
-        ["manual.nonet"] = ("Сайт Nexus ответил ошибкой ({0}). Со сборкой всё в порядке: это на стороне Nexus. Нажми «Повторить» через минуту или «Продолжить позже».", "The Nexus site answered with an error ({0}). The modlist is fine: this is on the Nexus side. Press “Try again” in a minute or “Continue later”."),
+        // 0.1.28 — Copywriter + Legal 04.12: the Nexus page did not open (limit only on a real 429 / "too many requests"). No VPN advice (Support rule)
+        ["manual.limit"] = ("Nexus сейчас ограничил число заходов с этого подключения (код {0}).{1} Нажми «Продолжить позже» и вернись немного позже — продолжим с этого места.", "Nexus has limited the number of visits from this connection for now (code {0}).{1} Press “Continue later” and come back a bit later — we continue from this place."),
+        ["manual.nonet"] = ("Сайт Nexus ответил ошибкой ({0}).{1} Нажми «Повторить» через минуту или «Продолжить позже».", "The Nexus site answered with an error ({0}).{1} Press “Try again” in a minute or “Continue later”."),
         ["check.webview.ok"] = ("Встроенный браузер готов (WebView2 {0})", "Built-in browser ready (WebView2 {0})"),
         ["check.webview.no"] = ("Нет встроенного браузера WebView2", "The WebView2 built-in browser is missing"),
         ["check.webview.hint"] = ("Он нужен, чтобы скачивать моды с бесплатным аккаунтом Nexus. Поставь его бесплатно с сайта Microsoft: go.microsoft.com/fwlink/p/?LinkId=2124703", "It's needed to download mods with a free Nexus account. Install it for free from Microsoft: go.microsoft.com/fwlink/p/?LinkId=2124703"),

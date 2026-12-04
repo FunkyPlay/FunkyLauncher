@@ -51,7 +51,7 @@ public partial class ManualDownloadWindow : Window
         _items = items;
         _downloadsDir = downloadsDir;
         TitleText.Text = Loc.T("manual.title");
-        HintText.Text = Loc.T("manual.hint");
+        HintText.Text = Loc.T(AddonService.PremiumRefused ? "manual.hint.premium" : "manual.hint");
         QueueTitle.Text = Loc.T("manual.queue");
         TiredText.Text = Loc.T("manual.tired");
         SkipButton.Content = Loc.T("manual.skip");
@@ -195,16 +195,26 @@ public partial class ManualDownloadWindow : Window
         }
         catch { }
         if (text.Contains("just a moment") || text.Contains("verify you are human") || text.Contains("checking your browser")) return;
-        var limited = code == 429 || (code >= 400 && (text.Contains("too many requests") || text.Contains("rate limit")
-                      || text.Contains("access denied") || text.Contains("you have been blocked") || text.Contains("error 1015") || text.Contains("error 1020")));
+        // Legal 04.12: "Nexus limited visits" only on a real 429 or an error page that says "too many requests"
+        var limited = code == 429 || (code >= 400 && text.Contains("too many requests"));
         string? msg = null;
-        if (limited) msg = Loc.F("manual.limit", code);
-        else if (code >= 500) msg = Loc.F("manual.nonet", code);
+        if (limited) msg = Loc.F("manual.limit", code, Kept(" "));
+        else if (code >= 500) msg = Loc.F("manual.nonet", code, Kept(" "));
         AppLog.Write($"manual page {(_items.IndexOf(_current) + 1)}/{_items.Count} {_current.ModName}: http {code}, {(e.IsSuccess ? "ok" : e.WebErrorStatus.ToString())}{(msg != null ? " — told the player" : "")}");
         if (msg == null) return;
         _refusalShown = true;
         StatusText.Text = msg;
         RetryButton.Visibility = Visibility.Visible;
+    }
+
+    /// <summary>
+    /// Legal 04.12: "downloaded files are kept" only while it is true — every file this window downloaded is still in the
+    /// folder with its size. Otherwise the sentence is left out.
+    /// </summary>
+    private string Kept(string form)
+    {
+        var ok = _items.Where(i => i.Done && i.ArchiveName.Length > 0).All(i => ManualQueue.IsPresent(_downloadsDir, i.ArchiveName, i.Size));
+        return !ok ? "" : Loc.T(form switch { "again" => "manual.kept.again", "already" => "manual.kept", _ => "manual.kept.short" });
     }
 
     /// <summary>A download that has received nothing for StallSeconds: cancelled and handled like a broken one.</summary>
@@ -230,13 +240,13 @@ public partial class ManualDownloadWindow : Window
         if (_autoRetried.Add(item))
         {
             AppLog.Write($"manual download: {item.ArchiveName} — the page opens again ({why})");
-            StatusText.Text = Loc.F("manual.stalled", why);
+            StatusText.Text = Loc.F("manual.stalled", why, Kept("already"));
             Open(item);
             return;
         }
         AppLog.Write($"manual download: {item.ArchiveName} broke off again ({why}) — waiting for the player");
         _refusalShown = true; // the refusal watch must not replace this text
-        StatusText.Text = Loc.F("manual.stalled.again", why);
+        StatusText.Text = Loc.F("manual.stalled.again", why, Kept("again"));
         RetryButton.Visibility = Visibility.Visible;
     }
 
@@ -297,7 +307,8 @@ public partial class ManualDownloadWindow : Window
         _skipped.Remove(_current);
         StatusText.Text = "";
         // a file on its author's site (not Nexus): a different hint — "press the download button on the page"
-        HintText.Text = Loc.T(string.IsNullOrEmpty(_current.Url) ? "manual.hint" : "manual.hint.site");
+        // Legal 04.12: "Nexus asks for Premium" only after Nexus really refused (Wabbajack: "Premium is required")
+        HintText.Text = Loc.T(!string.IsNullOrEmpty(_current.Url) ? "manual.hint.site" : AddonService.PremiumRefused ? "manual.hint.premium" : "manual.hint");
         Open(_current);
         UpdateProgress();
         RenderQueue();

@@ -407,6 +407,7 @@ public static class AddonService
             if (kind == CliResult.Ok)
             {
                 _cliFailsInARow = 0;
+                PremiumRefused = false;
                 if (attempt > 1) AppLog.Write($"download-url {name}: done on try {attempt}");
                 return true;
             }
@@ -414,6 +415,7 @@ public static class AddonService
             if (kind == CliResult.NeedsPremium)
             {
                 _cliFailsInARow = CliGiveUp;
+                PremiumRefused = true;
                 AppLog.Write("download-url: Nexus Premium is required — this file and the rest go to the manual download window");
                 return false;
             }
@@ -430,6 +432,9 @@ public static class AddonService
     }
 
     internal enum CliResult { Ok, NeedsPremium, Network, Other }
+
+    /// <summary>Nexus really said "Premium is required" in this run: the manual window may say so (Legal 04.12).</summary>
+    public static bool PremiumRefused { get; internal set; }
 
     /// <summary>Pauses before the 2nd and the 3rd try of a file after a network failure.</summary>
     internal static TimeSpan[] NetRetryPauses = { TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(30) };
