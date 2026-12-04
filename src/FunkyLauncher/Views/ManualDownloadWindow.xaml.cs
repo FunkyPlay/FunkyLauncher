@@ -28,6 +28,12 @@ public partial class ManualDownloadWindow : Window
     private readonly System.Windows.Threading.DispatcherTimer _downloadsWatch = new() { Interval = TimeSpan.FromSeconds(3) };
     private bool _outside, _copying;
     private Microsoft.Web.WebView2.Wpf.WebView2 Web => _guard.Web;
+    // 0.1.28 (players 04.12: "after ~40 mods the Nexus site stops opening"): pages opened back to back with no pause
+    // look like a robot to the site's protection. A short pause after each file, a long one after every LongEvery files.
+    private readonly System.Windows.Threading.DispatcherTimer _pauseTimer = new() { Interval = TimeSpan.FromSeconds(1) };
+    private int _pauseLeft, _inARow;
+    private bool _longPause;
+    internal static int ShortPause = 6, LongPause = 120, LongEvery = 25;
 
     public bool AllDone => _items.All(i => i.Done);
 
@@ -45,7 +51,8 @@ public partial class ManualDownloadWindow : Window
         RetryButton.Content = Loc.Lang == "en" ? "Try again" : "Повторить";
         _nexusWatch.Tick += async (_, _) => await CheckNexusRefusalAsync();
         _downloadsWatch.Tick += async (_, _) => await TakeFromDownloadsAsync();
-        Closed += (_, _) => { _nexusWatch.Stop(); _downloadsWatch.Stop(); };
+        _pauseTimer.Tick += (_, _) => PauseTick();
+        Closed += (_, _) => { _nexusWatch.Stop(); _downloadsWatch.Stop(); _pauseTimer.Stop(); };
         // the launcher's own browser profile, so the Nexus login is remembered between runs
         _guard = new WebGuard(WebHost, SetupAsync, () => _current?.PageUrl, Loc.T("manual.outside.note"))
         {
@@ -115,8 +122,8 @@ public partial class ManualDownloadWindow : Window
                 catch (Exception ex) { AppLog.Write("manual download copy failed: " + ex.Message); }
             }
             var wasCurrent = _current is { Done: true };
-            if (wasCurrent) Next(); else { UpdateProgress(); RenderQueueSafe(); }
-            if (_current != null) StatusText.Text = Loc.T("manual.outside.status");
+            if (wasCurrent) NextAfterPause(); else { UpdateProgress(); RenderQueueSafe(); }
+            if (_current != null && !_pauseTimer.IsEnabled) StatusText.Text = Loc.T("manual.outside.status");
         }
         finally { _copying = false; }
     }
@@ -167,8 +174,36 @@ public partial class ManualDownloadWindow : Window
         Open(_current);
     }
 
+    /// <summary>A file came in: wait a little before the next page opens (Skip or the last file — no wait).</summary>
+    private void NextAfterPause()
+    {
+        _inARow++;
+        if (_items.All(i => i.Done) || ShortPause <= 0) { Next(); return; }
+        var longOne = LongEvery > 0 && _inARow % LongEvery == 0;
+        _pauseLeft = longOne ? LongPause : ShortPause;
+        _longPause = longOne;
+        AppLog.Write($"manual download: {_items.Count(i => i.Done)}/{_items.Count} done, pause {_pauseLeft} s");
+        UpdateProgress();
+        RenderQueueSafe();
+        PauseText();
+        _pauseTimer.Start();
+    }
+
+    private void PauseTick()
+    {
+        if (--_pauseLeft > 0) { PauseText(); return; }
+        _pauseTimer.Stop();
+        Next();
+    }
+
+    private void PauseText() =>
+        StatusText.Text = _longPause
+            ? Loc.F("manual.pause.long", _inARow, _pauseLeft >= 60 ? $"{_pauseLeft / 60}:{_pauseLeft % 60:00}" : $"{_pauseLeft} {(Loc.Lang == "en" ? "s" : "с")}")
+            : Loc.F("manual.pause", _pauseLeft);
+
     private void Next()
     {
+        _pauseTimer.Stop();
         ClearRefusal();
         _current = _items.FirstOrDefault(i => !i.Done && !_skipped.Contains(i))
                    ?? _items.FirstOrDefault(i => !i.Done);
@@ -229,7 +264,7 @@ public partial class ManualDownloadWindow : Window
             {
                 item.Done = true;
                 _refused.Clear(); // a file came through: Nexus gives links again
-                Next();
+                NextAfterPause();
             }
             else
             {
@@ -278,6 +313,7 @@ public partial class ManualDownloadWindow : Window
         var next = _items.FirstOrDefault(i => !i.Done && !_skipped.Contains(i));
         if (next == null) { _skipped.Clear(); next = _items.FirstOrDefault(i => !i.Done); }
         if (next == null) return;
+        _pauseTimer.Stop(); // Skip during a pause: the player does not want to wait
         _current = next;
         ClearRefusal();
         StatusText.Text = "";

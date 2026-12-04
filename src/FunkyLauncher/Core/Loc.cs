@@ -924,6 +924,9 @@ public static class Loc
         ["web.fail.outside"] = ("Открыть в обычном браузере", "Open in normal browser"),
         ["manual.outside.note"] = ("Если скачаешь мод в обычном браузере, лаунчер сам заберёт файл из папки «Загрузки».", "If you download the mod in your normal browser, the launcher picks up the file from your Downloads folder by itself."),
         ["manual.outside.status"] = ("Скачай файл в обычном браузере («Slow download»). Лаунчер ждёт его в папке «Загрузки» и сам откроет следующий мод.", "Download the file in your normal browser (“Slow download”). The launcher waits for it in your Downloads folder and opens the next mod by itself."),
+        // 0.1.28 (players 04.12, downloading from Nexus) — DRAFT for the Copywriter and Legal: pauses between mods
+        ["manual.pause"] = ("Файл сохранён. Следующий мод откроется через {0} с — паузы нужны, чтобы Nexus не ограничил заходы.", "File saved. The next mod opens in {0} s — the pauses keep Nexus from limiting visits."),
+        ["manual.pause.long"] = ("Скачано файлов подряд: {0}. Пауза, чтобы Nexus не ограничил заходы: следующий мод откроется сам через {1}. Окно можно не трогать.", "Files downloaded in a row: {0}. A pause so Nexus does not limit visits: the next mod opens by itself in {1}. You can leave the window as it is."),
         ["check.webview.ok"] = ("Встроенный браузер готов (WebView2 {0})", "Built-in browser ready (WebView2 {0})"),
         ["check.webview.no"] = ("Нет встроенного браузера WebView2", "The WebView2 built-in browser is missing"),
         ["check.webview.hint"] = ("Он нужен, чтобы скачивать моды с бесплатным аккаунтом Nexus. Поставь его бесплатно с сайта Microsoft: go.microsoft.com/fwlink/p/?LinkId=2124703", "It's needed to download mods with a free Nexus account. Install it for free from Microsoft: go.microsoft.com/fwlink/p/?LinkId=2124703"),
