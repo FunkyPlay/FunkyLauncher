@@ -94,6 +94,9 @@ public static class PatcherTool
         string gameType, string prefix, string report, Action<string> log, CancellationToken token)
     {
         var exe = await EnsureAsync(log, token);
+        // 0.1.27: FunkyPatcher up to 0.1.26 left its temporary folder in %TEMP% every run — cleaned here, whatever its version
+        var cleaned = await Task.Run(() => FunkyShared.PatcherTemp.CleanOld(TimeSpan.FromHours(6)), token);
+        if (cleaned > 0) AppLog.Write($"patcher: old temporary folders removed — {cleaned}");
         var psi = new ProcessStartInfo(exe)
         {
             UseShellExecute = false, CreateNoWindow = true,

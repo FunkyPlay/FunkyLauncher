@@ -59,4 +59,8 @@
     <Using Remove="System.Drawing" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- 0.1.27: deleting FunkyPatcher's temporary folder (hard links to read-only game files) -->
+    <Compile Include="..\Shared\PatcherTemp.cs" Link="Shared\PatcherTemp.cs" />
+  </ItemGroup>
 </Project>

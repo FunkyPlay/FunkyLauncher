@@ -67,6 +67,7 @@ public static class Program
     public static int Main(string[] args)
     {
         Console.OutputEncoding = Encoding.UTF8;
+        FunkyShared.PatcherTemp.CleanOld(TimeSpan.FromHours(6)); // 0.1.27: folders older versions left behind
         string? Arg(string name) { var i = Array.IndexOf(args, name); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
         var dicts = new List<string>();
         for (var i = 0; i < args.Length - 1; i++) if (args[i] == "--dict") dicts.Add(args[i + 1]);
@@ -442,7 +443,7 @@ public static class Program
         }
         finally
         {
-            try { Directory.Delete(flat, true); } catch { }
+            FunkyShared.PatcherTemp.DeleteTree(flat); // 0.1.27: Directory.Delete stopped on the read-only game files
         }
     }
 
