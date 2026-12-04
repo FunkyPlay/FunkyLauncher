@@ -60,7 +60,14 @@ public partial class ManualDownloadWindow : Window
         _nexusWatch.Tick += async (_, _) => { CheckStall(); await CheckNexusRefusalAsync(); };
         _downloadsWatch.Tick += async (_, _) => await TakeFromDownloadsAsync();
         _pauseTimer.Tick += (_, _) => PauseTick();
-        Closed += (_, _) => { _nexusWatch.Stop(); _downloadsWatch.Stop(); _pauseTimer.Stop(); };
+        // 0.1.28: the journal (and so the error report) tells Support how far the player got and why it stopped
+        AppLog.Write($"manual window: {_items.Count(i => !i.Done)} of {_items.Count} files to download");
+        Closed += (_, _) =>
+        {
+            _nexusWatch.Stop(); _downloadsWatch.Stop(); _pauseTimer.Stop();
+            AppLog.Write($"manual window closed: {_items.Count(i => i.Done)} of {_items.Count} downloaded, broke off {_autoRetried.Count}, Nexus refused {_refused.Count}"
+                         + (_current is { Done: false } c ? $", stopped at {c.ModName}" : ""));
+        };
         // the launcher's own browser profile, so the Nexus login is remembered between runs
         _guard = new WebGuard(WebHost, SetupAsync, () => _current?.PageUrl, Loc.T("manual.outside.note"))
         {
