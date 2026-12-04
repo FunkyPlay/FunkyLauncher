@@ -28,13 +28,7 @@ public static class NetErrors
     }
 
     /// <summary>The Windows user name out of a text that goes into the journal (and so into the error report).</summary>
-    public static string Mask(string text)
-    {
-        var name = Environment.UserName;
-        var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-        if (!string.IsNullOrEmpty(home)) text = text.Replace(home, "%USERPROFILE%", StringComparison.OrdinalIgnoreCase);
-        return string.IsNullOrEmpty(name) || name.Length < 3 ? text : text.Replace(name, "<user>", StringComparison.OrdinalIgnoreCase);
-    }
+    public static string Mask(string text) => ReportMask.Text(text);
 
     /// <summary>Writes the error to the journal and returns what the player sees: the SSL steps, or <paramref name="shown"/>.</summary>
     public static string Friendly(string shown, string raw, string where)

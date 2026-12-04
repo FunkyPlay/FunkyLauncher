@@ -8,6 +8,7 @@ namespace FunkyLauncher.Services;
 /// <summary>
 /// "Make an error report": collects launcher, Wabbajack, MO2 and game mod logs into one zip on the
 /// Desktop. Nothing is sent anywhere — the player sends the file to support themselves.
+/// 0.1.27: every file goes in through <see cref="ReportMask"/> — no Windows user name or computer name inside.
 /// </summary>
 public static class ReportService
 {
@@ -35,7 +36,7 @@ public static class ReportService
         {
             using var zip = ZipFile.Open(target, ZipArchiveMode.Create);
             var e = zip.CreateEntry("info.txt");
-            using (var w = new StreamWriter(e.Open())) w.Write(info.ToString());
+            using (var w = new StreamWriter(e.Open())) w.Write(ReportMask.Text(info.ToString()));
 
             AddSettings(zip, Path.Combine(AppConfig.DataDir, "settings.json"));
             AddLogTail(zip, AppLog.File, "launcher/launcher.log"); // the launcher's own reasons of failures
@@ -74,8 +75,11 @@ public static class ReportService
             if (!File.Exists(file)) return;
             using var src = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
             if (src.Length > 256 * 1024) src.Seek(-256 * 1024, SeekOrigin.End);
+            using var tail = new MemoryStream();
+            src.CopyTo(tail);
+            var data = ReportMask.Bytes(tail.ToArray());
             using var dst = zip.CreateEntry(entryName).Open();
-            src.CopyTo(dst);
+            dst.Write(data, 0, data.Length);
         }
         catch { }
     }
@@ -92,7 +96,7 @@ public static class ReportService
                 node[key] = string.IsNullOrEmpty(node[key]?.ToString()) ? "" : "(hidden)";
             var entry = zip.CreateEntry("launcher/settings.json");
             using var w = new StreamWriter(entry.Open());
-            w.Write(node.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+            w.Write(ReportMask.Text(node.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true })));
         }
         catch { /* settings are optional in a report */ }
     }
@@ -133,11 +137,14 @@ public static class ReportService
         {
             var fi = new FileInfo(file);
             if (!fi.Exists || fi.Length > MaxFile) return;
-            var entry = zip.CreateEntry((folder.TrimEnd('/') + "/" + fi.Name).Replace("//", "/"));
             // FileShare.ReadWrite: logs may still be open by the game or MO2
             using var src = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            using var buf = new MemoryStream();
+            src.CopyTo(buf);
+            var data = ReportMask.Bytes(buf.ToArray());
+            var entry = zip.CreateEntry(ReportMask.Text((folder.TrimEnd('/') + "/" + fi.Name).Replace("//", "/")));
             using var dst = entry.Open();
-            src.CopyTo(dst);
+            dst.Write(data, 0, data.Length);
         }
         catch { /* a locked or vanished log is not worth failing the report */ }
     }
