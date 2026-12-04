@@ -400,6 +400,7 @@ public static class AddonService
     internal static async Task<bool> DownloadAsync(AddonMod x, string archive, CancellationToken token)
     {
         if (_cliFailsInARow >= CliGiveUp) return false; // free account: the manual window takes it
+        if (ForceManual) { AppLog.Write($"download-url skipped (FUNKYLAUNCHER_FORCE_MANUAL test): {Path.GetFileName(archive)}"); return false; }
         var name = $"{x.Nexus.ModId}/{x.Nexus.FileId} {Path.GetFileName(archive)}";
         for (var attempt = 1; ; attempt++)
         {
@@ -432,6 +433,12 @@ public static class AddonService
     }
 
     internal enum CliResult { Ok, NeedsPremium, Network, Other }
+
+    /// <summary>
+    /// FUNKYLAUNCHER_FORCE_MANUAL=1 (developer tests only, never in the Nexus version): every Nexus file goes to the manual
+    /// window even with Premium — to check the window (pauses, broken downloads) on the project's Premium account.
+    /// </summary>
+    private static bool ForceManual => !AppConfig.NexusEdition && Environment.GetEnvironmentVariable("FUNKYLAUNCHER_FORCE_MANUAL") == "1";
 
     /// <summary>Nexus really said "Premium is required" in this run: the manual window may say so (Legal 04.12).</summary>
     public static bool PremiumRefused { get; internal set; }
