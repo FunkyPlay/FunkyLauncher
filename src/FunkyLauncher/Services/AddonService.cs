@@ -390,19 +390,54 @@ public static class AddonService
     private static int _cliFailsInARow;
     private const int CliGiveUp = 3;
 
-    /// <summary>wabbajack-cli download-url: the Nexus file through the player's Wabbajack login (works for Premium).</summary>
+    /// <summary>
+    /// wabbajack-cli download-url: the Nexus file through the player's Wabbajack login (works for Premium).
+    /// 0.1.28 (players 04.12, "downloading from Nexus"): Wabbajack's own answer decides what a failure is.
+    /// "Premium is required" — a free account: the manual window takes this file and the rest at once (no more wasted tries).
+    /// A network failure (connection reset, timeout, a cut file) — tried again twice, after 10 and 30 seconds; only then
+    /// it counts as one failure. Before, any failure counted, so three network hiccups sent a Premium player to clicking by hand.
+    /// </summary>
     internal static async Task<bool> DownloadAsync(AddonMod x, string archive, CancellationToken token)
     {
         if (_cliFailsInARow >= CliGiveUp) return false; // free account: the manual window takes it
-        var ok = await DownloadOnceAsync(x, archive, token);
-        if (ok) _cliFailsInARow = 0;
-        else if (++_cliFailsInARow == CliGiveUp) AppLog.Write($"download-url failed {CliGiveUp} times in a row: the rest goes to the manual download window");
-        return ok;
+        var name = $"{x.Nexus.ModId}/{x.Nexus.FileId} {Path.GetFileName(archive)}";
+        for (var attempt = 1; ; attempt++)
+        {
+            var (kind, why) = await DownloadOnceAsync(x, archive, token);
+            if (kind == CliResult.Ok)
+            {
+                _cliFailsInARow = 0;
+                if (attempt > 1) AppLog.Write($"download-url {name}: done on try {attempt}");
+                return true;
+            }
+            AppLog.Write($"download-url {name}: {kind}, try {attempt}: {why}");
+            if (kind == CliResult.NeedsPremium)
+            {
+                _cliFailsInARow = CliGiveUp;
+                AppLog.Write("download-url: Nexus Premium is required — this file and the rest go to the manual download window");
+                return false;
+            }
+            if (kind == CliResult.Network && attempt <= NetRetryPauses.Length)
+            {
+                var pause = NetRetryPauses[attempt - 1];
+                AppLog.Write($"download-url {name}: network, next try in {pause.TotalSeconds:0} s");
+                await Task.Delay(pause, token);
+                continue;
+            }
+            if (++_cliFailsInARow == CliGiveUp) AppLog.Write($"download-url failed {CliGiveUp} times in a row: the rest goes to the manual download window");
+            return false;
+        }
     }
 
-    private static async Task<bool> DownloadOnceAsync(AddonMod x, string archive, CancellationToken token)
+    internal enum CliResult { Ok, NeedsPremium, Network, Other }
+
+    /// <summary>Pauses before the 2nd and the 3rd try of a file after a network failure.</summary>
+    internal static TimeSpan[] NetRetryPauses = { TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(30) };
+
+    private static async Task<(CliResult Kind, string Why)> DownloadOnceAsync(AddonMod x, string archive, CancellationToken token)
     {
         var tmp = archive + ".addon-part";
+        var lines = new List<string>();
         try
         {
             if (File.Exists(tmp)) File.Delete(tmp);
@@ -411,14 +446,47 @@ public static class AddonService
             // a list without "filePage" (Starfield Russian pack): the page is built from game / mod id / file id
             var page = !string.IsNullOrEmpty(x.Nexus.FilePage) ? x.Nexus.FilePage
                 : $"https://www.nexusmods.com/{x.Nexus.Game}/mods/{x.Nexus.ModId}?tab=files&file_id={x.Nexus.FileId}";
-            var code = await WabbajackService.RunAsync($"download-url -u \"{page}\" -o \"{tmp}\"", _ => { }, token);
-            if (code != 0 || !File.Exists(tmp) || new FileInfo(tmp).Length == 0
-                || (x.Archive.Size > 0 && new FileInfo(tmp).Length != x.Archive.Size)) { TryDelete(tmp); return false; }
-            File.Move(tmp, archive, overwrite: true);
-            return true;
+            var code = await WabbajackService.RunAsync($"download-url -u \"{page}\" -o \"{tmp}\"", l => { lock (lines) lines.Add(l); }, token);
+            var size = File.Exists(tmp) ? new FileInfo(tmp).Length : -1;
+            if (code == 0 && size > 0 && (x.Archive.Size <= 0 || size == x.Archive.Size))
+            {
+                File.Move(tmp, archive, overwrite: true);
+                return (CliResult.Ok, "");
+            }
+            TryDelete(tmp);
+            string[] output;
+            lock (lines) output = lines.ToArray();
+            var kind = ClassifyCli(output);
+            // the program said nothing wrong, but the file is missing or cut short: the connection broke off
+            if (kind == CliResult.Other && code == 0) kind = CliResult.Network;
+            var why = code == 0 ? $"file {(size < 0 ? "missing" : $"{size} of {x.Archive.Size} bytes")}" : $"exit {code}";
+            return (kind, why + (WhyLine(output) is { } w ? " — " + w : ""));
         }
         catch (OperationCanceledException) { TryDelete(tmp); throw; }
-        catch { TryDelete(tmp); return false; }
+        catch (Exception ex) { TryDelete(tmp); return (CliResult.Other, ex.GetType().Name + ": " + ReportMask.Text(ex.Message)); }
+    }
+
+    /// <summary>What Wabbajack's output says about a failed download (its own words: NexusDownloader, HttpClient).</summary>
+    internal static CliResult ClassifyCli(IReadOnlyList<string> output)
+    {
+        var text = string.Join("\n", output);
+        bool Has(string s) => text.Contains(s, StringComparison.OrdinalIgnoreCase);
+        if (Has("Premium is required") || Has("ManualDownloadRequired")) return CliResult.NeedsPremium;
+        if (Has("HttpRequestException") || Has("SocketException") || Has("IOException") || Has("timed out") || Has("TaskCanceledException")
+            || Has("connection was reset") || Has("forcibly closed") || Has("response ended prematurely") || Has("SSL connection")
+            || Has("No such host") || Has("Too Many Requests") || Has("Bad Gateway") || Has("Service Unavailable") || Has("Gateway Timeout"))
+            return CliResult.Network;
+        return CliResult.Other;
+    }
+
+    /// <summary>The line of the output that names the error, for the journal: no web addresses (signed links), no user name.</summary>
+    private static string? WhyLine(IReadOnlyList<string> output)
+    {
+        var line = output.LastOrDefault(l => l.Contains("Exception", StringComparison.Ordinal) || l.Contains("rror", StringComparison.Ordinal)
+                                             || l.Contains("Premium", StringComparison.Ordinal) || l.Contains("refused", StringComparison.Ordinal));
+        if (line == null) return null;
+        line = System.Text.RegularExpressions.Regex.Replace(line.Trim(), @"https?://\S+", "<url>");
+        return ReportMask.Text(line.Length > 300 ? line[..300] : line);
     }
 
     private static async Task UnpackAsync(AddonMod x, string archive, string target, CancellationToken token) =>
