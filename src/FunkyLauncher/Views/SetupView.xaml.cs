@@ -72,7 +72,7 @@ public partial class SetupView : UserControl
         SetupTag.Text = (Ml.Title == Ml.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(Ml.Title.ToLowerInvariant()) : Ml.Title)
             + (Ml.Version.Length > 0 ? (Loc.Lang == "en" ? " · version " : " · версия ") + Ml.Version : "");
         Subtitle.Text = Ml.GameLoaders.Count == 0 ? Loc.T("setup.subtitle.none")
-            : Loc.F("setup.subtitle", Loc.Count(Ml.GameLoaders.Count, "служебный файл", "служебных файла", "служебных файлов", "small file", "small files"));
+            : Loc.F("setup.subtitle", Loc.Count(Ml.GameLoaders.Count, "служебный файл", "служебных файла", "служебных файлов", "small service file", "small service files"));
         CheckTitle.Text = Loc.T("setup.check");
         RecheckButton.Content = Loc.T("setup.recheck");
         GameFolderButton.Content = Loc.T("setup.gamefolder");
@@ -104,6 +104,9 @@ public partial class SetupView : UserControl
             : found ? Loc.F("setup.found", _main.Settings.InstallDir(Ml))
             : Loc.T("setup.installed");
         InstalledText.TextWrapping = TextWrapping.Wrap;
+        // 0.1.27 (Copywriter + Legal 04.12): next to "updates in place" the line about the modlist's own folder reads as
+        // a contradiction, and an update changes nothing in the game folder: not shown then
+        Subtitle.Visibility = updating && Mo2Profile.IsNexusList(Ml) ? Visibility.Collapsed : Visibility.Visible;
         ReinstallButton.Content = updating ? Loc.T("setup.verify.small") : found ? Loc.T("setup.found.reinstall") : Loc.T("setup.reinstall");
         ReinstallButton.Visibility = (installed || found) && !_busy ? Visibility.Visible : Visibility.Collapsed;
         // installed (and not updating): PLAY is the main action here too; verify becomes a secondary button
