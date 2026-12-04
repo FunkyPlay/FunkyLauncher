@@ -68,7 +68,10 @@ internal sealed class WebGuard
         core.NavigationCompleted += (_, e) =>
         {
             if (e.IsSuccess) return;
-            AppLog.Write($"webview2 page failed: {e.WebErrorStatus} http {e.HttpStatusCode} {core.Source}");
+            // ConnectionAborted with no answer = the page turned into a file download: not a failure, logged as such
+            AppLog.Write(e.WebErrorStatus is CoreWebView2WebErrorStatus.ConnectionAborted && e.HttpStatusCode == 0
+                ? $"webview2 page turned into a download: {core.Source}"
+                : $"webview2 page failed: {e.WebErrorStatus} http {e.HttpStatusCode} {core.Source}");
             // the site answered (e.g. a 403 check page): its own page is shown, that is not ours to cover.
             // OperationCanceled = we opened another page; ConnectionAborted = the page turned into a file download.
             if (e.HttpStatusCode > 0 || e.WebErrorStatus is CoreWebView2WebErrorStatus.OperationCanceled

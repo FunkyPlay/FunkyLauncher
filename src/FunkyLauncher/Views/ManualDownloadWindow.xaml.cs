@@ -187,6 +187,8 @@ public partial class ManualDownloadWindow : Window
     private async Task PageFailedAsync(CoreWebView2 core, CoreWebView2NavigationCompletedEventArgs e)
     {
         if (_current == null || _refusalShown) return;
+        // the file page turned into the download itself — WebGuard has logged it, nothing to tell the player
+        if (e.WebErrorStatus is CoreWebView2WebErrorStatus.ConnectionAborted && e.HttpStatusCode == 0) return;
         var code = e.HttpStatusCode;
         var text = "";
         try
