@@ -1,0 +1,85 @@
+﻿<Window x:Class="FunkyLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Funky Launcher" Width="1280" Height="760" Icon="/Assets/launcher.ico"
+        MinWidth="1100" MinHeight="700"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResize"
+        Background="{DynamicResource Bg}" FontFamily="{StaticResource UiFont}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="292"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- style v5: two soft spots over the background — pink top right (20%), cyan bottom left (13%), no animation -->
+        <Rectangle Grid.ColumnSpan="2" IsHitTestVisible="False">
+            <Rectangle.Fill>
+                <RadialGradientBrush Center="0.95,0" GradientOrigin="0.95,0" RadiusX="0.55" RadiusY="0.7" GradientStops="{DynamicResource SpotA}"/>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Rectangle Grid.ColumnSpan="2" IsHitTestVisible="False">
+            <Rectangle.Fill>
+                <RadialGradientBrush Center="0.05,1" GradientOrigin="0.05,1" RadiusX="0.5" RadiusY="0.65" GradientStops="{DynamicResource SpotB}"/>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <!-- Sidebar: a card of its own (style v5: 14 from the window edges, width 264, radius 26) -->
+        <Border Grid.Column="0" Background="{DynamicResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="26" Margin="14" Padding="14,20">
+            <DockPanel LastChildFill="False">
+                <DockPanel DockPanel.Dock="Top" Margin="6,0,0,22">
+                    <Button x:Name="BrowserButton" DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Width="36" Height="36" Padding="0"
+                            Content="🌐" FontSize="16" VerticalAlignment="Center" Click="Browser_Click"/>
+                    <!-- the logo: the F icon, FUNKY and the LAUNCHER plate in the brand gradient (as before, not redrawn) -->
+                    <!-- Design 01.12 (Funky, variant 1): the F tile is the first letter — [F]UNKY + the LAUNCHER plate, no bigger than before -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,10,0"><Image Source="/Assets/icon.png" Width="24" Height="24" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/><TextBlock Text="UNKY" FontFamily="{StaticResource TitleFont}" FontWeight="Black" FontStyle="Italic" FontSize="16" Margin="2,0,7,0" VerticalAlignment="Center"/><Border Background="{StaticResource BrandGradient}" CornerRadius="6" Padding="6,1" VerticalAlignment="Center"><TextBlock Text="LAUNCHER" FontFamily="{StaticResource TitleFont}" FontWeight="Black" FontStyle="Italic" FontSize="13" Foreground="#12020E"/></Border></StackPanel>
+                </DockPanel>
+
+                <RadioButton x:Name="NavHome" Tag="&#xE80F;" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" IsChecked="True" Checked="Nav_Checked" Click="Nav_Click"/>
+                <RadioButton x:Name="NavLibrary" Tag="&#xF0E2;" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Click="Nav_Click"/>
+                <RadioButton x:Name="NavSoft" Tag="&#xE821;" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Click="Nav_Click"/>
+                <RadioButton x:Name="NavTools" Tag="&#xE90F;" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Click="Nav_Click"/>
+                <RadioButton x:Name="NavSettings" Tag="&#xE713;" DockPanel.Dock="Top" Style="{StaticResource NavButton}" GroupName="nav" Checked="Nav_Checked" Click="Nav_Click"/>
+
+                <!-- Funky 01.12 (23): the bottom of the side column in one style — one list with icons, then one thin line:
+                     the Nexus status · our site · RU/EN -->
+                <Grid x:Name="SideFooter" DockPanel.Dock="Bottom" Margin="6,0,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="NexusCard" Background="Transparent" Cursor="Hand" VerticalAlignment="Center" MouseLeftButtonUp="Nexus_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="NexusStatus" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="NexusAction" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+                    <Button x:Name="SiteSideButton" Grid.Column="1" Style="{StaticResource SecondaryButton}" Height="30" Padding="8,0,10,0" FontSize="12" Margin="6,0,6,0" Click="SiteSide_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="/Assets/icon.png" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="SiteSideText" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Border x:Name="LangSwitch" Grid.Column="2" Style="{StaticResource SegmentHost}" Width="78" Padding="3">
+                        <UniformGrid Columns="2">
+                            <RadioButton x:Name="LangRu" Content="RU" Style="{StaticResource LangButton}" GroupName="lang" Height="26" FontSize="11.5" Checked="Lang_Checked"/>
+                            <RadioButton x:Name="LangEn" Content="EN" Style="{StaticResource LangButton}" GroupName="lang" Height="26" FontSize="11.5" Checked="Lang_Checked"/>
+                        </UniformGrid>
+                    </Border>
+                </Grid>
+                <Border DockPanel.Dock="Bottom" Height="1" Background="{StaticResource Line}" Margin="0,10,0,12"/>
+                <!-- Funky 01.12: the players' chat (Telegram group by language) next to support; not in the Nexus version -->
+                <Button x:Name="PlayersChatButton" Tag="&#xE902;" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="PlayersChat_Click"/>
+                <Button x:Name="SupportSideButton" Tag="&#xE8BD;" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Click="SupportSide_Click"/>
+                <Button x:Name="AuthorsSideButton" Tag="&#xE716;" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="AuthorsSide_Click"/>
+                <Button x:Name="AboutSideButton" Tag="&#xE946;" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Click="AboutSide_Click"/>
+                <Button x:Name="VoteSideButton" Tag="&#xE8E1;" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="VoteSide_Click"/>
+                <Button x:Name="WishSideButton" Tag="&#xE8EC;" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="WishSide_Click"/>
+                <Border DockPanel.Dock="Bottom" Height="1" Background="{StaticResource Line}" Margin="0,0,0,10"/>
+            </DockPanel>
+        </Border>
+
+        <!-- Pages -->
+        <ContentControl x:Name="Page" Grid.Column="1"/>
+    </Grid>
+</Window>
