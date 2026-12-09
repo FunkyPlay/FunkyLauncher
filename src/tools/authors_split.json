@@ -1,0 +1,42 @@
+{
+ "_about": "Hand-made (Legal 01.12: split by hand, never guess). A string listed here becomes several authors; a string with \"keep\" stays one entry as written on the mod's page (a team, 'and friends', descriptions). Strings not listed stay as they are. Matching ignores case.",
+ "split": {
+  "EKT and LadyBella": ["EKT", "LadyBella"],
+  "John and Veegee": ["John", "Veegee"],
+  "Nola x Veegee": ["Nola", "Veegee"],
+  "Nola x Veegee x Aquelyras": ["Nola", "Veegee", "Aquelyras"],
+  "NolaDreamer and Aquelyras": ["NolaDreamer", "Aquelyras"],
+  "NolaDreamer and Meluminary": ["NolaDreamer", "Meluminary"],
+  "NoraLee and Samuel4El": ["NoraLee", "Samuel4El"],
+  "Pacings and djkovrik": ["Pacings", "djkovrik"],
+  "Yorpie and ApoKrytia": ["Yorpie", "ApoKrytia"],
+  "island_dancer and psiberx": ["island_dancer", "psiberx"],
+  "keanuWheeze and anygoodname": ["keanuWheeze", "anygoodname"],
+  "nullsilv and NeHooYeY and robber804": ["nullsilv", "NeHooYeY", "robber804"],
+  "psiberx and DJ_Kovrik": ["psiberx", "DJ_Kovrik"],
+  "r457 and gh057": ["r457", "gh057"],
+  "Bobbyclue and Meridiano": ["Bobbyclue", "Meridiano"],
+  "Crozzbow and TheMoreYouJoe": ["Crozzbow", "TheMoreYouJoe"],
+  "Vince134 and Nizon": ["Vince134", "Nizon"],
+  "Aarwyn and ANiceOakTree": ["Aarwyn", "ANiceOakTree"],
+  "Dak and Peg": ["Dak", "Peg"],
+  "DegenerateDak and Pig": ["DegenerateDak", "Pig"],
+  "Tenhats and Shreddah4": ["Tenhats", "Shreddah4"],
+  "reg2k and Neanka": ["reg2k", "Neanka"],
+  "tumbajamba and tenhats": ["tumbajamba", "Tenhats"],
+  "underthesky and PK0": ["underthesky", "PK0"]
+ },
+ "keep": [
+  "CDPR and Me",
+  "Nox and MrBilL61 - with TPMG",
+  "DownfallNemesis and the great community",
+  "Matilija with a special thanks for inspiration from LJTiger69 and Derekm17x and JMPZ11 and EdgiestSwing23 without which this wouldnt be possible",
+  "Brandoman neeher and cdante",
+  "Crash and many others",
+  "Dear Modding FO4 and DoubleYouC",
+  "HULKHOD3N x PR BF2 DevTeam",
+  "Nova and Friends",
+  "Thuggysmurf Recluse and Formado721",
+  "haplessAccreditation ghostfc3s and Tenhats"
+ ]
+}
