@@ -1,0 +1,22 @@
+#!/bin/sh
+# Before a push to data2 or main: check changed addons/*.json against Nexus.
+# Errors stop the push, notes only warn. Turn on once per clone:
+#   git config core.hooksPath tools/hooks
+remote="$1"
+root=$(git rev-parse --show-toplevel)
+status=0
+while read local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/data2|refs/heads/main) ;;
+    *) continue ;;
+  esac
+  [ "$local_sha" = "0000000000000000000000000000000000000000" ] && continue
+  base="$remote/${remote_ref#refs/heads/}"
+  git rev-parse -q --verify "$base" >/dev/null || base="$remote_sha"
+  echo "Сверка данных с Nexus перед push в ${remote_ref#refs/heads/} (изменения от $base)..."
+  python -I "$root/tools/check-nexus-data.py" --changed "$base..$local_sha" </dev/null || status=$?
+done
+if [ "$status" != 0 ]; then
+  echo "Push остановлен сверкой данных (код $status)."
+fi
+exit $status
