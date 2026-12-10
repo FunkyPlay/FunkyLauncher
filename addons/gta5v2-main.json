@@ -90,7 +90,7 @@
      "args.txt"
     ],
     "note": {
-     "ru": "Скачайте Script Hook V с сайта автора и скопируйте в папку игры всё содержимое папки bin (по инструкции автора, вместе с args.txt: он отключает BattlEye в сюжете).",
+     "ru": "Скачай Script Hook V с сайта автора и скопируй в папку игры всё содержимое папки bin (по инструкции автора, вместе с args.txt: он отключает BattlEye в сюжете).",
      "en": "Download Script Hook V from the author's site and copy everything from its bin folder into the game folder (author's guide; args.txt turns BattlEye off for story mode)."
     }
    },
@@ -930,8 +930,8 @@
      }
     ],
     "about": {
-     "ru": "Машины остаются там, где вы их оставили",
-     "en": "Your cars stay where you parked them"
+     "ru": "Машину, в которой сидишь, можно сохранить в гараж сохранённых машин",
+     "en": "Save the car you are in to a garage of saved cars"
     }
    },
    "order": 17,
@@ -977,7 +977,7 @@
      "{downloads}/*Dispatch V FEAR Edition*.rar"
     ],
     "note": {
-     "ru": "Скачайте Dispatch V FEAR Edition 2.0 по ссылке со страницы автора (Nexus → зеркало gta5-mods) и укажите файл лаунчеру.",
+     "ru": "Скачай Dispatch V FEAR Edition 2.0 по ссылке со страницы автора (Nexus → зеркало gta5-mods) и укажи файл лаунчеру.",
      "en": "Download Dispatch V FEAR Edition 2.0 from the author's page (Nexus -> gta5-mods mirror) and point the launcher to the file."
     }
    },
@@ -1989,7 +1989,7 @@
      }
     ],
     "about": {
-     "ru": "Зовите прохожих к себе в банду",
+     "ru": "Зови прохожих к себе в банду",
      "en": ""
     },
     "nameSaysItEn": true
@@ -2440,7 +2440,7 @@
      "ViMinimap.asi"
     ],
     "note": {
-     "ru": "Необязательно, ставится вручную через OIV Package Installer: интерфейс и мини-карта в стиле GTA VI. Меняет файлы игры (update.rpf), с нашей сборкой не проверен; перед установкой сохраните резервную копию папки игры. Мод стороннего автора (geckomacabre), не от FunkyPlay, не одобрен Rockstar/Take-Two; материалы в нём принадлежат Rockstar, используйте на свой риск.",
+     "ru": "Необязательно, ставится вручную через OIV Package Installer: интерфейс и мини-карта в стиле GTA VI. Меняет файлы игры (update.rpf), с нашей сборкой не проверен; перед установкой сохрани резервную копию папки игры. Мод стороннего автора (geckomacabre), не от FunkyPlay, не одобрен Rockstar/Take-Two; материалы в нём принадлежат Rockstar, используй на свой риск.",
      "en": "Optional, manual install with the OIV Package Installer: a GTA VI-style HUD and minimap. Edits game files (update.rpf), not tested with our modlist; back up the game first. A third-party mod by geckomacabre, not made by FunkyPlay, not endorsed by Rockstar/Take-Two; its materials belong to Rockstar, use at your own risk."
     }
    },

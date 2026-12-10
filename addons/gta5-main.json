@@ -90,7 +90,7 @@
      "args.txt"
     ],
     "note": {
-     "ru": "Скачайте Script Hook V с сайта автора и скопируйте в папку игры всё содержимое папки bin (по инструкции автора, вместе с args.txt: он отключает BattlEye в сюжете).",
+     "ru": "Скачай Script Hook V с сайта автора и скопируй в папку игры всё содержимое папки bin (по инструкции автора, вместе с args.txt: он отключает BattlEye в сюжете).",
      "en": "Download Script Hook V from the author's site and copy everything from its bin folder into the game folder (author's guide; args.txt turns BattlEye off for story mode)."
     }
    },
@@ -775,7 +775,7 @@
      "{downloads}/*Dispatch V FEAR Edition*.rar"
     ],
     "note": {
-     "ru": "Скачайте Dispatch V FEAR Edition 2.0 по ссылке со страницы автора (Nexus → зеркало gta5-mods) и укажите файл лаунчеру.",
+     "ru": "Скачай Dispatch V FEAR Edition 2.0 по ссылке со страницы автора (Nexus → зеркало gta5-mods) и укажи файл лаунчеру.",
      "en": "Download Dispatch V FEAR Edition 2.0 from the author's page (Nexus -> gta5-mods mirror) and point the launcher to the file."
     }
    },
