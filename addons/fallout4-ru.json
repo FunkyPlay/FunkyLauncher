@@ -1181,24 +1181,28 @@
    },
    "nexus": {
     "game": "fallout4",
-    "modId": 61110,
-    "fileId": 303848,
-    "filePage": "https://www.nexusmods.com/fallout4/mods/61110?tab=files&file_id=303848"
+    "modId": 59840,
+    "fileId": 315259,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/59840?tab=files&file_id=315259"
    },
    "version": "2.7",
    "archive": {
-    "nexusFileName": "Heather Casdin - A Unique Companion - RU-61110-2-7-1708168901.zip",
-    "localFileName": "Heather Casdin - A Unique Companion - RU-61110-2-7-1708168901.zip",
-    "size": 477869,
-    "sha256": "68d03451c0e9863f1c366c5746c2201d580e3eea033ca79dd09d28f1acaacc47"
+    "nexusFileName": "llamaCompanionHeather (RUS)-59840-2-7-1715216616.7z",
+    "localFileName": "llamaCompanionHeather (RUS)-59840-2-7-1715216616.7z",
+    "size": 7404779,
+    "sha256": "c783273aa664e405b2c7e6cbd53f96e226dd6d78ca3d543b0c948dcca9d3943f"
    },
    "plugins": [
     "llamaCompanionHeatherv2.esp"
    ],
    "install": {
-    "type": "copyAll",
-    "from": "",
-    "fomod": false
+    "type": "files",
+    "map": [
+     [
+      "01 - Mod Translation/v2.7-FullPrompts/llamaCompanionHeatherv2.esp",
+      "llamaCompanionHeatherv2.esp"
+     ]
+    ]
    }
   },
   {
