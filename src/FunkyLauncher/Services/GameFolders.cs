@@ -21,14 +21,14 @@ public static partial class GameFolders
         return new();
     }
 
-    public static string? Picked(Modlist ml) => Load().TryGetValue(ml.Id, out var d) && Directory.Exists(d) ? d : null;
+    public static string? Picked(Modlist ml) => Load().TryGetValue(ml.TileId, out var d) && Directory.Exists(d) ? d : null;
 
     /// <summary>Remembers the game folder the player picked. False if the game exe is not in it.</summary>
     public static bool Pick(Modlist ml, string dir)
     {
         if (string.IsNullOrEmpty(ml.GameExe) || !File.Exists(Path.Combine(dir, ml.GameExePath))) return false;
         var all = Load();
-        all[ml.Id] = Path.GetFullPath(dir).TrimEnd('\\');
+        all[ml.TileId] = Path.GetFullPath(dir).TrimEnd('\\'); // a tile's variants play the same game copy (Neon 2.5 / 2.51)
         Directory.CreateDirectory(AppConfig.DataDir);
         File.WriteAllText(FilePath, JsonSerializer.Serialize(all, new JsonSerializerOptions { WriteIndented = true }));
         return true;

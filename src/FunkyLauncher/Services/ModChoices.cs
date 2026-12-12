@@ -28,10 +28,22 @@ public static class ModChoices
         @"F4SE Scripts|Address Library|Mod Configuration Menu$|Starfield Script Extender|Plugins\.txt Enabler|Starfield Engine Fixes)",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
-    private static readonly Regex NexusTail = new(@"\s+\d{2,6}\s+v?[\w.\-]+\s+20\d\d$", RegexOptions.CultureInvariant);
+    // 11.12 (Funky): one rule for every place a mod name is shown — a Nexus file name's tail " <mod id, 3–7 digits> <version> <year 20xx>"
+    // at the very end; all three parts must be there (else the name stays as it is: "Cyberpunk 2077", "Fallout 4", "… RU 16336 0.4.7").
+    // The version starts with a digit ("2", "2.0.1", "1.3.1aio", "0.4.7-hotfix", "3.0.0-Beta-3"). Only the shown text: the data keep the full name.
+    // Advisor 13.12: the same tail with the day the mod was added instead of the year ("Dance Off 10615 1.1.0 (11.12)",
+    // "Adaptive Sliders 5075 (10.12)"): about 70 names in Neon showed it
+    private static readonly Regex NexusTail = new(@"(\s+[0-9]{3,7}\s+[vV]?[0-9][0-9A-Za-z.\-_]*\s+20[0-9]{2}|\s+[0-9]{3,7}(\s+[vV]?[0-9][0-9A-Za-z.\-_]*)?\s+\([0-9]{1,2}\.[0-9]{1,2}\))$", RegexOptions.CultureInvariant);
 
-    /// <summary>"Alex Romanced 30777 2.0.1 2026" → "Alex Romanced" (also for the "How to play" window, 08.12).</summary>
-    public static string CleanName(string name) => NexusTail.Replace(name, "").Trim();
+    /// <summary>"Alex Romanced 30777 2.0.1 2026" → "Alex Romanced" (Mods tab, Mods window, "How to play", Mod authors, add-on packs).
+    /// A file name with underscores and no spaces ("ND_Accessories_store", Advisor 13.12) reads with spaces.</summary>
+    public static string CleanName(string name)
+    {
+        var c = NexusTail.Replace(name, "").Trim();
+        if (c.Length == 0) c = name;
+        if (c.Contains('_') && !c.Contains(' ')) c = string.Join(' ', c.Split('_', StringSplitOptions.RemoveEmptyEntries));
+        return c;
+    }
 
     public static bool IsCore(ModOrder order, string folder) =>
         (order.Core.Count > 0 ? order.Core.Contains(folder, StringComparer.OrdinalIgnoreCase) : KnownCore.IsMatch(folder))
@@ -48,6 +60,7 @@ public static class ModChoices
         var off = new HashSet<string>(order.ModlistOff, StringComparer.OrdinalIgnoreCase);
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var about = Addons.About(m.Id, out var nexusIds, out _, out var authors);
+        var titles = Addons.Titles(m.Id);
         foreach (var x in main.Mods)
         {
             if (x.ModFolder.Length == 0 || !seen.Add(x.ModFolder)) continue;
@@ -56,7 +69,7 @@ public static class ModChoices
             var core = IsCore(order, x.ModFolder);
             var on = core ? true : choices.TryGetValue(x.ModFolder, out var c) ? c : def;
             // "Alex Romanced 30777 2.0.1 2026" → "Alex Romanced": the Nexus id, version and year are noise for the player
-            var name = NexusTail.Replace(Addons.ShownName(m.Id, x), "").Trim();
+            var name = titles.TryGetValue(x.ModFolder, out var title) ? title : CleanName(Addons.ShownName(m.Id, x));
             list.Add(new Item(x.ModFolder, name.Length > 0 ? name : x.ModFolder, def, on, core, x.Plugins.Count > 0)
             {
                 About = about.TryGetValue(x.ModFolder, out var a) ? a : "",

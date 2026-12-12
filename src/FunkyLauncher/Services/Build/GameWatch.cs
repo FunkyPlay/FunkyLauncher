@@ -47,8 +47,8 @@ public static class GameWatch
                 try { if (BackupService.Supported(ml)) await BackupService.CreateAsync(BuildTools.Settings, ml, BackupKind.Manual, CancellationToken.None); }
                 catch (Exception ex) { BuildTools.Log("game watch backup: " + ex.Message); }
             BuildTools.Notify(Ui.T("Версия игры изменилась", "The game version changed"),
-                Ui.T($"{m.Title} рассчитана на версию {ml.GameVersion}, сейчас стоит {have}. Подскажем, что сделать: Инструменты → «Сборка» → «Версия игры».",
-                     $"{m.Title} is made for version {ml.GameVersion}, now {have} is installed. Here's what to do: Tools → \"Modlist\" → \"Game version\"."));
+                Ui.T($"{m.Name} рассчитана на версию {ml.GameVersion}, сейчас стоит {have}. Подскажем, что сделать: Инструменты → «Сборка» → «Версия игры».",
+                     $"{m.Name} is made for version {ml.GameVersion}, now {have} is installed. Here's what to do: Tools → \"Modlist\" → \"Game version\"."));
             BuildTools.Log($"game version {m.Id}: {have} (needs {ml.GameVersion})");
         }
         return list;
@@ -74,8 +74,8 @@ public static class GameWatch
         root.Children.Add(new Border { Height = 12 });
         root.Children.Add(Ui.Title(Ui.T("Как не получить обновление игры случайно", "How not to get a game update by accident")));
         root.Children.Add(Ui.Text(Ui.T(
-            "Сборка рассчитана на конкретную версию игры. Новая версия может сломать моды, пока их авторы не обновят их. Чтобы обновление не пришло само, в настройках клиента игры, откуда ты её запускаешь: открой свойства игры → «Обновления» → выбери «обновлять только при запуске» или «не обновлять автоматически» (название пункта зависит от клиента). Лаунчер сам ничего в клиенте не меняет и обновления не блокирует.\n\nЕсли игра уже обновилась: не загружай сохранения из сборки, дождись новой версии сборки в Библиотеке - или верни прежнюю версию игры средствами самого клиента, если он это позволяет. Бэкап сохранений уже сделан.",
-            "The modlist is made for a specific game version. A new version may break mods until their authors update them. To keep the update from coming by itself, in the settings of the game client you start it from: open the game's properties → \"Updates\" → pick \"only update when I launch\" or \"don't update automatically\" (the item's name depends on the client). The launcher changes nothing in the client and blocks no updates.\n\nIf the game has already updated: don't load your modlist saves, wait for the new modlist version in Library - or return the previous game version with the client's own tools if it allows that. Your saves are already backed up."), 13));
+            "Сборка рассчитана на конкретную версию игры. Новая версия может сломать моды, пока их авторы не обновят их. Чтобы обновление не пришло само, в настройках клиента игры, откуда ты её запускаешь: открой свойства игры → «Обновления» → выбери «обновлять только при запуске» или «не обновлять автоматически» (название пункта зависит от клиента). Лаунчер сам ничего в клиенте не меняет и обновления не блокирует.\n\nЕсли игра уже обновилась: не загружай сохранения из сборки, дождись новой версии сборки в Библиотеке, или верни прежнюю версию игры средствами самого клиента, если он это позволяет. Бэкап сохранений уже сделан.",
+            "The modlist is made for a specific game version. A new version may break mods until their authors update them. To keep the update from coming by itself, in the settings of the game client you start it from: open the game's properties → \"Updates\" → pick \"only update when I launch\" or \"don't update automatically\" (the item's name depends on the client). The launcher changes nothing in the client and blocks no updates.\n\nIf the game has already updated: don't load your modlist saves, wait for the new modlist version in Library, or return the previous game version with the client's own tools if it allows that. Your saves are already backed up."), 13));
         root.Children.Add(Ui.Text(Ui.T("Funky Launcher: неофициальная программа; сборка рассчитана на конкретную версию игры, и работа с другими версиями не обещается.",
             "Funky Launcher is unofficial software; a modlist is made for a specific game version, and other versions are not promised to work."), 12, top: 8));
 
@@ -89,7 +89,7 @@ public static class GameWatch
                 var ok = r.Have != null && LaunchWatcher.SameGameVersion(r.Have, r.Need);
                 now.Children.Add(Ui.Text($"{(ok ? "✓" : r.Have == null ? "?" : "⚠")} {r.Modlist.Title}: " +
                     (r.Have == null ? Ui.T("игра не найдена", "game not found") : Ui.T($"стоит {r.Have}, сборка рассчитана на {r.Need}", $"installed {r.Have}, the modlist is made for {r.Need}")),
-                    13, ok ? Ui.Cyan : Ui.Pink, top: 2));
+                    13, ok ? Ui.Cyan : Ui.Warn, top: 2));
             }
         }
         catch (Exception ex) { now.Children.Clear(); now.Children.Add(Ui.Text(ex.Message)); }

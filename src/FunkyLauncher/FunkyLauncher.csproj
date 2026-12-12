@@ -10,7 +10,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>FunkyLauncher</AssemblyName>
     <RootNamespace>FunkyLauncher</RootNamespace>
-    <Version>0.1.29</Version>
+    <Version>0.1.30</Version>
     <ApplicationIcon>Assets\launcher.ico</ApplicationIcon>
     <Product>Funky Launcher</Product>
     <Company>FunkyPlay</Company>
@@ -28,6 +28,8 @@
 
   <ItemGroup>
     <Resource Include="Assets\banner.jpg" />
+    <Resource Include="Assets\tile-cyberpunk.jpg" />
+    <Resource Include="Assets\header-cyberpunk.jpg" />
     <Resource Include="Assets\banner-starfield.jpg" />
     <Resource Include="Assets\banner-fallout4.jpg" />
     <Resource Include="Assets\banner-gta.jpg" />

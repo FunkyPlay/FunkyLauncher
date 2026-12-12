@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -21,7 +21,7 @@ public static class Pinned
         BackupService.Keep = IsPinned; // rotation of automatic backups skips the pinned ones
         BackupService.Created += (_, _, _) => Changed();
         BuildTools.Add("backups", "📌", () => Ui.T("Бэкапы", "Backups"),
-            () => Ui.T("Закрепи нужный бэкап с заметкой - он не удалится сам. Верни одно сохранение, не трогая остальные.", "Pin a backup with a note: it is never removed by itself. Put back one save and leave the rest."),
+            () => Ui.T("Закрепи нужный бэкап с заметкой: он не удалится сам. Верни одно сохранение, не трогая остальные.", "Pin a backup with a note: it is never removed by itself. Put back one save and leave the rest."),
             () => { var r = new StackPanel(); _root = r; Fill(r); return r; }, "saves");
     }
 
@@ -88,12 +88,12 @@ public static class Pinned
         root.Children.Clear();
         var m = BuildTools.Selected;
         if (m == null || Catalog.Find(m.Id) is not { } ml) { root.Children.Add(Ui.Text(Ui.T("Выбери установленную сборку в Библиотеке.", "Pick an installed modlist in Library."))); return; }
-        root.Children.Add(Ui.Title(Ui.T("Бэкапы: ", "Backups: ") + m.Title));
+        root.Children.Add(Ui.Title(Ui.T("Бэкапы: ", "Backups: ") + m.Name));
         root.Children.Add(Ui.Text(Ui.T("📌 Закреплённый бэкап никогда не удаляется сам (например, «перед финалом»). «Вернуть одно»: вернуть одно сохранение, остальные не трогаются; текущие сохранения сначала копируются в бэкап.",
             "📌 A pinned backup is never removed automatically (e.g. \"before the finale\"). \"Put back one\" restores a single save and leaves the rest; your current saves are backed up first."), bottom: 8));
         List<BackupInfo> list;
         try { list = BackupService.List(BuildTools.Settings, ml); } catch { list = new(); }
-        if (list.Count == 0) { root.Children.Add(Ui.Text(Ui.T("Бэкапов пока нет: они появятся после первого запуска через ИГРАТЬ.", "No backups yet: they appear after the first PLAY."))); return; }
+        if (list.Count == 0) { root.Children.Add(Ui.Text(Ui.T("Бэкапов пока нет: они появятся после первого запуска через «Играть».", "No backups yet: they appear after the first \"Play\"."))); return; }
         var shown = list.OrderByDescending(b => IsPinned(m.Id, b.Dir)).ThenByDescending(b => b.Date).Take(30).ToList();
         foreach (var b in shown) root.Children.Add(Row(root, m, b));
         if (list.Count > shown.Count)

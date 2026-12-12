@@ -26,7 +26,7 @@ public static class Gallery
     {
         if (AppConfig.NexusEdition) return;
         BuildTools.Add("gallery", "▣", () => Ui.T("Галерея", "Gallery"),
-            () => Ui.T("Скриншоты этой игры по датам - из Funky Скрин, Windows, Xbox Game Bar и NVIDIA.", "This game's screenshots by date - from Funky Screen, Windows, Xbox Game Bar and NVIDIA."),
+            () => Ui.T("Скриншоты этой игры по датам, из Funky Скрин, Windows, Xbox Game Bar и NVIDIA.", "This game's screenshots by date, from Funky Screen, Windows, Xbox Game Bar and NVIDIA."),
             () => { var r = new StackPanel(); Fill(r, true, 0, ""); return r; }, "gallery");
     }
 
@@ -75,7 +75,7 @@ public static class Gallery
         return a.Length > 2 && b.Length > 2 && (a.Contains(b) || b.Contains(a));
     }
 
-    private static BitmapSource? Thumb(string file)
+    internal static BitmapSource? Thumb(string file)
     {
         try
         {
@@ -138,7 +138,7 @@ public static class Gallery
                 && (query.Length == 0 || Path.GetFileName(s.File).Contains(query, StringComparison.OrdinalIgnoreCase) || s.Date.ToString("dd.MM.yyyy").Contains(query))).ToList();
             root.Children.Add(Ui.Text(Ui.T($"Найдено: {shown.Count}", $"Found: {shown.Count}") + (shown.Count > 60 ? Ui.T(" · показаны последние 60", " · showing the newest 60") : ""), 12.5, top: 6, bottom: 4));
             if (shown.Count == 0 && onlyGame)
-                root.Children.Add(Ui.Text(Ui.T("Скриншотов этой игры пока нет - во «Всех скриншотах» есть остальные. Снимки Funky Скрин подписаны как «Funky», они тоже там.", "No screenshots of this game yet - the rest are in \"All screenshots\". Funky Screen pictures are named \"Funky\" and are there too."), 12.5));
+                root.Children.Add(Ui.Text(Ui.T("Скриншотов этой игры пока нет: во «Всех скриншотах» есть остальные. Снимки Funky Скрин подписаны как «Funky», они тоже там.", "No screenshots of this game yet: the rest are in \"All screenshots\". Funky Screen pictures are named \"Funky\" and are there too."), 12.5));
             System.Windows.Controls.Primitives.UniformGrid? grid = null;
             DateTime? lastDay = null;
             foreach (var s in shown.Take(60))
@@ -162,8 +162,8 @@ public static class Gallery
         var shotGrid = new Grid();
         shotGrid.Children.Add(img);
         shotGrid.Children.Add(new Border { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(10), CornerRadius = new CornerRadius(8), Padding = new Thickness(7, 2, 7, 2),
-            Background = new SolidColorBrush(Color.FromArgb(0x99, 0x0A, 0x0A, 0x10)), Child = new TextBlock { Text = s.Date.ToString("HH:mm"), FontSize = 11.5, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White } });
-        var pic = new Border { Height = 150, CornerRadius = new CornerRadius(16), ClipToBounds = true, Background = new SolidColorBrush(Color.FromRgb(0x16, 0x16, 0x1B)), Child = shotGrid, Cursor = Cursors.Hand, ToolTip = s.File };
+            Background = Views.ThemeColors.Res("GalleryTimeBg"), Child = new TextBlock { Text = s.Date.ToString("HH:mm"), FontSize = 11.5, FontWeight = FontWeights.SemiBold, Foreground = Views.ThemeColors.Res("GalleryTimeText") } });
+        var pic = new Border { Height = 150, CornerRadius = new CornerRadius(16), ClipToBounds = true, Background = Views.ThemeColors.Res("GalleryShotBg"), Child = shotGrid, Cursor = Cursors.Hand, ToolTip = s.File };
         pic.MouseLeftButtonUp += (_, _) => { try { Process.Start(new ProcessStartInfo(s.File) { UseShellExecute = true }); } catch { } };
         Task.Run(() => Thumb(s.File)).ContinueWith(t => { if (t.Result != null) img.Source = t.Result; }, TaskScheduler.FromCurrentSynchronizationContext());
         var box = new StackPanel { Margin = new Thickness(0, 0, 14, 14) };

@@ -14,11 +14,17 @@ Usage:
   python -I tools/check-nexus-data.py --changed origin/main
   python -I tools/check-nexus-data.py addons/gta5v2-main.json [more files or folders] [--out report.txt]
 
+  python -I tools/check-nexus-data.py --offline [files]    only the check without Nexus (below), seconds
+
+Without Nexus, before anything else (12.12, Neon 2.51 beta: 15 mods went to the manual window for Premium):
+  ОШИБКА  - the archive name says "<name>-<modId>-<fileId>.zip" and that fileId is not nexus.fileId: the entry
+            points at another (usually older) file of the mod than the archive whose size and sha256 it carries.
+
 Exit code: 0 = no errors (notes are only printed), 1 = errors, stop publishing,
            2 = Nexus did not answer for some mods, run again.
 Read only: it never changes the data files.
 """
-import json, os, subprocess, sys, time, urllib.error, urllib.request
+import json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
 API = 'https://api.nexusmods.com/v2/graphql'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -99,8 +105,24 @@ def load(p):
     return json.load(open(p, encoding='utf-8-sig')), os.path.basename(p)
 
 
-def check_one(n, a):
+NAME_IDS = re.compile(r'-(\d+)-(\d{5,})\.(?:zip|7z|rar)$', re.I)
+
+
+def check_name(n, a):
+    """Offline: the Nexus file number in the archive name must be the entry's fileId."""
+    m = NAME_IDS.search(a.get('localFileName') or '')
+    if m and int(m.group(1)) == int(n['modId']) and int(m.group(2)) != int(n['fileId']):
+        return f'архив {a["localFileName"]} от файла {m.group(2)}, а в данных fileId {n["fileId"]}: исправь fileId и filePage'
+    return None
+
+
+def check_one(n, a, offline=False):
     """Returns (kind, text): kind is 'ok', 'note', 'error' or 'unchecked'."""
+    bad = check_name(n, a)
+    if bad:
+        return 'error', bad
+    if offline:
+        return 'ok', ''
     domain = n.get('game') or n.get('gameDomain') or n.get('domain')
     try:
         f = mod_files(domain, int(n['modId'])).get(int(n['fileId']))
@@ -130,6 +152,8 @@ def main(argv):
     out = None
     if '--out' in argv:
         i = argv.index('--out'); out = argv[i + 1]; argv = argv[:i] + argv[i + 2:]
+    offline = '--offline' in argv
+    argv = [x for x in argv if x != '--offline']
     paths = []
     if '--changed' in argv:
         i = argv.index('--changed')
@@ -156,7 +180,7 @@ def main(argv):
             return 1
     lines, count = [], {'ok': 0, 'note': 0, 'error': 0, 'unchecked': 0}
     for i, (where, name, n, a) in enumerate(found, 1):
-        kind, text = check_one(n, a)
+        kind, text = check_one(n, a, offline)
         count[kind] += 1
         label = {'error': 'ОШИБКА ', 'note': 'заметка', 'unchecked': 'НЕ ПРОВЕРЕН'}.get(kind)
         if label:

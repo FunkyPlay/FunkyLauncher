@@ -3,7 +3,7 @@
  "modlistId": "fallout4",
  "addonId": "fallout4-voice",
  "listVersion": "0.1.0",
- "forMainVersion": "0.1.5",
+ "forMainVersion": "0.1.6",
  "forGameVersion": "1.11.240",
  "draft": true,
  "generated": "2026-11-17",
@@ -22,6 +22,8 @@
     "filePage": "https://www.nexusmods.com/fallout4/mods/85110?tab=files&file_id=390118"
    },
    "version": "2.4",
+   "author": "87taiti",
+   "support": "https://www.nexusmods.com/fallout4/mods/85110",
    "archive": {
     "nexusFileName": "RusVoiceVanilla-85110-2-4-1773890579.7z",
     "localFileName": "RusVoiceVanilla-85110-2-4-1773890579.7z",

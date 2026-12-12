@@ -35,7 +35,7 @@ public sealed class ToolHelpWindow : Window
         WindowStartupLocation = WindowStartupLocation.CenterOwner; ShowInTaskbar = false;
         Background = (Brush)Application.Current.FindResource("Bg");
         FontFamily = (FontFamily)Application.Current.FindResource("UiFont");
-        Foreground = Brushes.White;
+        Foreground = ThemeColors.Res("CodeWindowText");
         var root = new StackPanel { Margin = new Thickness(26, 22, 26, 22) };
         root.Children.Add(new TextBlock { Text = Loc.F("tool.help.title", tool.Name), FontSize = 20, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap });
         var game = m.Game;
@@ -45,12 +45,12 @@ public sealed class ToolHelpWindow : Window
             var n = new Border
             {
                 Width = 26, Height = 26, CornerRadius = new CornerRadius(13), Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Top,
-                Background = new SolidColorBrush(Color.FromArgb(0x29, 0x7A, 0xE8, 0xFF)),
+                Background = ThemeColors.Res("ToolHelpStepBg"),
                 Child = new TextBlock { Text = i.ToString(), FontWeight = FontWeights.Bold, Foreground = (Brush)Application.Current.FindResource("Cyan"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
             };
             DockPanel.SetDock(n, Dock.Left);
             line.Children.Add(n);
-            line.Children.Add(new TextBlock { Text = Loc.F("tool.help.step" + i, tool.Name, game), FontSize = 14, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Foreground = new SolidColorBrush(Color.FromRgb(0xD9, 0xDA, 0xE6)) });
+            line.Children.Add(new TextBlock { Text = Loc.F("tool.help.step" + i, tool.Name, game), FontSize = 14, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Foreground = ThemeColors.Res("ToolHelpStepText") });
             root.Children.Add(line);
         }
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 20, 0, 0) };

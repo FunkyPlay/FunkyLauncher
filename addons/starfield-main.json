@@ -2,9 +2,9 @@
  "schema": 1,
  "modlistId": "starfield",
  "addonId": "starfield-main",
- "listVersion": "0.1.3",
+ "listVersion": "0.1.4",
  "forMainVersion": "0.1.0",
- "generated": "2026-11-17",
+ "generated": "2026-12-12",
  "mods": [
   {
    "id": "NeonExpansion",
@@ -101,8 +101,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Dream Home - Overhaul - Dream Home - Furnished (Interior Cell Edits only)",
-    "en": "Dream Home - Overhaul - Dream Home - Furnished (Interior Cell Edits only)"
+    "ru": "Dream Home - Overhaul (Furnished)",
+    "en": "Dream Home - Overhaul (Furnished)"
    }
   },
   {
@@ -174,8 +174,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "POI Variations - No More Duplicates - poi_variations_shuffle",
-    "en": "POI Variations - No More Duplicates - poi_variations_shuffle"
+    "ru": "POI Variations - No More Duplicates",
+    "en": "POI Variations - No More Duplicates"
    }
   },
   {
@@ -273,8 +273,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "New Atlantis - Viewport Hotel - New Atlantis Hotel Viewport",
-    "en": "New Atlantis - Viewport Hotel - New Atlantis Hotel Viewport"
+    "ru": "New Atlantis - Viewport Hotel",
+    "en": "New Atlantis - Viewport Hotel"
    }
   },
   {
@@ -306,8 +306,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Patch - SPE x Viewport Hotel - Patch SBExVH",
-    "en": "Patch - SPE x Viewport Hotel - Patch SBExVH"
+    "ru": "Patch - SPE x Viewport Hotel",
+    "en": "Patch - SPE x Viewport Hotel"
    }
   },
   {
@@ -372,8 +372,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "The Den Astrodynamics - vcDenAstrodynamics.esm - No Loot - Default",
-    "en": "The Den Astrodynamics - vcDenAstrodynamics.esm - No Loot - Default"
+    "ru": "The Den Astrodynamics",
+    "en": "The Den Astrodynamics"
    }
   },
   {
@@ -383,16 +383,16 @@
    "nexus": {
     "game": "starfield",
     "modId": 7469,
-    "fileId": 74101,
-    "filePage": "https://www.nexusmods.com/starfield/mods/7469?tab=files&file_id=74101"
+    "fileId": 75683,
+    "filePage": "https://www.nexusmods.com/starfield/mods/7469?tab=files&file_id=75683"
    },
-   "version": "4.4.1",
+   "version": "4.5",
    "adultOnNexus": false,
    "archive": {
-    "nexusFileName": "13/40/35/134035d9-8c97-43c3-ba8c-529a7dc679d7",
-    "size": 1265068,
-    "sha256": "6d6a8a75f96d99896f97f1fef8fc5c863f781e882bacbf1d7ec88173de7c5df5",
-    "localFileName": "The Gang's All Here 7469 4.4.1 2026-11-10T19-55Z LsN5Bvx1X.7z"
+    "nexusFileName": "ec/45/eb/ec45ebe9-bf84-4107-baa4-4839849fb2e7",
+    "size": 1267331,
+    "sha256": "2e4519cda5eefc936d7577f489756f7805827305c0dd6207ad569c8064712e76",
+    "localFileName": "The Gang's All Here 7469 4.5.7z"
    },
    "plugins": [
     "Aurie_TheGangsAllHere.esm"
@@ -548,8 +548,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Dynamic Prison - Jail System - Dynamic Prisons",
-    "en": "Dynamic Prison - Jail System - Dynamic Prisons"
+    "ru": "Dynamic Prison - Jail System",
+    "en": "Dynamic Prison - Jail System"
    }
   },
   {
@@ -647,8 +647,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "CJ's Store Improved - CJ'S Store Improved",
-    "en": "CJ's Store Improved - CJ'S Store Improved"
+    "ru": "CJ's Store Improved",
+    "en": "CJ's Store Improved"
    }
   },
   {
@@ -680,8 +680,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Nightlife VS Corpo Life - Astral Lounge and Trade Tower - Nightlife VS Corpo Life",
-    "en": "Nightlife VS Corpo Life - Astral Lounge and Trade Tower - Nightlife VS Corpo Life"
+    "ru": "Nightlife VS Corpo Life - Astral Lounge and Trade Tower",
+    "en": "Nightlife VS Corpo Life - Astral Lounge and Trade Tower"
    }
   },
   {
@@ -746,8 +746,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Neon - Sky Suite Expanded and Furnished - Sky Suite Furnished and Expanded",
-    "en": "Neon - Sky Suite Expanded and Furnished - Sky Suite Furnished and Expanded"
+    "ru": "Neon - Sky Suite Expanded and Furnished",
+    "en": "Neon - Sky Suite Expanded and Furnished"
    }
   },
   {
@@ -812,8 +812,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Better Living - Outpost Decor - Better_Living",
-    "en": "Better Living - Outpost Decor - Better_Living"
+    "ru": "Better Living - Outpost Decor",
+    "en": "Better Living - Outpost Decor"
    }
   },
   {
@@ -845,8 +845,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Eit Clothiers Plus - Clothes jackets belts gloves glasses necklace - ZBB - Eit Clothiers (ZBB)",
-    "en": "Eit Clothiers Plus - Clothes jackets belts gloves glasses necklace - ZBB - Eit Clothiers (ZBB)"
+    "ru": "Eit Clothiers Plus - Clothes jackets belts gloves glasses necklace - ZBB",
+    "en": "Eit Clothiers Plus - Clothes jackets belts gloves glasses necklace - ZBB"
    }
   },
   {
@@ -878,8 +878,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Eit Clothiers Plus - Legendary Mod Patch - Eit Clothiers Legendary Patch (Vanilla and VBB)",
-    "en": "Eit Clothiers Plus - Legendary Mod Patch - Eit Clothiers Legendary Patch (Vanilla and VBB)"
+    "ru": "Eit Clothiers Plus - Legendary Mod Patch",
+    "en": "Eit Clothiers Plus - Legendary Mod Patch"
    }
   },
   {
@@ -911,8 +911,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies",
-    "en": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies"
+    "ru": "Grounded Enemies",
+    "en": "Grounded Enemies"
    }
   },
   {
@@ -944,8 +944,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies SS DLC",
-    "en": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies SS DLC"
+    "ru": "Grounded Enemies (Shattered Space)",
+    "en": "Grounded Enemies (Shattered Space)"
    }
   },
   {
@@ -977,8 +977,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies TA DLC",
-    "en": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies TA DLC"
+    "ru": "Grounded Enemies (Terran Armada)",
+    "en": "Grounded Enemies (Terran Armada)"
    }
   },
   {
@@ -1060,8 +1060,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Gluttony - Food and Drink Overhaul - Gluttony",
-    "en": "Gluttony - Food and Drink Overhaul - Gluttony"
+    "ru": "Gluttony - Food and Drink Overhaul",
+    "en": "Gluttony - Food and Drink Overhaul"
    }
   },
   {
@@ -1192,8 +1192,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Eli's Akila Stretch Home Overhaul - Eli's Akila Home 1.2.0",
-    "en": "Eli's Akila Stretch Home Overhaul - Eli's Akila Home 1.2.0"
+    "ru": "Eli's Akila Stretch Home Overhaul",
+    "en": "Eli's Akila Stretch Home Overhaul"
    }
   },
   {
@@ -1225,8 +1225,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Rabbit's REAL LIGHTS New Atlantis - RRLNA - Rabbit's Real Lights New Atlantis",
-    "en": "Rabbit's REAL LIGHTS New Atlantis - RRLNA - Rabbit's Real Lights New Atlantis"
+    "ru": "Rabbit's REAL LIGHTS New Atlantis",
+    "en": "Rabbit's REAL LIGHTS New Atlantis"
    }
   },
   {
@@ -1258,8 +1258,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Akila - The Core Expanded and Furnished - The Core Expanded and Furnished",
-    "en": "Akila - The Core Expanded and Furnished - The Core Expanded and Furnished"
+    "ru": "Akila - The Core Expanded and Furnished",
+    "en": "Akila - The Core Expanded and Furnished"
    }
   },
   {
@@ -1430,8 +1430,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Patch - SPE x Place Doors Yourself - Patch SBExPDY",
-    "en": "Patch - SPE x Place Doors Yourself - Patch SBExPDY"
+    "ru": "Patch - SPE x Place Doors Yourself",
+    "en": "Patch - SPE x Place Doors Yourself"
    }
   },
   {
@@ -1463,8 +1463,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Real Jobs - Cydonia Mining Company - Real Jobs   Cydonia Mines",
-    "en": "Real Jobs - Cydonia Mining Company - Real Jobs   Cydonia Mines"
+    "ru": "Real Jobs - Cydonia Mining Company",
+    "en": "Real Jobs - Cydonia Mining Company"
    }
   },
   {
@@ -1760,8 +1760,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Northern Lights - Aurora Borealis - Northern Lights",
-    "en": "Northern Lights - Aurora Borealis - Northern Lights"
+    "ru": "Northern Lights - Aurora Borealis",
+    "en": "Northern Lights - Aurora Borealis"
    }
   },
   {
@@ -1793,8 +1793,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Remove Spacer spacesuits in breathable conditions - No Suit Spacer",
-    "en": "Remove Spacer spacesuits in breathable conditions - No Suit Spacer"
+    "ru": "Remove Spacer spacesuits in breathable conditions",
+    "en": "Remove Spacer spacesuits in breathable conditions"
    }
   },
   {
@@ -1826,8 +1826,8 @@
    },
    "order": 54,
    "displayName": {
-    "ru": "Spacers EIT Z Distributed - Spacers EIT Z Distributed (SM)",
-    "en": "Spacers EIT Z Distributed - Spacers EIT Z Distributed (SM)"
+    "ru": "Spacers EIT Z Distributed",
+    "en": "Spacers EIT Z Distributed"
    }
   },
   {
@@ -1859,8 +1859,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Rabbit's Real Lights Dazra - RRLD- Rabbit's Real Lights Dazra",
-    "en": "Rabbit's Real Lights Dazra - RRLD- Rabbit's Real Lights Dazra"
+    "ru": "Rabbit's Real Lights Dazra",
+    "en": "Rabbit's Real Lights Dazra"
    }
   },
   {
@@ -1892,8 +1892,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Better Living - Shattered Space DLC Edition - Better_Living_II",
-    "en": "Better Living - Shattered Space DLC Edition - Better_Living_II"
+    "ru": "Better Living - Shattered Space DLC Edition",
+    "en": "Better Living - Shattered Space DLC Edition"
    }
   },
   {
@@ -1969,8 +1969,8 @@
     "fileCount": 11
    },
    "displayName": {
-    "ru": "Perk Up - Legendary Drip - Legendary Drip",
-    "en": "Perk Up - Legendary Drip - Legendary Drip"
+    "ru": "Perk Up - Legendary Drip",
+    "en": "Perk Up - Legendary Drip"
    }
   },
   {
@@ -2068,8 +2068,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Real Jobs - TerraBrew - Real Jobs   TerraBrew",
-    "en": "Real Jobs - TerraBrew - Real Jobs   TerraBrew"
+    "ru": "Real Jobs - TerraBrew",
+    "en": "Real Jobs - TerraBrew"
    }
   },
   {
@@ -2134,8 +2134,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Dark Universe - Takeover - Dark Universe Takeover",
-    "en": "Dark Universe - Takeover - Dark Universe Takeover"
+    "ru": "Dark Universe - Takeover",
+    "en": "Dark Universe - Takeover"
    }
   },
   {
@@ -2167,8 +2167,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Royal Weathers  - An Immersive Starfield Climate Overhaul - Royal Weathers - Climate and Proc Gen Improvements",
-    "en": "Royal Weathers  - An Immersive Starfield Climate Overhaul - Royal Weathers - Climate and Proc Gen Improvements"
+    "ru": "Royal Weathers - An Immersive Starfield Climate Overhaul",
+    "en": "Royal Weathers - An Immersive Starfield Climate Overhaul"
    }
   },
   {
@@ -2266,8 +2266,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Estelle Vincent Companion - Conditional Romance - Wild Card Ending",
-    "en": "Estelle Vincent Companion - Conditional Romance - Wild Card Ending"
+    "ru": "Estelle Vincent Companion - Conditional Romance",
+    "en": "Estelle Vincent Companion - Conditional Romance"
    }
   },
   {
@@ -2299,8 +2299,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Dave's Astral Lounge Enhanced - DALE - Dave's Astral Lounge Enhanced",
-    "en": "Dave's Astral Lounge Enhanced - DALE - Dave's Astral Lounge Enhanced"
+    "ru": "Dave's Astral Lounge Enhanced - DALE",
+    "en": "Dave's Astral Lounge Enhanced - DALE"
    }
   },
   {
@@ -2332,8 +2332,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Batten's Shipwrecks (POIs) - Batten's Wrecks",
-    "en": "Batten's Shipwrecks (POIs) - Batten's Wrecks"
+    "ru": "Batten's Shipwrecks (POIs)",
+    "en": "Batten's Shipwrecks (POIs)"
    }
   },
   {
@@ -2431,8 +2431,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "THE TERMINUS - THE TERMINUS 1.63",
-    "en": "THE TERMINUS - THE TERMINUS 1.63"
+    "ru": "THE TERMINUS",
+    "en": "THE TERMINUS"
    }
   },
   {
@@ -2504,8 +2504,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Alternate Paradiso Solution - Eat The Rich - Alternate Paradiso Solution",
-    "en": "Alternate Paradiso Solution - Eat The Rich - Alternate Paradiso Solution"
+    "ru": "Alternate Paradiso Solution - Eat The Rich",
+    "en": "Alternate Paradiso Solution - Eat The Rich"
    }
   },
   {
@@ -2709,8 +2709,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Dark Universe Retrograde Improved Rewards - Retrograde Improved Rewards",
-    "en": "Dark Universe Retrograde Improved Rewards - Retrograde Improved Rewards"
+    "ru": "Dark Universe Retrograde Improved Rewards",
+    "en": "Dark Universe Retrograde Improved Rewards"
    }
   },
   {
@@ -2719,17 +2719,17 @@
    "order": 82,
    "nexus": {
     "game": "starfield",
-    "modId": 14148,
-    "fileId": 70923,
-    "filePage": "https://www.nexusmods.com/starfield/mods/14148?tab=files&file_id=70923"
+    "modId": 12307,
+    "fileId": 75622,
+    "filePage": "https://www.nexusmods.com/starfield/mods/12307?tab=files&file_id=75622"
    },
-   "version": "3.5",
+   "version": "1.0",
    "adultOnNexus": false,
    "archive": {
-    "nexusFileName": "d3/4c/bb/d34cbb3e-2e5a-4024-baf1-01288d0b811e",
+    "nexusFileName": "d3/bd/53/d3bd5376-f930-4537-873e-be783747ca05",
     "size": 357135,
-    "sha256": "64ae11b49b205a457cbbc17c60c3ae02f393c2dc87b186f8c1d83207563aef56",
-    "localFileName": "GRiNDTerraProcGenEncounters 14148 3.5 2026-08-27T13-35Z EFSwD4OTU.zip"
+    "sha256": "e9db7f0d0d23e48c88961f931c9268b3f72619d05855747ce2eee9e95cb03c5a",
+    "localFileName": "GRiNDTerra Encounters 12307 1.0.zip"
    },
    "plugins": [
     "GRiNDTerraverseProcGenEncounters.esm"
@@ -2737,7 +2737,7 @@
    "ru": "noTranslation",
    "install": {
     "type": "copyAll",
-    "from": "",
+    "from": "GRiNDTerraProcGenEncounters/Data",
     "fomod": false,
     "fileCount": 2
    },
@@ -2782,8 +2782,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Human Activity on Earth - Man-made Points of Interest - Human Activity on Earth",
-    "en": "Human Activity on Earth - Man-made Points of Interest - Human Activity on Earth"
+    "ru": "Human Activity on Earth - Man-made Points of Interest",
+    "en": "Human Activity on Earth - Man-made Points of Interest"
    }
   },
   {
@@ -2815,8 +2815,8 @@
     "fileCount": 5
    },
    "displayName": {
-    "ru": "New Landmark Quests - Cut Content Restored - New Landmark Quests",
-    "en": "New Landmark Quests - Cut Content Restored - New Landmark Quests"
+    "ru": "New Landmark Quests - Cut Content Restored",
+    "en": "New Landmark Quests - Cut Content Restored"
    }
   },
   {
@@ -2848,8 +2848,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Real Earth Atmosphere With Tutorial - Real Earth Atmosphere",
-    "en": "Real Earth Atmosphere With Tutorial - Real Earth Atmosphere"
+    "ru": "Real Earth Atmosphere With Tutorial",
+    "en": "Real Earth Atmosphere With Tutorial"
    }
   },
   {
@@ -2891,17 +2891,17 @@
    "order": 87,
    "nexus": {
     "game": "starfield",
-    "modId": 16176,
-    "fileId": 65825,
-    "filePage": "https://www.nexusmods.com/starfield/mods/16176?tab=files&file_id=65825"
+    "modId": 12307,
+    "fileId": 75625,
+    "filePage": "https://www.nexusmods.com/starfield/mods/12307?tab=files&file_id=75625"
    },
-   "version": "3.5",
+   "version": "1.0",
    "adultOnNexus": false,
    "archive": {
-    "nexusFileName": "GRiNDTerraVBO-16176-3-5-1778633197.zip",
+    "nexusFileName": "3b/76/eb/3b76eb3a-e121-432d-8b4a-ffb855afec97",
     "size": 754688,
-    "sha256": "c4c7e1d574a7f953801d53f05cba9ed902bd19bcdcb6825e78ba60557bd456f6",
-    "localFileName": "GRiNDTerraVBO-16176-3-5-1778633197.zip"
+    "sha256": "fe8695d4117ad26058f8fc612d754690f4eff35e13aa50fb3951a0ea6ca246d3",
+    "localFileName": "GRiNDTerra VBE 12307 1.0.zip"
    },
    "plugins": [
     "GRiNDTerraVBO.esm"
@@ -2909,13 +2909,13 @@
    "ru": "translated",
    "install": {
     "type": "copyAll",
-    "from": "",
+    "from": "GRiNDTerraVBO/Data",
     "fomod": false,
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Vanilla Biomes Enhanced- A GRiNDTerra Mod - GRiNDTerraVBO",
-    "en": "Vanilla Biomes Enhanced- A GRiNDTerra Mod - GRiNDTerraVBO"
+    "ru": "Vanilla Biomes Enhanced - A GRiNDTerra Mod",
+    "en": "Vanilla Biomes Enhanced - A GRiNDTerra Mod"
    }
   },
   {
@@ -2947,8 +2947,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Royal Weathers - Va'Ruun'kai - Royal Weathers - Va'ruun'kai",
-    "en": "Royal Weathers - Va'Ruun'kai - Royal Weathers - Va'ruun'kai"
+    "ru": "Royal Weathers - Va'Ruun'kai",
+    "en": "Royal Weathers - Va'Ruun'kai"
    }
   },
   {
@@ -2980,8 +2980,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Winds of Akila - Winds Of Akila",
-    "en": "Winds of Akila - Winds Of Akila"
+    "ru": "Winds of Akila",
+    "en": "Winds of Akila"
    }
   },
   {
@@ -3064,8 +3064,8 @@
     ]
    },
    "displayName": {
-    "ru": "Ship Vendor Framework (SVF) - Ship Vendor Framework",
-    "en": "Ship Vendor Framework (SVF) - Ship Vendor Framework"
+    "ru": "Ship Vendor Framework (SVF)",
+    "en": "Ship Vendor Framework (SVF)"
    }
   },
   {
@@ -3097,8 +3097,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Hopetech Ship Hab Expansion (HSHE) - Hopetech Ship Hab Expansion",
-    "en": "Hopetech Ship Hab Expansion (HSHE) - Hopetech Ship Hab Expansion"
+    "ru": "Hopetech Ship Hab Expansion (HSHE)",
+    "en": "Hopetech Ship Hab Expansion (HSHE)"
    }
   },
   {
@@ -3231,8 +3231,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Taliohs Hair Collection - Hair Collection",
-    "en": "Taliohs Hair Collection - Hair Collection"
+    "ru": "Taliohs Hair Collection",
+    "en": "Taliohs Hair Collection"
    }
   },
   {
@@ -3264,8 +3264,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Taliohs Hair Booster Pack - Hair Booster Pack",
-    "en": "Taliohs Hair Booster Pack - Hair Booster Pack"
+    "ru": "Taliohs Hair Booster Pack",
+    "en": "Taliohs Hair Booster Pack"
    }
   },
   {
@@ -3330,8 +3330,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Hair Overhaul - New Colors - Hair Overhaul - New Colors - Optimal",
-    "en": "Hair Overhaul - New Colors - Hair Overhaul - New Colors - Optimal"
+    "ru": "Hair Overhaul - New Colors",
+    "en": "Hair Overhaul - New Colors"
    }
   },
   {
@@ -3497,8 +3497,8 @@
     "fileCount": 4
    },
    "displayName": {
-    "ru": "Various Crew - Various Crew Extended",
-    "en": "Various Crew - Various Crew Extended"
+    "ru": "Various Crew",
+    "en": "Various Crew"
    }
   },
   {
@@ -3563,8 +3563,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "KZ Clothes and Spacesuit NPC distribution - KZ Techno-Corporate Repository Distributor",
-    "en": "KZ Clothes and Spacesuit NPC distribution - KZ Techno-Corporate Repository Distributor"
+    "ru": "KZ NPC Distribution (Techno-Corporate Repository)",
+    "en": "KZ NPC Distribution (Techno-Corporate Repository)"
    }
   },
   {
@@ -3596,8 +3596,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "KZ Clothes and Spacesuit NPC distribution - KZ United Colonies Depository Distributor",
-    "en": "KZ Clothes and Spacesuit NPC distribution - KZ United Colonies Depository Distributor"
+    "ru": "KZ NPC Distribution (United Colonies Depository)",
+    "en": "KZ NPC Distribution (United Colonies Depository)"
    }
   },
   {
@@ -3629,8 +3629,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "KZ Clothes and Spacesuit NPC distribution - KZ Venatorial Frontiers Armory Distributor",
-    "en": "KZ Clothes and Spacesuit NPC distribution - KZ Venatorial Frontiers Armory Distributor"
+    "ru": "KZ NPC Distribution (Venatorial Frontiers Armory)",
+    "en": "KZ NPC Distribution (Venatorial Frontiers Armory)"
    }
   },
   {
@@ -3728,8 +3728,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Varuun X - Clothing Jackets hoods Masks Belts Gloves Gear ZBB - Varuun X (ZBB)",
-    "en": "Varuun X - Clothing Jackets hoods Masks Belts Gloves Gear ZBB - Varuun X (ZBB)"
+    "ru": "Varuun X - Clothing Jackets hoods Masks Belts Gloves Gear ZBB",
+    "en": "Varuun X - Clothing Jackets hoods Masks Belts Gloves Gear ZBB"
    }
   },
   {
@@ -3761,8 +3761,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Crimson X - Clothing Jackets Glasses Masks Belts Gloves Gear - ZBB - CrimsonX (ZBB)",
-    "en": "Crimson X - Clothing Jackets Glasses Masks Belts Gloves Gear - ZBB - CrimsonX (ZBB)"
+    "ru": "Crimson X - Clothing Jackets Glasses Masks Belts Gloves Gear - ZBB",
+    "en": "Crimson X - Clothing Jackets Glasses Masks Belts Gloves Gear - ZBB"
    }
   },
   {
@@ -3794,8 +3794,8 @@
    },
    "order": 111,
    "displayName": {
-    "ru": "Varuun Cyber Runner - Varuun Cyber Runner (ZBB)",
-    "en": "Varuun Cyber Runner - Varuun Cyber Runner (ZBB)"
+    "ru": "Varuun Cyber Runner",
+    "en": "Varuun Cyber Runner"
    }
   },
   {
@@ -3827,8 +3827,8 @@
    },
    "order": 112,
    "displayName": {
-    "ru": "Infiltrator 2 - Spacesuit Outfit and Weapon - Infiltrator 2 (VBB)",
-    "en": "Infiltrator 2 - Spacesuit Outfit and Weapon - Infiltrator 2 (VBB)"
+    "ru": "Infiltrator 2 - Spacesuit Outfit and Weapon",
+    "en": "Infiltrator 2 - Spacesuit Outfit and Weapon"
    }
   },
   {
@@ -3851,7 +3851,7 @@
    "plugins": [
     "Ecliptic_Merc_Z.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "Data",
@@ -3860,8 +3860,8 @@
    },
    "order": 113,
    "displayName": {
-    "ru": "Ecliptic Mercenary (Replacer or Standalone) - Ecliptic Merc (Replacer)",
-    "en": "Ecliptic Mercenary (Replacer or Standalone) - Ecliptic Merc (Replacer)"
+    "ru": "Ecliptic Mercenary (Replacer or Standalone)",
+    "en": "Ecliptic Mercenary (Replacer or Standalone)"
    }
   },
   {
@@ -3893,8 +3893,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Crimson X Distributed - Crimson X Distributed (SM)",
-    "en": "Crimson X Distributed - Crimson X Distributed (SM)"
+    "ru": "Crimson X Distributed",
+    "en": "Crimson X Distributed"
    }
   },
   {
@@ -3951,7 +3951,7 @@
    "plugins": [
     "Nomad_Spacesuit_Z.esm"
    ],
-   "ru": "translated",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -3959,8 +3959,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Nomad Spacesuit - Weapon -  Player Home - Nomad Spacesuit",
-    "en": "Nomad Spacesuit - Weapon -  Player Home - Nomad Spacesuit"
+    "ru": "Nomad Spacesuit - Weapon - Player Home",
+    "en": "Nomad Spacesuit - Weapon - Player Home"
    }
   },
   {
@@ -4025,8 +4025,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "theenco's Glasses Updated - Theenco'S Glasses Color Ver",
-    "en": "theenco's Glasses Updated - Theenco'S Glasses Color Ver"
+    "ru": "theenco's Glasses Updated (Color Version)",
+    "en": "theenco's Glasses Updated (Color Version)"
    }
   },
   {
@@ -4058,8 +4058,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "theenco's Glasses Updated - Theenco's Glasses Rework Requirement",
-    "en": "theenco's Glasses Updated - Theenco's Glasses Rework Requirement"
+    "ru": "theenco's Glasses Updated",
+    "en": "theenco's Glasses Updated"
    }
   },
   {
@@ -4091,8 +4091,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Royal Starborn - Leveled Starborn Bosses With More Magic - Royal Starborn NPCs",
-    "en": "Royal Starborn - Leveled Starborn Bosses With More Magic - Royal Starborn NPCs"
+    "ru": "Royal Starborn - Leveled Starborn Bosses With More Magic",
+    "en": "Royal Starborn - Leveled Starborn Bosses With More Magic"
    }
   },
   {
@@ -4190,8 +4190,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Perk Up - Quality of Life Skills Improved - Perk Up - QoL Skills - No Challenges",
-    "en": "Perk Up - Quality of Life Skills Improved - Perk Up - QoL Skills - No Challenges"
+    "ru": "Perk Up - QoL Skills (No Challenges)",
+    "en": "Perk Up - QoL Skills (No Challenges)"
    }
   },
   {
@@ -4223,8 +4223,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Perk Up - Quality of Life Skills Improved - Perk Up - Rested XP Bonus (x10)",
-    "en": "Perk Up - Quality of Life Skills Improved - Perk Up - Rested XP Bonus (x10)"
+    "ru": "Perk Up - Rested XP Bonus x10",
+    "en": "Perk Up - Rested XP Bonus x10"
    }
   },
   {
@@ -4289,8 +4289,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "CASSILIAs POWER FIST - Cassilias Power Fist 1.2",
-    "en": "CASSILIAs POWER FIST - Cassilias Power Fist 1.2"
+    "ru": "CASSILIAs POWER FIST",
+    "en": "CASSILIAs POWER FIST"
    }
   },
   {
@@ -4322,8 +4322,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "CPF-MANTIS BLADE - CPF MANTIS BLADE 1.1",
-    "en": "CPF-MANTIS BLADE - CPF MANTIS BLADE 1.1"
+    "ru": "CPF-MANTIS BLADE",
+    "en": "CPF-MANTIS BLADE"
    }
   },
   {
@@ -4355,8 +4355,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "CPF-RYUJIN DEATH CLAW - CPF RYUJIN DEATH CLAW",
-    "en": "CPF-RYUJIN DEATH CLAW - CPF RYUJIN DEATH CLAW"
+    "ru": "CPF-RYUJIN DEATH CLAW",
+    "en": "CPF-RYUJIN DEATH CLAW"
    }
   },
   {
@@ -4388,8 +4388,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "CPF-STARBORN POWER FIST UNITY - CPF STARBORN POWER FIST",
-    "en": "CPF-STARBORN POWER FIST UNITY - CPF STARBORN POWER FIST"
+    "ru": "CPF-STARBORN POWER FIST UNITY",
+    "en": "CPF-STARBORN POWER FIST UNITY"
    }
   },
   {
@@ -4421,8 +4421,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "T77 7.77mm Pistol 2277 - weap_T77Pistol",
-    "en": "T77 7.77mm Pistol 2277 - weap_T77Pistol"
+    "ru": "T77 7.77mm Pistol 2277",
+    "en": "T77 7.77mm Pistol 2277"
    }
   },
   {
@@ -4454,8 +4454,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "50 GS - 50GS - MEF - Small Master",
-    "en": "50 GS - 50GS - MEF - Small Master"
+    "ru": "50 GS",
+    "en": "50 GS"
    }
   },
   {
@@ -4487,8 +4487,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Kriss Vector Gen 2 - Kriss Vector Gen 2 - MEF - Small Master",
-    "en": "Kriss Vector Gen 2 - Kriss Vector Gen 2 - MEF - Small Master"
+    "ru": "Kriss Vector Gen 2",
+    "en": "Kriss Vector Gen 2"
    }
   },
   {
@@ -4520,8 +4520,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Hi-Point JXP 10mm - Hi-Point JXP 10mm - MEF - Small Master",
-    "en": "Hi-Point JXP 10mm - Hi-Point JXP 10mm - MEF - Small Master"
+    "ru": "Hi-Point JXP 10mm",
+    "en": "Hi-Point JXP 10mm"
    }
   },
   {
@@ -4553,8 +4553,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Malorian Arms 3516 - Cyberpunk 2077 Port - Malorian Arms 3516 v2.0.1",
-    "en": "Malorian Arms 3516 - Cyberpunk 2077 Port - Malorian Arms 3516 v2.0.1"
+    "ru": "Malorian Arms 3516 - Cyberpunk 2077 Port",
+    "en": "Malorian Arms 3516 - Cyberpunk 2077 Port"
    }
   },
   {
@@ -4586,8 +4586,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "ARX-15 - ARX-15 (Vanilla Version)",
-    "en": "ARX-15 - ARX-15 (Vanilla Version)"
+    "ru": "ARX-15",
+    "en": "ARX-15"
    }
   },
   {
@@ -4619,8 +4619,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "SN6 - Advanced Warfare - SN6AdvancedWarfare",
-    "en": "SN6 - Advanced Warfare - SN6AdvancedWarfare"
+    "ru": "SN6 - Advanced Warfare",
+    "en": "SN6 - Advanced Warfare"
    }
   },
   {
@@ -4652,8 +4652,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Royal Space Magic - Starborn Powers Overhaul - Royal Space Magic",
-    "en": "Royal Space Magic - Starborn Powers Overhaul - Royal Space Magic"
+    "ru": "Royal Space Magic - Starborn Powers Overhaul",
+    "en": "Royal Space Magic - Starborn Powers Overhaul"
    }
   },
   {
@@ -4756,8 +4756,8 @@
     ]
    },
    "displayName": {
-    "ru": "Allied Armaments PDW-27 Redux - AA PDW27 Redux",
-    "en": "Allied Armaments PDW-27 Redux - AA PDW27 Redux"
+    "ru": "Allied Armaments PDW-27 Redux",
+    "en": "Allied Armaments PDW-27 Redux"
    }
   },
   {
@@ -4789,8 +4789,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Xeno's Malorian Arms 3516 Free Lanes Patch - Xeno's Malorian Arms FL Compatibility Patch",
-    "en": "Xeno's Malorian Arms 3516 Free Lanes Patch - Xeno's Malorian Arms FL Compatibility Patch"
+    "ru": "Xeno's Malorian Arms 3516 Free Lanes Patch",
+    "en": "Xeno's Malorian Arms 3516 Free Lanes Patch"
    }
   },
   {
@@ -4865,8 +4865,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Elysium 2154 - AKM - elysiumAKM",
-    "en": "Elysium 2154 - AKM - elysiumAKM"
+    "ru": "Elysium 2154 - AKM",
+    "en": "Elysium 2154 - AKM"
    }
   },
   {
@@ -4898,8 +4898,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "The Sword - theSword",
-    "en": "The Sword - theSword"
+    "ru": "The Sword",
+    "en": "The Sword"
    }
   },
   {
@@ -5169,8 +5169,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Royal Terror - Better Faster Stronger Terrormorphs - Royal Terror - Terrormorphs Redone",
-    "en": "Royal Terror - Better Faster Stronger Terrormorphs - Royal Terror - Terrormorphs Redone"
+    "ru": "Royal Terror - Better Faster Stronger Terrormorphs",
+    "en": "Royal Terror - Better Faster Stronger Terrormorphs"
    }
   },
   {
@@ -5288,8 +5288,8 @@
     ]
    },
    "displayName": {
-    "ru": "Enhanced Blood Textures Starfield - Enhanced Blood Textures Starfield For Mod Manager",
-    "en": "Enhanced Blood Textures Starfield - Enhanced Blood Textures Starfield For Mod Manager"
+    "ru": "Enhanced Blood Textures Starfield",
+    "en": "Enhanced Blood Textures Starfield"
    }
   },
   {
@@ -5394,8 +5394,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Hank Runs to the Equipment Instead of Walking - Cydonia Miners Quest - Hank Jogs",
-    "en": "Hank Runs to the Equipment Instead of Walking - Cydonia Miners Quest - Hank Jogs"
+    "ru": "Hank Runs to the Equipment Instead of Walking - Cydonia Miners Quest",
+    "en": "Hank Runs to the Equipment Instead of Walking - Cydonia Miners Quest"
    }
   },
   {
@@ -5460,8 +5460,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Missing Nasa Decal Fix - Mising Nasa Logo Fix",
-    "en": "Missing Nasa Decal Fix - Mising Nasa Logo Fix"
+    "ru": "Missing Nasa Decal Fix",
+    "en": "Missing Nasa Decal Fix"
    }
   },
   {
@@ -5493,8 +5493,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Flashy(JoeR) - These Are The Voyages",
-    "en": "Flashy(JoeR) - These Are The Voyages"
+    "ru": "Flashy (JoeR) - These Are The Voyages",
+    "en": "Flashy (JoeR) - These Are The Voyages"
    }
   },
   {
@@ -5567,8 +5567,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Remove Crimson Fleet spacesuits in breathable conditions - NoSuitCrimsonFIX",
-    "en": "Remove Crimson Fleet spacesuits in breathable conditions - NoSuitCrimsonFIX"
+    "ru": "Remove Crimson Fleet spacesuits in breathable conditions",
+    "en": "Remove Crimson Fleet spacesuits in breathable conditions"
    }
   },
   {
@@ -5600,8 +5600,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Gun Kata - A Pistol Certification Rework - Gun Kata",
-    "en": "Gun Kata - A Pistol Certification Rework - Gun Kata"
+    "ru": "Gun Kata - A Pistol Certification Rework",
+    "en": "Gun Kata - A Pistol Certification Rework"
    }
   },
   {
@@ -5633,8 +5633,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Shotgunner's Momentum - A Shotgun Cert Rework - Shotgunner's Momentum",
-    "en": "Shotgunner's Momentum - A Shotgun Cert Rework - Shotgunner's Momentum"
+    "ru": "Shotgunner's Momentum - A Shotgun Cert Rework",
+    "en": "Shotgunner's Momentum - A Shotgun Cert Rework"
    }
   },
   {
@@ -5823,8 +5823,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Mech Enemies - Mech",
-    "en": "Mech Enemies - Mech"
+    "ru": "Mech Enemies",
+    "en": "Mech Enemies"
    }
   },
   {
@@ -5889,8 +5889,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Siren Of The Stars FPS Fix - SirenOfTheStarsFPSFix",
-    "en": "Siren Of The Stars FPS Fix - SirenOfTheStarsFPSFix"
+    "ru": "Siren Of The Stars FPS Fix",
+    "en": "Siren Of The Stars FPS Fix"
    }
   },
   {
@@ -6028,8 +6028,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Muria The Hex - A Visual Replacer - Muria Visual Replacer",
-    "en": "Muria The Hex - A Visual Replacer - Muria Visual Replacer"
+    "ru": "Muria The Hex - A Visual Replacer",
+    "en": "Muria The Hex - A Visual Replacer"
    }
   },
   {
@@ -6061,8 +6061,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Marika The Deputy - A Visual Replacer - Marika Replacer",
-    "en": "Marika The Deputy - A Visual Replacer - Marika Replacer"
+    "ru": "Marika The Deputy - A Visual Replacer",
+    "en": "Marika The Deputy - A Visual Replacer"
    }
   },
   {
@@ -6094,8 +6094,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Sam The Cowboy - A Visual Replacer - Sam Visual Replacer",
-    "en": "Sam The Cowboy - A Visual Replacer - Sam Visual Replacer"
+    "ru": "Sam The Cowboy - A Visual Replacer",
+    "en": "Sam The Cowboy - A Visual Replacer"
    }
   },
   {
@@ -6127,8 +6127,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "HopeTech Hammer V Land Vehicle - Hammer V Update 104",
-    "en": "HopeTech Hammer V Land Vehicle - Hammer V Update 104"
+    "ru": "HopeTech Hammer V Land Vehicle",
+    "en": "HopeTech Hammer V Land Vehicle"
    }
   },
   {
@@ -6160,8 +6160,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Bedlam - Dungeon Randomizer - Bedlam",
-    "en": "Bedlam - Dungeon Randomizer - Bedlam"
+    "ru": "Bedlam - Dungeon Randomizer",
+    "en": "Bedlam - Dungeon Randomizer"
    }
   },
   {
@@ -6193,8 +6193,8 @@
     "fileCount": 7
    },
    "displayName": {
-    "ru": "Variable Contraband Prices - Contraband More Valuable in Locations with Scans - Variable Contraband Prices",
-    "en": "Variable Contraband Prices - Contraband More Valuable in Locations with Scans - Variable Contraband Prices"
+    "ru": "Variable Contraband Prices - Contraband More Valuable in Locations with Scans",
+    "en": "Variable Contraband Prices - Contraband More Valuable in Locations with Scans"
    }
   },
   {
@@ -6259,8 +6259,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Wicked Workshop- Outpost Projeckt 2 - Wicked Workshop- Outpost Projeckt 2 v2.0.2",
-    "en": "Wicked Workshop- Outpost Projeckt 2 - Wicked Workshop- Outpost Projeckt 2 v2.0.2"
+    "ru": "Wicked Workshop - Outpost Projeckt 2",
+    "en": "Wicked Workshop - Outpost Projeckt 2"
    }
   },
   {
@@ -6365,8 +6365,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Better Explosives - An Explosive Overhaul - Better Explosives",
-    "en": "Better Explosives - An Explosive Overhaul - Better Explosives"
+    "ru": "Better Explosives - An Explosive Overhaul",
+    "en": "Better Explosives - An Explosive Overhaul"
    }
   },
   {
@@ -6438,8 +6438,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "AkiRacer - Akiracer",
-    "en": "AkiRacer - Akiracer"
+    "ru": "AkiRacer",
+    "en": "AkiRacer"
    }
   },
   {
@@ -6515,8 +6515,8 @@
     "fileCount": 5
    },
    "displayName": {
-    "ru": "Moo Rage in Space(Actor Push)(Move)(Get out of the Way) - Moo rage in Space",
-    "en": "Moo Rage in Space(Actor Push)(Move)(Get out of the Way) - Moo rage in Space"
+    "ru": "Moo Rage in Space (Actor Push)",
+    "en": "Moo Rage in Space (Actor Push)"
    }
   },
   {
@@ -6588,8 +6588,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Sir Livingstone's Revolver - SLR",
-    "en": "Sir Livingstone's Revolver - SLR"
+    "ru": "Sir Livingstone's Revolver",
+    "en": "Sir Livingstone's Revolver"
    }
   },
   {
@@ -6621,8 +6621,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Gallion x Refined Reliant Medical Patch - GallionxRefinedRM",
-    "en": "Gallion x Refined Reliant Medical Patch - GallionxRefinedRM"
+    "ru": "Gallion x Refined Reliant Medical Patch",
+    "en": "Gallion x Refined Reliant Medical Patch"
    }
   },
   {
@@ -6687,8 +6687,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "More Power Assist Spacesuit Colors - More Power Assist Spacesuit Colors - V1",
-    "en": "More Power Assist Spacesuit Colors - More Power Assist Spacesuit Colors - V1"
+    "ru": "More Power Assist Spacesuit Colors",
+    "en": "More Power Assist Spacesuit Colors"
    }
   },
   {
@@ -6720,8 +6720,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Delta Reforged - Delta Reforged v2.0.0",
-    "en": "Delta Reforged - Delta Reforged v2.0.0"
+    "ru": "Delta Reforged",
+    "en": "Delta Reforged"
    }
   },
   {
@@ -6753,8 +6753,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Rebalanced SN6 (510deshawn) - Rebalance 510deshawn Sn6",
-    "en": "Rebalanced SN6 (510deshawn) - Rebalance 510deshawn Sn6"
+    "ru": "Rebalanced SN6 (510deshawn)",
+    "en": "Rebalanced SN6 (510deshawn)"
    }
   },
   {
@@ -6786,8 +6786,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Old Earth Rearmed",
-    "en": "Old Earth Rearmed"
+    "ru": "Old Earth Arsenal",
+    "en": "Old Earth Arsenal"
    }
   },
   {
@@ -6819,8 +6819,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Flashy(JoeR) - Sometimes They Leave - Sometimes They Leave",
-    "en": "Flashy(JoeR) - Sometimes They Leave - Sometimes They Leave"
+    "ru": "Flashy (JoeR) - Sometimes They Leave",
+    "en": "Flashy (JoeR) - Sometimes They Leave"
    }
   },
   {
@@ -6924,8 +6924,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Orbital Defense - Capital Ships (Optimized) - Orbital Defense - Capital Ships",
-    "en": "Orbital Defense - Capital Ships (Optimized) - Orbital Defense - Capital Ships"
+    "ru": "Orbital Defense - Capital Ships (Optimized)",
+    "en": "Orbital Defense - Capital Ships (Optimized)"
    }
   },
   {
@@ -6957,8 +6957,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "NPC Sync Walk Speed - NPC Sync Walk Speed (.esm)",
-    "en": "NPC Sync Walk Speed - NPC Sync Walk Speed (.esm)"
+    "ru": "NPC Sync Walk Speed",
+    "en": "NPC Sync Walk Speed"
    }
   },
   {
@@ -6990,8 +6990,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Alternate Supernova Explosion Visual - Alternate Supernova Explosion",
-    "en": "Alternate Supernova Explosion Visual - Alternate Supernova Explosion"
+    "ru": "Alternate Supernova Explosion Visual",
+    "en": "Alternate Supernova Explosion Visual"
    }
   },
   {
@@ -7023,8 +7023,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Decal Fix - DecalFix-PackagedVersion-esm",
-    "en": "Decal Fix - DecalFix-PackagedVersion-esm"
+    "ru": "Decal Fix",
+    "en": "Decal Fix"
    }
   },
   {
@@ -7056,8 +7056,8 @@
     "fileCount": 5
    },
    "displayName": {
-    "ru": "Aurie's Temple Quest Fixes (Power From Beyond) - Temple Quest Fixes",
-    "en": "Aurie's Temple Quest Fixes (Power From Beyond) - Temple Quest Fixes"
+    "ru": "Aurie's Temple Quest Fixes (Power From Beyond)",
+    "en": "Aurie's Temple Quest Fixes (Power From Beyond)"
    }
   },
   {
@@ -7089,8 +7089,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Evasive Stealth Drive Fix - Evasive Stealth Drive fix",
-    "en": "Evasive Stealth Drive Fix - Evasive Stealth Drive fix"
+    "ru": "Evasive Stealth Drive Fix",
+    "en": "Evasive Stealth Drive Fix"
    }
   },
   {
@@ -7155,8 +7155,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Fly Closer To Planets in Cruise Mode - Fly Closer to Planets in Cruise Mode",
-    "en": "Fly Closer To Planets in Cruise Mode - Fly Closer to Planets in Cruise Mode"
+    "ru": "Fly Closer To Planets in Cruise Mode",
+    "en": "Fly Closer To Planets in Cruise Mode"
    }
   },
   {
@@ -7221,8 +7221,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Patch - SPE x Useful brigs - Patch SPE x usefull Brigs",
-    "en": "Patch - SPE x Useful brigs - Patch SPE x usefull Brigs"
+    "ru": "Patch - SPE x Useful brigs",
+    "en": "Patch - SPE x Useful brigs"
    }
   },
   {
@@ -7287,8 +7287,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Bedlam Patches - Bedlam Clutter Patch",
-    "en": "Bedlam Patches - Bedlam Clutter Patch"
+    "ru": "Bedlam Patches",
+    "en": "Bedlam Patches"
    }
   },
   {
@@ -7351,8 +7351,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Quick Lowered Weapons - Quick Lowered Weapons - First Person",
-    "en": "Quick Lowered Weapons - Quick Lowered Weapons - First Person"
+    "ru": "Quick Lowered Weapons (First Person)",
+    "en": "Quick Lowered Weapons (First Person)"
    }
   },
   {
@@ -7384,8 +7384,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Better Ship Camera - Better Ship Camera 2",
-    "en": "Better Ship Camera - Better Ship Camera 2"
+    "ru": "Better Ship Camera",
+    "en": "Better Ship Camera"
    }
   },
   {
@@ -7417,8 +7417,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Patch - SPE x Immersive Landing Ramps - Patch SPE ILR",
-    "en": "Patch - SPE x Immersive Landing Ramps - Patch SPE ILR"
+    "ru": "Patch - SPE x Immersive Landing Ramps",
+    "en": "Patch - SPE x Immersive Landing Ramps"
    }
   },
   {
@@ -7516,8 +7516,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Starborn Unity - StarbornUnity - Default furniture marker",
-    "en": "Starborn Unity - StarbornUnity - Default furniture marker"
+    "ru": "Starborn Unity",
+    "en": "Starborn Unity"
    }
   },
   {
@@ -7695,8 +7695,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Subtle Flashlight - Subtle Flashlight - Blue (With Specular)",
-    "en": "Subtle Flashlight - Subtle Flashlight - Blue (With Specular)"
+    "ru": "Subtle Flashlight",
+    "en": "Subtle Flashlight"
    }
   },
   {
@@ -7860,8 +7860,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Console Command Runner Updated - Console Command Runner",
-    "en": "Console Command Runner Updated - Console Command Runner"
+    "ru": "Console Command Runner Updated",
+    "en": "Console Command Runner Updated"
    }
   },
   {
@@ -7891,8 +7891,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Less Creepy Crowd NPCs - Reduced Staring and Headtracking - Less Creepy Crowd NPCs",
-    "en": "Less Creepy Crowd NPCs - Reduced Staring and Headtracking - Less Creepy Crowd NPCs"
+    "ru": "Less Creepy Crowd NPCs - Reduced Staring and Headtracking",
+    "en": "Less Creepy Crowd NPCs - Reduced Staring and Headtracking"
    }
   },
   {
@@ -8008,8 +8008,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Disable star glow SFSE - RemoveStarGlow 1.01",
-    "en": "Disable star glow SFSE - RemoveStarGlow 1.01"
+    "ru": "Disable star glow SFSE",
+    "en": "Disable star glow SFSE"
    }
   },
   {
@@ -8039,8 +8039,8 @@
     "fileCount": 4
    },
    "displayName": {
-    "ru": "CharGenMenu - CharGen v1-1-0-23",
-    "en": "CharGenMenu - CharGen v1-1-0-23"
+    "ru": "CharGenMenu",
+    "en": "CharGenMenu"
    }
   },
   {
@@ -8101,8 +8101,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Starfield Engine Fixes - SFSE - Starfield Engine Fixes - Game version 1.16.244",
-    "en": "Starfield Engine Fixes - SFSE - Starfield Engine Fixes - Game version 1.16.244"
+    "ru": "Starfield Engine Fixes - SFSE",
+    "en": "Starfield Engine Fixes - SFSE"
    }
   },
   {
@@ -8132,8 +8132,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Disk Cache Enabler for SFSE Updated - Disk Cache Enabler",
-    "en": "Disk Cache Enabler for SFSE Updated - Disk Cache Enabler"
+    "ru": "Disk Cache Enabler for SFSE Updated",
+    "en": "Disk Cache Enabler for SFSE Updated"
    }
   },
   {
@@ -8163,8 +8163,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Better Smart Aiming SFSE - Third Person Scope and Aim Fixes - BetterSmartAiming",
-    "en": "Better Smart Aiming SFSE - Third Person Scope and Aim Fixes - BetterSmartAiming"
+    "ru": "Better Smart Aiming SFSE - Third Person Scope and Aim Fixes",
+    "en": "Better Smart Aiming SFSE - Third Person Scope and Aim Fixes"
    }
   },
   {
@@ -8194,8 +8194,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Trainwreck - A Crash Logger - trainwreck",
-    "en": "Trainwreck - A Crash Logger - trainwreck"
+    "ru": "Trainwreck - A Crash Logger",
+    "en": "Trainwreck - A Crash Logger"
    }
   },
   {
@@ -8225,8 +8225,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "No Weapon Power or Count Limits - Weapon-Power-Mod-SFSE",
-    "en": "No Weapon Power or Count Limits - Weapon-Power-Mod-SFSE"
+    "ru": "No Weapon Power or Count Limits",
+    "en": "No Weapon Power or Count Limits"
    }
   },
   {
@@ -8268,8 +8268,8 @@
     ]
    },
    "displayName": {
-    "ru": "Starfield Script Extender (SFSE) - SFSE",
-    "en": "Starfield Script Extender (SFSE) - SFSE"
+    "ru": "Starfield Script Extender (SFSE)",
+    "en": "Starfield Script Extender (SFSE)"
    }
   },
   {
@@ -8299,8 +8299,8 @@
     "fileCount": 41
    },
    "displayName": {
-    "ru": "Address Library for SFSE Plugins - All in one - v22 (1.16.244.0) SFSE Address Library",
-    "en": "Address Library for SFSE Plugins - All in one - v22 (1.16.244.0) SFSE Address Library"
+    "ru": "Address Library for SFSE Plugins",
+    "en": "Address Library for SFSE Plugins"
    }
   },
   {
@@ -8309,31 +8309,31 @@
    "order": 239,
    "nexus": {
     "game": "starfield",
-    "modId": 11530,
-    "fileId": 62181,
-    "filePage": "https://www.nexusmods.com/starfield/mods/11530?tab=files&file_id=62181"
+    "modId": 12307,
+    "fileId": 75621,
+    "filePage": "https://www.nexusmods.com/starfield/mods/12307?tab=files&file_id=75621"
    },
-   "version": "5",
+   "version": "1.0",
    "adultOnNexus": false,
    "archive": {
-    "nexusFileName": "GrindTerralocations-11530-5-1775741054.zip",
+    "nexusFileName": "a7/9c/6a/a79c6ae8-6324-4443-80e1-842b78af70de",
     "size": 14646674,
-    "sha256": "9b882c416634e2571a470771047d829f0a0741c4340dc2b2d18457204777c98d",
-    "localFileName": "GrindTerralocations-11530-5-1775741054.zip"
+    "sha256": "fbc61d184cfdb38f4dd5184eb86930018979567e65dcc78a64dfa664bffd5cb2",
+    "localFileName": "GRiNDTerra Locations 12307 1.0.zip"
    },
    "plugins": [
     "GrindTerralocations.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
-    "from": "",
+    "from": "GRiNDLocations/Data",
     "fomod": false,
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Places Of Intrigue- GRiNDTerra POI - GrindTerralocations",
-    "en": "Places Of Intrigue- GRiNDTerra POI - GrindTerralocations"
+    "ru": "Places Of Intrigue - GRiNDTerra POI",
+    "en": "Places Of Intrigue - GRiNDTerra POI"
    }
   },
   {
@@ -8357,7 +8357,7 @@
    "plugins": [
     "du_outlaws_01.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -8365,8 +8365,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Dark Universe - Outlaws 01 - Dark Universe Outlaws 01",
-    "en": "Dark Universe - Outlaws 01 - Dark Universe Outlaws 01"
+    "ru": "Dark Universe - Outlaws 01",
+    "en": "Dark Universe - Outlaws 01"
    }
   },
   {
@@ -8423,7 +8423,7 @@
    "plugins": [
     "HTH_HuntingTheHunters.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -8463,7 +8463,7 @@
    "plugins": [
     "Revelation.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -8471,8 +8471,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Revelation - Main Quest Overhaul - Revelation",
-    "en": "Revelation - Main Quest Overhaul - Revelation"
+    "ru": "Revelation - Main Quest Overhaul",
+    "en": "Revelation - Main Quest Overhaul"
    }
   },
   {
@@ -8496,7 +8496,7 @@
    "plugins": [
     "PermanentPOIs-Ex.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -8529,7 +8529,7 @@
    "plugins": [
     "PermanentPOIs-DB.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -8562,7 +8562,7 @@
    "plugins": [
     "PPOIMissions.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -8595,7 +8595,7 @@
    "plugins": [
     "Desolation.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -8603,8 +8603,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Desolation - POI Overhaul - Desolation",
-    "en": "Desolation - POI Overhaul - Desolation"
+    "ru": "Desolation - POI Overhaul",
+    "en": "Desolation - POI Overhaul"
    }
   },
   {
@@ -8628,7 +8628,7 @@
    "plugins": [
     "OUC_StarParcelCourier.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -8668,7 +8668,7 @@
    "plugins": [
     "EtchRadiantDeliveries.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -8676,8 +8676,8 @@
     "fileCount": 3107
    },
    "displayName": {
-    "ru": "Shadow Freight - Smuggling Contracts - Shadow Freight - Smuggling Contracts v2.0.3",
-    "en": "Shadow Freight - Smuggling Contracts - Shadow Freight - Smuggling Contracts v2.0.3"
+    "ru": "Shadow Freight - Smuggling Contracts",
+    "en": "Shadow Freight - Smuggling Contracts"
    }
   },
   {
@@ -8701,7 +8701,7 @@
    "plugins": [
     "afe_audrey_crewmember.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -8720,16 +8720,16 @@
    "nexus": {
     "game": "starfield",
     "modId": 12030,
-    "fileId": 65184,
-    "filePage": "https://www.nexusmods.com/starfield/mods/12030?tab=files&file_id=65184"
+    "fileId": 75017,
+    "filePage": "https://www.nexusmods.com/starfield/mods/12030?tab=files&file_id=75017"
    },
-   "version": "1.5",
+   "version": "1.6",
    "adultOnNexus": false,
    "archive": {
-    "nexusFileName": "Upgraded Companions-12030-1-5-1777934448.7z",
-    "size": 2701895,
-    "sha256": "b51245c5c447eb918974fddb03472bce4b521487bed9418c421f3840ee8f5e81",
-    "localFileName": "Upgraded Companions-12030-1-5-1777934448.7z"
+    "nexusFileName": "f4/bc/c6/f4bcc65f-3cbf-4f56-a790-79134562cdf9",
+    "size": 2737731,
+    "sha256": "13a312f9aef76d391f78f5a2e0033bab6b282482c8060a31a30a8919ee4fdd55",
+    "localFileName": "Upgraded Companions 12030 1.6.7z"
    },
    "plugins": [
     "Aurie_UpgradedCompanions.esm"
@@ -8767,7 +8767,7 @@
    "plugins": [
     "VisibleCompanionAffinity.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -8811,7 +8811,7 @@
    "plugins": [
     "DWN_FortunaPlayerShipHab.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -8819,8 +8819,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Fortuna Ship Habs - Fortuna Ship Hab",
-    "en": "Fortuna Ship Habs - Fortuna Ship Hab"
+    "ru": "Fortuna Ship Habs",
+    "en": "Fortuna Ship Habs"
    }
   },
   {
@@ -8885,8 +8885,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Matilija's Aerospace - Matilija Aerospace V9.52",
-    "en": "Matilija's Aerospace - Matilija Aerospace V9.52"
+    "ru": "Matilija's Aerospace",
+    "en": "Matilija's Aerospace"
    }
   },
   {
@@ -8918,8 +8918,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Tiger Shipyards Overhaul - TIG_ShipyardsOverhaul",
-    "en": "Tiger Shipyards Overhaul - TIG_ShipyardsOverhaul"
+    "ru": "Tiger Shipyards Overhaul",
+    "en": "Tiger Shipyards Overhaul"
    }
   },
   {
@@ -8951,8 +8951,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Owl Tech Lets Work Habs - OwlTech_Lets_Work_Habs",
-    "en": "Owl Tech Lets Work Habs - OwlTech_Lets_Work_Habs"
+    "ru": "Owl Tech Lets Work Habs",
+    "en": "Owl Tech Lets Work Habs"
    }
   },
   {
@@ -8984,8 +8984,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Owl Tech Ship Living - OwlTech_Ship_Living",
-    "en": "Owl Tech Ship Living - OwlTech_Ship_Living"
+    "ru": "Owl Tech Ship Living",
+    "en": "Owl Tech Ship Living"
    }
   },
   {
@@ -9050,8 +9050,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Old World 50 Cal Barrett M82 M95 (Standalone and Replacer) - 50CalSniper-Standalone",
-    "en": "Old World 50 Cal Barrett M82 M95 (Standalone and Replacer) - 50CalSniper-Standalone"
+    "ru": "Old World 50 Cal Barrett M82 M95 (Standalone and Replacer)",
+    "en": "Old World 50 Cal Barrett M82 M95 (Standalone and Replacer)"
    }
   },
   {
@@ -9075,7 +9075,7 @@
    "plugins": [
     "ProjectWarfare.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -9083,8 +9083,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Project Warfare - Hardened Edition - Project Warfare 1.16",
-    "en": "Project Warfare - Hardened Edition - Project Warfare 1.16"
+    "ru": "Project Warfare - Hardened Edition",
+    "en": "Project Warfare - Hardened Edition"
    }
   },
   {
@@ -9116,8 +9116,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "M4A1 - Assault Rifle - M4A1 AssaultRifle",
-    "en": "M4A1 - Assault Rifle - M4A1 AssaultRifle"
+    "ru": "M4A1 - Assault Rifle",
+    "en": "M4A1 - Assault Rifle"
    }
   },
   {
@@ -9149,8 +9149,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "G36C Redux - G36C Redux 1.01",
-    "en": "G36C Redux - G36C Redux 1.01"
+    "ru": "G36C Redux",
+    "en": "G36C Redux"
    }
   },
   {
@@ -9215,8 +9215,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "PDSW 528 - PDSW 528 - MEF - Small Master",
-    "en": "PDSW 528 - PDSW 528 - MEF - Small Master"
+    "ru": "PDSW 528",
+    "en": "PDSW 528"
    }
   },
   {
@@ -9248,8 +9248,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Rampart-17 - Rampart-17 (Free Lanes Update)",
-    "en": "Rampart-17 - Rampart-17 (Free Lanes Update)"
+    "ru": "Rampart-17",
+    "en": "Rampart-17"
    }
   },
   {
@@ -9281,8 +9281,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Glock 19 - Glock 19 - MEF - Small Master",
-    "en": "Glock 19 - Glock 19 - MEF - Small Master"
+    "ru": "Glock 19",
+    "en": "Glock 19"
    }
   },
   {
@@ -9314,8 +9314,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Arasaka Shingen (Homing bullets) - Shingen",
-    "en": "Arasaka Shingen (Homing bullets) - Shingen"
+    "ru": "Arasaka Shingen (Homing bullets)",
+    "en": "Arasaka Shingen (Homing bullets)"
    }
   },
   {
@@ -9347,8 +9347,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Kang Tao G58 Dian - Dian",
-    "en": "Kang Tao G58 Dian - Dian"
+    "ru": "Kang Tao G58 Dian",
+    "en": "Kang Tao G58 Dian"
    }
   },
   {
@@ -9380,8 +9380,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Lexington - Lex",
-    "en": "Lexington - Lex"
+    "ru": "Lexington",
+    "en": "Lexington"
    }
   },
   {
@@ -9413,8 +9413,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Allied Assault Rifle AA-15 - AA-15 Release 103",
-    "en": "Allied Assault Rifle AA-15 - AA-15 Release 103"
+    "ru": "Allied Assault Rifle AA-15",
+    "en": "Allied Assault Rifle AA-15"
    }
   },
   {
@@ -9446,8 +9446,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Laredo M2 .45acp Pistol - Pistol_Laredo_M2",
-    "en": "Laredo M2 .45acp Pistol - Pistol_Laredo_M2"
+    "ru": "Laredo M2 .45acp Pistol",
+    "en": "Laredo M2 .45acp Pistol"
    }
   },
   {
@@ -9471,7 +9471,7 @@
    "plugins": [
     "G231_XenoMaster_DLCSupport.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -9479,8 +9479,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Xeno Master - DLC Support Addon - DLC Support addon for Xeno Master - v1.2",
-    "en": "Xeno Master - DLC Support Addon - DLC Support addon for Xeno Master - v1.2"
+    "ru": "Xeno Master - DLC Support Addon",
+    "en": "Xeno Master - DLC Support Addon"
    }
   },
   {
@@ -9631,9 +9631,11 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Plugins.txt Enabler - SFPTE-1_3 (SFSE-1_12_30)",
-    "en": "Plugins.txt Enabler - SFPTE-1_3 (SFSE-1_12_30)"
-   }
+    "ru": "Plugins.txt Enabler",
+    "en": "Plugins.txt Enabler"
+   },
+   "blocked": true,
+   "blockedReason": "Funky 11-12.12 проверял сборку без него (профиль Nova Plus50+Stab 1112): 443 плагина работали без него. Выключен по образцу Funky, Главный 12.12."
   },
   {
    "id": "Munitions Expansion Framework",
@@ -9656,7 +9658,7 @@
    "plugins": [
     "MunitionsExpansionFramework.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -9695,8 +9697,8 @@
     "fileCount": 18
    },
    "displayName": {
-    "ru": "Pekoe Brows - Pekoe Brows 2K",
-    "en": "Pekoe Brows - Pekoe Brows 2K"
+    "ru": "Pekoe Brows",
+    "en": "Pekoe Brows"
    }
   },
   {
@@ -9726,8 +9728,8 @@
     "fileCount": 22
    },
    "displayName": {
-    "ru": "Pekoe Eyes and Lashes - Pekoe Eyes (2K-1K)",
-    "en": "Pekoe Eyes and Lashes - Pekoe Eyes (2K-1K)"
+    "ru": "Pekoe Eyes and Lashes",
+    "en": "Pekoe Eyes and Lashes"
    }
   },
   {
@@ -9759,8 +9761,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Ammo Framework - Ammo Framework 1.05",
-    "en": "Ammo Framework - Ammo Framework 1.05"
+    "ru": "Ammo Framework",
+    "en": "Ammo Framework"
    }
   },
   {
@@ -9784,7 +9786,7 @@
    "plugins": [
     "Dreamhome_Extension.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -9792,8 +9794,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Dream home Basement - Dreamhousebasement Furnished ESM",
-    "en": "Dream home Basement - Dreamhousebasement Furnished ESM"
+    "ru": "Dream home Basement",
+    "en": "Dream home Basement"
    }
   },
   {
@@ -9869,8 +9871,8 @@
     "fileCount": 14
    },
    "displayName": {
-    "ru": "Hair Overhaul - Hair Retexture - Hair Overhaul - Optim Edition",
-    "en": "Hair Overhaul - Hair Retexture - Hair Overhaul - Optim Edition"
+    "ru": "Hair Overhaul - Hair Retexture",
+    "en": "Hair Overhaul - Hair Retexture"
    }
   },
   {
@@ -9900,8 +9902,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Starborn Looting - StarbornLooting",
-    "en": "Starborn Looting - StarbornLooting"
+    "ru": "Starborn Looting",
+    "en": "Starborn Looting"
    }
   },
   {
@@ -9987,7 +9989,7 @@
    "plugins": [
     "NWEF.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -9995,8 +9997,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "New Workbenches Essential Framework NWEF - NWEF 6",
-    "en": "New Workbenches Essential Framework NWEF - NWEF 6"
+    "ru": "New Workbenches Essential Framework NWEF",
+    "en": "New Workbenches Essential Framework NWEF"
    }
   },
   {
@@ -10075,8 +10077,8 @@
     "fileCount": 11
    },
    "displayName": {
-    "ru": "ZBB - ZoNEs Beautiful Body - ZBB",
-    "en": "ZBB - ZoNEs Beautiful Body - ZBB"
+    "ru": "ZBB - ZoNEs Beautiful Body",
+    "en": "ZBB - ZoNEs Beautiful Body"
    }
   },
   {
@@ -10519,8 +10521,8 @@
     "fileCount": 17
    },
    "displayName": {
-    "ru": "Undelayed Menus - Undelayed Menu - Latest Version",
-    "en": "Undelayed Menus - Undelayed Menu - Latest Version"
+    "ru": "Undelayed Menus",
+    "en": "Undelayed Menus"
    }
   },
   {
@@ -10581,8 +10583,8 @@
     "fileCount": 5
    },
    "displayName": {
-    "ru": "Compact Crafting UI - Compact Crafting Menu",
-    "en": "Compact Crafting UI - Compact Crafting Menu"
+    "ru": "Compact Crafting UI",
+    "en": "Compact Crafting UI"
    }
   },
   {
@@ -10612,8 +10614,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Enhanced Player Healthbar - Enhanced Player Healthbar - WYOR",
-    "en": "Enhanced Player Healthbar - Enhanced Player Healthbar - WYOR"
+    "ru": "Enhanced Player Healthbar",
+    "en": "Enhanced Player Healthbar"
    }
   },
   {
@@ -10674,8 +10676,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Ship HUD Tweaks - Ship HUD Tweaks - INI",
-    "en": "Ship HUD Tweaks - Ship HUD Tweaks - INI"
+    "ru": "Ship HUD Tweaks (INI)",
+    "en": "Ship HUD Tweaks (INI)"
    }
   },
   {
@@ -10767,8 +10769,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Slightly Better Map Icons - XVII",
-    "en": "Slightly Better Map Icons - XVII"
+    "ru": "Slightly Better Map Icons",
+    "en": "Slightly Better Map Icons"
    }
   },
   {
@@ -10829,8 +10831,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Baka Achievement Enabler (SFSE) - Baka Achievement Enabler",
-    "en": "Baka Achievement Enabler (SFSE) - Baka Achievement Enabler"
+    "ru": "Baka Achievement Enabler (SFSE)",
+    "en": "Baka Achievement Enabler (SFSE)"
    }
   },
   {
@@ -10854,7 +10856,7 @@
    "plugins": [
     "SKKFastStartNewGame.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -10862,8 +10864,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "SKK Fast Start New Game (Starfield) - SKKFastStartNewGame_017",
-    "en": "SKK Fast Start New Game (Starfield) - SKKFastStartNewGame_017"
+    "ru": "SKK Fast Start New Game (Starfield)",
+    "en": "SKK Fast Start New Game (Starfield)"
    }
   },
   {
@@ -10927,7 +10929,7 @@
    "plugins": [
     "ImprovedFollowerBehavior.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -10997,8 +10999,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Simple Offence Suppression SFSE - Simple Offence Suppression",
-    "en": "Simple Offence Suppression SFSE - Simple Offence Suppression"
+    "ru": "Simple Offence Suppression SFSE",
+    "en": "Simple Offence Suppression SFSE"
    }
   },
   {
@@ -11095,7 +11097,7 @@
    "plugins": [
     "Starfield Completed - UnusualSOSfix.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -11103,8 +11105,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Unusual SOS Fix - Quest Completed - Unusual SOS Fix - Starfield Completed",
-    "en": "Unusual SOS Fix - Quest Completed - Unusual SOS Fix - Starfield Completed"
+    "ru": "Unusual SOS Fix - Quest Completed",
+    "en": "Unusual SOS Fix - Quest Completed"
    }
   },
   {
@@ -11167,8 +11169,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Player Eyes Stuck at the Dialogue Target Bug Fix - SFSE - Player Dialogue Target Eye Bug Fix",
-    "en": "Player Eyes Stuck at the Dialogue Target Bug Fix - SFSE - Player Dialogue Target Eye Bug Fix"
+    "ru": "Player Eyes Stuck at the Dialogue Target Bug Fix - SFSE",
+    "en": "Player Eyes Stuck at the Dialogue Target Bug Fix - SFSE"
    }
   },
   {
@@ -11277,8 +11279,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Legendary Module Recycler - dmLegendaryRecycler_v212",
-    "en": "Legendary Module Recycler - dmLegendaryRecycler_v212"
+    "ru": "Legendary Module Recycler",
+    "en": "Legendary Module Recycler"
    }
   },
   {
@@ -11335,7 +11337,7 @@
    "plugins": [
     "Non-Lethal Framework.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -11376,8 +11378,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Realistic Ragdolls and Force - Main Download",
-    "en": "Realistic Ragdolls and Force - Main Download"
+    "ru": "Realistic Ragdolls and Force",
+    "en": "Realistic Ragdolls and Force"
    }
   },
   {
@@ -11434,7 +11436,7 @@
    "plugins": [
     "suitpowercores.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -11475,8 +11477,8 @@
     "fileCount": 5
    },
    "displayName": {
-    "ru": "Seeking out Stores - Navigate Using City Info Kiosks - Seeking out Stores",
-    "en": "Seeking out Stores - Navigate Using City Info Kiosks - Seeking out Stores"
+    "ru": "Seeking out Stores - Navigate Using City Info Kiosks",
+    "en": "Seeking out Stores - Navigate Using City Info Kiosks"
    }
   },
   {
@@ -11500,7 +11502,7 @@
    "plugins": [
     "arc_vault.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -11508,8 +11510,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "The Vault - The Vault - Main 1.2.3",
-    "en": "The Vault - The Vault - Main 1.2.3"
+    "ru": "The Vault",
+    "en": "The Vault"
    }
   },
   {
@@ -11642,8 +11644,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "No Engine Power Limits - Engine-Power-Mod-SFSE",
-    "en": "No Engine Power Limits - Engine-Power-Mod-SFSE"
+    "ru": "No Engine Power Limits",
+    "en": "No Engine Power Limits"
    }
   },
   {
@@ -11673,8 +11675,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "No Reactor Limit - Reactor-Count-Mod-SFSE",
-    "en": "No Reactor Limit - Reactor-Count-Mod-SFSE"
+    "ru": "No Reactor Limit",
+    "en": "No Reactor Limit"
    }
   },
   {
@@ -11704,8 +11706,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "No Shield Limit - Shield-Count-Mod-SFSE",
-    "en": "No Shield Limit - Shield-Count-Mod-SFSE"
+    "ru": "No Shield Limit",
+    "en": "No Shield Limit"
    }
   },
   {
@@ -11735,8 +11737,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "No Minimum Landing Gear - LandingGear-Count-Mod-SFSE",
-    "en": "No Minimum Landing Gear - LandingGear-Count-Mod-SFSE"
+    "ru": "No Minimum Landing Gear",
+    "en": "No Minimum Landing Gear"
    }
   },
   {
@@ -11766,8 +11768,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "No Reactor Class Requirement - Reactor-Class-Mod-SFSE",
-    "en": "No Reactor Class Requirement - Reactor-Class-Mod-SFSE"
+    "ru": "No Reactor Class Requirement",
+    "en": "No Reactor Class Requirement"
    }
   },
   {
@@ -11799,8 +11801,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Avontech Shipyards - AvontechShipyards",
-    "en": "Avontech Shipyards - AvontechShipyards"
+    "ru": "Avontech Shipyards",
+    "en": "Avontech Shipyards"
    }
   },
   {
@@ -11824,7 +11826,7 @@
    "plugins": [
     "HO_crewslots.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -11863,8 +11865,8 @@
     "fileCount": 35
    },
    "displayName": {
-    "ru": "Flight Displays Retextures - Cockpit Screens All",
-    "en": "Flight Displays Retextures - Cockpit Screens All"
+    "ru": "Flight Displays Retextures",
+    "en": "Flight Displays Retextures"
    }
   },
   {
@@ -11888,7 +11890,7 @@
    "plugins": [
     "Destiny2_armor.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -11896,8 +11898,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Destiny 2 - armor pack - Destiny 2 Armor",
-    "en": "Destiny 2 - armor pack - Destiny 2 Armor"
+    "ru": "Destiny 2 - armor pack",
+    "en": "Destiny 2 - armor pack"
    }
   },
   {
@@ -11929,8 +11931,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Pariah - Armor Mash-Up - ExileAI - Pariah",
-    "en": "Pariah - Armor Mash-Up - ExileAI - Pariah"
+    "ru": "Pariah - Armor Mash-Up",
+    "en": "Pariah - Armor Mash-Up"
    }
   },
   {
@@ -11954,7 +11956,7 @@
    "plugins": [
     "EliteSniperOutfit.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -11987,7 +11989,7 @@
    "plugins": [
     "afe_standalone_scarf.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -11995,8 +11997,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "A Standalone Scarf For Any Spacesuit - Standalone Spacesuit Scarf",
-    "en": "A Standalone Scarf For Any Spacesuit - Standalone Spacesuit Scarf"
+    "ru": "A Standalone Scarf For Any Spacesuit",
+    "en": "A Standalone Scarf For Any Spacesuit"
    }
   },
   {
@@ -12028,8 +12030,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "kine's Armada Skin Pack Repository - kine's Apollo Skin Pack",
-    "en": "kine's Armada Skin Pack Repository - kine's Apollo Skin Pack"
+    "ru": "kine's Apollo Skin Pack",
+    "en": "kine's Apollo Skin Pack"
    }
   },
   {
@@ -12061,8 +12063,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "kine's Armada Skin Pack Repository - kine's Armada Skin Pack",
-    "en": "kine's Armada Skin Pack Repository - kine's Armada Skin Pack"
+    "ru": "kine's Armada Skin Pack",
+    "en": "kine's Armada Skin Pack"
    }
   },
   {
@@ -12094,8 +12096,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "kine's Armada Skin Pack Repository - kine's Heavy Miner Skin Pack   V1.000",
-    "en": "kine's Armada Skin Pack Repository - kine's Heavy Miner Skin Pack   V1.000"
+    "ru": "kine's Heavy Miner Skin Pack",
+    "en": "kine's Heavy Miner Skin Pack"
    }
   },
   {
@@ -12127,8 +12129,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "kine's Armada Skin Pack Repository - kine's Hyperpadded Skin Pack",
-    "en": "kine's Armada Skin Pack Repository - kine's Hyperpadded Skin Pack"
+    "ru": "kine's Hyperpadded Skin Pack",
+    "en": "kine's Hyperpadded Skin Pack"
    }
   },
   {
@@ -12152,7 +12154,7 @@
    "plugins": [
     "kine_spacesuit_luxurious.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -12160,8 +12162,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "kine's Armada Skin Pack Repository - kine's Luxurious Spacesuit Skin Pack  - v1.000",
-    "en": "kine's Armada Skin Pack Repository - kine's Luxurious Spacesuit Skin Pack  - v1.000"
+    "ru": "kine's Luxurious Spacesuit Skin Pack",
+    "en": "kine's Luxurious Spacesuit Skin Pack"
    }
   },
   {
@@ -12193,8 +12195,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "kine's Armada Skin Pack Repository - kine's Power Assist Skin Pack",
-    "en": "kine's Armada Skin Pack Repository - kine's Power Assist Skin Pack"
+    "ru": "kine's Power Assist Skin Pack",
+    "en": "kine's Power Assist Skin Pack"
    }
   },
   {
@@ -12226,8 +12228,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "kine's Armada Skin Pack Repository - kine's Ryujin Stealth Skin Pack",
-    "en": "kine's Armada Skin Pack Repository - kine's Ryujin Stealth Skin Pack"
+    "ru": "kine's Ryujin Stealth Skin Pack",
+    "en": "kine's Ryujin Stealth Skin Pack"
    }
   },
   {
@@ -12259,8 +12261,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "kine's Armada Skin Pack Repository - kine's Scavenger Skin Pack - v1.000",
-    "en": "kine's Armada Skin Pack Repository - kine's Scavenger Skin Pack - v1.000"
+    "ru": "kine's Scavenger Skin Pack",
+    "en": "kine's Scavenger Skin Pack"
    }
   },
   {
@@ -12292,8 +12294,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "kine's Armada Skin Pack Repository - kine's Tactical Agility Skin Pack",
-    "en": "kine's Armada Skin Pack Repository - kine's Tactical Agility Skin Pack"
+    "ru": "kine's Tactical Agility Skin Pack",
+    "en": "kine's Tactical Agility Skin Pack"
    }
   },
   {
@@ -12356,8 +12358,8 @@
     "fileCount": 256
    },
    "displayName": {
-    "ru": "CINE FIDELITY LUTS - CINE FIDELITY 2.1",
-    "en": "CINE FIDELITY LUTS - CINE FIDELITY 2.1"
+    "ru": "CINE FIDELITY LUTS",
+    "en": "CINE FIDELITY LUTS"
    }
   },
   {
@@ -12719,8 +12721,8 @@
     "fileCount": 10
    },
    "displayName": {
-    "ru": "IconSortingTags - Starfield Edition - IconSortingTags (En-De-Es-Fr-It-Pl-Ptbr)",
-    "en": "IconSortingTags - Starfield Edition - IconSortingTags (En-De-Es-Fr-It-Pl-Ptbr)"
+    "ru": "IconSortingTags - Starfield Edition",
+    "en": "IconSortingTags - Starfield Edition"
    }
   },
   {
@@ -12744,7 +12746,7 @@
    "plugins": [
     "TNClassM.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -12752,8 +12754,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "TN's Class M (and Starborn Guardian) Ship Building - TN's Class M Ship Building",
-    "en": "TN's Class M (and Starborn Guardian) Ship Building - TN's Class M Ship Building"
+    "ru": "TN's Class M (and Starborn Guardian) Ship Building",
+    "en": "TN's Class M (and Starborn Guardian) Ship Building"
    }
   },
   {
@@ -12783,8 +12785,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "No Grav Drive Weight Limit - GravDrive-Weight-Mod-SFSE",
-    "en": "No Grav Drive Weight Limit - GravDrive-Weight-Mod-SFSE"
+    "ru": "No Grav Drive Weight Limit",
+    "en": "No Grav Drive Weight Limit"
    }
   },
   {
@@ -12814,8 +12816,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "No Build Below Bay or Invalid Docker Position or Misaligned Landing Gear Errors - Build-Below-Bay-Mod-SFSE",
-    "en": "No Build Below Bay or Invalid Docker Position or Misaligned Landing Gear Errors - Build-Below-Bay-Mod-SFSE"
+    "ru": "No Build Below Bay or Invalid Docker Position or Misaligned Landing Gear Errors",
+    "en": "No Build Below Bay or Invalid Docker Position or Misaligned Landing Gear Errors"
    }
   },
   {
@@ -12845,8 +12847,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "No Unattached Module Error - Allow-Unattached-Modules-Mod-SFSE",
-    "en": "No Unattached Module Error - Allow-Unattached-Modules-Mod-SFSE"
+    "ru": "No Unattached Module Error",
+    "en": "No Unattached Module Error"
    }
   },
   {
@@ -12876,8 +12878,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "No Cockpit Limit - Cockpit-Count-Mod-SFSE",
-    "en": "No Cockpit Limit - Cockpit-Count-Mod-SFSE"
+    "ru": "No Cockpit Limit",
+    "en": "No Cockpit Limit"
    }
   },
   {
@@ -12907,8 +12909,8 @@
     "fileCount": 11
    },
    "displayName": {
-    "ru": "Keelo's Sleek Ship HUD - Keelo'S Sleek Ship HUD - ALL 60 Fps",
-    "en": "Keelo's Sleek Ship HUD - Keelo'S Sleek Ship HUD - ALL 60 Fps"
+    "ru": "Keelo's Sleek Ship HUD",
+    "en": "Keelo's Sleek Ship HUD"
    }
   },
   {
@@ -12932,7 +12934,7 @@
    "plugins": [
     "ShipWorkshopAssignments.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -12972,7 +12974,7 @@
    "plugins": [
     "MojoSTC.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -12980,8 +12982,8 @@
     "fileCount": 2
    },
    "displayName": {
-    "ru": "Starborn Temple Overhaul - Temple Guardian Miniboss - Starborn Temple Guardian",
-    "en": "Starborn Temple Overhaul - Temple Guardian Miniboss - Starborn Temple Guardian"
+    "ru": "Starborn Temple Overhaul - Temple Guardian Miniboss",
+    "en": "Starborn Temple Overhaul - Temple Guardian Miniboss"
    }
   },
   {
@@ -13013,8 +13015,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "ZoNE79 Clothing Pack - ZoNE79 ClothingPack - Standalone (ZBB)",
-    "en": "ZoNE79 Clothing Pack - ZoNE79 ClothingPack - Standalone (ZBB)"
+    "ru": "ZoNE79 Clothing Pack",
+    "en": "ZoNE79 Clothing Pack"
    }
   },
   {
@@ -13038,7 +13040,7 @@
    "plugins": [
     "SpacesuitPack_Standalone_Z.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
    "install": {
     "type": "copyAll",
     "from": "",
@@ -13046,8 +13048,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "ZoNE79 Spacesuit Pack - ZBB - ZoNE79 SpacesuitPack - Standalone ZBB",
-    "en": "ZoNE79 Spacesuit Pack - ZBB - ZoNE79 SpacesuitPack - Standalone ZBB"
+    "ru": "ZoNE79 Spacesuit Pack - ZBB",
+    "en": "ZoNE79 Spacesuit Pack - ZBB"
    }
   },
   {
@@ -13079,8 +13081,8 @@
     "fileCount": 3
    },
    "displayName": {
-    "ru": "Varuun Spacesuit Remade - Varuun Spacesuit Remade (Red)",
-    "en": "Varuun Spacesuit Remade - Varuun Spacesuit Remade (Red)"
+    "ru": "Varuun Spacesuit Remade",
+    "en": "Varuun Spacesuit Remade"
    }
   },
   {
@@ -13112,8 +13114,8 @@
    },
    "order": 369,
    "displayName": {
-    "ru": "Red Dog's Spacer AI Upgrade - RD_Spacer_AI_Overhaul",
-    "en": "Red Dog's Spacer AI Upgrade - RD_Spacer_AI_Overhaul"
+    "ru": "Red Dog's Spacer AI Upgrade",
+    "en": "Red Dog's Spacer AI Upgrade"
    }
   },
   {
@@ -13145,8 +13147,8 @@
    },
    "order": 370,
    "displayName": {
-    "ru": "Red Dog's Crimson Fleet AI Upgrade - RD_Pirate_AI_Overhaul",
-    "en": "Red Dog's Crimson Fleet AI Upgrade - RD_Pirate_AI_Overhaul"
+    "ru": "Red Dog's Crimson Fleet AI Upgrade",
+    "en": "Red Dog's Crimson Fleet AI Upgrade"
    }
   },
   {
@@ -13178,8 +13180,8 @@
    },
    "order": 371,
    "displayName": {
-    "ru": "Red Dog's Ecliptic AI Upgrade - RD_Ecliptic_AI_Overhaul",
-    "en": "Red Dog's Ecliptic AI Upgrade - RD_Ecliptic_AI_Overhaul"
+    "ru": "Red Dog's Ecliptic AI Upgrade",
+    "en": "Red Dog's Ecliptic AI Upgrade"
    }
   },
   {
@@ -13211,8 +13213,8 @@
    },
    "order": 372,
    "displayName": {
-    "ru": "Red Dog's Va'ruun Zealot AI Upgrade - RD_Varuun_AI_Overhaul",
-    "en": "Red Dog's Va'ruun Zealot AI Upgrade - RD_Varuun_AI_Overhaul"
+    "ru": "Red Dog's Va'ruun Zealot AI Upgrade",
+    "en": "Red Dog's Va'ruun Zealot AI Upgrade"
    }
   },
   {
@@ -13244,8 +13246,8 @@
    },
    "order": 373,
    "displayName": {
-    "ru": "Red Dog's Va'ruun Zealot AI Upgrade - RD_Varuun_SS_AI_Overhaul",
-    "en": "Red Dog's Va'ruun Zealot AI Upgrade - RD_Varuun_SS_AI_Overhaul"
+    "ru": "Red Dog's Va'ruun Zealot AI Upgrade (Shattered Space)",
+    "en": "Red Dog's Va'ruun Zealot AI Upgrade (Shattered Space)"
    }
   },
   {
@@ -13277,8 +13279,8 @@
    },
    "order": 374,
    "displayName": {
-    "ru": "Red Dog's Starborn AI Upgrade - RD_Starborn_AI_Overhaul",
-    "en": "Red Dog's Starborn AI Upgrade - RD_Starborn_AI_Overhaul"
+    "ru": "Red Dog's Starborn AI Upgrade",
+    "en": "Red Dog's Starborn AI Upgrade"
    }
   },
   {
@@ -13310,8 +13312,8 @@
    },
    "order": 375,
    "displayName": {
-    "ru": "True Seamless Grav Jumps SFSE - Seamless Grav Jumps",
-    "en": "True Seamless Grav Jumps SFSE - Seamless Grav Jumps"
+    "ru": "True Seamless Grav Jumps SFSE",
+    "en": "True Seamless Grav Jumps SFSE"
    }
   },
   {
@@ -13341,8 +13343,8 @@
    },
    "order": 376,
    "displayName": {
-    "ru": "Seamless Planet Takeoffs SFSE - SeamlessPlanetTakeoff",
-    "en": "Seamless Planet Takeoffs SFSE - SeamlessPlanetTakeoff"
+    "ru": "Seamless Planet Takeoffs SFSE",
+    "en": "Seamless Planet Takeoffs SFSE"
    }
   },
   {
@@ -13373,8 +13375,8 @@
    },
    "order": 378,
    "displayName": {
-    "ru": "Cleanfield - Keep Starfield Logo",
-    "en": "Cleanfield - Keep Starfield Logo"
+    "ru": "Cleanfield - No-Intro and Clean Menu Fix",
+    "en": "Cleanfield - No-Intro and Clean Menu Fix"
    }
   },
   {
@@ -13486,8 +13488,8 @@
    },
    "order": 381,
    "displayName": {
-    "ru": "Easy Digipick - Easy Digipick",
-    "en": "Easy Digipick - Easy Digipick"
+    "ru": "Easy Digipick (Lockpick)",
+    "en": "Easy Digipick (Lockpick)"
    }
   },
   {
@@ -13519,8 +13521,8 @@
    },
    "order": 382,
    "displayName": {
-    "ru": "Easy Speech - Easy Speech",
-    "en": "Easy Speech - Easy Speech"
+    "ru": "Easy Speech",
+    "en": "Easy Speech"
    }
   },
   {
@@ -13552,8 +13554,8 @@
    },
    "order": 383,
    "displayName": {
-    "ru": "Atmospheric Audio - AtmosphericAudio",
-    "en": "Atmospheric Audio - AtmosphericAudio"
+    "ru": "Atmospheric Audio",
+    "en": "Atmospheric Audio"
    }
   },
   {
@@ -13585,8 +13587,8 @@
    },
    "order": 384,
    "displayName": {
-    "ru": "Crowd Citizens Tweaks",
-    "en": "Crowd Citizens Tweaks"
+    "ru": "Crowd Citizens Tweaks - Age - Clothes - Hair - Body variety based on location etc.",
+    "en": "Crowd Citizens Tweaks - Age - Clothes - Hair - Body variety based on location etc."
    }
   },
   {
@@ -13717,8 +13719,8 @@
    },
    "order": 388,
    "displayName": {
-    "ru": "Partisans - The First Overhaul (Archived)",
-    "en": "Partisans - The First Overhaul (Archived)"
+    "ru": "Partisans - The First Overhaul (Star Wars)",
+    "en": "Partisans - The First Overhaul (Star Wars)"
    }
   },
   {
@@ -13849,8 +13851,8 @@
    },
    "order": 392,
    "displayName": {
-    "ru": "Pathfinder Armor",
-    "en": "Pathfinder Armor"
+    "ru": "Pathfinder armor - Standalone",
+    "en": "Pathfinder armor - Standalone"
    }
   },
   {
@@ -13915,8 +13917,8 @@
    },
    "order": 395,
    "displayName": {
-    "ru": "Starfield Extended - Craftable Quality - Shattered Space Patch",
-    "en": "Starfield Extended - Craftable Quality - Shattered Space Patch"
+    "ru": "Starfield Extended - Craftable Quality (Shattered Space Patch)",
+    "en": "Starfield Extended - Craftable Quality (Shattered Space Patch)"
    }
   },
   {
@@ -13948,8 +13950,8 @@
    },
    "order": 396,
    "displayName": {
-    "ru": "Starfield Extended - Craftable Quality - Terran Armada Patch",
-    "en": "Starfield Extended - Craftable Quality - Terran Armada Patch"
+    "ru": "Starfield Extended - Craftable Quality (Terran Armada Patch)",
+    "en": "Starfield Extended - Craftable Quality (Terran Armada Patch)"
    }
   },
   {
@@ -14014,8 +14016,8 @@
    },
    "order": 398,
    "displayName": {
-    "ru": "Starfield Extended - Craftable Quality Extended - Terran Armada Patch",
-    "en": "Starfield Extended - Craftable Quality Extended - Terran Armada Patch"
+    "ru": "Starfield Extended - Craftable Quality Extended (Terran Armada Patch)",
+    "en": "Starfield Extended - Craftable Quality Extended (Terran Armada Patch)"
    }
   },
   {
@@ -14047,8 +14049,8 @@
    },
    "order": 399,
    "displayName": {
-    "ru": "Starfield Extended - Craftable Quality Extended - Shattered Space Patch",
-    "en": "Starfield Extended - Craftable Quality Extended - Shattered Space Patch"
+    "ru": "Starfield Extended - Craftable Quality Extended (Shattered Space Patch)",
+    "en": "Starfield Extended - Craftable Quality Extended (Shattered Space Patch)"
    }
   },
   {
@@ -14111,8 +14113,8 @@
    },
    "order": 401,
    "displayName": {
-    "ru": "Pathfinder Armor Patch 1.13.61",
-    "en": "Pathfinder Armor Patch 1.13.61"
+    "ru": "Pathfinder Armor Patch",
+    "en": "Pathfinder Armor Patch"
    }
   },
   {
@@ -14142,8 +14144,8 @@
    },
    "order": 402,
    "displayName": {
-    "ru": "Mark M Patch 1.11.36",
-    "en": "Mark M Patch 1.11.36"
+    "ru": "Mark M Patch",
+    "en": "Mark M Patch"
    }
   },
   {
@@ -14173,8 +14175,8 @@
    },
    "order": 403,
    "displayName": {
-    "ru": "Banshee Patch 1.11.36",
-    "en": "Banshee Patch 1.11.36"
+    "ru": "Banshee Patch",
+    "en": "Banshee Patch"
    }
   },
   {
@@ -14204,8 +14206,8 @@
    },
    "order": 404,
    "displayName": {
-    "ru": "Exile Patch 1.11.36",
-    "en": "Exile Patch 1.11.36"
+    "ru": "Exile Patch",
+    "en": "Exile Patch"
    }
   },
   {
@@ -14313,8 +14315,8 @@
     "fileCount": 185
    },
    "displayName": {
-    "ru": "SavrenX Hair - SavrenX Hair 1K",
-    "en": "SavrenX Hair - SavrenX Hair 1K"
+    "ru": "SavrenX Hair",
+    "en": "SavrenX Hair"
    }
   },
   {
@@ -14343,8 +14345,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Dreaming Star - Main Menu - DreamingStarMainMenu",
-    "en": "Dreaming Star - Main Menu - DreamingStarMainMenu"
+    "ru": "Dreaming Star - Main Menu",
+    "en": "Dreaming Star - Main Menu"
    }
   },
   {
@@ -14526,8 +14528,8 @@
     "fileCount": 1
    },
    "displayName": {
-    "ru": "Starmap Cruise",
-    "en": "Starmap Cruise"
+    "ru": "Starmap Cruise - Jump and Cruise from Starmap",
+    "en": "Starmap Cruise - Jump and Cruise from Starmap"
    },
    "guide": {
     "menu": {
@@ -14536,6 +14538,1629 @@
     }
    },
    "author": "ozooma10"
+  },
+  {
+   "id": "Acculander Thruster Fix",
+   "modFolder": "Acculander Thruster Fix",
+   "order": 412,
+   "nexus": {
+    "game": "starfield",
+    "modId": 4630,
+    "fileId": 15986,
+    "filePage": "https://www.nexusmods.com/starfield/mods/4630?tab=files&file_id=15986"
+   },
+   "version": "0.1.1",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "Stroud-Eklund Acculander Thruster Fix-4630-0-1-1-1696671923.7z",
+    "size": 2223,
+    "sha256": "49bb570e56b83a44b230bc4965951bb89146d65ec57d22bb4627fa8e8fd5df93",
+    "localFileName": "Stroud-Eklund Acculander Thruster Fix-4630-0-1-1-1696671923.7z"
+   },
+   "plugins": [],
+   "ru": "noText",
+   "author": "wankingSkeever",
+   "install": {
+    "type": "copyAll",
+    "from": "data",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Acculander Thruster Fix - Stroud-Eklund Landing Gears",
+    "en": "Acculander Thruster Fix - Stroud-Eklund Landing Gears"
+   }
+  },
+  {
+   "id": "Depleted Uranium Rounds Fix",
+   "modFolder": "Depleted Uranium Rounds Fix",
+   "order": 413,
+   "nexus": {
+    "game": "starfield",
+    "modId": 15255,
+    "fileId": 57986,
+    "filePage": "https://www.nexusmods.com/starfield/mods/15255?tab=files&file_id=57986"
+   },
+   "version": "1.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "Depleted Uranium Rounds - Visual Bug Fix-15255-1-0-1762193711.zip",
+    "size": 340998,
+    "sha256": "0a0eb6b9498183bd1cee06469a1b1cfcb56e9f9054f470984ebe52d1912b562f",
+    "localFileName": "Depleted Uranium Rounds - Visual Bug Fix-15255-1-0-1762193711.zip"
+   },
+   "plugins": [
+    "DepletedUraniumRoundsBugFix.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "lKocMoHaBTl",
+   "install": {
+    "type": "copyAll",
+    "from": "ESM",
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Depleted Uranium Rounds - Visual Bug Fix",
+    "en": "Depleted Uranium Rounds - Visual Bug Fix"
+   }
+  },
+  {
+   "id": "Eyewitness Startup Fix",
+   "modFolder": "Eyewitness Startup Fix",
+   "order": 414,
+   "nexus": {
+    "game": "starfield",
+    "modId": 7190,
+    "fileId": 68354,
+    "filePage": "https://www.nexusmods.com/starfield/mods/7190?tab=files&file_id=68354"
+   },
+   "version": "1.0.3",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "61/1e/f4/611ef47c-5187-4be7-b651-d17eece4be4e",
+    "size": 13447,
+    "sha256": "9f4e789c9211cfd96c15505b7eabfe38a1c2757b1ea324728e6784b433674339",
+    "localFileName": "Eyewitness Startup Fix 7190 1.0.3.7z"
+   },
+   "plugins": [
+    "EyewitnessStartupFix.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "ferrari365",
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Eyewitness Startup Fix",
+    "en": "Eyewitness Startup Fix"
+   }
+  },
+  {
+   "id": "Flying Leaves Fix",
+   "modFolder": "Flying Leaves Fix",
+   "order": 415,
+   "nexus": {
+    "game": "starfield",
+    "modId": 10333,
+    "fileId": 39253,
+    "filePage": "https://www.nexusmods.com/starfield/mods/10333?tab=files&file_id=39253"
+   },
+   "version": "1.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "Flying leaves fix-10333-1-0-1719899388.zip",
+    "size": 98525,
+    "sha256": "e86825cfb3c7b036a1966fdec4b95ce2c32bbc0548851a1dfc3cbbfa0ea9f559",
+    "localFileName": "Flying leaves fix-10333-1-0-1719899388.zip"
+   },
+   "plugins": [],
+   "ru": "noText",
+   "author": "luxor8071",
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Flying leaves fix",
+    "en": "Flying leaves fix"
+   }
+  },
+  {
+   "id": "Following Asteroids Fix",
+   "modFolder": "Following Asteroids Fix",
+   "order": 416,
+   "nexus": {
+    "game": "starfield",
+    "modId": 5975,
+    "fileId": 63396,
+    "filePage": "https://www.nexusmods.com/starfield/mods/5975?tab=files&file_id=63396"
+   },
+   "version": "0.1.1",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "Following Asteroids Fix-5975-0-1-1-1776532987.7z",
+    "size": 1763,
+    "sha256": "9f596d44d4c3801dc8eebf239026bba3b5e80c64aa973c969190f70033895e66",
+    "localFileName": "Following Asteroids Fix-5975-0-1-1-1776532987.7z"
+   },
+   "plugins": [
+    "Following Asteroid Fix.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "wankingSkeever",
+   "install": {
+    "type": "copyAll",
+    "from": "data",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Following Asteroids Fix - Stalking Objects Solution",
+    "en": "Following Asteroids Fix - Stalking Objects Solution"
+   }
+  },
+  {
+   "id": "Rug Seam Fix",
+   "modFolder": "Rug Seam Fix",
+   "order": 417,
+   "nexus": {
+    "game": "starfield",
+    "modId": 13287,
+    "fileId": 50654,
+    "filePage": "https://www.nexusmods.com/starfield/mods/13287?tab=files&file_id=50654"
+   },
+   "version": "1.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "Rug Seam Fix-13287-1-0-1740243500.7z",
+    "size": 9263,
+    "sha256": "8ba872cbed20cd2e30e987f6a4d0ad282a580146b2cfddaf802b7230295b51c9",
+    "localFileName": "Rug Seam Fix-13287-1-0-1740243500.7z"
+   },
+   "plugins": [
+    "RugSeamFix.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "SkyBorik",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Rug Seam Fix",
+    "en": "Rug Seam Fix"
+   }
+  },
+  {
+   "id": "Trackers Alliance Space Bounties Fix",
+   "modFolder": "Trackers Alliance Space Bounties Fix",
+   "order": 418,
+   "nexus": {
+    "game": "starfield",
+    "modId": 16666,
+    "fileId": 63536,
+    "filePage": "https://www.nexusmods.com/starfield/mods/16666?tab=files&file_id=63536"
+   },
+   "version": "1.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "Trackers Alliance Space Bounties-16666-1-0-1776625170.7z",
+    "size": 2615,
+    "sha256": "067b8af6e28deaa240c0ac1f2a828527e2a467c2c3c25c513e6c0a44f268d710",
+    "localFileName": "Trackers Alliance Space Bounties-16666-1-0-1776625170.7z"
+   },
+   "plugins": [
+    "TrackersAllianceSpaceBounties.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "EgoBallistic",
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Trackers Alliance Space Bounties Fix",
+    "en": "Trackers Alliance Space Bounties Fix"
+   }
+  },
+  {
+   "id": "Freeze Fix",
+   "modFolder": "Freeze Fix",
+   "order": 419,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18536,
+    "fileId": 74963,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18536?tab=files&file_id=74963"
+   },
+   "version": "1.6.2",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "7f/ef/39/7fef39c5-1ce2-49a7-a030-6754db112573",
+    "size": 149207,
+    "sha256": "2dd4f649f1539213c8ee9bd020935b22debc3c372d33c493189f537dc6ee1643",
+    "localFileName": "StarfieldFreezeFix 18536 1.6.2.zip"
+   },
+   "plugins": [],
+   "ru": "noText",
+   "author": "baekordzn",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Starfield Freeze Fix",
+    "en": "Starfield Freeze Fix"
+   }
+  },
+  {
+   "id": "Inventory Rotation Fix",
+   "modFolder": "Inventory Rotation Fix",
+   "order": 420,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18941,
+    "fileId": 75032,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18941?tab=files&file_id=75032"
+   },
+   "version": "1.1.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "27/5e/a5/275ea589-1a3e-45b5-a250-8f7418b39481",
+    "size": 4192,
+    "sha256": "f73e73bbbc0d392ee78db3e70f3c12b25262af9584aeb79f45f67148af754855",
+    "localFileName": "Inventory Rotation Fix 1.1.0 18941 1.1.0.zip"
+   },
+   "plugins": [
+    "InventoryRotationFix.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "taosecurity",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Inventory Rotation Fix",
+    "en": "Inventory Rotation Fix"
+   }
+  },
+  {
+   "id": "Constellation Followers TGAH Patch",
+   "modFolder": "Constellation Followers TGAH Patch",
+   "order": 421,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18979,
+    "fileId": 75302,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18979?tab=files&file_id=75302"
+   },
+   "version": "1.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "2f/e5/4f/2fe54fe1-8a83-41b0-a01c-086bd565fa4d",
+    "size": 7451,
+    "sha256": "1dc00ef1b6ccc4627a9987d6f5525c962366a3484159dba142b8a316c179cd67",
+    "localFileName": "The Gang's All Here - Patch 18979 1.0.zip"
+   },
+   "plugins": [
+    "Mosher_BCCB_TGAH_Patch.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "MosherH",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Truly Fixed and Restored Constellation Followers Dialogues (патч для The Gang's All Here)",
+    "en": "Truly Fixed and Restored Constellation Followers Dialogues (patch for The Gang's All Here)"
+   }
+  },
+  {
+   "id": "Constellation Followers Dialogues",
+   "modFolder": "Constellation Followers Dialogues",
+   "order": 422,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18979,
+    "fileId": 75274,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18979?tab=files&file_id=75274"
+   },
+   "version": "1.1",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "d9/7a/9e/d97a9e84-f363-43f2-a3d6-4ec91ad147cc",
+    "size": 31915,
+    "sha256": "76c95fd18f867ac73b5e95d106ed425401b2b472fe49b61f1a90be2a2ba08643",
+    "localFileName": "Restored Constellation Followers Dialogues 18979 1.1.zip"
+   },
+   "plugins": [
+    "Mosher_BetterConstellationConversationBehavior.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "MosherH",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Truly Fixed and Restored Constellation Followers Dialogues",
+    "en": "Truly Fixed and Restored Constellation Followers Dialogues"
+   }
+  },
+  {
+   "id": "Compact Mission Menu",
+   "modFolder": "Compact Mission Menu",
+   "order": 423,
+   "nexus": {
+    "game": "starfield",
+    "modId": 682,
+    "fileId": 61820,
+    "filePage": "https://www.nexusmods.com/starfield/mods/682?tab=files&file_id=61820"
+   },
+   "version": "3.0.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "Compact Mission UI-682-3-0-1775604296.zip",
+    "size": 1433333,
+    "sha256": "95ef085144b1a65c5c922a2d27bc6b86bfe2eabf9b3b1906770a1c14e40f0a02",
+    "localFileName": "Compact Mission UI-682-3-0-1775604296.zip"
+   },
+   "plugins": [],
+   "ru": "noText",
+   "author": "Stentorious",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Compact Mission Menu",
+    "en": "Compact Mission Menu"
+   }
+  },
+  {
+   "id": "Favorites Menu Grid",
+   "modFolder": "Favorites Menu Grid",
+   "order": 424,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18125,
+    "fileId": 74811,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18125?tab=files&file_id=74811"
+   },
+   "version": "1.1.1",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "68/ba/b5/68bab5cf-7ae0-4612-9b12-287f118ba20e",
+    "size": 434824,
+    "sha256": "d75deef3acaf28df52479e625b5a84557928931287f43fbabc4c85999ebdd0a7",
+    "localFileName": "FavoritesMenuGrid1.1.1 18125 1.1.1.zip"
+   },
+   "plugins": [],
+   "ru": "noText",
+   "author": "LX6R",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 3
+   },
+   "displayName": {
+    "ru": "Favorites Menu Grid - SFSE",
+    "en": "Favorites Menu Grid - SFSE"
+   }
+  },
+  {
+   "id": "Ship Power Allocation Fix",
+   "modFolder": "Ship Power Allocation Fix",
+   "order": 425,
+   "nexus": {
+    "game": "starfield",
+    "modId": 6707,
+    "fileId": 63391,
+    "filePage": "https://www.nexusmods.com/starfield/mods/6707?tab=files&file_id=63391"
+   },
+   "version": "0.1.3",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "Ship Power Allocation Fix-6707-0-1-3-1776532473.7z",
+    "size": 2994,
+    "sha256": "0c23f4ff1ed23761680d04ce4d5dcbd1ee623178883b416d850bc79721b4627d",
+    "localFileName": "Ship Power Allocation Fix-6707-0-1-3-1776532473.7z"
+   },
+   "plugins": [
+    "Ship Power Fix.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "wankingSkeever",
+   "install": {
+    "type": "copyAll",
+    "from": "data",
+    "fomod": false,
+    "fileCount": 3
+   },
+   "displayName": {
+    "ru": "Ship Power Allocation Fix - Revert Unwanted Power Changes",
+    "en": "Ship Power Allocation Fix - Revert Unwanted Power Changes"
+   }
+  },
+  {
+   "id": "Complete Planet Survey",
+   "modFolder": "Complete Planet Survey",
+   "order": 426,
+   "nexus": {
+    "game": "starfield",
+    "modId": 16493,
+    "fileId": 75545,
+    "filePage": "https://www.nexusmods.com/starfield/mods/16493?tab=files&file_id=75545"
+   },
+   "version": "1.7.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "47/a5/7e/47a57e36-4f3d-4d75-865d-e1cc0d555727",
+    "size": 418151,
+    "sha256": "a4c692bea6fe84265ce2e7053ad66d46276b7b53203d4c8145204502df1c10c4",
+    "localFileName": "Complete Planet Survey 16493 1.7.0.zip"
+   },
+   "plugins": [
+    "CompletePlanetSurvey.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "pjmagee",
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false,
+    "fileCount": 6
+   },
+   "displayName": {
+    "ru": "Complete Planet Survey",
+    "en": "Complete Planet Survey"
+   }
+  },
+  {
+   "id": "Starware Search Engine",
+   "modFolder": "Starware Search Engine",
+   "order": 427,
+   "nexus": {
+    "game": "starfield",
+    "modId": 13643,
+    "fileId": 67897,
+    "filePage": "https://www.nexusmods.com/starfield/mods/13643?tab=files&file_id=67897"
+   },
+   "version": "7.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "74/0a/81/740a8151-e4cd-4b0a-81bf-fc39419d2c45",
+    "size": 164455,
+    "sha256": "237671f9b19491e3db8eda89e2b10cc34e38adb0fce08c33be43f8539567db45",
+    "localFileName": "Starware Search Engine - SFSE 13643 7.0.zip"
+   },
+   "plugins": [],
+   "ru": "noText",
+   "author": "LarannKiar",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 3
+   },
+   "displayName": {
+    "ru": "Starware Search Engine - SFSE",
+    "en": "Starware Search Engine - SFSE"
+   }
+  },
+  {
+   "id": "Scanner Path Improvements",
+   "modFolder": "Scanner Path Improvements",
+   "order": 428,
+   "nexus": {
+    "game": "starfield",
+    "modId": 6924,
+    "fileId": 67899,
+    "filePage": "https://www.nexusmods.com/starfield/mods/6924?tab=files&file_id=67899"
+   },
+   "version": "5.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "12/d6/d3/12d6d371-e56d-4037-844e-e891df0d740a",
+    "size": 78498,
+    "sha256": "e98e3ead251e9e2574792caf159adeb1299bae331e07bed9cd584697c15d9cf7",
+    "localFileName": "Scanner Closest Path Highlight Improvements 6924 5.0.zip"
+   },
+   "plugins": [],
+   "ru": "noText",
+   "author": "LarannKiar",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Scanner Closest Path Highlight Improvements",
+    "en": "Scanner Closest Path Highlight Improvements"
+   }
+  },
+  {
+   "id": "Landing Bay Cargo Access",
+   "modFolder": "Landing Bay Cargo Access",
+   "order": 429,
+   "nexus": {
+    "game": "starfield",
+    "modId": 11972,
+    "fileId": 53797,
+    "filePage": "https://www.nexusmods.com/starfield/mods/11972?tab=files&file_id=53797"
+   },
+   "version": "1.1.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "Landing Bay Cargo Access-11972-1-1-0-1749929925.zip",
+    "size": 2768,
+    "sha256": "37151389302ef050d8c1e354c4577383582a2d26142b080c51b5e3bf986442cd",
+    "localFileName": "Landing Bay Cargo Access-11972-1-1-0-1749929925.zip"
+   },
+   "plugins": [
+    "SP2_LandingBayCargoAccess.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "skinnypig2",
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Landing Bay Cargo Access",
+    "en": "Landing Bay Cargo Access"
+   }
+  },
+  {
+   "id": "Summoning of Ship",
+   "modFolder": "Summoning of Ship",
+   "order": 430,
+   "nexus": {
+    "game": "starfield",
+    "modId": 6216,
+    "fileId": 63394,
+    "filePage": "https://www.nexusmods.com/starfield/mods/6216?tab=files&file_id=63394"
+   },
+   "version": "0.1.7",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "Summoning of Ship - Ship Remote Control-6216-0-1-7-1776532738.7z",
+    "size": 6581,
+    "sha256": "44ba008a29d1fc285bc485e6892ded07f902eac02e9a16f5d5f89d5d89967f8a",
+    "localFileName": "Summoning of Ship - Ship Remote Control-6216-0-1-7-1776532738.7z"
+   },
+   "plugins": [
+    "Ship Remote Control.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "wankingSkeever",
+   "install": {
+    "type": "copyAll",
+    "from": "data",
+    "fomod": false,
+    "fileCount": 7
+   },
+   "displayName": {
+    "ru": "Summoning of Ship - Ship Remote Control - Land - Take off - Set gravity",
+    "en": "Summoning of Ship - Ship Remote Control - Land - Take off - Set gravity"
+   }
+  },
+  {
+   "id": "Terran Armada Delayed",
+   "modFolder": "Terran Armada Delayed",
+   "order": 431,
+   "nexus": {
+    "game": "starfield",
+    "modId": 16373,
+    "fileId": 62086,
+    "filePage": "https://www.nexusmods.com/starfield/mods/16373?tab=files&file_id=62086"
+   },
+   "version": "1.2",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "Terran Armada Delayed by Main Quest Progress-16373-1-2-1775687117.7z",
+    "size": 1919,
+    "sha256": "d3e60528500a742f2dd31e95f092ca93477830ea153cdca5a3364eac0af76deb",
+    "localFileName": "Terran Armada Delayed by Main Quest Progress-16373-1-2-1775687117.7z"
+   },
+   "plugins": [
+    "Aurie_TerranArmadaDelayedByMQ.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "Aurelianis",
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Terran Armada Delayed",
+    "en": "Terran Armada Delayed"
+   }
+  },
+  {
+   "id": "Eat and Drink Animations",
+   "modFolder": "Eat and Drink Animations",
+   "order": 432,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18697,
+    "fileId": 74718,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18697?tab=files&file_id=74718"
+   },
+   "version": "1.5",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "4a/eb/ed/4aebed05-5af4-436d-87d3-c8a89ddfa5e1",
+    "size": 10311370,
+    "sha256": "bae16521d1d05a0bbb8ca516046e436da860167bad251f9b54b7838c6bade4b3",
+    "localFileName": "Player Eat and Drink Animations 1.5 18697 1.5.rar"
+   },
+   "plugins": [
+    "PlayerEatDrinkAnimations.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "EagleFour",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Player Eat And Drink Animations",
+    "en": "Player Eat And Drink Animations"
+   }
+  },
+  {
+   "id": "Aid Animations",
+   "modFolder": "Aid Animations",
+   "order": 433,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18731,
+    "fileId": 74717,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18731?tab=files&file_id=74717"
+   },
+   "version": "1.3",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "15/b3/76/15b3768b-265a-4792-a377-a32c97dcd9dc",
+    "size": 967849,
+    "sha256": "116157faab72a6a95964c829740285f555b4202fa9395f27953cafa68fd86cda",
+    "localFileName": "Player Aid Animations 1.3 18731 1.3.rar"
+   },
+   "plugins": [
+    "PlayerAidAnimations.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "EagleFour",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Player Aid Animations",
+    "en": "Player Aid Animations"
+   }
+  },
+  {
+   "id": "Running with Hands",
+   "modFolder": "Running with Hands",
+   "order": 434,
+   "nexus": {
+    "game": "starfield",
+    "modId": 16234,
+    "fileId": 61399,
+    "filePage": "https://www.nexusmods.com/starfield/mods/16234?tab=files&file_id=61399"
+   },
+   "version": "1.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "RunningWithHands Loose 1.0-16234-1-0-1774407784.zip",
+    "size": 4354,
+    "sha256": "14f3d6939df2f3e3d0fa2ad6629689f4ca90d6219ab24868c538876c741a536b",
+    "localFileName": "RunningWithHands Loose 1.0-16234-1-0-1774407784.zip"
+   },
+   "plugins": [],
+   "ru": "noText",
+   "author": "neeher",
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "First Person Running with Hands",
+    "en": "First Person Running with Hands"
+   }
+  },
+  {
+   "id": "Height Variance",
+   "modFolder": "Height Variance",
+   "order": 435,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18630,
+    "fileId": 74438,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18630?tab=files&file_id=74438"
+   },
+   "version": "1.7",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "e8/95/dd/e895dd1d-5dcb-4c7d-8268-768b913a02e8",
+    "size": 18628,
+    "sha256": "2bd021610437dbb9c6f57fe5eac84595c6b2142901389f10c9f3d17ebdb114b9",
+    "localFileName": "Height Variance 18630 1.7.zip"
+   },
+   "plugins": [
+    "HeightVariance.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "najt42",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 5
+   },
+   "displayName": {
+    "ru": "Height Variance",
+    "en": "Height Variance"
+   }
+  },
+  {
+   "id": "Facial Expression Enhancement",
+   "modFolder": "Facial Expression Enhancement",
+   "order": 436,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18729,
+    "fileId": 74797,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18729?tab=files&file_id=74797"
+   },
+   "version": "3",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "c6/c8/53/c6c853b6-d2b0-4365-8dc3-c3595043dda5",
+    "size": 332992513,
+    "sha256": "ed67e2b4b05d4c8d93e0530be74468d1146c9295ad37726e1efc25ab20fb4f3e",
+    "localFileName": "Facial Expression Enhancement V3.0.3 18729 3.zip"
+   },
+   "plugins": [
+    "Facial Expression Enhancement.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "coconuthead2129",
+   "install": {
+    "type": "files",
+    "fomod": true,
+    "map": [
+     [
+      "Core/Facial Expression Enhancement.esm",
+      "Facial Expression Enhancement.esm"
+     ],
+     [
+      "Geometry/Goofy/meshes",
+      "meshes"
+     ]
+    ],
+    "fileCount": 124,
+    "note": "FOMOD: основной esm + вариант Goofy, как в тесте Funky 12.12"
+   },
+   "displayName": {
+    "ru": "Facial Expression Enhancement",
+    "en": "Facial Expression Enhancement"
+   },
+   "blocked": true,
+   "blockedReason": "Funky 12.12: «убирай!» (в разговорах лица стали не те, вариант Goofy). Убран из выпуска."
+  },
+  {
+   "id": "FullMagazines",
+   "modFolder": "FullMagazines",
+   "order": 437,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18777,
+    "fileId": 74077,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18777?tab=files&file_id=74077"
+   },
+   "version": "1.1",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "94/da/65/94da6528-ec22-4fc8-bfac-15ffd9335252",
+    "size": 44514663,
+    "sha256": "4b480fe36deb18f88659e090d44f21d4d06eccd765c9a0f76e76b76502c71c9e",
+    "localFileName": "FullMagazines 18777 1.1.zip"
+   },
+   "plugins": [
+    "FullMagazines.esm"
+   ],
+   "ru": "translated",
+   "author": "AlexeyLepestkov",
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false,
+    "fileCount": 207
+   },
+   "displayName": {
+    "ru": "No more identical magazines",
+    "en": "No more identical magazines"
+   }
+  },
+  {
+   "id": "Functional Decor",
+   "modFolder": "Functional Decor",
+   "order": 438,
+   "nexus": {
+    "game": "starfield",
+    "modId": 10789,
+    "fileId": 64052,
+    "filePage": "https://www.nexusmods.com/starfield/mods/10789?tab=files&file_id=64052"
+   },
+   "version": "2.14",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "Functional Decor-10789-2-14-1776955329.zip",
+    "size": 2969990,
+    "sha256": "4541526ab7b713c9c0f2d8fdd5c90ecfc0fbf524be1f729bddfbf4c26eebb364",
+    "localFileName": "Functional Decor-10789-2-14-1776955329.zip"
+   },
+   "plugins": [
+    "FunctionalDecor.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "Betamax76",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 3
+   },
+   "displayName": {
+    "ru": "Betamax's Functional Decor",
+    "en": "Betamax's Functional Decor"
+   }
+  },
+  {
+   "id": "Dark Universe Overtime",
+   "modFolder": "Dark Universe Overtime",
+   "order": 439,
+   "nexus": {
+    "game": "starfield",
+    "modId": 13175,
+    "fileId": 55794,
+    "filePage": "https://www.nexusmods.com/starfield/mods/13175?tab=files&file_id=55794"
+   },
+   "version": "1.1.3",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "Dark Universe Overtime-13175-1-1-3-1755701012.zip",
+    "size": 1623806,
+    "sha256": "e48b4565d22817155b6a81274a33c1a357f035239c4cb09871fcf9cbff44231b",
+    "localFileName": "Dark Universe Overtime-13175-1-1-3-1755701012.zip"
+   },
+   "plugins": [
+    "du_overtime.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "kaosnyrb",
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Dark Universe - Overtime",
+    "en": "Dark Universe - Overtime"
+   }
+  },
+  {
+   "id": "Dogs N Cats",
+   "modFolder": "Dogs N Cats",
+   "order": 440,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18346,
+    "fileId": 73824,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18346?tab=files&file_id=73824"
+   },
+   "version": "1.1",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "c5/14/74/c5147434-a3cb-4503-bf2a-91d07fd6f2c6",
+    "size": 60328108,
+    "sha256": "327675b4c26973a4be6e185a510e9747431e0b02e87ae8e1f86805f4978479e8",
+    "localFileName": "DogsAndCats 1.1 18346 1.1.zip"
+   },
+   "plugins": [
+    "DogsNCatsMeshProbe.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "comespm",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 3
+   },
+   "displayName": {
+    "ru": "Dogs N Cats",
+    "en": "Dogs N Cats"
+   }
+  },
+  {
+   "id": "Furnished Starborn Ship",
+   "modFolder": "Furnished Starborn Ship",
+   "order": 441,
+   "nexus": {
+    "game": "starfield",
+    "modId": 8009,
+    "fileId": 73080,
+    "filePage": "https://www.nexusmods.com/starfield/mods/8009?tab=files&file_id=73080"
+   },
+   "version": "3.4",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "fa/32/99/fa32992b-2d70-46e4-8499-d1718e480107",
+    "size": 11895147,
+    "sha256": "7d66ed72d30dc6425a4932a8ff79f8fa77db5984b4b31837adeda77be5b2b22a",
+    "localFileName": "Furnished Starborn Ship 8009 3.4.7z"
+   },
+   "plugins": [
+    "FurnishedStarbornShip.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "GrafPanzer",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 3
+   },
+   "displayName": {
+    "ru": "Furnished Starborn Ship",
+    "en": "Furnished Starborn Ship"
+   }
+  },
+  {
+   "id": "Furnish Your Fleet",
+   "modFolder": "Furnish Your Fleet",
+   "order": 442,
+   "nexus": {
+    "game": "starfield",
+    "modId": 12202,
+    "fileId": 49970,
+    "filePage": "https://www.nexusmods.com/starfield/mods/12202?tab=files&file_id=49970"
+   },
+   "version": "1.71",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "vivs_FurnishYourFleet.zip-12202-1-71-1738287664.zip",
+    "size": 393192,
+    "sha256": "5ef0b2986868348c0fb1dde26970569430964600e765c08f3bc30df11c44faeb",
+    "localFileName": "vivs_FurnishYourFleet.zip-12202-1-71-1738287664.zip"
+   },
+   "plugins": [
+    "vivs_furnishyourfleet.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "Miss O Plays",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Furnish Your Fleet",
+    "en": "Furnish Your Fleet"
+   }
+  },
+  {
+   "id": "More Visualized Docking",
+   "modFolder": "More Visualized Docking",
+   "order": 443,
+   "nexus": {
+    "game": "starfield",
+    "modId": 4679,
+    "fileId": 64526,
+    "filePage": "https://www.nexusmods.com/starfield/mods/4679?tab=files&file_id=64526"
+   },
+   "version": "1.3.2",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "More Visualized Docking-4679-1-3-2-1777320685.zip",
+    "size": 991963,
+    "sha256": "a286653d05fae6c7ed0257eafafb0cb2d49484e40cd21e14f75b22777d2b54ec",
+    "localFileName": "More Visualized Docking-4679-1-3-2-1777320685.zip"
+   },
+   "plugins": [
+    "MoreVisualizedDocking.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "lKocMoHaBTl",
+   "install": {
+    "type": "copyAll",
+    "from": "Default",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "More Visualized Docking",
+    "en": "More Visualized Docking"
+   }
+  },
+  {
+   "id": "SOL Outpost Lighting",
+   "modFolder": "SOL Outpost Lighting",
+   "order": 446,
+   "nexus": {
+    "game": "starfield",
+    "modId": 11452,
+    "fileId": 43239,
+    "filePage": "https://www.nexusmods.com/starfield/mods/11452?tab=files&file_id=43239"
+   },
+   "version": "1.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "SOL - Base version-11452-1-0-1725683074.zip",
+    "size": 654,
+    "sha256": "24b3e5d01b282cd5f163fa7f1a644753b7003539da125ba418f6e5418792e8a5",
+    "localFileName": "SOL - Base version-11452-1-0-1725683074.zip"
+   },
+   "plugins": [
+    "SOL - Sensible Outpost Lighting.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "BosDragon",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "SOL - Sensible Outpost Lighting",
+    "en": "SOL - Sensible Outpost Lighting"
+   }
+  },
+  {
+   "id": "Civilian Traffic",
+   "modFolder": "Civilian Traffic",
+   "order": 454,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18913,
+    "fileId": 74956,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18913?tab=files&file_id=74956"
+   },
+   "version": "1.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "00/60/c2/0060c26b-f97a-4fbf-b4af-0cb565446d45",
+    "size": 7489,
+    "sha256": "3333cc74cc8711eb9b83a6cbde82096396e4317391250f059ab5d3ace79925c9",
+    "localFileName": "Civilian Traffic - Settled Systems Only 18913 1.0.zip"
+   },
+   "plugins": [
+    "CivilianTraffic.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "najt42",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Civilian Traffic - Settled Systems Only",
+    "en": "Civilian Traffic - Settled Systems Only"
+   }
+  },
+  {
+   "id": "Vacuum Muffle",
+   "modFolder": "Vacuum Muffle",
+   "order": 455,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18963,
+    "fileId": 75767,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18963?tab=files&file_id=75767"
+   },
+   "version": "1.1",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "9a/c2/22/9ac2226a-fabe-4830-8deb-3673b4623b39",
+    "size": 2795,
+    "sha256": "e200f355784225eccd35c70153e355f8c20db49bfecbc368e06c652cadae8dde",
+    "localFileName": "Dys Vacuummuffle 18963 1.1.zip"
+   },
+   "plugins": [
+    "dys_vacuummuffle.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "DysNovus",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Dys' Vacuum Muffle",
+    "en": "Dys' Vacuum Muffle"
+   }
+  },
+  {
+   "id": "GalBank Signages",
+   "modFolder": "GalBank Signages",
+   "order": 456,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18943,
+    "fileId": 75039,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18943?tab=files&file_id=75039"
+   },
+   "version": "1.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "3c/77/5f/3c775f9c-9511-416b-83a6-a55456d36b31",
+    "size": 150525,
+    "sha256": "113ed403a4fa2ed76aaf36445298e6f3807f4f2792f9bc5e8c98d14830837adb",
+    "localFileName": "Galbank Signage Improvements - EN 18943 1.0.zip"
+   },
+   "plugins": [],
+   "ru": "noText",
+   "author": "aogara",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "GalBank Signages - Fix and Improvements",
+    "en": "GalBank Signages - Fix and Improvements"
+   }
+  },
+  {
+   "id": "Multilingual Neon Adverts",
+   "modFolder": "Multilingual Neon Adverts",
+   "order": 457,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18828,
+    "fileId": 74404,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18828?tab=files&file_id=74404"
+   },
+   "version": "1.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "5c/81/f5/5c81f5e3-370f-4454-8554-913540afb0c1",
+    "size": 12458354,
+    "sha256": "4795e07513a0fe2b4edce2739c79c93dbe6a2d000273e32c31f6a703aca5b7cc",
+    "localFileName": "Multilingual Neon Adverts 18828 1.0.zip"
+   },
+   "plugins": [
+    "MultilingualNeonAdverts.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "najt42",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Multilingual Neon Adverts",
+    "en": "Multilingual Neon Adverts"
+   }
+  },
+  {
+   "id": "Camera Noise",
+   "modFolder": "Camera Noise",
+   "order": 458,
+   "nexus": {
+    "game": "starfield",
+    "modId": 16903,
+    "fileId": 74424,
+    "filePage": "https://www.nexusmods.com/starfield/mods/16903?tab=files&file_id=74424"
+   },
+   "version": "1.38",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "8f/fa/20/8ffa2020-7878-4364-9a0c-9fe51bb20839",
+    "size": 260033,
+    "sha256": "00efb72591a3b041b25a6426c87b80e94189b249a882bcf4e924c0bd09e18515",
+    "localFileName": "Camera Noise V1.38 16903 1.38.zip"
+   },
+   "plugins": [],
+   "ru": "noText",
+   "author": "VirusRabby",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Camera Noise",
+    "en": "Camera Noise"
+   }
+  },
+  {
+   "id": "Upgrade Module Sense",
+   "modFolder": "Upgrade Module Sense",
+   "order": 459,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18910,
+    "fileId": 74924,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18910?tab=files&file_id=74924"
+   },
+   "version": "1.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "ef/48/cd/ef48cd23-5142-4130-9e21-b6722fb20cc7",
+    "size": 172045,
+    "sha256": "2452ac020158f410a521fffbc3ffc9da4c5eb23e3f583c8b4e59afa3a273c257",
+    "localFileName": "Upgrade Module Sense 18910 1.0.zip"
+   },
+   "plugins": [
+    "Upgrade_Module_Sense.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "wolkmueller",
+   "install": {
+    "type": "files",
+    "fomod": false,
+    "map": [
+     [
+      "Upgrade_Module_Sense/Upgrade_Module_Sense.esm",
+      "Upgrade_Module_Sense.esm"
+     ],
+     [
+      "Upgrade_Module_Sense/Upgrade_Module_Sense - Main.ba2",
+      "Upgrade_Module_Sense - Main.ba2"
+     ]
+    ],
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Upgrade Module Sense",
+    "en": "Upgrade Module Sense"
+   }
+  },
+  {
+   "id": "Cinematic Conversation Camera",
+   "modFolder": "Cinematic Conversation Camera",
+   "order": 462,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18926,
+    "fileId": 75287,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18926?tab=files&file_id=75287"
+   },
+   "version": "1.2.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "76/a4/58/76a458e3-2d45-4465-9ac9-8a6abdfd5130",
+    "size": 5007416,
+    "sha256": "64ef37ec603f3f0213a76f6fb2e8f82f21462a139b15e714815212ee1478b04b",
+    "localFileName": "CinematicConversationCameraSF 18926 1.2.0.zip"
+   },
+   "plugins": [],
+   "ru": "translated",
+   "author": "chosti",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 6
+   },
+   "displayName": {
+    "ru": "Cinematic Conversation Camera for Starfield",
+    "en": "Cinematic Conversation Camera for Starfield"
+   }
+  },
+  {
+   "id": "Civilian POIs",
+   "modFolder": "Civilian POIs",
+   "order": 463,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18971,
+    "fileId": 75478,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18971?tab=files&file_id=75478"
+   },
+   "version": "1.2",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "fe/4e/d5/fe4ed58a-0b47-4570-932b-972f730904fc",
+    "size": 22926936,
+    "sha256": "e7eff201054e9988247f47f1ca8f4cc42a11547ef27bec7db66c04c806af6c6e",
+    "localFileName": "Civilian POIs - Settlements and Outposts 18971 1.2.zip"
+   },
+   "plugins": [
+    "CivilianPOIs.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "najt42",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Civilian POIs - Settlements and Outposts",
+    "en": "Civilian POIs - Settlements and Outposts"
+   }
+  },
+  {
+   "id": "Just Simple Holsters",
+   "modFolder": "Just Simple Holsters",
+   "order": 464,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18967,
+    "fileId": 75234,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18967?tab=files&file_id=75234"
+   },
+   "version": "1.5",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "44/1a/8e/441a8e68-0266-4898-af6d-a1cb24eb9739",
+    "size": 9399,
+    "sha256": "906dbbd807ac3dae452324e2116fbed246060fc4c6a231dc6a950ba9c7309511",
+    "localFileName": "Just Simple Holsters 1.5 18967 1.5.7z"
+   },
+   "plugins": [
+    "JustSimpleHolsters.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "Rebelember",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 3
+   },
+   "displayName": {
+    "ru": "Just Simple Holsters",
+    "en": "Just Simple Holsters"
+   }
+  },
+  {
+   "id": "Player Helmet Animation",
+   "modFolder": "Player Helmet Animation",
+   "order": 465,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18872,
+    "fileId": 74702,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18872?tab=files&file_id=74702"
+   },
+   "version": "1.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "f4/7d/1e/f47d1efb-259d-4257-8587-29b7de174c2b",
+    "size": 3472040,
+    "sha256": "f37d79a28f88862f9ac4ac226377baa46a6c7820d5dab65323822327188664b5",
+    "localFileName": "PlayerHelmetAnimation 1.0 18872 1.0.zip"
+   },
+   "plugins": [
+    "PlayerHelmetToggle.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "EagleFour",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 21
+   },
+   "displayName": {
+    "ru": "Player Helmet Animation",
+    "en": "Player Helmet Animation"
+   }
+  },
+  {
+   "id": "Ship AI Performance Fix",
+   "modFolder": "Ship AI Performance Fix",
+   "order": 466,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18857,
+    "fileId": 74585,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18857?tab=files&file_id=74585"
+   },
+   "version": "1.1",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "cb/a5/e2/cba5e24a-0f8e-4c99-ba65-c9368283f7cf",
+    "size": 9873,
+    "sha256": "a13205683720b8ea65d49d323c5ce5e5493f4417f76003819be05bf3395a0d3a",
+    "localFileName": "ShipAIPerformanceFix 1.0.0 18857 1.1.zip"
+   },
+   "plugins": [],
+   "ru": "noText",
+   "author": "XxshaokhonxX",
+   "install": {
+    "type": "copyAll",
+    "from": "ShipAIPerformanceFix-1.0.0",
+    "fomod": false,
+    "fileCount": 3
+   },
+   "displayName": {
+    "ru": "Enemy Ship AI optimisations",
+    "en": "Enemy Ship AI optimisations"
+   }
+  },
+  {
+   "id": "Turret Limit Fix",
+   "modFolder": "Turret Limit Fix",
+   "order": 467,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18856,
+    "fileId": 74748,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18856?tab=files&file_id=74748"
+   },
+   "version": "1.0.2",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "a3/c8/c0/a3c8c0f0-de36-4b34-95ea-b2aa0ea94250",
+    "size": 19981,
+    "sha256": "23e203d8af722bdf152ab1ee339aea53d0401ee2ae5225e698c73f0679bff34c",
+    "localFileName": "TurretLimitFix 1.0.2 18856 1.0.2.zip"
+   },
+   "plugins": [],
+   "ru": "noText",
+   "author": "XxshaokhonxX",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 3
+   },
+   "displayName": {
+    "ru": "Ship Turret Limit Increase",
+    "en": "Ship Turret Limit Increase"
+   }
+  },
+  {
+   "id": "Color Your Ship Interiors",
+   "modFolder": "Color Your Ship Interiors",
+   "order": 468,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18902,
+    "fileId": 74859,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18902?tab=files&file_id=74859"
+   },
+   "version": "1",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "73/82/1b/73821b6e-f9dd-4005-a48c-2c98ca711226",
+    "size": 15753608,
+    "sha256": "280b0f777392d7407d25e5a90bc6fca8072e5bea67b6dd4748dc30373864903b",
+    "localFileName": "Color Your Ship Interiors 18902 1.zip"
+   },
+   "plugins": [
+    "x2357coloryourinteriors.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "X2357",
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false,
+    "fileCount": 4
+   },
+   "displayName": {
+    "ru": "Color Your Ship Interiors",
+    "en": "Color Your Ship Interiors"
+   }
+  },
+  {
+   "id": "Starfield Memory Fixes - Memory Fixes",
+   "modFolder": "Starfield Memory Fixes - Memory Fixes",
+   "order": 320,
+   "nexus": {
+    "game": "starfield",
+    "modId": 14925,
+    "fileId": 67895,
+    "filePage": "https://www.nexusmods.com/starfield/mods/14925?tab=files&file_id=67895"
+   },
+   "version": "1.1.5",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "b8/92/80/b89280be-ed3c-4861-9cdc-8763605b2166",
+    "size": 31936,
+    "sha256": "f0ae2c8a45e0d5d45dcc2d068c2f0cfd196e7bd0baa0226a90d394bd321d4357",
+    "localFileName": "Memory Fixes 14925 1.1.5 2026-06-13T23-42Z 2frBl77yn.zip"
+   },
+   "plugins": [],
+   "ru": "noText",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Starfield Memory Fixes",
+    "en": "Starfield Memory Fixes"
+   },
+   "author": "checker90"
+  },
+  {
+   "id": "Starfield High Priority Launcher - SF High Priority Launcher",
+   "modFolder": "Starfield High Priority Launcher - SF High Priority Launcher",
+   "nexus": {
+    "game": "starfield",
+    "modId": 14902,
+    "fileId": 67896,
+    "filePage": "https://www.nexusmods.com/starfield/mods/14902?tab=files&file_id=67896"
+   },
+   "version": "1.1.5",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "SF High Priority Launcher 14902 1.1.5 2026-06-13T23-46Z HqFZQYY9P.zip",
+    "size": 27345,
+    "sha256": "ccd2dc286ebf2a3336672a564e6667ced8fb6e0526c1e3b7c8db89b49684de65",
+    "localFileName": "SF High Priority Launcher 14902 1.1.5 2026-06-13T23-46Z HqFZQYY9P.zip"
+   },
+   "plugins": [],
+   "ru": "noText",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "order": 377,
+   "displayName": {
+    "ru": "Starfield High Priority Launcher",
+    "en": "Starfield High Priority Launcher"
+   },
+   "author": "checker90"
   }
  ]
 }

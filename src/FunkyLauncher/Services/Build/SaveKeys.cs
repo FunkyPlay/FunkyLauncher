@@ -23,7 +23,7 @@ public static class SaveKeys
         Actions.Add(new("restart", "Перезапуск зависшей игры (нажать дважды)", "Restart a hung game (press twice)", "3:122", Hang.RestartPressed)); // Ctrl+Alt+F11
         foreach (var a in Actions) Apply(a);
         BuildTools.Add("keys", "⌨", () => Ui.T("Горячие клавиши", "Hotkeys"),
-            () => Ui.T("Бэкап сохранений и перезапуск зависшей игры - одной клавишей, прямо из игры.", "Back up your saves and restart a hung game - with one key, right from the game."),
+            () => Ui.T("Бэкап сохранений и перезапуск зависшей игры, одной клавишей, прямо из игры.", "Back up your saves and restart a hung game, with one key, right from the game."),
             () => { var r = new StackPanel(); Fill(r); return r; }, "settings"); // 28.11: in Settings
     }
 
@@ -70,7 +70,7 @@ public static class SaveKeys
             var b = await BackupService.CreateAsync(BuildTools.Settings, ml, BackupKind.Manual, CancellationToken.None);
             BuildTools.Log("hotkey backup " + m.Id);
             BuildTools.Notify(Ui.T("Бэкап сохранений", "Save backup"),
-                b == null ? Ui.T("Сохранений пока нет.", "No saves yet.") : $"{m.Title} · {b.Date:HH:mm} · " + Ui.T($"сохранений: {b.Saves}", $"saves: {b.Saves}"));
+                b == null ? Ui.T("Сохранений пока нет.", "No saves yet.") : $"{m.Name} · {b.Date:HH:mm} · " + Ui.T($"сохранений: {b.Saves}", $"saves: {b.Saves}"));
         }
         catch (Exception ex) { BuildTools.Notify(Ui.T("Бэкап не сделан", "Backup failed"), ex.Message); }
     }
@@ -78,10 +78,10 @@ public static class SaveKeys
     private static void Fill(StackPanel root)
     {
         root.Children.Clear();
-        root.Children.Add(Ui.Text(Ui.T("Клавиши работают во всей Windows, пока лаунчер открыт (и свёрнут в трей). Нажми «Задать» и затем нужное сочетание; Esc - отмена, Backspace - убрать клавишу. Лучше с Ctrl или Alt, чтобы не мешать игре. Бэкап по клавише - «вручную»: такие сами не удаляются.",
+        root.Children.Add(Ui.Text(Ui.T("Клавиши работают во всей Windows, пока лаунчер открыт (и свёрнут в трей). Нажми «Задать» и затем нужное сочетание; Esc: отмена, Backspace: убрать клавишу. Лучше с Ctrl или Alt, чтобы не мешать игре. Бэкап по клавише: «вручную»: такие сами не удаляются.",
             "Keys work in all of Windows while the launcher runs (also in the tray). Press \"Set\" and then the keys; Esc cancels, Backspace removes the key. Use Ctrl or Alt so it doesn't clash with the game. A backup by key is a manual one: those are never removed by themselves."), bottom: 8));
         foreach (var a in Actions) root.Children.Add(Row(root, a));
-        root.Children.Add(Ui.Text(Ui.T("Скриншот с окном выбора области - Ctrl+Alt+F12 (Funky Скрин).", "A screenshot with an area picker - Ctrl+Alt+F12 (Funky Screen)."), 12, top: 4));
+        root.Children.Add(Ui.Text(Ui.T("Скриншот с окном выбора области: Ctrl+Alt+F12 (Funky Скрин).", "A screenshot with an area picker: Ctrl+Alt+F12 (Funky Screen)."), 12, top: 4));
     }
 
     private static UIElement Row(StackPanel root, KeyAction a)
@@ -89,10 +89,10 @@ public static class SaveKeys
         var line = new Grid { Margin = new Thickness(0, 0, 0, 6) };
         line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        line.Children.Add(new TextBlock { Text = Ui.T(a.Ru, a.En), FontSize = 13.5, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
+        line.Children.Add(new TextBlock { Text = Ui.T(a.Ru, a.En), FontSize = 13, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
         var btns = Ui.Row();
         btns.Margin = new Thickness(8, 0, 0, 0);
-        var shown = Ui.Text(Text(Get(a.Id)), 13.5, Ui.Cyan);
+        var shown = Ui.Text(Text(Get(a.Id)), 13, Ui.Text2); // iOS style: the keys in the body colour (cyan is for links)
         shown.VerticalAlignment = VerticalAlignment.Center; shown.MinWidth = 120; shown.Margin = new Thickness(0, 0, 10, 0);
         btns.Children.Add(shown);
         Button? set = null;
@@ -122,7 +122,7 @@ public static class SaveKeys
             d.Keys[a.Id] = k; BuildData.Save();
             if (!Apply(a))
             {
-                Ui.Info(Ui.T($"{Text(k)} уже занято другой программой - выбери другое.", $"{Text(k)} is taken by another program - pick other keys."));
+                Ui.Info(Ui.T($"{Text(k)} уже занято другой программой: выбери другое.", $"{Text(k)} is taken by another program: pick other keys."));
                 d.Keys[a.Id] = old; BuildData.Save(); Apply(a);
             }
             Fill(root);

@@ -12,6 +12,7 @@ public partial class SetupView : UserControl
 {
     private readonly MainWindow _main;
     private List<CheckItem> _checks = new();
+    private bool _checkAgain;
     private CancellationTokenSource? _cts;
     private bool _checking;
     private bool _busy;
@@ -30,22 +31,27 @@ public partial class SetupView : UserControl
     {
         InitializeComponent();
         _main = main;
-        Loc.Changed += () => { ApplyTexts(); _ = RunChecksAsync(); };
+        // the check texts are built in the language of the moment: a switch during a check runs it again when it ends
+        Loc.Changed += () => { ApplyTexts(); if (_checking) _checkAgain = true; else _ = RunChecksAsync(); };
         ResetForModlist();
     }
 
     /// <summary>Called when another modlist is selected in the library.</summary>
+    /// <summary>"Translation credits" opened by the player (folded by default, Advisor + Legal 12.12).</summary>
+    private bool _creditsOpen;
+
     public void ResetForModlist()
     {
         // an install is running: keep its page, its progress bar and its log — the player only looked elsewhere
         if (_busy) { ApplyTexts(); return; }
         FolderBox.Text = _main.Settings.InstallDir(Ml);
+        SideScroll.ScrollToTop(); // 12.12 live test: another modlist page opened scrolled down, the folder card hidden
         ProgressPanel.Visibility = Visibility.Collapsed;
         _checks.Clear();
         ApplyTexts();
     }
 
-    private void Back_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => _main.ShowLibrary();
+    private void Back_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => _main.ShowLibraryGrid(); // Advisor 13.12: "‹ Library" leads to the Library
 
     public void OnShown()
     {
@@ -64,21 +70,24 @@ public partial class SetupView : UserControl
 
     private void ApplyTexts()
     {
-        BackLink.Text = Loc.T("setup.back");
-        // style v5: the GAME big, the modlist small in cyan (Funky 01.12: game names bigger than ours)
+        BackLink.Text = "‹ " + Loc.T("lib.title"); // as on the modlist page
+        // iOS style (Advisor 11.12): we install the modlist, not the game — the title is "<Modlist>: installation" (ApplyMode),
+        // the line under it "Modlist for <game> · version 0.1.3" in the link colour
         var tag = Ml.Tag.ToString();
         var game = tag.IndexOf(" · ", StringComparison.Ordinal) is var gi && gi > 0 ? tag[..gi] : Ml.Game;
-        PageTitle.Text = Loc.F("setup.title", game);
-        SetupTag.Text = (Ml.Title == Ml.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(Ml.Title.ToLowerInvariant()) : Ml.Title)
-            + (Ml.Version.Length > 0 ? (Loc.Lang == "en" ? " · version " : " · версия ") + Ml.Version : "");
+        SetupTag.Text = Loc.F("setup.tag", game) + (Ml.Version.Length > 0 ? (Loc.Lang == "en" ? " · version " : " · версия ") + Ml.Version : "");
         Subtitle.Text = Ml.GameLoaders.Count == 0 ? Loc.T("setup.subtitle.none")
             : Loc.F("setup.subtitle", Loc.Count(Ml.GameLoaders.Count, "служебный файл", "служебных файла", "служебных файлов", "small service file", "small service files"));
-        CheckTitle.Text = Loc.T("setup.check");
+        CheckTitle.Text = Loc.T("setup.check").ToUpperInvariant();
         RecheckButton.Content = Loc.T("setup.recheck");
         GameFolderButton.Content = Loc.T("setup.gamefolder");
-        FolderLabel.Text = Loc.T("setup.folder");
+        FolderLabel.Text = Loc.T("setup.folder").ToUpperInvariant();
+        NotStartedText.Text = Loc.T("setup.notstarted");
         BrowseButton.Content = Loc.T("setup.browse");
-        DownloadsText.Text = Loc.F("setup.downloads", _main.Settings.DownloadsDir(Ml));
+        ShowDownloads();
+        // 12.12 (Neon in two tiles): the folder box follows the shown modlist like the line above, so it never keeps
+        // another modlist's folder (leaving the box would save that folder for this modlist: the 2.51 beta over Neon 2.5)
+        if (!_busy && !FolderBox.IsKeyboardFocusWithin) FolderBox.Text = _main.Settings.InstallDir(Ml);
         NexusButton.Content = Loc.T("setup.nexus.login");
         CancelButton.Content = Loc.T("setup.cancel");
         ContinueHint.Text = Loc.T("inst.continue");
@@ -116,12 +125,26 @@ public partial class SetupView : UserControl
         var canPlay = installed && !updating;
         PlayButton.Content = Loc.T("home.play");
         PlayButton.Visibility = canPlay && !_busy ? Visibility.Visible : Visibility.Collapsed;
-        InstallButton.Style = (Style)FindResource(canPlay ? "SecondaryButton" : "PrimaryButton");
+        // iOS style (mockup 8): one main button with the glow (41, radius 13); the second ones 36, radius 12
+        InstallButton.Style = (Style)FindResource(canPlay ? "SecondaryButton" : "MainButton");
+        InstallButton.Height = canPlay ? 36 : 41;
+        InstallButton.FontSize = canPlay ? 13 : 14.5;
+        InstallButton.Margin = new Thickness(0, canPlay ? 8 : 15, 0, 0);
+        Glass.SetRadius(InstallButton, canPlay ? 12 : 13);
+        // Advisor 11.12: "<Modlist>: installation" before the install, "<Modlist>: check" once it is on the PC
+        var name = Ml.Title == Ml.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(Ml.Title.ToLowerInvariant()) : Ml.Title;
+        PageTitle.Text = Loc.F(canPlay ? "setup.title.check" : "setup.title.install", name);
+        SetupTags.Content = HomeView.VariantTags(Ml, 12); // Main 12.12: the variant and "Beta" seen on every screen of the modlist
+        SetupTags.Visibility = ((StackPanel)SetupTags.Content).Children.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        // nothing started yet: say so in big letters (a new player after "Install" on the modlist page)
+        NotStartedText.Visibility = !installed && !updating && !found && !resume && !_busy && ProgressPanel.Visibility != Visibility.Visible
+            ? Visibility.Visible : Visibility.Collapsed;
         var noErrors = _checks.Count > 0 && _checks.All(c => c.State != CheckState.Error);
         InstallButton.IsEnabled = !_busy && Ml.IsReleased && noErrors;
         ReinstallButton.IsEnabled = InstallButton.IsEnabled;
-        // already logged in to Nexus (the check list says so): no "Log in" button
-        NexusButton.Visibility = WabbajackService.IsNexusLoggedIn ? Visibility.Collapsed : Visibility.Visible;
+        // already logged in to Nexus (the check list says so): no "Log in" button; when the check list shows the Nexus row with its
+        // own "Log in to Nexus" button (mockup 8б), not twice
+        NexusButton.Visibility = WabbajackService.IsNexusLoggedIn || _checks.Any(IsNexusRow) ? Visibility.Collapsed : Visibility.Visible;
         // games the launcher finds itself (Starfield outside Steam): the player can show the game folder
         GameFolderButton.Visibility = Mo2Profile.IsNexusList(Ml) && !_busy ? Visibility.Visible : Visibility.Collapsed;
         RenderComposition();
@@ -135,6 +158,27 @@ public partial class SetupView : UserControl
     /// <summary>Language the installed modlist has right now: the Russian pack on = "ru".</summary>
     private string AppliedLang(AddonFile ru) => AddonService.Prefs(_main.Settings, ru).On ? "ru" : "en";
 
+    /// <summary>Under "Modlist variant": which game was found and why this variant is picked.</summary>
+    private string VariantHint()
+    {
+        var have = Variants.FoundVersion(Ml);
+        if (string.IsNullOrEmpty(have)) return Loc.T(have == null ? "variant.hint.pick" : "variant.hint.nogame");
+        if (Variants.For(Ml, have) is not { } fit) return Loc.F("variant.hint.unknown", have);
+        if (fit.Id != Ml.Id) return Loc.F("variant.hint.other", have, Variants.Label(fit));
+        return Loc.F(Ml.Beta ? "variant.hint.beta" : "variant.hint.fit", have);
+    }
+
+    /// <summary>The player switches the variant: remembered for the tile, the page shows that variant (its own folder and packs).</summary>
+    private void PickVariant(Modlist v)
+    {
+        if (_busy || v.Id == Ml.Id) return;
+        Variants.Pick(_main.Settings, v);
+        AppLog.Write($"variant picked: {v.Id}");
+        _pendingLang = null;
+        ResetForModlist();
+        _ = RunChecksAsync();
+    }
+
     private void RenderComposition()
     {
         var s = _main.Settings;
@@ -143,14 +187,40 @@ public partial class SetupView : UserControl
         var extras = Packs(() => Addons.Extras(Ml.Id).ToList()).Select(x => (x.Kind, Pack: ForThisVersion(x.Pack))).Where(x => x.Pack != null).ToList();
         CompositionPanel.Children.Clear();
         var installed = Installed && !Updating;
-        if (ru == null && adult == null && extras.Count == 0) { CompositionBox.Visibility = ApplyButton.Visibility = Visibility.Collapsed; return; }
+        var variants = Catalog.VariantsOf(Ml).Where(x => x.IsReleased).ToList();
+        if (ru == null && adult == null && extras.Count == 0 && variants.Count < 2) { CompositionBox.Visibility = ApplyButton.Visibility = Visibility.Collapsed; return; }
         CompositionBox.Visibility = Visibility.Visible;
 
         CompositionPanel.Children.Add(new TextBlock
         {
-            Text = Loc.T("comp.title"), FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Muted"),
-            Margin = new Thickness(0, 0, 0, 12), // style v5: the group heading inside the card
+            Text = Loc.T("comp.title").ToUpperInvariant(), Style = (Style)FindResource("GroupHead"),
+            Margin = new Thickness(0, 0, 0, 10), // iOS style: the group head in capitals, as over the check list
         });
+
+        // Funky 12.12 (Advisor): the modlist level first, right under "Install" (it was the last row, under the credits)
+        var highPack = extras.FirstOrDefault(x => x.Kind == "high").Pack;
+        var heavyPack = extras.FirstOrDefault(x => x.Kind == "heavy").Pack;
+        if (heavyPack != null || highPack != null)
+        {
+            CompositionPanel.Children.Add(heavyPack != null ? (highPack != null ? GraphicsRow3(heavyPack, highPack) : GraphicsRow(heavyPack)) : GraphicsRow3(null, highPack!));
+            if (variants.Count >= 2 || ru != null || adult != null) CompositionPanel.Children.Add(Separator());
+        }
+
+        if (variants.Count >= 2)
+        {
+            // Funky 12.12 (Neon in one tile): which variant this tile installs — picked by the game version, the player can change it
+            var row = Row(Loc.T("variant.title"), VariantHint(), out var right, stacked: true);
+            var seg = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+            foreach (var v in variants)
+            {
+                var b = Segment(Variants.Label(v), v.Id == Ml.Id, () => PickVariant(v));
+                b.IsEnabled = !_busy;
+                seg.Children.Add(b);
+            }
+            right.Child = new Border { Style = (Style)FindResource("SegmentHost"), Child = seg };
+            CompositionPanel.Children.Add(row);
+            if (ru != null || adult != null) CompositionPanel.Children.Add(Separator());
+        }
 
         if (ru != null)
         {
@@ -178,10 +248,16 @@ public partial class SetupView : UserControl
 
         // a Russian voice-over we may only link to: a visible button for the Russian version (not hidden in the description)
         var showLang = ru == null ? "" : (_pendingLang ?? (installed ? AppliedLang(ru) : s.LangOf(Ml.Id)));
-        if (Ml.VoiceLink.StartsWith("https://") && showLang == "ru")
+        // Funky 12.12 ("and only in the ru version"): the voice-over block only in the Russian launcher with the Russian modlist
+        if (Ml.VoiceFile != null && Ml.VoiceLink.StartsWith("https://") && showLang == "ru" && Loc.Lang == "ru")
         {
             CompositionPanel.Children.Add(Separator());
-            var row = Row(Loc.T("comp.voice"), Loc.T("comp.voice.link.hint"), out var right);
+            CompositionPanel.Children.Add(VoiceBlock(Ml.VoiceFile, installed));
+        }
+        else if (Ml.VoiceLink.StartsWith("https://") && showLang == "ru" && Loc.Lang == "ru")
+        {
+            CompositionPanel.Children.Add(Separator());
+            var row = Row(Loc.T("comp.voice"), Loc.T("voice.dv.sub") + " " + Loc.T("voice.notours"), out var right);
             var b = new Button
             {
                 Content = Loc.T("comp.voice.link"), Style = (Style)FindResource("SecondaryButton"),
@@ -209,10 +285,23 @@ public partial class SetupView : UserControl
             CompositionPanel.Children.Add(row);
             if (names.Credits.Count > 0)
             {
+                // Advisor + Legal 12.12: the credits take several screens and hid the level picker: folded into one line,
+                // the whole texts and links inside; "All mods belong to their authors" stays visible
+                var inner = new StackPanel { Visibility = _creditsOpen ? Visibility.Visible : Visibility.Collapsed };
+                var toggle = new TextBlock { FontSize = 12, Foreground = (Brush)FindResource("Cyan"), Cursor = System.Windows.Input.Cursors.Hand, Margin = new Thickness(0, 6, 0, 0),
+                    Text = Loc.T("trans.credits.toggle") + (_creditsOpen ? " ⌄" : " ›") };
+                toggle.MouseLeftButtonUp += (_, _) =>
+                {
+                    _creditsOpen = !_creditsOpen;
+                    inner.Visibility = _creditsOpen ? Visibility.Visible : Visibility.Collapsed;
+                    toggle.Text = Loc.T("trans.credits.toggle") + (_creditsOpen ? " ⌄" : " ›");
+                };
+                CompositionPanel.Children.Add(toggle);
                 foreach (var c in names.Credits)
                 {
                     var line = new TextBlock { FontSize = 12, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) };
-                    line.Inlines.Add(new System.Windows.Documents.Run(Loc.F("trans.credit", c.Mod, c.Author)));
+                    // Advisor 12.12: an installed modlist keeps the credits of its version (the snapshot), older ones had " — " in them
+                    line.Inlines.Add(new System.Windows.Documents.Run(Loc.F("trans.credit", c.Mod.Replace(" — ", ", "), c.Author.Replace(" — ", ", "))));
                     if (c.Url.StartsWith("https://"))
                     {
                         var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(c.Url)) { Foreground = (Brush)FindResource("Cyan") };
@@ -221,20 +310,19 @@ public partial class SetupView : UserControl
                         line.Inlines.Add(link);
                     }
                     line.Inlines.Add(new System.Windows.Documents.Run("." + Loc.T("trans.credit.tail")));
-                    CompositionPanel.Children.Add(line);
+                    inner.Children.Add(line);
                 }
-                CompositionPanel.Children.Add(new TextBlock { Text = Loc.T("trans.credits.general"), FontSize = 12, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) });
+                CompositionPanel.Children.Add(new TextBlock { Text = Loc.T("trans.credits.general"), FontSize = 12, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
+                CompositionPanel.Children.Add(inner);
             }
         }
 
 
-        var highPack = extras.FirstOrDefault(x => x.Kind == "high").Pack;
-        var heavyPack = extras.FirstOrDefault(x => x.Kind == "heavy").Pack;
         foreach (var (kind, pack) in extras)
         {
-            if (kind == "high" && heavyPack != null) continue; // drawn together with heavy as Standard / High / Ultra
+            if (kind is "high" or "heavy") continue; // the level row is drawn first (Standard / High / Ultra; the 2.51 beta: two)
+            if (kind == "voice" && (Loc.Lang != "ru" || showLang != "ru")) continue; // Funky 12.12: the voice-over only in the Russian launcher with the Russian modlist
             CompositionPanel.Children.Add(Separator());
-            if (kind == "heavy") { CompositionPanel.Children.Add(highPack != null ? GraphicsRow3(pack!, highPack) : GraphicsRow(pack!)); continue; }
             var on = AddonService.Prefs(s, pack!).On;
             // space on disk: the archive plus what it unpacks to (about the same again), in GB as the cards write it
             var gb = Math.Max(1, (int)Math.Round(pack!.Mods.Sum(x => x.Archive.Size + x.Archives.Sum(p => p.Size)) * 2 / 1e9));
@@ -248,12 +336,14 @@ public partial class SetupView : UserControl
             foreach (var v in pack.Mods.Where(x => x.Author is { Length: > 0 } && x.Support is { } sup && sup.StartsWith("https://")))
             {
                 var vline = new TextBlock { FontSize = 12, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) };
-                vline.Inlines.Add(new System.Windows.Documents.Run(Loc.F("pack.credit", v.Author!)));
+                vline.Inlines.Add(new System.Windows.Documents.Run(Loc.F(kind == "voice" ? "voice.credit" : "pack.credit", v.Author!)));
                 var vurl = v.Support!;
                 var vlink = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(vurl.Replace("https://", ""))) { Foreground = (Brush)FindResource("Cyan") };
                 vlink.Click += (_, _) => PlayService.OpenUrl(vurl);
                 vline.Inlines.Add(vlink);
                 CompositionPanel.Children.Add(vline);
+                if (kind == "voice") // Legal 12.12: said next to the voice-over, not ours
+                    CompositionPanel.Children.Add(new TextBlock { Text = Loc.T("voice.notours"), FontSize = 12, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
             }
         }
 
@@ -300,6 +390,122 @@ public partial class SetupView : UserControl
         try { return get(); } finally { Addons.CurrentFor = prev; }
     }
 
+    /// <summary>Funky 12.12 (0.1.30), Legal 12.12: DreamVoice. The authors' page opens in the player's own browser, the player
+    /// downloads the voice-over there and gives the launcher the file; the launcher checks it and puts it in as their own mod.</summary>
+    private FrameworkElement VoiceBlock(VoiceFile v, bool installed)
+    {
+        var s = _main.Settings;
+        var ours = VoiceImport.Ours(Ml);
+        var foreign = ours == null && installed ? VoiceImport.Foreign(s, Ml) : null;
+        var row = Row(Loc.T("comp.voice"), Loc.T("voice.dv.sub"), out var right, stacked: ours == null && foreign == null);
+        var box = new StackPanel();
+        // Main 12.12 (the Cyberpunk chat): without the game's own Russian voice pack the game drops the voice-over back to English
+        var noBase = VoiceImport.GameFileMissing(Ml);
+        // Funky 13.12 (heard it himself): Phantom Liberty speaks Russian without the game's pack too, so a calm note, not a stop
+        TextBlock BaseLine() => new() { Text = Loc.T("voice.dv.base"), FontSize = 12, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 4) };
+        if (ours != null)
+        {
+            // put in by the launcher: a switch, like the other packs
+            var check = new CheckBox { IsChecked = ours.On, VerticalAlignment = VerticalAlignment.Center, IsEnabled = !_busy && installed };
+            check.Click += (_, _) => VoiceSwitch(check.IsChecked == true);
+            right.Child = check;
+            var wrap = new StackPanel();
+            wrap.Children.Add(row);
+            wrap.Children.Add(new TextBlock { Text = Loc.T(ours.On ? "voice.state.on" : "voice.state.off"), FontSize = 12, Foreground = (Brush)FindResource(ours.On ? "BadgeInstalled" : "Muted"), Margin = new Thickness(0, 2, 0, 0) });
+            wrap.Children.Add(new TextBlock { Text = Loc.T("voice.dv.after"), FontSize = 12, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
+            if (noBase && ours.On) wrap.Children.Add(BaseLine());
+            return wrap;
+        }
+        if (foreign != null)
+        {
+            // put in by hand (Mod Organizer): said so, nothing second is offered
+            right.Child = new TextBlock { Text = Loc.T("voice.done"), FontSize = 12, Foreground = (Brush)FindResource("BadgeInstalled"), VerticalAlignment = VerticalAlignment.Center };
+            if (!noBase) return row;
+            var fw = new StackPanel();
+            fw.Children.Add(row);
+            fw.Children.Add(BaseLine());
+            return fw;
+        }
+        foreach (var k in noBase ? new[] { "voice.notours", "voice.dv.step1", "voice.dv.step2", "voice.dv.step3", "voice.dv.after", "voice.dv.base" } : new[] { "voice.notours", "voice.dv.step1", "voice.dv.step2", "voice.dv.step3", "voice.dv.after" })
+            box.Children.Add(new TextBlock { Text = Loc.T(k), FontSize = 12, Foreground = (Brush)FindResource(k.EndsWith("after") || k.EndsWith("notours") ? "Muted" : "Text2"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 3) });
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 6, 0, 0) };
+        var page = new Button { Content = Loc.T("comp.voice.link"), Style = (Style)FindResource("SecondaryButton"), Height = 32, Padding = new Thickness(12, 0, 12, 0), FontSize = 13, Margin = new Thickness(0, 0, 8, 0) };
+        var url = Ml.VoiceLink;
+        page.Click += (_, _) => PlayService.OpenUrl(url); // the player's own browser (Legal 12.12: not a launcher window)
+        var have = new Button { Content = Loc.T("voice.have"), Style = (Style)FindResource("SecondaryButton"), Height = 32, Padding = new Thickness(12, 0, 12, 0), FontSize = 13, IsEnabled = !_busy && installed };
+        have.Click += (_, _) => _ = VoiceImportAsync(v);
+        buttons.Children.Add(page);
+        buttons.Children.Add(have);
+        box.Children.Add(buttons);
+        right.Child = box;
+        return row;
+    }
+
+    private async Task VoiceImportAsync(VoiceFile v)
+    {
+        var s = _main.Settings;
+        var dlg = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = Loc.T("voice.pick.dv"),
+            // the archive or the voice-over file itself; a .torrent is not offered
+            Filter = Loc.T("voice.pick.filter") + "|*.zip;*.7z;*.rar;*" + System.IO.Path.GetExtension(v.Name),
+        };
+        if (dlg.ShowDialog(_main) != true) return;
+        await VoiceImportFileAsync(v, dlg.FileName);
+    }
+
+    private async Task VoiceImportFileAsync(VoiceFile v, string file)
+    {
+        var s = _main.Settings;
+        if (Mo2Blocks(() => VoiceImportFileAsync(v, file))) return;
+        BeginBusy();
+        ContinueHint.Text = ""; // the voice-over does not continue after a restart: that line is about the modlist install
+        try
+        {
+            ProgressText.Text = Loc.T("voice.working");
+            var r = await VoiceImport.ImportAsync(s, Ml, file, _cts!.Token);
+            ProgressText.Text = r switch
+            {
+                VoiceImport.Result.Ok => Loc.T("voice.done"),
+                VoiceImport.Result.Updated => Loc.T("voice.updated"),
+                _ => Loc.F("voice.wrong", v.ArchiveName),
+            };
+        }
+        catch (OperationCanceledException) { ProgressText.Text = Loc.T("inst.stopped"); }
+        catch (Exception ex) { ProgressText.Text = Failure(ex.Message, ex.ToString()); }
+        finally { await EndBusyAsync(); }
+    }
+
+    private Func<Task>? _retry;
+
+    /// <summary>The MO2 of this modlist is open: say so with "Try again" that repeats the same step (the same picked file).</summary>
+    private bool Mo2Blocks(Func<Task> again)
+    {
+        if (!AddonService.Mo2Running(_main.Settings, Ml)) { RetryButton.Visibility = Visibility.Collapsed; return false; }
+        ProgressPanel.Visibility = Visibility.Visible;
+        ProgressText.Text = Loc.T("addon.err.mo2");
+        ContinueHint.Text = "";
+        _retry = again;
+        RetryButton.Content = Loc.T("voice.retry");
+        RetryButton.Visibility = Visibility.Visible;
+        return true;
+    }
+
+    private async void Retry_Click(object sender, RoutedEventArgs e)
+    {
+        RetryButton.Visibility = Visibility.Collapsed;
+        if (_retry is { } r) { _retry = null; await r(); }
+    }
+
+    private void VoiceSwitch(bool on)
+    {
+        var s = _main.Settings;
+        if (Mo2Blocks(() => { VoiceSwitch(on); return Task.CompletedTask; })) { RenderComposition(); return; }
+        try { VoiceImport.SetOn(s, Ml, on); }
+        catch (Exception ex) { AppLog.Write("voice-over switch: " + ex.Message); }
+        RenderComposition();
+    }
+
     private Grid Row(string title, string hint, out Border right) => Row(title, hint, out right, false);
 
     /// <summary>stacked: the buttons go under the text on the full width (Funky 24.11: three buttons squeezed the text into a column).</summary>
@@ -311,8 +517,8 @@ public partial class SetupView : UserControl
             sg.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             sg.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             var top = new StackPanel();
-            top.Children.Add(new TextBlock { Text = title, FontSize = 14, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap });
-            top.Children.Add(new TextBlock { Text = hint, FontSize = 12, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
+            top.Children.Add(new TextBlock { Text = title, FontSize = 13, TextWrapping = TextWrapping.Wrap });
+            top.Children.Add(new TextBlock { Text = hint, FontSize = 11, FontWeight = FontWeights.Light, LineHeight = 15.5, Foreground = (Brush)FindResource("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
             sg.Children.Add(top);
             right = new Border { HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 10, 0, 0) };
             Grid.SetRow(right, 1);
@@ -323,8 +529,8 @@ public partial class SetupView : UserControl
         g.ColumnDefinitions.Add(new ColumnDefinition());
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var left = new StackPanel { Margin = new Thickness(0, 0, 12, 0) };
-        left.Children.Add(new TextBlock { Text = title, FontSize = 14, FontWeight = FontWeights.Bold });
-        left.Children.Add(new TextBlock { Text = hint, FontSize = 12, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
+        left.Children.Add(new TextBlock { Text = title, FontSize = 13, TextWrapping = TextWrapping.Wrap });
+        left.Children.Add(new TextBlock { Text = hint, FontSize = 11, FontWeight = FontWeights.Light, LineHeight = 15.5, Foreground = (Brush)FindResource("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
         g.Children.Add(left);
         right = new Border { VerticalAlignment = VerticalAlignment.Center };
         Grid.SetColumn(right, 1);
@@ -450,10 +656,11 @@ public partial class SetupView : UserControl
     /// Ultra = heavy and high on; High = heavy off, high on; Standard = both off. With little video memory a version is
     /// recommended (≤ 6.5 GB Standard, ≤ 8.5 GB High; thresholds to be confirmed by the game chats' measurements).
     /// </summary>
-    private Grid GraphicsRow3(AddonFile heavy, AddonFile high)
+    private Grid GraphicsRow3(AddonFile? heavy, AddonFile high)
     {
         var s = _main.Settings;
-        var level = AddonService.Prefs(s, heavy).On ? 2 : AddonService.Prefs(s, high).On ? 1 : 0;
+        var levels = heavy != null ? 3 : 2; // no heavy pack (Neon 2.51 beta, Funky 12.12): Standard and High only
+        var level = heavy != null && AddonService.Prefs(s, heavy).On ? 2 : AddonService.Prefs(s, high).On ? 1 : 0;
         if (!_hwAsked)
         {
             _hwAsked = true;
@@ -465,17 +672,17 @@ public partial class SetupView : UserControl
         var (recommend, reason) = Recommend(_hw);
         if (recommend is { } r && level > r && !(Installed && !Updating) && !s.GraphicsChosen.Contains(Ml.Id))
         {
-            AddonService.Prefs(s, heavy).On = r >= 2;
+            if (heavy != null) AddonService.Prefs(s, heavy).On = r >= 2;
             AddonService.Prefs(s, high).On = r >= 1;
             s.Save();
             level = r;
         }
         string[] keys = { "gfx3.standard", "gfx3.high", "gfx3.ultra" };
         var row = Row(Loc.T("gfx3.title"), Loc.T("gfx3.load") + " " + Loc.T(keys[level] + ".hint"), out var right, stacked: true);
-        if (recommend != null && row.Children[0] is StackPanel left)
+        if (recommend != null && recommend.Value < levels && row.Children[0] is StackPanel left)
             left.Children.Add(new TextBlock { Text = Loc.F("gfx3.recommend", reason, Loc.T(keys[recommend.Value])), FontSize = 12, Foreground = (Brush)FindResource("Cyan"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) });
         var seg = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        for (var i = 0; i < 3; i++)
+        for (var i = 0; i < levels; i++)
         {
             var target = i;
             var b = Segment(Loc.T(keys[i]), level == i, () => { if (level != target) _ = GraphicsPicked3Async(heavy, high, target, keys[target]); });
@@ -508,16 +715,16 @@ public partial class SetupView : UserControl
         return worst.Level >= 2 ? (null, "") : (worst.Level, worst.Why);
     }
 
-    private async Task GraphicsPicked3Async(AddonFile heavy, AddonFile high, int level, string key)
+    private async Task GraphicsPicked3Async(AddonFile? heavy, AddonFile high, int level, string key)
     {
         if (Installed && !Updating && Views.Dialog.Show(_main, Loc.F("gfx3.switch", Loc.T(key)),
                 Loc.T("gfx.title"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.Yes) != MessageBoxResult.Yes) return;
         _main.Settings.GraphicsChosen.Add(Ml.Id);
         // turn off first (nothing to download), then on
-        if (level < 2 && AddonService.Prefs(_main.Settings, heavy).On) await ExtraClickedAsync(heavy, false);
+        if (heavy != null && level < 2 && AddonService.Prefs(_main.Settings, heavy).On) await ExtraClickedAsync(heavy, false);
         if (level < 1 && AddonService.Prefs(_main.Settings, high).On) await ExtraClickedAsync(high, false);
         if (level >= 1 && !AddonService.Prefs(_main.Settings, high).On) await ExtraClickedAsync(high, true);
-        if (level >= 2 && !AddonService.Prefs(_main.Settings, heavy).On) await ExtraClickedAsync(heavy, true);
+        if (heavy != null && level >= 2 && !AddonService.Prefs(_main.Settings, heavy).On) await ExtraClickedAsync(heavy, true);
         ProgressText.Text = Loc.F("gfx3.done", Loc.T(key));
     }
 
@@ -677,6 +884,7 @@ public partial class SetupView : UserControl
     private async Task RunChecksAsync()
     {
         if (_checking || !Ml.IsReleased) return;
+        var checkedId = Ml.Id;
         _checking = true;
         CheckList.Children.Clear();
         CheckList.Children.Add(new TextBlock { Text = Loc.T("check.running"), Foreground = (Brush)FindResource("Muted") });
@@ -693,78 +901,132 @@ public partial class SetupView : UserControl
         {
             _checking = false;
         }
-        CheckList.Children.Clear();
-        foreach (var c in _checks) CheckList.Children.Add(CheckRow(c));
-        // style v5: the summary on top — "All set: 8 of 8" in green, or how many need a fix
-        var ok = _checks.Count(c => c.State == CheckState.Ok);
-        var bad = _checks.Count(c => c.State == CheckState.Error);
-        CheckSummary.Visibility = _checks.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-        CheckSummary.Background = new SolidColorBrush(bad == 0 ? Color.FromArgb(0x26, 0x34, 0xD3, 0x99) : Color.FromArgb(0x26, 0xFF, 0x3F, 0xD2));
-        CheckSummaryText.Foreground = bad == 0 ? (Brush)FindResource("Ok") : (Brush)FindResource("Pink");
-        CheckSummaryText.Text = bad == 0
-            ? (Loc.Lang == "en" ? $"✓ All set: {ok} of {_checks.Count}" : $"✓ Всё готово: {ok} из {_checks.Count}")
-            : (Loc.Lang == "en" ? $"! Needs a fix: {bad} of {_checks.Count}" : $"! Нужно поправить: {bad} из {_checks.Count}");
+        if (_checkAgain) { _checkAgain = false; _ = RunChecksAsync(); return; }
+        // Neon in one tile: the check found the game, and the tile now stands for the other variant (2.51 → the beta)
+        if (!_busy && Ml.Id != checkedId) { ResetForModlist(); _ = RunChecksAsync(); return; }
+        RenderChecks();
         ApplyMode();
+        if (Variants.Has(Ml)) RenderComposition(); // the variant row says which game version was found
         _main.RefreshNexus();
     }
+
+    /// <summary>The passed checks are open (the player pressed "Details").</summary>
+    private bool _detailsOpen;
+
+    /// <summary>
+    /// iOS style (Design mockups 8 and 8б, Advisor 11.12): the summary counts only the checks — "All set" without numbers, or
+    /// "Needs fixing: Nexus login, …" by name; the problems first and open, then "Details: 9 checks passed" with the green rows and
+    /// the service lines folded under it, then the hints ("Found 2 copies", how the files download) open. A hint is not a check.
+    /// </summary>
+    private void RenderChecks()
+    {
+        CheckList.Children.Clear();
+        var problems = _checks.Where(c => c.State == CheckState.Error).ToList();
+        var passed = _checks.Where(c => c.State == CheckState.Ok).ToList();
+        // a hint with words to read stays open; a one-line service note ("Wabbajack will be downloaded") goes under Details
+        var hints = _checks.Where(c => c.State == CheckState.Warning && (!string.IsNullOrEmpty(c.Hint) || c.Copies != null || c.Admin != null)).ToList();
+        var folded = passed.Concat(_checks.Where(c => c.State == CheckState.Warning && !hints.Contains(c))).ToList();
+
+        CheckSummary.Visibility = _checks.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        var bad = problems.Count > 0;
+        CheckSummary.Background = ThemeColors.Res(bad ? "CheckSummaryBadBg" : "CheckSummaryOkBg");
+        CheckSummary.BorderBrush = ThemeColors.Res(bad ? "CheckSummaryBadEdge" : "CheckSummaryOkEdge");
+        CheckSummaryText.Foreground = ThemeColors.Res(bad ? "CheckSummaryBadText" : "CheckSummaryOkText");
+        CheckSummaryText.Text = bad
+            ? "! " + Loc.F("check.needfix", string.Join(", ", problems.Select(c => c.Short ?? c.Title)))
+            : "✓ " + Loc.T("check.allset");
+
+        foreach (var c in problems) CheckList.Children.Add(CheckRow(c));
+        if (folded.Count > 0)
+        {
+            var toggle = new Button
+            {
+                Style = (Style)FindResource("LinkButton"), FontSize = 12, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 11, 0, 4),
+                Content = _detailsOpen ? Loc.T("check.details.hide") + "  ▴"
+                    : Loc.F("check.details", Loc.Count(passed.Count, "проверка пройдена", "проверки пройдены", "проверок пройдено", "check passed", "checks passed")) + "  ▾",
+            };
+            toggle.Click += (_, _) => { _detailsOpen = !_detailsOpen; RenderChecks(); };
+            CheckList.Children.Add(toggle);
+            if (_detailsOpen) foreach (var c in folded) CheckList.Children.Add(CheckRow(c));
+        }
+        foreach (var c in hints) CheckList.Children.Add(CheckRow(c));
+    }
+
+    private bool IsNexusRow(CheckItem c) => c.State == CheckState.Error && c.Title == Loc.T("check.nexus.no");
 
     private Border CheckRow(CheckItem c)
     {
         if (c.Tool != null || c.Admin != null || c.PickGame || c.Copies != null) return ToolRow(c);
         var error = c.State == CheckState.Error;
-        // style v5: a row with a thin line under it; green check, cyan "i", pink "!"
         var okState = c.State == CheckState.Ok;
+        // a hint: a soft cyan plate, the title in the link colour (mockup 8, "Found 2 copies")
+        if (!error && !okState && !string.IsNullOrEmpty(c.Hint)) return Plate(c.Title, c.Hint, null);
+        // a row with a thin line under it: a green tick on green 16 %, a cyan "i", an orange "!" (a problem: mockup 8б)
         var icon = new Border
         {
-            Width = 26, Height = 26, CornerRadius = new CornerRadius(13), Margin = new Thickness(0, 0, 14, 0), VerticalAlignment = VerticalAlignment.Center,
-            Background = error ? (Brush)FindResource("Pink") : okState ? new SolidColorBrush(Color.FromArgb(0x2E, 0x34, 0xD3, 0x99)) : new SolidColorBrush(Color.FromArgb(0x29, 0x7A, 0xE8, 0xFF)),
+            Width = 19, Height = 19, CornerRadius = new CornerRadius(9.5), Margin = new Thickness(0, 0, 11, 0), VerticalAlignment = VerticalAlignment.Center,
+            Background = ThemeColors.Res(error ? "IssueErrorIconBg" : okState ? "CheckIconOkBg" : "CheckIconInfoBg"),
             Child = new TextBlock
             {
                 Text = c.State switch { CheckState.Ok => "✓", CheckState.Warning => "i", _ => "!" },
-                FontWeight = FontWeights.Bold, FontSize = 13, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
-                Foreground = error ? (Brush)FindResource("OnPink") : okState ? (Brush)FindResource("Ok") : (Brush)FindResource("Cyan"),
+                FontWeight = FontWeights.Bold, FontSize = 10, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+                Foreground = error ? ThemeColors.Res("IssueRed") : okState ? (Brush)FindResource("Ok") : (Brush)FindResource("Link"),
             },
         };
         var texts = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        texts.Children.Add(new TextBlock { Text = c.Title, FontSize = 14.5, Foreground = error ? (Brush)FindResource("Pink") : (Brush)FindResource("Text") });
+        texts.Children.Add(new TextBlock { Text = c.Title, FontSize = 12.5, FontWeight = error ? FontWeights.Normal : FontWeights.Light, TextWrapping = TextWrapping.Wrap });
         if (!string.IsNullOrEmpty(c.Hint))
-            texts.Children.Add(new TextBlock { Text = c.Hint, FontSize = 12, Foreground = (Brush)FindResource("Muted"), Margin = new Thickness(0, 2, 0, 0) });
+            texts.Children.Add(new TextBlock { Text = c.Hint, FontSize = 10.5, FontWeight = FontWeights.Light, TextWrapping = TextWrapping.Wrap, Foreground = (Brush)FindResource("Secondary"), Margin = new Thickness(0, 2, 0, 0) });
         var row = new DockPanel();
         DockPanel.SetDock(icon, Dock.Left);
         row.Children.Add(icon);
+        // the Nexus login: its button right in the row (mockup 8б)
+        if (IsNexusRow(c))
+        {
+            var login = new Button { Content = Loc.T("check.nexus.btn"), Style = (Style)FindResource("QuietButton"), FontSize = 12, FontWeight = FontWeights.SemiBold, Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, IsEnabled = !_busy };
+            login.Click += Nexus_Click;
+            DockPanel.SetDock(login, Dock.Right);
+            row.Children.Add(login);
+        }
         row.Children.Add(texts);
         return new Border
         {
-            Background = error ? new SolidColorBrush(Color.FromArgb(0x1F, 0xFF, 0x3F, 0xD2)) : Brushes.Transparent, CornerRadius = new CornerRadius(error ? 12 : 0),
-            Padding = new Thickness(error ? 12 : 0, 12, error ? 12 : 0, 12),
-            BorderThickness = new Thickness(0, 0, 0, 1), BorderBrush = (Brush)FindResource("Line"),
+            Padding = new Thickness(0, 9, 0, 9),
+            BorderThickness = new Thickness(0, 0, 0, 1), BorderBrush = (Brush)FindResource("LineSoft"),
             Child = row,
         };
     }
 
-    /// <summary>0.1.16 (design): a missing required tool — red frame, red "!", the hint, "How to install" and "Check again".</summary>
+    /// <summary>A hint plate (mockup 8): cyan 8 % with a 22 % edge, radius 12; the title in the link colour, the text, a button on the right.</summary>
+    private Border Plate(string title, string? hint, FrameworkElement? buttons)
+    {
+        var texts = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+        texts.Children.Add(new TextBlock { Text = title, FontSize = 12.5, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Link"), TextWrapping = TextWrapping.Wrap });
+        if (!string.IsNullOrEmpty(hint))
+            texts.Children.Add(new TextBlock { Text = hint, FontSize = 10.5, FontWeight = FontWeights.Light, LineHeight = 15.5, TextWrapping = TextWrapping.Wrap, Foreground = ThemeColors.Res("IssueHintText"), Margin = new Thickness(0, 3, 0, 0) });
+        var row = new DockPanel();
+        if (buttons != null) { DockPanel.SetDock(buttons, Dock.Right); row.Children.Add(buttons); }
+        row.Children.Add(texts);
+        return new Border
+        {
+            Background = ThemeColors.Res("IssueNoticeBg"), BorderBrush = ThemeColors.Res("IssueNoticeEdge"), BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(12), Padding = new Thickness(13, 11, 13, 11), Margin = new Thickness(0, 9, 0, 0), Child = row,
+        };
+    }
+
+    /// <summary>0.1.16 (design): a missing required tool, the game not found, the admin flag, several copies — the row with its own
+    /// buttons. iOS style: a problem as an orange "!" row (mockup 8б), a notice as a cyan plate (mockup 8).</summary>
     private Border ToolRow(CheckItem c)
     {
-        // "several copies found" is a notice, not a problem: the launcher's cyan instead of red
-        var notice = c.Copies != null;
-        var red = notice ? (Brush)FindResource("Cyan") : new SolidColorBrush(Color.FromRgb(0xFF, 0x5A, 0x6A));
-        var icon = new Border
-        {
-            Width = 28, Height = 28, CornerRadius = new CornerRadius(14), Margin = new Thickness(0, 0, 14, 0), VerticalAlignment = VerticalAlignment.Center,
-            Background = notice ? new SolidColorBrush(Color.FromArgb(0x29, 0x7A, 0xE8, 0xFF)) : new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0x5A, 0x6A)),
-            Child = new TextBlock { Text = notice ? "i" : "!", FontWeight = FontWeights.Bold, Foreground = red, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
-        };
-        var texts = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        texts.Children.Add(new TextBlock { Text = c.Title, FontWeight = FontWeights.SemiBold, FontSize = 14, Foreground = red });
-        if (!string.IsNullOrEmpty(c.Hint))
-            texts.Children.Add(new TextBlock { Text = c.Hint, FontSize = 12, TextWrapping = TextWrapping.Wrap, Foreground = new SolidColorBrush(Color.FromRgb(0xD9, 0xDA, 0xE6)), Margin = new Thickness(0, 3, 0, 0) });
+        // "several copies found" and the admin flag are notices, not problems
+        var notice = c.State != CheckState.Error;
         Button Small(string text, RoutedEventHandler click)
         {
-            var b = new Button { Content = text, Style = (Style)FindResource("SecondaryButton"), Height = 32, Padding = new Thickness(12, 0, 12, 0), FontSize = 12.5, Margin = new Thickness(0, 0, 0, 6) };
+            var b = new Button { Content = text, Style = (Style)FindResource("QuietButton"), FontSize = 12, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6), HorizontalAlignment = HorizontalAlignment.Right };
             b.Click += click;
             return b;
         }
-        var buttons = new StackPanel { Margin = new Thickness(14, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        var buttons = new StackPanel { Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
         if (c.PickGame)
             buttons.Children.Add(Small(Loc.T("check.game.pickbtn"), (_, _) => GameFolder_Click(this, new RoutedEventArgs())));
         else if (c.Copies is { } copies)
@@ -779,7 +1041,20 @@ public partial class SetupView : UserControl
             }));
         else
             buttons.Children.Add(Small(Loc.T("tool.howto"), (_, _) => { if (ToolHelpWindow.Show(_main, c.Tool!, Ml)) _ = RunChecksAsync(); }));
+        // a notice: the cyan plate with its one button (the card head has "Check again")
+        if (notice) return Plate(c.Title, c.Hint, buttons);
         buttons.Children.Add(Small(Loc.T("tool.recheck"), (_, _) => _ = RunChecksAsync()));
+        // a problem: the orange "!" row with the hint and the buttons (mockup 8б)
+        var icon = new Border
+        {
+            Width = 19, Height = 19, CornerRadius = new CornerRadius(9.5), Margin = new Thickness(0, 1, 11, 0), VerticalAlignment = VerticalAlignment.Top,
+            Background = ThemeColors.Res("IssueErrorIconBg"),
+            Child = new TextBlock { Text = "!", FontWeight = FontWeights.Bold, FontSize = 10, Foreground = ThemeColors.Res("IssueRed"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
+        };
+        var texts = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+        texts.Children.Add(new TextBlock { Text = c.Title, FontSize = 12.5, TextWrapping = TextWrapping.Wrap });
+        if (!string.IsNullOrEmpty(c.Hint))
+            texts.Children.Add(new TextBlock { Text = c.Hint, FontSize = 10.5, FontWeight = FontWeights.Light, LineHeight = 15.5, TextWrapping = TextWrapping.Wrap, Foreground = ThemeColors.Res("IssueHintText"), Margin = new Thickness(0, 3, 0, 0) });
         var row = new DockPanel();
         DockPanel.SetDock(icon, Dock.Left);
         DockPanel.SetDock(buttons, Dock.Right);
@@ -788,8 +1063,7 @@ public partial class SetupView : UserControl
         row.Children.Add(texts);
         return new Border
         {
-            Background = new SolidColorBrush(notice ? Color.FromArgb(0x14, 0x7A, 0xE8, 0xFF) : Color.FromArgb(0x1F, 0xFF, 0x5A, 0x6A)), CornerRadius = new CornerRadius(14),
-            Padding = new Thickness(14, 12, 12, 6), Margin = new Thickness(0, 8, 0, 8), Child = row, // style v5: a soft tinted block instead of a red frame
+            Padding = new Thickness(0, 10, 0, 4), BorderThickness = new Thickness(0, 0, 0, 1), BorderBrush = (Brush)FindResource("LineSoft"), Child = row,
         };
     }
 
@@ -859,11 +1133,39 @@ public partial class SetupView : UserControl
         ToolRow(new CheckItem(CheckState.Warning, Loc.F("check.game.copies", 2, ml.Game), Loc.F("check.game.copies.hint", @"D:\Games\Starfield", ml.GameVersion),
             Copies: new() { new FoundGame(@"D:\Games\Starfield", ml.GameVersion), new FoundGame(@"E:\Games\Starfield", "1.15.222") }));
 
+    /// <summary>"Mod archives will be saved to: …"; Funky 12.12: when some are already there (the other variant's folder, an
+    /// earlier try), how much is on the disk and how much is left to download.</summary>
+    private void ShowDownloads()
+    {
+        var dir = _main.Settings.DownloadsDir(Ml);
+        DownloadsText.Text = Loc.F("setup.downloads", dir);
+        var ml = Ml; var s = _main.Settings;
+        _ = Task.Run(() => Services.DiskSpace.Archives(s, ml)).ContinueWith(t =>
+        {
+            if (t.IsFaulted || ml.Id != Ml.Id) return;
+            const double gb = 1024.0 * 1024 * 1024;
+            var get = t.Result.Get;
+            AppLog.Write($"archives {ml.Id}: on disk {t.Result.HaveCount} ({t.Result.Have} bytes), to download {get} bytes, {dir}");
+            // 12.12 (Nova update): none of the needed archives on disk yet: still say how much will be downloaded
+            if (t.Result.HaveCount == 0)
+            {
+                if (get > 0) DownloadsText.Text = Loc.F("setup.downloads.get", dir, (get >= gb ? (get / gb).ToString("0.#", Loc.Num) + (Loc.Lang == "en" ? " GB" : " ГБ")
+                    : Math.Max(1, get / (1024 * 1024)).ToString(Loc.Num) + (Loc.Lang == "en" ? " MB" : " МБ")));
+                return;
+            }
+            // Advisor 12.12: under 1 GB in MB; nothing left: its own line
+            string Size(long bytes) => bytes >= gb ? (bytes / gb).ToString("0.#", Loc.Num) + (Loc.Lang == "en" ? " GB" : " ГБ")
+                : Math.Max(1, bytes / (1024 * 1024)).ToString(Loc.Num) + (Loc.Lang == "en" ? " MB" : " МБ");
+            DownloadsText.Text = Loc.F((s.SharedDownloads(ml) ? "setup.downloads.shared" : "setup.downloads.have") + (get <= 0 ? ".none" : ""), dir,
+                Loc.Count(t.Result.HaveCount, "архив", "архива", "архивов", "archive", "archives"), Size(t.Result.Have), Size(get));
+        }, TaskScheduler.FromCurrentSynchronizationContext());
+    }
+
     private void ApplyFolder(string dir)
     {
         _main.Settings.SetInstallDir(Ml, dir);
         FolderBox.Text = _main.Settings.InstallDir(Ml);
-        DownloadsText.Text = Loc.F("setup.downloads", _main.Settings.DownloadsDir(Ml));
+        ShowDownloads();
         _ = RunChecksAsync();
     }
 
@@ -994,7 +1296,17 @@ public partial class SetupView : UserControl
         if (!string.IsNullOrWhiteSpace(p.LogLine)) LogLine.Text = p.LogLine;
     });
 
-    private void DoneTelegram_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(AppConfig.LauncherNewsUrl);
+    private void DoneTelegram_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(Catalog.TelegramRu); // shown in Russian only
+
+    /// <summary>Shots (guides, 10.12): the progress panel as after a finished install ("Done!").</summary>
+    internal void ShotDone()
+    {
+        ProgressPanel.Visibility = Visibility.Visible;
+        ProgressText.Text = Loc.T("inst.done");
+        DoneTelegramText.Text = Loc.T("inst.done.telegram");
+        DoneTelegram.Visibility = Loc.Lang == "en" || AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
+        Dispatcher.BeginInvoke(new Action(FillDone), System.Windows.Threading.DispatcherPriority.Loaded);
+    }
 
     private void FillDone()
     {
@@ -1090,7 +1402,7 @@ public partial class SetupView : UserControl
                     DoneTelegram.Visibility = Loc.Lang == "en" || AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Russian channel: RU only; none in the Nexus version
                     try { await AfterInstallAsync(); }
                     catch (Exception ex) { ProgressText.Text += "\n" + ex.Message; }
-                    if (firstInstall) SubscribeWindow.ShowOnce(_main); // once ever, after the first modlist install (not after an update)
+                    if (firstInstall) SubscribeWindow.ShowOnce(_main, Ml.Id); // after a first install, not an update: RU once per modlist, EN once ever
                 }
                 break;
             }

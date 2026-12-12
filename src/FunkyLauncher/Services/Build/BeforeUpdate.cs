@@ -22,15 +22,15 @@ public static class BeforeUpdate
         {
             if (old == null || old == now || Pinned(ml) is null) return;
             BuildTools.Notify(Ui.T("Сборка обновлена", "Modlist updated"),
-                Ui.T($"{ml.Title} {now}. Бэкап сохранений перед обновлением сохранён - если что-то не так, верни его: Инструменты → «Сборка» → «Бэкап перед обновлением».",
-                     $"{ml.Title} {now}. A save backup from before the update is kept - if anything is off, put it back: Tools → \"Modlist\" → \"Backup before update\"."));
+                Ui.T($"{ml.Name} {now}. Бэкап сохранений перед обновлением сохранён. Если что-то не так, верни его: Инструменты → «Сборка» → «Бэкап перед обновлением».",
+                     $"{ml.Name} {now}. A save backup from before the update is kept. If anything is off, put it back: Tools → \"Modlist\" → \"Backup before update\"."));
         };
         var t = new DispatcherTimer { Interval = TimeSpan.FromMinutes(30) };
         t.Tick += async (_, _) => await CheckAsync();
         t.Start();
         _ = Task.Delay(TimeSpan.FromSeconds(20)).ContinueWith(_ => Application.Current?.Dispatcher.BeginInvoke(async () => await CheckAsync()));
         BuildTools.Add("beforeupdate", "⤒", () => Ui.T("Бэкап перед обновлением", "Backup before update"),
-            () => Ui.T("Вышла новая версия сборки - сохранения сами копируются в бэкап. После обновления: вернуть одной кнопкой.", "A new modlist version is out - your saves are backed up by themselves. After the update: put them back in one click."),
+            () => Ui.T("Вышла новая версия сборки: сохранения сами копируются в бэкап. После обновления: вернуть одной кнопкой.", "A new modlist version is out: your saves are backed up by themselves. After the update: put them back in one click."),
             () => { var r = new StackPanel(); Fill(r); return r; });
     }
 
@@ -72,8 +72,8 @@ public static class BeforeUpdate
     private static void Fill(StackPanel root)
     {
         root.Children.Clear();
-        root.Children.Add(Ui.Text(Ui.T("Лаунчер каждые полчаса смотрит, не вышла ли новая версия сборки. Вышла: сразу копирует сохранения в бэкап «вручную» (такие сами не удаляются). Если после обновления сохранения не грузятся или что-то не так - верни их здесь. Файлы самой сборки не откатываются.",
-            "Every half an hour the launcher looks for a new modlist version. When there is one, it copies your saves into a manual backup (those are never removed by themselves). If the saves don't load after the update - put them back here. The modlist files themselves are not rolled back."), bottom: 8));
+        root.Children.Add(Ui.Text(Ui.T("Лаунчер каждые полчаса смотрит, не вышла ли новая версия сборки. Вышла: сразу копирует сохранения в бэкап «вручную» (такие сами не удаляются). Если после обновления сохранения не грузятся или что-то не так, верни их здесь. Файлы самой сборки не откатываются.",
+            "Every half an hour the launcher looks for a new modlist version. When there is one, it copies your saves into a manual backup (those are never removed by themselves). If the saves don't load after the update, put them back here. The modlist files themselves are not rolled back."), bottom: 8));
         var status = Ui.Text("", 12.5, Ui.Cyan, top: 6);
         var s = BuildTools.Settings;
         var list = Catalog.Items.Where(x => x.Installer != "gta" && s.IsInstalled(x) && BackupService.Supported(x)).ToList();
@@ -84,16 +84,16 @@ public static class BeforeUpdate
             var b = Pinned(ml);
             var mark = BuildData.Current.BeforeUpdate.TryGetValue(ml.Id, out var mk) ? mk : null;
             var line = new StackPanel { Margin = new Thickness(0, 0, 0, 10) };
-            line.Children.Add(new TextBlock { Text = ml.Title + (installed != null ? $" {installed}" : ""), FontSize = 14, FontWeight = FontWeights.SemiBold });
+            line.Children.Add(new TextBlock { Text = ml.Name + (installed != null ? $" {installed}" : ""), FontSize = 14, FontWeight = FontWeights.SemiBold });
             var newer = ml.Version.Length > 0 && installed != null && ml.Version != installed;
-            line.Children.Add(Ui.Text(newer ? Ui.T($"Есть новая версия {ml.Version}.", $"Version {ml.Version} is out.") : Ui.T("Стоит последняя версия.", "The latest version is installed."), 12.5, newer ? Ui.Pink : Ui.Muted));
+            line.Children.Add(Ui.Text(newer ? Ui.T($"Есть новая версия {ml.Version}.", $"Version {ml.Version} is out.") : Ui.T("Стоит последняя версия.", "The latest version is installed."), 12.5, newer ? Ui.Link : Ui.Muted));
             line.Children.Add(Ui.Text(b == null ? Ui.T("Бэкапа перед обновлением пока нет.", "No backup before an update yet.")
                 : Ui.T($"📌 Бэкап перед обновлением до {mark!.Version}: {b.Date:dd.MM.yyyy HH:mm}, сохранений: {b.Saves}", $"📌 Backup before the update to {mark!.Version}: {b.Date:dd.MM.yyyy HH:mm}, saves: {b.Saves}"), 13, Ui.Cyan, top: 2));
             if (b != null)
                 line.Children.Add(Ui.Row(Ui.Button(Ui.T("Вернуть сохранения как до обновления", "Put the saves back as before the update"), async () =>
                 {
                     if (BackupService.GameRunning(ml)) { status.Text = Ui.T("Сначала закрой игру.", "Close the game first."); return; }
-                    if (!Ui.Ask(Ui.T($"Вернуть сохранения {ml.Title} от {b.Date:dd.MM HH:mm}? Текущие сначала скопируются в бэкап.", $"Put back the {ml.Title} saves from {b.Date:dd.MM HH:mm}? The current ones are backed up first."))) return;
+                    if (!Ui.Ask(Ui.T($"Вернуть сохранения {ml.Name} от {b.Date:dd.MM HH:mm}? Текущие сначала скопируются в бэкап.", $"Put back the {ml.Name} saves from {b.Date:dd.MM HH:mm}? The current ones are backed up first."))) return;
                     try { await BackupService.RestoreAsync(s, ml, b, CancellationToken.None); status.Text = Ui.T("Сохранения возвращены.", "Saves put back."); }
                     catch (Exception ex) { status.Text = ex.Message; }
                 }, height: 30)));

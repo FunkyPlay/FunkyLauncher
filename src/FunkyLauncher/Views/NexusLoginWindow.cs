@@ -90,7 +90,7 @@ public static class NexusLoginWindow
         {
             Width = 32, Height = 32, CornerRadius = new CornerRadius(16), Background = Res("Pink", Brushes.HotPink),
             VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0),
-            Child = new TextBlock { Text = n.ToString(), FontSize = 15, FontWeight = FontWeights.Bold, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
+            Child = new TextBlock { Text = n.ToString(), FontSize = 15, FontWeight = FontWeights.Bold, Foreground = ThemeColors.Res("NexusStepText"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
         };
         var label = new TextBlock { Text = text, FontSize = 14.5, LineHeight = 21, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0) };
         Grid.SetColumn(label, 1);
@@ -107,16 +107,16 @@ public static class NexusLoginWindow
 
     private static Border Frame(UIElement inner) => new()
     {
-        Background = new SolidColorBrush(Color.FromRgb(0x1B, 0x1B, 0x22)), CornerRadius = new CornerRadius(7),
+        Background = ThemeColors.Res("NexusMockBox"), CornerRadius = new CornerRadius(7),
         BorderBrush = Res("Line", Brushes.Gray), BorderThickness = new Thickness(1), Height = 78, Child = inner,
     };
 
     private static Border Target(string text, double size = 12.5) => new()
     {
         BorderBrush = Res("Cyan", Brushes.Cyan), BorderThickness = new Thickness(2), CornerRadius = new CornerRadius(5),
-        Background = new SolidColorBrush(Color.FromArgb(0x33, 0x00, 0xE5, 0xFF)), Padding = new Thickness(8, 3, 8, 3),
+        Background = ThemeColors.Res("NexusMockHighlightBg"), Padding = new Thickness(8, 3, 8, 3),
         HorizontalAlignment = HorizontalAlignment.Left,
-        Child = new TextBlock { Text = text, FontSize = size, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White },
+        Child = new TextBlock { Text = text, FontSize = size, FontWeight = FontWeights.SemiBold, Foreground = ThemeColors.Res("NexusMockText") },
     };
 
     /// <summary>Step 1: "Settings" at the bottom of the Wabbajack menu, framed.</summary>
@@ -137,7 +137,7 @@ public static class NexusLoginWindow
     {
         var g = new DockPanel { Margin = new Thickness(12, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center, LastChildFill = false };
         var name = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        name.Children.Add(new TextBlock { Text = "Nexus Mods", FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White });
+        name.Children.Add(new TextBlock { Text = "Nexus Mods", FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = ThemeColors.Res("NexusMockText") });
         DockPanel.SetDock(name, Dock.Left);
         var t = Target("Log in"); t.VerticalAlignment = VerticalAlignment.Center;
         DockPanel.SetDock(t, Dock.Right);
@@ -151,11 +151,11 @@ public static class NexusLoginWindow
         var s = new StackPanel();
         s.Children.Add(new Border
         {
-            Background = new SolidColorBrush(Color.FromRgb(0x2A, 0x2A, 0x33)), CornerRadius = new CornerRadius(6, 6, 0, 0), Padding = new Thickness(8, 3, 8, 3),
+            Background = ThemeColors.Res("NexusMockTabBg"), CornerRadius = new CornerRadius(6, 6, 0, 0), Padding = new Thickness(8, 3, 8, 3),
             Child = new TextBlock { Text = "users.nexusmods.com", FontSize = 10.5, Foreground = Res("Muted", Brushes.Gray) },
         });
         var body = new DockPanel { Margin = new Thickness(10, 8, 10, 0), LastChildFill = false };
-        var who = new TextBlock { Text = "Wabbajack", FontSize = 12, Foreground = Brushes.White, VerticalAlignment = VerticalAlignment.Center };
+        var who = new TextBlock { Text = "Wabbajack", FontSize = 12, Foreground = ThemeColors.Res("NexusMockText"), VerticalAlignment = VerticalAlignment.Center };
         DockPanel.SetDock(who, Dock.Left);
         var t = Target(Loc.T("nexus.steps.3.button"), 12);
         DockPanel.SetDock(t, Dock.Right);

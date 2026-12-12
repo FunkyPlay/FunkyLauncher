@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
@@ -75,11 +75,11 @@ public static class GamePlus
         root.Children.Add(new Border { Height = 12 });
         var m = BuildTools.Selected;
         if (m == null) { root.Children.Add(Ui.Text(Ui.T("Выбери установленную сборку в Библиотеке.", "Pick an installed modlist in Library."))); return; }
-        root.Children.Add(Ui.Title(Ui.T("Что закрывать для ", "What to close for ") + m.Title));
-        root.Children.Add(Ui.Text(Ui.T("Отметь программы: при ИГРАТЬ лаунчер закроет их (игровой режим), после игры запустит снова. Без своего списка работает общий список из «Игрового режима» в Инструментах.",
-            "Tick programs: at PLAY the launcher closes them (game mode) and starts them again after the game. Without an own list the general Game mode list in Tools is used."), bottom: 2));
+        root.Children.Add(Ui.Title(Ui.T("Что закрывать для ", "What to close for ") + m.Name));
+        root.Children.Add(Ui.Text(Ui.T("Отметь программы: при нажатии «Играть» лаунчер закроет их (игровой режим), после игры запустит снова. Без своего списка работает общий список из «Игрового режима» в Инструментах.",
+            "Tick programs: at \"Play\" the launcher closes them (game mode) and starts them again after the game. Without an own list the general Game mode list in Tools is used."), bottom: 2));
         root.Children.Add(Ui.Text(Ui.T("Закрываются только выбранные тобой программы; несохранённые данные в них могут пропасть. Системные программы Windows и антивирус в списке не появляются и не закрываются.",
-            "Only the programs you picked are closed; unsaved data in them may be lost. Windows system programs and antivirus never appear in the list and are never closed."), 12, Ui.Pink, bottom: 6));
+            "Only the programs you picked are closed; unsaved data in them may be lost. Windows system programs and antivirus never appear in the list and are never closed."), 12, Ui.Warn, bottom: 6));
         if (!d.GameLists.TryGetValue(m.Id, out var list)) list = new();
         List<RunningApp> running;
         try { running = GameMode.RunningApps(); } catch { running = new(); }

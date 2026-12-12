@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -30,8 +30,66 @@ public static class Profiles
         return name;
     }
 
+    /// <summary>
+    /// 11.12 (Fallout 4 test, checked on a copy of MO2 2.5.2): Mod Organizer crashes at start, before its log, when the
+    /// profile in "-p" has Russian letters ("Слабый ПК", "Красота", any name typed in Russian); "+", brackets and " - "
+    /// are fine. So the MO2 folder is always Latin: a ready set by its English name, other letters transliterated.
+    /// The screen still shows the name as the player typed it.
+    /// </summary>
+    public static string Folder(string name)
+    {
+        foreach (var (ru, en) in ReadyNames)
+            if (name.Equals(ru, StringComparison.OrdinalIgnoreCase) || name.Equals(en, StringComparison.OrdinalIgnoreCase)) return Prefix + en;
+        var sb = new StringBuilder();
+        foreach (var c in name)
+        {
+            if (c < 128) { sb.Append(c); continue; }
+            var lower = char.ToLowerInvariant(c);
+            var i = Cyr.IndexOf(lower);
+            if (i < 0) continue; // other scripts: dropped (a name of only those gets a number below)
+            var t = Lat[i];
+            if (t.Length > 0 && c != lower) t = char.ToUpperInvariant(t[0]) + t[1..];
+            sb.Append(t);
+        }
+        var s = sb.ToString().Trim();
+        if (s.Length == 0)
+        {
+            uint h = 2166136261; // FNV-1a: the same name always gets the same folder
+            foreach (var c in name) { h ^= c; h *= 16777619; }
+            s = "Profile " + (h % 1000000).ToString("D6");
+        }
+        return Prefix + s;
+    }
+
+    private const string Cyr = "абвгдеёжзийклмнопрстуфхцчшщъыьэюяіїєґ";
+    private static readonly string[] Lat = { "a", "b", "v", "g", "d", "e", "e", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s", "t", "u", "f", "kh", "ts", "ch", "sh", "shch", "", "y", "", "e", "yu", "ya", "i", "yi", "ye", "g" };
+
+    /// <summary>
+    /// 11.12: profiles made before 0.1.30 have their folder in Russian ("Funky - Слабый ПК"); it is renamed to the
+    /// Latin one with everything inside (settings, mod order, saves). Nothing is deleted: when the Latin folder is
+    /// already there, the old one is left as it is.
+    /// </summary>
+    public static void MoveOld(string installDir, string id)
+    {
+        if (!BuildData.Current.Profiles.TryGetValue(id, out var own)) return;
+        foreach (var p in own)
+        {
+            var old = Path.Combine(installDir, "profiles", Prefix + p.Name);
+            var neu = Path.Combine(installDir, "profiles", Folder(p.Name));
+            if (string.Equals(old, neu, StringComparison.OrdinalIgnoreCase) || !Directory.Exists(old)) continue;
+            try
+            {
+                if (Directory.Exists(neu)) { BuildTools.Log($"profile {id}/{p.Name}: both folders exist, the old one kept"); continue; }
+                Directory.Move(old, neu);
+                BuildTools.Log($"profile {id}/{p.Name}: folder renamed to {Path.GetFileName(neu)}");
+            }
+            catch (Exception ex) { BuildTools.Log($"profile {id}/{p.Name}: rename failed: {ex.Message}"); }
+        }
+    }
+
     public static void Start()
     {
+        try { foreach (var m in BuildTools.Modlists()) MoveOld(m.InstallDir, m.Id); } catch (Exception ex) { BuildTools.Log("profile folders: " + ex.Message); }
         // the launcher puts its fixes into the modlist's profile right before PLAY: the picked profile gets them too
         BuildTools.GameStarting += m =>
         {
@@ -53,7 +111,8 @@ public static class Profiles
     public static string? PlayProfile(Settings s, Modlist ml)
     {
         if (!BuildData.Current.ActiveProfile.TryGetValue(ml.Id, out var p) || p.Length == 0) return null;
-        return Directory.Exists(Path.Combine(s.InstallDir(ml), "profiles", Prefix + p)) ? Prefix + p : null;
+        MoveOld(s.InstallDir(ml), ml.Id);
+        return Directory.Exists(Path.Combine(s.InstallDir(ml), "profiles", Folder(p))) ? Folder(p) : null;
     }
 
     public static List<OwnProfile> Own(string id) =>
@@ -95,7 +154,8 @@ public static class Profiles
     public static void Build(ModlistInfo m, OwnProfile p)
     {
         var src = BaseDir(m);
-        var dst = Path.Combine(m.InstallDir, "profiles", Prefix + p.Name);
+        MoveOld(m.InstallDir, m.Id);
+        var dst = Path.Combine(m.InstallDir, "profiles", Folder(p.Name));
         Directory.CreateDirectory(dst);
         foreach (var f in Directory.GetFiles(src))
             if (!Path.GetFileName(f).Equals("modlist.txt", StringComparison.OrdinalIgnoreCase))
@@ -150,14 +210,12 @@ public static class Profiles
     {
         var m = BuildTools.Selected;
         if (m == null || Own(m.Id).Count == 0) return new Border();
-        var row = Ui.Row(new TextBlock { Text = Ui.T("Профиль:", "Profile:"), VerticalAlignment = VerticalAlignment.Center, Foreground = Ui.Muted, Margin = new Thickness(0, 0, 8, 0) });
+        var row = Ui.Row(new TextBlock { Text = Ui.T("Профиль:", "Profile:"), VerticalAlignment = VerticalAlignment.Center, Foreground = Ui.Secondary, FontSize = 12, Margin = new Thickness(0, 6, 8, 0) });
         var active = BuildData.Current.ActiveProfile.TryGetValue(m.Id, out var a) ? a : "";
-        foreach (var name in new[] { "" }.Concat(Own(m.Id).Select(p => p.Name)))
-            row.Children.Add(Ui.Button((active == name ? "✓ " : "") + (name.Length == 0 ? Ui.T("Сборка целиком", "Whole modlist") : Shown(name)), () =>
-            {
-                BuildData.Current.ActiveProfile[m.Id] = name; BuildData.Save(); BuildTools.RefreshUi();
-            }, height: 30));
-        foreach (var b in row.Children.OfType<Button>()) if ((b.Content as string)?.StartsWith("✓") == true) b.Background = new SolidColorBrush(Color.FromArgb(0x29, 0xFF, 0xFF, 0xFF));
+        // iOS style (Design 11.12): the profile as a segment, the picked one glass
+        row.Children.Add(Ui.Segment(new[] { "" }.Concat(Own(m.Id).Select(p => p.Name)).Select(name =>
+            (name.Length == 0 ? Ui.T("Сборка целиком", "Whole modlist") : Shown(name), active == name,
+             (Action)(() => { BuildData.Current.ActiveProfile[m.Id] = name; BuildData.Save(); BuildTools.RefreshUi(); })))));
         return row;
     }
 
@@ -167,13 +225,14 @@ public static class Profiles
         var m = BuildTools.Selected;
         if (m == null) { root.Children.Add(Ui.Text(Ui.T("Выбери установленную сборку в Библиотеке.", "Pick an installed modlist in Library."))); return; }
         if (!File.Exists(Path.Combine(BaseDir(m), "modlist.txt"))) { root.Children.Add(Ui.Text(Ui.T("Профиль сборки не найден.", "The modlist profile isn't found."))); return; }
+        MoveOld(m.InstallDir, m.Id);
         var own = Own(m.Id);
         var active = BuildData.Current.ActiveProfile.TryGetValue(m.Id, out var a) ? a : "";
         var status = Ui.Text("", 12.5, Ui.Cyan, top: 4);
 
-        root.Children.Add(Ui.Title(Ui.T("Профили: ", "Profiles: ") + m.Title));
-        root.Children.Add(Ui.Text(Ui.T("Кнопка ИГРАТЬ запускает отмеченный профиль. Обновление сборки профили не ломает - они сами пересобираются. Выключая моды, проверь игру: некоторые моды нужны другим.",
-            "PLAY starts the ticked profile. Modlist updates don't break profiles - they rebuild themselves. When switching mods off, check the game: some mods are needed by others."), bottom: 6));
+        root.Children.Add(Ui.Title(Ui.T("Профили: ", "Profiles: ") + m.Name));
+        root.Children.Add(Ui.Text(Ui.T("Кнопка «Играть» запускает отмеченный профиль. Обновление сборки профили не ломает: они сами пересобираются. Выключая моды, проверь игру: некоторые моды нужны другим.",
+            "\"Play\" starts the ticked profile. Modlist updates don't break profiles: they rebuild themselves. When switching mods off, check the game: some mods are needed by others."), bottom: 6));
         foreach (var name in new[] { "" }.Concat(own.Select(p => p.Name)))
         {
             var p = own.FirstOrDefault(x => x.Name == name);
@@ -184,7 +243,7 @@ public static class Profiles
             {
                 BuildData.Current.ActiveProfile[m.Id] = name; BuildData.Save(); BuildTools.RefreshUi(); Fill(root);
             }, height: 30);
-            if (active == name) pick.Background = new SolidColorBrush(Color.FromArgb(0x29, 0xFF, 0xFF, 0xFF)); // Design 01.12: grey with a check, not pink (PLAY above is the pink one)
+            if (active == name) pick.Background = Views.ThemeColors.Res("ProfilePickedButtonBg"); // Design 01.12: grey with a check, not pink (PLAY above is the pink one)
             var row = Ui.Row(pick);
             if (p != null)
             {
@@ -200,7 +259,7 @@ public static class Profiles
                     own.Remove(p);
                     if (active == p.Name) BuildData.Current.ActiveProfile[m.Id] = "";
                     BuildData.Save();
-                    var dir = Path.Combine(m.InstallDir, "profiles", Prefix + p.Name); // only our own "Funky - " folder
+                    var dir = Path.Combine(m.InstallDir, "profiles", Folder(p.Name)); // only our own "Funky - " folder
                     try { if (Directory.Exists(dir)) Directory.Delete(dir, true); } catch { }
                     BuildTools.RefreshUi(); Fill(root);
                 }, height: 30));
@@ -209,10 +268,11 @@ public static class Profiles
             }
             else box.Children.Add(row);
             var card = Ui.Card(box);
-            if (active == name) // the picked profile: a soft pink→cyan fill and a 50% pink edge (style v5)
+            if (active == name) // the picked profile
             {
-                card.Background = new LinearGradientBrush(Color.FromArgb(0x33, 0xFF, 0x3F, 0xD2), Color.FromArgb(0x14, 0x7A, 0xE8, 0xFF), 0);
-                card.BorderBrush = new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0x3F, 0xD2));
+                // iOS style (Design 11.12): the picked one is a brighter glass card, not pink (pink is only PLAY)
+                card.Background = Views.ThemeColors.Res("SecondaryBg");
+                card.BorderBrush = Views.ThemeColors.Res("GlassBorder");
             }
             root.Children.Add(card);
         }
@@ -224,12 +284,19 @@ public static class Profiles
         {
             name = Regex.Replace(name.Trim(), @"[\\/:*?""<>|]", "");
             if (name.Length == 0) { status.Text = Ui.T("Напиши название.", "Type a name."); return; }
-            if (own.Any(x => x.Name.Equals(name, StringComparison.OrdinalIgnoreCase) || Shown(x.Name).Equals(Shown(name), StringComparison.OrdinalIgnoreCase))) { status.Text = Ui.T("Такой профиль уже есть.", "That profile exists."); return; }
+            if (own.Any(x => x.Name.Equals(name, StringComparison.OrdinalIgnoreCase) || Shown(x.Name).Equals(Shown(name), StringComparison.OrdinalIgnoreCase)
+                || Folder(x.Name).Equals(Folder(name), StringComparison.OrdinalIgnoreCase))) { status.Text = Ui.T("Такой профиль уже есть.", "That profile exists."); return; }
             var p = new OwnProfile { Name = name, Off = off.Distinct().ToList() };
             try { Build(m, p); } catch (Exception ex) { status.Text = Ui.T("Не получилось: ", "Failed: ") + ex.Message; return; }
             own.Add(p); BuildData.Save(); BuildTools.RefreshUi(); Fill(root);
         }
-        root.Children.Add(Ui.Row(nameBox, Ui.Button(Ui.T("Создать (все моды включены)", "Create (all mods on)"), () => Create(nameBox.Text, new()), height: 30)));
+        // Design 11.12: a grey hint in the empty name field
+        var nameHint = new TextBlock { Text = Ui.T("Название профиля", "Profile name"), FontSize = 13, IsHitTestVisible = false, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
+        nameHint.SetResourceReference(TextBlock.ForegroundProperty, "Secondary");
+        nameBox.TextChanged += (_, _) => nameHint.Visibility = nameBox.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+        var nameHost = new Grid { Margin = nameBox.Margin }; nameBox.Margin = new Thickness(0);
+        nameHost.Children.Add(nameBox); nameHost.Children.Add(nameHint);
+        root.Children.Add(Ui.Row(nameHost, Ui.Button(Ui.T("Создать (все моды включены)", "Create (all mods on)"), () => Create(nameBox.Text, new()), height: 30)));
         // 24.11 ready-made sets: "Weak PC", "For streaming", "Beauty"
         var weak = WeakPcSet(m);
         var stream = StreamSet(m);
@@ -239,11 +306,11 @@ public static class Profiles
         ready.Children.Add(Ui.Button(Ui.T("Красота", "Beauty"), () =>
         {
             Create(Ui.T("Красота", "Beauty"), new());
-            if (BeautyMissing(m)) status.Text = Ui.T("Для «Красоты» выбери «Полная графика» (и HD, если есть) на странице сборки - сейчас часть красивых модов не стоит.",
-                "For \"Beauty\" pick \"Full graphics\" (and HD, if there is one) on the modlist page - some of the beautiful mods aren't installed now.");
+            if (BeautyMissing(m)) status.Text = Ui.T("Для «Красоты» выбери «Полная графика» (и HD, если есть) на странице сборки: сейчас часть красивых модов не стоит.",
+                "For \"Beauty\" pick \"Full graphics\" (and HD, if there is one) on the modlist page: some of the beautiful mods aren't installed now.");
         }, height: 30));
-        root.Children.Add(Ui.Text(Ui.T("Или готовый: «Слабый ПК» - без тяжёлых модов, «Для стрима» - без 18+, «Красота» - всё включено.",
-            "Or a ready one: \"Weak PC\" - no heavy mods, \"For streaming\" - no 18+, \"Beauty\" - everything on."), 12.5, top: 8));
+        root.Children.Add(Ui.Text(Ui.T("Или готовый: «Слабый ПК» (без тяжёлых модов), «Для стрима» (без 18+), «Красота» (всё включено).",
+            "Or a ready one: \"Weak PC\" (no heavy mods), \"For streaming\" (no 18+), \"Beauty\" (everything on)."), 12.5, top: 8));
         root.Children.Add(ready);
         root.Children.Add(status);
     }
@@ -262,7 +329,9 @@ public static class Profiles
         }, primary: true, height: 30);
         ed.Children.Add(Ui.Row(search, save));
         ed.Children.Add(list);
-        var groups = Groups(m);
+        // Funky 12.12: mods hidden in the about file are not listed (they stay on in every profile, as in "Mods of the modlist")
+        var hiddenMods = Addons.HiddenFolders(m.Id);
+        var groups = Groups(m).Select(g => g with { Mods = g.Mods.Where(x => !hiddenMods.Contains(x)).ToList() }).Where(g => g.Mods.Count > 0).ToList();
         void Draw()
         {
             list.Children.Clear();

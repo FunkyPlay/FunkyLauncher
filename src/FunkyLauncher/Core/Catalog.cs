@@ -98,6 +98,12 @@ public sealed class Modlist
     [JsonPropertyName("myGamesFolder")] public string MyGamesFolder { get; set; } = "";
     /// <summary>A Russian voice-over we may only link to (its authors did not allow installing it): shown as a button for the Russian version.</summary>
     [JsonPropertyName("voiceLink")] public string VoiceLink { get; set; } = "";
+    /// <summary>Funky 12.12 (0.1.30): the voice-over file the player downloads on the authors' page in their own browser and
+    /// gives the launcher ("I already have it"); the launcher checks it and puts it into the modlist as the player's own mod.</summary>
+    [JsonPropertyName("voiceFile")] public VoiceFile? VoiceFile { get; set; }
+    /// <summary>Main 13.12: the last update as the passport counts it ("What's new"), for the "Last update" plate:
+    /// the number is shown only for exactly this step, never a folder count.</summary>
+    [JsonPropertyName("lastUpdate")] public LastUpdateInfo? LastUpdate { get; set; }
     /// <summary>Funky 01.12 (27): the sites where this modlist lies (PlayGround, VGTimes, ModDB, later Nexus) — "Rate the modlist
     /// where you got it" in About lists them; a new site needs no new launcher. lang: "ru" / "en" / "" (both).</summary>
     [JsonPropertyName("sites")] public List<ModlistSite> Sites { get; set; } = new();
@@ -156,6 +162,15 @@ public sealed class Modlist
     [JsonPropertyName("readyFrom")] public string ReadyFrom { get; set; } = "";
     /// <summary>0.1.24 (Funky 26.11): a modlist out as a beta (GTA V) — "Beta" next to its chip in the Library.</summary>
     [JsonPropertyName("beta")] public bool Beta { get; set; }
+    /// <summary>Funky 12.12 (Neon in one tile): a variant of another modlist for another game version (the 2.51 beta of
+    /// Neon Nights). Variants live in the catalog's "variants" list, which launchers before 0.1.30 never read; the player
+    /// sees one tile and the launcher picks the variant (<see cref="Services.Variants"/>).</summary>
+    [JsonPropertyName("variantOf")] public string VariantOf { get; set; } = "";
+    /// <summary>The tile this modlist shows under: its own id, or the modlist it is a variant of.</summary>
+    /// <summary>12.12 (live test): the title as players see it: "NEON NIGHTS" in the catalog → "Neon Nights" in dialogs and headings.</summary>
+    [JsonIgnore] public string Name => Title.Length > 0 && Title == Title.ToUpperInvariant()
+        ? string.Join(' ', Title.ToLowerInvariant().Split(' ').Select(w => w.Length > 0 ? char.ToUpperInvariant(w[0]) + w[1..] : w)) : Title;
+    [JsonIgnore] public string TileId => VariantOf.Length > 0 ? VariantOf : Id;
     /// <summary>02.12: the size per version — [Standard, High, Ultra] (GTA V: 4 / 36 / 39 GB). Empty = one size, SizeGb.
     /// Launchers before this field skip it and keep reading sizeGb.</summary>
     [JsonPropertyName("sizesGb")] public List<int> SizesGb { get; set; } = new();
@@ -219,6 +234,8 @@ public sealed class CatalogFile
 {
     [JsonPropertyName("version")] public int Version { get; set; } = 1;
     [JsonPropertyName("modlists")] public List<Modlist> Modlists { get; set; } = new();
+    /// <summary>0.1.30: variants of a tile for another game version (Neon Nights 2.51 beta); older launchers skip this list.</summary>
+    [JsonPropertyName("variants")] public List<Modlist> Variants { get; set; } = new();
     [JsonPropertyName("software")] public List<SoftwareItem> Software { get; set; } = new();
     /// <summary>Where the player engine is downloaded from (can be updated on GitHub without a new launcher).</summary>
     [JsonPropertyName("playerEngine")] public PlayerEngineSources? PlayerEngine { get; set; }
@@ -230,6 +247,32 @@ public sealed class CatalogFile
     [JsonPropertyName("social")] public SocialLinks? Social { get; set; }
     [JsonPropertyName("mo2")] public Mo2Source? Mo2 { get; set; }
     [JsonPropertyName("supportApi")] public string? SupportApi { get; set; }
+}
+
+/// <summary>A voice-over file from its authors' site (not ours, not part of the modlist): what the checked file is and where it goes.</summary>
+public sealed class LastUpdateInfo
+{
+    [JsonPropertyName("from")] public string From { get; set; } = "";
+    [JsonPropertyName("added")] public int Added { get; set; }
+}
+
+public sealed class VoiceFile
+{
+    /// <summary>The file inside the authors' archive, e.g. "Rus_Dub_by_DreamVoice_v5.3.1.archive".</summary>
+    [JsonPropertyName("name")] public string Name { get; set; } = "";
+    [JsonPropertyName("size")] public long Size { get; set; }
+    [JsonPropertyName("sha256")] public string Sha256 { get; set; } = "";
+    /// <summary>The archive as the authors' page gives it, e.g. "Rus_Dub_by_DreamVoice_v5.3.1.zip" (named in "that's not the file").</summary>
+    [JsonPropertyName("archiveName")] public string ArchiveName { get; set; } = "";
+    /// <summary>Where the file goes inside the mod folder, e.g. "archive/pc/mod".</summary>
+    [JsonPropertyName("folder")] public string Folder { get; set; } = "";
+    /// <summary>The start of the file name that every version of it has ("Rus_Dub_by_DreamVoice_v"): another version = the authors updated it.</summary>
+    [JsonPropertyName("namePrefix")] public string NamePrefix { get; set; } = "";
+    /// <summary>The player's own mod it becomes ("[Мой] name" in Mod Organizer).</summary>
+    [JsonPropertyName("modName")] public string ModName { get; set; } = "";
+    /// <summary>A file of the game itself the voice-over needs (Cyberpunk: "archive/pc/content/lang_ru_voice.archive", the game's own
+    /// Russian voice pack): without it the game drops the voice-over language back to English (the Cyberpunk chat, 12.12).</summary>
+    [JsonPropertyName("needsGameFile")] public string NeedsGameFile { get; set; } = "";
 }
 
 public sealed class ModlistSite
@@ -248,6 +291,11 @@ public sealed class SocialLinks
     /// <summary>Funky 01.12: the players' chat groups in Telegram (the bots' chat gives the links); empty = no button.</summary>
     [JsonPropertyName("playersChatRu")] public string PlayersChatRu { get; set; } = "";
     [JsonPropertyName("playersChatEn")] public string PlayersChatEn { get; set; } = "";
+    /// <summary>11.12 (Funky): the Russian Telegram channel the "Subscribe" buttons open; empty = AppConfig.TelegramUrl.</summary>
+    [JsonPropertyName("telegramRu")] public string TelegramRu { get; set; } = "";
+    /// <summary>11.12 (Funky: "we don't lead the English audience to Telegram"): the English community link (our Discord,
+    /// funkylauncher.com/discord). Set = every English Telegram link of the launcher opens it instead; empty = Telegram as before.</summary>
+    [JsonPropertyName("discordEn")] public string DiscordEn { get; set; } = "";
     public string PlayersChat => Core.Loc.Lang == "en" ? PlayersChatEn : PlayersChatRu;
 }
 
@@ -341,13 +389,15 @@ public static class Catalog
 
     private static void Apply(CatalogFile c)
     {
-        foreach (var m in c.Modlists)
+        var all = c.Modlists.Concat(c.Variants.Where(v => v.VariantOf.Length > 0 && v.Id.Length > 0
+            && c.Modlists.Any(t => t.Id == v.VariantOf) && c.Modlists.All(t => t.Id != v.Id))).ToList();
+        foreach (var m in all)
         {
             if (string.IsNullOrWhiteSpace(m.SaveFolder) && BuiltInSaveFolders.TryGetValue(m.Id, out var f)) m.SaveFolder = f;
             if (m.PcCheck == null && BuiltInPcChecks.TryGetValue(m.Id, out var pc)) m.PcCheck = pc;
             if (m.GameLoaders.Count == 0 && BuiltInLoaders.TryGetValue(m.Id, out var gl)) { m.GameLoaders = gl.Loaders; m.GameCleanup = gl.Cleanup; }
         }
-        Items = AppConfig.NexusEdition ? c.Modlists.Where(m => m.Installer != "gta" && m.Id != "gta5").ToList() : c.Modlists;
+        Items = AppConfig.NexusEdition ? all.Where(m => m.Installer != "gta" && m.Id != "gta5").ToList() : all;
         Software = c.Software.Where(x => x.Name.Length > 0 && x.Url.StartsWith("https://")).ToList();
         foreach (var s in Software)
         {
@@ -364,6 +414,11 @@ public static class Catalog
             Instagram = c.Social?.Instagram is { } ig && ig.StartsWith("https://") ? ig : BuiltInSocial.Instagram,
             TikTok = c.Social?.TikTok is { } tt && tt.StartsWith("https://") ? tt : BuiltInSocial.TikTok,
             YouTubeEn = c.Social?.YouTubeEn is { } ye && ye.StartsWith("https://") ? ye : BuiltInSocial.YouTubeEn.StartsWith("https://") ? BuiltInSocial.YouTubeEn : AppConfig.YouTubeEnUrl,
+            // 11.12: these were dropped here, so "Players' chat" never showed (since 01.12) and "telegramRu" was never read
+            PlayersChatRu = c.Social?.PlayersChatRu is { } pr && pr.StartsWith("https://t.me/") ? pr : BuiltInSocial.PlayersChatRu,
+            PlayersChatEn = c.Social?.PlayersChatEn is { } pe && pe.StartsWith("https://") && !pe.StartsWith("https://t.me/") ? pe : BuiltInSocial.PlayersChatEn, // EN: Discord since 11.12
+            TelegramRu = c.Social?.TelegramRu is { } tr && tr.StartsWith("https://t.me/") ? tr : BuiltInSocial.TelegramRu,
+            DiscordEn = c.Social?.DiscordEn is { } de && de.StartsWith("https://") ? de : BuiltInSocial.DiscordEn,
         };
 #if !NEXUS
         RemoteHelp = c.RemoteHelp is { Url.Length: > 0, Host.Length: > 0 } ? c.RemoteHelp : BuiltInRemoteHelp;
@@ -404,7 +459,20 @@ public static class Catalog
 
     public static Modlist? Find(string? id) => Items.FirstOrDefault(m => m.Id == id);
 
+    /// <summary>The modlists shown as tiles (Home, Library, the game switch): variants are behind their tile.</summary>
+    public static IEnumerable<Modlist> Tiles => Items.Where(m => m.VariantOf.Length == 0);
+
+    /// <summary>A tile and its variants, the tile first (one item for a modlist without variants).</summary>
+    public static List<Modlist> VariantsOf(Modlist m) =>
+        Items.Where(x => x.Id == m.TileId || x.VariantOf == m.TileId).OrderBy(x => x.VariantOf.Length).ToList();
+
     /// <summary>The YouTube channel for the launcher's language: English → "youtubeEn", Russian → the Russian channel.</summary>
+    /// <summary>11.12: the Russian channel for "Subscribe", from the catalog so it can change without a new launcher.</summary>
+    /// <summary>11.12: English players go to Discord when the catalog has "discordEn"; until then, the English Telegram.</summary>
+    public static bool DiscordOn => Social.DiscordEn.StartsWith("https://");
+    /// <summary>Our community link in the launcher's language: RU — the Telegram channel; EN — Discord (or Telegram while it is off).</summary>
+    public static string Community => Loc.Lang == "en" ? (DiscordOn ? Social.DiscordEn : AppConfig.TelegramEnUrl) : AppConfig.TelegramUrl;
+    public static string TelegramRu => Social.TelegramRu.StartsWith("https://t.me/") ? Social.TelegramRu : AppConfig.TelegramUrl;
     public static string YouTube => Loc.Lang == "en" ? (Social.YouTubeEn.StartsWith("https://") ? Social.YouTubeEn : AppConfig.YouTubeEnUrl) : AppConfig.YouTubeUrl;
 
     private static CatalogFile Parse(Stream s)

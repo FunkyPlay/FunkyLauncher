@@ -22,11 +22,11 @@ public static class CloudSaves
         if (AppConfig.NexusEdition) return;
         BackupService.Created += (_, title, dir) => Task.Run(() => Copy(title, dir)); // never slows down PLAY
         BuildTools.Add("cloud", "☁", () => Ui.T("Облако", "Cloud"),
-            () => Ui.T("Каждый бэкап сохранений - архивом в папку облака: переустановил Windows или сменил ПК - сохранения целы.", "Every save backup goes as an archive into a cloud folder: a reinstalled Windows or a new PC - your saves survive."),
+            () => Ui.T("Каждый бэкап сохранений архивом в папку облака: переустановил Windows или сменил ПК, сохранения целы.", "Every save backup goes as an archive into a cloud folder: a reinstalled Windows or a new PC, your saves survive."),
             () => { var r = new StackPanel(); Fill(r); return r; }, "saves");
         // the copy is on, but its folder is gone (cloud app removed, disk letter changed): say so once at start
         if (FolderMissing && !Environment.GetCommandLineArgs().Any(a => a.Equals("--shots", StringComparison.OrdinalIgnoreCase)))
-            Application.Current?.Dispatcher.BeginInvoke(() => { try { BuildTools.Notify("Funky Launcher", Ui.T($"Папка облака не найдена: {BuildData.Current.CloudFolder}. Копии сохранений в облако не идут - выбери папку: Библиотека → сборка → «Сохранения» → «Облако».", $"The cloud folder isn't found: {BuildData.Current.CloudFolder}. Save copies don't go to the cloud - pick a folder: Library → the modlist → \"Saves\" → \"Cloud\".")); } catch { } });
+            Application.Current?.Dispatcher.BeginInvoke(() => { try { BuildTools.Notify("Funky Launcher", Ui.T($"Папка облака не найдена: {BuildData.Current.CloudFolder}. Копии сохранений в облако не идут. Выбери папку: Библиотека → сборка → «Сохранения» → «Облако».", $"The cloud folder isn't found: {BuildData.Current.CloudFolder}. Save copies don't go to the cloud. Pick a folder: Library → the modlist → \"Saves\" → \"Cloud\".")); } catch { } });
     }
 
     public static bool FolderMissing => BuildData.Current.CloudOn && BuildData.Current.CloudFolder.Length > 0 && !Directory.Exists(BuildData.Current.CloudFolder);
@@ -92,8 +92,8 @@ public static class CloudSaves
     {
         root.Children.Clear();
         var d = BuildData.Current;
-        root.Children.Add(Ui.Text(Ui.T("Каждый бэкап сохранений сразу копируется архивом в папку облака на этом ПК - программа облака сама загрузит его в интернет. Без паролей от облака: лаунчер их не знает.",
-            "Every save backup is copied as an archive into a cloud folder on this PC - the cloud app uploads it. No cloud passwords: the launcher never sees them."), bottom: 8));
+        root.Children.Add(Ui.Text(Ui.T("Каждый бэкап сохранений сразу копируется архивом в папку облака на этом ПК: программа облака сама загрузит его в интернет. Без паролей от облака: лаунчер их не знает.",
+            "Every save backup is copied as an archive into a cloud folder on this PC: the cloud app uploads it. No cloud passwords: the launcher never sees them."), bottom: 8));
         var status = Ui.Text("", 12.5, Ui.Cyan, top: 8);
         void ShowStatus() => status.Text = !d.CloudOn ? Ui.T("Выключено.", "Off.")
             : d.CloudFolder.Length == 0 ? Ui.T("Выбери папку облака.", "Pick a cloud folder.")
@@ -115,7 +115,7 @@ public static class CloudSaves
             if (dlg.ShowDialog() == true) { d.CloudFolder = dlg.FolderName; BuildData.Save(); Fill(root); }
         }, height: 30));
         root.Children.Add(row);
-        if (found.Count == 0) root.Children.Add(Ui.Text(Ui.T("Облако на этом ПК не найдено - выбери любую папку, которую твоё облако загружает.", "No cloud found on this PC - pick any folder your cloud app uploads."), 12, top: 4));
+        if (found.Count == 0) root.Children.Add(Ui.Text(Ui.T("Облако на этом ПК не найдено: выбери любую папку, которую твоё облако загружает.", "No cloud found on this PC: pick any folder your cloud app uploads."), 12, top: 4));
         var keep = Ui.Row(Ui.Text(Ui.T("Хранить в облаке последних:", "Keep in the cloud:"), 13, top: 6));
         ((TextBlock)keep.Children[0]).Margin = new Thickness(0, 6, 10, 0);
         foreach (var k in new[] { 3, 5, 10, 20 })
@@ -130,8 +130,8 @@ public static class CloudSaves
         root.Children.Add(Ui.Title(Ui.T("Вернуть сохранения из облака", "Put saves back from the cloud")));
         if (m == null || Catalog.Find(m.Id) is not { } ml) { root.Children.Add(Ui.Text(Ui.T("Выбери установленную сборку в Библиотеке.", "Pick an installed modlist in Library."))); return; }
         var copies = Copies(m.Title);
-        if (copies.Count == 0) { root.Children.Add(Ui.Text(Ui.T($"В облаке нет копий «{m.Title}».", $"No cloud copies of \"{m.Title}\"."))); return; }
-        root.Children.Add(Ui.Text(Ui.T("Текущие сохранения сначала уйдут в обычный бэкап - ничего не потеряется.", "The current saves go to a normal backup first - nothing is lost."), 12.5, bottom: 6));
+        if (copies.Count == 0) { root.Children.Add(Ui.Text(Ui.T($"В облаке нет копий «{m.Name}».", $"No cloud copies of \"{m.Name}\"."))); return; }
+        root.Children.Add(Ui.Text(Ui.T("Текущие сохранения сначала уйдут в обычный бэкап: ничего не потеряется.", "The current saves go to a normal backup first: nothing is lost."), 12.5, bottom: 6));
         var back = Ui.Text("", 12.5, Ui.Cyan, top: 4);
         foreach (var f in copies.Take(5))
         {
@@ -141,7 +141,7 @@ public static class CloudSaves
             line.Children.Add(Ui.Button(Ui.T("Вернуть", "Put back"), async () =>
             {
                 if (Ui.GameRunning(m)) { back.Text = Ui.T("Сначала закрой игру.", "Close the game first."); return; }
-                if (!Ui.Ask(Ui.T($"Вернуть сохранения «{m.Title}» из облака ({file.LastWriteTime:dd.MM.yyyy HH:mm})?", $"Put back the saves of \"{m.Title}\" from the cloud ({file.LastWriteTime:dd.MM.yyyy HH:mm})?"))) return;
+                if (!Ui.Ask(Ui.T($"Вернуть сохранения «{m.Name}» из облака ({file.LastWriteTime:dd.MM.yyyy HH:mm})?", $"Put back the saves of \"{m.Name}\" from the cloud ({file.LastWriteTime:dd.MM.yyyy HH:mm})?"))) return;
                 try { await RestoreAsync(ml, file.FullName); back.Text = Ui.T("Сохранения возвращены из облака.", "Saves are back from the cloud."); }
                 catch (Exception ex) { back.Text = Ui.T("Не получилось: ", "Failed: ") + ex.Message; }
             }, height: 28));

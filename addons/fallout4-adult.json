@@ -3,10 +3,10 @@
  "modlistId": "fallout4",
  "addonId": "fallout4-adult",
  "listVersion": "0.1.0",
- "forMainVersion": "0.1.5",
+ "forMainVersion": "0.1.6",
  "forGameVersion": "1.11.240",
  "draft": true,
- "generated": "2026-11-17",
+ "generated": "2026-12-11",
  "mods": [
   {
    "id": "Caliente's Beautiful Bodies Enhancer -CBBE-",
@@ -1453,6 +1453,92 @@
     "from": "Vtaw Wardrobe 9 Materials 2K",
     "fomod": false
    }
+  },
+  {
+   "id": "Vtaw Wardrobe 8",
+   "modFolder": "Vtaw Wardrobe 8",
+   "displayName": {
+    "ru": "Vtaw Wardrobe 8",
+    "en": "Vtaw Wardrobe 8"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 61541,
+    "fileId": 241306,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/61541?tab=files&file_id=241306"
+   },
+   "version": "1.0",
+   "archive": {
+    "nexusFileName": "Vtaw Wardrobe 8 Main 2k-61541-1-0-1655922305.7z",
+    "localFileName": "Vtaw Wardrobe 8 Main 2k-61541-1-0-1655922305.7z",
+    "size": 1017274313,
+    "sha256": "11284201041f1593cc6460018013582d0f8fe73e4c172db313767f120f5818c6"
+   },
+   "plugins": [
+    "VtawWardrobe8.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "Vtaw wardrobe 8 2K",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Vtaw Wardrobe 8 - Materials",
+   "modFolder": "Vtaw Wardrobe 8 - Materials",
+   "displayName": {
+    "ru": "Vtaw Wardrobe 8 - Materials",
+    "en": "Vtaw Wardrobe 8 - Materials"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 61541,
+    "fileId": 241308,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/61541?tab=files&file_id=241308"
+   },
+   "version": "1.0",
+   "archive": {
+    "nexusFileName": "Vtaw Wardrobe 8 Materials 2K-61541-1-0-1655924128.7z",
+    "localFileName": "Vtaw Wardrobe 8 Materials 2K-61541-1-0-1655924128.7z",
+    "size": 4989709462,
+    "sha256": "cd543f05c2f54eb75c939281efdbaa5c6880357e0cdcac88a493732e0070aa4d"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "Vtaw wardrobe 8 materials 2K",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Vtaw Wardrobe 8 - BodySlide",
+   "modFolder": "Vtaw Wardrobe 8 - BodySlide",
+   "displayName": {
+    "ru": "Vtaw Wardrobe 8 - BodySlide",
+    "en": "Vtaw Wardrobe 8 - BodySlide"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 61541,
+    "fileId": 241312,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/61541?tab=files&file_id=241312"
+   },
+   "version": "1.0",
+   "archive": {
+    "nexusFileName": "Vtaw Wardrobe 8 Bodyslides-61541-1-0-1655924562.7z",
+    "localFileName": "Vtaw Wardrobe 8 Bodyslides-61541-1-0-1655924562.7z",
+    "size": 619842056,
+    "sha256": "f77400f5eb549387385975df0e4d7d3e6a46c6eef61ad8e4deb1e79da863b542"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false
+   },
+   "author": ""
   }
  ],
  "default": false,

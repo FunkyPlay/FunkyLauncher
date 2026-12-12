@@ -25,13 +25,17 @@ public sealed class ToolPage : UserControl
     public void Refresh()
     {
         var t = BuildTools.List.FirstOrDefault(x => x.Id == _id);
-        var root = new StackPanel { Margin = new Thickness(6, 22, 26, 26), MaxWidth = 1000, HorizontalAlignment = HorizontalAlignment.Left };
+        // Design 11.12: the same as Settings and Tools (SettingsView.xaml): the page margins, the title 37 SemiBold, the line 13 Light,
+        // and the card over the whole width of the page (before, it was as wide as its text, so it changed with the screen and the language)
+        var root = new StackPanel { Margin = new Thickness(4, 14, 22, 22), HorizontalAlignment = HorizontalAlignment.Stretch };
         if (t == null) { Content = root; return; }
-        root.Children.Add(new TextBlock { Text = t.Title, FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.Bold, FontSize = 44 });
-        root.Children.Add(new TextBlock { Text = t.Text, FontSize = 14, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 18) });
+        var head = new StackPanel { Margin = new Thickness(8, 4, 0, 16) };
+        head.Children.Add(new TextBlock { Text = t.Title, FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 37 });
+        head.Children.Add(new TextBlock { Text = t.Text, FontSize = 13, FontWeight = FontWeights.Light, Foreground = (Brush)FindResource("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
+        root.Children.Add(head);
         FrameworkElement el;
         try { el = t.Create(); } catch (Exception ex) { el = new TextBlock { Text = ex.Message, TextWrapping = TextWrapping.Wrap }; }
-        root.Children.Add(new Border { Style = (Style)FindResource(_id == "vote" ? "SpecialCardBorder" : "CardBorder"), Padding = new Thickness(24, 22, 24, 22), Child = el }); // style v5: voting is a special card
+        root.Children.Add(new Border { Style = (Style)FindResource(_id == "vote" ? "SpecialCardBorder" : "CardBorder"), Padding = new Thickness(24, 22, 24, 22), HorizontalAlignment = HorizontalAlignment.Stretch, Child = el }); // style v5: voting is a special card
         Content = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = root };
     }
 }

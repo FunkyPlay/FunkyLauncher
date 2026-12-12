@@ -15,17 +15,15 @@ public partial class HomeView : UserControl
     private List<NewsPost>? _news;
     private bool _newsFailed;
 
-    private System.Windows.Media.Brush? _heroDefault;
     private MediaElement? _heroVideo;
 
-    /// <summary>The player's own picture or video (mp4/wmv, muted, looped) behind the home header; null = ours.</summary>
+    /// <summary>The player's own picture or video (mp4/wmv, muted, looped) behind the home header; null = the glass card.</summary>
     public void SetHeroBackground(string? file)
     {
-        _heroDefault ??= Hero.Background;
         if (_heroVideo != null) { _heroVideo.Stop(); HeroGrid.Children.Remove(_heroVideo); _heroVideo = null; }
-        Hero.Background = _heroDefault;
-        _heroTinted = false;
-        if (file == null || !File.Exists(file)) { ApplyThemeColors(); return; }
+        HeroPicture.Background = null;
+        HeroShade.Visibility = Visibility.Collapsed;
+        if (file == null || !File.Exists(file)) return;
         var ext = Path.GetExtension(file).ToLowerInvariant();
         if (ext is ".mp4" or ".wmv" or ".mov" or ".avi")
         {
@@ -38,13 +36,20 @@ public partial class HomeView : UserControl
         {
             var bi = new System.Windows.Media.Imaging.BitmapImage();
             bi.BeginInit(); bi.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad; bi.DecodePixelWidth = 1920; bi.UriSource = new Uri(file); bi.EndInit();
-            Hero.Background = new System.Windows.Media.ImageBrush(bi) { Stretch = System.Windows.Media.Stretch.UniformToFill, AlignmentY = System.Windows.Media.AlignmentY.Center };
+            HeroPicture.Background = new System.Windows.Media.ImageBrush(bi) { Stretch = System.Windows.Media.Stretch.UniformToFill, AlignmentY = System.Windows.Media.AlignmentY.Center };
         }
+        HeroShade.Visibility = Visibility.Visible; // the text stays readable over a bright picture
     }
+
+    /// <summary>The header's content (the theme spot, a player's video) is cut to the card's rounded corners.</summary>
+    private void HeroGrid_SizeChanged(object sender, SizeChangedEventArgs e) =>
+        HeroGrid.Clip = new RectangleGeometry(new Rect(e.NewSize), 19, 19);
 
     public HomeView(MainWindow main)
     {
         InitializeComponent();
+        SidePanel.SizeChanged += (_, _) => Dispatcher.BeginInvoke(CheckNewsRoom, System.Windows.Threading.DispatcherPriority.Loaded);
+        NewsPanel.SizeChanged += (_, _) => Dispatcher.BeginInvoke(CheckNewsRoom, System.Windows.Threading.DispatcherPriority.Loaded);
         _main = main;
         Loc.Changed += Refresh;
         Refresh();
@@ -73,7 +78,9 @@ public partial class HomeView : UserControl
     private void ShowUpdateWindow()
     {
         if (_release == null || !_main.IsLoaded || !_main.IsVisible) return;
-        new UpdateWindow(_main, _release).ShowDialog();
+        var undim = Dialog.Dim(_main); // iOS style: the launcher behind the glass sheet is dimmed and blurred
+        try { new UpdateWindow(_main, _release).ShowDialog(); }
+        finally { undim?.Invoke(); }
     }
 
     private void RenderUpdate()
@@ -94,21 +101,17 @@ public partial class HomeView : UserControl
     public void Refresh()
     {
         ApplyThemeColors();
-        BrandTag.Text = Loc.T(AppConfig.NexusEdition ? "start.brand.nexus" : "start.brand");
-        SiteText.Text = Loc.T("home.site");
-        StartTitle.Text = Loc.T("home.v5.line1");
-        StartTitle2.Text = Loc.T("home.v5.line2");
-        HeroCaption.Text = Loc.T("home.v5.caption");
+        SetSocialIcons();
         RenderTiles();
         StartText.Text = Loc.T(AppConfig.NexusEdition ? "start.text" : "home.r2.lead"); // Funky 01.12 (Legal: can); the old Nexus Mods paragraph is off the home
-        PremiumText.Text = Loc.T("start.premium");
-        FreeText.Text = Loc.T("start.free");
-        LibraryButton.Content = Loc.T("start.library");
+        LibraryButton.Content = Loc.T("start.choose"); // Advisor 11.12 (accepted): "Choose a game", it opens the library
         PremiumLine.Text = Loc.T("home.r2.need");
         RenderSections();
         NewsTitle.Text = Loc.T("home.news");
         AllNews.Text = Loc.T("home.news.all");
         AllNews.FontWeight = FontWeights.SemiBold;
+        NewsSubscribe.Content = Loc.T("home.news.subscribe");
+        NewsSubscribe.ToolTip = Loc.T("home.news.subscribe.tip"); // 11.12 (Funky): the news block is Russian only, so is the button
         WhatsNewTitle.Text = Loc.F("start.whatsnew", AppConfig.Version);
         RenderWhatsNew();
         SupportTitle.Text = Loc.T("home.r2.support.title");
@@ -138,7 +141,9 @@ public partial class HomeView : UserControl
     private void ApplyAudience()
     {
         var en = Loc.Lang == "en";
-        TelegramButton.Visibility = Visibility.Visible; // 01.12 (Funky: the news feed + more readers): EN → @FunkyLauncher, RU → @FunkyPlayTV
+        TelegramButton.Visibility = en && Catalog.DiscordOn ? Visibility.Collapsed : Visibility.Visible; // RU → @FunkyPlayTV; EN → @FunkyLauncher until Discord is on
+        // 11.12 (Funky): EN → Discord, a square with the official mark like its neighbours (Design 11.12; no mark → no button, never an empty square)
+        DiscordButton.Visibility = en && Catalog.DiscordOn && !AppConfig.NexusEdition && BrandIcons.Has("discord") ? Visibility.Visible : Visibility.Collapsed;
         InstagramButton.Visibility = en && Catalog.Social.Instagram.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         TikTokButton.Visibility = en && Catalog.Social.TikTok.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         NewsPanel.Visibility = en || AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
@@ -200,112 +205,143 @@ public partial class HomeView : UserControl
     private void Help_Click(object sender, RoutedEventArgs e) { }
 #endif
 
-    /// <summary>Style v5 (Design launcher.png, Funky 01.12): the four games as cards — the game big, the modlist small in cyan, the plate.</summary>
+    /// <summary>iOS style (Design 11.12): the channels as small square icons, the name in the tooltip.</summary>
+    private void SetSocialIcons()
+    {
+        if (SiteButton.Content == null)
+        {
+            SiteButton.Content = new Border { Width = 15, Height = 15, CornerRadius = new CornerRadius(4),
+                Background = new ImageBrush(new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/Assets/icon.png"))) { Stretch = Stretch.UniformToFill } };
+            foreach (var (b, id) in new[] { (DiscordButton, "discord"), (TelegramButton, "telegram"), (YouTubeButton, "youtube"), (InstagramButton, "instagram"), (TikTokButton, "tiktok"), (GitHubButton, "github") })
+                b.Content = BrandIcons.Icon(id, 14);
+        }
+        SiteButton.ToolTip = Loc.T("home.site");
+    }
+
+    /// <summary>Funky 12.12 ("I did not see it at once either, make it more visible"): a beta modlist gets a pink "Beta" label
+    /// next to the status badge, on the Home and Library tiles alike (GTA too)</summary>
+    /// <summary>Main 12.12 (Funky did not see 2.51 on the page): the same plates everywhere a modlist is named, "For game 2.51"
+    /// when the tile has variants (Neon 2.5 / 2.51) and the pink "Beta"; empty for a modlist with neither.</summary>
+    internal static StackPanel VariantTags(Modlist m, double size)
+    {
+        var p = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        // Main 13.12: a variant is named the same everywhere, "Для игры 2.5" / "Для игры 2.51 · бета" (pink), one plate
+        if (Services.Variants.Has(m) && m.GameVersion.Length > 0)
+        {
+            p.Children.Add(VariantPill(m, Services.Variants.Label(m), true, size, new Thickness(0)));
+            return p;
+        }
+        if (m.Beta && m.IsReleased)
+        {
+            var b = BetaTag(size);
+            if (p.Children.Count == 0) b.Margin = new Thickness(0);
+            p.Children.Add(b);
+        }
+        return p;
+    }
+
+    /// <summary>Main 13.12: a variant plate; the beta is pink, the lit one (the variant shown) filled, the other one outlined.</summary>
+    internal static Border VariantPill(Modlist v, string text, bool on, double size, Thickness margin)
+    {
+        var pink = (Brush)Application.Current.FindResource("Pink");
+        return new Border
+        {
+            CornerRadius = new CornerRadius(8), Padding = new Thickness(9, 3, 9, 3), Margin = margin, VerticalAlignment = VerticalAlignment.Center,
+            Background = on ? (v.Beta ? pink : new SolidColorBrush(Color.FromArgb(0x66, 0xFF, 0xFF, 0xFF))) : new SolidColorBrush(Color.FromArgb(0x8C, 0x14, 0x14, 0x1E)),
+            BorderBrush = v.Beta ? pink : new SolidColorBrush(Color.FromArgb(on ? (byte)0xCC : (byte)0x40, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1),
+            Child = new TextBlock { Text = text, FontSize = size, FontWeight = on ? FontWeights.SemiBold : FontWeights.Normal,
+                Foreground = on ? Brushes.White : v.Beta ? pink : new SolidColorBrush(Color.FromArgb(0xB3, 0xFF, 0xFF, 0xFF)) },
+        };
+    }
+
+    /// <summary>Main/Funky 13.12 («есть 2,50 и есть 2,51 бета»): every variant of the tile as a short plate, the one shown lit.</summary>
+    internal static void AddVariantPills(Panel to, Modlist current, double size)
+    {
+        foreach (var v in Services.Variants.All(current))
+            to.Children.Add(VariantPill(v, Services.Variants.Short(v), v.Id == current.Id, size, new Thickness(6, 0, 0, 0)));
+    }
+
+    /// <summary>The tile chip: the shown variant's state; when another variant is the installed one, that one with its version.</summary>
+    internal static (string Text, string Brush) InstalledChip(Settings s, Modlist m)
+    {
+        if (!m.IsReleased || !Services.Variants.Has(m) || s.IsInstalled(m) || Services.Variants.InstalledOf(s, m) is not { } other) return ("", "");
+        var t = Loc.T("lib.installed") + (s.InstalledVersion(other) is { Length: > 0 } v ? " · " + v : "") + " · " + Services.Variants.Short(other);
+        return (t, "BadgeInstalled");
+    }
+
+    internal static Border BetaTag(double size) => new()
+    {
+        Background = (Brush)Application.Current.FindResource("Pink"), CornerRadius = new CornerRadius(8), Padding = new Thickness(9, 3, 9, 3),
+        Margin = new Thickness(6, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
+        Child = new TextBlock { Text = Loc.T("lib.beta"), FontSize = size, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White },
+    };
+
+    /// <summary>iOS style (Design 11.12, mockup 3): the four games as cover tiles, a badge (Installed / Not installed / Beta),
+    /// the game name and the modlist name under it; a click opens the modlist's page.</summary>
     private void RenderTiles()
     {
         Tiles.Children.Clear();
         var s = _main.Settings;
         string[] order = { "starfield", "fallout4", "neon-nights", "gta5" }; // Funky 01.12: not Cyberpunk first
-        foreach (var m in Catalog.Items.OrderBy(x => Array.IndexOf(order, x.Id) is var i && i < 0 ? 99 : i).Take(4))
+        foreach (var m in Catalog.Tiles.OrderBy(x => Array.IndexOf(order, x.Id) is var i && i < 0 ? 99 : i).Take(4).Select(x => Services.Variants.Resolve(s, x)).ToList())
         {
             var installed = m.IsReleased && s.IsInstalled(m);
             var banner = string.IsNullOrEmpty(m.Banner) && m.Installer == "gta" ? "res:/Assets/banner-gta.jpg" : m.Banner;
+            // Design 11.12 (Legal: own frames only): the Cyberpunk tile is a Neon Nights frame from Funky's recordings, not the banner with the game logo
+            if (banner == "res:/Assets/banner.jpg") banner = "res:/Assets/tile-cyberpunk.jpg";
             var img = Images.Load(banner);
-            var tag = m.Tag.ToString();
-            var game = tag.IndexOf(" · ", StringComparison.Ordinal) is var gi && gi > 0 ? tag[..gi] : m.Game;
-            if (game.StartsWith("Grand Theft Auto V", StringComparison.Ordinal)) game = "GTA V Enhanced"; // Copywriter 01.12
-            var title = m.Title.StartsWith("Grand Theft Auto", StringComparison.OrdinalIgnoreCase) ? Loc.T("home.r2.gta.sub") : m.Title == m.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(m.Title.ToLowerInvariant()) : m.Title;
-            var (chip, fg) = !m.IsReleased ? (Loc.T("lib.soon"), "Text2") : installed ? (Loc.T("lib.installed"), "Cyan") : (m.Beta ? Loc.T("lib.beta") : Loc.T("lib.available.nosize"), "Pink");
+            var game = GameName(m);
+            var title = m.Title.StartsWith("Grand Theft Auto", StringComparison.OrdinalIgnoreCase) ? Loc.T("home.r2.gta.sub") : TitleOf(m);
+            // Advisor 11.12 (accepted): "Installed", "Not installed" (was "Available"), "Beta"
+            var (chip, fg) = !m.IsReleased ? (Loc.T("lib.soon"), "BadgeNotInstalled") : installed ? (Loc.T("lib.installed"), "BadgeInstalled")
+                : (Loc.T("lib.notinstalled"), "BadgeNotInstalled");
+            // Main 12.12: the same as in the Library, every installed modlist shows its version ("Installed · 0.1.4");
+            // an installed beta says "beta" once, in the line under the game ("Neon Nights 2.51 · beta", Advisor 12.12)
+            if (installed && s.InstalledVersion(m) is { Length: > 0 } iv) chip += " · " + iv;
+            if (InstalledChip(s, m) is { Text.Length: > 0 } oc) (chip, fg) = oc;
             var grid = new Grid();
-            grid.Children.Add(new Border { CornerRadius = new CornerRadius(26), Background = new LinearGradientBrush(Color.FromArgb(0, 6, 6, 9), Color.FromArgb(0xF2, 6, 6, 9), 90) { StartPoint = new Point(0, 0.35), EndPoint = new Point(0, 1) } });
-            grid.Children.Add(new Border { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(18, 18, 0, 0), CornerRadius = new CornerRadius(12), Padding = new Thickness(10, 3, 10, 3),
-                Background = new SolidColorBrush(Color.FromArgb(0xD9, 0x0A, 0x0A, 0x10)), BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(1),
-                Child = new TextBlock { Text = chip, FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource(fg) } });
-            var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(20, 0, 20, 18) };
+            grid.Children.Add(new Border { CornerRadius = new CornerRadius(16),
+                Background = new LinearGradientBrush(Color.FromArgb(0, 7, 7, 13), Color.FromArgb(0xBF, 7, 7, 13), 90) { StartPoint = new Point(0, 0.45), EndPoint = new Point(0, 1) } });
+            var badges = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(12, 12, 0, 0) };
+            badges.Children.Add(new Border { Style = (Style)FindResource("TileBadge"),
+                Child = new TextBlock { Text = chip, FontSize = 10, Foreground = (Brush)FindResource(fg) } });
+            if (Services.Variants.Has(m)) AddVariantPills(badges, m, 10); // Main 13.12: both variants, always
+            else if (m.Beta && m.IsReleased) badges.Children.Add(BetaTag(10));
+            grid.Children.Add(badges);
+            var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(15, 0, 15, 12) };
             info.Children.Add(new Viewbox { StretchDirection = StretchDirection.DownOnly, HorizontalAlignment = HorizontalAlignment.Left,
-                Child = new TextBlock { Text = game, FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.Bold, FontSize = 24, TextWrapping = TextWrapping.NoWrap } });
-            info.Children.Add(new TextBlock { Text = title, FontSize = 13.5, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Cyan"), Margin = new Thickness(0, 2, 0, 0) });
+                Child = new TextBlock { Text = game, FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 17, TextWrapping = TextWrapping.NoWrap } });
+            // Funky 12.12: the game version changed and another variant fits it: said on the tile, in pink
+            var switchTo = Services.Variants.SwitchTo(s, m);
+            if (Services.Variants.Has(m)) title = Services.Variants.TileSub(m);
+            info.Children.Add(new TextBlock { Text = switchTo != null ? Services.Variants.TileLine(switchTo) : title, FontSize = 11,
+                FontWeight = switchTo != null ? FontWeights.SemiBold : FontWeights.Light,
+                Foreground = switchTo != null ? (Brush)FindResource("Pink") : new SolidColorBrush(Color.FromArgb(0xBF, 0xEB, 0xEB, 0xF5)), Margin = new Thickness(0, 1, 0, 0) });
             grid.Children.Add(info);
+            if (img == null && !m.IsReleased) grid.Children.Insert(0, NoPicture.SoonLabel());
             var card = new Border
             {
-                Height = 210, Margin = new Thickness(0, 0, 16, 0), CornerRadius = new CornerRadius(26), ClipToBounds = true, BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(1),
-                Background = img != null ? new ImageBrush(img) { Stretch = Stretch.UniformToFill } : new LinearGradientBrush(Color.FromRgb(0x24, 0x18, 0x2C), Color.FromRgb(0x12, 0x12, 0x1A), 60),
+                Height = 267, Margin = new Thickness(0, 0, 15, 0), CornerRadius = new CornerRadius(17), BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(1),
+                Background = img != null ? new ImageBrush(img) { Stretch = Stretch.UniformToFill } : NoPicture.Fill(),
                 Cursor = System.Windows.Input.Cursors.Hand, Child = grid,
             };
+            var line = card.BorderBrush;
+            card.MouseEnter += (_, _) => card.BorderBrush = ThemeColors.Brush(ThemeColors.WithAlpha(ThemeColors.Pink, 0x80));
+            card.MouseLeave += (_, _) => card.BorderBrush = line;
             var ml = m;
             card.MouseLeftButtonUp += (_, _) => _main.Select(ml);
             Tiles.Children.Add(card);
         }
-        return;
-        // 0.1.22: the icon frames follow the theme (accent, second colour, a mix of both); Neon keeps its own three
-        var own = ThemeColors.IsDefault;
-        string Hex(Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
-        Tiles.Children.Add(Tile("🎮", "tile.mods", Hex(ThemeColors.Pink), () => _main.ShowLibrary()));
-        if (!AppConfig.NexusEdition) // Nexus version: no Software page
-        Tiles.Children.Add(Tile("🧰", "tile.soft", Hex(ThemeColors.Cyan), () => _main.ShowSoft()));
-        if (!AppConfig.NexusEdition) Tiles.Children.Add(Tile("▶", "tile.video", own ? "#B9A2F2" : Hex(ThemeColors.Mix(ThemeColors.Pink, ThemeColors.Cyan, 0.5)), () => PlayService.OpenUrl(Catalog.YouTube)));
     }
 
-    /// <summary>
-    /// 0.1.22 (Design 24.11): the tag line, the Premium box, the update bar and the stripes of the header picture follow
-    /// another accent colour. With the launcher's own look nothing changes.
-    /// </summary>
+    /// <summary>The update bar's edge, the header's spot and the logo's glow follow the theme's accent.</summary>
     private void ApplyThemeColors()
     {
         var pink = ThemeColors.Pink;
-        var own = ThemeColors.IsDefault;
-        BrandTag.Foreground = ThemeColors.Brush(own ? Color.FromRgb(0xFF, 0x7A, 0xD9) : ThemeColors.Mix(pink, Colors.White, 0.25));
-        PremiumBox.BorderBrush = ThemeColors.Brush(ThemeColors.WithAlpha(pink, 0x66));
-        PremiumBox.Background = ThemeColors.Brush(own ? Color.FromArgb(0xC0, 0x2A, 0x14, 0x26) : ThemeColors.WithAlpha(ThemeColors.Mix(pink, Color.FromRgb(0x0F, 0x0F, 0x14), 0.85), 0xC0));
-        PremiumText.Foreground = ThemeColors.Brush(own ? Color.FromRgb(0xFF, 0xC6, 0xEE) : ThemeColors.Mix(pink, Colors.White, 0.75));
         UpdateBar.BorderBrush = ThemeColors.Brush(pink);
-        // "Without Premium" box: the theme's second colour (Design 25.11)
-        var cyan = ThemeColors.Cyan;
-        FreeBox.BorderBrush = ThemeColors.Brush(ThemeColors.WithAlpha(cyan, 0x66));
-        FreeBox.Background = ThemeColors.Brush(own ? Color.FromArgb(0xC0, 0x0F, 0x2A, 0x33) : ThemeColors.WithAlpha(ThemeColors.Mix(cyan, Color.FromRgb(0x0F, 0x0F, 0x14), 0.85), 0xC0));
-        FreeText.Foreground = ThemeColors.Brush(own ? Color.FromRgb(0xC6, 0xF7, 0xFF) : ThemeColors.Mix(cyan, Colors.White, 0.75));
-        if (_heroVideo == null && Hero.Background is ImageBrush ib && (_heroDefault == null || ReferenceEquals(Hero.Background, _heroDefault) || _heroTinted))
-        {
-            _heroDefault ??= Hero.Background;
-            if (true) { Hero.Background = _heroDefault; _heroTinted = false; } // style v5: a theme changes only the accents, never the picture
-            else if (((ImageBrush)_heroDefault).ImageSource is System.Windows.Media.Imaging.BitmapSource src)
-                try
-                {
-                    Hero.Background = new ImageBrush(ThemeColors.Tint(src, pink)) { Stretch = ib.Stretch, AlignmentY = ib.AlignmentY };
-                    _heroTinted = true;
-                }
-                catch (Exception ex) { AppLog.Write("hero tint: " + ex.Message); }
-        }
-    }
-
-    private bool _heroTinted;
-
-    private Border Tile(string icon, string key, string color, Action open)
-    {
-        var accent = (Brush)new BrushConverter().ConvertFrom(color)!;
-        var iconBox = new Border
-        {
-            Width = 46, Height = 46, CornerRadius = new CornerRadius(14), Margin = new Thickness(0, 0, 14, 0),
-            Background = new SolidColorBrush(((SolidColorBrush)accent).Color) { Opacity = 0.16 }, // style v5: no outline
-            Child = new TextBlock { Text = icon, FontSize = 20, Foreground = accent, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
-        };
-        var texts = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        texts.Children.Add(new TextBlock { Text = Loc.T(key), FontSize = 17, FontWeight = FontWeights.SemiBold, FontFamily = (FontFamily)FindResource("TitleFont") });
-        texts.Children.Add(new TextBlock { Text = Loc.T(key + ".text"), FontSize = 12.5, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
-        var row = new DockPanel();
-        DockPanel.SetDock(iconBox, Dock.Left);
-        row.Children.Add(iconBox);
-        row.Children.Add(texts);
-        var tile = new Border
-        {
-            Style = (Style)FindResource("CardBorder"), Padding = new Thickness(20, 18, 20, 18), Margin = new Thickness(0, 0, 16, 0),
-            Cursor = System.Windows.Input.Cursors.Hand, Child = row,
-        };
-        var line = (Brush)FindResource("Line");
-        tile.MouseEnter += (_, _) => tile.BorderBrush = new SolidColorBrush(((SolidColorBrush)accent).Color) { Opacity = 0.5 }; // style v5: a soft accent edge
-        tile.MouseLeave += (_, _) => tile.BorderBrush = line;
-        tile.MouseLeftButtonUp += (_, _) => open();
-        return tile;
+        HeroSpot0.Color = ThemeColors.WithAlpha(pink, 0x59);
+        HeroSpot1.Color = ThemeColors.WithAlpha(pink, 0);
+        HeroLogoGlow.Color = pink;
     }
 
     /// <summary>Called when "Load news" is switched in Settings.</summary>
@@ -320,7 +356,7 @@ public partial class HomeView : UserControl
     {
         if (!_main.Settings.LoadNews) { RenderNews(); return; } // privacy: news turned off
         if (Loc.Lang == "en") return; // the feed is hidden in English: no request
-        try { _news = await NewsService.LoadAsync(3, CancellationToken.None); }
+        try { _news = await NewsService.LoadAsync(4, CancellationToken.None); }
         catch { _newsFailed = true; }
         RenderNews();
     }
@@ -331,7 +367,18 @@ public partial class HomeView : UserControl
         if (!_main.Settings.LoadNews) { NewsGrid.Children.Add(NewsCard(null, Loc.T("home.news.off"), null)); return; }
         if (_news == null && !_newsFailed) { NewsGrid.Children.Add(NewsCard(null, Loc.T("home.news.loading"), null)); return; }
         if (_news == null || _news.Count == 0) { NewsGrid.Children.Add(NewsCard(null, Loc.T("home.news.empty"), null)); return; }
-        foreach (var p in _news.Take(NewsGrid.Columns == 2 && _news.Count > 1 ? _news.Count / 2 * 2 : _news.Count)) NewsGrid.Children.Add(NewsCard(p.Date, p.Text, p.Url, p.Picture)); // two in a row: whole rows only
+        // two in a row: whole rows only; a second row only when «Что нового» beside them is taller by a row (Advisor 13.12: no empty space under the news)
+        var take = NewsGrid.Columns == 2 ? Math.Min(_news.Count / 2 * 2, _newsRows * 2) : Math.Min(_news.Count, 3);
+        foreach (var p in _news.Take(Math.Max(take, 1))) NewsGrid.Children.Add(NewsCard(p.Date, p.Text, p.Url, p.Picture));
+    }
+
+    private int _newsRows = 1;
+
+    private void CheckNewsRoom()
+    {
+        if (_newsRows > 1 || NewsGrid.Columns != 2 || _news == null || _news.Count < 4 || NewsGrid.Children.Count == 0) return;
+        var row = ((FrameworkElement)NewsGrid.Children[0]).ActualHeight;
+        if (row > 0 && SidePanel.ActualHeight - NewsPanel.ActualHeight > row * 0.6) { _newsRows = 2; RenderNews(); }
     }
 
     private Border NewsCard(DateTimeOffset? date, string text, string? url, ImageSource? image = null)
@@ -340,8 +387,11 @@ public partial class HomeView : UserControl
         // Design 01.12: the post's picture on top (16:9, radius 16), then the date, the title line and 3 lines of text
         if (image != null && FullHome)
         {
-            var pic = new Border { CornerRadius = new CornerRadius(16), Margin = new Thickness(0, 0, 0, 12), ClipToBounds = true, Background = new ImageBrush(image) { Stretch = Stretch.UniformToFill } };
-            pic.SizeChanged += (_, e) => { if (e.WidthChanged) pic.Height = e.NewSize.Width * 9 / 16; };
+            // Advisor 13.12: the whole picture fits the card, nothing cut at the edges (post banners are wider than 16:9);
+            // the frame takes the picture's own proportions, never taller than 16:9
+            var ratio = image.Width > 0 && image.Height > 0 ? Math.Min(image.Height / image.Width, 9.0 / 16) : 9.0 / 16;
+            var pic = new Border { CornerRadius = new CornerRadius(16), Margin = new Thickness(0, 0, 0, 12), ClipToBounds = true, Background = new ImageBrush(image) { Stretch = Stretch.Uniform } };
+            pic.SizeChanged += (_, e) => { if (e.WidthChanged) pic.Height = e.NewSize.Width * ratio; };
             panel.Children.Add(pic);
         }
         if (FullHome && date != null)
@@ -356,8 +406,8 @@ public partial class HomeView : UserControl
             return c;
         }
         if (date != null)
-            panel.Children.Add(new TextBlock { Text = date.Value.ToLocalTime().ToString("dd.MM.yyyy"), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = ThemeColors.Brush(ThemeColors.IsDefault ? Color.FromRgb(0xFF, 0x7A, 0xD9) : ThemeColors.Mix(ThemeColors.Pink, Colors.White, 0.25)), Margin = new Thickness(0, 0, 0, 6) });
-        panel.Children.Add(new TextBlock { Text = text, FontSize = 13, LineHeight = 19, TextWrapping = TextWrapping.Wrap, TextTrimming = TextTrimming.WordEllipsis, Foreground = new SolidColorBrush(Color.FromRgb(0xE2, 0xE2, 0xEA)) });
+            panel.Children.Add(new TextBlock { Text = date.Value.ToLocalTime().ToString("dd.MM.yyyy"), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = ThemeColors.Brush(ThemeColors.IsDefault ? ThemeColors.ResColor("HomeNewsDate") : ThemeColors.Mix(ThemeColors.Pink, ThemeColors.ResColor("HomeMixLight"), 0.25)), Margin = new Thickness(0, 0, 0, 6) });
+        panel.Children.Add(new TextBlock { Text = text, FontSize = 13, LineHeight = 19, TextWrapping = TextWrapping.Wrap, TextTrimming = TextTrimming.WordEllipsis, Foreground = ThemeColors.Res("NewsText") });
         var card = new Border { Style = (Style)FindResource("CardBorder"), Margin = new Thickness(0, 0, 14, 0), Child = panel };
         if (url != null)
         {
@@ -418,6 +468,19 @@ public partial class HomeView : UserControl
         m.Title.StartsWith("Grand Theft Auto", StringComparison.OrdinalIgnoreCase) ? "Enhanced"
         : m.Title == m.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(m.Title.ToLowerInvariant()) : m.Title;
 
+    /// <summary>iOS style (mockup 3): a thin glass step, a light number in the brand gradient, the title and one line.</summary>
+    private Border StepCard(int n, string title, string text)
+    {
+        var dock = new DockPanel();
+        dock.Children.Add(new TextBlock { Text = n.ToString(), FontFamily = (FontFamily)FindResource("TitleFont"), FontSize = 27, FontWeight = FontWeights.ExtraLight,
+            Foreground = (Brush)FindResource("BrandGradient"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 11, 0) });
+        var st = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+        st.Children.Add(new TextBlock { Text = title, FontSize = 13, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        st.Children.Add(new TextBlock { Text = text, FontSize = 10.5, FontWeight = FontWeights.Light, Foreground = new SolidColorBrush(Color.FromArgb(0xB3, 0xEB, 0xEB, 0xF5)), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
+        dock.Children.Add(st);
+        return new Border { Style = (Style)FindResource("GlassCardSmall"), Margin = new Thickness(0, 0, 11, 0), Child = dock };
+    }
+
     private Border SmallCard(string title, string text, string? lead = null, bool special = false, Action? click = null)
     {
         var dock = new DockPanel();
@@ -440,7 +503,7 @@ public partial class HomeView : UserControl
     {
         HowTitle.Text = Loc.T("home.r2.how");
         HowGrid.Children.Clear();
-        for (var i = 1; i <= 3; i++) HowGrid.Children.Add(SmallCard(Loc.T($"home.r2.how{i}"), Loc.T($"home.r2.how{i}.text"), i.ToString()));
+        for (var i = 1; i <= 3; i++) HowGrid.Children.Add(StepCard(i, Loc.T($"home.r2.how{i}"), Loc.T($"home.r2.how{i}.text")));
 
         GamesTitle.Text = Loc.T("home.r2.games");
         GamesLink.Text = Loc.T("home.r2.games.link");
@@ -487,7 +550,7 @@ public partial class HomeView : UserControl
             var t = new TextBlock { FontSize = 13, TextWrapping = TextWrapping.Wrap, Foreground = (Brush)FindResource("Text2") };
             var parts = Loc.T(k).Split('|');
             t.Inlines.Add(new System.Windows.Documents.Run(parts[0]) { FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Text") });
-            if (parts.Length > 1) t.Inlines.Add(new System.Windows.Documents.Run(": " + parts[1]));
+            if (parts.Length > 1) t.Inlines.Add(new System.Windows.Documents.Run((parts[0].EndsWith("?") || parts[0].EndsWith("!") ? " " : ": ") + parts[1])); // "Chat not working? Email…", not "?:"
             SupportRows.Children.Add(new Border { BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(18, 9, 0, 9), Child = t });
         }
         ModdersCard.Visibility = nx ? Visibility.Collapsed : Visibility.Visible; // the authors page is not in the Nexus version
@@ -506,7 +569,7 @@ public partial class HomeView : UserControl
         // Funky 01.12 (19+26): one "Follow" block — round marks of our channels by language, then "Site · GitHub ⭐"
         TouchButtons.Children.Add(BrandIcons.Follow(() => _main.ShowAbout()));
         // the video part (Copywriter's third edition; on since the bot takes clips, Funky's yes 01.12)
-        if (AboutView.ClipUrl.Length > 0)
+        if (AboutView.ClipsOn) // English: no clip intake (it goes through the Telegram bot)
         {
             var send = new Button { Content = Loc.T("home.r2.clip"), Style = (Style)FindResource("SecondaryButton"), Height = 40, FontSize = 13.5, Padding = new Thickness(18, 0, 18, 0), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 14, 0, 0) };
             send.Click += (_, _) => ClipConsentWindow.Open(_main);
@@ -539,14 +602,16 @@ public partial class HomeView : UserControl
     // "Contact support": the support bot with a ready message (was the news channel)
     private void Support_Click(object sender, RoutedEventArgs e) =>
         PlayService.OpenSupportChat(Loc.T("support.write.text"), _main.Settings, _main.Selected);
-    private void Telegram_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(AppConfig.Telegram);
+    private void Telegram_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(Loc.Lang == "en" ? AppConfig.TelegramEnUrl : AppConfig.TelegramUrl);
+    private void Discord_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(Catalog.Social.DiscordEn);
     private void YouTube_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(Catalog.YouTube);
     private void Instagram_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(Catalog.Social.Instagram);
     private void TikTok_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(Catalog.Social.TikTok);
     private void Site_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(SiteLinks.Home); // funkylauncher.com, EN → /en/
 
     private void GitHub_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(AppConfig.GitHubUrl + "/tree/" + AppConfig.SourceBranch);
-    private void AllNews_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => PlayService.OpenUrl(AppConfig.Telegram);
+    private void AllNews_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => PlayService.OpenUrl(Loc.Lang == "en" ? Catalog.Community : Catalog.TelegramRu);
+    private void NewsSubscribe_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(Catalog.TelegramRu);
 
     private static bool? _whatsNewFresh;
 
@@ -568,18 +633,21 @@ public partial class HomeView : UserControl
         WhatsNewText.Inlines.Clear();
         var lines = Loc.T("start.whatsnew.items").Split('\n', StringSplitOptions.RemoveEmptyEntries);
         var first = true;
+        var prevModlist = false;
         foreach (var raw in lines)
         {
             var line = raw.TrimStart('•', ' ');
             var modlist = line.Contains(" Nights ", StringComparison.Ordinal) && line.IndexOf(" Nights ", StringComparison.Ordinal) < 8;
             if (!first) WhatsNewText.Inlines.Add(new System.Windows.Documents.LineBreak());
-            if (modlist && !first) WhatsNewText.Inlines.Add(new System.Windows.Documents.LineBreak());
+            // the modlist lines stand apart: a gap before each and after the last one (0.1.30: the next line was glued to it)
+            if ((modlist || prevModlist) && !first) WhatsNewText.Inlines.Add(new System.Windows.Documents.LineBreak());
             first = false;
+            prevModlist = modlist;
             WhatsNewText.Inlines.Add(new System.Windows.Documents.Run(modlist ? "🎮 " : "• ") { Foreground = (Brush)FindResource(modlist ? "Cyan" : "Pink") });
             var colon = line.IndexOf(':');
             if (colon > 0 && colon < 40)
             {
-                WhatsNewText.Inlines.Add(new System.Windows.Documents.Run(line[..(colon + 1)]) { FontWeight = FontWeights.Bold, Foreground = Brushes.White });
+                WhatsNewText.Inlines.Add(new System.Windows.Documents.Run(line[..(colon + 1)]) { FontWeight = FontWeights.Bold, Foreground = ThemeColors.Res("WhatsNewBoldText") });
                 WhatsNewText.Inlines.Add(new System.Windows.Documents.Run(line[(colon + 1)..]));
             }
             else WhatsNewText.Inlines.Add(new System.Windows.Documents.Run(line));

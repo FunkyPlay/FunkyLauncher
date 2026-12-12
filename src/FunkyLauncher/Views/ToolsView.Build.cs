@@ -30,20 +30,14 @@ public partial class ToolsView
         if (top != null) box.Children.Add(top);
         if (tools.Count == 0) return box;
         var panel = tools.FirstOrDefault(p => p.Id == current) ?? tools[0];
-        var tabs = new WrapPanel { Margin = new Thickness(0, 0, 0, 14) };
-        foreach (var p in tools)
-        {
-            var b = new Button { Content = p.Icon + " " + p.Title, Height = 34, Padding = new Thickness(12, 0, 12, 0), Margin = new Thickness(0, 0, 8, 8), FontSize = 13,
-                Style = (Style)owner.FindResource(p == panel ? "PrimaryButton" : "SecondaryButton") };
-            var id = p.Id;
-            b.Click += (_, _) => pick(id);
-            tabs.Children.Add(b);
-        }
+        // iOS style (Design 11.12): the tabs are a segment, as "Background" in Settings: the picked tool is glass, no pink pill
+        var tabs = Ui.Segment(tools.Select(p => { var id = p.Id; return (p.Icon + " " + p.Title, p == panel, (Action)(() => pick(id))); }), 30);
+        tabs.Margin = new Thickness(0, 0, 0, 14);
         FrameworkElement el;
         try { el = panel.Create(); }
         catch (Exception ex) { el = new TextBlock { Text = ex.Message, TextWrapping = TextWrapping.Wrap }; }
         if (tools.Count > 1) box.Children.Add(tabs); // one tool (Gallery): no row of tabs
-        box.Children.Add(new TextBlock { Text = panel.Text, FontSize = 13, Foreground = (Brush)owner.FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10) });
+        box.Children.Add(new TextBlock { Text = panel.Text, Style = (Style)owner.FindResource("SecondaryText"), FontSize = 12, Margin = new Thickness(0, 0, 0, 10) });
         box.Children.Add(el);
         return box;
     }
@@ -52,12 +46,12 @@ public partial class ToolsView
     {
         if (_tool.StartsWith("community")) // 28.11: wishlist and voting — not about one modlist
         {
-            BuildTitle.Text = CommunityCardTitle;
+            BuildTitle.Text = CommunityCardTitle.ToUpperInvariant(); // iOS style: the panel head in small capitals
             BuildInfo.Text = CommunityCardText;
             BuildHost.Content = ToolTabs(this, "community", _tool.StartsWith("community:") ? _tool[10..] : null, id => { _tool = "community:" + id; Refresh(); });
             return;
         }
-        BuildTitle.Text = BuildCardTitle;
+        BuildTitle.Text = BuildCardTitle.ToUpperInvariant();
         var m = BuildTools.SelectedModlist;
         BuildInfo.Text = BuildTools.Selected != null
             ? T($"Для сборки «{m!.Title}»: её выбирают в Библиотеке.", $"For \"{m!.Title}\": pick the modlist in Library.")

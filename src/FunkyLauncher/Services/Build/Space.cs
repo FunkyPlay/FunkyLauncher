@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Windows;
@@ -21,7 +21,7 @@ public static class Space
             () => Ui.T("Покажет, сколько места занимают лишние файлы, и удалит отмеченное.", "Shows how much space leftovers take and deletes what you tick."),
             () => { var r = new StackPanel(); Fill(r); return r; });
         BuildTools.Add("disk", "▤", () => Ui.T("Место перед игрой", "Space before play"),
-            () => Ui.T("Предупредит при ИГРАТЬ, если на диске почти нет места.", "Warns at PLAY when a drive is nearly full."),
+            () => Ui.T("Предупредит при нажатии «Играть», если на диске почти нет места.", "Warns at \"Play\" when a drive is nearly full."),
             () => { var r = new StackPanel(); FillDisk(r); return r; });
     }
 
@@ -119,7 +119,7 @@ public static class Space
             var all = new Item
             {
                 Title = Ui.T("Все архивы модов", "All mod archives"), Safe = false,
-                Note = Ui.T("нужны только для обновления и починки сборки - без них лаунчер скачает моды заново (долго)", "only needed to update or repair the modlist - without them the launcher downloads the mods again (slow)"),
+                Note = Ui.T("нужны только для обновления и починки сборки: без них лаунчер скачает моды заново (долго)", "only needed to update or repair the modlist: without them the launcher downloads the mods again (slow)"),
             };
             foreach (var f in arch) { all.Files.Add(f.FullName); all.Bytes += f.Length; if (File.Exists(f.FullName + ".meta")) all.Files.Add(f.FullName + ".meta"); }
             if (all.Files.Count > 0) items.Add(all);
@@ -157,7 +157,7 @@ public static class Space
         root.Children.Clear();
         var m = BuildTools.Selected;
         if (m == null) { root.Children.Add(Ui.Text(Ui.T("Выбери установленную сборку в Библиотеке.", "Pick an installed modlist in Library."))); return; }
-        root.Children.Add(Ui.Title(Ui.T("Что можно убрать: ", "What can go: ") + m.Title));
+        root.Children.Add(Ui.Title(Ui.T("Что можно убрать: ", "What can go: ") + m.Name));
         var status = Ui.Text(Ui.T("Считаю…", "Counting…"), 12.5, Ui.Cyan, top: 6);
         var list = new StackPanel();
         root.Children.Add(list);
@@ -174,7 +174,7 @@ public static class Space
             {
                 var cb = new CheckBox { IsChecked = it.Safe, Margin = new Thickness(0, 6, 0, 0) };
                 var txt = new StackPanel();
-                txt.Children.Add(new TextBlock { Text = $"{it.Title}: {Ui.Size(it.Bytes)}", FontSize = 13.5, FontWeight = FontWeights.SemiBold, Foreground = it.Safe ? Ui.TextBrush : Ui.Pink, TextWrapping = TextWrapping.Wrap });
+                txt.Children.Add(new TextBlock { Text = $"{it.Title}: {Ui.Size(it.Bytes)}", FontSize = 13.5, FontWeight = FontWeights.SemiBold, Foreground = it.Safe ? Ui.TextBrush : Ui.Warn, TextWrapping = TextWrapping.Wrap });
                 if (it.Note.Length > 0) txt.Children.Add(Ui.Text(it.Note, 12));
                 cb.Content = txt;
                 cb.Click += (_, _) => Sum();
@@ -188,8 +188,8 @@ public static class Space
                 var pick = checks.Where(c => c.Cb.IsChecked == true).Select(c => c.It).ToList();
                 if (pick.Count == 0) return;
                 if (Ui.GameRunning(m)) { status.Text = Ui.T("Сначала закрой игру.", "Close the game first."); return; }
-                if (!Ui.Ask(Ui.T($"Удалить навсегда (без корзины):\n\n{string.Join("\n", pick.Select(p => "• " + p.Title + " - " + Ui.Size(p.Bytes)))}\n\nВернуть будет нельзя.",
-                                 $"Delete for good (not to the Recycle Bin):\n\n{string.Join("\n", pick.Select(p => "• " + p.Title + " - " + Ui.Size(p.Bytes)))}\n\nThis can't be undone."), "Funky Launcher")) return;
+                if (!Ui.Ask(Ui.T($"Удалить навсегда (без корзины):\n\n{string.Join("\n", pick.Select(p => "• " + p.Title + ": " + Ui.Size(p.Bytes)))}\n\nВернуть будет нельзя.",
+                                 $"Delete for good (not to the Recycle Bin):\n\n{string.Join("\n", pick.Select(p => "• " + p.Title + ": " + Ui.Size(p.Bytes)))}\n\nThis can't be undone."), "Funky Launcher")) return;
                 status.Text = Ui.T("Удаляю…", "Deleting…");
                 var (freed, errors) = await Task.Run(() => Delete(pick));
                 foreach (var p in pick) try { p.After?.Invoke(); } catch { }
@@ -266,8 +266,8 @@ public static class Space
     {
         root.Children.Clear();
         var d = BuildData.Current;
-        root.Children.Add(Ui.Text(Ui.T("Игра с модами пишет кэш шейдеров, журналы и сохранения. Когда на диске почти нет места, она вылетает или сохранение получается битым. Лаунчер проверит место при нажатии ИГРАТЬ и покажет уведомление - игра всё равно запустится.",
-            "A modded game writes shader cache, logs and saves. When a drive is nearly full, it crashes or a save comes out broken. The launcher checks space at PLAY and shows a pop-up - the game still starts."), bottom: 8));
+        root.Children.Add(Ui.Text(Ui.T("Игра с модами пишет кэш шейдеров, журналы и сохранения. Когда на диске почти нет места, она вылетает или сохранение получается битым. Лаунчер проверит место при нажатии «Играть» и покажет уведомление: игра всё равно запустится.",
+            "A modded game writes shader cache, logs and saves. When a drive is nearly full, it crashes or a save comes out broken. The launcher checks space at \"Play\" and shows a pop-up: the game still starts."), bottom: 8));
         var on = new CheckBox { Content = Ui.T("Проверять место перед игрой", "Check space before play"), IsChecked = d.DiskCheck };
         on.Click += (_, _) => { d.DiskCheck = on.IsChecked == true; BuildData.Save(); };
         root.Children.Add(on);
@@ -284,8 +284,8 @@ public static class Space
 
         root.Children.Add(new Border { Height = 12 });
         var m = BuildTools.Selected;
-        root.Children.Add(Ui.Title(Ui.T("Сейчас", "Now") + (m == null ? "" : ": " + m.Title)));
+        root.Children.Add(Ui.Title(Ui.T("Сейчас", "Now") + (m == null ? "" : ": " + m.Name)));
         foreach (var x in Drives(m))
-            root.Children.Add(Ui.Text($"{(x.Low ? "⚠" : "✓")} {x.Root} ({x.What}): " + Ui.T("свободно ", "free ") + Ui.Size(x.Free), 13.5, x.Low ? Ui.Pink : Ui.Cyan, top: 2));
+            root.Children.Add(Ui.Text($"{(x.Low ? "⚠" : "✓")} {x.Root} ({x.What}): " + Ui.T("свободно ", "free ") + Ui.Size(x.Free), 13.5, x.Low ? Ui.Warn : Ui.Cyan, top: 2));
     }
 }

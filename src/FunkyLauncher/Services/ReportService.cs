@@ -13,11 +13,15 @@ namespace FunkyLauncher.Services;
 public static class ReportService
 {
     private const long MaxFile = 5L * 1024 * 1024;
+    /// <summary>10.12: the whole report stays mailable: files past 60 MB in all are left out (the newest go in first).</summary>
+    private const long MaxTotal = 60L * 1024 * 1024;
+    private static long _total;
 
-    public static async Task<string> CreateAsync(Settings settings, Modlist ml, CancellationToken token)
+    /// <param name="folder">Where the zip goes: the Desktop; a developer test (--test-install --report) passes its own folder.</param>
+    public static async Task<string> CreateAsync(Settings settings, Modlist ml, CancellationToken token, string? folder = null)
     {
         var name = $"FunkyLauncher-report-{DateTime.Now:yyyyMMdd-HHmm}.zip";
-        var target = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), name);
+        var target = Path.Combine(folder ?? Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), name);
         var game = await SystemCheck.FindGameAsync(ml, token);
 
         var info = new StringBuilder()
@@ -34,12 +38,14 @@ public static class ReportService
 
         await Task.Run(() =>
         {
+            _total = 0;
             using var zip = ZipFile.Open(target, ZipArchiveMode.Create);
             var e = zip.CreateEntry("info.txt");
             using (var w = new StreamWriter(e.Open())) w.Write(ReportMask.Text(info.ToString()));
 
             AddSettings(zip, Path.Combine(AppConfig.DataDir, "settings.json"));
             AddLogTail(zip, AppLog.File, "launcher/launcher.log"); // the launcher's own reasons of failures
+            AddCrashLogs(zip, ml); // before the bulky mod logs, so the 60 MB cap never leaves a crash log out
             var cli = WabbajackService.FindCli();
             if (cli != null) AddNewest(zip, "wabbajack", Path.Combine(Path.GetDirectoryName(cli)!, "logs"), "*.log", 3, false);
 
@@ -62,10 +68,57 @@ public static class ReportService
                 AddNewest(zip, "game-cet", Path.Combine(game.Path, "bin", "x64", "plugins", "cyber_engine_tweaks"), "*.log", 10, false);
                 AddNewest(zip, "game-red4ext", Path.Combine(game.Path, "red4ext", "logs"), "*.log", 5, false);
                 AddNewest(zip, "game-acr", Path.Combine(game.Path, "bin", "x64", "plugins", "AdvancedCrashReporter", "reports"), "*", 3, true);
+                // 10.12: redscript (why scripts did not compile) and GTA's script loaders, which write next to the game
+                AddNewest(zip, "game-redscript", Path.Combine(game.Path, "r6", "logs"), "*.log", 3, false);
+                if (ml.Installer == "gta")
+                {
+                    AddNewest(zip, "game-gta", game.Path, "*.log", 10, false);
+                    AddNewest(zip, "game-gta/scripts", Path.Combine(game.Path, "scripts"), "*.log", 5, false);
+                }
             }
         }, token);
         return target;
     }
+
+    /// <summary>10.12 (chat Fallout 4): crash logs outside the modlist folder. F4SE and SFSE write their logs and the crash
+    /// loggers (Buffout 4 / Addictol, Crash Logger SF) their crash-*.log into Documents\My Games\&lt;game&gt;; Cyberpunk's own
+    /// crash reporter keeps its reports in %LOCALAPPDATA%\REDEngine\ReportQueue (only their text files: no dump, save or screenshot).
+    /// Only the newest files.</summary>
+    private static void AddCrashLogs(ZipArchive zip, Modlist ml)
+    {
+        try
+        {
+            if (ml.MyGamesFolder.Length > 0)
+            {
+                var myGames = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", ml.MyGamesFolder);
+                // Fallout 4: f4se.log, the plugins' logs and Buffout 4 / Addictol crash-*.log, all in one folder
+                AddLogFolder(zip, "my-games/F4SE", Path.Combine(myGames, "F4SE"));
+                // Starfield: sfse.txt and the plugins' logs in SFSE\Logs, the crash logs in SFSE\Crashlogs (Trainwreck in Nova Nights, Crash Logger SF names them the same way)
+                AddLogFolder(zip, "my-games/SFSE/Logs", Path.Combine(myGames, "SFSE", "Logs"));
+                AddNewest(zip, "my-games/SFSE/Crashlogs", Path.Combine(myGames, "SFSE", "Crashlogs"), "*.log", 3, false);
+            }
+            if (ml.Game.Contains("Cyberpunk", StringComparison.OrdinalIgnoreCase))
+            {
+                var queue = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "REDEngine", "ReportQueue");
+                if (Directory.Exists(queue))
+                    foreach (var d in new DirectoryInfo(queue).EnumerateDirectories().OrderByDescending(d => d.LastWriteTime).Take(3))
+                        foreach (var f in d.EnumerateFiles("*", SearchOption.AllDirectories).Where(f => f.Length > 0 && f.Extension.ToLowerInvariant() is ".txt" or ".json" or ".log"))
+                            Add(zip, "game-crash-reporter/" + d.Name, f.FullName);
+            }
+        }
+        catch { /* crash logs are optional in a report */ }
+    }
+
+    /// <summary>A loader's log folder: the 3 newest crash-* files and the 15 newest other logs (.log, and .txt like sfse.txt).</summary>
+    private static void AddLogFolder(ZipArchive zip, string entry, string dir)
+    {
+        static bool IsCrash(FileInfo f) => f.Name.StartsWith("crash-", StringComparison.OrdinalIgnoreCase);
+        AddNewest(zip, entry, dir, "crash-*", 3, false, f => !IsDump(f));
+        AddNewest(zip, entry, dir, "*", 15, false, f => !IsCrash(f)
+            && (f.Extension.Equals(".log", StringComparison.OrdinalIgnoreCase) || f.Extension.Equals(".txt", StringComparison.OrdinalIgnoreCase)));
+    }
+
+    private static bool IsDump(FileInfo f) => f.Extension.Equals(".dmp", StringComparison.OrdinalIgnoreCase) || f.Extension.Equals(".zip", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>The last 256 KB of a log (the launcher's log grows over months).</summary>
     private static void AddLogTail(ZipArchive zip, string file, string entryName)
@@ -101,11 +154,12 @@ public static class ReportService
         catch { /* settings are optional in a report */ }
     }
 
-    private static void AddNewest(ZipArchive zip, string folder, string dir, string pattern, int count, bool recursive)
+    private static void AddNewest(ZipArchive zip, string folder, string dir, string pattern, int count, bool recursive, Func<FileInfo, bool>? keep = null)
     {
         if (!Directory.Exists(dir)) return;
         var files = new DirectoryInfo(dir)
             .EnumerateFiles(pattern, recursive ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly)
+            .Where(f => keep == null || keep(f))
             .OrderByDescending(f => f.LastWriteTime).Take(count);
         foreach (var f in files)
             Add(zip, folder + "/" + Path.GetRelativePath(dir, f.DirectoryName!).Replace('\\', '/').Replace("./", "").TrimEnd('.'), f.FullName);
@@ -136,7 +190,8 @@ public static class ReportService
         try
         {
             var fi = new FileInfo(file);
-            if (!fi.Exists || fi.Length > MaxFile) return;
+            if (!fi.Exists || fi.Length > MaxFile || _total + fi.Length > MaxTotal) return;
+            _total += fi.Length;
             // FileShare.ReadWrite: logs may still be open by the game or MO2
             using var src = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
             using var buf = new MemoryStream();

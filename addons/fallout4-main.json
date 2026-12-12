@@ -6,7 +6,7 @@
  "forMainVersion": "0.1.0",
  "forGameVersion": "1.11.240",
  "draft": true,
- "generated": "2026-11-17",
+ "generated": "2026-12-11",
  "mods": [
   {
    "id": "F4SE (loader)",
@@ -6657,6 +6657,1736 @@
     "fomod": false
    },
    "author": "Glitchfinder"
+  },
+  {
+   "id": "Faster Shadows",
+   "modFolder": "Faster Shadows",
+   "displayName": {
+    "ru": "Faster Shadows",
+    "en": "Faster Shadows"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110507,
+    "fileId": 421010,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110507?tab=files&file_id=421010"
+   },
+   "version": "1.0.9",
+   "archive": {
+    "nexusFileName": "4b/df/46/4bdf4669-4aa7-4cdd-b03d-b91e368b6a0d",
+    "localFileName": "4b/df/46/4bdf4669-4aa7-4cdd-b03d-b91e368b6a0d",
+    "size": 639927,
+    "sha256": "50193f2a27e2e3926af1a5fd9af79288e3d01f11d8b775a1ab361baf33f77980"
+   },
+   "plugins": [],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "F4SE",
+      "F4SE"
+     ],
+     [
+      "MCM",
+      "MCM"
+     ]
+    ],
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Faster Loose Files",
+   "modFolder": "Faster Loose Files",
+   "displayName": {
+    "ru": "Faster Loose Files",
+    "en": "Faster Loose Files"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 111035,
+    "fileId": 421627,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/111035?tab=files&file_id=421627"
+   },
+   "version": "1.0.1",
+   "archive": {
+    "nexusFileName": "1d/b1/2f/1db12fb1-bec2-4de2-8a8e-6eb6e43a05b5",
+    "localFileName": "1d/b1/2f/1db12fb1-bec2-4de2-8a8e-6eb6e43a05b5",
+    "size": 1273736,
+    "sha256": "29dffc90086b7e7e7d1a750e98529c25f2df28fbe6f7e7d36f393e9f32a9a610"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "NPC Drinking Fix",
+   "modFolder": "NPC Drinking Fix",
+   "displayName": {
+    "ru": "NPC Drinking Fix",
+    "en": "NPC Drinking Fix"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 53980,
+    "fileId": 215300,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/53980?tab=files&file_id=215300"
+   },
+   "version": "1.0.0",
+   "archive": {
+    "nexusFileName": "NPC Drinking Fix-53980-1-0-0-1629653826.7z",
+    "localFileName": "NPC Drinking Fix-53980-1-0-0-1629653826.7z",
+    "size": 129974,
+    "sha256": "b0cef5b868f6c08d661c21f95ee11a9f9c8d8e6f62ad3a61ae6179e472d89795"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Power Armor Ownership Fix",
+   "modFolder": "Power Armor Ownership Fix",
+   "displayName": {
+    "ru": "Power Armor Ownership Fix",
+    "en": "Power Armor Ownership Fix"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 52315,
+    "fileId": 208909,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/52315?tab=files&file_id=208909"
+   },
+   "version": "1.0",
+   "archive": {
+    "nexusFileName": "PA Ownership Fix-52315-1-0-1622194953.rar",
+    "localFileName": "PA Ownership Fix-52315-1-0-1622194953.rar",
+    "size": 3465,
+    "sha256": "56c71e1a35d5dd10e0f9115d2818a514f6dacea77227ce8e5661ca01ac62785e"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": "Valour549"
+  },
+  {
+   "id": "MCM Settings Manager",
+   "modFolder": "MCM Settings Manager",
+   "displayName": {
+    "ru": "MCM Settings Manager",
+    "en": "MCM Settings Manager"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 56195,
+    "fileId": 257096,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/56195?tab=files&file_id=257096"
+   },
+   "version": "1.2",
+   "archive": {
+    "nexusFileName": "MCM Settings Manager-56195-1-2-1668562769.rar",
+    "localFileName": "MCM Settings Manager-56195-1-2-1668562769.rar",
+    "size": 138229,
+    "sha256": "673d86065e9ce00c4be75b2881e9ac5a7d8d1edaaf4c5b3f25ebe26aecbe3d63"
+   },
+   "plugins": [],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "MCM",
+      "MCM"
+     ]
+    ],
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Canary Save File Monitor",
+   "modFolder": "Canary Save File Monitor",
+   "displayName": {
+    "ru": "Canary Save File Monitor",
+    "en": "Canary Save File Monitor"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 44949,
+    "fileId": 181383,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/44949?tab=files&file_id=181383"
+   },
+   "version": "1.0.0",
+   "archive": {
+    "nexusFileName": "Canary v 1.0.0-44949-1-0-0-1588955837.7z",
+    "localFileName": "Canary v 1.0.0-44949-1-0-0-1588955837.7z",
+    "size": 8237,
+    "sha256": "91e83c47d0afb55ab9cfff1525f508a7907b759b26d9c9c0aecd610f225f4f7f"
+   },
+   "plugins": [
+    "CanarySaveFileMonitor.esl"
+   ],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "CanarySaveFileMonitor - Main.ba2",
+      "CanarySaveFileMonitor - Main.ba2"
+     ],
+     [
+      "CanarySaveFileMonitor.esl",
+      "CanarySaveFileMonitor.esl"
+     ]
+    ],
+    "fomod": false
+   },
+   "author": "kinggath"
+  },
+  {
+   "id": "Keep Actors Animated",
+   "modFolder": "Keep Actors Animated",
+   "displayName": {
+    "ru": "Keep Actors Animated",
+    "en": "Keep Actors Animated"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110383,
+    "fileId": 417234,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110383?tab=files&file_id=417234"
+   },
+   "version": "1.0",
+   "archive": {
+    "nexusFileName": "14/e5/07/14e5079d-2c36-4a25-a631-40d7c7687b03",
+    "localFileName": "14/e5/07/14e5079d-2c36-4a25-a631-40d7c7687b03",
+    "size": 186395,
+    "sha256": "3d19d6538c1a375f25f3c3f8cfabbb6ebeedc72272696be113f77bd0361aa900"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Decal Fix",
+   "modFolder": "Decal Fix",
+   "displayName": {
+    "ru": "Decal Fix",
+    "en": "Decal Fix"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 105373,
+    "fileId": 398414,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/105373?tab=files&file_id=398414"
+   },
+   "version": "1",
+   "archive": {
+    "nexusFileName": "DecalFix V1.0-105373-1-1779898827.zip",
+    "localFileName": "DecalFix V1.0-105373-1-1779898827.zip",
+    "size": 4672386,
+    "sha256": "7b42a82fe361c70c3c2d7e537660aeb26160915e27204177592a8e313a6a14f7"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Puddle Reflection Flicker Fix",
+   "modFolder": "Puddle Reflection Flicker Fix",
+   "displayName": {
+    "ru": "Puddle Reflection Flicker Fix",
+    "en": "Puddle Reflection Flicker Fix"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 62207,
+    "fileId": 243490,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/62207?tab=files&file_id=243490"
+   },
+   "version": "1.1",
+   "archive": {
+    "nexusFileName": "Simple Puddle Reflection Flicker Fix-62207-1-1-1657941209.rar",
+    "localFileName": "Simple Puddle Reflection Flicker Fix-62207-1-1-1657941209.rar",
+    "size": 16151,
+    "sha256": "5e39d9161b46758deef38dfecb23489bf15532b9015467f3d1c59f09e6da2d1c"
+   },
+   "plugins": [
+    "PuddleReflectionFix.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Fixed Alpha Maps",
+   "modFolder": "Fixed Alpha Maps",
+   "displayName": {
+    "ru": "Fixed Alpha Maps",
+    "en": "Fixed Alpha Maps"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 28974,
+    "fileId": 246424,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/28974?tab=files&file_id=246424"
+   },
+   "version": "6.1",
+   "archive": {
+    "nexusFileName": "Fixed Alpha Maps-28974-6-1-1660254774.zip",
+    "localFileName": "Fixed Alpha Maps-28974-6-1-1660254774.zip",
+    "size": 15782937,
+    "sha256": "7735c48af4bcae103947f3ade558fe01c6e8157e782552ab31595fb378ab519e"
+   },
+   "plugins": [
+    "Fixed Alpha Maps.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "WEEL 2",
+   "modFolder": "WEEL 2",
+   "displayName": {
+    "ru": "WEEL 2",
+    "en": "WEEL 2"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 111108,
+    "fileId": 421115,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/111108?tab=files&file_id=421115"
+   },
+   "version": "30",
+   "archive": {
+    "nexusFileName": "a0/41/9a/a0419ac8-8aa9-450d-bee1-576d099b2ce1",
+    "localFileName": "a0/41/9a/a0419ac8-8aa9-450d-bee1-576d099b2ce1",
+    "size": 7475571,
+    "sha256": "a4fbcba985b292009e6ddc0668adaa3a019b5068db0f2c7db179a91235a13b5b"
+   },
+   "plugins": [],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "F4SE",
+      "F4SE"
+     ],
+     [
+      "Interface",
+      "Interface"
+     ],
+     [
+      "Textures",
+      "Textures"
+     ]
+    ],
+    "fomod": false
+   },
+   "author": "ThanaKahn"
+  },
+  {
+   "id": "ZK Fluid Movement",
+   "modFolder": "ZK Fluid Movement",
+   "displayName": {
+    "ru": "ZK Fluid Movement",
+    "en": "ZK Fluid Movement"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 111209,
+    "fileId": 423432,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/111209?tab=files&file_id=423432"
+   },
+   "version": "1.4.0",
+   "archive": {
+    "nexusFileName": "96/f2/94/96f294bc-17ee-400b-9ddc-4d27eb07acb9",
+    "localFileName": "96/f2/94/96f294bc-17ee-400b-9ddc-4d27eb07acb9",
+    "size": 3316635,
+    "sha256": "2e66086d10cc436730a6aa4b855b7a9b220cfd0b961ac98031e802077289adfe"
+   },
+   "plugins": [
+    "ZKFluidMovement.esp"
+   ],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "F4SE",
+      "F4SE"
+     ],
+     [
+      "MCM",
+      "MCM"
+     ],
+     [
+      "meshes",
+      "meshes"
+     ],
+     [
+      "sound",
+      "sound"
+     ],
+     [
+      "ZKFluidMovement.esp",
+      "ZKFluidMovement.esp"
+     ]
+    ],
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Encounter Zone Recalculation",
+   "modFolder": "Encounter Zone Recalculation",
+   "displayName": {
+    "ru": "Encounter Zone Recalculation",
+    "en": "Encounter Zone Recalculation"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 45674,
+    "fileId": 408735,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/45674?tab=files&file_id=408735"
+   },
+   "version": "5.0",
+   "archive": {
+    "nexusFileName": "28/11/d6/2811d611-a003-4b61-9120-731255f2d6c2",
+    "localFileName": "28/11/d6/2811d611-a003-4b61-9120-731255f2d6c2",
+    "size": 81335,
+    "sha256": "2e96cc0d8a364d6832838f11cdd61ca1ff72958996a5a40e63de1d7847f33085"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": "Ea6t"
+  },
+  {
+   "id": "Improved Map with Visible Roads",
+   "modFolder": "Improved Map with Visible Roads",
+   "displayName": {
+    "ru": "Improved Map with Visible Roads",
+    "en": "Improved Map with Visible Roads"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 1215,
+    "fileId": 23537,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/1215?tab=files&file_id=23537"
+   },
+   "version": "2.0",
+   "archive": {
+    "nexusFileName": "Improved Map with Visible Roads 2.0-1215-2-0.zip",
+    "localFileName": "Improved Map with Visible Roads 2.0-1215-2-0.zip",
+    "size": 7037449,
+    "sha256": "820fd5de06c3c1b2ebbb780a90240a4bb9987580e90c7fcb7c4b6bca0a3aec32"
+   },
+   "plugins": [],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "01 Improved Map with Visible Roads - Default",
+      ""
+     ]
+    ],
+    "fomod": false
+   },
+   "author": "mm137"
+  },
+  {
+   "id": "Improved Map with Visible Roads - Far Harbor",
+   "modFolder": "Improved Map with Visible Roads - Far Harbor",
+   "displayName": {
+    "ru": "Improved Map with Visible Roads - Far Harbor",
+    "en": "Improved Map with Visible Roads - Far Harbor"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 1215,
+    "fileId": 54247,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/1215?tab=files&file_id=54247"
+   },
+   "version": "2.0",
+   "archive": {
+    "nexusFileName": "IMVM - Far Harbor (Default)-1215-2-0.zip",
+    "localFileName": "IMVM - Far Harbor (Default)-1215-2-0.zip",
+    "size": 669646,
+    "sha256": "a89ea7c9a171184e83d307dbd25769ae4091fccb04a19f2c924345e34b9d45e0"
+   },
+   "plugins": [],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "IMVM - Far Harbor",
+      ""
+     ]
+    ],
+    "fomod": false
+   },
+   "author": "mm137"
+  },
+  {
+   "id": "Improved Map with Visible Roads - Nuka World",
+   "modFolder": "Improved Map with Visible Roads - Nuka World",
+   "displayName": {
+    "ru": "Improved Map with Visible Roads - Nuka World",
+    "en": "Improved Map with Visible Roads - Nuka World"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 1215,
+    "fileId": 73041,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/1215?tab=files&file_id=73041"
+   },
+   "version": "1",
+   "archive": {
+    "nexusFileName": "IMVR - Nuka World (Default)-1215-1.zip",
+    "localFileName": "IMVR - Nuka World (Default)-1215-1.zip",
+    "size": 576062,
+    "sha256": "00f91e412ab182c10205d230210caa908fc41d31e2c158df1d4db4a9451eaf20"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": "mm137"
+  },
+  {
+   "id": "Running with Hands",
+   "modFolder": "Running with Hands",
+   "displayName": {
+    "ru": "Running with Hands",
+    "en": "Running with Hands"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 62240,
+    "fileId": 244131,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/62240?tab=files&file_id=244131"
+   },
+   "version": "1.1",
+   "archive": {
+    "nexusFileName": "Running Hands ESL 1.1-62240-1-1-1658520487.zip",
+    "localFileName": "Running Hands ESL 1.1-62240-1-1-1658520487.zip",
+    "size": 9638,
+    "sha256": "797e95fb4b742ad353e1b5097b9fa32356a39bbec0c7e1c830c53c3126b11a20"
+   },
+   "plugins": [
+    "RunningWithHandsAnim.esl"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "First-Person Swimming",
+   "modFolder": "First-Person Swimming",
+   "displayName": {
+    "ru": "First-Person Swimming",
+    "en": "First-Person Swimming"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 62123,
+    "fileId": 243114,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/62123?tab=files&file_id=243114"
+   },
+   "version": "1.0",
+   "archive": {
+    "nexusFileName": "Swimming ESL 1.0-62123-1-0-1657572230.zip",
+    "localFileName": "Swimming ESL 1.0-62123-1-0-1657572230.zip",
+    "size": 24656,
+    "sha256": "9ce46bf3115a90925c8ede4ffa6ebd7f3e3e90f473b9e2449c90e010d2fc5830"
+   },
+   "plugins": [
+    "SwimmingAnims.esl"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Corpse Flies",
+   "modFolder": "Corpse Flies",
+   "displayName": {
+    "ru": "Corpse Flies",
+    "en": "Corpse Flies"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110146,
+    "fileId": 416271,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110146?tab=files&file_id=416271"
+   },
+   "version": "1.00",
+   "archive": {
+    "nexusFileName": "aa/c6/13/aac6131c-ab53-4673-8858-75f1d20e8028",
+    "localFileName": "aa/c6/13/aac6131c-ab53-4673-8858-75f1d20e8028",
+    "size": 13938,
+    "sha256": "50a17ab292a7137267d64f07994f2d015052b2faeacbc752e5c0d4b8d16a16aa"
+   },
+   "plugins": [
+    "CorpseFlies.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": "Glitchfinder"
+  },
+  {
+   "id": "Christmas Encounters",
+   "modFolder": "Christmas Encounters",
+   "displayName": {
+    "ru": "Christmas Encounters",
+    "en": "Christmas Encounters"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 111721,
+    "fileId": 424102,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/111721?tab=files&file_id=424102"
+   },
+   "version": "1.01",
+   "archive": {
+    "nexusFileName": "f5/be/9d/f5be9dbc-5296-472f-81a8-394dfbe43d09",
+    "localFileName": "f5/be/9d/f5be9dbc-5296-472f-81a8-394dfbe43d09",
+    "size": 103249,
+    "sha256": "451796c74180e8d995b4bd3cf1a4fead4271fbf7d13de1f3c067449c1147646b"
+   },
+   "plugins": [
+    "ChristmasEncounters.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "CSEP Under The STARS",
+   "modFolder": "CSEP Under The STARS",
+   "displayName": {
+    "ru": "CSEP Under The STARS",
+    "en": "CSEP Under The STARS"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110629,
+    "fileId": 419110,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110629?tab=files&file_id=419110"
+   },
+   "version": "1.0.1",
+   "archive": {
+    "nexusFileName": "ed/7a/f5/ed7af5fc-10e8-4dc2-bda1-b6a17099ed53",
+    "localFileName": "ed/7a/f5/ed7af5fc-10e8-4dc2-bda1-b6a17099ed53",
+    "size": 99500664,
+    "sha256": "2c48692914bca8db548640e0257ca42e8050080e4271e009f8163c2ec48caf58"
+   },
+   "plugins": [
+    "CSEP_STARS.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Vault 120",
+   "modFolder": "Vault 120",
+   "displayName": {
+    "ru": "Vault 120",
+    "en": "Vault 120"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 58514,
+    "fileId": 283680,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/58514?tab=files&file_id=283680"
+   },
+   "version": "1.1",
+   "archive": {
+    "nexusFileName": "Vault 120 - Pra's PERFORMANCE UPDATE-58514-1-1-1689636602.7z",
+    "localFileName": "Vault 120 - Pra's PERFORMANCE UPDATE-58514-1-1-1689636602.7z",
+    "size": 95953922,
+    "sha256": "5c5f21e74d511b0c3b9ff91a68e06a0ffd3500fcf401862fa0befea701a18df8"
+   },
+   "plugins": [
+    "0_Vault120.esp"
+   ],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "0_Vault120.esp",
+      "0_Vault120.esp"
+     ],
+     [
+      "0_Vault120 - Main.ba2",
+      "0_Vault120 - Main.ba2"
+     ],
+     [
+      "0_Vault120 - Textures.ba2",
+      "0_Vault120 - Textures.ba2"
+     ]
+    ],
+    "fomod": false
+   },
+   "author": "MinitelRouge"
+  },
+  {
+   "id": "Project Valkyrie",
+   "modFolder": "Project Valkyrie",
+   "displayName": {
+    "ru": "Project Valkyrie",
+    "en": "Project Valkyrie"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 28085,
+    "fileId": 173915,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/28085?tab=files&file_id=173915"
+   },
+   "version": "1.3",
+   "archive": {
+    "nexusFileName": "Project Valkyrie-28085-1-3-1578417676.zip",
+    "localFileName": "Project Valkyrie-28085-1-3-1578417676.zip",
+    "size": 60170699,
+    "sha256": "d0c4a974c116e6792cd5a91396c3d565b95635550065c6856dcd38f3e14a39c2"
+   },
+   "plugins": [
+    "ProjectValkyrie.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "SS2 Ruined Homes and Gardens",
+   "modFolder": "SS2 Ruined Homes and Gardens",
+   "displayName": {
+    "ru": "SS2 Ruined Homes and Gardens",
+    "en": "SS2 Ruined Homes and Gardens"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 48067,
+    "fileId": 306490,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/48067?tab=files&file_id=306490"
+   },
+   "version": "1.2.3",
+   "archive": {
+    "nexusFileName": "Sim Settlements 2 - Ruined Homes and Gardens 2-48067-1-2-3-1710186903.7z",
+    "localFileName": "Sim Settlements 2 - Ruined Homes and Gardens 2-48067-1-2-3-1710186903.7z",
+    "size": 51355129,
+    "sha256": "a9eb89c54996de9fcb7c90856595668b37623e12b27cc626b9fbb8ac8af81370"
+   },
+   "plugins": [
+    "SS2_ruined_simsettlement_addonpack.esp"
+   ],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "SS2_ruined_simsettlement_addonpack - Main.ba2",
+      "SS2_ruined_simsettlement_addonpack - Main.ba2"
+     ],
+     [
+      "SS2_ruined_simsettlement_addonpack - Textures.ba2",
+      "SS2_ruined_simsettlement_addonpack - Textures.ba2"
+     ],
+     [
+      "SS2_ruined_simsettlement_addonpack.esp",
+      "SS2_ruined_simsettlement_addonpack.esp"
+     ]
+    ],
+    "fomod": false
+   },
+   "author": "Ruinedworld"
+  },
+  {
+   "id": "Miniguns Rebirth",
+   "modFolder": "Miniguns Rebirth",
+   "displayName": {
+    "ru": "Miniguns Rebirth",
+    "en": "Miniguns Rebirth"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 49721,
+    "fileId": 213495,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/49721?tab=files&file_id=213495"
+   },
+   "version": "v1.1b",
+   "archive": {
+    "nexusFileName": "Miniguns Rebirth v1.1b Main File ESL version-49721-v1-1b-1627466610.zip",
+    "localFileName": "Miniguns Rebirth v1.1b Main File ESL version-49721-v1-1b-1627466610.zip",
+    "size": 435219534,
+    "sha256": "80da5dcfd1f412e764b05700f72a096e1cf83b4b27c3e00e04699079a7989219"
+   },
+   "plugins": [
+    "Skb-MinigunsRebirth.esl"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Machineguns Rebirth",
+   "modFolder": "Machineguns Rebirth",
+   "displayName": {
+    "ru": "Machineguns Rebirth",
+    "en": "Machineguns Rebirth"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 53660,
+    "fileId": 224205,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/53660?tab=files&file_id=224205"
+   },
+   "version": "v1.1c",
+   "archive": {
+    "nexusFileName": "Machineguns Rebirth v1.1c ESL version-53660-v1-1c-1639869938.zip",
+    "localFileName": "Machineguns Rebirth v1.1c ESL version-53660-v1-1c-1639869938.zip",
+    "size": 836703810,
+    "sha256": "73345ca3947023c763269375bee3ffd5505348134f568d7602656e905e1487f8"
+   },
+   "plugins": [
+    "Skb_MachinegunsRebirth.esl"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Classic Fallout Leather Armor",
+   "modFolder": "Classic Fallout Leather Armor",
+   "displayName": {
+    "ru": "Classic Fallout Leather Armor",
+    "en": "Classic Fallout Leather Armor"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 111434,
+    "fileId": 424285,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/111434?tab=files&file_id=424285"
+   },
+   "version": "1.0.5",
+   "archive": {
+    "nexusFileName": "50/d6/33/50d633f6-3421-4f89-83d2-f17fc9d71876",
+    "localFileName": "50/d6/33/50d633f6-3421-4f89-83d2-f17fc9d71876",
+    "size": 177688478,
+    "sha256": "cf436755e246dd26b6aa154fd216124a857c82e5b66c3cebce327b9af4d52596"
+   },
+   "plugins": [
+    "TPClassicLeatherArmor.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "TPClassicLeatherArmor.v1.0a.5",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Hellcat Power Armor",
+   "modFolder": "Hellcat Power Armor",
+   "displayName": {
+    "ru": "Hellcat Power Armor",
+    "en": "Hellcat Power Armor"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 55128,
+    "fileId": 237727,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/55128?tab=files&file_id=237727"
+   },
+   "version": "1.2",
+   "archive": {
+    "nexusFileName": "Hellcat Power Armor-55128-1-2-1652616218.7z",
+    "localFileName": "Hellcat Power Armor-55128-1-2-1652616218.7z",
+    "size": 358141066,
+    "sha256": "57049e49f8866ac49c4f9d6048eea60ffc5d98621dac32020aae74625a395310"
+   },
+   "plugins": [
+    "HellcatPA.esl"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Hellcat Power Armor - Fix",
+   "modFolder": "Hellcat Power Armor - Fix",
+   "displayName": {
+    "ru": "Hellcat Power Armor - Fix",
+    "en": "Hellcat Power Armor - Fix"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 55128,
+    "fileId": 240670,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/55128?tab=files&file_id=240670"
+   },
+   "version": "fix",
+   "archive": {
+    "nexusFileName": "Hellcat Power Armor FIX-55128-fix-1655329519.rar",
+    "localFileName": "Hellcat Power Armor FIX-55128-fix-1655329519.rar",
+    "size": 27423,
+    "sha256": "ff433d3689be5d20d1fd8f9706decd08bc4b3b60ef79fca02614a591f4ba8709"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "DATA",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Hellcat Power Armor - Mesh Fix",
+   "modFolder": "Hellcat Power Armor - Mesh Fix",
+   "displayName": {
+    "ru": "Hellcat Power Armor - Mesh Fix",
+    "en": "Hellcat Power Armor - Mesh Fix"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 55128,
+    "fileId": 389796,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/55128?tab=files&file_id=389796"
+   },
+   "version": "FIX",
+   "archive": {
+    "nexusFileName": "HellCat PA Mesh FIX-55128-FIX-1773601172.rar",
+    "localFileName": "HellCat PA Mesh FIX-55128-FIX-1773601172.rar",
+    "size": 229077,
+    "sha256": "0b37621aa5a46c6eaff40d947f6880a37cb77b8b4c3fddb0cf9e8464c2444168"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "DATA",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Ultimate Window Overhaul",
+   "modFolder": "Ultimate Window Overhaul",
+   "displayName": {
+    "ru": "Ultimate Window Overhaul",
+    "en": "Ultimate Window Overhaul"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 43458,
+    "fileId": 384905,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/43458?tab=files&file_id=384905"
+   },
+   "version": "1.5.1",
+   "archive": {
+    "nexusFileName": "Ultimate Window Overhaul (Main Version)-43458-1-5-1-1770587837.7z",
+    "localFileName": "Ultimate Window Overhaul (Main Version)-43458-1-5-1-1770587837.7z",
+    "size": 364615120,
+    "sha256": "f26bccd64cf9ab6b0dfbed9429a055173eba3bde049d6c92177fbc2b79329a9b"
+   },
+   "plugins": [],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "00 Textures - Default",
+      ""
+     ],
+     [
+      "10 Materials - SSR Enabled",
+      ""
+     ],
+     [
+      "20 Cubemap Textures - Vanilla",
+      ""
+     ]
+    ],
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "ZP's Interior Texture Pack",
+   "modFolder": "ZP's Interior Texture Pack",
+   "displayName": {
+    "ru": "ZP's Interior Texture Pack",
+    "en": "ZP's Interior Texture Pack"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 109263,
+    "fileId": 416129,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/109263?tab=files&file_id=416129"
+   },
+   "version": "01",
+   "archive": {
+    "nexusFileName": "d9/69/07/d9690712-3a53-4298-af38-8f42bc391211",
+    "localFileName": "d9/69/07/d9690712-3a53-4298-af38-8f42bc391211",
+    "size": 1202882018,
+    "sha256": "c6c18618f0eb2d9a6c3f3e4c63a4562d22bbed5b4a67f379a4029f62883f0ae9"
+   },
+   "plugins": [
+    "ZPs Interior Texture Pack.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "LevelUpMenuEx",
+   "modFolder": "LevelUpMenuEx",
+   "displayName": {
+    "ru": "LevelUpMenuEx",
+    "en": "LevelUpMenuEx"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 28822,
+    "fileId": 410282,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/28822?tab=files&file_id=410282"
+   },
+   "version": "1.11.240",
+   "archive": {
+    "nexusFileName": "prkf 1.11.240-28822-410282.zip",
+    "localFileName": "prkf 1.11.240-28822-410282.zip",
+    "size": 297932,
+    "sha256": "676ae3c60de5d28f5a3ff8f418553795477064155ef44aee2606f6ab2da45471"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "PipboyTabs",
+   "modFolder": "PipboyTabs",
+   "displayName": {
+    "ru": "PipboyTabs",
+    "en": "PipboyTabs"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 29568,
+    "fileId": 410281,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/29568?tab=files&file_id=410281"
+   },
+   "version": "1.11.240",
+   "archive": {
+    "nexusFileName": "pbt 1.11.240-29568-410281.zip",
+    "localFileName": "pbt 1.11.240-29568-410281.zip",
+    "size": 181861,
+    "sha256": "f35dce3f5b13ee2d9a8f4088072dc7fa9e9d0f60fb410b3a9650840376b7a6df"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false
+   },
+   "author": "Neanka"
+  },
+  {
+   "id": "Custom Camera",
+   "modFolder": "Custom Camera",
+   "displayName": {
+    "ru": "Custom Camera",
+    "en": "Custom Camera"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 29905,
+    "fileId": 410792,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/29905?tab=files&file_id=410792"
+   },
+   "version": "0.5.5",
+   "archive": {
+    "nexusFileName": "3d/ac/9f/3dac9fe8-bffb-4c47-819a-6f028001e601",
+    "localFileName": "3d/ac/9f/3dac9fe8-bffb-4c47-819a-6f028001e601",
+    "size": 4579045,
+    "sha256": "8f007995834087eefc98979f970df1cdadeb0edac96899d622b18e00f86f19b6"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false
+   },
+   "author": "Qudix"
+  },
+  {
+   "id": "Faster Archives",
+   "modFolder": "Faster Archives",
+   "displayName": {
+    "ru": "Faster Archives",
+    "en": "Faster Archives"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110801,
+    "fileId": 421997,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110801?tab=files&file_id=421997"
+   },
+   "version": "1.1",
+   "archive": {
+    "nexusFileName": "59/dd/97/59dd97cc-4e2e-4014-9087-bc0b16e06f88",
+    "localFileName": "59/dd/97/59dd97cc-4e2e-4014-9087-bc0b16e06f88",
+    "size": 2767393,
+    "sha256": "6ceebcff9b0fa2b2f0022566658972157799c08863accb7d135ce72171a5d9ba"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": "Asciim0v"
+  },
+  {
+   "id": "Sun Shadow Sync Fix",
+   "modFolder": "Sun Shadow Sync Fix",
+   "displayName": {
+    "ru": "Sun Shadow Sync Fix",
+    "en": "Sun Shadow Sync Fix"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110675,
+    "fileId": 418235,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110675?tab=files&file_id=418235"
+   },
+   "version": "1.0.0",
+   "archive": {
+    "nexusFileName": "f1/ac/b5/f1acb5e4-fa14-414e-9d51-7d907681e4c1",
+    "localFileName": "f1/ac/b5/f1acb5e4-fa14-414e-9d51-7d907681e4c1",
+    "size": 415161,
+    "sha256": "7ec27893e42a9810845efc1e4100ff1542a8d6c09f62ffcfde977a9f8d149e82"
+   },
+   "plugins": [],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "F4SE",
+      "F4SE"
+     ],
+     [
+      "MCM",
+      "MCM"
+     ]
+    ],
+    "fomod": false
+   },
+   "author": "Asciim0v"
+  },
+  {
+   "id": "Apply Combat Hit Spell Fix",
+   "modFolder": "Apply Combat Hit Spell Fix",
+   "displayName": {
+    "ru": "Apply Combat Hit Spell Fix",
+    "en": "Apply Combat Hit Spell Fix"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110016,
+    "fileId": 415811,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110016?tab=files&file_id=415811"
+   },
+   "version": "1.0",
+   "archive": {
+    "nexusFileName": "4b/ec/8b/4bec8b8a-f16d-426c-a92c-c64834ebd3be",
+    "localFileName": "4b/ec/8b/4bec8b8a-f16d-426c-a92c-c64834ebd3be",
+    "size": 102832,
+    "sha256": "679d3bdaa1b6a984bd04924940d43fd30600e86a78c527e6ea6e94398318b35b"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": "Asciim0v"
+  },
+  {
+   "id": "Command Mode Activation Fix",
+   "modFolder": "Command Mode Activation Fix",
+   "displayName": {
+    "ru": "Command Mode Activation Fix",
+    "en": "Command Mode Activation Fix"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110248,
+    "fileId": 416656,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110248?tab=files&file_id=416656"
+   },
+   "version": "2.0",
+   "archive": {
+    "nexusFileName": "c5/59/94/c559940d-7ff5-48bb-abce-121cefc3605d",
+    "localFileName": "c5/59/94/c559940d-7ff5-48bb-abce-121cefc3605d",
+    "size": 189330,
+    "sha256": "105fb1dac95b529d7f55cb16cd8802b3bee977885b77a00b5075ea93979cbba9"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Head Body Color Match",
+   "modFolder": "Head Body Color Match",
+   "displayName": {
+    "ru": "Head Body Color Match",
+    "en": "Head Body Color Match"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110802,
+    "fileId": 421939,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110802?tab=files&file_id=421939"
+   },
+   "version": "1.1.2",
+   "archive": {
+    "nexusFileName": "ec/1d/4c/ec1d4c37-3773-40a4-af00-51e49342699e",
+    "localFileName": "ec/1d/4c/ec1d4c37-3773-40a4-af00-51e49342699e",
+    "size": 350456,
+    "sha256": "db8f5e5342b41e981fa31fd2edd83aeb0403530240c51ed7f50098692054e9e4"
+   },
+   "plugins": [],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "F4SE",
+      "F4SE"
+     ]
+    ],
+    "fomod": false
+   },
+   "author": "MrTony"
+  },
+  {
+   "id": "Dynamic Terrain Deformation",
+   "modFolder": "Dynamic Terrain Deformation",
+   "displayName": {
+    "ru": "Dynamic Terrain Deformation",
+    "en": "Dynamic Terrain Deformation"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110136,
+    "fileId": 424181,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110136?tab=files&file_id=424181"
+   },
+   "version": "1.4",
+   "archive": {
+    "nexusFileName": "9c/60/f6/9c60f681-e165-4b29-b482-e491cc234f38",
+    "localFileName": "9c/60/f6/9c60f681-e165-4b29-b482-e491cc234f38",
+    "size": 891020,
+    "sha256": "84681f8a67c74996de38fb588dc12fbd741c8955315fb50ea41ec0aeba51022f"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": "Asciim0v"
+  },
+  {
+   "id": "Breathing Room",
+   "modFolder": "Breathing Room",
+   "displayName": {
+    "ru": "Breathing Room",
+    "en": "Breathing Room"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110785,
+    "fileId": 418576,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110785?tab=files&file_id=418576"
+   },
+   "version": "1.0.2",
+   "archive": {
+    "nexusFileName": "a8/8a/80/a88a8032-69d6-4344-86e3-44ffc01c3e96",
+    "localFileName": "a8/8a/80/a88a8032-69d6-4344-86e3-44ffc01c3e96",
+    "size": 554269,
+    "sha256": "7820031c2e9cee840b4909aa6680a9fee22ee05a3744e8ba91d0fd8775567ac5"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Wasteland Wardrobe",
+   "modFolder": "Wasteland Wardrobe",
+   "displayName": {
+    "ru": "Wasteland Wardrobe",
+    "en": "Wasteland Wardrobe"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 111765,
+    "fileId": 424471,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/111765?tab=files&file_id=424471"
+   },
+   "version": "2.19",
+   "archive": {
+    "nexusFileName": "29/e0/df/29e0dffc-928a-4836-9cc4-6103ffb6de80",
+    "localFileName": "29/e0/df/29e0dffc-928a-4836-9cc4-6103ffb6de80",
+    "size": 583620,
+    "sha256": "6c8da5a22ea3616acc37398e080ac1914e7de4164b52ef0ec9a824a65c30ae3c"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": "JohnDongSilvers"
+  },
+  {
+   "id": "Quartermaster",
+   "modFolder": "Quartermaster",
+   "displayName": {
+    "ru": "Quartermaster",
+    "en": "Quartermaster"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110714,
+    "fileId": 423914,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110714?tab=files&file_id=423914"
+   },
+   "version": "1.6.0",
+   "archive": {
+    "nexusFileName": "5b/dd/f4/5bddf4ef-a28e-4565-b9b5-ee863c096f58",
+    "localFileName": "5b/dd/f4/5bddf4ef-a28e-4565-b9b5-ee863c096f58",
+    "size": 1813371,
+    "sha256": "3f7216036fd42b18c6842415f56868855be002aa450f5f74635864f8614a9a28"
+   },
+   "plugins": [
+    "Quartermaster.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "Core",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Survival Mode Console Enabler",
+   "modFolder": "Survival Mode Console Enabler",
+   "displayName": {
+    "ru": "Survival Mode Console Enabler",
+    "en": "Survival Mode Console Enabler"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 12556,
+    "fileId": 412609,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/12556?tab=files&file_id=412609"
+   },
+   "version": "1.1",
+   "archive": {
+    "nexusFileName": "3d/40/6c/3d406c21-8663-46fc-8368-0cd4aeafa4f1",
+    "localFileName": "3d/40/6c/3d406c21-8663-46fc-8368-0cd4aeafa4f1",
+    "size": 412,
+    "sha256": "69a03541c62e6ea16960ded9dfcefd204d609c6a500af5b0547865c1484bb626"
+   },
+   "plugins": [
+    "Survival Mode Console Enabler.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": "AkihiroKytori"
+  },
+  {
+   "id": "Water Tower Interiors",
+   "modFolder": "Water Tower Interiors",
+   "displayName": {
+    "ru": "Water Tower Interiors",
+    "en": "Water Tower Interiors"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110732,
+    "fileId": 419064,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110732?tab=files&file_id=419064"
+   },
+   "version": "1.01",
+   "archive": {
+    "nexusFileName": "da/1f/0b/da1f0bab-e576-432e-9c16-40d2c39c7797",
+    "localFileName": "da/1f/0b/da1f0bab-e576-432e-9c16-40d2c39c7797",
+    "size": 201213,
+    "sha256": "c2da051bcf84209ee39a1f77bfee27a557f338689513610a88ae10d537ca5db9"
+   },
+   "plugins": [
+    "WaterTowerInteriors.esp"
+   ],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "Water Tower Interiors/Materials",
+      "Materials"
+     ],
+     [
+      "Water Tower Interiors/Meshes",
+      "Meshes"
+     ],
+     [
+      "Water Tower Interiors/WaterTowerInteriors.esp",
+      "WaterTowerInteriors.esp"
+     ]
+    ],
+    "fomod": false
+   },
+   "author": "Suinier"
+  },
+  {
+   "id": "TG'z Cambridge Interiors",
+   "modFolder": "TG'z Cambridge Interiors",
+   "displayName": {
+    "ru": "TG'z Cambridge Interiors",
+    "en": "TG'z Cambridge Interiors"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110711,
+    "fileId": 418340,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110711?tab=files&file_id=418340"
+   },
+   "version": "1",
+   "archive": {
+    "nexusFileName": "ca/b6/49/cab64933-a139-4fb1-bad4-fdf687999c62",
+    "localFileName": "ca/b6/49/cab64933-a139-4fb1-bad4-fdf687999c62",
+    "size": 1106553,
+    "sha256": "7a52e3a4af396cca2874d572fdf4a0f1dcd913e900bebe075ee0a11831424289"
+   },
+   "plugins": [
+    "tgz_cambridgeinteriors.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": "Tommygunner321"
+  },
+  {
+   "id": "Al's Stained Glass Vault Windows",
+   "modFolder": "Al's Stained Glass Vault Windows",
+   "displayName": {
+    "ru": "Al's Stained Glass Vault Windows",
+    "en": "Al's Stained Glass Vault Windows"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110706,
+    "fileId": 419817,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110706?tab=files&file_id=419817"
+   },
+   "version": "1.1",
+   "archive": {
+    "nexusFileName": "68/9a/1b/689a1baa-9637-4252-b01f-fa49ed4f3460",
+    "localFileName": "68/9a/1b/689a1baa-9637-4252-b01f-fa49ed4f3460",
+    "size": 113863489,
+    "sha256": "4cc7c1421b5ed0dcc8de4ea6e639a2e8dbb83a82edb44edf664896070cdabb4f"
+   },
+   "plugins": [
+    "Al_VaultWorkshop_StainedGlass.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "ZP's Institute Console Mesh",
+   "modFolder": "ZP's Institute Console Mesh",
+   "displayName": {
+    "ru": "ZP's Institute Console Mesh",
+    "en": "ZP's Institute Console Mesh"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110168,
+    "fileId": 416359,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110168?tab=files&file_id=416359"
+   },
+   "version": "01",
+   "archive": {
+    "nexusFileName": "b6/fc/32/b6fc32a3-6028-452f-b701-ea17b134e159",
+    "localFileName": "b6/fc/32/b6fc32a3-6028-452f-b701-ea17b134e159",
+    "size": 5895005,
+    "sha256": "a763cc17d212d0bb7da5c6668c8d26ff72fbc7663ac3164fb226c23b43f87d6c"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "data",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "ZP's Brain Fungus",
+   "modFolder": "ZP's Brain Fungus",
+   "displayName": {
+    "ru": "ZP's Brain Fungus",
+    "en": "ZP's Brain Fungus"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110271,
+    "fileId": 416781,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110271?tab=files&file_id=416781"
+   },
+   "version": "01",
+   "archive": {
+    "nexusFileName": "42/74/f8/4274f866-49c4-45b2-8e1a-5b5557e78826",
+    "localFileName": "42/74/f8/4274f866-49c4-45b2-8e1a-5b5557e78826",
+    "size": 11162956,
+    "sha256": "f250425bec31281cafe6df198a6780d0d2daaff5a8f4e8bbca4b6d236d5743fa"
+   },
+   "plugins": [
+    "ZPs Brain Fungus.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false
+   },
+   "author": "zlostnypopolnik"
+  },
+  {
+   "id": "ZP's Lootable Containers",
+   "modFolder": "ZP's Lootable Containers",
+   "displayName": {
+    "ru": "ZP's Lootable Containers",
+    "en": "ZP's Lootable Containers"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110517,
+    "fileId": 418608,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110517?tab=files&file_id=418608"
+   },
+   "version": "05",
+   "archive": {
+    "nexusFileName": "8d/14/23/8d142350-38fb-40a0-9d58-b462d47301b7",
+    "localFileName": "8d/14/23/8d142350-38fb-40a0-9d58-b462d47301b7",
+    "size": 3618829,
+    "sha256": "98cd30387de56d747403710a6419d18e3027cf02482ce59faa31b24ca69f5957"
+   },
+   "plugins": [
+    "ZPs Lootable Containers.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false
+   },
+   "author": ""
+  },
+  {
+   "id": "Better Console",
+   "modFolder": "Better Console",
+   "displayName": {
+    "ru": "Better Console",
+    "en": "Better Console"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 26582,
+    "fileId": 373597,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/26582?tab=files&file_id=373597"
+   },
+   "version": "v1.6.2",
+   "archive": {
+    "nexusFileName": "Better Console-26582-v1-6-2-1763084820.zip",
+    "localFileName": "Better Console-26582-v1-6-2-1763084820.zip",
+    "size": 323956,
+    "sha256": "35a32fb3b9ac5d74f9df2b34b8927339a88a86a39f20e9cf50119e6338083b7d"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false
+   },
+   "author": "Kassent"
+  },
+  {
+   "id": "Ownership Fixes",
+   "modFolder": "Ownership Fixes",
+   "displayName": {
+    "ru": "Ownership Fixes",
+    "en": "Ownership Fixes"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 56885,
+    "fileId": 352504,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/56885?tab=files&file_id=352504"
+   },
+   "version": "1.6",
+   "archive": {
+    "nexusFileName": "Ownership Fixes-56885-1-6-1743453948.7z",
+    "localFileName": "Ownership Fixes-56885-1-6-1743453948.7z",
+    "size": 191568,
+    "sha256": "76a0b7e1f728537301894fe43ed6b6e347d58c78fa05842309e16a5439dc0a89"
+   },
+   "plugins": [
+    "Ownership Fixes.esp"
+   ],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "Ownership Fixes.esp",
+      "Ownership Fixes.esp"
+     ]
+    ],
+    "fomod": false
+   },
+   "author": "Ungeziefi - Audixas"
+  },
+  {
+   "id": "Midnight Cult Fix",
+   "modFolder": "Midnight Cult Fix",
+   "displayName": {
+    "ru": "Midnight Cult Fix",
+    "en": "Midnight Cult Fix"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 85746,
+    "fileId": 404076,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/85746?tab=files&file_id=404076"
+   },
+   "version": "1.03",
+   "archive": {
+    "nexusFileName": "e7/90/c6/e790c673-d00d-4a96-bddb-619d160018cc",
+    "localFileName": "e7/90/c6/e790c673-d00d-4a96-bddb-619d160018cc",
+    "size": 1577,
+    "sha256": "56a9c1cdb37ce464a40f23faa1e2b51e7dbd77f263766dff70cff2d348120260"
+   },
+   "plugins": [
+    "MidnightCultFix.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": "Glitchfinder"
+  },
+  {
+   "id": "Remove Ammo from Dropped Guns",
+   "modFolder": "Remove Ammo from Dropped Guns",
+   "displayName": {
+    "ru": "Remove Ammo from Dropped Guns",
+    "en": "Remove Ammo from Dropped Guns"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 64426,
+    "fileId": 409230,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/64426?tab=files&file_id=409230"
+   },
+   "version": "1.2.6",
+   "archive": {
+    "nexusFileName": "a1/41/2e/a1412eb9-42e2-4f7f-86d3-613dbef10487",
+    "localFileName": "a1/41/2e/a1412eb9-42e2-4f7f-86d3-613dbef10487",
+    "size": 126487,
+    "sha256": "2fd875e11dea4b963d698f60e6744570519fa22e1773770263425f575b816a8f"
+   },
+   "plugins": [],
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false
+   },
+   "author": "ScottyDoesKnow"
   }
  ]
 }

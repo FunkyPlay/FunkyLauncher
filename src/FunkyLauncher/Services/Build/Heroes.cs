@@ -54,8 +54,8 @@ public static class Heroes
             if (bad.Count == 0) return;
             BuildTools.Log("broken saves: " + string.Join(", ", bad.Select(b => b.Name)));
             BuildTools.Notify(Ui.T("Есть повреждённое сохранение", "A damaged save found"),
-                Ui.T($"«{bad[0].Name}»: {bad[0].Broken}. Не загружай его - верни из бэкапа: Библиотека → сборка → «Сохранения» → «Бэкапы» → «Вернуть одно».",
-                     $"\"{bad[0].Name}\": {bad[0].Broken}. Don't load it - put it back from a backup: Library → the modlist → \"Saves\" → \"Backups\" → \"Put back one\"."));
+                Ui.T($"«{bad[0].Name}»: {bad[0].Broken}. Не загружай его, верни из бэкапа: Библиотека → сборка → «Сохранения» → «Бэкапы» → «Вернуть одно».",
+                     $"\"{bad[0].Name}\": {bad[0].Broken}. Don't load it, put it back from a backup: Library → the modlist → \"Saves\" → \"Backups\" → \"Put back one\"."));
         }
         catch (Exception ex) { BuildTools.Log("broken check: " + ex.Message); }
     }
@@ -127,7 +127,7 @@ public static class Heroes
         root.Children.Clear();
         var m = BuildTools.Selected;
         if (m == null) { root.Children.Add(Ui.Text(Ui.T("Выбери установленную сборку в Библиотеке.", "Pick an installed modlist in Library."))); return; }
-        if (m.SaveFolder == null) { root.Children.Add(Ui.Text(Ui.T("Папка сохранений этой сборки не найдена - запусти игру хотя бы раз.", "This modlist's save folder isn't found - start the game once."))); return; }
+        if (m.SaveFolder == null) { root.Children.Add(Ui.Text(Ui.T("Папка сохранений этой сборки не найдена: запусти игру хотя бы раз.", "This modlist's save folder isn't found: start the game once."))); return; }
 
         var active = SaveReader.List(m.SaveFolder);
         var store = StoreOf(m.SaveFolder);
@@ -142,7 +142,7 @@ public static class Heroes
         }
         if (!heroesPart) { FillCards(root, active, stored, heroes); return; }
 
-        root.Children.Add(Ui.Title(Ui.T("Герои: ", "Heroes: ") + m.Title));
+        root.Children.Add(Ui.Title(Ui.T("Герои: ", "Heroes: ") + m.Name));
         root.Children.Add(Ui.Text(Ui.T("«Играть этим героем»: в игре останутся только его сохранения, остальные лягут рядом в папку FunkyLauncher-Heroes. «Показать всех»: вернёт всё. Перед переключением делается бэкап. Ничего не удаляется.",
             "\"Play this hero\": only their saves stay in the game, the rest go to the FunkyLauncher-Heroes folder beside it. \"Show everyone\" puts all back. A backup is made before switching. Nothing is deleted."), bottom: 6));
         root.Children.Add(status);
@@ -171,7 +171,8 @@ public static class Heroes
         {
             var filters = Ui.Row(Ui.Button((_filter == null ? "✓ " : "") + Ui.T("Все герои", "All heroes"), () => { _filter = null; Fill(root, false); }, primary: _filter == null, height: 30));
             foreach (var h in heroes.Take(6))
-                filters.Children.Add(Ui.Button((_filter == h.Id ? "✓ " : "") + h.Label, () => { _filter = h.Id; Fill(root, false); }, primary: _filter == h.Id, height: 30));
+                filters.Children.Add(Ui.Button((_filter == h.Id ? "✓ " : "") + h.Label + (h.Level > 0 ? Ui.T($" · ур. {h.Level}", $" · lvl {h.Level}") : ""), // Advisor 12.12: four "Corpo, fem." looked the same
+                    () => { _filter = h.Id; Fill(root, false); }, primary: _filter == h.Id, height: 30));
             root.Children.Add(filters);
             root.Children.Add(new Border { Height = 8 });
         }
@@ -181,7 +182,7 @@ public static class Heroes
         root.Children.Add(Ui.Text(broken == 0
             ? Ui.T("✓ Повреждённых сохранений в игре нет. Проверка идёт сама перед каждым запуском.", "✓ No damaged saves in the game. Checked automatically before every start.")
             : Ui.T($"⚠ Повреждённых: {broken}. Не загружай их: верни из бэкапа («Бэкапы» → «Вернуть одно»).", $"⚠ Damaged: {broken}. Don't load them: put them back from a backup (\"Backups\" → \"Put back one\")."),
-            12.5, broken == 0 ? Ui.Cyan : Ui.Pink, bottom: 6));
+            12.5, broken == 0 ? Ui.Cyan : Ui.Warn, bottom: 6));
         foreach (var s in shown.Take(24)) root.Children.Add(Card(s, stored.Contains(s)));
         if (shown.Count > 24) root.Children.Add(Ui.Text(Ui.T($"Показаны последние 24 из {shown.Count}.", $"Showing 24 of {shown.Count}."), 12));
     }
@@ -190,7 +191,7 @@ public static class Heroes
     {
         var grid = new DockPanel();
         var img = new Image { Width = 160, Height = 90, Stretch = Stretch.UniformToFill };
-        var shot = new Border { Child = img, Width = 160, Height = 90, CornerRadius = new CornerRadius(8), ClipToBounds = true, Margin = new Thickness(0, 0, 14, 0), Background = new SolidColorBrush(Color.FromRgb(0x24, 0x18, 0x2C)) };
+        var shot = new Border { Child = img, Width = 160, Height = 90, CornerRadius = new CornerRadius(8), ClipToBounds = true, Margin = new Thickness(0, 0, 14, 0), Background = Views.ThemeColors.Res("HeroShotBg") };
         DockPanel.SetDock(shot, Dock.Left);
         grid.Children.Add(shot);
         // pictures load in the background: the list appears at once
@@ -207,7 +208,7 @@ public static class Heroes
             s.Extra, aside ? Ui.T("отложено", "set aside") : "",
         }.Where(x => x.Length > 0));
         info.Children.Add(Ui.Text(line2, 12, top: 2));
-        if (s.Broken != null) info.Children.Add(Ui.Text(Ui.T("Повреждено: ", "Damaged: ") + s.Broken, 12, Ui.Pink, top: 2));
+        if (s.Broken != null) info.Children.Add(Ui.Text(Ui.T("Повреждено: ", "Damaged: ") + s.Broken, 12, Ui.Warn, top: 2));
         grid.Children.Add(info);
         return Ui.Card(grid);
     }

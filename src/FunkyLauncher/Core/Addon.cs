@@ -419,6 +419,11 @@ public static class Addons
     /// <summary>"hidden": true in the about file — the mod is not listed in the window (it still stays in the modlist).</summary>
     public const string HiddenMark = "\u0000hidden";
 
+    /// <summary>Mod folders with "hidden": true in the about file (Funky 12.12: never shown to the player anywhere, the
+    /// update journal included).</summary>
+    public static HashSet<string> HiddenFolders(string modlistId) =>
+        About(modlistId).Where(p => p.Value == HiddenMark).Select(p => p.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
     public static IReadOnlyDictionary<string, string> About(string modlistId) => About(modlistId, out _, out _);
 
     public static IReadOnlyDictionary<string, string> About(string modlistId, out Dictionary<string, long> nexusIds) =>
@@ -509,6 +514,34 @@ public static class Addons
             foreach (var p in mods.EnumerateObject())
                 if (p.Value.ValueKind == JsonValueKind.Object)
                     res[p.Name] = (Get(p.Value, "ru"), Get(p.Value, "en"), p.Value.TryGetProperty("nameSaysItEn", out var ns) && ns.ValueKind == JsonValueKind.True);
+        }
+        catch { }
+        return res;
+    }
+
+    /// <summary>11.12 (Cyberpunk chat): "title" in the about file — the mod's name as the player sees it, one string for RU and EN.
+    /// Used where the folder name carries Nexus noise that the general cut (ModChoices.CleanName) cannot remove; folders are not renamed.</summary>
+    public static Dictionary<string, string> Titles(string modlistId)
+    {
+        var res = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            string? json = null;
+            var cached = CacheFile(modlistId, "about");
+            if (File.Exists(cached)) try { json = File.ReadAllText(cached); } catch { }
+            if (json == null || !IsAbout(json, modlistId))
+            {
+                var r = System.Windows.Application.GetResourceStream(new Uri($"pack://application:,,,/addons/{modlistId}-about.json"));
+                if (r == null) return res;
+                using var sr = new StreamReader(r.Stream);
+                json = sr.ReadToEnd();
+            }
+            using var d = JsonDocument.Parse(json);
+            if (!d.RootElement.TryGetProperty("mods", out var mods)) return res;
+            foreach (var p in mods.EnumerateObject())
+                if (p.Value.ValueKind == JsonValueKind.Object && p.Value.TryGetProperty("title", out var t)
+                    && t.ValueKind == JsonValueKind.String && t.GetString()?.Trim() is { Length: > 0 } title)
+                    res[p.Name] = title;
         }
         catch { }
         return res;

@@ -13,7 +13,7 @@ namespace FunkyLauncher.Views;
 /// </summary>
 public sealed class AddonWindow : Window
 {
-    private const string NexusSettingsUrl = "https://www.nexusmods.com/users/myaccount?tab=content+blocking";
+    internal const string NexusSettingsUrl = "https://www.nexusmods.com/users/myaccount?tab=content+blocking";
 
     private readonly Settings _s;
     private readonly Modlist _m;
@@ -105,7 +105,7 @@ public sealed class AddonWindow : Window
             var status = st.Installed && st.Enabled ? Loc.T("addon.mod.ok") : st.Installed ? Loc.T("addon.mod.off") : Loc.T("addon.mod.new");
             list.Children.Add(new TextBlock
             {
-                Text = $"{(st.Mod.Level == 2 ? "②" : "①")}  {st.Mod.DisplayName} - {status}",
+                Text = $"{(st.Mod.Level == 2 ? "②" : "①")}  {Services.ModChoices.CleanName(st.Mod.DisplayName.ToString())}: {status}",
                 FontSize = 12.5, Margin = new Thickness(0, 0, 0, 4), TextWrapping = TextWrapping.Wrap,
                 Foreground = st.Installed && st.Enabled ? (Brush)FindResource("Cyan") : (Brush)FindResource("Muted"),
             });

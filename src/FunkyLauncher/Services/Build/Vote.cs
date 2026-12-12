@@ -60,13 +60,16 @@ public static class Vote
     {
         root.Children.Clear();
         // style v5 (Design launcher_vote, Funky "да, берём" 01.12)
-        root.Children.Add(new TextBlock { Text = Ui.T("Что делаем дальше?", "What do we make next?"), FontFamily = (System.Windows.Media.FontFamily)Application.Current.FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 22, Margin = new Thickness(0, 0, 0, 8) });
+        // iOS style (Design 11.12): the group head in small capitals, the body text 13 light
+        var top = Ui.Title(Ui.T("Что делаем дальше?", "What do we make next?"));
+        top.Margin = new Thickness(0, 0, 0, 8);
+        root.Children.Add(top);
         root.Children.Add(Ui.Text(Ui.T("Funky учтёт голоса, решает сам. Ни донат, ни что-то ещё не даёт лишних голосов.",
-            "Funky takes the votes into account and decides himself. No donation or anything else gives extra votes."), 14, Ui.TextBrush, bottom: 14));
+            "Funky takes the votes into account and decides himself. No donation or anything else gives extra votes."), 13, Ui.Text2, bottom: 14));
         if (!On)
         {
             root.Children.Add(Ui.Title(Ui.T("Скоро", "Soon")));
-            root.Children.Add(Ui.Text(Ui.T("Голосование включится в одном из ближайших обновлений - здесь появятся вопрос и готовые варианты ответа.", "Voting is switched on in one of the next updates - a question with ready answers appears here.")));
+            root.Children.Add(Ui.Text(Ui.T("Голосование включится в одном из ближайших обновлений: здесь появятся вопрос и готовые варианты ответа.", "Voting is switched on in one of the next updates: a question with ready answers appears here.")));
             return;
         }
         // Funky 01.12 (31): no "Vote" button — the answers are big cards, a press on one sends the vote at once
@@ -74,8 +77,8 @@ public static class Vote
         var box = new StackPanel();
         root.Children.Add(box);
         root.Children.Add(status);
-        root.Children.Add(Ui.Text(Ui.T("Нажатие на вариант отправит на наш сервер случайный номер лаунчера и язык - чтобы считать один голос с лаунчера. Имя и почта не нужны.",
-            "A press on an answer sends our server a random launcher number and the language - to count one vote per launcher. No name or email."), 12, top: 8));
+        root.Children.Add(Ui.Text(Ui.T("Нажатие на вариант отправит на наш сервер случайный номер лаунчера и язык, чтобы считать один голос с лаунчера. Имя и почта не нужны.",
+            "A press on an answer sends our server a random launcher number and the language, to count one vote per launcher. No name or email."), 12, top: 8));
         _ = LoadAsync(box, status, null);
     }
 
@@ -91,7 +94,7 @@ public static class Vote
             if (question.Length == 0) { box.Children.Add(Ui.Text(Ui.T("Сейчас голосования нет: следующее появится здесь.", "No vote right now: the next one appears here."), top: 8)); return; }
             var d = BuildData.Current;
             var mine = o["my"]?.ToString() is { Length: > 0 } m ? m : d.VoteMine;
-            box.Children.Add(Ui.Title(question));
+            box.Children.Add(Ui.Heading(question)); // the question is the content: a heading, not a small group head
             var opts = (o["options"] as JsonArray)?.OfType<JsonObject>().ToList() ?? new();
             var sum = opts.Sum(x => x["votes"]?.GetValue<int>() ?? 0);
             var total = o["total"]?.GetValue<int>() is int t && t >= sum ? t : sum;
@@ -110,8 +113,14 @@ public static class Vote
                 var picked = id == mine;
                 var grid = new Grid();
                 var head = new DockPanel();
-                if (voted) { var pt = new TextBlock { Text = pct + "%", FontSize = 15, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center }; DockPanel.SetDock(pt, Dock.Right); head.Children.Add(pt); }
-                head.Children.Add(new TextBlock { Text = (picked ? "✓  " : "") + x["title"], FontSize = 16, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center });
+                // Design 11.12: a circle on the right, as a choice, so it is seen that a row can be pressed: empty, filled when picked
+                var dot = new System.Windows.Shapes.Ellipse { Width = 20, Height = 20, StrokeThickness = picked ? 0 : 1.5, Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
+                    Stroke = (System.Windows.Media.Brush)Application.Current.FindResource("Secondary"),
+                    Fill = picked ? (System.Windows.Media.Brush)Application.Current.FindResource("BrandGradient") : System.Windows.Media.Brushes.Transparent };
+                DockPanel.SetDock(dot, Dock.Right);
+                head.Children.Add(dot);
+                if (voted) { var pt = new TextBlock { Text = pct + "%", FontSize = 14, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center }; DockPanel.SetDock(pt, Dock.Right); head.Children.Add(pt); }
+                head.Children.Add(new TextBlock { Text = (picked ? "✓  " : "") + x["title"], FontSize = 15, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center });
                 var inner = new StackPanel();
                 inner.Children.Add(head);
                 if (voted) // a bar under the name after the vote
@@ -120,7 +129,7 @@ public static class Vote
                     track.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(Math.Max(pct, 0.001), GridUnitType.Star) });
                     track.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(Math.Max(100 - pct, 0.001), GridUnitType.Star) });
                     track.Children.Add(new Border { CornerRadius = new CornerRadius(3), Background = (System.Windows.Media.Brush)Application.Current.FindResource(picked ? "BrandGradient" : "Text2"), Opacity = picked ? 1 : 0.35 });
-                    var rest = new Border { CornerRadius = new CornerRadius(3), Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(0x14, 0xFF, 0xFF, 0xFF)) };
+                    var rest = new Border { CornerRadius = new CornerRadius(3), Background = Views.ThemeColors.Res("VoteTrackRest") };
                     Grid.SetColumn(rest, 1);
                     track.Children.Add(rest);
                     inner.Children.Add(track);
@@ -128,12 +137,12 @@ public static class Vote
                 var card = new Border
                 {
                     CornerRadius = new CornerRadius(18), Padding = new Thickness(20, 16, 20, 16), Margin = new Thickness(0, 0, 0, 10), Cursor = System.Windows.Input.Cursors.Hand, Child = inner,
-                    Background = picked ? new System.Windows.Media.LinearGradientBrush(System.Windows.Media.Color.FromArgb(0x29, 0xFF, 0x3F, 0xD2), System.Windows.Media.Color.FromArgb(0x12, 0x7A, 0xE8, 0xFF), 0)
-                                        : new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(0x0D, 0xFF, 0xFF, 0xFF)),
-                    BorderBrush = picked ? new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(0x80, 0xFF, 0x3F, 0xD2)) : (System.Windows.Media.Brush)Application.Current.FindResource("Line"),
+                    Background = picked ? new System.Windows.Media.LinearGradientBrush(Views.ThemeColors.ResColor("VotePicked0"), Views.ThemeColors.ResColor("VotePicked1"), 0)
+                                        : Views.ThemeColors.Res("VoteCardBg"),
+                    BorderBrush = picked ? Views.ThemeColors.Res("SelectedBorder") : (System.Windows.Media.Brush)Application.Current.FindResource("Line"),
                     BorderThickness = new Thickness(1),
                 };
-                card.MouseEnter += (_, _) => { if (!picked) card.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(0x55, 0xFF, 0xFF, 0xFF)); };
+                card.MouseEnter += (_, _) => { if (!picked) card.BorderBrush = Views.ThemeColors.Res("VoteCardHoverBorder"); };
                 card.MouseLeave += (_, _) => { if (!picked) card.BorderBrush = (System.Windows.Media.Brush)Application.Current.FindResource("Line"); };
                 card.MouseLeftButtonUp += async (_, _) =>
                 {
@@ -150,7 +159,7 @@ public static class Vote
                 };
                 box.Children.Add(card);
             }
-            if (voted) box.Children.Add(Ui.Text(Ui.T("Всего голосов: ", "Total votes: ") + total, 13, top: 2));
+            if (voted) box.Children.Add(Ui.Text(Ui.T("Всего голосов: ", "Total votes: ") + total, top: 2));
         }
         catch (Exception ex) { status.Text = ex.Message; }
     }

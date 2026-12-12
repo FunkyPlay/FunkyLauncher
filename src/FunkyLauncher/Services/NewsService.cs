@@ -76,7 +76,7 @@ public static partial class NewsService
             var bi = new System.Windows.Media.Imaging.BitmapImage();
             bi.BeginInit();
             bi.StreamSource = new MemoryStream(bytes);
-            bi.DecodePixelWidth = 640;
+            bi.DecodePixelWidth = 1280; // 13.12: the 4K scale draws a news card ~1700 px wide, 640 was blurry (Telegram gives up to 1280)
             bi.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
             bi.EndInit();
             bi.Freeze();

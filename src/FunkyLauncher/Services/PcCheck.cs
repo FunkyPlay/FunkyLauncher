@@ -206,7 +206,7 @@ public static class PcCheck
         // RAM (a "16 GB" PC reports a bit less)
         var ram = Math.Round(h.RamGb);
         var rs = h.RamGb == 0 ? CheckState.Warning : ram < r.RamGb[0] ? CheckState.Error : ram < r.RamGb[1] ? CheckState.Warning : CheckState.Ok;
-        rows.Add(new PcRow(rs, Loc.F("pc.ram", ram), rs == CheckState.Ok ? Loc.T("pc.ok") : Loc.F("pc.ram.need", r.RamGb[1]), true,
+        rows.Add(new PcRow(rs, Loc.F("pc.ram", ram), rs == CheckState.Ok ? Loc.T("pc.ok") : Loc.F("pc.ram.need", r.RamGb[0]), true,
             rs == CheckState.Ok ? null : Loc.T("pc.advice.close")));
 
         // disk

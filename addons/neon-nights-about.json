@@ -2,7 +2,7 @@
  "schema": 1,
  "modlistId": "neon-nights",
  "kind": "about",
- "generated": "2026-11-25",
+ "generated": "2026-12-12",
  "mods": {
   "(AMM) SOLO": {
    "ru": "27 поз для женской Ви в фоторежиме и AMM",
@@ -2340,8 +2340,8 @@
    "author": "ARandomSomeone22"
   },
   "Project Capricorn RU 37250 1.3.2 2026": {
-   "ru": "Русский перевод и озвучка Project Capricorn",
-   "en": "Russian translation and voice for Project Capricorn",
+   "ru": "Русский перевод Project Capricorn: субтитры и меню, голос Капри английский",
+   "en": "Russian translation for Project Capricorn: subtitles and menus, Capri keeps her English voice",
    "author": "LIGINBILI"
   },
   "Porsche 911 GT3 RS (Main File)": {
@@ -2427,6 +2427,678 @@
    "ru": "Новые ветки перков за работу наёмником",
    "en": "New perk trees earned by doing merc work",
    "author": "0nlyQ"
+  },
+  "Night City Allies - AIO 27625 1.6.12 2026": {
+   "author": "Dray"
+  },
+  "gambling-system-blackjack 19575 1.1.5 2026": {
+   "author": "Boe6"
+  },
+  "Gambling System - Roulette 15450 1.1.4 2026": {
+   "author": "Boe6"
+  },
+  "Go on a Date": {
+   "author": "Dedra"
+  },
+  "Go on a Date (Panam)": {
+   "author": "Dedra"
+  },
+  "Ragdoll Physics Overhaul 3.0 BETA + HOTFIX": {
+   "author": "SketchCritic"
+  },
+  "Enable Finisher Ragdolls v0.1": {
+   "author": "Kvalyr"
+  },
+  "Lizzie's Braindances 11077 3.22.1 2026": {
+   "author": "The Mox and ArmanIII"
+  },
+  "Missing Persons - Fixer's Hidden Gems": {
+   "author": "Darkcopse"
+  },
+  "DynamicNPCItems": {
+   "author": "MisterChedda"
+  },
+  "Enhanced Air Traffic 20208 1.2.0 2026": {
+   "author": "tidusmd"
+  },
+  "CET NPC Body Tweaks with Codeware Extensions 10458 2.2.6 2026": {
+   "author": "anygoodname"
+  },
+  "Named NPCs AIO 2K": {
+   "author": "XilaMonstrr"
+  },
+  "Cyberpunk 2077 HD Reworked Project Balanced": {
+   "author": "Halk Hogan PL"
+  },
+  "Egghanced Blood Fx v2 - BALANCED": {
+   "author": "EGG"
+  },
+  "Rainmap_DistantShadows": {
+   "author": "sosuinepsixuyu"
+  },
+  "Improved Distant Shadows 20623 0.4 2026": {
+   "author": "sosuinepsixuyu"
+  },
+  "BV - Pressurelicious Pose Pack - 2.2": {
+   "author": "busyvampire"
+  },
+  "I Touch Myself - Pose Pack - AMM": {
+   "author": "ne0wing"
+  },
+  "Sub Pose Pack (F)": {
+   "author": "Subleader"
+  },
+  "NakedNPCsTubeDancers.zip": {
+   "author": "marnhorn"
+  },
+  "NakedNPCsHolograms.zip": {
+   "author": "marnhorn"
+  },
+  "Hyst_NPCs_Enhancement 9887 1.0.4 2026": {
+   "author": "Hyst - Dr Hysto"
+  },
+  "Judy Enhanced Body with 4K Texture": {
+   "author": "Hyst - Dr Hysto"
+  },
+  "Romanced Enhanced Showers Feature": {
+   "author": "Deceptious"
+  },
+  "ND_beach_outfit_and_fishnet_dress_FemV": {
+   "author": "NolaDreamer"
+  },
+  "X_Panties_Angel": {
+   "author": "Tonydiz"
+  },
+  "Loverdose Lingerie": {
+   "author": "Tonydiz"
+  },
+  "ND_Stockings_Collection_4K_FemV": {
+   "author": "NolaDreamer"
+  },
+  "ND_Pirate's_bride_lingerie_FemV": {
+   "author": "NolaDreamer"
+  },
+  "ND_After_Dark_Lingerie_FemV": {
+   "author": "NolaDreamer"
+  },
+  "SpeedometerFixesRUS": {
+   "author": "k33to"
+  },
+  "Conflict Begone_RU": {
+   "author": "8LOMU8"
+  },
+  "RUSSION ONLINE RADIO 34678 3 2026": {
+   "author": "FIGI6"
+  },
+  "BikesOTDF_ArchV4_RUS": {
+   "author": "k33to"
+  },
+  "Zenitex Core Dependency_RU": {
+   "author": "8LOMU8"
+  },
+  "Native Settings UI Side Menu RU": {
+   "author": "ValikBLR"
+  },
+  "Skill Trainers RU": {
+   "author": "ValikBLR"
+  },
+  "SFXToggle_RU": {
+   "author": "8LOMU8"
+  },
+  "Fresh Start_A_RU": {
+   "author": "8LOMU8"
+  },
+  "Computer Anywhere_RU": {
+   "author": "8LOMU8"
+  },
+  "Overclocked Lynx Paws RU": {
+   "author": "8LOMU8"
+  },
+  "Merc Protocol - Perk Gameplay Expansion_RU 27140 2.13 2026": {
+   "author": "8LOMU8"
+  },
+  "Gambling System Blackjack RU": {
+   "author": "ValikBLR"
+  },
+  "Gambling System - Roulette_RU": {
+   "author": "8LOMU8"
+  },
+  "Night City Allies - AIO RU 28549 1.6.12 2026": {
+   "author": "GetTenSO"
+  },
+  "Fresh Start RU": {
+   "author": "ValikBLR"
+  },
+  "High Stakes Quest (RU)": {
+   "author": "Reazonlox"
+  },
+  "APEX - Sonora Canyon and Safehouse RU": {
+   "author": "Parasitko"
+  },
+  "Californication RU": {
+   "author": "ValikBLR"
+  },
+  "One More Light RU 2.2.1(2.5) 18460 1.6 2026": {
+   "author": "Masuryan"
+  },
+  "Buttslinger Quickmelee_2.0.0_RU": {
+   "author": "8LOMU8"
+  },
+  "Silencers and Throwing Knives 1.6.2 RU": {
+   "author": "ValikBLR"
+  },
+  "Night City Interactions RU": {
+   "author": "Frozik"
+  },
+  "Deceptious Quest Core ru": {
+   "author": "Masuryan"
+  },
+  "Russian translation for Immersive Fixers": {
+   "author": "e256"
+  },
+  "Russian translation for Missing Persons 5126 2.3 2026": {
+   "author": "e256"
+  },
+  "Romance Hangouts Enhanced_RU": {
+   "author": "8LOMU8"
+  },
+  "DigitalVixen Core RU": {
+   "author": "Frozik"
+  },
+  "BrowserExtensionFramework_RU": {
+   "author": "8LOMU8"
+  },
+  "Better Loot Markers RU 28173 1.4.0 2026": {
+   "author": "EloquentShadow"
+  },
+  "Autoloot RU 14522 3.14.0 2026": {
+   "author": "ValikBLR"
+  },
+  "Load Begone RU 37043 3.4.0 2026": {
+   "author": "DmitSYa"
+  },
+  "Say Something Damn It RU 22270 1.18.1 2026": {
+   "author": "8LOMU8"
+  },
+  "Immersive V Dialogue Expanded RU 24467 1.2.2 2026": {
+   "author": "S1nonim"
+  },
+  "Auto Drive Enhanced RU 23229 0.0.0.22 2026": {
+   "author": "8LOMU8"
+  },
+  "Neon Nights - RU Names": {
+   "author": "FunkyPlay"
+  },
+  "Lizzie's Braindances Language Pack 19713 3.22.1.1 2026": {
+   "author": "Many authors"
+  },
+  "Stab - NPC Actions Fixes 16720": {
+   "author": "sosuinepsixuyu"
+  },
+  "Stab - Quickhack Fixes 18290": {
+   "author": "The guy posting it"
+  },
+  "Stab - General Shadows Fixes 20405": {
+   "author": "sosuinepxisuyu"
+  },
+  "Stab - Map Exit Lighting and HDR Fixes 23420": {
+   "author": "sosuinepsixuyu"
+  },
+  "Stab - Enemies Melee Attacks Fixes 32747": {
+   "author": "sosuine"
+  },
+  "Stab - Gone Away 19412": {
+   "author": "Deceptious"
+  },
+  "Stab - Quest Trigger Fixes AIO 17980": {
+   "author": "Atticus"
+  },
+  "Stab - Lost Content 31523": {
+   "author": "MisterChedda"
+  },
+  "Stab - Immersion Patch - Holdin On 25792": {
+   "author": "anygoodname"
+  },
+  "Stab - Immersion Patch - Waiting for Dodger 28037": {
+   "author": "anygoodname"
+  },
+  "Stab - Immersion Patch - Path of Glory Afterlife 23875": {
+   "author": "anygoodname"
+  },
+  "Stab - Immersion Patch - Minor Activities 27162": {
+   "author": "anygoodname"
+  },
+  "Stab - Immersion Patch - Story Quest Fixes 29152": {
+   "author": "anygoodname"
+  },
+  "Stab - Immersion Patch - Quest Vehicle Motion 24772": {
+   "author": "anygoodname"
+  },
+  "Stab - Immersion Patch - NCART Train Motion 24914": {
+   "author": "anygoodname"
+  },
+  "Stab - Immersion Patch - Path of Glory Shuttle 23897": {
+   "author": "angoodname"
+  },
+  "Stab - Immersion Patch - No crowd panic from devices 7353": {
+   "author": "anygoodname"
+  },
+  "Stab - Immersion Patch - The Hunt missing audio 7413": {
+   "author": "anygoodname"
+  },
+  "Stab - Status Bar Bug Fixes 4316": {
+   "author": "RMK"
+  },
+  "Stab - Stats Bar UI Fix 24925": {
+   "author": "Dark Fortune Teller"
+  },
+  "Stab - Eddies Notification Fix 16420": {
+   "author": "Atticus"
+  },
+  "Stab - Cyberarms Stutter Fix 28109": {
+   "author": "sosuinepsixuyu"
+  },
+  "Stab - Crowd Seat Overlap Fix 34735": {
+   "author": "dnbnhlp"
+  },
+  "Stab - Impact Kill Looting Fix 28099": {
+   "author": "Deceptious"
+  },
+  "Stab - Database Fixes 10636": {
+   "author": "MerseyRockoff"
+  },
+  "Stab - Flashback Fixer 16236": {
+   "author": "jack"
+  },
+  "Stab - Leaky Interiors Fixed 29002": {
+   "author": "Satt1R70"
+  },
+  "Stab - Bolt Shot FX Reset Fix 19036": {
+   "author": "The guy posting it"
+  },
+  "Stab - Buzzsaw VFX Fix 23060": {
+   "author": "Seijax and Tremox"
+  },
+  "Stab - Recon Grenade Bounce Fix 14163": {
+   "author": "Metool"
+  },
+  "Stab - Shotgun Shell Eject Fix 35058": {
+   "author": "dnbnhlp"
+  },
+  "Stab - Throwing Weapon Kerenzikov Fix 26327": {
+   "author": "dnbnhlp"
+  },
+  "Stab - Obliterate Dismemberment Fix 33938": {
+   "author": "dnbnhlp"
+  },
+  "Stab - Eye In The Sky Highlight Fix 30246": {
+   "author": "dnbnhlp"
+  },
+  "Stab - Smart Gun Lock Speed Fixes 21798": {
+   "author": "The guy posting it"
+  },
+  "Stab - Epistrophy Delamain Despawn Fix 29851": {
+   "author": "Atticus"
+  },
+  "Stab - Second Heart Resurrect Fix 32242": {
+   "author": "dnbnhlp"
+  },
+  "Stab - NCPD Fixes 22838": {
+   "author": "Demon9ne"
+  },
+  "Stab - Stamina Consumption Fix 23230": {
+   "author": "Lain"
+  },
+  "Stab - False Encumbrance Fix 31915": {
+   "author": "0nlyQ"
+  },
+  "Stab - Chippin In Ebunike Combat Fixes 30209": {
+   "author": "Atticus"
+  },
+  "Stab - Semimaru Quest Restart Bug Fix 23031": {
+   "author": "Atticus"
+  },
+  "Stab - Vehicle Exit Fix 22786": {
+   "author": "MisterChedda"
+  },
+  "Stab - 3D World Map Fixed 26500": {
+   "author": "malgalad"
+  },
+  "Stab - Air Traffic Dupe Fix 31304": {
+   "author": "Deceptious"
+  },
+  "Stab - Modded Save Loading Screen Fix 35867": {
+   "author": "dnbnhlp"
+  },
+  "Stab - In Cold Blood NPC Execution Fix 14880": {
+   "author": "Demon9ne"
+  },
+  "Stab - Map Waypoint Bug Fixes 32175": {
+   "author": "Spuddeh"
+  },
+  "Stab - Sound SFX Fixes 20963": {
+   "author": "ArmanIII"
+  },
+  "Stab - Accidental Fast Travel Bug Fix 36600": {
+   "author": "yakuzadeso"
+  },
+  "Stab - Dual Wielding Fix 1.0.1 36738": {
+   "author": "dnbnhlp"
+  },
+  "NolaXVeegeeXAquelyras_lethal_outfit_FemV upd 1.3 (10.12)": {
+   "author": "Nola x Veegee x Aquelyras"
+  },
+  "THE GLEN PROJECT 20191 1.46 2026 upd 1.47 Blue (10.12)": {
+   "author": "Ak3nax"
+  },
+  "Apartments Enhanced Corpo Plaza Addon 19521 2.04 2026 upd 2.05 (10.12)": {
+   "author": "Ak3nax"
+  },
+  "Ragdoll Physics Overhaul 3.0 BETA + HOTFIX upd 3.1 BETA (10.12)": {
+   "author": "SketchCritic"
+  },
+  "Muse upd 2.1.1 (10.12)": {
+   "author": "CyberStitch2077"
+  },
+  "Extended Character Creation upd 2.2.2 (10.12)": {
+   "author": "Hvizeu"
+  },
+  "Crowd Walks Restored 34789 1.0.1 (11.12)": {
+   "author": "dnbnhlp"
+  },
+  "Crowd Variety Restored RU 37247 1.0.5 (11.12)": {
+   "author": "DmitSYa"
+  },
+  "Crowd Variety Restored 34908 1.0.6 (11.12)": {
+   "author": "dnbnhlp"
+  },
+  "Crowd Props Restored 35285 1.0.2 (11.12)": {
+   "author": "dnbnhlp"
+  },
+  "E3 Smart Windows 7026 1.2 (11.12)": {
+   "author": "keanuWheeze"
+  },
+  "Stock Market and News System 6319 1.4 (11.12)": {
+   "author": "keanuWheeze and scornthegreat"
+  },
+  "Heres Johnny 13779 1.1.2 (11.12)": {
+   "author": "Deceptious"
+  },
+  "Apartment Cats Northside 6379 3.0.0 (11.12)": {
+   "author": "Deceptious"
+  },
+  "Apartment Cats Corpo Plaza 6329 3.0.0 (11.12)": {
+   "author": "Deceptious"
+  },
+  "Apartment Cats The Glen 6276 3.0.1 (11.12)": {
+   "author": "Deceptious"
+  },
+  "Dance Off 10615 1.1.0 (11.12)": {
+   "author": "Deceptious"
+  },
+  "Wilsons Range 7367 2.0.0 (11.12)": {
+   "author": "Deceptious"
+  },
+  "Kabuki Gun Range Enhanced 13466 1.3.1 (11.12)": {
+   "author": "Deceptious"
+  },
+  "Inventory Adjustments Hub 19632 1.5.1 (11.12)": {
+   "author": "svarmod"
+  },
+  "Find-EX 8340 1.2.0 (11.12)": {
+   "author": "psiberx"
+  },
+  "Looting QoL RU 25510 1.0 (11.12)": {
+   "author": "Zraitek"
+  },
+  "Looting QoL 14730 2.3 (11.12)": {
+   "author": "Demon9ne"
+  },
+  "Quickhack Loadouts 11682 1.5.1 (11.12)": {
+   "author": "RMK"
+  },
+  "Clean Computer Wallpaper 13657 1.0 (11.12)": {
+   "author": "Defyant"
+  },
+  "Stand Still Please 4714 2.1.0 (11.12)": {
+   "author": "DJ_Kovrik"
+  },
+  "Body Shield 10533 1.2 (11.12)": {
+   "author": "Seijax"
+  },
+  "Enemy Melee Moves Unlocked 34153 1.0.0 (11.12)": {
+   "author": "dnbnhlp"
+  },
+  "Actual Chrome Compression RU 20380 1.0.0 (11.12)": {
+   "author": "Lavallet"
+  },
+  "Actual Chrome Compression 14044 1.0.0 (11.12)": {
+   "author": "dragonshardz"
+  },
+  "Rasetsu Screens Fix 16896 1.0.0 (11.12)": {
+   "author": "yakuzadeso"
+  },
+  "Radio Port Vehicle Fix 11757 1.1.1 (11.12)": {
+   "author": "mar"
+  },
+  "Personal Link Animations Patch 28624 1.1.5 (11.12)": {
+   "author": "anygoodname"
+  },
+  "Fluff Vendor Fixes 27795 1.1.2 (11.12)": {
+   "author": "Deceptious"
+  },
+  "Night City Alive 10395 (10.12)": {
+   "author": "Katane"
+  },
+  "Crowd Gangers 38686 (10.12)": {
+   "author": "Eris404"
+  },
+  "Reinforcements System 21532 (10.12)": {
+   "author": "Phoenicia"
+  },
+  "Time Dilation Overhaul 4931 (10.12)": {
+   "author": "The Cyberpunk THING Team and Friends"
+  },
+  "Extra Iconics 15889 (10.12)": {
+   "author": "Seijax"
+  },
+  "Trigger Mode Control RU 21857 3.0.3 (11.12)": {
+   "author": "8LOMU8"
+  },
+  "Trigger Mode Control 13077 3.0.4 (11.12)": {
+   "author": "Seijax"
+  },
+  "Faster Vehicle Knockback 5431 (10.12)": {
+   "author": "JohnsonsStuff"
+  },
+  "Hide Read Shards 2820 (10.12)": {
+   "author": "DJ_Kovrik"
+  },
+  "Weeee H10 Exit 22334 (10.12)": {
+   "author": "Deceptious"
+  },
+  "Apartment Cats Japantown 6493 (10.12)": {
+   "author": "Deceptious"
+  },
+  "Apartment Cats Dogtown 10325 (10.12)": {
+   "author": "Deceptious"
+  },
+  "Limited HUD 2592 (10.12)": {
+   "author": "DJ_Kovrik"
+  },
+  "Stash Filters 5298 (10.12)": {
+   "author": "DJ_Kovrik"
+  },
+  "Adaptive Sliders 5075 (10.12)": {
+   "author": "DeepBlueFrog"
+  },
+  "Clear Skill Checks 2805 (10.12)": {
+   "author": "RMK"
+  },
+  "PhotoMode-EX 18839 (10.12)": {
+   "author": "psiberx"
+  },
+  "Lada 2105 30067 (10.12)": {
+   "author": "Cornmilf"
+  },
+  "Priora Low 33747 (10.12)": {
+   "author": "Verylittleghost"
+  },
+  "Lada Priora SE 33641 (10.12)": {
+   "author": "Cornmilf"
+  },
+  "Vehicle Manufacturer Fix 28744 1.0 (11.12)": {
+   "author": "cornmilf"
+  },
+  "Lada 2110 37163 (10.12)": {
+   "author": "xBERTY"
+  },
+  "Toyota Supra 12652 (10.12)": {
+   "author": "Cornmilf"
+  },
+  "Aventador SVJ 11176 (10.12)": {
+   "author": "Cornmilf"
+  },
+  "Porsche 918 9125 (10.12)": {
+   "author": "Cornmilf"
+  },
+  "Challenger Demon 12556 (10.12)": {
+   "author": "Cornmilf"
+  },
+  "BMW M8 10397 (10.12)": {
+   "author": "Cornmilf"
+  },
+  "Fuyutsuki Edgerunner 40335 (10.12)": {
+   "author": "radekstepan22"
+  },
+  "Bikes Edge 14719 (10.12)": {
+   "author": "methodd"
+  },
+  "Authentic Shift 6823 (10.12)": {
+   "author": "imbamakaber"
+  },
+  "Vehicle Manufacturers Resource 7855 (10.12)": {
+   "author": "ctxrlsec"
+  },
+  "Armor Pads 12044 (10.12)": {
+   "author": "ScorpionTank"
+  },
+  "Ballistic Mask 12422 (10.12)": {
+   "author": "ScorpionTank"
+  },
+  "Ballistic Vest 14348 (10.12)": {
+   "author": "ScorpionTank - Livreur De Tofu"
+  },
+  "Bomber Jackets 19132 (10.12)": {
+   "author": "raem"
+  },
+  "Valentino Holsters 18100 (10.12)": {
+   "author": "raem"
+  },
+  "The Community Palette Project 10437 1.1 (11.12)": {
+   "author": "NoraLee"
+  },
+  "Render Plane Fix 14783 (10.12)": {
+   "author": "Marco4413"
+  },
+  "Improved Env LODs 4923 (10.12)": {
+   "author": "sosuinepsixuyu"
+  },
+  "Not So Good Draw Distance 11240 (10.12)": {
+   "author": "sosuinepsixuyu"
+  },
+  "Better Building Windows 7160 (10.12)": {
+   "author": "sosuinepsixuyu"
+  },
+  "Fire and Explosions 15205 (10.12)": {
+   "author": "Keen"
+  },
+  "Smoke Texture 15226 (10.12)": {
+   "author": "Keen"
+  },
+  "Cosmopolitan Night City 5909 (10.12)": {
+   "author": "Nttnnexus"
+  },
+  "Cosmopolitan Framework 35340 1.1 (11.12)": {
+   "author": "Nttnnexus"
+  },
+  "ETO 2K 13372 (12.12)": {
+   "author": "nopoPak"
+  },
+  "Hair Overhaul 38654 (10.12)": {
+   "author": "dimkatet"
+  },
+  "Hair Overhaul Beards 38654 (10.12)": {
+   "author": "dimkatet"
+  },
+  "Hair Overhaul Hairstyles 38654 (10.12)": {
+   "author": "dimkatet"
+  },
+  "Nova Optics RU 32391 1.4.2 (11.12)": {
+   "author": "GetTenSO"
+  },
+  "Nova Optics 29190 1.4.2 (11.12)": {
+   "author": "theCyanideX"
+  },
+  "Better UI Character Lighting 22734 3.1 (11.12)": {
+   "author": "Samuel4El"
+  },
+  "ReLUX Plus 22129 2.1.0 (11.12)": {
+   "author": "CyanideX - MisterChedda"
+  },
+  "ReLUX 20808 2.2.1 (11.12)": {
+   "author": "CyanideX - robber804"
+  },
+  "ReImagined 25845 0.6.1 (11.12)": {
+   "author": "robber804"
+  },
+  "Nova LUT 4 11622 4.0.0 (11.12)": {
+   "author": "CyanideX"
+  },
+  "The Grid RU 35496 1.0.1 (11.12)": {
+   "author": "DmitSYa"
+  },
+  "The Grid 34592 1.0.1 (11.12)": {
+   "author": "theCyanideX"
+  },
+  "Weather Switcher 18027 (11.12)": {
+   "author": "CyanideX"
+  },
+  "Nova City 2 RU 21229 2.5.1 (11.12)": {
+   "author": "8LOMU8"
+  },
+  "Nova City 2 12490 2.5.1 (11.12)": {
+   "author": "CyanideX"
+  },
+  "The Nullifier 23091 1.5.0 (11.12)": {
+   "author": "robber804"
+  },
+  "Disable Quest Weather 21214 1.2 (11.12)": {
+   "author": "MisterChedda"
+  },
+  "Ultra Plus 10490 10.2.0.6 (11.12)": {
+   "author": "SammiLucia"
+  },
+  "Cyberpunk Render Tweaks 33943 1.0.3 (11.12)": {
+   "author": "dimkatet"
+  },
+  "Loud Noises Fix 34270 1.0.3 (11.12)": {
+   "author": "HereComesAlbaik"
+  },
+  "Stab - Material and Texture Override (Crashes Resolved) 25246": {
+   "author": "Sosuinepsixuyu"
+  },
+  "RedFunctions 32312 0.16.0 2026 upd 0.21.0 (10.12)": {
+   "author": "DigitalVixen"
+  },
+  "DigitalVixenCore 28390 4.9.13 2026 upd 5.0.6 (10.12)": {
+   "author": "DigitalVixen"
+  },
+  "Redscript Config Framework 30726 3.2.3 2026 upd 3.3.0 (10.12)": {
+   "author": "DigitalVixen"
+  },
+  "Cyberware-EX 9429 1.7.0 2026 upd 1.7.2 (10.12)": {
+   "author": "psiberx"
   }
  }
 }

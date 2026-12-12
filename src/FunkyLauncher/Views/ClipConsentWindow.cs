@@ -51,7 +51,7 @@ public sealed class ClipConsentWindow : Window
         ShowInTaskbar = false;
         Background = R("Bg");
         FontFamily = (FontFamily)Application.Current.FindResource("UiFont");
-        Foreground = Brushes.White;
+        Foreground = ThemeColors.Res("CodeWindowText");
 
         var root = new StackPanel { Margin = new Thickness(28, 24, 28, 22) };
         root.Children.Add(new TextBlock { Text = T("Прислать видео", "Send a video"), FontSize = 22, FontWeight = FontWeights.Bold });
@@ -92,7 +92,7 @@ public sealed class ClipConsentWindow : Window
         root.Children.Add(new TextBlock { Text = T("Ник для подписи", "Nickname for credit"), FontSize = 13, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 16, 0, 6) });
         var nickRow = new StackPanel { Orientation = Orientation.Horizontal };
         _nick = new TextBox { Width = 260, Height = 34, FontSize = 14, MaxLength = 24, VerticalContentAlignment = VerticalAlignment.Center, Padding = new Thickness(8, 0, 8, 0) };
-        _noNick = new CheckBox { Content = T("Без ника", "No nickname"), Margin = new Thickness(16, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, Foreground = Brushes.White };
+        _noNick = new CheckBox { Content = T("Без ника", "No nickname"), Margin = new Thickness(16, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, Foreground = ThemeColors.Res("CodeWindowText") };
         _noNick.Checked += (_, _) => { _nick.IsEnabled = false; Update(); };
         _noNick.Unchecked += (_, _) => { _nick.IsEnabled = true; Update(); };
         _nick.TextChanged += (_, _) => Update();
@@ -103,7 +103,7 @@ public sealed class ClipConsentWindow : Window
         _agree = new CheckBox
         {
             Content = new TextBlock { Text = T("Я прочитал(а) условия и согласен(на) с ними", "I have read the terms and agree to them"), TextWrapping = TextWrapping.Wrap, FontSize = 14 },
-            Margin = new Thickness(0, 18, 0, 0), Foreground = Brushes.White, IsChecked = false,
+            Margin = new Thickness(0, 18, 0, 0), Foreground = ThemeColors.Res("CodeWindowText"), IsChecked = false,
         };
         _agree.Checked += (_, _) => Update();
         _agree.Unchecked += (_, _) => Update();

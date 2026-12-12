@@ -57,14 +57,8 @@ public static class PatcherTool
             throw new InvalidOperationException("FunkyPatcher: no release with the helper");
         }
         if (expected.Length != 64) throw new InvalidOperationException("FunkyPatcher: bad .sha256");
-        var part = exe + ".part";
-        using (var resp = await http.GetAsync(baseUrl + "FunkyPatcher.exe", HttpCompletionOption.ResponseHeadersRead, token))
-        {
-            resp.EnsureSuccessStatusCode();
-            await using var src = await resp.Content.ReadAsStreamAsync(token);
-            await using var dst = File.Create(part);
-            await src.CopyToAsync(dst, token);
-        }
+        var part = exe + ".dl";
+        await Downloader.GetFileAsync(baseUrl + "FunkyPatcher.exe", part, 0, null, token, "FunkyPatcher", canContinue: false); // 11.12: continues after a break
         string got;
         await using (var f = File.OpenRead(part)) got = Convert.ToHexString(await SHA256.HashDataAsync(f, token));
         if (!got.Equals(expected, StringComparison.OrdinalIgnoreCase))

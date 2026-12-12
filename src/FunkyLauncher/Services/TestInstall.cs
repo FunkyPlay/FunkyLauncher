@@ -4,7 +4,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services;
 
 /// <summary>
-/// Developer test without the window: "--test-install &lt;modlistId&gt; &lt;folder&gt; [ru|en] [hd] [adult]" installs a
+/// Developer test without the window (also --extract, --gta, --report and others below): "--test-install &lt;modlistId&gt; &lt;folder&gt; [ru|en] [hd] [adult]" installs a
 /// Nexus-list modlist (Starfield) exactly like the INSTALL button and writes everything into &lt;folder&gt;.log.
 /// Use with FUNKYLAUNCHER_DATA=&lt;throwaway folder&gt; so the player's settings stay untouched, and FUNKYLAUNCHER_RECORD
 /// to collect the archive hashes of a list still being prepared. Exit code 0 = installed.
@@ -114,6 +114,20 @@ public static class TestInstall
                 return tr.Error == null ? 0 : 1;
             }
             catch (Exception ex) { File.WriteAllText(tlog, ex.ToString()); return 1; }
+        }
+        // "--test-install --report <modlistId> <folder>": the "Error report" zip of one modlist, into <folder> instead of the Desktop
+        if (args.Length >= 4 && args[1] == "--report")
+        {
+            try
+            {
+                Catalog.LoadBuiltIn();
+                var rs = Settings.Load();
+                var rml = Catalog.Find(args[2]) ?? throw new InvalidOperationException("no modlist " + args[2]);
+                Directory.CreateDirectory(args[3]);
+                await ReportService.CreateAsync(rs, rml, CancellationToken.None, args[3]);
+                return 0;
+            }
+            catch (Exception ex) { File.WriteAllText(Path.Combine(args[3], "report.error.txt"), ex.ToString()); return 1; }
         }
         if (args.Length >= 4 && args[1] == "--profile")
         {

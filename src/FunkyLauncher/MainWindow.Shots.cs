@@ -15,9 +15,24 @@ namespace FunkyLauncher;
 public partial class MainWindow
 {
     private bool _shotsMode;
+    /// <summary>The catalog refresh started at launch (as for every player); the shots mode waits for it before the links report.</summary>
+    private Task? _catalogRefresh;
+
+    /// <summary>11.12: links-&lt;lang&gt;.txt — every address the launcher opens in this language, with the catalog as loaded.</summary>
+    private async Task WriteLinkReportAsync(string dir, string lang)
+    {
+        try
+        {
+            var wait = "обновление каталога не запускалось";
+            if (_catalogRefresh is { } t)
+                wait = await Task.WhenAny(t, Task.Delay(60000)) == t ? "отчёт после обновления каталога" : "обновление каталога не закончилось за 60 с";
+            File.WriteAllText(Path.Combine(dir, $"links-{lang}.txt"), LinkReport.Build(Settings, wait), new System.Text.UTF8Encoding(true));
+        }
+        catch (Exception e) { File.AppendAllText(Path.Combine(dir, "errors.txt"), $"{lang}-links: {e}\n"); }
+    }
     // FUNKYLAUNCHER_SHOTS_PX=2560x1440: exact picture size for video. The layout stays 1280 wide (as on a usual screen),
     // the picture is drawn larger; the base pages get the given height, the "full" pages stay taller.
-    private double _shotScale, _shotBaseHeight = 800;
+    private double _shotScale, _shotBaseHeight = 800, _shotW = 1280;
     public bool ShotsMode => _shotsMode;
 
     /// <summary>The new version is in place and started: close this one for good (not to the tray).</summary>
@@ -48,6 +63,12 @@ public partial class MainWindow
             _shotScale = pw / 1280.0;
             _shotBaseHeight = Math.Max(700, ph / _shotScale);
         }
+        // 13.12 (Funky's 4K monitor at 100%): FUNKYLAUNCHER_SHOTS_LAYOUT=3840x2160 lays the window out at that size itself, 1:1
+        var lay = (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_LAYOUT") ?? "").Split('x');
+        if (lay.Length == 2 && int.TryParse(lay[0], out var lw) && int.TryParse(lay[1], out var lh) && lw >= 1000 && lh >= 700)
+        {
+            _shotScale = 1; _shotW = lw; _shotBaseHeight = lh; Width = lw; Height = lh;
+        }
         ContentRendered += async (_, _) => await TakeShotsAsync(dir);
     }
 
@@ -63,8 +84,9 @@ public partial class MainWindow
         if (_shotScale > 0 && Content is FrameworkElement root0)
         {
             root0.UpdateLayout();
-            dw = Width - root0.ActualWidth; dh = Height - root0.ActualHeight;
-            Width = 1280 + dw;
+            var ls0 = root0.LayoutTransform?.Value.M11 ?? 1; // 13.12: the big-window scale draws the content larger
+            dw = Width - root0.ActualWidth * ls0; dh = Height - root0.ActualHeight * ls0;
+            Width = _shotW + dw;
         }
         if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_GUIDE") == "1")
         {
@@ -83,9 +105,13 @@ public partial class MainWindow
             {
                 Core.Loc.Set(lang);
                 (lang == "en" ? LangEn : LangRu).IsChecked = true; // the RU/EN switch in the side column
+                await WriteLinkReportAsync(dir, lang); // 11.12: the real addresses of this language (nothing is clicked)
                 var pages = new (string Name, Action Show, double Height)[]
                 {
                     ("01-home", () => NavHome.IsChecked = true, 800),
+                    // 13.12: the lower part of the home page on a big layout (news, What's new), as the player scrolls to it
+                    ("01b-home-middle", () => { NavHome.IsChecked = true; if (_home.Content is System.Windows.Controls.ScrollViewer sv) { sv.UpdateLayout(); sv.ScrollToVerticalOffset(sv.ViewportHeight * 0.85); } }, 800),
+                    ("01c-home-bottom", () => { NavHome.IsChecked = true; if (_home.Content is System.Windows.Controls.ScrollViewer sv) { sv.UpdateLayout(); sv.ScrollToEnd(); } }, 800),
                     ("02-home-full", () => NavHome.IsChecked = true, 3400),
                     ("03-library", () => { NavHome.IsChecked = true; NavLibrary.IsChecked = true; }, 800),
                     ("03b-library-more", () => { NavHome.IsChecked = true; NavLibrary.IsChecked = true; _library.ShowDetails(); }, 800),
@@ -94,7 +120,7 @@ public partial class MainWindow
                     ("05-setup-full", () => { if (Selected.Installer != "gta") ShowSetup(); }, 1240),
                     ("06-soft", () => NavSoft.IsChecked = true, 800),
                     ("07-tools", () => { NavTools.IsChecked = true; _tools.Refresh(); }, 800),
-                    ("08-settings", () => NavSettings.IsChecked = true, 800),
+                    ("08-settings", () => { NavSettings.IsChecked = true; _settingsView.ScrollTop(); }, 800),
                     ("08b-settings-looks", () => { NavSettings.IsChecked = true; _settingsView.ShowLooks(); }, 1000), // 27.11: themes, free
                     ("09-tools-backup", () => { NavTools.IsChecked = true; _tools.ShowBackup(); }, 1000),
                     ("10-tools-shoot", () => { NavTools.IsChecked = true; _tools.ShowShoot(); }, 1000),
@@ -112,6 +138,22 @@ public partial class MainWindow
                 pages.Add(("03b-library-mods", () => { NavLibrary.IsChecked = true; _library.ShowTab("build"); }, 1000)); // 28.11: the modlist page's tabs
                 // Design 01.12: an installed modlist — the coloured buttons, "Update to X" and the open "Other versions"
                 pages.Add(("03e-library-installed", () => { if (Core.Catalog.Items.FirstOrDefault(x => x.Id == "fallout4") is { } fo) Select(fo); _library.ShowTab("overview"); _library.OpenOtherVersions(); }, 900));
+                // 10.12: the "by … · version … · …" line of every modlist (GTA V had an empty "version")
+                // 13.12: each Neon variant's own page (a tile opens its variant: the shot shows that one, the choice is put back after)
+                var choices = new Dictionary<string, string>(Settings.VariantChoice);
+                void Show(Core.Modlist lm) { if (Services.Variants.Has(lm)) Settings.VariantChoice[lm.TileId] = lm.Id; Select(lm); }
+                foreach (var lm in Core.Catalog.Items.ToList())
+                    pages.Add(("03h-lib-" + lm.Id, () => { NavLibrary.IsChecked = true; Show(lm); _library.ShowTab("overview"); }, 800));
+                // 10.12: the "More" block (full modlist text from the catalog) of every modlist that has one
+                foreach (var lm in Core.Catalog.Items.Where(x => (x.Details?.ToString() ?? "").Length > 0).ToList())
+                    pages.Add(("03m-more-" + lm.Id, () => { NavLibrary.IsChecked = true; Show(lm); _library.ShowTab("overview"); _library.ShowDetails(); }, 2600));
+                pages.Add(("03n-variant-back", () => { Settings.VariantChoice.Clear(); foreach (var kv in choices) Settings.VariantChoice[kv.Key] = kv.Value; Settings.Save(); NavHome.IsChecked = true; _home.Refresh(); }, 900));
+                // 11.12 (iOS style, Advisor): the read-only Mods tab of a modlist that is not installed yet. A modlist that is
+                // really not installed in the test data first; if every one is installed, the first one is drawn as not installed
+                // (shots only: the page is told so, nothing on disk or in the settings changes)
+                var notInst = Core.Catalog.Items.Where(x => x.IsReleased && x.Installer != "gta" && Views.LibraryView.HasPreviewMods(x)).OrderBy(x => Settings.IsInstalled(x) ? 1 : 0).FirstOrDefault();
+                if (notInst != null)
+                    pages.Add(("03f-library-mods-notinstalled", () => { NavLibrary.IsChecked = true; _library.ShotNotInstalledId = notInst.Id; Select(notInst); _library.ShowTab("mods"); }, 1000));
                 pages.Add(("03d-library-page", () => { NavLibrary.IsChecked = true; _library.ShowTab("overview"); }, 800)); // style v5: the modlist page (Overview); also back to Overview for the pages after
                 foreach (var (name, show, height) in pages)
                 {
@@ -123,6 +165,7 @@ public partial class MainWindow
                         Save(Path.Combine(dir, $"{lang}-{name}.png"));
                     }
                     catch (Exception e) { File.AppendAllText(Path.Combine(dir, "errors.txt"), $"{lang}-{name}: {e}\n"); }
+                    _library.ShotNotInstalledId = null; // only the one picture draws a modlist as not installed
                 }
                 Height = _shotBaseHeight + dh;
                 // the whole home page in one picture (taller than the screen, so its content is drawn by itself)
@@ -176,7 +219,7 @@ public partial class MainWindow
                     var uw = new Views.UpdateWindow(this, sample);
                     var body = (FrameworkElement)uw.Content;
                     uw.Content = null;
-                    var holder = new System.Windows.Controls.Border { Background = uw.Background, Child = body, Width = uw.Width - 16 };
+                    var holder = new System.Windows.Controls.Border { Background = (System.Windows.Media.Brush)FindResource("Bg"), Child = body, Width = uw.Width };
                     holder.Measure(new Size(holder.Width, double.PositiveInfinity));
                     holder.Arrange(new Rect(holder.DesiredSize));
                     holder.UpdateLayout();
@@ -218,7 +261,7 @@ public partial class MainWindow
                         SaveElement(holder, Path.Combine(dir, $"{lang}-19-tool-help.png"));
                         // 0.1.22: "Mods of the modlist" (Neon Nights, the real base list)
                         var (mb, mbg, mw, mh) = Views.ModsWindow.ForShots(Settings, nn);
-                        var mholder = new System.Windows.Controls.Border { Background = mbg, Child = mb, Width = mw - 16, Height = mh - 40 };
+                        var mholder = new System.Windows.Controls.Border { Background = mbg, Child = mb, Width = mw, Height = mh };
                         mholder.Measure(new Size(mholder.Width, mholder.Height));
                         mholder.Arrange(new Rect(mholder.DesiredSize));
                         mholder.UpdateLayout();
@@ -228,7 +271,7 @@ public partial class MainWindow
                             if (Core.Catalog.Find(other) is { } om && Services.ModChoices.Items(Settings, om).Count > 0)
                             {
                                 var (ob, obg, ow, oh) = Views.ModsWindow.ForShots(Settings, om);
-                                var oholder = new System.Windows.Controls.Border { Background = obg, Child = ob, Width = ow - 16, Height = oh - 40 };
+                                var oholder = new System.Windows.Controls.Border { Background = obg, Child = ob, Width = ow, Height = oh };
                                 oholder.Measure(new Size(oholder.Width, oholder.Height));
                                 oholder.Arrange(new Rect(oholder.DesiredSize));
                                 oholder.UpdateLayout();
@@ -328,6 +371,17 @@ public partial class MainWindow
                         await Task.Delay(300);
                         SaveElement(rb, Path.Combine(dir, $"{lang}-24-rollback-ask.png"));
                     }
+                    // 10.12 (Copywriter, guides): "The game was updated" before PLAY (the game version differs from the modlist's)
+                    if (Core.Catalog.Find("neon-nights") is { } gu)
+                    {
+                        var up = Views.Dialog.ForShots(Core.Loc.F("play.version.text", gu.Game, "2.51", gu.Name, gu.GameVersion), Core.Loc.T("play.version.title"),
+                            MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
+                        up.Measure(new Size(up.Width, double.PositiveInfinity));
+                        up.Arrange(new Rect(up.DesiredSize));
+                        up.UpdateLayout();
+                        await Task.Delay(300);
+                        SaveElement(up, Path.Combine(dir, $"{lang}-24b-game-updated.png"));
+                    }
                     // 26.11 (Design, shorts): the safety checks players meet — low disk space, foreign mods, a path with
                     // Russian letters, the error report. Sample folders only, nothing on this PC is read or changed.
                     {
@@ -340,8 +394,11 @@ public partial class MainWindow
                                 MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.Yes)),
                             ("33-plain-path", Views.Dialog.ForShots(Core.Loc.F("plainpath.text", ru ? @"C:\Игры\Моя сборка" : @"C:\Games\My Modlist", @"C:\Games\FunkyPlay-NeonNights"), Core.Loc.T("check.folder.chars"),
                                 MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.Yes, Core.Loc.T("plainpath.yes"), Core.Loc.T("plainpath.no"))),
-                            ("34-error-report", Views.Dialog.ForShots(Core.Loc.F(Core.AppConfig.NexusEdition ? "start.report.done.nexus" : "start.report.done", "FunkyLauncher-report-2026-11-26_15-40.zip"), Core.Loc.T("start.support.report"),
-                                MessageBoxButton.OK, MessageBoxImage.Information)),
+                            ("34-error-report", Views.Dialog.ForShots(Core.Loc.F(Core.AppConfig.NexusEdition ? "start.report.done.nexus" : "start.report.done", "FunkyLauncher-report-2026-11-26_15-40.zip"), Core.Loc.T("report.ready"),
+                                MessageBoxButton.OK, MessageBoxImage.Information, mark: "✓")), // Advisor 11.12: the report is made: "Report ready" and a tick
+                            // 11.12 (Main): the Funky Help (RustDesk) texts, the question and what shows after it
+                            ("38-help-confirm", Views.Dialog.ForShots(Core.Loc.T("help.confirm"), Core.Loc.T("help.title"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.No)),
+                            ("38b-help-started", Views.Dialog.ForShots(Core.Loc.T("help.started"), Core.Loc.T("help.title"), MessageBoxButton.OK, MessageBoxImage.Information)),
                         };
                         foreach (var (nm, dlg) in shotsDlg)
                         {
@@ -409,6 +466,20 @@ public partial class MainWindow
                         holder.UpdateLayout();
                         await Task.Delay(300);
                         SaveElement(holder, Path.Combine(dir, $"{lang}-21-support-chat.png"));
+                        // 13.12 (Funky, Advisor): the data block opened
+                        (cw as Views.SupportChatWindow)?.OpenDataForShots();
+                        holder.Measure(new Size(w, h)); holder.Arrange(new Rect(0, 0, w, h)); holder.UpdateLayout();
+                        await Task.Delay(300);
+                        SaveElement(holder, Path.Combine(dir, $"{lang}-21c-support-chat-data.png"));
+                        // 11.12 (Main): every send error under the chat, one shot
+                        (cw as Views.SupportChatWindow)?.ShowStatusForShots(string.Join("\n\n", new[] { Core.Loc.F("chat.err.send", 502), Core.Loc.F("chat.err.net", "timeout"),
+                            Services.SupportChat.Busy(300), Core.Loc.T("chat.err.hour"), Core.Loc.T("chat.err.files"), Core.Loc.T("chat.err.slow") }));
+                        holder.Height = double.NaN;
+                        holder.Measure(new Size(w, double.PositiveInfinity));
+                        holder.Arrange(new Rect(holder.DesiredSize));
+                        holder.UpdateLayout();
+                        await Task.Delay(300);
+                        SaveElement(holder, Path.Combine(dir, $"{lang}-21b-support-chat-errors.png"));
                         holder.Child = null;
                         cw.Close();
                     }
@@ -486,7 +557,7 @@ public partial class MainWindow
                     var sw = new Views.SubscribeWindow(this);
                     var body = (FrameworkElement)sw.Content;
                     sw.Content = null;
-                    var holder = new System.Windows.Controls.Border { Background = sw.Background, Child = body, Width = sw.Width - 16 };
+                    var holder = new System.Windows.Controls.Border { Background = (Brush)FindResource("Bg"), Child = body, Width = sw.Width }; // iOS style: the sheet is see-through, draw it on the launcher fill
                     holder.Measure(new Size(holder.Width, double.PositiveInfinity));
                     holder.Arrange(new Rect(holder.DesiredSize));
                     holder.UpdateLayout();
@@ -508,6 +579,19 @@ public partial class MainWindow
                             SaveElement(holder, Path.Combine(dir, $"{lang}-{nm}.png"));
                         }
                         catch (Exception e) { File.AppendAllText(Path.Combine(dir, "errors.txt"), $"{lang}-{nm}: {e}\n"); }
+                // 11.12 (Main): the "Something's wrong" window after a crash, in the main run too
+                try
+                {
+                    var p = new Views.LaunchProblemWindow(new LaunchReport(LaunchResult.Crashed, TimeSpan.FromMinutes(3), null), new Core.PreviousInstall { Version = "0.1.7" })
+                    {
+                        WindowStartupLocation = WindowStartupLocation.Manual, Left = -30000, Top = -30000, ShowInTaskbar = false, ShowActivated = false,
+                    };
+                    p.Show();
+                    await Task.Delay(1500);
+                    await SaveWindowBody(p, Path.Combine(dir, $"{lang}-39-problem.png"));
+                    p.Close();
+                }
+                catch (Exception e) { File.AppendAllText(Path.Combine(dir, "errors.txt"), $"{lang}-problem: {e}\n"); }
             }
         }
         finally
@@ -556,6 +640,8 @@ public partial class MainWindow
                 // back to the modlist picked before the Witcher 3 page and to the grid, so the setup and the next language are as before
                 ("g3-setup", () => { if (shotSel != null) Select(shotSel); _library.ShowGrid(); _setup.ResetForModlist(); ShowSetup(); }, 800),
                 ("g3b-setup-full", () => ShowSetup(), 1240),
+                // 10.12 (Copywriter, guides): the setup page after a finished install, "Done!"
+                ("g3c-done", () => { ShowSetup(); _setup.ShotDone(); }, 1240),
             })
                 try
                 {
@@ -615,9 +701,9 @@ public partial class MainWindow
                 try
                 {
                     var (gb, gbg, gw, gh) = Views.GtaWindow.ForShots(Settings, gm, gtaDir);
-                    var gholder = new System.Windows.Controls.Border { Background = gbg, Child = gb, Width = gw - 16,
+                    var gholder = new System.Windows.Controls.Border { Background = gbg, Child = gb, Width = gw,
                         // FUNKYLAUNCHER_SHOTS_GTA_H: a taller frame, to see the whole page (versions, authors) in one picture
-                        Height = double.TryParse(Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_GTA_H"), out var gtaH) ? gtaH : gh - 40 };
+                        Height = double.TryParse(Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_GTA_H"), out var gtaH) ? gtaH : gh };
                     gholder.Measure(new Size(gholder.Width, gholder.Height));
                     gholder.Arrange(new Rect(gholder.DesiredSize));
                     gholder.UpdateLayout();
@@ -679,7 +765,7 @@ public partial class MainWindow
                 {
                     if (Core.Catalog.Find(other) is not { } om || Services.ModChoices.Items(Settings, om).Count == 0) continue;
                     var (ob, obg, ow, oh) = Views.ModsWindow.ForShots(Settings, om);
-                    var oholder = new System.Windows.Controls.Border { Background = obg, Child = ob, Width = ow - 16, Height = oh - 40 };
+                    var oholder = new System.Windows.Controls.Border { Background = obg, Child = ob, Width = ow, Height = oh };
                     oholder.Measure(new Size(oholder.Width, oholder.Height));
                     oholder.Arrange(new Rect(oholder.DesiredSize));
                     oholder.UpdateLayout();
@@ -778,12 +864,13 @@ public partial class MainWindow
         var dpi = VisualTreeHelper.GetDpi(win);
         var sx = scale > 0 ? scale : dpi.DpiScaleX;
         var sy = scale > 0 ? scale : dpi.DpiScaleY;
-        var w = (int)Math.Round(root.ActualWidth * sx);
-        var h = (int)Math.Round(root.ActualHeight * sy);
+        var ls = root.LayoutTransform?.Value.M11 ?? 1; // 13.12: the big-window scale
+        var w = (int)Math.Round(root.ActualWidth * ls * sx);
+        var h = (int)Math.Round(root.ActualHeight * ls * sy);
         var bmp = new RenderTargetBitmap(w, h, 96 * sx, 96 * sy, PixelFormats.Pbgra32);
         var bg = new DrawingVisual();
         using (var dc = bg.RenderOpen())
-            dc.DrawRectangle(win.Background ?? Brushes.Black, null, new Rect(0, 0, root.ActualWidth, root.ActualHeight));
+            dc.DrawRectangle(win.Background ?? Brushes.Black, null, new Rect(0, 0, root.ActualWidth * ls, root.ActualHeight * ls));
         bmp.Render(bg);
         bmp.Render(root);
         var enc = new PngBitmapEncoder();

@@ -2,10 +2,10 @@
  "schema": 1,
  "modlistId": "neon-nights",
  "addonId": "neon-nights-adult",
- "listVersion": "0.1.11",
- "forMainVersion": "0.1.11",
+ "listVersion": "0.1.12",
+ "forMainVersion": "0.1.12",
  "draft": false,
- "generated": "2026-11-19",
+ "generated": "2026-12-12",
  "rules": {
   "hash": "sha256 обязателен для проверки; wabbajackXxHash64 (base64, как в .wabbajack) — только где он был в 0.1.0",
   "matchDownloadBy": "sha256, а не имя файла: при скачивании из браузера Nexus даёт другое имя, чем у нас локально",
@@ -19,7 +19,346 @@
   "blocked": "Моды с blocked=true лаунчер не ставит и не показывает.",
   "anchors": "Якоря посчитаны по профилю Wabbajack сборки 0.1.1 (английская основа): только моды, которые включены в основе и не входят в дополнение."
  },
+ "changes": [
+  "12.11: убраны магазины Tony 1 и 2 (решение Funky)",
+  "12.11: Hotscenes — хэш и раскладка заполнены, оба Hotscenes помечены blocked",
+  "12.11: убраны Hotscenes и Hotscenes Add (решение Funky «не берём»)",
+  "12.11: порядок модов в файле приведён к порядку личного профиля (Hyst_NPCs выше Judy, как в 0.1.0)",
+  "12.11: версия под 0.1.1 — якоря пересчитаны по английской основе 0.1.1; Naughty Animations blocked (первый выпуск без сцен); Hotscenes и Hotscenes Add в дополнение не входят совсем.",
+  "14.11: под 0.1.2 — якоря без изменений (проверено по профилю Wabbajack 0.1.2).",
+  "0.1.3 (2026-11-17): без изменений состава, версия под 0.1.3.",
+  "01.12.2026 (следующая версия Neon): +Peachu Bikini 7131, +PeachuHyst Atelier Store 6943 (нужен бикини), +V's sexy piercings Part 2 ANGEL 15975; −CCXL Nipple Piercings 26634 (автор в чёрном списке, Юридические 27.11). Тест Funky 28.11.",
+  "0.1.12 (2026-12-12): pack rebuilt from the MO2 profiles by chat Cyberpunk"
+ ],
  "mods": [
+  {
+   "id": "ND_After_Dark_Lingerie_FemV",
+   "level": 1,
+   "displayName": {
+    "ru": "Бельё After Dark",
+    "en": "After Dark lingerie"
+   },
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 19459,
+    "fileId": 185644,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/19459?tab=files&file_id=185644"
+   },
+   "archive": {
+    "localFileName": "ND_After_Dark_Lingerie_FemV 19459 1.3 2026-11-29T17-54Z RXDpXNYdF.zip",
+    "size": 286482751,
+    "sha256": "c50d42bfa36eab5d6bf8f083331881ffef13cbdc6caaa974c574eed1da6aa3e8"
+   },
+   "modFolder": "ND_After_Dark_Lingerie_FemV",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false,
+    "expectedTopFolders": [
+     "Item codes.txt",
+     "archive",
+     "r6"
+    ],
+    "fileCount": 4
+   },
+   "modlist": {
+    "insertAbove": "ND_Pirate's_bride_lingerie_FemV",
+    "fallbackInsertBelow": "The Zenitex Military Store_RU"
+   },
+   "dependsOn": [],
+   "touchesOutsideModFolder": false
+  },
+  {
+   "id": "ND_Pirate's_bride_lingerie_FemV",
+   "level": 1,
+   "displayName": {
+    "ru": "Бельё «Невеста пирата»",
+    "en": "Pirate's bride lingerie"
+   },
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 19604,
+    "fileId": 185642,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/19604?tab=files&file_id=185642"
+   },
+   "archive": {
+    "localFileName": "ND_Pirate's_bride_lingerie_FemV 19604 1.2 2026-11-29T17-49Z sHlUHDu1j.zip",
+    "size": 258767832,
+    "sha256": "2ea6ddca83299254aaf016d6180f994299847a2acbe5eea4239a2d7aa386ffe3"
+   },
+   "modFolder": "ND_Pirate's_bride_lingerie_FemV",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false,
+    "expectedTopFolders": [
+     "ND_Pirate's_bride_lingerie Item codes.txt",
+     "archive",
+     "r6"
+    ],
+    "fileCount": 4
+   },
+   "modlist": {
+    "insertAbove": "ND_loose_top_and_plaid_mini_skirt_FemV",
+    "fallbackInsertBelow": "ND_After_Dark_Lingerie_FemV"
+   },
+   "dependsOn": [],
+   "touchesOutsideModFolder": false
+  },
+  {
+   "id": "ND_beach_outfit_and_fishnet_dress_FemV",
+   "level": 1,
+   "displayName": {
+    "ru": "Пляжный наряд и платье-сетка",
+    "en": "Beach outfit and fishnet dress"
+   },
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 6437,
+    "fileId": 119899,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6437?tab=files&file_id=119899"
+   },
+   "archive": {
+    "localFileName": "ND_beach_outfit_and_fishnet_dress_FemV-6437-1-3-1756751278.zip",
+    "size": 9440646,
+    "sha256": "74cff213966bf65a0e38e8f3137f94b1c6de669bcd994445760b5f2d6efbd9e8",
+    "wabbajackXxHash64": null
+   },
+   "modFolder": "ND_beach_outfit_and_fishnet_dress_FemV",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false,
+    "expectedTopFolders": [
+     "ND_beach_outfit_and_fishnet_dress Item_codes.txt",
+     "archive",
+     "r6"
+    ],
+    "fileCount": 7
+   },
+   "modlist": {
+    "insertAbove": "ND_one_shoulder_shirt_FemV",
+    "fallbackInsertBelow": "ND_overknee_socks_FemV"
+   },
+   "dependsOn": [],
+   "touchesOutsideModFolder": false
+  },
+  {
+   "id": "ND_Stockings_Collection_4K_FemV",
+   "level": 1,
+   "displayName": {
+    "ru": "Коллекция чулок",
+    "en": "Stockings collection"
+   },
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 12572,
+    "fileId": 130161,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/12572?tab=files&file_id=130161"
+   },
+   "archive": {
+    "localFileName": "ND_Stockings_Collection_4K_FemV-12572-1-1-1765973642.zip",
+    "size": 512707244,
+    "sha256": "5272d004bac6969bd97ae7991b92a3db0d198e05c88ce773106951811ff1d683",
+    "wabbajackXxHash64": null
+   },
+   "modFolder": "ND_Stockings_Collection_4K_FemV",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false,
+    "expectedTopFolders": [
+     "ND_Stockings_Collection_Item codes.txt",
+     "archive",
+     "r6"
+    ],
+    "fileCount": 4
+   },
+   "modlist": {
+    "insertAbove": "ALL_in_one_clothes_for_fem_V_pack_1",
+    "fallbackInsertBelow": "ND_Meluminary_clothes_part_1_FemV"
+   },
+   "dependsOn": [],
+   "touchesOutsideModFolder": false
+  },
+  {
+   "id": "X_Panties_Angel",
+   "level": 1,
+   "displayName": {
+    "ru": "Бельё XS",
+    "en": "XS panties"
+   },
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 15218,
+    "fileId": 80550,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/15218?tab=files&file_id=80550"
+   },
+   "archive": {
+    "localFileName": "X_Panties_Angel-15218-1-1-1718873824.zip",
+    "size": 940803,
+    "sha256": "9282b42bed279769936b78e2dfed056b98092d58e53f11fa26a7d724e2e4093a",
+    "wabbajackXxHash64": null
+   },
+   "modFolder": "X_Panties_Angel",
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "X_Panties_(Angel)/r6/tweaks/x_panties_angel.yaml",
+      "r6/tweaks/x_panties_angel.yaml"
+     ],
+     [
+      "X_Panties_(Angel)/archive/pc/mod/x_panties_angel.archive",
+      "archive/pc/mod/x_panties_angel.archive"
+     ],
+     [
+      "X_Panties_(Angel)/archive/pc/mod/x_panties_angel.archive.xl",
+      "archive/pc/mod/x_panties_angel.archive.xl"
+     ],
+     [
+      "X_Panties_(Angel)/codes.txt",
+      "codes.txt"
+     ]
+    ]
+   },
+   "modlist": {
+    "insertAbove": "Crazy Alice (ANGEL)",
+    "fallbackInsertBelow": "Leather Punk Outfit_Hyst_Big_Booba_Booty"
+   },
+   "dependsOn": [],
+   "touchesOutsideModFolder": false
+  },
+  {
+   "id": "PeachuHyst AtelierStore 6943 1.09 2026",
+   "level": 1,
+   "displayName": {
+    "ru": "Магазин одежды PeachuHyst",
+    "en": "PeachuHyst clothing store"
+   },
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 6943,
+    "fileId": 47938,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6943?tab=files&file_id=47938"
+   },
+   "archive": {
+    "localFileName": "PeachuHyst_AtelierStore-6943-1-09-1692276284.zip",
+    "size": 16117,
+    "sha256": "13223933300924ec52c58f950ccc1cd36637c9d6aa6d684a8cd8d0e0514fee89",
+    "wabbajackXxHash64": null
+   },
+   "modFolder": "PeachuHyst AtelierStore 6943 1.09 2026",
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/PeachuHystAtelierStore.archive",
+      "archive/pc/mod/PeachuHystAtelierStore.archive"
+     ],
+     [
+      "r6/scripts/PeachuHystVirtualStore-atelier-store.reds",
+      "r6/scripts/PeachuHystVirtualStore-atelier-store.reds"
+     ]
+    ]
+   },
+   "modlist": {
+    "insertAbove": "Peachu Bikini 7131 1.1 2026",
+    "fallbackInsertBelow": "French Lingerie XL"
+   },
+   "dependsOn": [],
+   "touchesOutsideModFolder": false
+  },
+  {
+   "id": "Peachu Bikini 7131 1.1 2026",
+   "level": 1,
+   "displayName": {
+    "ru": "Бикини Peachu",
+    "en": "Peachu bikini"
+   },
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 7131,
+    "fileId": 79863,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/7131?tab=files&file_id=79863"
+   },
+   "archive": {
+    "localFileName": "Peachu Bikini - Archive XL-7131-1-1-1718044913.zip",
+    "size": 12440223,
+    "sha256": "221efaa011b4d361f19f98c4d979d77027b28f8f9d117923fcae7013c9314062",
+    "wabbajackXxHash64": null
+   },
+   "modFolder": "Peachu Bikini 7131 1.1 2026",
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/Hyst_Bikini_Peachu_XL.archive",
+      "archive/pc/mod/Hyst_Bikini_Peachu_XL.archive"
+     ],
+     [
+      "archive/pc/mod/peachu_bikini_XL.xl",
+      "archive/pc/mod/peachu_bikini_XL.xl"
+     ],
+     [
+      "r6/tweaks/peachu_xl/peachu_bikini.yaml",
+      "r6/tweaks/peachu_xl/peachu_bikini.yaml"
+     ]
+    ]
+   },
+   "modlist": {
+    "insertAbove": "Veegee Shoes pack RB - FEM V",
+    "fallbackInsertBelow": "French Lingerie XL"
+   },
+   "dependsOn": [
+    "PeachuHyst AtelierStore 6943 1.09 2026"
+   ],
+   "touchesOutsideModFolder": false
+  },
+  {
+   "id": "Loverdose Lingerie",
+   "level": 1,
+   "displayName": {
+    "ru": "Комплект белья Loverdose",
+    "en": "Loverdose lingerie set"
+   },
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 33205,
+    "fileId": 157917,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/33205?tab=files&file_id=157917"
+   },
+   "archive": {
+    "localFileName": "Loverdose Lingerie 33205 1.0 2026-08-27T11-40Z ujWojT3m5.zip",
+    "size": 125278330,
+    "sha256": "73b2edb36e1bbba1b39f91c49e9f578506067be81a59baf0c1f8c0a38e9829be",
+    "wabbajackXxHash64": null
+   },
+   "modFolder": "Loverdose Lingerie",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false,
+    "expectedTopFolders": [
+     "archive",
+     "r6",
+     "tony_loverdose_lingerie_codes.txt",
+     "tony_loverdose_lingerie_items.jpg"
+    ],
+    "fileCount": 5
+   },
+   "modlist": {
+    "insertAbove": "Goth Girl Outfit and Footwear",
+    "fallbackInsertBelow": "Leather Outfit"
+   },
+   "dependsOn": [],
+   "touchesOutsideModFolder": false
+  },
   {
    "id": "BV - Pressurelicious Pose Pack - 2.2",
    "level": 1,
@@ -323,373 +662,6 @@
    "touchesOutsideModFolder": false
   },
   {
-   "id": "Naughty Animations - Sexy dances",
-   "level": 2,
-   "displayName": {
-    "ru": "Анимации танцев",
-    "en": "Dance animations"
-   },
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 6262,
-    "fileId": 44459,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6262?tab=files&file_id=44459"
-   },
-   "archive": {
-    "localFileName": "Naughty Animations - Sexy dances-6262-SD-1-1684439416.zip",
-    "size": 18996408,
-    "sha256": "b4d846ed3527f5d907a9994a5c8d81edac5081e36ae3b29e52498375239ae5b3",
-    "wabbajackXxHash64": null
-   },
-   "modFolder": "Naughty Animations - Sexy dances",
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "expectedTopFolders": [
-     "archive"
-    ],
-    "fileCount": 1
-   },
-   "modlist": {
-    "insertAbove": "(AMM) SOLO",
-    "fallbackInsertBelow": "Deceptious Quest Core 7831 3.3.3 2026"
-   },
-   "dependsOn": [],
-   "touchesOutsideModFolder": false,
-   "blocked": true,
-   "notes": "Первый выпуск без сцен: не ставить (решение Funky/юриста)."
-  },
-  {
-   "id": "ND_beach_outfit_and_fishnet_dress_FemV",
-   "level": 1,
-   "displayName": {
-    "ru": "Пляжный наряд и платье-сетка",
-    "en": "Beach outfit and fishnet dress"
-   },
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 6437,
-    "fileId": 119899,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6437?tab=files&file_id=119899"
-   },
-   "archive": {
-    "localFileName": "ND_beach_outfit_and_fishnet_dress_FemV-6437-1-3-1756751278.zip",
-    "size": 9440646,
-    "sha256": "74cff213966bf65a0e38e8f3137f94b1c6de669bcd994445760b5f2d6efbd9e8",
-    "wabbajackXxHash64": null
-   },
-   "modFolder": "ND_beach_outfit_and_fishnet_dress_FemV",
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "expectedTopFolders": [
-     "ND_beach_outfit_and_fishnet_dress Item_codes.txt",
-     "archive",
-     "r6"
-    ],
-    "fileCount": 7
-   },
-   "modlist": {
-    "insertAbove": "ND_one_shoulder_shirt_FemV",
-    "fallbackInsertBelow": "ND_overknee_socks_FemV"
-   },
-   "dependsOn": [],
-   "touchesOutsideModFolder": false
-  },
-  {
-   "id": "X_Panties_Angel",
-   "level": 1,
-   "displayName": {
-    "ru": "Бельё XS",
-    "en": "XS panties"
-   },
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 15218,
-    "fileId": 80550,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/15218?tab=files&file_id=80550"
-   },
-   "archive": {
-    "localFileName": "X_Panties_Angel-15218-1-1-1718873824.zip",
-    "size": 940803,
-    "sha256": "9282b42bed279769936b78e2dfed056b98092d58e53f11fa26a7d724e2e4093a",
-    "wabbajackXxHash64": null
-   },
-   "modFolder": "X_Panties_Angel",
-   "install": {
-    "type": "files",
-    "map": [
-     [
-      "X_Panties_(Angel)/r6/tweaks/x_panties_angel.yaml",
-      "r6/tweaks/x_panties_angel.yaml"
-     ],
-     [
-      "X_Panties_(Angel)/archive/pc/mod/x_panties_angel.archive",
-      "archive/pc/mod/x_panties_angel.archive"
-     ],
-     [
-      "X_Panties_(Angel)/archive/pc/mod/x_panties_angel.archive.xl",
-      "archive/pc/mod/x_panties_angel.archive.xl"
-     ],
-     [
-      "X_Panties_(Angel)/codes.txt",
-      "codes.txt"
-     ]
-    ]
-   },
-   "modlist": {
-    "insertAbove": "Crazy Alice (ANGEL)",
-    "fallbackInsertBelow": "Leather Punk Outfit_Hyst_Big_Booba_Booty"
-   },
-   "dependsOn": [],
-   "touchesOutsideModFolder": false
-  },
-  {
-   "id": "Loverdose Lingerie",
-   "level": 1,
-   "displayName": {
-    "ru": "Комплект белья Loverdose",
-    "en": "Loverdose lingerie set"
-   },
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 33205,
-    "fileId": 157917,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/33205?tab=files&file_id=157917"
-   },
-   "archive": {
-    "localFileName": "Loverdose Lingerie 33205 1.0 2026-08-27T11-40Z ujWojT3m5.zip",
-    "size": 125278330,
-    "sha256": "73b2edb36e1bbba1b39f91c49e9f578506067be81a59baf0c1f8c0a38e9829be",
-    "wabbajackXxHash64": null
-   },
-   "modFolder": "Loverdose Lingerie",
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "expectedTopFolders": [
-     "archive",
-     "r6",
-     "tony_loverdose_lingerie_codes.txt",
-     "tony_loverdose_lingerie_items.jpg"
-    ],
-    "fileCount": 5
-   },
-   "modlist": {
-    "insertAbove": "Goth Girl Outfit and Footwear",
-    "fallbackInsertBelow": "Leather Outfit"
-   },
-   "dependsOn": [],
-   "touchesOutsideModFolder": false
-  },
-  {
-   "id": "ND_Stockings_Collection_4K_FemV",
-   "level": 1,
-   "displayName": {
-    "ru": "Коллекция чулок",
-    "en": "Stockings collection"
-   },
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 12572,
-    "fileId": 130161,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/12572?tab=files&file_id=130161"
-   },
-   "archive": {
-    "localFileName": "ND_Stockings_Collection_4K_FemV-12572-1-1-1765973642.zip",
-    "size": 512707244,
-    "sha256": "5272d004bac6969bd97ae7991b92a3db0d198e05c88ce773106951811ff1d683",
-    "wabbajackXxHash64": null
-   },
-   "modFolder": "ND_Stockings_Collection_4K_FemV",
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "expectedTopFolders": [
-     "ND_Stockings_Collection_Item codes.txt",
-     "archive",
-     "r6"
-    ],
-    "fileCount": 4
-   },
-   "modlist": {
-    "insertAbove": "ALL_in_one_clothes_for_fem_V_pack_1",
-    "fallbackInsertBelow": "ND_Meluminary_clothes_part_1_FemV"
-   },
-   "dependsOn": [],
-   "touchesOutsideModFolder": false
-  },
-  {
-   "id": "ND_Pirate's_bride_lingerie_FemV",
-   "level": 1,
-   "displayName": {
-    "ru": "Бельё «Невеста пирата»",
-    "en": "Pirate's bride lingerie"
-   },
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 19604,
-    "fileId": 185642,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/19604?tab=files&file_id=185642"
-   },
-   "archive": {
-    "localFileName": "ND_Pirate's_bride_lingerie_FemV 19604 1.2 2026-11-29T17-49Z sHlUHDu1j.zip",
-    "size": 258767832,
-    "sha256": "2ea6ddca83299254aaf016d6180f994299847a2acbe5eea4239a2d7aa386ffe3"
-   },
-   "modFolder": "ND_Pirate's_bride_lingerie_FemV",
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "expectedTopFolders": [
-     "ND_Pirate's_bride_lingerie Item codes.txt",
-     "archive",
-     "r6"
-    ],
-    "fileCount": 4
-   },
-   "modlist": {
-    "insertAbove": "ND_loose_top_and_plaid_mini_skirt_FemV",
-    "fallbackInsertBelow": "ND_After_Dark_Lingerie_FemV"
-   },
-   "dependsOn": [],
-   "touchesOutsideModFolder": false
-  },
-  {
-   "id": "ND_After_Dark_Lingerie_FemV",
-   "level": 1,
-   "displayName": {
-    "ru": "Бельё After Dark",
-    "en": "After Dark lingerie"
-   },
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 19459,
-    "fileId": 185644,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/19459?tab=files&file_id=185644"
-   },
-   "archive": {
-    "localFileName": "ND_After_Dark_Lingerie_FemV 19459 1.3 2026-11-29T17-54Z RXDpXNYdF.zip",
-    "size": 286482751,
-    "sha256": "c50d42bfa36eab5d6bf8f083331881ffef13cbdc6caaa974c574eed1da6aa3e8"
-   },
-   "modFolder": "ND_After_Dark_Lingerie_FemV",
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "expectedTopFolders": [
-     "Item codes.txt",
-     "archive",
-     "r6"
-    ],
-    "fileCount": 4
-   },
-   "modlist": {
-    "insertAbove": "ND_Pirate's_bride_lingerie_FemV",
-    "fallbackInsertBelow": "The Zenitex Military Store_RU"
-   },
-   "dependsOn": [],
-   "touchesOutsideModFolder": false
-  },
-  {
-   "id": "Peachu Bikini 7131 1.1 2026",
-   "level": 1,
-   "displayName": {
-    "ru": "Бикини Peachu",
-    "en": "Peachu bikini"
-   },
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 7131,
-    "fileId": 79863,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/7131?tab=files&file_id=79863"
-   },
-   "archive": {
-    "localFileName": "Peachu Bikini - Archive XL-7131-1-1-1718044913.zip",
-    "size": 12440223,
-    "sha256": "221efaa011b4d361f19f98c4d979d77027b28f8f9d117923fcae7013c9314062",
-    "wabbajackXxHash64": null
-   },
-   "modFolder": "Peachu Bikini 7131 1.1 2026",
-   "install": {
-    "type": "files",
-    "map": [
-     [
-      "archive/pc/mod/Hyst_Bikini_Peachu_XL.archive",
-      "archive/pc/mod/Hyst_Bikini_Peachu_XL.archive"
-     ],
-     [
-      "archive/pc/mod/peachu_bikini_XL.xl",
-      "archive/pc/mod/peachu_bikini_XL.xl"
-     ],
-     [
-      "r6/tweaks/peachu_xl/peachu_bikini.yaml",
-      "r6/tweaks/peachu_xl/peachu_bikini.yaml"
-     ]
-    ]
-   },
-   "modlist": {
-    "insertAbove": "Veegee Shoes pack RB - FEM V",
-    "fallbackInsertBelow": "French Lingerie XL"
-   },
-   "dependsOn": [
-    "PeachuHyst AtelierStore 6943 1.09 2026"
-   ],
-   "touchesOutsideModFolder": false
-  },
-  {
-   "id": "PeachuHyst AtelierStore 6943 1.09 2026",
-   "level": 1,
-   "displayName": {
-    "ru": "Магазин одежды PeachuHyst",
-    "en": "PeachuHyst clothing store"
-   },
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 6943,
-    "fileId": 47938,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6943?tab=files&file_id=47938"
-   },
-   "archive": {
-    "localFileName": "PeachuHyst_AtelierStore-6943-1-09-1692276284.zip",
-    "size": 16117,
-    "sha256": "13223933300924ec52c58f950ccc1cd36637c9d6aa6d684a8cd8d0e0514fee89",
-    "wabbajackXxHash64": null
-   },
-   "modFolder": "PeachuHyst AtelierStore 6943 1.09 2026",
-   "install": {
-    "type": "files",
-    "map": [
-     [
-      "archive/pc/mod/PeachuHystAtelierStore.archive",
-      "archive/pc/mod/PeachuHystAtelierStore.archive"
-     ],
-     [
-      "r6/scripts/PeachuHystVirtualStore-atelier-store.reds",
-      "r6/scripts/PeachuHystVirtualStore-atelier-store.reds"
-     ]
-    ]
-   },
-   "modlist": {
-    "insertAbove": "Peachu Bikini 7131 1.1 2026",
-    "fallbackInsertBelow": "French Lingerie XL"
-   },
-   "dependsOn": [],
-   "touchesOutsideModFolder": false
-  },
-  {
    "id": "V's sexy piercings Part 2 ANGEL v2 15975 2.0 2026",
    "level": 1,
    "displayName": {
@@ -741,15 +713,5 @@
    "dependsOn": [],
    "touchesOutsideModFolder": false
   }
- ],
- "changes": [
-  "12.11: убраны магазины Tony 1 и 2 (решение Funky)",
-  "12.11: Hotscenes — хэш и раскладка заполнены, оба Hotscenes помечены blocked",
-  "12.11: убраны Hotscenes и Hotscenes Add (решение Funky «не берём»)",
-  "12.11: порядок модов в файле приведён к порядку личного профиля (Hyst_NPCs выше Judy, как в 0.1.0)",
-  "12.11: версия под 0.1.1 — якоря пересчитаны по английской основе 0.1.1; Naughty Animations blocked (первый выпуск без сцен); Hotscenes и Hotscenes Add в дополнение не входят совсем.",
-  "14.11: под 0.1.2 — якоря без изменений (проверено по профилю Wabbajack 0.1.2).",
-  "0.1.3 (2026-11-17): без изменений состава, версия под 0.1.3.",
-  "01.12.2026 (следующая версия Neon): +Peachu Bikini 7131, +PeachuHyst Atelier Store 6943 (нужен бикини), +V's sexy piercings Part 2 ANGEL 15975; −CCXL Nipple Piercings 26634 (автор в чёрном списке, Юридические 27.11). Тест Funky 28.11."
  ]
 }

@@ -83,14 +83,15 @@ public static class Mover
             progress(Ui.T("Проверяю копию…", "Checking the copy…"));
             var (f2, b2) = await Task.Run(() => Count(newDir));
             if (f2 != files || b2 != bytes)
-                throw new InvalidOperationException(Ui.T($"Копия не совпала ({f2} из {Core.Loc.Count((int)files, "файла", "файлов", "файлов", "file", "files")}) - старая папка не тронута, новую удали вручную: ", $"The copy doesn't match ({f2} of {Core.Loc.Count((int)files, "файла", "файлов", "файлов", "file", "files")}) - the old folder is untouched, delete the new one by hand: ") + newDir);
+                throw new InvalidOperationException(Ui.T($"Копия не совпала ({f2} из {Core.Loc.Count((int)files, "файла", "файлов", "файлов", "file", "files")}). Старая папка не тронута, новую удали вручную: ", $"The copy doesn't match ({f2} of {Core.Loc.Count((int)files, "файла", "файлов", "файлов", "file", "files")}). The old folder is untouched, delete the new one by hand: ") + newDir);
         }
 
         FixIni(Path.Combine(newDir, "ModOrganizer.ini"), oldDir, newDir);
         var s = BuildTools.Settings;
         s.InstallDirs[m.Id] = newDir;
-        if (s.DownloadDirs.TryGetValue(m.Id, out var dl) && dl.StartsWith(oldDir + "\\", StringComparison.OrdinalIgnoreCase))
-            s.DownloadDirs[m.Id] = newDir + dl[oldDir.Length..];
+        // every modlist using that archives folder (12.12: the variants of a tile share one)
+        foreach (var (id, dl) in s.DownloadDirs.ToList())
+            if (dl.StartsWith(oldDir + "\\", StringComparison.OrdinalIgnoreCase)) s.DownloadDirs[id] = newDir + dl[oldDir.Length..];
         s.Save();
         BuildTools.Log($"moved {m.Id}: {oldDir} → {newDir}");
 
@@ -131,12 +132,12 @@ public static class Mover
         root.Children.Clear();
         var list = BuildTools.Modlists();
         if (list.Count == 0) { root.Children.Add(Ui.Text(Ui.T("Нет установленных сборок.", "No installed modlists."))); return; }
-        root.Children.Add(Ui.Text(Ui.T("Сохранения и игра остаются на месте - переезжает только папка сборки (Mod Organizer и моды). На тот же диск: мгновенно, на другой - копия с проверкой.",
-            "Saves and the game stay where they are - only the modlist folder moves (Mod Organizer and mods). Same disk: instant, another disk - copy and check."), bottom: 8));
+        root.Children.Add(Ui.Text(Ui.T("Сохранения и игра остаются на месте: переезжает только папка сборки (Mod Organizer и моды). На тот же диск: мгновенно, на другой: копия с проверкой.",
+            "Saves and the game stay where they are: only the modlist folder moves (Mod Organizer and mods). Same disk: instant, another disk: copy and check."), bottom: 8));
         foreach (var m in list)
         {
             var box = new StackPanel();
-            box.Children.Add(new TextBlock { Text = m.Title, FontSize = 14, FontWeight = FontWeights.SemiBold });
+            box.Children.Add(new TextBlock { Text = m.Name, FontSize = 14, FontWeight = FontWeights.SemiBold });
             box.Children.Add(Ui.Text(Ui.T("Сейчас: ", "Now: ") + m.InstallDir, 12.5, top: 2));
             var size = Ui.Text("", 12.5);
             box.Children.Add(size);
@@ -150,7 +151,7 @@ public static class Mover
                 var dlg = new OpenFolderDialog { Title = Ui.T("Куда перенести сборку", "Where to move the modlist") };
                 if (dlg.ShowDialog() != true) return;
                 var target = Path.Combine(dlg.FolderName, Path.GetFileName(m.InstallDir.TrimEnd('\\')));
-                if (!Ui.Ask(Ui.T($"Перенести «{m.Title}»\n\nиз {m.InstallDir}\nв {target}?", $"Move \"{m.Title}\"\n\nfrom {m.InstallDir}\nto {target}?"), "Funky Launcher")) return;
+                if (!Ui.Ask(Ui.T($"Перенести «{m.Name}»\n\nиз {m.InstallDir}\nв {target}?", $"Move \"{m.Name}\"\n\nfrom {m.InstallDir}\nto {target}?"), "Funky Launcher")) return;
                 _busy = true;
                 try
                 {

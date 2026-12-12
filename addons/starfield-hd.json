@@ -2,55 +2,76 @@
  "schema": 1,
  "modlistId": "starfield",
  "addonId": "starfield-hd",
- "listVersion": "0.1.0",
- "forMainVersion": "0.1.3",
- "generated": "2026-11-17",
+ "listVersion": "0.1.2",
+ "forMainVersion": "0.1.4",
+ "generated": "2026-12-12",
  "mods": [
   {
-   "id": "High-Resolution Planet Textures",
-   "modFolder": "High-Resolution Planet Textures",
+   "id": "Ultima Vestigia",
+   "modFolder": "Ultima Vestigia",
+   "order": 460,
    "nexus": {
     "game": "starfield",
-    "modId": 14207,
-    "fileId": 63217,
-    "filePage": "https://www.nexusmods.com/starfield/mods/14207?tab=files&file_id=63217"
+    "modId": 18693,
+    "fileId": 73881,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18693?tab=files&file_id=73881"
    },
-   "version": "1.1.2",
+   "version": "3",
+   "adultOnNexus": false,
    "archive": {
-    "nexusFileName": "High-Res Planets Textures-14207-1-1-2-1776411116.zip",
-    "size": 10589987929,
-    "sha256": "f04a0d58c6614adee61506a84a3700c4f7b329ffcffd86bb8f09967a96109be1",
-    "localFileName": "High-Res Planets Textures-14207-1-1-2-1776411116.zip"
+    "nexusFileName": "fd/4d/24/fd4d24b5-0025-40f4-8e42-9397c6ecbec1",
+    "size": 289505605,
+    "sha256": "08a74ac5d99202e22ef115764ac8c808b1fb6fe70e314bcbdc0b6b6a5b8762c9",
+    "localFileName": "UltimaVestigia Demo V3 18693 3.zip"
    },
    "plugins": [
-    "Checker_HD_Planets.esm"
+    "UltimaVestigia.esm"
    ],
-   "ru": "noText",
+   "ru": "noTranslation",
+   "author": "Schniet",
    "install": {
-    "type": "files",
-    "fomod": null,
-    "map": [
-     [
-      "Checker_HD_Planets - Textures01.ba2",
-      "Checker_HD_Planets - Textures01.ba2"
-     ],
-     [
-      "Checker_HD_Planets - Textures02.ba2",
-      "Checker_HD_Planets - Textures02.ba2"
-     ],
-     [
-      "Checker_HD_Planets - Textures03.ba2",
-      "Checker_HD_Planets - Textures03.ba2"
-     ],
-     [
-      "Checker_HD_Planets.esm",
-      "Checker_HD_Planets.esm"
-     ]
-    ]
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false,
+    "fileCount": 5095
    },
    "displayName": {
-    "ru": "High-Resolution Planet Textures",
-    "en": "High-Resolution Planet Textures"
+    "ru": "Ultima Vestigia (brings the ruins of cities to Earth)",
+    "en": "Ultima Vestigia (brings the ruins of cities to Earth)"
+   }
+  },
+  {
+   "id": "MAST Elevated",
+   "modFolder": "MAST Elevated",
+   "order": 461,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18876,
+    "fileId": 75292,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18876?tab=files&file_id=75292"
+   },
+   "version": "1.0.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "5d/3f/1f/5d3f1ff9-12e4-4180-af78-273c81a89457",
+    "size": 3043653,
+    "sha256": "824801345cdc21836f892cf9d6bca7fc616639bb79283d879b2759150929543a",
+    "localFileName": "MAST Elevated 18876 1.0.0.7z"
+   },
+   "plugins": [
+    "mast elevated.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "DayDreamer",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "MAST Elevated",
+    "en": "MAST Elevated"
    }
   }
  ]

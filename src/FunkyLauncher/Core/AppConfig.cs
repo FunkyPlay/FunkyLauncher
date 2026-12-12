@@ -8,7 +8,7 @@ public static class AppConfig
     public const string TelegramUrl = "https://t.me/" + TelegramChannel;
     public const string YouTubeUrl = "https://www.youtube.com/@" + TelegramChannel;
     /// <summary>The English YouTube channel (Funky 20.11): the fallback when no catalog has "youtubeEn".</summary>
-    public const string YouTubeEnUrl = "https://www.youtube.com/@FunkyPlayTV_EN";
+    public const string YouTubeEnUrl = "https://www.youtube.com/@FunkyNeonNights";
     /// <summary>The English Telegram channel (since 2026-11-20 @FunkyLauncher is English, @FunkyPlayTV Russian).</summary>
     public const string TelegramEnUrl = "https://t.me/FunkyLauncher";
     /// <summary>The Telegram channel for the launcher's language: English players → @FunkyLauncher, Russian → @FunkyPlayTV.</summary>
@@ -43,6 +43,12 @@ public static class AppConfig
     /// <summary>Settings and caches. FUNKYLAUNCHER_DATA (developer tests only) points it at a throwaway folder.</summary>
     public static string DataDir =>
         Environment.GetEnvironmentVariable("FUNKYLAUNCHER_DATA") is { Length: > 0 } test
-            ? test
+            ? Full(test) // Design 11.12: a test folder given as "C:/…" showed mixed slashes in paths ("C:/…\Backups")
             : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FunkyLauncher");
+
+    /// <summary>The same folder written the Windows way (back slashes only).</summary>
+    private static string Full(string path)
+    {
+        try { return Path.GetFullPath(path); } catch { return path.Replace('/', '\\'); }
+    }
 }

@@ -3,7 +3,7 @@
  "modlistId": "fallout4",
  "addonId": "fallout4-ru",
  "listVersion": "0.1.0",
- "forMainVersion": "0.1.5",
+ "forMainVersion": "0.1.6",
  "forGameVersion": "1.11.240",
  "draft": true,
  "generated": "2026-11-17",
@@ -2907,6 +2907,69 @@
     "fomod": false
    },
    "onlyWith": "adult"
+  },
+  {
+   "id": "RU - CSEP Under The STARS",
+   "modFolder": "RU - CSEP Under The STARS",
+   "displayName": {
+    "ru": "CSEP Presents - Under The STARS - RU",
+    "en": "CSEP Presents - Under The STARS - RU"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 110860,
+    "fileId": 419198,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/110860?tab=files&file_id=419198"
+   },
+   "version": "1.0.1",
+   "archive": {
+    "nexusFileName": "c3/01/af/c301af34-1379-45b0-86b1-f722a0d0da2b",
+    "localFileName": "c3/01/af/c301af34-1379-45b0-86b1-f722a0d0da2b",
+    "size": 463921,
+    "sha256": "e649feceeb5a1b1446a69750178aba3681d40e92610f5d493f9a4b6fc333fc7b"
+   },
+   "plugins": [
+    "CSEP_STARS.esp"
+   ],
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "*/CSEP_STARS.esp",
+      "CSEP_STARS.esp"
+     ]
+    ],
+    "fomod": false
+   }
+  },
+  {
+   "id": "RU - Project Valkyrie",
+   "modFolder": "RU - Project Valkyrie",
+   "displayName": {
+    "ru": "Project Valkyrie RUS",
+    "en": "Project Valkyrie RUS"
+   },
+   "nexus": {
+    "game": "fallout4",
+    "modId": 45853,
+    "fileId": 185083,
+    "filePage": "https://www.nexusmods.com/fallout4/mods/45853?tab=files&file_id=185083"
+   },
+   "version": "1.3",
+   "archive": {
+    "nexusFileName": "Project Valkyrie (RUS)-45853-1-3-1592924492.zip",
+    "localFileName": "Project Valkyrie (RUS)-45853-1-3-1592924492.zip",
+    "size": 210811,
+    "sha256": "d9eb4f82a01bb233949e98aad249dd5b26d7146bdd72f5953d4cdb342e911158"
+   },
+   "plugins": [
+    "ProjectValkyrie.esp"
+   ],
+   "install": {
+    "type": "copyAll",
+    "from": "Project Valkyrie (RUS) 1.3",
+    "fomod": false
+   }
   }
  ],
  "note": "Переводы модов. Каждый проверен: число записей и мастера плагина совпадают с оригиналом. Моды с onlyWith=adult ставить только вместе с пакетом adult."

@@ -21,7 +21,7 @@ public static class Graphics
     public static void Start()
     {
         BuildTools.Add("graphics", "◐", () => Ui.T("Пресеты графики", "Graphics presets"),
-            () => Ui.T("Качество, баланс или производительность - одним выбором.", "Quality, balance or performance - pick one."),
+            () => Ui.T("Качество, баланс или производительность, одним выбором.", "Quality, balance or performance: pick one."),
             () => { var r = new StackPanel(); Fill(r); return r; });
     }
 
@@ -62,7 +62,7 @@ public static class Graphics
     /// <summary>The settings file the game really reads (profile-local when Mod Organizer keeps settings per profile).</summary>
     public static string? SettingsFile(ModlistInfo m)
     {
-        var profile = BuildData.Current.ActiveProfile.TryGetValue(m.Id, out var a) && a.Length > 0 ? Profiles.Prefix + a : m.Mo2Profile;
+        var profile = BuildData.Current.ActiveProfile.TryGetValue(m.Id, out var a) && a.Length > 0 ? Profiles.Folder(a) : m.Mo2Profile;
         switch (KindOf(m))
         {
             case Kind.Json:
@@ -164,7 +164,7 @@ public static class Graphics
     public static string Apply(ModlistInfo m, string preset)
     {
         var file = SettingsFile(m) ?? throw new InvalidOperationException(Ui.T("Для этой игры пресетов пока нет.", "No presets for this game yet."));
-        if (!File.Exists(file)) throw new InvalidOperationException(Ui.T("Файла настроек игры ещё нет - запусти игру один раз: ", "The game's settings file isn't there yet - start the game once: ") + file);
+        if (!File.Exists(file)) throw new InvalidOperationException(Ui.T("Файла настроек игры ещё нет. Запусти игру один раз: ", "The game's settings file isn't there yet. Start the game once: ") + file);
         if (Ui.GameRunning(m)) throw new InvalidOperationException(Ui.T("Сначала закрой игру.", "Close the game first."));
         var before = file + ".funky-before";
         if (!File.Exists(before)) File.Copy(file, before); // the player's own settings, kept once
@@ -172,7 +172,7 @@ public static class Graphics
         var n = KindOf(m) == Kind.Json ? ApplyJson(file, level) : ApplyFo4(file, level);
         BuildData.Current.Preset[m.Id] = preset; BuildData.Save();
         BuildTools.Log($"preset {m.Id}: {preset}, {n} settings");
-        return Ui.T($"«{Label(preset)}» включён: изменено настроек {n}. Масштабирование (DLSS/FSR) и разрешение не трогаю - их удобнее выбрать в игре.",
+        return Ui.T($"«{Label(preset)}» включён: изменено настроек {n}. Масштабирование (DLSS/FSR) и разрешение не трогаю: их удобнее выбрать в игре.",
                     $"\"{Label(preset)}\" applied: {n} settings changed. Upscaling (DLSS/FSR) and resolution are left to the game menu.");
     }
 
@@ -212,23 +212,23 @@ public static class Graphics
         root.Children.Clear();
         var m = BuildTools.Selected;
         if (m == null) { root.Children.Add(Ui.Text(Ui.T("Выбери установленную сборку в Библиотеке.", "Pick an installed modlist in Library."))); return; }
-        root.Children.Add(Ui.Title(Ui.T("Графика: ", "Graphics: ") + m.Title));
+        root.Children.Add(Ui.Title(Ui.T("Графика: ", "Graphics: ") + m.Name));
         if (KindOf(m) == Kind.None)
         {
-            root.Children.Add(Ui.Text(Ui.T("Для этой игры пресетов пока нет - настрой графику в самой игре.", "No presets for this game yet - set the graphics in the game itself.")));
+            root.Children.Add(Ui.Text(Ui.T("Для этой игры пресетов пока нет: настрой графику в самой игре.", "No presets for this game yet: set the graphics in the game itself.")));
             return;
         }
         var status = Ui.Text("", 12.5, Ui.Cyan, top: 6);
         var cur = BuildData.Current.Preset.TryGetValue(m.Id, out var c) ? c : "";
-        root.Children.Add(Ui.Text(Ui.T("Меняются настройки самой игры (тени, туман, отражения, дальность…). Твои прежние настройки сохраняются один раз - их можно вернуть.",
+        root.Children.Add(Ui.Text(Ui.T("Меняются настройки самой игры (тени, туман, отражения, дальность…). Твои прежние настройки сохраняются один раз: их можно вернуть.",
             "The game's own settings change (shadows, fog, reflections, distance…). Your previous settings are kept once and can be put back."), bottom: 6));
-        var row = Ui.Row();
-        foreach (var p in Names)
-            row.Children.Add(Ui.Button((cur == p ? "✓ " : "") + Label(p), () =>
+        // iOS style (Design 11.12): the preset as a segment (the picked one glass, not pink), "Put my settings back" a quiet button
+        var row = Ui.Row(Ui.Segment(Names.Select(p => (Label(p), cur == p, (Action)(() =>
             {
                 try { status.Text = Apply(m, p); Fill(root); }
                 catch (Exception ex) { status.Text = Ui.T("Не получилось: ", "Failed: ") + ex.Message; }
-            }, primary: cur == p, height: 34));
+            })))));
+        ((FrameworkElement)row.Children[0]).Margin = new Thickness(0, 0, 10, 0);
         row.Children.Add(Ui.Button(Ui.T("Вернуть мои настройки", "Put my settings back"), () =>
         {
             try { status.Text = Restore(m); Fill(root); } catch (Exception ex) { status.Text = ex.Message; }

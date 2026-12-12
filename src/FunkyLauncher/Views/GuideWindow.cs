@@ -55,12 +55,14 @@ public sealed class GuideWindow : Window
             if (Addons.Adult(m.Id) is { } adult) packs.Add(adult);
             // the page and the author like in "Mods of the modlist": the about file first (a pack's modId may be the archive's mod, Neon 08.12)
             Addons.About(m.Id, out var nexusIds, out _, out var authors);
+            var titles = Addons.Titles(m.Id);
+            var hidden = Addons.HiddenFolders(m.Id); // Funky 12.12: hidden mods (and their translations) nowhere
             foreach (var a in packs)
             {
                 if (!s.Addons.TryGetValue(a.AddonId, out var pref) || !pref.On) continue;
                 foreach (var x in AddonService.Wanted(a, pref.Level2))
-                    if (!x.Blocked && (guides.TryGetValue(x.ModFolder, out var pg) ? pg : x.Guide) is { IsEmpty: false } g && seen.Add(x.ModFolder.Length > 0 ? x.ModFolder : x.Id))
-                        list.Add(WithAbout(new GuideEntry(Services.ModChoices.CleanName(Addons.ShownName(m.Id, x)) is { Length: > 0 } n ? n : x.Id,
+                    if (!x.Blocked && !hidden.Contains(x.ModFolder) && (guides.TryGetValue(x.ModFolder, out var pg) ? pg : x.Guide) is { IsEmpty: false } g && seen.Add(x.ModFolder.Length > 0 ? x.ModFolder : x.Id))
+                        list.Add(WithAbout(new GuideEntry((titles.TryGetValue(x.ModFolder, out var tl) ? tl : Services.ModChoices.CleanName(Addons.ShownName(m.Id, x))) is { Length: > 0 } n ? n : x.Id,
                             authors.TryGetValue(x.ModFolder, out var who) && who.Length > 0 ? who : x.Author ?? AuthorOf(m.Id, x.ModFolder),
                             x.Nexus is { ModId: > 0, Game.Length: > 0 } nx
                                 ? $"https://www.nexusmods.com/{nx.Game}/mods/{(nexusIds.TryGetValue(x.ModFolder, out var fixedId) ? fixedId : nx.ModId)}" : x.Url ?? "", g), x.ModFolder, about));
@@ -120,7 +122,7 @@ public sealed class GuideWindow : Window
         WindowStartupLocation = WindowStartupLocation.CenterOwner; ShowInTaskbar = false;
         Background = R("Bg");
         FontFamily = (FontFamily)Application.Current.FindResource("UiFont");
-        Foreground = Brushes.White;
+        Foreground = ThemeColors.Res("CodeWindowText");
 
         var root = new DockPanel { Margin = new Thickness(26, 22, 26, 22) };
         var head = new StackPanel();
@@ -191,7 +193,7 @@ public sealed class GuideWindow : Window
             var row = new Border
             {
                 CornerRadius = new CornerRadius(10), Padding = new Thickness(12, 9, 12, 9), Margin = new Thickness(0, 0, 0, 2), Cursor = Cursors.Hand,
-                Background = sel ? new SolidColorBrush(Color.FromArgb(0x24, 0xFF, 0xFF, 0xFF)) : Brushes.Transparent,
+                Background = sel ? ThemeColors.Res("GuideTabSelectedBg") : Brushes.Transparent,
             };
             var st = new StackPanel();
             st.Children.Add(new TextBlock { Text = e.Name, FontSize = 14, FontWeight = sel ? FontWeights.SemiBold : FontWeights.Normal, TextWrapping = TextWrapping.Wrap });
@@ -214,8 +216,8 @@ public sealed class GuideWindow : Window
 
     private static Border KeyCap(string key) => new()
     {
-        BorderBrush = new SolidColorBrush(Color.FromArgb(0x55, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(7),
-        Background = new SolidColorBrush(Color.FromArgb(0x14, 0xFF, 0xFF, 0xFF)), Padding = new Thickness(10, 4, 10, 4), MinWidth = 38, Margin = new Thickness(0, 0, 18, 0),
+        BorderBrush = ThemeColors.Res("GuideKeyBorder"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(7),
+        Background = ThemeColors.Res("GuideKeyBg"), Padding = new Thickness(10, 4, 10, 4), MinWidth = 38, Margin = new Thickness(0, 0, 18, 0),
         HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
         Child = new TextBlock { Text = key, FontSize = 14, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, TextWrapping = TextWrapping.NoWrap },
     };

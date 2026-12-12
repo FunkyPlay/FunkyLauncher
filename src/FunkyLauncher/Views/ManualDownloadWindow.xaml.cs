@@ -38,6 +38,7 @@ public partial class ManualDownloadWindow : Window
     private CoreWebView2DownloadOperation? _op;
     private ManualItem? _opItem;
     private DateTime _lastBytes;
+    private readonly DateTime _openedAt = DateTime.Now;
     private bool _cancelledByUs;
     private readonly HashSet<ManualItem> _autoRetried = new();
     internal static int StallSeconds = 60;
@@ -51,7 +52,7 @@ public partial class ManualDownloadWindow : Window
         _items = items;
         _downloadsDir = downloadsDir;
         TitleText.Text = Loc.T("manual.title");
-        HintText.Text = Loc.T(AddonService.PremiumRefused ? "manual.hint.premium" : "manual.hint");
+        HintText.Text = Loc.T(AddonService.PremiumRefused ? "manual.hint.premium" : "manual.hint") + " " + Loc.T("manual.hint.cookies");
         QueueTitle.Text = Loc.T("manual.queue");
         TiredText.Text = Loc.T("manual.tired");
         SkipButton.Content = Loc.T("manual.skip");
@@ -121,6 +122,20 @@ public partial class ManualDownloadWindow : Window
             .Select(i => (Item: i, File: Path.Combine(downloads, i.ArchiveName)))
             .Where(x => File.Exists(x.File) && (x.Item.Size <= 0 || new FileInfo(x.File).Length == x.Item.Size))
             .ToList();
+        // 12.12 (Neon 0.1.12: some archives are known by size and hash, but not by the name Nexus gives them): a file that
+        // came into Downloads after this window opened, with the same extension and the exact size of exactly one
+        // waiting mod, is that mod's archive; the hash is checked at the install as for every archive
+        try
+        {
+            var taken = found.Select(x => x.File).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var waiting = _items.Where(i => !i.Done && i.ArchiveName.Length > 0 && i.Size > 0 && !found.Any(f => f.Item == i)).ToList();
+            foreach (var f in new DirectoryInfo(downloads).EnumerateFiles().Where(f => f.LastWriteTime >= _openedAt && !taken.Contains(f.FullName)))
+            {
+                var same = waiting.Where(i => i.Size == f.Length && Path.GetExtension(i.ArchiveName).Equals(f.Extension, StringComparison.OrdinalIgnoreCase)).ToList();
+                if (same.Count == 1) { found.Add((same[0], f.FullName)); waiting.Remove(same[0]); }
+            }
+        }
+        catch (Exception ex) { AppLog.Write("manual download by size: " + ex.Message); }
         if (found.Count == 0) return;
         _copying = true;
         try
@@ -169,10 +184,10 @@ public partial class ManualDownloadWindow : Window
         var en = Loc.Lang == "en";
         // the same answer for several mods in a row: Nexus is not giving links right now, a pause helps more than retries
         StatusText.Text = _refused.Count >= 3
-            ? (en ? "Nexus is not giving download links right now. The modlist is fine. Press \"Continue later\" and come back in 30–60 minutes - we continue from this place."
-                  : "Nexus сейчас не выдаёт ссылки на файлы. Со сборкой всё в порядке. Нажмите «Продолжить позже» и вернитесь через 30–60 минут - продолжим с этого места.")
+            ? (en ? "Nexus is not giving download links right now. The modlist is fine. Press \"Continue later\" and come back in 30–60 minutes: we continue from this place."
+                  : "Nexus сейчас не выдаёт ссылки на файлы. Со сборкой всё в порядке. Нажми «Продолжить позже» и вернись через 30–60 минут: продолжим с этого места.")
             : (en ? "Nexus did not give the download link for this file: this is on its side, the modlist is fine. Press \"Try again\" or \"Skip\"; what is downloaded stays."
-                  : "Nexus не выдал ссылку на этот файл это на его стороне, со сборкой всё в порядке. Нажмите «Повторить» или «Пропустить»: скачанное сохранено.");
+                  : "Nexus не выдал ссылку на этот файл: это на его стороне, со сборкой всё в порядке. Нажми «Повторить» или «Пропустить»: скачанное сохранено.");
         RetryButton.Visibility = Visibility.Visible;
     }
 
@@ -219,7 +234,31 @@ public partial class ManualDownloadWindow : Window
         return !ok ? "" : Loc.T(form switch { "again" => "manual.kept.again", "already" => "manual.kept", _ => "manual.kept.short" });
     }
 
-    /// <summary>A download that has received nothing for StallSeconds: cancelled and handled like a broken one.</summary>
+    /// <summary>11.12: how many times one file is continued in place before the player is asked (see TryResume).</summary>
+    private const int ResumeTries = 5;
+    private readonly Dictionary<ManualItem, int> _resumed = new();
+
+    /// <summary>Continues an interrupted download from the byte it reached (WebView2 Resume sends a Range request).
+    /// False when the download cannot be continued or the tries are used up: then the old way (the page again).</summary>
+    private bool TryResume(CoreWebView2DownloadOperation op, ManualItem item, string why)
+    {
+        try
+        {
+            if (!op.CanResume) return false;
+            var n = _resumed.TryGetValue(item, out var k) ? k + 1 : 1;
+            if (n > ResumeTries) return false;
+            _resumed[item] = n;
+            AppLog.Write($"manual download: {item.ArchiveName} continued in place ({why}), try {n} of {ResumeTries} at {op.BytesReceived} bytes");
+            StatusText.Text = Loc.F("manual.resuming", why, n, ResumeTries);
+            _op = op; _opItem = item; _lastBytes = DateTime.Now;
+            op.Resume();
+            return true;
+        }
+        catch (Exception ex) { AppLog.Write("manual download resume failed: " + ex.Message); return false; }
+    }
+
+    /// <summary>A download that has received nothing for StallSeconds: first paused and continued in place (a fresh
+    /// connection from the same byte), after that cancelled and handled like a broken one.</summary>
     private void CheckStall()
     {
         if (_op is not { } op || _opItem is not { } item || StallSeconds <= 0) return;
@@ -227,6 +266,12 @@ public partial class ManualDownloadWindow : Window
         {
             if (op.State != CoreWebView2DownloadState.InProgress || (DateTime.Now - _lastBytes).TotalSeconds < StallSeconds) return;
             AppLog.Write($"manual download stalled: {item.ArchiveName}, no data for {StallSeconds} s at {op.BytesReceived} of {item.Size} bytes");
+            var tries = _resumed.TryGetValue(item, out var t) ? t : 0;
+            if (tries < ResumeTries)
+            {
+                op.Pause(); // reported as Interrupted/UserPaused, which the state handler leaves alone
+                if (TryResume(op, item, Loc.F("manual.stalled.why.idle", StallSeconds))) return;
+            }
             _op = null;
             _cancelledByUs = true;
             op.Cancel();
@@ -242,13 +287,13 @@ public partial class ManualDownloadWindow : Window
         if (_autoRetried.Add(item))
         {
             AppLog.Write($"manual download: {item.ArchiveName} — the page opens again ({why})");
-            StatusText.Text = Loc.F("manual.stalled", why, Kept("already"));
+            StatusText.Text = Loc.F(string.IsNullOrEmpty(item.Url) ? "manual.stalled" : "manual.stalled.site", why, Kept("already"));
             Open(item);
             return;
         }
         AppLog.Write($"manual download: {item.ArchiveName} broke off again ({why}) — waiting for the player");
         _refusalShown = true; // the refusal watch must not replace this text
-        StatusText.Text = Loc.F("manual.stalled.again", why, Kept("again"));
+        StatusText.Text = Loc.F(string.IsNullOrEmpty(item.Url) ? "manual.stalled.again" : "manual.stalled.again.site", why, Kept("again"));
         RetryButton.Visibility = Visibility.Visible;
     }
 
@@ -310,7 +355,8 @@ public partial class ManualDownloadWindow : Window
         StatusText.Text = "";
         // a file on its author's site (not Nexus): a different hint — "press the download button on the page"
         // Legal 04.12: "Nexus asks for Premium" only after Nexus really refused (Wabbajack: "Premium is required")
-        HintText.Text = Loc.T(!string.IsNullOrEmpty(_current.Url) ? "manual.hint.site" : AddonService.PremiumRefused ? "manual.hint.premium" : "manual.hint");
+        HintText.Text = !string.IsNullOrEmpty(_current.Url) ? Loc.T("manual.hint.site")
+            : Loc.T(AddonService.PremiumRefused ? "manual.hint.premium" : "manual.hint") + " " + Loc.T("manual.hint.cookies"); // Legal 12.12
         Open(_current);
         UpdateProgress();
         RenderQueue();
@@ -358,9 +404,13 @@ public partial class ManualDownloadWindow : Window
             {
                 AppLog.Write($"manual download interrupted: {item.ArchiveName} ({op.InterruptReason}, {op.BytesReceived} of {item.Size} bytes) → {op.ResultFilePath}");
                 if (_cancelledByUs) { _cancelledByUs = false; return; } // our own cancel after a stall: Stalled() already ran
+                if (op.InterruptReason == CoreWebView2DownloadInterruptReason.UserPaused) return; // our pause before a resume
                 var reason = op.InterruptReason.ToString();
                 var why = reason.StartsWith("Network") ? Loc.T("manual.stalled.why.net")
                     : reason.StartsWith("Server") ? Loc.T("manual.stalled.why.server") : reason;
+                // 11.12: a 3.6 GB voice-over broke off and the player had to start from zero: WebView2 can continue the
+                // same file from the byte it stopped at (Range), so the launcher does that itself a few times first
+                if ((reason.StartsWith("Network") || reason.StartsWith("Server")) && TryResume(op, item, why)) return;
                 if (op.InterruptReason != CoreWebView2DownloadInterruptReason.UserCanceled) Stalled(item, why);
                 return;
             }
@@ -399,13 +449,14 @@ public partial class ManualDownloadWindow : Window
             QueueList.Children.Add(new Border
             {
                 CornerRadius = new CornerRadius(10), Padding = new Thickness(10, 8, 10, 8), Margin = new Thickness(0, 0, 0, 6),
-                Background = isCurrent ? (Brush)FindResource("PinkSoft") : Brushes.Transparent,
-                BorderBrush = (Brush)FindResource("Pink"), BorderThickness = new Thickness(isCurrent ? 1 : 0),
+                // iOS style (Design 11.12): the current file is a glass row, not pink (the one pink thing is the main button)
+                Background = isCurrent ? (Brush)FindResource("SecondaryBg") : Brushes.Transparent,
+                BorderBrush = (Brush)FindResource("GlassBorder"), BorderThickness = new Thickness(isCurrent ? 1 : 0),
                 Child = new TextBlock
                 {
                     Text = (i.Done ? "✓  " : isCurrent ? "●  " : "○  ") + i.ModName,
                     FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis, TextWrapping = TextWrapping.NoWrap,
-                    Foreground = i.Done ? (Brush)FindResource("Cyan") : isCurrent ? (Brush)FindResource("Text") : (Brush)FindResource("Muted"),
+                    Foreground = i.Done ? (Brush)FindResource("Link") : isCurrent ? (Brush)FindResource("Text") : (Brush)FindResource("Secondary"),
                 },
             });
         }

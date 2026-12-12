@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -80,8 +80,8 @@ public static class AfterGame
     {
         root.Children.Clear();
         var d = BuildData.Current;
-        root.Children.Add(Ui.Text(Ui.T("Поставил игру на ночь или просто уходишь - лаунчер сам закончит дела, когда ты закроешь игру, запущенную кнопкой ИГРАТЬ. Если игра вылетела, сон и выключение не делаются.",
-            "Leaving for the night or just done - the launcher finishes up by itself once you close a game started with PLAY. If the game crashed, no sleep or shutdown."), bottom: 8));
+        root.Children.Add(Ui.Text(Ui.T("Поставил игру на ночь или просто уходишь? Лаунчер сам закончит дела, когда ты закроешь игру, запущенную кнопкой «Играть». Если игра вылетела, сон и выключение не делаются.",
+            "Leaving for the night or just done? The launcher finishes up by itself once you close a game started with \"Play\". If the game crashed, no sleep or shutdown."), bottom: 8));
         var backup = new CheckBox { Content = Ui.T("Сначала бэкап сохранений сборки", "First back up the modlist saves"), IsChecked = d.AfterBackup };
         backup.Click += (_, _) => { d.AfterBackup = backup.IsChecked == true; BuildData.Save(); };
         root.Children.Add(backup);
