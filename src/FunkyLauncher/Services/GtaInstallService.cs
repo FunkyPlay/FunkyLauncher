@@ -502,24 +502,10 @@ public static class GtaInstallService
 
     private static async Task<bool> DownloadUrlAsync(string url, string file, long size, CancellationToken token)
     {
-        var part = file + ".part";
-        try
-        {
-            using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(30) };
-            http.DefaultRequestHeaders.UserAgent.ParseAdd("FunkyLauncher");
-            using (var resp = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token))
-            {
-                if (!resp.IsSuccessStatusCode) return false;
-                await using var src = await resp.Content.ReadAsStreamAsync(token);
-                await using var dst = File.Create(part);
-                await src.CopyToAsync(dst, token);
-            }
-            if (size > 0 && new FileInfo(part).Length != size) { File.Delete(part); return false; }
-            File.Move(part, file, overwrite: true);
-            return true;
-        }
-        catch (OperationCanceledException) { try { File.Delete(part); } catch { } throw; }
-        catch (Exception ex) { AppLog.Write($"gta download {url}: {ex.Message}"); try { File.Delete(part); } catch { } return false; }
+        // 11.12: through Downloader: a break continues from the same byte; the .part is kept for the next try
+        try { await Downloader.GetFileAsync(url, file, size, null, token); return true; }
+        catch (OperationCanceledException) { throw; }
+        catch (Exception ex) { AppLog.Write($"gta download {url}: {ex.Message}"); return false; }
     }
 
     // ---------------------------------------------------------------- settings in mod files

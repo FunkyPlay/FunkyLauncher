@@ -1132,6 +1132,724 @@
    "en": "More FPS with DLSS 4 or FSR 3.1",
    "author": "doodlum",
    "nameSaysItEn": true
+  },
+  "Faster Shadows": {
+   "ru": "Тени солнца и ламп считаются быстрее",
+   "en": "Faster sun and lamp shadows",
+   "author": "Asciim0v",
+   "authorId": 86202768
+  },
+  "Faster Loose Files": {
+   "ru": "Быстрее читает отдельные файлы модов",
+   "en": "Faster loading of loose mod files",
+   "author": "Asciim0v",
+   "authorId": 86202768
+  },
+  "NPC Drinking Fix": {
+   "ru": "Персонажи правильно пьют из бутылок",
+   "en": "NPCs drink from bottles properly",
+   "author": "Elzee",
+   "authorId": 2284157
+  },
+  "Power Armor Ownership Fix": {
+   "ru": "Силовую броню поселенцев больше не считают краденой",
+   "en": "Settlers' power armor no longer counts as stolen",
+   "author": "Valour549",
+   "authorId": 3241203
+  },
+  "MCM Settings Manager": {
+   "ru": "Сохраняет и переносит все настройки модов разом",
+   "en": "Save and load all mod settings at once",
+   "author": "m8r98a4f2",
+   "authorId": 13457320
+  },
+  "Canary Save File Monitor": {
+   "ru": "Предупредит, если сохранение начнёт портиться",
+   "en": "Warns you if a save starts to get corrupted",
+   "author": "kinggath",
+   "authorId": 21096919
+  },
+  "Keep Actors Animated": {
+   "ru": "Персонажи не замирают, пока ты в меню или консоли",
+   "en": "Characters keep moving while menus are open",
+   "author": "LarannKiar",
+   "authorId": 50285091
+  },
+  "Decal Fix": {
+   "ru": "Следы от пуль больше не мигают",
+   "en": "Bullet decals no longer flicker",
+   "author": "Bingle",
+   "authorId": 2398600
+  },
+  "Puddle Reflection Flicker Fix": {
+   "ru": "Отражения в лужах и крови не дрожат",
+   "en": "Puddle and blood reflections no longer shimmer",
+   "author": "fadingsignal",
+   "authorId": 2546964
+  },
+  "Fixed Alpha Maps": {
+   "ru": "Исправлена прозрачность листвы, сеток и заборов",
+   "en": "Fixed transparency on foliage, grates and fences",
+   "author": "ScottyX2 and Neolithicjay",
+   "authors": [
+    "ScottyX2",
+    "Neolithicjay"
+   ]
+  },
+  "WEEL 2": {
+   "ru": "Колесо избранного вместо старого списка",
+   "en": "A favorites wheel instead of the old list",
+   "author": "ThanaKahn",
+   "authorId": 6528234
+  },
+  "ZK Fluid Movement": {
+   "ru": "Герой перелезает через заборы и ящики",
+   "en": "Vault over fences and crates",
+   "author": "imtherealzk",
+   "authorId": 213033023
+  },
+  "Encounter Zone Recalculation": {
+   "ru": "Враги растут в уровне вместе с тобой",
+   "en": "Enemies keep up with your level",
+   "author": "Ea6t",
+   "authorId": 4327119
+  },
+  "Improved Map with Visible Roads": {
+   "ru": "Карта Пип-Боя с дорогами",
+   "en": "Pip-Boy map with roads",
+   "author": "mm137",
+   "authorId": 3326056
+  },
+  "Improved Map with Visible Roads - Far Harbor": {
+   "ru": "Карта с дорогами для Far Harbor",
+   "en": "Map with roads for Far Harbor",
+   "author": "mm137",
+   "authorId": 3326056
+  },
+  "Improved Map with Visible Roads - Nuka World": {
+   "ru": "Карта с дорогами для Nuka-World",
+   "en": "Map with roads for Nuka-World",
+   "author": "mm137",
+   "authorId": 3326056
+  },
+  "Running with Hands": {
+   "ru": "Бег от первого лица с руками в кадре",
+   "en": "First-person running with visible hands",
+   "author": "neeher",
+   "authorId": 1490203
+  },
+  "First-Person Swimming": {
+   "ru": "Плавание от первого лица",
+   "en": "First-person swimming",
+   "author": "neeher",
+   "authorId": 1490203
+  },
+  "Corpse Flies": {
+   "ru": "Мухи над трупами",
+   "en": "Flies over corpses",
+   "author": "Glitchfinder",
+   "authorId": 3027732
+  },
+  "Christmas Encounters": {
+   "ru": "Зимой появляются праздничные встречи",
+   "en": "Holiday encounters in winter",
+   "author": "Glitchfinder",
+   "authorId": 3027732
+  },
+  "CSEP Under The STARS": {
+   "ru": "Новые подземелья и задания",
+   "en": "New dungeons and quests",
+   "author": "CSEP Team"
+  },
+  "Vault 120": {
+   "ru": "Новое Убежище 120 с заданием",
+   "en": "Vault 120 with its own quest",
+   "author": "MinitelRouge",
+   "authorId": 3899462
+  },
+  "Project Valkyrie": {
+   "ru": "Новое задание с собственным сюжетом",
+   "en": "A new story quest",
+   "author": "Thuggysmurf, Sybsidian and Formado721",
+   "authors": [
+    "Thuggysmurf",
+    "Sybsidian",
+    "Formado721"
+   ]
+  },
+  "SS2 Ruined Homes and Gardens": {
+   "ru": "Разрушенные дома и сады для Sim Settlements 2",
+   "en": "Ruined homes and gardens for Sim Settlements 2",
+   "author": "Ruinedworld",
+   "authorId": 36996135
+  },
+  "Miniguns Rebirth": {
+   "ru": "Обновлённые миниганы",
+   "en": "Reworked miniguns",
+   "author": "Skibadaa",
+   "authorId": 1062747
+  },
+  "Machineguns Rebirth": {
+   "ru": "Обновлённые пулемёты",
+   "en": "Reworked machine guns",
+   "author": "Skibadaa",
+   "authorId": 1062747
+  },
+  "Classic Fallout Leather Armor": {
+   "ru": "Классическая кожаная броня",
+   "en": "Classic leather armor",
+   "author": "TPOl7uHKA",
+   "authorId": 2189921
+  },
+  "Hellcat Power Armor": {
+   "ru": "Силовая броня Hellcat",
+   "en": "Hellcat power armor",
+   "author": "NewerMind43 and Captain-Ultima",
+   "authors": [
+    "NewerMind43",
+    "Captain-Ultima"
+   ]
+  },
+  "Hellcat Power Armor - Fix": {
+   "ru": "Исправление для брони Hellcat",
+   "en": "Fix for the Hellcat armor",
+   "author": "NewerMind43 and Captain-Ultima",
+   "authors": [
+    "NewerMind43",
+    "Captain-Ultima"
+   ]
+  },
+  "Hellcat Power Armor - Mesh Fix": {
+   "ru": "Исправление моделей брони Hellcat",
+   "en": "Mesh fix for the Hellcat armor",
+   "author": "NewerMind43 and Captain-Ultima",
+   "authors": [
+    "NewerMind43",
+    "Captain-Ultima"
+   ]
+  },
+  "Ultimate Window Overhaul": {
+   "ru": "Обновлённые окна и стёкла",
+   "en": "Reworked windows and glass",
+   "author": "UFRI",
+   "authorId": 38229115
+  },
+  "ZP's Interior Texture Pack": {
+   "ru": "Новые текстуры интерьеров",
+   "en": "New interior textures",
+   "author": "zlostnypopolnik",
+   "authorId": 3085408
+  },
+  "LevelUpMenuEx": {
+   "ru": "Удобное меню перков",
+   "en": "A cleaner perk menu",
+   "author": "Neanka",
+   "authorId": 6719842
+  },
+  "PipboyTabs": {
+   "ru": "Новые вкладки в Пип-Бое",
+   "en": "New Pip-Boy tabs",
+   "author": "Neanka",
+   "authorId": 6719842
+  },
+  "Custom Camera": {
+   "ru": "Настройка камеры от третьего лица",
+   "en": "Third-person camera settings",
+   "author": "Qudix",
+   "authorId": 46589442
+  },
+  "Faster Archives": {
+   "ru": "Архивы модов читаются быстрее",
+   "en": "Faster loading of mod archives",
+   "author": "Asciim0v",
+   "authorId": 86202768
+  },
+  "Sun Shadow Sync Fix": {
+   "ru": "Тени солнца двигаются плавно",
+   "en": "Smooth sun shadow movement",
+   "author": "Asciim0v",
+   "authorId": 86202768
+  },
+  "Apply Combat Hit Spell Fix": {
+   "ru": "Исправлены эффекты оружия при попадании",
+   "en": "Fixes on-hit weapon effects",
+   "author": "Asciim0v",
+   "authorId": 86202768
+  },
+  "Command Mode Activation Fix": {
+   "ru": "Исправлены команды нескольким спутникам",
+   "en": "Fixes commands to several companions",
+   "author": "LarannKiar",
+   "authorId": 50285091
+  },
+  "Head Body Color Match": {
+   "ru": "Цвет головы совпадает с цветом тела",
+   "en": "Head color matches the body",
+   "author": "MrTony",
+   "authorId": 1770270
+  },
+  "Dynamic Terrain Deformation": {
+   "ru": "Следы на земле",
+   "en": "Footprints in the ground",
+   "author": "Asciim0v",
+   "authorId": 86202768
+  },
+  "Breathing Room": {
+   "ru": "Полоска воздуха под водой",
+   "en": "An air meter under water",
+   "author": "Frysix",
+   "authorId": 158799018
+  },
+  "Wasteland Wardrobe": {
+   "ru": "Наборы одежды, которые меняются одной кнопкой",
+   "en": "Outfit sets you switch with one key",
+   "author": "JohnDongSilvers",
+   "authorId": 9516081
+  },
+  "Quartermaster": {
+   "ru": "Наборы снаряжения для спутников",
+   "en": "Outfit and weapon sets for companions",
+   "author": "DuduPhudu",
+   "authorId": 165440728
+  },
+  "Survival Mode Console Enabler": {
+   "ru": "Консоль работает и в режиме выживания",
+   "en": "Console works in Survival mode",
+   "author": "AkihiroKytori",
+   "authorId": 1125137
+  },
+  "Water Tower Interiors": {
+   "ru": "Внутри водонапорных башен теперь есть помещения",
+   "en": "Interiors inside water towers",
+   "author": "Suinier",
+   "authorId": 66383781
+  },
+  "TG'z Cambridge Interiors": {
+   "ru": "Открытые дома в Кембридже",
+   "en": "Enterable houses in Cambridge",
+   "author": "Tommygunner321",
+   "authorId": 65249816
+  },
+  "Al's Stained Glass Vault Windows": {
+   "ru": "Витражи в окнах убежищ",
+   "en": "Stained glass vault windows",
+   "author": "Alundra - AlunnyBunny",
+   "authorId": 2536707
+  },
+  "ZP's Institute Console Mesh": {
+   "ru": "Обновлённые пульты Института",
+   "en": "Reworked Institute consoles",
+   "author": "zlostnypopolnik",
+   "authorId": 3085408
+  },
+  "ZP's Brain Fungus": {
+   "ru": "Обновлённый мозговой гриб",
+   "en": "Reworked brain fungus",
+   "author": "zlostnypopolnik",
+   "authorId": 3085408
+  },
+  "ZP's Lootable Containers": {
+   "ru": "Больше ящиков, которые можно обыскать",
+   "en": "More containers you can loot",
+   "author": "zlostnypopolnik",
+   "authorId": 3085408
+  },
+  "Better Console": {
+   "ru": "Новая консоль с поиском",
+   "en": "A new console with search",
+   "author": "Kassent",
+   "authorId": 25244584
+  },
+  "Ownership Fixes": {
+   "ru": "Исправлено, чьи вещи в мире",
+   "en": "Item ownership fixes",
+   "author": "Ungeziefi - Audixas",
+   "authorId": 204130013
+  },
+  "Midnight Cult Fix": {
+   "ru": "Исправлена сцена культа «Полночь»",
+   "en": "Midnight cult scene fix",
+   "author": "Glitchfinder",
+   "authorId": 3027732
+  },
+  "Remove Ammo from Dropped Guns": {
+   "ru": "В оружии, которое выпало у врага, нет лишних патронов",
+   "en": "No extra ammo in guns dropped by enemies",
+   "author": "ScottyDoesKnow",
+   "authorId": 3485624
+  },
+  "RU - Crafting Highlight Fix - RU": {
+   "author": "NiBlockGames"
+  },
+  "RU - Ponytail Hairstyles by Azar - Russian translation": {
+   "author": "Koul99"
+  },
+  "RU - Mutant Menagerie - Life Finds A Way (RUS)": {
+   "author": "NezertortheaT"
+  },
+  "RU - LooksMenu - RU": {
+   "author": "NiBlockGames"
+  },
+  "RU - Interiors Enhanced - Darker Ambient Light and Fog -RU- 2.0": {
+   "author": "xLetiso"
+  },
+  "RU - The Riot Shotgun - Fallout New Vegas - RU": {
+   "author": "NiBlockGames"
+  },
+  "Vtaw Wardrobe 8 - Materials": {
+   "author": "vtaw"
+  },
+  "Commonwealth Encounter Pack": {
+   "author": "Glitchfinder"
+  },
+  "RU - You And What Army 2 - 1.08 RU": {
+   "author": "NiBlockGames"
+  },
+  "RU - America Rising 2 - Legacy of the Enclave - Russian Translation": {
+   "author": "IGorkaI"
+  },
+  "A Little Bit of Green (Realistic Touch of Green Edit)": {
+   "author": "dragonalex155"
+  },
+  "RU - Companion Status HUD - MCM Settings Menu RU": {
+   "author": "MrBeard8"
+  },
+  "RU - RUS Beards N Staches v1.2": {
+   "author": "BARRSSIK"
+  },
+  "RU - K-9 Harness - Russian": {
+   "author": "Snoopy81S"
+  },
+  "Motion Vector Fixes": {
+   "author": "doodlum"
+  },
+  "Random Encounter Framework Patch Hub": {
+   "author": "Glitchfinder"
+  },
+  "RU - Everyone's Best Friend - Russian Translation": {
+   "author": "Djezendopus"
+  },
+  "Random Encounter Framework": {
+   "author": "Glitchfinder"
+  },
+  "BodySlide and Outfit Studio": {
+   "author": "ousnius"
+  },
+  "RU - Blood Fixes RU - 1.02": {
+   "author": "MrBeard8"
+  },
+  "RU - Wattz 3000 mkII Laser gun - RU": {
+   "author": "NiBlockGames"
+  },
+  "RU - Place Everywhere - RU": {
+   "author": "Newermond"
+  },
+  "RU - MK18 CQBR - Russian Localization": {
+   "author": "rmbeon"
+  },
+  "RU - Workshop Rearranged Russian with SMM Patch (Rus)": {
+   "author": "Slavor"
+  },
+  "RU - Basement Living - Bunker and Basement Player Homes (RU)": {
+   "author": "Basil44"
+  },
+  "RU - Full Body First Person - F4SE RU - 1.2.3": {
+   "author": "MrBeard8"
+  },
+  "RU - Fusion City Rising (RUS) cat-boy": {
+   "author": "kokokobana"
+  },
+  "Take Cover": {
+   "author": "registrator2000"
+  },
+  "RU - Diamond City Expansion (RU)": {
+   "hidden": true,
+   "author": "Basil44"
+  },
+  "RU - Lots More Male Hairstyles - RU": {
+   "author": "Keshadion"
+  },
+  "Savrenx Dogmeat HD V2": {
+   "author": "SavrenX"
+  },
+  "RU - Community Fixes Merged - 4.7.5 RU": {
+   "author": "NiBlockGames"
+  },
+  "This Made My Spline Stiff": {
+   "author": "DoubleYou"
+  },
+  "RU - Legendary Modification RUS": {
+   "author": "SIGISTroll"
+  },
+  "RU Voice - Russian voice for Fallout 4 - RusVoiceVanilla": {
+   "author": "87taiti"
+  },
+  "Real HD Face Textures 2k - Real HD Main File": {
+   "author": "Avallonkao"
+  },
+  "RU - Better Locational Damage- Russian translate": {
+   "author": "Kotin0"
+  },
+  "RU - NPCs Use Items (Ru)": {
+   "author": "CosmoP1lot"
+  },
+  "RU - Sim Settlements 2 - ALL Chapters  - RU - Sim Settlements 2 Chapter 1 RU": {
+   "author": "beowulfmax"
+  },
+  "RU - In The Flesh - Russian translation": {
+   "author": "Kandeha"
+  },
+  "RU - Better Goodneighbor - Russian (Full and ESP)": {
+   "author": "buildanation"
+  },
+  "RU - FallUI Inventory - RU MCM": {
+   "author": "JonySnowball"
+  },
+  "RU - Salvage Beacons Russian Translation": {
+   "author": "intervision"
+  },
+  "RU - Survival Options - Russian Translation": {
+   "author": "outlndrr"
+  },
+  "Vtaw Wardrobe 9 - CBBE - BodySlide - Vtaw Wardrobe 9 Main 2K": {
+   "author": "Vtaw"
+  },
+  "Fusion City Rising - Quest Mod Plus": {
+   "author": "rbddc12"
+  },
+  "Vivid Fallout - All in One - Textures in HD - ORIGINAL SIZE - LOWER RESOLUTION": {
+   "author": "Hein84"
+  },
+  "RU - Outcasts and Remnants - Quest Mod Plus RUS": {
+   "author": "DeVviL1994"
+  },
+  "Real HD Face Textures 2k - Real HD Faces Textures": {
+   "author": "Avallonkao"
+  },
+  "RU - Snap'n Build 2.0 -RUS-": {
+   "author": "xLetiso"
+  },
+  "RU - Workshop Plus - Russian": {
+   "author": "stone"
+  },
+  "RU - Unofficial Fallout 4 Patch - RUS (2.2.2a)": {
+   "author": "Djezendopus"
+  },
+  "RU - Better Settlers (RU)": {
+   "author": "Basil44"
+  },
+  "RU - CSEP Under The STARS": {
+   "author": "pinaevsergey"
+  },
+  "RU - True Storms - Wasteland Edition (Russian translation)": {
+   "author": "MENTALNEKIT"
+  },
+  "RU - Visible Companion Affinity RUS": {
+   "author": "Elijah1358"
+  },
+  "RU - Project Valkyrie": {
+   "author": "DeVviL1994"
+  },
+  "RU - Shaikujin's Better warning for settlements being attacked - RU": {
+   "author": "Newermond"
+  },
+  "RU - AK74M - Assault Rifle -RUS- 3.5": {
+   "author": "xLetiso"
+  },
+  "RU - Militarized Minutemen (Rus)": {
+   "author": "kokokobana"
+  },
+  "RU - The Attachment Pack - RU": {
+   "author": "NiBlockGames"
+  },
+  "RU - Previsibines Repair Pack - PRP RU - 81.11": {
+   "author": "MrBeard8"
+  },
+  "Vivid Fallout - LOD and Distant Detail - Far Harbor": {
+   "author": "Hein84"
+  },
+  "RU - Immersive Animation Framework - RU": {
+   "author": "NiBlockGames"
+  },
+  "Reinforcements and Retribution": {
+   "author": "Glitchfinder"
+  },
+  "HiPoly Faces REDUX (Seamless Kit - CBBE - TWB - FG - AB)": {
+   "author": "SQr17"
+  },
+  "RU - Russian Assault Pack (Russian translation)": {
+   "author": "Thompson228"
+  },
+  "RU - FO4HHS Russian Translation": {
+   "author": "JonnyBr0"
+  },
+  "RU - Campsite - RUS": {
+   "author": "BEFOREGAMES"
+  },
+  "Wasteland Creatures Redone - Retexture Compilation": {
+   "author": "DOOMBASED"
+  },
+  "RU - The Light Machine Gun - Fallout New Vegas LMG - RU": {
+   "author": "NiBlockGames"
+  },
+  "Live Dismemberment": {
+   "author": "DeathclawAlpha"
+  },
+  "RU - Mod Configuration Menu - RU (outlndrr)": {
+   "author": "outlndrr"
+  },
+  "RU - Reverb and Ambiance Overhaul RUS": {
+   "author": "StalkerBoss"
+  },
+  "RU - RU556 - Assault Rifle - Russian Localization": {
+   "author": "rmbeon"
+  },
+  "RU - The 9mm Pistol (Browning HiPower) Fallout New Vegas - RU": {
+   "author": "NiBlockGames"
+  },
+  "RU - Backpacks of the Commonwealth - 2.1.3 RU": {
+   "author": "NiBlockGames"
+  },
+  "RU Voice - Russian voice for Fallout 4 - RusVoiceDLC": {
+   "author": "87taiti"
+  },
+  "RU - Modern Military Pack - Russian Translate": {
+   "author": "hxntxihero"
+  },
+  "RU - HiPoly Faces REDUX (Seamless Kit - CBBE - TWB - FG - AB) RUS": {
+   "author": "XaB4er"
+  },
+  "RU - Flutter Flicker Fixer For Foliage - RU": {
+   "author": "pinaevsergey"
+  },
+  "Vtaw Wardrobe 9 - CBBE - BodySlide - Vtaw Wardrobe 9 Materials 2K": {
+   "author": "Vtaw"
+  },
+  "RU - Locksmith - Russian Translate": {
+   "author": "gnilobaiter"
+  },
+  "RU - Bastion - A Power Armor Overhaul - Russian Translation": {
+   "author": "Kandeha"
+  },
+  "RU - Sons of Steel - Brotherhood Infantry Armor - RU": {
+   "author": "NiBlockGames"
+  },
+  "Caliente's Beautiful Bodies Enhancer -CBBE-": {
+   "author": "Caliente"
+  },
+  "Vtaw Wardrobe 8 - BodySlide": {
+   "author": "vtaw"
+  },
+  "RU - Simple FOV Slider - RU MCM": {
+   "author": "NiBlockGames"
+  },
+  "Fallout 4 High Heels System - FO4HHS AE 1.11.240": {
+   "author": "PK0"
+  },
+  "RU - Cheat Terminal RU - 1.79": {
+   "author": "MrBeard8"
+  },
+  "RU - West Tek Tactical Optics - Russian": {
+   "author": "SystemBreakdown"
+  },
+  "RU - NCR Ranger Veteran Armor - Russian Translation": {
+   "author": "Djezendopus"
+  },
+  "Enhanced Blood Textures": {
+   "author": "dDefinder"
+  },
+  "CROSS Crit Gore-verhaul": {
+   "author": "Niero"
+  },
+  "RU - CSEP Presents - Detour - RU": {
+   "author": "pinaevsergey"
+  },
+  "Frame Generation": {
+   "author": "doodlum"
+  },
+  "RU - Extended Dialogue Interface - RU": {
+   "author": "Newermond"
+  },
+  "RU - Ranger Power Armor - RU": {
+   "author": "NiBlockGames"
+  },
+  "RU - Commonwealth Encounter Pack - 1.02 - RU": {
+   "author": "pinaevsergey"
+  },
+  "RU - Laser RCW - Fallout New Vegas - RU": {
+   "author": "NiBlockGames"
+  },
+  "RU - Subway Runner - Revival - RU": {
+   "author": "NiBlockGames"
+  },
+  "Vivid Fallout - LOD and Far Distant Detail - Nuka World": {
+   "author": "Hein84"
+  },
+  "RU - Sim Settlements 2 - ALL Chapters  - RU - Sim Settlements 2 Chapter 2 RU": {
+   "author": "beowulfmax"
+  },
+  "RU - Service Rifle - Russian": {
+   "author": "buildanation"
+  },
+  "RU - Amazing Follower Tweaks - Russian Translation": {
+   "author": "n0fate666"
+  },
+  "RU - The Plasma Defender - Fallout New Vegas Classic - RU": {
+   "author": "NiBlockGames"
+  },
+  "RU - Combined Arms - Modern Weapon Pack (Russian Translate) - Translate": {
+   "author": "hxntxihero"
+  },
+  "Vivid Fallout - LOD and Far Distant Detail - Commonwealth LOD": {
+   "author": "Hein84"
+  },
+  "Realistic Ragdoll Force": {
+   "author": "dDefinder"
+  },
+  "RU - FallUI HUD - RU MCM": {
+   "author": "JonySnowball"
+  },
+  "RU - Sidearms of the Wasteland - RU (ESL)": {
+   "author": "NiBlockGames"
+  },
+  "RU - Hunting Shotgun - A New Vegas Classic - Remington 870 - RU": {
+   "author": "NiBlockGames"
+  },
+  "You And What Army 2": {
+   "author": "Glitchfinder"
+  },
+  "RU - Commonwealth Cuts - KS Hairdos - Russian": {
+   "author": "CookieDLC"
+  },
+  "RU - Tumbajamba's Gunner Armor Collection - RU": {
+   "author": "NiBlockGames"
+  },
+  "Vtaw Wardrobe 8": {
+   "author": "vtaw"
+  },
+  "RU - Settlement Menu Manager - RU": {
+   "author": "NiBlockGames"
+  },
+  "The Eyes of Beauty Fallout Edition - Remastered": {
+   "author": "wammy"
+  },
+  "RU - Player Comments and Head Tracking - RU": {
+   "author": "NiBlockGames"
+  },
+  "RU - Munitions - Ammo Expansion Project - 1.3.4 RU": {
+   "author": "NiBlockGames"
+  },
+  "RU - Darker Nights RU - 1.12p1": {
+   "author": "MrBeard8"
+  },
+  "RU - Wall Pass-Through Power Conduits (RU)": {
+   "author": "Mi4ok"
+  },
+  "RU - Heather Casdin - A Unique Companion by llamaRCA - RU": {
+   "author": "Djezendopus"
+  },
+  "RU - FallUI Sleep and Wait - RU MCM": {
+   "author": "JonySnowball"
   }
  }
 }

@@ -2,9 +2,9 @@
  "schema": 1,
  "modlistId": "starfield",
  "addonId": "starfield-ru",
- "listVersion": "0.1.0",
- "forMainVersion": "0.1.3",
- "generated": "2026-11-17",
+ "listVersion": "0.1.1",
+ "forMainVersion": "0.1.4",
+ "generated": "2026-12-12",
  "mods": [
   {
    "id": "Russian - Segnet",
@@ -1202,7 +1202,9 @@
    "displayName": {
     "ru": "Upgraded Companions - RU",
     "en": "Upgraded Companions - RU"
-   }
+   },
+   "blocked": true,
+   "blockedReason": "Funky 12.12: «1.6 на английском». Перевод 14598 сделан под 1.5 (strings), UC 1.6 собран без strings, перевод на нём не работает."
   },
   {
    "id": "Var'uun'kai - Dazra - Furnished Player Home - RU",
@@ -1830,6 +1832,304 @@
    "displayName": {
     "ru": "Legacy's End - Wild Card - RU",
     "en": "Legacy's End - Wild Card - RU"
+   }
+  },
+  {
+   "id": "Localized Text Restorer",
+   "modFolder": "Localized Text Restorer",
+   "nexus": {
+    "game": "starfield",
+    "modId": 19009,
+    "fileId": 75594
+   },
+   "version": "0.4.0",
+   "versionMatch": true,
+   "archive": {
+    "nexusFileName": "9f/db/09/9fdb0999-ecd3-4f6a-bac4-80012112cc74",
+    "size": 316379,
+    "sha256": "e1bde9f8814c6bfe077072a64cdb80f80e6b64b5d0a1ac97f3e7e784ccec4204",
+    "localFileName": "Localized Text Restorer 19009 0.4.0.zip"
+   },
+   "translates": [
+    {
+     "modId": 0,
+     "name": "Starfield (игра)"
+    }
+   ],
+   "author": "Firewooddoge",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "plugins": [],
+   "displayName": {
+    "ru": "Localized Text Restorer",
+    "en": "Localized Text Restorer"
+   }
+  },
+  {
+   "id": "Functional Decor - RU",
+   "modFolder": "Functional Decor - RU",
+   "nexus": {
+    "game": "starfield",
+    "modId": 15460,
+    "fileId": 68611
+   },
+   "version": "2.14-1",
+   "versionMatch": true,
+   "archive": {
+    "nexusFileName": "d8/c7/24/d8c72444-9c22-4aef-8152-5d96646f56dd",
+    "size": 288192,
+    "sha256": "3e773d26d30d8daddb8f60da286bde741d98fe6bdc8997938c6675053ffdf14b",
+    "localFileName": "Betamax's Functional Decor - RU 15460 2.14-1.zip"
+   },
+   "translates": [
+    {
+     "modId": 10789,
+     "name": "Betamax's Functional Decor"
+    }
+   ],
+   "author": "MrDmitrij",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 1
+   },
+   "plugins": [
+    "FunctionalDecor.esm"
+   ],
+   "displayName": {
+    "ru": "Betamax's Functional Decor - RU",
+    "en": "Betamax's Functional Decor - RU"
+   }
+  },
+  {
+   "id": "FullMagazines - RU",
+   "modFolder": "FullMagazines - RU",
+   "nexus": {
+    "game": "starfield",
+    "modId": 18777,
+    "fileId": 74078
+   },
+   "version": "1.1",
+   "versionMatch": true,
+   "archive": {
+    "nexusFileName": "5e/47/35/5e473558-3d8e-4047-9b78-494503ce1495",
+    "size": 4815,
+    "sha256": "437db267d73b56a35736a62dcfd77169f2c2982aba1274af19d0e1dd45859e24",
+    "localFileName": "FullMagazines Rus 18777 1.1.zip"
+   },
+   "translates": [
+    {
+     "modId": 18777,
+     "name": "No more identical magazines"
+    }
+   ],
+   "author": "AlexeyLepestkov",
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false,
+    "fileCount": 1
+   },
+   "plugins": [
+    "FullMagazines.esm"
+   ],
+   "displayName": {
+    "ru": "No more identical magazines - RU",
+    "en": "No more identical magazines - RU"
+   }
+  },
+  {
+   "id": "Summoning of Ship - - RU",
+   "modFolder": "Summoning of Ship - - RU",
+   "nexus": {
+    "game": "starfield",
+    "modId": 7989,
+    "fileId": 64149
+   },
+   "version": "0.1.7",
+   "versionMatch": true,
+   "archive": {
+    "nexusFileName": "Summoning Of Ship -  RU Translation-7989-0-1-7-1777025385.zip",
+    "size": 7103,
+    "sha256": "b74b50fcaa29fbccfa7c28b5d296522a4f60e71101a638aca5dc236bade5ef5c",
+    "localFileName": "Summoning Of Ship -  RU Translation-7989-0-1-7-1777025385.zip"
+   },
+   "translates": [
+    {
+     "modId": 7989,
+     "name": "Summoning of Ship - RU Translation"
+    }
+   ],
+   "author": "MosherH",
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false,
+    "fileCount": 1
+   },
+   "plugins": [
+    "Ship Remote Control.esm"
+   ],
+   "displayName": {
+    "ru": "Summoning of Ship - RU Translation - RU",
+    "en": "Summoning of Ship - RU Translation - RU"
+   }
+  },
+  {
+   "id": "Dark Universe Overtime - - RU",
+   "modFolder": "Dark Universe Overtime - - RU",
+   "nexus": {
+    "game": "starfield",
+    "modId": 14983,
+    "fileId": 57020
+   },
+   "version": "1.1.3",
+   "versionMatch": true,
+   "archive": {
+    "nexusFileName": "Dark Universe - Overtime - RU-14983-1-1-3-1759083833.7z",
+    "size": 298045,
+    "sha256": "6ffe336d41cea9d2fee456f254407b92cb84d4e09c459fb229dfc22e020e31bb",
+    "localFileName": "Dark Universe - Overtime - RU-14983-1-1-3-1759083833.7z"
+   },
+   "translates": [
+    {
+     "modId": 14983,
+     "name": "Dark Universe - Overtime - RU"
+    }
+   ],
+   "author": "MrDmitrij",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 1
+   },
+   "plugins": [
+    "du_overtime.esm"
+   ],
+   "displayName": {
+    "ru": "Dark Universe - Overtime - RU - RU",
+    "en": "Dark Universe - Overtime - RU - RU"
+   }
+  },
+  {
+   "id": "Furnish Your Fleet - - RU",
+   "modFolder": "Furnish Your Fleet - - RU",
+   "nexus": {
+    "game": "starfield",
+    "modId": 12232,
+    "fileId": 49981
+   },
+   "version": "1.71",
+   "versionMatch": true,
+   "archive": {
+    "nexusFileName": "Furnish Your Fleet - RU v1.71-12232-1-71-1738322840.7z",
+    "size": 33734,
+    "sha256": "5f88d0f8524497652c81bed903da74ac7f18d4b36b7720bc190bfd11007ecde5",
+    "localFileName": "Furnish Your Fleet - RU v1.71-12232-1-71-1738322840.7z"
+   },
+   "translates": [
+    {
+     "modId": 12232,
+     "name": "Furnish Your Fleet - Russian translation"
+    }
+   ],
+   "author": "Dagnir",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 1
+   },
+   "plugins": [
+    "vivs_FurnishYourFleet.esm"
+   ],
+   "displayName": {
+    "ru": "Furnish Your Fleet - Russian translation - RU",
+    "en": "Furnish Your Fleet - Russian translation - RU"
+   }
+  },
+  {
+   "id": "SETI Ship Lights - - RU",
+   "modFolder": "SETI Ship Lights - - RU",
+   "nexus": {
+    "game": "starfield",
+    "modId": 16012,
+    "fileId": 60483
+   },
+   "version": "0.3.1",
+   "versionMatch": true,
+   "archive": {
+    "nexusFileName": "SETI - Ship Exterior True Illumination RUS-16012-0-3-1-1770740638.zip",
+    "size": 29693,
+    "sha256": "9bf334f7a5e8240a1d31c424abf9364c6fe83bd9260242bb4ddaef64681859ea",
+    "localFileName": "SETI - Ship Exterior True Illumination RUS-16012-0-3-1-1770740638.zip"
+   },
+   "translates": [
+    {
+     "modId": 16012,
+     "name": "SETI - Ship Exterior True Illumination RUS"
+    }
+   ],
+   "author": "Novichok",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 1
+   },
+   "plugins": [
+    "SETI_ShipLights_by_BosDragon.esm"
+   ],
+   "displayName": {
+    "ru": "SETI - Ship Exterior True Illumination RUS - RU",
+    "en": "SETI - Ship Exterior True Illumination RUS - RU"
+   },
+   "onlyWith": "high"
+  },
+  {
+   "id": "Cinematic Conversation Camera - RU",
+   "modFolder": "Cinematic Conversation Camera - RU",
+   "nexus": {
+    "game": "starfield",
+    "modId": 18926,
+    "fileId": 75299
+   },
+   "version": "1.2.0",
+   "versionMatch": true,
+   "archive": {
+    "nexusFileName": "96/9a/82/969a8293-e9b4-4c8f-b994-e6e767946793",
+    "size": 7428,
+    "sha256": "73434f1ef3bd3718ad1e6e8a2a141585614d6eb53a03192e196c5d56bb9a2df6",
+    "localFileName": "CinematicConversationCameraSF RUS 18926 1.2.0.7z"
+   },
+   "translates": [
+    {
+     "modId": 18926,
+     "name": "Cinematic Conversation Camera for Starfield"
+    }
+   ],
+   "author": "chosti",
+   "install": {
+    "type": "files",
+    "fomod": false,
+    "map": [
+     [
+      "CinematicConversationCameraSFStrings.json",
+      "SFSE/Plugins/CinematicConversationCameraSFStrings.json"
+     ]
+    ],
+    "fileCount": 1
+   },
+   "plugins": [],
+   "displayName": {
+    "ru": "Cinematic Conversation Camera for Starfield - RU",
+    "en": "Cinematic Conversation Camera for Starfield - RU"
    }
   }
  ]

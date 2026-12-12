@@ -2314,7 +2314,8 @@
   "FunkyPlay - Mod Armor Distribution Fix": {
    "hidden": true,
    "ru": "Наше исправление: броня из модов у NPC",
-   "en": "Our fix for armour from mods on NPCs"
+   "en": "Our fix for armour from mods on NPCs",
+   "author": "FunkyPlay"
   },
   "SavrenX Hair - SavrenX Hair 1K": {
    "ru": "Причёски SavrenX",
@@ -2362,6 +2363,390 @@
    "ru": "Русская озвучка основной игры. Поддержать автора: boosty.to/ngc404. Озвучку Shattered Space автор пока выпускает как альфу, её можно поставить вручную со страницы автора.",
    "en": "Russian voice-over for the main game. Support the author: boosty.to/ngc404. The author still releases the Shattered Space voice-over as an alpha, and you can install it by hand from the author's page.",
    "author": "NGC404"
+  },
+  "Starfield Memory Fixes - Memory Fixes": {
+   "author": "checker90"
+  },
+  "Starfield High Priority Launcher - SF High Priority Launcher": {
+   "author": "checker90"
+  },
+  "Royal Weathers  - An Immersive Starfield Climate Overhaul - Royal Weathers - Textures": {
+   "author": "JaeDL - Starborn Royalty Knights"
+  },
+  "The Eyes of Beauty - Starfield Edition - The Eyes of Beauty - Replacer Installer tool": {
+   "author": "LogRaam"
+  },
+  "SavrenX Hair - SavrenX Hair 2K": {
+   "author": "SavrenX"
+  },
+  "Dreaming Star - Main Menu - Main Menu Music - Pause Menu - Loading Screens - Magazines - Artifact Visions - DreamingStarMainMenu4Remastered4k": {
+   "author": "Sklohe"
+  },
+  "High-Resolution Planet Textures": {
+   "author": "checker90"
+  },
+  "KZ Aggregation of Scraps": {
+   "author": "Kryo Zet"
+  },
+  "ENHANCE Outfits - Tank Tops and Mini Skirts - ZY5 Tank Top and Miniskirts": {
+   "author": "ZY20042"
+  },
+  "ENHANCE Slooty Flightsuit - Standalone Outfit. ESM (Light) - ZY1S Slooty Flightsuit": {
+   "author": "ZY20042"
+  },
+  "Remove Ecliptic spacesuits in breathable conditions - Ecliptic No Suit": {
+   "author": "gtaman9 Kryo Zet"
+  },
+  "ZBB - Yoga swimsuit (optional)": {
+   "author": "ZoNE79"
+  },
+  "STARQUEEN 5 - Starfield Female Skin Textures (SFST) - FA - STARQUEEN 5 - Starfield Female Skin Textures": {
+   "author": "Fireapple Gaming"
+  },
+  "Русский перевод Starfield (Segnet)": {
+   "author": "Segnetofaza team"
+  },
+  "Acculander Thruster Fix": {
+   "author": "wankingSkeever"
+  },
+  "Depleted Uranium Rounds Fix": {
+   "author": "lKocMoHaBTl"
+  },
+  "Eyewitness Startup Fix": {
+   "author": "ferrari365"
+  },
+  "Flying Leaves Fix": {
+   "author": "luxor8071"
+  },
+  "Following Asteroids Fix": {
+   "author": "wankingSkeever"
+  },
+  "Rug Seam Fix": {
+   "author": "SkyBorik"
+  },
+  "Trackers Alliance Space Bounties Fix": {
+   "author": "EgoBallistic"
+  },
+  "Freeze Fix": {
+   "author": "baekordzn"
+  },
+  "Inventory Rotation Fix": {
+   "author": "taosecurity"
+  },
+  "Constellation Followers TGAH Patch": {
+   "author": "MosherH"
+  },
+  "Constellation Followers Dialogues": {
+   "author": "MosherH"
+  },
+  "Compact Mission Menu": {
+   "author": "Stentorious"
+  },
+  "Favorites Menu Grid": {
+   "author": "LX6R"
+  },
+  "Ship Power Allocation Fix": {
+   "author": "wankingSkeever"
+  },
+  "Complete Planet Survey": {
+   "author": "pjmagee"
+  },
+  "Starware Search Engine": {
+   "author": "LarannKiar"
+  },
+  "Scanner Path Improvements": {
+   "author": "LarannKiar"
+  },
+  "Landing Bay Cargo Access": {
+   "author": "skinnypig2"
+  },
+  "Summoning of Ship": {
+   "author": "wankingSkeever"
+  },
+  "Terran Armada Delayed": {
+   "author": "Aurelianis"
+  },
+  "Eat and Drink Animations": {
+   "author": "EagleFour"
+  },
+  "Aid Animations": {
+   "author": "EagleFour"
+  },
+  "Running with Hands": {
+   "author": "neeher"
+  },
+  "Height Variance": {
+   "author": "najt42"
+  },
+  "Facial Expression Enhancement": {
+   "author": "coconuthead2129"
+  },
+  "FullMagazines": {
+   "author": "AlexeyLepestkov"
+  },
+  "Functional Decor": {
+   "author": "Betamax76"
+  },
+  "Dark Universe Overtime": {
+   "author": "kaosnyrb"
+  },
+  "Dogs N Cats": {
+   "author": "comespm"
+  },
+  "Furnished Starborn Ship": {
+   "author": "GrafPanzer"
+  },
+  "Furnish Your Fleet": {
+   "author": "Miss O Plays"
+  },
+  "More Visualized Docking": {
+   "author": "lKocMoHaBTl"
+  },
+  "SOL Outpost Lighting": {
+   "author": "BosDragon"
+  },
+  "Civilian Traffic": {
+   "author": "najt42"
+  },
+  "Vacuum Muffle": {
+   "author": "DysNovus"
+  },
+  "GalBank Signages": {
+   "author": "aogara"
+  },
+  "Multilingual Neon Adverts": {
+   "author": "najt42"
+  },
+  "Camera Noise": {
+   "author": "VirusRabby"
+  },
+  "Upgrade Module Sense": {
+   "author": "wolkmueller"
+  },
+  "Cinematic Conversation Camera": {
+   "author": "chosti"
+  },
+  "Civilian POIs": {
+   "author": "najt42"
+  },
+  "Just Simple Holsters": {
+   "author": "Rebelember"
+  },
+  "Player Helmet Animation": {
+   "author": "EagleFour"
+  },
+  "Ship AI Performance Fix": {
+   "author": "XxshaokhonxX"
+  },
+  "Turret Limit Fix": {
+   "author": "XxshaokhonxX"
+  },
+  "Color Your Ship Interiors": {
+   "author": "X2357"
+  },
+  "Rabbit's Real Lights Akila": {
+   "author": "RabbitDoesStuff"
+  },
+  "SETI Ship Lights": {
+   "author": "BosDragon"
+  },
+  "Immersive Star Colours": {
+   "author": "Fuar"
+  },
+  "Nice Vending Machines": {
+   "author": "Antiwomaagnot"
+  },
+  "Attractive Drinks": {
+   "author": "Antiwomaagnot"
+  },
+  "X2357 Weapon Skins": {
+   "author": "X-2357"
+  },
+  "X2357 Armor Skins": {
+   "author": "X-2357"
+  },
+  "Ultima Vestigia": {
+   "author": "Schniet"
+  },
+  "MAST Elevated": {
+   "author": "DayDreamer"
+  },
+  "Realistic Poster (18+)": {
+   "author": "Antiwomaagnot"
+  },
+  "Cosmic Charms (18+)": {
+   "author": "KennethIrons"
+  },
+  "Allied Assault Rifle AA-15 - RU": {
+   "author": "MrDmitrij"
+  },
+  "Anchorpoint Expanded - RU": {
+   "author": "MrDmitrij"
+  },
+  "ARX-15 (Vanilla Version) - RU": {
+   "author": "MrDmitrij"
+  },
+  "Avontech Shipyards Rus": {
+   "author": "Bulgat2012"
+  },
+  "Bedlam - Dungeon Randomizer Russian": {
+   "author": "Un8alanced"
+  },
+  "Better Explosives - An Explosive Overhaul - RU": {
+   "author": "MrDmitrij"
+  },
+  "Better Living II - Outpost Stuff - RU v1.0": {
+   "author": "dagnir77"
+  },
+  "CharGenMenu RU": {
+   "author": "Milota50"
+  },
+  "Echoes of Cydonia - RU": {
+   "author": "MrDmitrij"
+  },
+  "Eit Clothiers Plus - Russian": {
+   "author": "Death3IHOH"
+  },
+  "G36C Redux - RU": {
+   "author": "MrDmitrij"
+  },
+  "Hopetech Ship Hab (HSHE)RUS": {
+   "author": "Bulgat2012"
+  },
+  "Immersive Cargo Halls Rus": {
+   "author": "Bulgat2012"
+  },
+  "KZ Meridian Transit Regalia - RU": {
+   "author": "MrDmitrij"
+  },
+  "KZ Tachyonic Core Arsenal - RU": {
+   "author": "MrDmitrij"
+  },
+  "KZ Techno-Corporate Repository - RU": {
+   "author": "MrDmitrij"
+  },
+  "KZ United Colonies Depository - RU Translation": {
+   "author": "MosherH"
+  },
+  "KZ Venatorial Frontiers Armory - RU Translation": {
+   "author": "MosherH"
+  },
+  "M4A1 Assault Rifle 1.01 RU": {
+   "author": "Milota50"
+  },
+  "Marika The Deputy - A Visual Replacer - RU": {
+   "author": "MrDmitrij"
+  },
+  "Nem's Deco Pack - RU": {
+   "author": "MrDmitrij"
+  },
+  "Outpost Habs Expanded - RU": {
+   "author": "MrDmitrij"
+  },
+  "Place Doors Yourself Rus": {
+   "author": "Bulgat2012"
+  },
+  "Navigate Using City Terminal Rus": {
+   "author": "SurTis"
+  },
+  "Sit To Add Ship To Fleet - RU Translation": {
+   "author": "MosherH"
+  },
+  "Starfield Fleet Expansion - Russian Translation": {
+   "author": "Waillio"
+  },
+  "Starfield Neuroamps Russian Translation": {
+   "author": "Death3IHOH"
+  },
+  "StarUI HUD RU": {
+   "author": "MrBeard8"
+  },
+  "StarUI Inventory - Russian Translation": {
+   "author": "TehnoMag55"
+  },
+  "StarUI Workbench - Russian": {
+   "author": "Nitablade"
+  },
+  "The Den Astrodynamics Rus": {
+   "author": "Drelazz"
+  },
+  "Upgraded Companions - RU": {
+   "author": "MrDmitrij"
+  },
+  "Var'uun'kai - Dazra - Furnished Player Home - RU": {
+   "author": "MrDmitrij"
+  },
+  "Winds of Akila -RU": {
+   "author": "MrDmitrij"
+  },
+  "ZoNE79 Clothing Pack - Russian Translation": {
+   "author": "Death3IHOH"
+  },
+  "Ammo Framework - RU": {
+   "author": "MrDmitrij"
+  },
+  "Paradiso Evolved - RU": {
+   "author": "MrDmitrij"
+  },
+  "Royal Weathers - Climate and Proc Gen - RU": {
+   "author": "MrDmitrij"
+  },
+  "Royal Weathers - Va'Ruun'kai - RU": {
+   "author": "MrDmitrij"
+  },
+  "Supply Mission Fix - RU": {
+   "author": "MrDmitrij"
+  },
+  "Better Living I - Outpost Stuff - RU v2.2": {
+   "author": "dagnir77"
+  },
+  "Enemies Boarding My Ship (RUS)": {
+   "author": "Krasgerts"
+  },
+  "Stroud Premium Edition (RUS)": {
+   "author": "Krasgerts"
+  },
+  "Immersive Landing Ramps - Russian Translation": {
+   "author": "Death3IHOH"
+  },
+  "Owl Tech Ship Living - RU translation": {
+   "author": "MosherH"
+  },
+  "Wicked Outpost Projeckt 2 v2.0.2 RU": {
+   "author": "ziv07"
+  },
+  "BattensWrecksRUS": {
+   "author": "VallesSpb"
+  },
+  "KZ Aggregation of Scraps - RU": {
+   "author": "MrDmitrij"
+  },
+  "Legacy's End - Wild Card - RU": {
+   "author": "sdollev"
+  },
+  "Localized Text Restorer": {
+   "author": "Firewooddoge"
+  },
+  "Functional Decor - RU": {
+   "author": "MrDmitrij"
+  },
+  "FullMagazines - RU": {
+   "author": "AlexeyLepestkov"
+  },
+  "Summoning of Ship - - RU": {
+   "author": "MosherH"
+  },
+  "Dark Universe Overtime - - RU": {
+   "author": "MrDmitrij"
+  },
+  "Furnish Your Fleet - - RU": {
+   "author": "Dagnir"
+  },
+  "SETI Ship Lights - - RU": {
+   "author": "Novichok"
+  },
+  "Cinematic Conversation Camera - RU": {
+   "author": "chosti"
   }
  }
 }

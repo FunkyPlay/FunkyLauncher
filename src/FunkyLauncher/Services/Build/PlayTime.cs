@@ -104,7 +104,7 @@ public static class PlayTime
             DockPanel.SetDock(label, Dock.Bottom);
             col.Children.Add(label);
             var h = days[i].TotalMinutes <= 0 ? 4 : Math.Max(6, 90 * days[i].TotalMinutes / max);
-            col.Children.Add(new Border { Height = h, VerticalAlignment = VerticalAlignment.Bottom, CornerRadius = new CornerRadius(6), Background = Ui.Pink, Opacity = days[i].TotalMinutes <= 0 ? 0.25 : 0.9, ToolTip = Ui.Hours(days[i]) });
+            col.Children.Add(new Border { Height = h, VerticalAlignment = VerticalAlignment.Bottom, CornerRadius = new CornerRadius(6), Background = Ui.Link, Opacity = days[i].TotalMinutes <= 0 ? 0.25 : 0.9, ToolTip = Ui.Hours(days[i]) });
             bars.Children.Add(col);
         }
         Grid.SetColumn(bars, 1);

@@ -21,7 +21,7 @@ public static partial class Mo2Profile
     public static bool IsNexusList(Modlist m) => m.Installer == "nexus" || m.InstallerNext == "nexus";
 
     /// <summary>Folder → wanted (true) / known but not wanted (false), for every mod of every pack.</summary>
-    private static Dictionary<string, bool> Wanted(Settings s, Modlist m, int? tier = null)
+    internal static Dictionary<string, bool> Wanted(Settings s, Modlist m, int? tier = null)
     {
         var map = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
         var replaced = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -376,8 +376,18 @@ public static partial class Mo2Profile
             var empty = File.Exists(dst) && new FileInfo(dst).Length == 0;
             if (File.Exists(dst) && !empty) continue;
             if (mine != null && File.Exists(mine) && new FileInfo(mine).Length > 0) File.Copy(mine, dst, true);
-            else if (!File.Exists(dst)) File.WriteAllText(dst, "");
+            else File.WriteAllText(dst, FirstPrefs(ini));
         }
+    }
+
+    /// <summary>Fallout 4 chat 13.12 (players: «the game runs only in a window»): a game never started before has no
+    /// Fallout4Prefs.ini of its own, and an empty one starts it in a small window. Then: borderless, the main screen's size.</summary>
+    private static string FirstPrefs(string ini)
+    {
+        if (!ini.Equals("Fallout4Prefs.ini", StringComparison.OrdinalIgnoreCase)) return "";
+        var b = System.Windows.Forms.Screen.PrimaryScreen?.Bounds;
+        if (b is not { Width: > 0, Height: > 0 } r) return "";
+        return $"[Display]\r\nbFull Screen=0\r\nbBorderless=1\r\niSize W={r.Width}\r\niSize H={r.Height}\r\n";
     }
 
     /// <summary>Sets key=value in [section] of an INI file (adds the section / key if missing), keeping everything else.</summary>

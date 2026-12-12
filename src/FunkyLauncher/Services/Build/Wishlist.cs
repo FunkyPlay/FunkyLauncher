@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using System.Globalization;
 using System.Net.Http;
@@ -123,27 +123,36 @@ public static class Wishlist
 
         // style v5 (Design launcher_wish, Funky "да, берём" 01.12): "My list" with "Update prices ›" on top, the search inside the card
         var head = new DockPanel { Margin = new Thickness(0, 0, 0, 12) };
-        if (d.Wish.Count > 0)
+        // Design 11.12: the text below names "Discounts in Telegram" and "Update prices", so both are on screen at once as glass
+        // buttons, also with an empty list ("Update prices" is off then: nothing to update). With games on the list each row
+        // has its own "Discounts in Telegram", so the general one is only for the empty list. Telegram only in Russian.
+        var headButtons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        if (d.Wish.Count == 0 && Core.Loc.Lang != "en")
+            headButtons.Children.Add(Ui.Button(Ui.T("Скидки в Telegram", "Discounts in Telegram"), () => { try { Process.Start(new ProcessStartInfo(Bot) { UseShellExecute = true }); } catch { } }));
+        async void Update()
         {
-            var upd = new TextBlock { Text = Ui.T("Обновить цены", "Update prices"), FontSize = 13.5, FontWeight = FontWeights.SemiBold, Foreground = Ui.Cyan, Cursor = System.Windows.Input.Cursors.Hand, VerticalAlignment = VerticalAlignment.Center };
-            upd.MouseLeftButtonUp += async (_, _) =>
-            {
-                status.Text = Ui.T("Обновляю цены…", "Updating prices…");
-                await RefreshAsync();
-                Fill(root);
-            };
-            DockPanel.SetDock(upd, Dock.Right);
-            head.Children.Add(upd);
+            status.Text = Ui.T("Обновляю цены…", "Updating prices…");
+            await RefreshAsync();
+            Fill(root);
         }
-        head.Children.Add(new TextBlock { Text = Ui.T("Мой список", "My list"), FontFamily = (FontFamily)Application.Current.FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 22 });
+        var upd = Ui.Button(Ui.T("Обновить цены", "Update prices"), Update);
+        upd.Margin = new Thickness(0);
+        upd.IsEnabled = d.Wish.Count > 0;
+        headButtons.Children.Add(upd);
+        DockPanel.SetDock(headButtons, Dock.Right);
+        head.Children.Add(headButtons);
+        // iOS style (Design 11.12): the group head in small capitals
+        var listHead = Ui.Title(Ui.T("Мой список", "My list"));
+        listHead.Margin = new Thickness(0); listHead.VerticalAlignment = VerticalAlignment.Center;
+        head.Children.Add(listHead);
         root.Children.Add(head);
         // Funky 01.12 (24): what this is and how it works, in two lines
-        root.Children.Add(new TextBlock { Text = Ui.T("Добавь игры, которые хочешь купить, - лаунчер покажет цену и скидку. Хочешь узнать, когда подешевеет, - жми «Скидки в Telegram», бот напишет сам.",
-            "Add the games you want to buy - the launcher shows the price and the discount. Want to know when it gets cheaper? Press \"Discounts in Telegram\" and the bot writes to you."),
-            FontSize = 13.5, LineHeight = 20, TextWrapping = TextWrapping.Wrap, Foreground = Ui.Muted, Margin = new Thickness(0, -4, 0, 14) });
+        root.Children.Add(new TextBlock { Text = Ui.T("Добавь игры, которые хочешь купить, лаунчер покажет цену и скидку. Хочешь узнать, когда подешевеет, жми «Скидки в Telegram», бот напишет сам.",
+            "Add the games you want to buy, the launcher shows the price and the discount."),
+            FontSize = 12.5, FontWeight = FontWeights.Light, LineHeight = 18, TextWrapping = TextWrapping.Wrap, Foreground = Ui.Text2, Margin = new Thickness(0, 0, 0, 14) });
 
         // find and add
-        var search = new TextBox { Height = 44, FontSize = 13.5, VerticalContentAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0), ToolTip = Ui.T("Название игры", "Game title") };
+        var search = new TextBox { Height = 39, FontSize = 13, VerticalContentAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0), ToolTip = Ui.T("Название игры", "Game title") };
         var found = new StackPanel();
         async void Find()
         {
@@ -165,12 +174,12 @@ public static class Wishlist
             }
         }
         search.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter) Find(); };
-        var find = Ui.Button(Ui.T("Найти игру", "Find a game"), Find, height: 44);
+        var find = Ui.Button(Ui.T("Найти игру", "Find a game"), Find, primary: true); // the one main pill of the page
         find.Margin = new Thickness(0);
         var searchRow = new DockPanel();
         DockPanel.SetDock(find, Dock.Right);
         searchRow.Children.Add(find);
-        var hint = new TextBlock { Text = Ui.T("Название игры, например Cyberpunk 2077", "Game title, e.g. Cyberpunk 2077"), Foreground = Ui.Muted, FontSize = 13.5, Margin = new Thickness(14, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false };
+        var hint = new TextBlock { Text = Ui.T("Название игры, например Cyberpunk 2077", "Game title, e.g. Cyberpunk 2077"), Foreground = Ui.Secondary, FontSize = 13, Margin = new Thickness(14, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false };
         search.TextChanged += (_, _) => hint.Visibility = search.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         var searchHost = new Grid { Margin = new Thickness(0, 0, 10, 0) };
         search.Margin = new Thickness(0);
@@ -182,45 +191,45 @@ public static class Wishlist
         root.Children.Add(status);
         root.Children.Add(new Border { Height = 1, Background = (Brush)Application.Current.FindResource("Line"), Margin = new Thickness(0, 12, 0, 0) });
         if (d.Wish.Count == 0) root.Children.Add(Ui.Text(Ui.T("Пусто: найди игру выше.", "Empty: find a game above."), top: 4));
-        string[] colors = { "#FF3FD2", "#7AE8FF", "#FFB25C", "#8B7BFF", "#7CE38B" };
+        Color[] colors = { Views.ThemeColors.ResColor("WishTile1"), Views.ThemeColors.ResColor("WishTile2"), Views.ThemeColors.ResColor("WishTile3"), Views.ThemeColors.ResColor("WishTile4"), Views.ThemeColors.ResColor("WishTile5") };
         foreach (var g in d.Wish)
         {
             var row = new DockPanel { Margin = new Thickness(0, 8, 0, 8) };
             var tile = new Border { Width = 46, Height = 46, CornerRadius = new CornerRadius(10), Margin = new Thickness(0, 0, 14, 0),
-                Background = new LinearGradientBrush((Color)ColorConverter.ConvertFromString(colors[Math.Abs(g.Title.GetHashCode()) % colors.Length]), (Color)ColorConverter.ConvertFromString("#3C2AA8"), 45),
-                Child = new TextBlock { Text = g.Title.Length > 0 ? g.Title[..1].ToUpperInvariant() : "?", FontSize = 18, FontWeight = FontWeights.Bold, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
+                Background = new LinearGradientBrush(colors[Math.Abs(g.Title.GetHashCode()) % colors.Length], Views.ThemeColors.ResColor("WishTileEnd"), 45),
+                Child = new TextBlock { Text = g.Title.Length > 0 ? g.Title[..1].ToUpperInvariant() : "?", FontSize = 18, FontWeight = FontWeights.Bold, Foreground = Views.ThemeColors.Res("WishTileText"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
             DockPanel.SetDock(tile, Dock.Left);
             row.Children.Add(tile);
             var del = Ui.Button("✕", () => { d.Wish.Remove(g); BuildData.Save(); Fill(root); }, height: 34);
-            del.Width = 34; del.Padding = new Thickness(0); del.Margin = new Thickness(10, 0, 0, 0);
+            del.Width = 32; del.Padding = new Thickness(0); del.Margin = new Thickness(10, 0, 0, 0);
             del.ToolTip = Ui.T("Убрать из списка", "Remove from the list");
             DockPanel.SetDock(del, Dock.Right);
             row.Children.Add(del);
             var tg = Ui.Button(Ui.T("Скидки в Telegram", "Discounts in Telegram"), () => { try { Process.Start(new ProcessStartInfo(BotFor(g)) { UseShellExecute = true }); } catch { } }, height: 38); // style v5: a grey second button
             DockPanel.SetDock(tg, Dock.Right);
-            row.Children.Add(tg);
+            if (Core.Loc.Lang != "en") row.Children.Add(tg); // English (Funky 11.12): no Telegram
             var info = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             info.Children.Add(new TextBlock { Text = g.Title, FontSize = 14, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
             var price = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 3, 0, 0) };
             if (g.Price is decimal now)
             {
                 var cut = g.Old is decimal old && old > now && old > 0 ? (int)Math.Round(100 * (old - now) / old) : 0;
-                if (cut > 0) price.Children.Add(new TextBlock { Text = Usd(g.Old!.Value), FontSize = 12.5, Foreground = Ui.Muted, TextDecorations = TextDecorations.Strikethrough, Margin = new Thickness(0, 0, 8, 0) });
+                if (cut > 0) price.Children.Add(new TextBlock { Text = Usd(g.Old!.Value), FontSize = 12.5, Foreground = Ui.Muted, TextDecorations = TextDecorations.Strikethrough, Margin = new Thickness(0, 0, 8, 0) }); // Ui.Muted: the old price
                 price.Children.Add(new TextBlock { Text = now == 0 ? Ui.T("бесплатно", "free") : Usd(now), FontSize = 12.5, Foreground = Ui.TextBrush, Margin = new Thickness(0, 0, 8, 0) });
-                if (cut > 0) price.Children.Add(new Border { CornerRadius = new CornerRadius(6), Padding = new Thickness(6, 1, 6, 1), Background = new SolidColorBrush(Color.FromArgb(0x33, 0x7C, 0xE3, 0x8B)),
-                    Child = new TextBlock { Text = $"−{cut}%", FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = new SolidColorBrush(Color.FromRgb(0x7C, 0xE3, 0x8B)) } });
+                if (cut > 0) price.Children.Add(new Border { CornerRadius = new CornerRadius(6), Padding = new Thickness(6, 1, 6, 1), Background = Views.ThemeColors.Res("WishDiscountBg"),
+                    Child = new TextBlock { Text = $"−{cut}%", FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = Views.ThemeColors.Res("WishDiscountText") } });
             }
-            else price.Children.Add(new TextBlock { Text = Ui.T("цена появится после «Обновить цены»", "the price appears after \"Update prices\""), FontSize = 12.5, Foreground = Ui.Muted });
+            else price.Children.Add(new TextBlock { Text = Ui.T("цена появится после «Обновить цены»", "the price appears after \"Update prices\""), FontSize = 12, Foreground = Ui.Secondary });
             info.Children.Add(price);
             row.Children.Add(info);
             root.Children.Add(row);
-            root.Children.Add(new Border { Height = 1, Background = new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)) });
+            root.Children.Add(new Border { Height = 1, Background = Views.ThemeColors.Res("WishDivider") });
         }
         var last = d.Wish.Where(x => x.Checked != null).Select(x => x.Checked!.Value).DefaultIfEmpty().Max();
         root.Children.Add(Ui.Text(Ui.T("Цена в долларах, обновляется по кнопке «Обновить цены»", "The price is in US dollars and updates with \"Update prices\"") +
             (last != default ? Ui.T($" (последний раз {last:dd.MM HH:mm})", $" (last {last:dd.MM HH:mm})") : "") + ".", 12, top: 10));
-        root.Children.Add(Ui.Text(Ui.T("Список хранится только на этом ПК. Цены лаунчер спрашивает у магазинов напрямую и только по кнопке - на наш сервер ничего не уходит.",
-            "The list stays on this PC. The launcher asks the stores for prices directly and only by the button - nothing goes to our server."), 12, top: 2));
+        root.Children.Add(Ui.Text(Ui.T("Список хранится только на этом ПК. Цены лаунчер спрашивает у магазинов напрямую и только по кнопке: на наш сервер ничего не уходит.",
+            "The list stays on this PC. The launcher asks the stores for prices directly and only by the button: nothing goes to our server."), 12, top: 2));
     }
 }
 

@@ -122,22 +122,8 @@ public static class LauncherUpdate
 
         try
         {
-            using (var resp = await http.GetAsync(r.ExeUrl, HttpCompletionOption.ResponseHeadersRead, token))
-            {
-                resp.EnsureSuccessStatusCode();
-                var total = resp.Content.Headers.ContentLength ?? 0;
-                await using var src = await resp.Content.ReadAsStreamAsync(token);
-                await using var dst = File.Create(fresh);
-                var buf = new byte[1 << 16];
-                long done = 0;
-                int n;
-                while ((n = await src.ReadAsync(buf, token)) > 0)
-                {
-                    await dst.WriteAsync(buf.AsMemory(0, n), token);
-                    done += n;
-                    if (total > 0) progress.Report((double)done / total);
-                }
-            }
+            // 11.12: through Downloader (continues after a break); the SHA-256 below still decides
+            await Downloader.GetFileAsync(r.ExeUrl, fresh, 0, (done, total) => { if (total > 0) progress.Report((double)done / total); }, token, "Funky Launcher", canContinue: false);
             string actual;
             await using (var f = File.OpenRead(fresh)) actual = Convert.ToHexString(await SHA256.HashDataAsync(f, token));
             if (!actual.Equals(expected, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("SHA-256 mismatch");

@@ -61,7 +61,7 @@ public sealed class LicensesWindow : Window
         WindowStartupLocation = WindowStartupLocation.CenterOwner; ShowInTaskbar = false;
         Background = (Brush)Application.Current.FindResource("Bg");
         FontFamily = (FontFamily)Application.Current.FindResource("UiFont");
-        Foreground = Brushes.White;
+        Foreground = ThemeColors.Res("CodeWindowText");
 
         var root = new DockPanel { Margin = new Thickness(22, 18, 22, 18) };
         var head = new StackPanel { Margin = new Thickness(0, 0, 0, 12) };
@@ -82,7 +82,7 @@ public sealed class LicensesWindow : Window
         DockPanel.SetDock(buttons, Dock.Bottom);
         root.Children.Add(buttons);
 
-        var list = new ListBox { Width = 240, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Foreground = Brushes.White, FontSize = 13 };
+        var list = new ListBox { Width = 240, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Foreground = ThemeColors.Res("LicensesListText"), FontSize = 13 };
         foreach (var f in Files) list.Items.Add(f);
         DockPanel.SetDock(list, Dock.Left);
         root.Children.Add(list);
@@ -91,7 +91,7 @@ public sealed class LicensesWindow : Window
             IsReadOnly = true, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             VerticalAlignment = VerticalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Top, Height = double.NaN,
             AcceptsReturn = true, FontFamily = new FontFamily("Consolas"), FontSize = 12, Margin = new Thickness(12, 0, 0, 0), Padding = new Thickness(10),
-            Background = new SolidColorBrush(Color.FromRgb(0x14, 0x15, 0x1E)), Foreground = new SolidColorBrush(Color.FromRgb(0xD9, 0xDA, 0xE6)), BorderThickness = new Thickness(0),
+            Background = ThemeColors.Res("LicensesTextBg"), Foreground = ThemeColors.Res("LicensesTextFg"), BorderThickness = new Thickness(0),
         };
         root.Children.Add(text);
         list.SelectionChanged += (_, _) => { if (list.SelectedItem is string f) { text.Text = Text(f); text.ScrollToHome(); } };

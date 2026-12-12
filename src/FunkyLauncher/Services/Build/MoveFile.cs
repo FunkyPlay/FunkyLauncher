@@ -101,7 +101,7 @@ public static class MoveFile
             using (var w = new StreamWriter(z.CreateEntry("manifest.json").Open())) w.Write(manifest.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
             foreach (var m in mods.Where(m => m.SaveFolder != null && Directory.Exists(m.SaveFolder)))
             {
-                progress(Ui.T("Сохранения: ", "Saves: ") + m.Title);
+                progress(Ui.T("Сохранения: ", "Saves: ") + m.Name);
                 foreach (var f in Directory.EnumerateFiles(m.SaveFolder!, "*", SearchOption.AllDirectories))
                 {
                     try
@@ -171,8 +171,8 @@ public static class MoveFile
     {
         root.Children.Clear();
         root.Children.Add(Ui.Title(Ui.T("Переезд на новый ПК", "Moving to a new PC")));
-        root.Children.Add(Ui.Text(Ui.T("1) Здесь: «Собрать файл переезда» - сохранения всех установленных сборок, настройки лаунчера, твои профили и пресеты, список сборок. 2) На новом ПК: поставь лаунчер, «Загрузить файл переезда», потом установи сборки из списка.",
-            "1) Here: \"Make a move file\" - saves of all installed modlists, launcher settings, your profiles and presets, the modlist list. 2) On the new PC: install the launcher, \"Load a move file\", then install the modlists from the list."), bottom: 6));
+        root.Children.Add(Ui.Text(Ui.T("1) Здесь: «Собрать файл переезда»: сохранения всех установленных сборок, настройки лаунчера, твои профили и пресеты, список сборок. 2) На новом ПК: поставь лаунчер, «Загрузить файл переезда», потом установи сборки из списка.",
+            "1) Here: \"Make a move file\": saves of all installed modlists, launcher settings, your profiles and presets, the modlist list. 2) On the new PC: install the launcher, \"Load a move file\", then install the modlists from the list."), bottom: 6));
         var status = Ui.Text("", 12.5, Ui.Cyan, top: 6);
         root.Children.Add(Ui.Row(
             Ui.Button(Ui.T("Собрать файл переезда…", "Make a move file…"), async () =>
@@ -189,7 +189,7 @@ public static class MoveFile
                 try
                 {
                     var (man, saves) = Peek(dlg.FileName);
-                    var mods = (man["modlists"] as JsonArray)?.Select(x => $"• {x?["title"]} {x?["version"]} ({x?["game"]})" + (saves.TryGetValue(x?["id"]?.GetValue<string>() ?? "", out var n) ? Ui.T($" - файлов сохранений: {n}", $" - save files: {n}") : "")) ?? Array.Empty<string>();
+                    var mods = (man["modlists"] as JsonArray)?.Select(x => $"• {x?["title"]} {x?["version"]} ({x?["game"]})" + (saves.TryGetValue(x?["id"]?.GetValue<string>() ?? "", out var n) ? Ui.T($", файлов сохранений: {n}", $", save files: {n}") : "")) ?? Array.Empty<string>();
                     if (!Ui.Ask(Ui.T($"Файл с ПК «{man["pc"]}» от {man["date"]}.\n\nСборки:\n{string.Join("\n", mods)}\n\nПеренести настройки и сохранения? Сохранения, которые уже есть на этом ПК, не заменяются.",
                                      $"File from PC \"{man["pc"]}\", {man["date"]}.\n\nModlists:\n{string.Join("\n", mods)}\n\nApply settings and saves? Saves already on this PC are not replaced."))) return;
                     status.Text = Ui.T("Переношу…", "Applying…");

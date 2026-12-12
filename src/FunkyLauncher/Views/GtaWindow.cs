@@ -24,7 +24,15 @@ public sealed class GtaWindow : Window
     private string? _game;
     private bool _busy;
 
-    public static void Show(Window owner, Settings s, Modlist m) => new GtaWindow(s, m) { Owner = owner }.ShowDialog();
+    public static void Show(Window owner, Settings s, Modlist m)
+    {
+        var w = new GtaWindow(s, m) { Owner = owner };
+        // iOS style (Design 11.12): a glass sheet over the dimmed, blurred launcher, as high as the launcher allows
+        if (owner is { IsLoaded: true, ActualHeight: > 200 }) w.Height = Math.Min(w.Height, owner.ActualHeight - 20);
+        var undim = Dialog.Dim(owner);
+        try { w.ShowDialog(); }
+        finally { undim?.Invoke(); }
+    }
 
     /// <summary>For --shots: the page for a given game folder, not shown on screen.</summary>
     internal static (FrameworkElement Body, Brush Bg, double Width, double Height) ForShots(Settings s, Modlist m, string game)
@@ -33,7 +41,7 @@ public sealed class GtaWindow : Window
         w.Render();
         var body = (FrameworkElement)w.Content;
         w.Content = null;
-        return (body, w.Background, w.Width, w.Height);
+        return (body, R("Bg"), w.Width, w.Height);
     }
 
     private static Brush R(string key) => (Brush)Application.Current.FindResource(key);
@@ -43,39 +51,55 @@ public sealed class GtaWindow : Window
     {
         _s = s; _m = m;
         Title = "Grand Theft Auto V Enhanced";
-        Width = 760; Height = 820; MinWidth = 600; MinHeight = 560;
+        // iOS style (Design 11.12): a glass sheet 760 wide (+ room for its shadow), no Windows frame
+        Width = 760 + 48; Height = 820 + 48; ResizeMode = ResizeMode.NoResize;
         WindowStartupLocation = WindowStartupLocation.CenterOwner; ShowInTaskbar = false;
-        Background = R("Bg");
+        WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = Brushes.Transparent;
         FontFamily = (FontFamily)Application.Current.FindResource("UiFont");
-        Foreground = Brushes.White;
+        Foreground = ThemeColors.Res("CodeWindowText");
 
-        var root = new DockPanel { Margin = new Thickness(26, 22, 26, 22) };
+        var root = new DockPanel { Margin = new Thickness(32, 29, 32, 23) };
         var head = new StackPanel();
-        head.Children.Add(new TextBlock { Text = "GRAND THEFT AUTO V ENHANCED", FontSize = 22, FontWeight = FontWeights.Bold });
-        head.Children.Add(new TextBlock { Text = Loc.T("gta.intro"), FontSize = 13, Foreground = R("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 12) });
+        var top = new DockPanel();
+        var close = new Button
+        {
+            Content = "\u2715", Width = 24, Height = 24, Padding = new Thickness(0), FontSize = 11, FontWeight = FontWeights.Light, VerticalAlignment = VerticalAlignment.Top,
+            Style = St("SecondaryButton"), Background = ThemeColors.Res("SheetClose"), BorderBrush = Brushes.Transparent,
+            Foreground = ThemeColors.Res("SheetCloseText"), Margin = new Thickness(12, 0, 0, 0),
+        };
+        close.Click += (_, _) => { if (!_busy) Close(); };
+        DockPanel.SetDock(close, Dock.Right);
+        top.Children.Add(close);
+        top.Children.Add(new TextBlock { Text = "Grand Theft Auto V Enhanced", FontSize = 21, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        head.Children.Add(top);
+        head.Children.Add(new TextBlock { Text = Loc.T("gta.intro"), FontSize = 13, FontWeight = FontWeights.Light, LineHeight = 19, Foreground = R("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 12) });
         // Funky 26.11: GTA comes in 0.1.24 as a beta -> say so on top and ask the players to report what they find
         var beta = new DockPanel { Margin = new Thickness(0, 0, 0, 12) };
-        var report = new Button { Content = Loc.T("flaw.button"), Style = St("SecondaryButton"), Height = 32, Padding = new Thickness(12, 0, 12, 0), Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        var report = new Button { Content = Loc.T("flaw.button"), Style = St("SecondaryButton"), Height = 32, FontSize = 12.5, Padding = new Thickness(12, 0, 12, 0), Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        Glass.SetRadius(report, 10);
         report.Click += (_, _) => FlawWindow.Open(this, _s, _m);
         DockPanel.SetDock(report, Dock.Right);
         beta.Children.Add(report);
         var betaText = new TextBlock { FontSize = 13, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
-        betaText.Inlines.Add(new System.Windows.Documents.Run(Loc.T("gta.beta.badge") + "  ") { Foreground = R("Pink"), FontWeight = FontWeights.Bold });
-        betaText.Inlines.Add(new System.Windows.Documents.Run(Loc.T("gta.beta.text")) { Foreground = R("Cyan") });
+        betaText.Inlines.Add(new System.Windows.Documents.Run(Loc.T("gta.beta.badge") + "  ") { Foreground = R("PcWarning"), FontWeight = FontWeights.SemiBold });
+        betaText.Inlines.Add(new System.Windows.Documents.Run(Loc.T("gta.beta.text")) { Foreground = R("Secondary") });
         beta.Children.Add(betaText);
         head.Children.Add(beta);
         DockPanel.SetDock(head, Dock.Top);
         root.Children.Add(head);
 
         var buttons = new DockPanel { Margin = new Thickness(0, 14, 0, 0) };
-        _restore = new Button { Content = Loc.T("gta.restore"), Style = St("SecondaryButton"), Height = 42, Padding = new Thickness(18, 0, 18, 0) };
+        _restore = new Button { Content = Loc.T("gta.restore"), Style = St("SecondaryButton"), Height = 39, FontSize = 13.5, Padding = new Thickness(18, 0, 18, 0) };
+        Glass.SetRadius(_restore, 12);
         _restore.Click += async (_, _) => await RestoreAsync();
         DockPanel.SetDock(_restore, Dock.Left);
         buttons.Children.Add(_restore);
         var right = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
-        _play = new Button { Content = Loc.T("gta.play"), Style = St("SecondaryButton"), Height = 42, Padding = new Thickness(22, 0, 22, 0), Margin = new Thickness(0, 0, 10, 0) };
+        _play = new Button { Content = Loc.T("gta.play"), Style = St("SecondaryButton"), Height = 39, FontSize = 13.5, Padding = new Thickness(22, 0, 22, 0), Margin = new Thickness(0, 0, 9, 0) };
+        Glass.SetRadius(_play, 12);
         _play.Click += (_, _) => Play();
-        _install = new Button { Content = Loc.T("gta.install"), Style = St("PrimaryButton"), Height = 42, FontSize = 15, Padding = new Thickness(26, 0, 26, 0) };
+        _install = new Button { Content = Loc.T("gta.install"), Style = St("MainButton"), Height = 39, FontSize = 13.5, Padding = new Thickness(26, 0, 26, 0) };
+        Glass.SetRadius(_install, 12);
         _install.Click += async (_, _) => await InstallAsync();
         right.Children.Add(_play);
         right.Children.Add(_install);
@@ -87,7 +111,9 @@ public sealed class GtaWindow : Window
         root.Children.Add(bottom);
 
         root.Children.Add(new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = _body });
-        Content = root;
+        Content = Dialog.Card(root, dense: true);
+        KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Escape && !_busy) Close(); };
+        MouseLeftButtonDown += (_, e) => { try { if (e.ButtonState == System.Windows.Input.MouseButtonState.Pressed) DragMove(); } catch { } };
         Loaded += async (_, _) => await FindGameAsync();
     }
 
@@ -135,7 +161,7 @@ public sealed class GtaWindow : Window
         row.Children.Add(new TextBlock
         {
             Text = _game ?? Loc.T("gta.folder.none"), FontSize = 13, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap,
-            Foreground = _game == null ? R("Pink") : Brushes.White,
+            Foreground = _game == null ? R("PcWarning") : ThemeColors.Res("GtaText"),
         });
         folder.Children.Add(row);
         _body.Children.Add(Wrap(folder));
@@ -154,14 +180,17 @@ public sealed class GtaWindow : Window
             var lvl = i;
             var b = new Button
             {
-                Content = Loc.T(keys[i]), Height = 36, Padding = new Thickness(16, 0, 16, 0), Margin = new Thickness(0, 0, 8, 0),
-                Style = St(Level == i ? "PrimaryButton" : "SecondaryButton"), IsEnabled = !_busy && (i == 0 || nve),
+                // iOS style: the picked version is a brighter glass with a check, not pink (pink is only "Install")
+                Content = (Level == i ? "\u2713 " : "") + Loc.T(keys[i]), Height = 34, FontSize = 13, Padding = new Thickness(16, 0, 16, 0), Margin = new Thickness(0, 0, 8, 0),
+                Style = St("SecondaryButton"), IsEnabled = !_busy && (i == 0 || nve),
             };
+            Glass.SetRadius(b, 10);
+            if (Level == i) { b.Background = R("SecondaryBgHover"); b.BorderBrush = R("GlassBorder"); b.FontWeight = FontWeights.SemiBold; }
             b.Click += (_, _) => { Level = lvl; Render(); };
             seg.Children.Add(b);
         }
         ver.Children.Add(seg);
-        if (!nve) ver.Children.Add(Muted(Loc.T("gta.version.nonve"), R("Cyan")));
+        if (!nve) ver.Children.Add(Muted(Loc.T("gta.version.nonve"), R("Link")));
         else ver.Children.Add(Muted(Loc.T("gta.version.advice")));
         // 0.1.24 (Legal 26.11): the authors of what this version installs ("author" in the packs), e.g. the ReShade effects
         var credits = new[] { "main", "high", "heavy" }.Take(Level + 1)
@@ -212,7 +241,7 @@ public sealed class GtaWindow : Window
 
         var blocked = plan == null || plan.Blocking.Any();
         _status.Text = installed ? Loc.T("gta.status.installed") : blocked ? Loc.T("gta.status.blocked") : Loc.T("gta.status.ready");
-        _status.Foreground = blocked && !installed ? R("Pink") : R("Muted");
+        _status.Foreground = blocked && !installed ? R("PcWarning") : R("Secondary");
         Buttons(!blocked, installed);
     }
 
@@ -227,18 +256,19 @@ public sealed class GtaWindow : Window
     private static StackPanel Card(string title)
     {
         var p = new StackPanel();
-        p.Children.Add(new TextBlock { Text = title, FontSize = 15, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 8) });
+        p.Children.Add(new TextBlock { Text = title, FontSize = 15, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 8) });
         return p;
     }
 
     private static Border Wrap(StackPanel p) => new()
     {
-        Background = R("Card"), CornerRadius = new CornerRadius(12), Padding = new Thickness(16), Margin = new Thickness(0, 0, 0, 12), Child = p,
+        // iOS style (Design 11.12): plain glass cards
+        Background = R("GlassFill"), BorderBrush = R("GlassBorder"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(18), Padding = new Thickness(18, 16, 18, 16), Margin = new Thickness(0, 0, 0, 12), Child = p,
     };
 
     private static TextBlock Muted(string text, Brush? color = null) => new()
     {
-        Text = text, FontSize = 12.5, Foreground = color ?? R("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0),
+        Text = text, FontSize = 12.5, FontWeight = FontWeights.Light, Foreground = color ?? R("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0),
     };
 
     private FrameworkElement Step(string name, string note, bool done, bool required, string page, Action? pickFile, string? pickLabel = null)
@@ -264,7 +294,7 @@ public sealed class GtaWindow : Window
         left.Children.Add(new TextBlock
         {
             Text = mark + name + (required ? "" : "  " + Loc.T("gta.step.optional")), FontSize = 13.5, FontWeight = FontWeights.SemiBold,
-            Foreground = done ? R("Cyan") : required ? R("Pink") : Brushes.White, TextWrapping = TextWrapping.Wrap,
+            Foreground = done ? R("Link") : required ? R("PcWarning") : ThemeColors.Res("GtaText"), TextWrapping = TextWrapping.Wrap,
         });
         if (!done && note.Length > 0) left.Children.Add(Muted(note));
         box.Children.Add(left);

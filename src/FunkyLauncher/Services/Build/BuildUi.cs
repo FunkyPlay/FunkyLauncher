@@ -17,20 +17,86 @@ internal static class Ui
     public static Brush Muted => Brush("Muted", 0xA3, 0xA3, 0xB5);
     public static Brush Cyan => Brush("Cyan", 0x3C, 0xE6, 0xFF);
     public static Brush Pink => Brush("Pink", 0xFF, 0x3F, 0xD2);
+    /// <summary>iOS style (Design 11.12): pink is only the main button; a warning in a panel is amber, a link or a note #9FE9FF (Link).</summary>
+    public static Brush Warn => Brush("PcWarning", 0xFF, 0xC8, 0x3C);
     public static Brush TextBrush => Brush("Text", 0xF2, 0xF2, 0xF7);
 
-    public static TextBlock Title(string text) =>
-        new() { Text = text, FontSize = 17, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 4, 0, 4), TextWrapping = TextWrapping.Wrap };
+    public static Brush Secondary => Brush("Secondary", 0xA6, 0xA6, 0xAD);
+    public static Brush Text2 => Brush("Text2", 0xD2, 0xD2, 0xDC);
+    public static Brush Link => Brush("Link", 0x9F, 0xE9, 0xFF);
 
-    public static TextBlock Text(string text, double size = 13, Brush? color = null, double top = 0, double bottom = 0) =>
-        new() { Text = text, FontSize = size, Foreground = color ?? Muted, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, top, 0, bottom) };
+    private static Style? St(string key) => Application.Current?.TryFindResource(key) as Style;
 
+    /// <summary>
+    /// iOS style (Design 11.12): a group head inside a tool panel, small capitals (GroupHead), not a 17 bold title.
+    /// For a heading that is the content itself (a vote's question) use <see cref="Heading"/>.
+    /// </summary>
+    public static TextBlock Title(string text)
+    {
+        var t = new TextBlock { Text = text.ToUpperInvariant(), TextWrapping = TextWrapping.Wrap, Style = St("GroupHead") };
+        t.Margin = new Thickness(0, 10, 0, 8);
+        return t;
+    }
+
+    /// <summary>A content heading (15, semibold, Text).</summary>
+    public static TextBlock Heading(string text) =>
+        new() { Text = text, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = TextBrush, Margin = new Thickness(0, 4, 0, 8), TextWrapping = TextWrapping.Wrap };
+
+    /// <summary>
+    /// A text line. iOS style: without a colour it is an explanation, small (12), light and grey (Secondary), as the small
+    /// lines on the approved screens; a given colour (Text, Cyan, Pink…) keeps its size and weight.
+    /// </summary>
+    public static TextBlock Text(string text, double size = 12, Brush? color = null, double top = 0, double bottom = 0) =>
+        new()
+        {
+            Text = text, FontSize = color == null ? Math.Min(size, 12) : size, FontWeight = color == null ? FontWeights.Light : FontWeights.Normal,
+            Foreground = color ?? Secondary, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, top, 0, bottom),
+            LineHeight = color == null ? 17 : double.NaN,
+        };
+
+    /// <summary>
+    /// iOS style: the one main action of a panel is the theme pill (PrimaryButton); every other button is the quiet glass one
+    /// (QuietButton, 32 high, radius 10, as "Picture or video…" in Settings). A height under 30 keeps a small chip small.
+    /// </summary>
     public static Button Button(string text, Action click, bool primary = false, double height = 32)
     {
-        var b = new Button { Content = text, Height = height, Padding = new Thickness(14, 0, 14, 0), Margin = new Thickness(0, 0, 8, 0), FontSize = 13 };
-        if (Application.Current?.TryFindResource(primary ? "PrimaryButton" : "SecondaryButton") is Style st) b.Style = st;
+        var b = new Button { Content = text, Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center };
+        if (St(primary ? "PrimaryButton" : "QuietButton") is Style st) b.Style = st;
+        if (!primary)
+        {
+            b.FontWeight = FontWeights.SemiBold;
+            if (height < 30) { b.Height = height; b.Padding = new Thickness(10, 0, 10, 0); }
+        }
         b.Click += (_, _) => click();
         return b;
+    }
+
+    /// <summary>
+    /// A choice of one (a modlist, a preset, how often…) as a segment, the same as "Background" in Settings → Look: the
+    /// picked part is glass, the rest plain; no pink edges.
+    /// </summary>
+    public static Border Segment(IEnumerable<(string Text, bool On, Action Click)> items, double height = 30)
+    {
+        var p = new WrapPanel();
+        foreach (var (text, on, click) in items)
+        {
+            var b = new Button { Content = text, Height = height, Padding = new Thickness(12, 0, 12, 0), FontSize = 12.5, Style = St(on ? "SegmentActive" : "SegmentButton") };
+            b.Click += (_, _) => click();
+            p.Children.Add(b);
+        }
+        return new Border { Style = St("SegmentHost"), Child = p, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 6, 0, 0) };
+    }
+
+    /// <summary>"NEON NIGHTS" in the catalog → "Neon Nights" (as on the modlist page and in Settings).</summary>
+    public static string Name(string t) =>
+        t.Length > 0 && t == t.ToUpperInvariant() && t != t.ToLowerInvariant()
+            ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(t.ToLowerInvariant()) : t;
+
+    /// <summary>A path as Windows shows it: back slashes only (a test data folder may come with "/").</summary>
+    public static string ShownPath(string path)
+    {
+        if (string.IsNullOrEmpty(path)) return path;
+        try { return System.IO.Path.GetFullPath(path); } catch { return path.Replace('/', '\\'); }
     }
 
     public static WrapPanel Row(params UIElement[] items)
@@ -49,12 +115,14 @@ internal static class Ui
         return p;
     }
 
-    public static Border Card(UIElement child) => new()
+    /// <summary>iOS style: a row card inside a panel is the small glass card (radius 17), as the steps on the approved screens.</summary>
+    public static Border Card(UIElement child)
     {
-        Child = child, CornerRadius = new CornerRadius(12), Padding = new Thickness(14, 10, 14, 10), Margin = new Thickness(0, 0, 0, 8),
-        Background = new SolidColorBrush(Color.FromArgb(0x40, 0x2A, 0x2A, 0x36)),
-        BorderBrush = new SolidColorBrush(Color.FromRgb(0x2A, 0x2A, 0x36)), BorderThickness = new Thickness(1),
-    };
+        var b = new Border { Child = child, Margin = new Thickness(0, 0, 0, 8) };
+        if (St("GlassCardSmall") is Style st) b.Style = st;
+        else { b.CornerRadius = new CornerRadius(17); b.Padding = new Thickness(16, 11, 16, 11); }
+        return b;
+    }
 
     public static string Size(long bytes) =>
         bytes >= 1L << 30 ? (bytes / (double)(1L << 30)).ToString("0.0", Loc.Num) + " " + T("ГБ", "GB")

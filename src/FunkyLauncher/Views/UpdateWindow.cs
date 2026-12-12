@@ -24,31 +24,59 @@ public sealed class UpdateWindow : Window
         _r = r;
         Owner = main;
         Title = "Funky Launcher";
-        Width = 560;
+        // iOS style (Design 11.12, as the subscribe sheet): a glass sheet 560 wide (+ room for its shadow) over the dimmed, blurred launcher
+        Width = 560 + 48;
         SizeToContent = SizeToContent.Height;
         ResizeMode = ResizeMode.NoResize;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         ShowInTaskbar = false;
-        Background = (Brush)Application.Current.FindResource("Bg");
+        WindowStyle = WindowStyle.None;
+        AllowsTransparency = true;
+        Background = Brushes.Transparent;
         FontFamily = (FontFamily)Application.Current.FindResource("UiFont");
-        Foreground = Brushes.White;
+        Foreground = ThemeColors.Res("CodeWindowText");
 
-        var root = new StackPanel { Margin = new Thickness(26, 22, 26, 22) };
-        root.Children.Add(new TextBlock { Text = Loc.F("update.title", r.Version), FontSize = 20, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap });
-        root.Children.Add(new TextBlock { Text = Loc.F("update.current", AppConfig.Version), FontSize = 13, Foreground = (Brush)Application.Current.FindResource("Muted"), Margin = new Thickness(0, 6, 0, 14), TextWrapping = TextWrapping.Wrap });
+        var root = new StackPanel { Margin = new Thickness(32, 29, 32, 23) };
+        // the head: the F mark, the title and the current version under it, the round × on the right
+        var head = new DockPanel();
+        var close = new Button
+        {
+            Content = "\u2715", Width = 24, Height = 24, Padding = new Thickness(0), FontSize = 11, FontWeight = FontWeights.Light, VerticalAlignment = VerticalAlignment.Top,
+            Style = (Style)Application.Current.FindResource("SecondaryButton"), Background = ThemeColors.Res("SheetClose"), BorderBrush = Brushes.Transparent,
+            Foreground = ThemeColors.Res("SheetCloseText"), ToolTip = Loc.T("update.later"), Margin = new Thickness(12, 0, 0, 0),
+        };
+        close.Click += (_, _) => Close();
+        DockPanel.SetDock(close, Dock.Right);
+        head.Children.Add(close);
+        var mark = new Border
+        {
+            Width = 43, Height = 43, CornerRadius = new CornerRadius(11), Margin = new Thickness(0, 0, 13, 0), VerticalAlignment = VerticalAlignment.Center,
+            Background = new ImageBrush(new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/FunkyLauncher;component/Assets/icon.png"))),
+            Effect = new System.Windows.Media.Effects.DropShadowEffect { Color = ThemeColors.Pink, BlurRadius = 9, ShadowDepth = 3, Direction = 270, Opacity = 0.35 },
+        };
+        DockPanel.SetDock(mark, Dock.Left);
+        head.Children.Add(mark);
+        var titles = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+        titles.Children.Add(new TextBlock { Text = Loc.F("update.title", r.Version), FontSize = 21, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        titles.Children.Add(new TextBlock { Text = Loc.F("update.current", AppConfig.Version), FontSize = 12.5, FontWeight = FontWeights.Light, Foreground = ThemeColors.Res("Secondary"), Margin = new Thickness(0, 3, 0, 0), TextWrapping = TextWrapping.Wrap });
+        head.Children.Add(titles);
+        root.Children.Add(head);
+        root.Children.Add(new Border { Height = 1, Background = ThemeColors.Res("SheetDivider"), Margin = new Thickness(0, 19, 0, 16) });
         var notes = NotesFor(r.Notes, Loc.Lang);
         if (notes.Length > 0)
         {
-            root.Children.Add(new TextBlock { Text = Loc.T("update.notes"), FontSize = 14, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6) });
+            root.Children.Add(new TextBlock { Text = Loc.T("update.notes"), FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = ThemeColors.Res("Secondary"), Margin = new Thickness(0, 0, 0, 8) });
             root.Children.Add(new Border
             {
-                Style = (Style)Application.Current.FindResource("CardBorder"),
-                Padding = new Thickness(14, 10, 14, 10),
+                // the notes in a soft inner glass panel (white 6 %, white 10 % edge), not a card of the old style
+                Background = new SolidColorBrush(Color.FromArgb(0x0F, 0xFF, 0xFF, 0xFF)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF)),
+                BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(14),
+                Padding = new Thickness(16, 12, 16, 12),
                 Child = new ScrollViewer
                 {
                     MaxHeight = 260,
                     VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-                    Content = new TextBlock { Text = notes, FontSize = 13, LineHeight = 19, Foreground = new SolidColorBrush(Color.FromRgb(0xC9, 0xC9, 0xD6)), TextWrapping = TextWrapping.Wrap },
+                    Content = new TextBlock { Text = notes, FontSize = 13.5, FontWeight = FontWeights.Light, LineHeight = 21, Foreground = ThemeColors.Res("UpdateNotesText"), TextWrapping = TextWrapping.Wrap },
                 },
             });
         }
@@ -57,18 +85,33 @@ public sealed class UpdateWindow : Window
         _status = new TextBlock { FontSize = 13, Foreground = (Brush)Application.Current.FindResource("Cyan"), Margin = new Thickness(0, 10, 0, 0), TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed };
         root.Children.Add(_status);
 
-        var buttons = new WrapPanel { Margin = new Thickness(0, 16, 0, 0), HorizontalAlignment = HorizontalAlignment.Right };
-        _manual = new Button { Content = Loc.T("update.manual"), Style = (Style)Application.Current.FindResource("SecondaryButton"), Height = 42, Padding = new Thickness(16, 0, 16, 0), Margin = new Thickness(0, 0, 10, 0), Visibility = Visibility.Collapsed };
+        // the buttons share the width equally (as the subscribe sheet); one pink button: "Update"
+        var buttons = new System.Windows.Controls.Primitives.UniformGrid { Rows = 1, Margin = new Thickness(-4.5, 20, -4.5, 0) };
+        Button Make(string label, bool primary)
+        {
+            var b = new Button
+            {
+                Content = label, Height = 39, Padding = new Thickness(12, 0, 12, 0), Margin = new Thickness(4.5, 0, 4.5, 0), FontSize = 13.5,
+                Style = (Style)Application.Current.FindResource(primary ? "MainButton" : "SecondaryButton"),
+            };
+            Glass.SetRadius(b, 12);
+            return b;
+        }
+        _manual = Make(Loc.T("update.manual"), false);
+        _manual.Visibility = Visibility.Collapsed;
         _manual.Click += (_, _) => { PlayService.OpenUrl(LauncherUpdate.DownloadUrl); Close(); };
-        _later = new Button { Content = Loc.T("update.later"), Style = (Style)Application.Current.FindResource("SecondaryButton"), Height = 42, Padding = new Thickness(22, 0, 22, 0), Margin = new Thickness(0, 0, 10, 0) };
+        _later = Make(Loc.T("update.later"), false);
         _later.Click += (_, _) => Close();
-        _update = new Button { Content = Loc.T("update.now"), Style = (Style)Application.Current.FindResource("PrimaryButton"), Height = 42, Padding = new Thickness(26, 0, 26, 0) };
+        _update = Make(Loc.T("update.now"), true);
+        _update.IsDefault = true;
         _update.Click += async (_, _) => await UpdateAsync();
         buttons.Children.Add(_manual);
         buttons.Children.Add(_later);
         buttons.Children.Add(_update);
         root.Children.Add(buttons);
-        Content = root;
+        Content = Dialog.Card(root, main is { IsLoaded: true }, dense: true);
+        KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Escape && _later.IsEnabled) Close(); };
+        MouseLeftButtonDown += (_, e) => { try { if (e.ButtonState == System.Windows.Input.MouseButtonState.Pressed) DragMove(); } catch { } };
 
         if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_UPDATE_AUTO") == "1") // test hook: press "Update" by itself
             ContentRendered += async (_, _) => await UpdateAsync();

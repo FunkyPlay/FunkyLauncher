@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.IO;
 using System.IO.Compression;
 using System.Text.Json;
@@ -24,7 +24,7 @@ public static class GameSettings
     {
         BuildTools.GameStarting += m => { if (BuildData.Current.SettingsAuto) _ = Task.Run(() => { try { Copy(m, onlyChanged: true); } catch (Exception ex) { BuildTools.Log("settings copy: " + ex.Message); } }); };
         BuildTools.Add("gamesettings", "⚙", () => Ui.T("Настройки игр", "Game settings"),
-            () => Ui.T("Копия настроек игры и клавиш отдельно от сохранений - вернуть одной кнопкой.", "A copy of the game's settings and key binds apart from saves - put back in one click."),
+            () => Ui.T("Копия настроек игры и клавиш отдельно от сохранений: вернуть одной кнопкой.", "A copy of the game's settings and key binds apart from saves: put back in one click."),
             () => { var r = new StackPanel(); Fill(r); return r; });
     }
 
@@ -128,15 +128,15 @@ public static class GameSettings
     {
         root.Children.Clear();
         var d = BuildData.Current;
-        root.Children.Add(Ui.Text(Ui.T("Графика, звук, клавиши - всё, что ты настраивал в самой игре. Если обновление игры или мод сбросили настройки, верни копию одной кнопкой. Сохранения, моды и Mod Organizer не трогаются.",
-            "Graphics, sound, key binds - all you set in the game itself. If a game update or a mod reset them, put a copy back in one click. Saves, mods and Mod Organizer are not touched."), bottom: 6));
-        var auto = new CheckBox { Content = Ui.T("Делать копию при нажатии ИГРАТЬ, если настройки изменились (хранятся последние 20)", "Make a copy at PLAY when the settings changed (the newest 20 are kept)"), IsChecked = d.SettingsAuto };
+        root.Children.Add(Ui.Text(Ui.T("Графика, звук, клавиши: всё, что ты настраивал в самой игре. Если обновление игры или мод сбросили настройки, верни копию одной кнопкой. Сохранения, моды и Mod Organizer не трогаются.",
+            "Graphics, sound, key binds: all you set in the game itself. If a game update or a mod reset them, put a copy back in one click. Saves, mods and Mod Organizer are not touched."), bottom: 6));
+        var auto = new CheckBox { Content = Ui.T("Делать копию при нажатии «Играть», если настройки изменились (хранятся последние 20)", "Make a copy at \"Play\" when the settings changed (the newest 20 are kept)"), IsChecked = d.SettingsAuto };
         auto.Click += (_, _) => { d.SettingsAuto = auto.IsChecked == true; BuildData.Save(); };
         root.Children.Add(auto);
 
         var m = BuildTools.Selected;
         root.Children.Add(new Border { Height = 12 });
-        root.Children.Add(Ui.Title(Ui.T("Сборка", "Modlist") + (m == null ? "" : ": " + m.Title)));
+        root.Children.Add(Ui.Title(Ui.T("Сборка", "Modlist") + (m == null ? "" : ": " + m.Name)));
         if (m == null) { root.Children.Add(Ui.Text(Ui.T("Выбери установленную сборку в Библиотеке.", "Pick an installed modlist in Library."))); return; }
         var status = Ui.Text("", 12.5, Ui.Cyan, top: 6);
         var files = Files(m);

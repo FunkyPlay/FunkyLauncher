@@ -33,7 +33,7 @@ public sealed class FlawWindow : Window
     private readonly TextBox _modUrl = Line1(300);
     private readonly StackPanel _modPanel = new() { Visibility = Visibility.Collapsed };
     private readonly TextBlock _whatLabel = Label("", 16);
-    private readonly TextBlock _placeholder = new() { FontSize = 13.5, Foreground = new SolidColorBrush(Color.FromRgb(0x77, 0x78, 0x8A)), Margin = new Thickness(12, 9, 12, 0), IsHitTestVisible = false, TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _placeholder = new() { FontSize = 13.5, Foreground = ThemeColors.Res("FlawPlaceholder"), Margin = new Thickness(12, 9, 12, 0), IsHitTestVisible = false, TextWrapping = TextWrapping.Wrap };
     private Button? _tabFlaw, _tabMod;
     private readonly TextBlock _sentText = new() { FontSize = 11.5, LineHeight = 17, Foreground = Soft, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 12, 0, 0) };
     private readonly TextBlock _agreeText = new() { FontSize = 10.5, LineHeight = 15.5, Foreground = Small, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 13, 0, 0) };
@@ -41,12 +41,12 @@ public sealed class FlawWindow : Window
     private Button _addShot = null!;
     private bool _shotOpen;
 
-    private static readonly Brush Line = new SolidColorBrush(Color.FromRgb(0x2E, 0x2E, 0x36));
-    private static readonly Brush Field = new SolidColorBrush(Color.FromArgb(0x12, 0xFF, 0xFF, 0xFF)); // style v5: a white veil field
-    private static readonly Brush Plate = new SolidColorBrush(Color.FromRgb(0x22, 0x22, 0x2A));
-    private static readonly Brush Soft = new SolidColorBrush(Color.FromRgb(0x9D, 0x9E, 0xB0));
-    private static readonly Brush Small = new SolidColorBrush(Color.FromRgb(0x8D, 0x8E, 0xA0));
-    private static readonly Brush Muted = new SolidColorBrush(Color.FromRgb(0xB4, 0xB5, 0xC4));
+    private static readonly Brush Line = ThemeColors.Res("FlawLine");
+    private static readonly Brush Field = ThemeColors.Res("FlawField"); // style v5: a white veil field
+    private static readonly Brush Plate = ThemeColors.Res("FlawPlate");
+    private static readonly Brush Soft = ThemeColors.Res("FlawSoft");
+    private static readonly Brush Small = ThemeColors.Res("FlawSmall");
+    private static readonly Brush Muted = ThemeColors.Res("FlawMuted");
 
     /// <summary>Opens (or brings forward) the window for the modlist; <paramref name="picture"/> prefills the screenshot.</summary>
     public static void Open(Window? owner, Settings s, Modlist m, string? picture = null)
@@ -86,13 +86,13 @@ public sealed class FlawWindow : Window
     /// <summary>A one-line text field in the window's look (the placeholder sits on top).</summary>
     private static TextBox Line1(int max) => new()
     {
-        MaxLength = max, Padding = new Thickness(10, 8, 10, 8), FontSize = 13.5, Background = Brushes.Transparent, Foreground = Brushes.White,
-        BorderThickness = new Thickness(0), CaretBrush = Brushes.White,
+        MaxLength = max, Padding = new Thickness(10, 8, 10, 8), FontSize = 13.5, Background = Brushes.Transparent, Foreground = ThemeColors.Res("FlawInputText"),
+        BorderThickness = new Thickness(0), CaretBrush = ThemeColors.Res("FlawCaret"),
     };
 
     private static Border Boxed(TextBox box, string placeholder)
     {
-        var ph = new TextBlock { Text = placeholder, FontSize = 13.5, Foreground = new SolidColorBrush(Color.FromRgb(0x77, 0x78, 0x8A)), Margin = new Thickness(12, 9, 12, 0), IsHitTestVisible = false };
+        var ph = new TextBlock { Text = placeholder, FontSize = 13.5, Foreground = ThemeColors.Res("FlawPlaceholder"), Margin = new Thickness(12, 9, 12, 0), IsHitTestVisible = false };
         box.TextChanged += (_, _) => ph.Visibility = box.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         var g = new Grid();
         g.Children.Add(ph);
@@ -120,14 +120,14 @@ public sealed class FlawWindow : Window
         WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = Brushes.Transparent;
         ResizeMode = ResizeMode.NoResize; SizeToContent = SizeToContent.WidthAndHeight;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        Foreground = Brushes.White;
+        Foreground = ThemeColors.Res("CodeWindowText");
         if (Application.Current.TryFindResource("UiFont") is FontFamily f) FontFamily = f;
 
         _box = new TextBox
         {
             AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 80, MaxLength = FlawReport.MaxText,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(10, 8, 10, 8), FontSize = 13.5,
-            Background = Brushes.Transparent, Foreground = Brushes.White, BorderThickness = new Thickness(0), CaretBrush = Brushes.White,
+            Background = Brushes.Transparent, Foreground = ThemeColors.Res("FlawInputText"), BorderThickness = new Thickness(0), CaretBrush = ThemeColors.Res("FlawCaret"),
         };
         _shot = new Border { Width = 156, Height = 88, CornerRadius = new CornerRadius(8), BorderBrush = Line, BorderThickness = new Thickness(1), Background = Field, ClipToBounds = true };
         _shotHint = new TextBlock { FontSize = 11, Foreground = Small, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 6, 0, 0), MaxWidth = 156 };
@@ -136,8 +136,8 @@ public sealed class FlawWindow : Window
         _addShot = Btn(Loc.T("mod.addshot"), false, (_, _) => { _shotOpen = true; ShowShotBlock(); }, small: true);
         _frame = new Border
         {
-            Width = 610, Padding = new Thickness(30, 28, 30, 26), Background = new SolidColorBrush(Color.FromRgb(0x1B, 0x1B, 0x22)), // style v5 (Design 01.12): #1B1B22, radius 28
-            BorderBrush = new SolidColorBrush(Color.FromRgb(0x23, 0x23, 0x29)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(28),
+            Width = 610, Padding = new Thickness(30, 28, 30, 26), Background = ThemeColors.Res("DialogCardBg"), // style v5 (Design 01.12): #1B1B22, radius 28
+            BorderBrush = ThemeColors.Res("FlawCardLine"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(28),
             Margin = new Thickness(8),
         };
         _frame.Child = Form();
@@ -162,7 +162,7 @@ public sealed class FlawWindow : Window
         _modPanel.Visibility = mod ? Visibility.Visible : Visibility.Collapsed;
         _whatLabel.Inlines.Clear();
         _whatLabel.Inlines.Add(new System.Windows.Documents.Run(Loc.T(mod ? "mod.why" : "flaw.what")));
-        if (mod) _whatLabel.Inlines.Add(new System.Windows.Documents.Run(" - " + Loc.T("mod.optional")) { Foreground = Muted, FontWeight = FontWeights.Normal });
+        if (mod) _whatLabel.Inlines.Add(new System.Windows.Documents.Run(" (" + Loc.T("mod.optional") + ")") { Foreground = Muted, FontWeight = FontWeights.Normal });
         _placeholder.Text = Loc.T(mod ? "mod.why.example" : "flaw.example");
         _box.Height = mod ? 52 : 80;
         _sentText.Text = mod ? Loc.T("mod.sent") + "\n" + Loc.T("mod.consider") : Loc.T("flaw.sent");
@@ -199,6 +199,8 @@ public sealed class FlawWindow : Window
         head.Inlines.Add(new System.Windows.Documents.Run(Loc.T("flaw.title")));
         head.Inlines.Add(new System.Windows.Documents.Run(" · " + NiceTitle(_m.Title)) { Foreground = Muted, FontWeight = FontWeights.Normal });
         root.Children.Add(head);
+        var tags = HomeView.VariantTags(_m, 11); // Main 12.12: which variant the report is about
+        if (tags.Children.Count > 0) { tags.HorizontalAlignment = HorizontalAlignment.Left; tags.Margin = new Thickness(0, 6, 0, 0); root.Children.Add(tags); }
 
         // 0.1.16: two equal buttons in one plate, the chosen one pink (like the language choice on the setup page)
         var tabs = new Grid();
@@ -211,7 +213,7 @@ public sealed class FlawWindow : Window
         Grid.SetColumn(_tabMod, 1);
         tabs.Children.Add(_tabFlaw);
         tabs.Children.Add(_tabMod);
-        root.Children.Add(new Border { Child = tabs, Background = new SolidColorBrush(Color.FromRgb(0x17, 0x17, 0x1F)), CornerRadius = new CornerRadius(13.5), Padding = new Thickness(5.4), Margin = new Thickness(0, 14, 0, 0) });
+        root.Children.Add(new Border { Child = tabs, Background = ThemeColors.Res("FlawTabsBg"), CornerRadius = new CornerRadius(13.5), Padding = new Thickness(5.4), Margin = new Thickness(0, 14, 0, 0) });
 
         _modPanel.Children.Add(Label(Loc.T("mod.name"), 14));
         _modPanel.Children.Add(Boxed(_modName, Loc.T("mod.name.example")));
@@ -262,7 +264,7 @@ public sealed class FlawWindow : Window
         var sup = Btn(Loc.T("flaw.support"), false, (_, _) => { PlayService.OpenSupportChat("", _s, _m); Close(); }, small: true);
         DockPanel.SetDock(sup, Dock.Right);
         plate.Children.Add(sup);
-        plate.Children.Add(new TextBlock { Text = Loc.T("flaw.support.plate"), FontSize = 12.5, Foreground = new SolidColorBrush(Color.FromRgb(0xD9, 0xDA, 0xE6)), TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) });
+        plate.Children.Add(new TextBlock { Text = Loc.T("flaw.support.plate"), FontSize = 12.5, Foreground = ThemeColors.Res("FlawSupportPlateText"), TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) });
         root.Children.Add(new Border { Child = plate, Background = Plate, CornerRadius = new CornerRadius(10), Padding = new Thickness(12, 9, 9, 9), Margin = new Thickness(0, 12, 0, 0) });
 
         // Legal 20.11: the consent line next to Send, no tick box (its own text for a mod)
@@ -292,7 +294,7 @@ public sealed class FlawWindow : Window
         root.Children.Add(new TextBlock
         {
             Text = Loc.T(_kind == "mod" ? "mod.thanks.text" : "flaw.thanks.text"),
-            FontSize = 15, LineHeight = 22, Foreground = new SolidColorBrush(Color.FromRgb(0xB9, 0xB9, 0xC8)), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 11, 0, 0),
+            FontSize = 15, LineHeight = 22, Foreground = ThemeColors.Res("FlawBodyText"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 11, 0, 0),
         });
         var end = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 22, 0, 0) };
         var sup = Btn(Loc.T("flaw.support"), false, (_, _) => { PlayService.OpenSupportChat("", _s, _m); Close(); });

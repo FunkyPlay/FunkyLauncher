@@ -106,7 +106,17 @@ public static class ModlistRollback
         _root = Path.GetFullPath(dir).TrimEnd('\\');
         try
         {
-            if (Directory.Exists(Store(dir))) Directory.Delete(Store(dir), true); // one previous version is kept
+            // one previous version is kept. 12.12 (Atomic at Funky's: the update stopped on a checksum, the second try wiped the
+            // store with the old versions of the mods the first try had already replaced and the old lists): a store of the
+            // same version is an unfinished update of it, so it is kept and added to (what is in it already wins)
+            var resumed = false;
+            if (Directory.Exists(Store(dir)))
+            {
+                Info? was = null;
+                try { was = JsonSerializer.Deserialize<Info>(File.ReadAllText(InfoFile(dir))); } catch { }
+                resumed = was != null && was.Version == fromVersion && Directory.Exists(Items(dir));
+                if (!resumed) Directory.Delete(Store(dir), true);
+            }
             Directory.CreateDirectory(Items(dir));
             foreach (var p in Directory.Exists(Path.Combine(dir, "profiles")) ? Directory.GetDirectories(Path.Combine(dir, "profiles")) : Array.Empty<string>())
                 foreach (var f in ProfileFiles)
@@ -115,11 +125,11 @@ public static class ModlistRollback
             // the lists of the old version: kept since 0.1.19; an older install — taken from the repository's history
             var lists = Path.Combine(dir, ListsName);
             if (!Directory.Exists(lists)) await FetchOldListsAsync(m, fromVersion, lists, token);
-            var hasLists = Directory.Exists(lists);
-            if (hasLists) MoveIn(ListsName, lists); else MarkAbsent(ListsName);
+            var hasLists = Directory.Exists(lists) || Directory.Exists(Path.Combine(Items(dir), ListsName));
+            if (Directory.Exists(lists)) MoveIn(ListsName, lists); else if (!hasLists) MarkAbsent(ListsName);
             File.WriteAllText(InfoFile(dir), JsonSerializer.Serialize(new Info { Version = fromVersion, Date = DateTime.Now, Lists = hasLists }));
             _updating = m.Id;
-            AppLog.Write($"rollback: keeping {m.Id} {fromVersion} in {Store(dir)} (lists: {hasLists})");
+            AppLog.Write($"rollback: keeping {m.Id} {fromVersion} in {Store(dir)} (lists: {hasLists}{(resumed ? ", the unfinished update's store goes on" : "")})");
         }
         catch (Exception ex)
         {

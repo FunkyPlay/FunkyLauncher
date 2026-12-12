@@ -9,5 +9,9 @@ public sealed record ModlistInfo(
     public static ModlistInfo Of(Settings s, Modlist m) =>
         new(m.Id, m.Title, m.Game, s.InstallDir(m), SafeSaveFolder(m), m.Mo2Profile, m.GameExePath, s.InstalledVersion(m));
 
+    /// <summary>The title as players see it ("Neon Nights", not "NEON NIGHTS"), as Modlist.Name.</summary>
+    public string Name => Title.Length > 0 && Title == Title.ToUpperInvariant()
+        ? string.Join(' ', Title.ToLowerInvariant().Split(' ').Select(w => w.Length > 0 ? char.ToUpperInvariant(w[0]) + w[1..] : w)) : Title;
+
     private static string? SafeSaveFolder(Modlist m) { try { return m.ResolveSaveFolder(); } catch { return null; } }
 }

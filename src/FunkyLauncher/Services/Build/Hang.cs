@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
@@ -56,8 +56,8 @@ public static class Hang
         _ticks = responding ? 0 : _ticks + 1;
         if (_ticks == 6) // ~30 s without an answer, told once per hang
             BuildTools.Notify(Ui.T("Игра не отвечает", "The game doesn't respond"),
-                Ui.T($"{m.Title}: если она не оживёт, нажми {KeyText} два раза - игра закроется и запустится снова. Несохранённое пропадёт.",
-                     $"{m.Title}: if it doesn't come back, press {KeyText} twice - the game closes and starts again. Unsaved progress is lost."));
+                Ui.T($"{m.Name}: если она не оживёт, нажми {KeyText} два раза: игра закроется и запустится снова. Несохранённое пропадёт.",
+                     $"{m.Name}: if it doesn't come back, press {KeyText} twice: the game closes and starts again. Unsaved progress is lost."));
     }
 
     private static string KeyText => SaveKeys.Text(SaveKeys.Get("restart"));
@@ -70,7 +70,7 @@ public static class Hang
         {
             _firstPress = DateTime.Now;
             BuildTools.Notify(Ui.T("Перезапустить игру?", "Restart the game?"),
-                Ui.T("Нажми ещё раз в течение 5 секунд - игра закроется и запустится снова. Несохранённое пропадёт.", "Press again within 5 seconds - the game closes and starts again. Unsaved progress is lost."));
+                Ui.T("Нажми ещё раз в течение 5 секунд: игра закроется и запустится снова. Несохранённое пропадёт.", "Press again within 5 seconds: the game closes and starts again. Unsaved progress is lost."));
             return;
         }
         _firstPress = default;
@@ -103,15 +103,15 @@ public static class Hang
     {
         root.Children.Clear();
         var d = BuildData.Current;
-        root.Children.Add(Ui.Text(Ui.T($"Игра зависла и не закрывается? Нажми {KeyText} два раза подряд: лаунчер снимет процесс игры и запустит её снова, как по кнопке ИГРАТЬ (с проверкой и бэкапом). Клавишу можно сменить: Настройки → «Горячие клавиши».",
-            $"The game hung and won't close? Press {KeyText} twice: the launcher ends the game's process and starts it again, like PLAY (with the check and backup). Change the key in Settings → \"Hotkeys\"."), bottom: 6));
+        root.Children.Add(Ui.Text(Ui.T($"Игра зависла и не закрывается? Нажми {KeyText} два раза подряд: лаунчер снимет процесс игры и запустит её снова, как по кнопке «Играть» (с проверкой и бэкапом). Клавишу можно сменить: Настройки → «Горячие клавиши».",
+            $"The game hung and won't close? Press {KeyText} twice: the launcher ends the game's process and starts it again, like \"Play\" (with the check and backup). Change the key in Settings → \"Hotkeys\"."), bottom: 6));
         var on = new CheckBox { Content = Ui.T("Сообщать, если игра не отвечает 30 секунд", "Tell me when the game doesn't respond for 30 seconds"), IsChecked = d.HangNotify };
         on.Click += (_, _) => { d.HangNotify = on.IsChecked == true; BuildData.Save(); };
         root.Children.Add(on);
         if (BuildTools.Playing is { } m)
             root.Children.Add(Ui.Row(Ui.Button(Ui.T("Перезапустить игру сейчас", "Restart the game now"), () =>
             {
-                if (Ui.Ask(Ui.T($"Закрыть {m.Title} и запустить снова? Несохранённое пропадёт.", $"Close {m.Title} and start it again? Unsaved progress is lost."))) Restart(m);
+                if (Ui.Ask(Ui.T($"Закрыть {m.Name} и запустить снова? Несохранённое пропадёт.", $"Close {m.Name} and start it again? Unsaved progress is lost."))) Restart(m);
             }, primary: true, height: 30)));
         else root.Children.Add(Ui.Text(Ui.T("Сейчас игра не запущена.", "No game is running now."), 12.5, Ui.Cyan, top: 6));
     }

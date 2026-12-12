@@ -1,0 +1,123 @@
+// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+using FunkyLauncher.Core;
+
+namespace FunkyLauncher.Services;
+
+/// <summary>
+/// Funky 12.12 ("this goes into 0.1.30"): Neon Nights is one tile with two modlists behind it, for game 2.5 and the 2.51
+/// beta. Which one the tile stands for: the player's own pick, else the installed one, else the one made for the game
+/// version found on this PC, else the tile itself. Each variant keeps its own id, folder, settings and journal.
+/// </summary>
+public static class Variants
+{
+    /// <summary>The game version found on this PC per tile ("" = not found); null = not looked yet.</summary>
+    private static readonly Dictionary<string, string> Found = new();
+
+    public static bool Has(Modlist m) => Catalog.VariantsOf(m).Count > 1;
+
+    /// <summary>The game version found for this tile, "" when the game was not found, null while not looked yet.</summary>
+    public static string? FoundVersion(Modlist m) => Found.TryGetValue(m.TileId, out var v) ? v : null;
+
+    /// <summary>The variant of the variants list made for this game version, null when none is.</summary>
+    public static Modlist? For(Modlist m, string? gameVersion) =>
+        string.IsNullOrWhiteSpace(gameVersion) ? null
+        : Catalog.VariantsOf(m).FirstOrDefault(x => x.IsReleased && x.GameVersion.Length > 0 && LaunchWatcher.SameGameVersion(gameVersion, x.GameVersion));
+
+    /// <summary>The modlist the tile of <paramref name="m"/> stands for right now.</summary>
+    public static Modlist Resolve(Settings s, Modlist m)
+    {
+        var list = Catalog.VariantsOf(m).Where(x => x.IsReleased).ToList();
+        if (list.Count <= 1) return Catalog.Find(m.TileId) ?? m;
+        if (s.VariantChoice.TryGetValue(m.TileId, out var picked) && list.FirstOrDefault(x => x.Id == picked) is { } p) return p;
+        var installed = list.Where(s.IsInstalled).ToList();
+        var byGame = For(m, FoundVersion(m));
+        if (installed.Count == 1) return installed[0];
+        if (installed.Count > 1) return byGame != null && installed.Contains(byGame) ? byGame : installed[0];
+        return byGame ?? list[0];
+    }
+
+    /// <summary>The player picks a variant (the switch on the install page, "install the beta"): remembered.</summary>
+    public static void Pick(Settings s, Modlist v)
+    {
+        s.VariantChoice[v.TileId] = v.Id;
+        s.Save();
+    }
+
+    /// <summary>Looks for the game of every tile with variants (in the background, once per start and after "Check again").
+    /// True when something changed.</summary>
+    public static async Task<bool> DetectAsync(CancellationToken token)
+    {
+        var changed = false;
+        foreach (var tile in Catalog.Tiles.Where(Has).ToList())
+        {
+            string ver;
+            try { ver = (await SystemCheck.FindGameAsync(tile, token))?.Version ?? ""; }
+            catch (OperationCanceledException) { throw; }
+            catch { ver = ""; }
+            if (!Found.TryGetValue(tile.Id, out var was) || was != ver) changed = true;
+            Found[tile.Id] = ver;
+            AppLog.Write($"variants {tile.Id}: game {(ver.Length > 0 ? ver : "not found")}");
+        }
+        return changed;
+    }
+
+    /// <summary>Remembers a game version found by a check (the install page runs one anyway).</summary>
+    public static void Seen(Modlist m, string? gameVersion)
+    {
+        if (Has(m)) Found[m.TileId] = gameVersion ?? "";
+    }
+
+    /// <summary>The installed variant no longer fits the game (2.5 installed, the game updated to 2.51) and another variant
+    /// does: that other variant, else null.</summary>
+    public static Modlist? Better(Settings s, Modlist current, string? gameVersion)
+    {
+        if (!Has(current) || string.IsNullOrWhiteSpace(gameVersion) || LaunchWatcher.SameGameVersion(gameVersion, current.GameVersion)) return null;
+        return For(current, gameVersion) is { } other && other.Id != current.Id ? other : null;
+    }
+
+    /// <summary>Funky 12.12 ("Да, делаем"): the installed variant does not fit the game found on this PC and another variant
+    /// does (2.5 installed, game 2.51 → the beta; the beta installed, game back to 2.5 → the 2.5 one): that variant, else null.
+    /// A game newer than every variant, a variant that fits, a tile without variants: null (nothing new is shown).</summary>
+    public static Modlist? SwitchTo(Settings s, Modlist m) =>
+        Has(m) && m.IsReleased && s.IsInstalled(m) ? Better(s, m, FoundVersion(m)) : null;
+
+    /// <summary>The tile line / button for that switch: the beta and the plain variant have their own words.</summary>
+    public static string TileLine(Modlist to) => Loc.F(to.Beta ? "variant.tile.beta" : "variant.tile", FoundVersionOf(to));
+    public static string GoText(Modlist to) => Loc.F("variant.go", Label(to)); // Main 13.12: the variant named word for word
+    private static string FoundVersionOf(Modlist to) => FoundVersion(to) is { Length: > 0 } v ? v : to.GameVersion;
+
+    /// <summary>Funky 12.12 (no "for … for … for", no button name in quotes): a line about the variant <paramref name="to"/>
+    /// in two forms, key (the plain one) and key.beta, with {name} = the modlist's own name (Advisor: never a fixed name).</summary>
+    public static string Say(string key, Modlist to, params object[] args) =>
+        string.Format(System.Globalization.CultureInfo.InvariantCulture, Loc.T(to.Beta ? key + ".beta" : key).Replace("{name}", NameOf(to)), args);
+
+    /// <summary>The modlist's name without the variant ("Neon Nights"): the name of the tile it belongs to.</summary>
+    public static string NameOf(Modlist v) => (Catalog.Find(v.TileId) ?? v).Name;
+
+    /// <summary>"for game 2.51 · beta": which variant the tile stands for (the tag line, the switch).</summary>
+    public static string Label(Modlist v) => Loc.F(v.Beta ? "variant.label.beta" : "variant.label", v.GameVersion);
+
+    /// <summary>Main/Funky 13.12 («есть 2,50 и есть 2,51 бета», seen by everyone, always): the released variants of the tile,
+    /// the plain one first.</summary>
+    public static List<Modlist> All(Modlist m) => Catalog.VariantsOf(m).Where(x => x.IsReleased).OrderBy(x => x.Beta).ThenBy(x => x.GameVersion).ToList();
+
+    /// <summary>The short plate on a tile: "2.5", "2.51 · бета".</summary>
+    public static string Short(Modlist v) => v.Beta ? Loc.F("variant.short.beta", v.GameVersion) : v.GameVersion;
+
+    /// <summary>The line under the tile's game name: "Neon Nights · для игры 2.5 и 2.51 (бета)".</summary>
+    public static string TileSub(Modlist m)
+    {
+        var all = All(m);
+        var plain = all.Where(x => !x.Beta).Select(x => x.GameVersion).ToList();
+        var beta = all.Where(x => x.Beta).Select(x => x.GameVersion).ToList();
+        if (plain.Count == 0 || beta.Count == 0) return NameOf(m);
+        return Loc.F("variant.tile.sub", NameOf(m), string.Join(", ", plain), string.Join(", ", beta));
+    }
+
+    /// <summary>The variant made for the game found on this PC (the page's «your game version» mark), null when none / not found.</summary>
+    public static Modlist? Fits(Modlist m) => For(m, FoundVersion(m));
+
+    /// <summary>The installed variant of the tile: <paramref name="m"/> itself when installed, else another installed one, else null.</summary>
+    public static Modlist? InstalledOf(Settings s, Modlist m) =>
+        m.IsReleased && s.IsInstalled(m) ? m : All(m).FirstOrDefault(s.IsInstalled);
+}

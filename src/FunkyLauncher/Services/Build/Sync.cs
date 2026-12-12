@@ -27,7 +27,7 @@ public static class Sync
     {
         if (AppConfig.NexusEdition) return;
         BuildTools.Add("sync", "⇄", () => Ui.T("Синхронизация между ПК", "Sync between PCs"),
-            () => Ui.T("Настройки лаунчера, твои профили и пресеты - одинаковые на всех твоих ПК через папку облака.", "Launcher settings, your profiles and presets - the same on all your PCs through a cloud folder."),
+            () => Ui.T("Настройки лаунчера, твои профили и пресеты: одинаковые на всех твоих ПК через папку облака.", "Launcher settings, your profiles and presets: the same on all your PCs through a cloud folder."),
             () => { var r = new StackPanel(); Fill(r); return r; }, "settings"); // 28.11: in Settings
         if (Shots) return; // --shots only draws the pages
         var t = new DispatcherTimer { Interval = TimeSpan.FromMinutes(15) };
@@ -113,12 +113,17 @@ public static class Sync
         var d = BuildData.Current;
         root.Children.Add(Ui.Text(Ui.T("Пути, сохранения и папки сборок у каждого ПК свои. Сервера нет: файл загружает само приложение облака.",
             "Paths, saves and modlist folders stay on each PC. There is no server: the cloud app uploads the file."), bottom: 8));
-        var on = new CheckBox { Content = Ui.T("Синхронизировать настройки", "Sync settings"), IsChecked = d.SyncOn };
+        // iOS style (Design 11.12): the switch on the right of its row, as the other switches in Settings
+        var on = new CheckBox { Content = new TextBlock { Text = Ui.T("Синхронизировать настройки", "Sync settings"), FontSize = 13, TextWrapping = TextWrapping.Wrap },
+            IsChecked = d.SyncOn, Style = Application.Current?.TryFindResource("SwitchRowApp") as Style };
         root.Children.Add(on);
-        var folderText = Ui.Text(Ui.T("Папка: ", "Folder: ") + (d.SyncFolder.Length > 0 ? d.SyncFolder : Ui.T("не выбрана", "not picked")), 12.5, top: 4);
+        var folderText = Ui.Text(Ui.T("Папка: ", "Folder: ") + (d.SyncFolder.Length > 0 ? Ui.ShownPath(d.SyncFolder) : Ui.T("не выбрана", "not picked")), top: 6);
         root.Children.Add(folderText);
         var status = Ui.Text(d.SyncApplied is DateTime a ? Ui.T("Последняя синхронизация: ", "Last sync: ") + a.ToLocalTime().ToString("dd.MM.yyyy HH:mm") : "", 12.5, Ui.Cyan, top: 4);
-        void Pick(string f) { d.SyncFolder = f; BuildData.Save(); folderText.Text = Ui.T("Папка: ", "Folder: ") + f; }
+        Button? now = null;
+        // Advisor 11.12: "Sync now" is grey and off until sync is on and a folder is picked
+        void CanSync() { if (now != null) now.IsEnabled = d.SyncOn && d.SyncFolder.Length > 0; }
+        void Pick(string f) { d.SyncFolder = f; BuildData.Save(); folderText.Text = Ui.T("Папка: ", "Folder: ") + Ui.ShownPath(f); CanSync(); }
         var found = Detect();
         on.Click += (_, _) =>
         {
@@ -126,6 +131,7 @@ public static class Sync
             if (d.SyncOn && d.SyncFolder.Length == 0 && found.Count > 0) Pick(found[0].Path);
             BuildData.Save();
             BuildTools.Log("sync: " + d.SyncOn);
+            CanSync();
         };
         var row = Ui.Row(Ui.Button(Ui.T("Выбрать папку облака…", "Pick a cloud folder…"), () =>
         {
@@ -134,7 +140,7 @@ public static class Sync
         }, height: 30));
         foreach (var c in found.Take(3))
             row.Children.Add(Ui.Button(c.Name, () => Pick(c.Path), height: 30));
-        row.Children.Add(Ui.Button(Ui.T("Синхронизировать сейчас", "Sync now"), () =>
+        row.Children.Add(now = Ui.Button(Ui.T("Синхронизировать сейчас", "Sync now"), () =>
         {
             try
             {
@@ -144,9 +150,10 @@ public static class Sync
                 status.Text = (got ? Ui.T("Взяты настройки другого ПК. ", "Took another PC's settings. ") : "") + Ui.T("Настройки этого ПК записаны: ", "This PC's settings written: ") + DateTime.Now.ToString("HH:mm");
             }
             catch (Exception ex) { status.Text = Ui.T("Не получилось: ", "Failed: ") + ex.Message; }
-        }, primary: true, height: 30));
+        }, height: 30)); // Design 11.12: no pink main button in Settings, a glass one
+        CanSync();
         root.Children.Add(row);
         root.Children.Add(status);
-        if (found.Count == 0) root.Children.Add(Ui.Text(Ui.T("Облако на этом ПК не найдено - выбери любую папку, которую твоё облако загружает.", "No cloud found on this PC - pick any folder your cloud app uploads."), 12, top: 6));
+        if (found.Count == 0) root.Children.Add(Ui.Text(Ui.T("Облако на этом ПК не найдено: выбери любую папку, которую твоё облако загружает.", "No cloud found on this PC: pick any folder your cloud app uploads."), 12, top: 6));
     }
 }

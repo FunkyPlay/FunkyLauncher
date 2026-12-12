@@ -28,7 +28,8 @@ public partial class ToolsView : UserControl
 
     private Settings S => _main.Settings;
 
-    private static List<Modlist> Supported => Catalog.Items.Where(m => m.IsReleased && BackupService.Supported(m)).ToList();
+    // Neon in one tile (12.12 live test): one entry per tile (the picked or installed variant), the saves are shared anyway
+    private List<Modlist> Supported => Catalog.Tiles.Select(t => Services.Variants.Resolve(_main.Settings, t)).Where(m => m.IsReleased && BackupService.Supported(m)).ToList();
 
     private Modlist? Current
     {
@@ -44,28 +45,29 @@ public partial class ToolsView : UserControl
         PageTitle.Text = Loc.T("tools.title");
         Subtitle.Text = Loc.T("tools.subtitle");
         ToolCards.Children.Clear();
-        ToolCards.Children.Add(ToolCard("⟲", Loc.T("tools.backup"), Loc.T("tools.backup.text"), "#FF3FD2", "backup", null));
+        // iOS style (Design mockup 7, Advisor 11.12): "Can my PC run it?" first, a new player needs it most
+        ToolCards.Children.Add(ToolCard("IcoToolPc", Loc.T("tools.pc"), Loc.T("tools.pc.text"), "pc", null));
+        ToolCards.Children.Add(ToolCard("IcoToolBackup", Loc.T("tools.backup"), Loc.T("tools.backup.text"), "backup", null));
         if (!AppConfig.NexusEdition) // Nexus version: no recording mode and no game mode
-        ToolCards.Children.Add(ToolCard("●", Loc.T("tools.shoot"), Loc.T("tools.shoot.text"), "#DC71E2", "shoot",
+        ToolCards.Children.Add(ToolCard("IcoToolShoot", Loc.T("tools.shoot"), Loc.T("tools.shoot.text"), "shoot",
             RecordingMode.IsActive ? Loc.T("tools.on") : null));
         if (!AppConfig.NexusEdition)
-        ToolCards.Children.Add(ToolCard("▶", Loc.T("tools.game"), Loc.T("tools.game.text"), "#B9A2F2", "game",
+        ToolCards.Children.Add(ToolCard("IcoToolGame", Loc.T("tools.game"), Loc.T("tools.game.text"), "game",
             GameMode.IsActive ? Loc.T("tools.on") : null));
-        ToolCards.Children.Add(ToolCard("✓", Loc.T("tools.pc"), Loc.T("tools.pc.text"), "#9AC5F8", "pc", null));
         if (!AppConfig.NexusEdition) // Nexus version: no Funky Player and Funky Screen (they download mpv / FFmpeg)
-        ToolCards.Children.Add(ToolCard("▷", Loc.T("tools.player"), Loc.T("tools.player.text"), "#7AE8FF", "player", null));
+        ToolCards.Children.Add(ToolCard("IcoToolPlayer", Loc.T("tools.player"), Loc.T("tools.player.text"), "player", null));
         if (!AppConfig.NexusEdition)
-        ToolCards.Children.Add(ToolCard("◳", Loc.T("tools.screen"), Loc.T("tools.screen.text"), "#FF8FE3", "screen",
+        ToolCards.Children.Add(ToolCard("IcoToolScreen", Loc.T("tools.screen"), Loc.T("tools.screen.text"), "screen",
             FunkyScreen.Recording ? Loc.T("screen.rec.badge") : null));
         // style v5 (Design 01.12): Tools holds only the general tools — the modlist tools live on the modlist's page (Mods tab),
         // the wishlist and voting in the side column. The Nexus version has no modlist-page tabs: its "Modlist" card stays here.
         if (AppConfig.NexusEdition)
-            ToolCards.Children.Add(ToolCard("☰", BuildCardTitle, BuildCardText, "#5FF0D0", "build", null));
-        // 01.12 Funky (7): the FunkyDiscount bot lives in Tools now, not in Software (a click opens the bot in Telegram)
-        if (!AppConfig.NexusEdition)
-            ToolCards.Children.Add(ToolCard("%", Loc.T("tools.discount"), Loc.T("tools.discount.text"), "#FF3FD2", "discount", null));
+            ToolCards.Children.Add(ToolCard("IcoToolBuild", BuildCardTitle, BuildCardText, "build", null));
+        // 01.12 Funky (7): the FunkyDiscount bot lives in Tools now, not in Software (a click opens the bot in Telegram); the last card
+        if (!AppConfig.NexusEdition && Loc.Lang != "en") // English (Funky 11.12): no Telegram
+            ToolCards.Children.Add(ToolCard("IcoToolDiscount", Loc.T("tools.discount"), Loc.T("tools.discount.text"), "discount", null));
         if (false && S.DesktopsBeta && !AppConfig.NexusEdition) // 01.12 Funky: hidden until it is redone
-            ToolCards.Children.Add(ToolCard("▦", Loc.T("tools.desktops"), Loc.T("tools.desktops.text"), "#FFFFFF", "desktops",
+            ToolCards.Children.Add(ToolCard("IcoToolDesktops", Loc.T("tools.desktops"), Loc.T("tools.desktops.text"), "desktops",
                 S.DesktopsOn ? Loc.T("tools.on") : null));
         if (_tool == "pro" || _tool.StartsWith("pro:")) _tool = "backup"; // an old saved page
         UpdateColumns();
@@ -85,13 +87,13 @@ public partial class ToolsView : UserControl
         RefreshShoot();
         RefreshPc();
 
-        BackupTitle.Text = Loc.T("tools.backup");
+        BackupTitle.Text = Loc.T("tools.backup").ToUpperInvariant(); // iOS style: the panel head in small capitals
         AutoCheck.Content = Loc.F("backup.auto", BackupService.KeepAuto);
         AutoCheck.IsChecked = S.AutoBackup;
         NowButton.Content = Loc.T("backup.now");
         SavesButton.Content = Loc.T("backup.opensaves");
         DirButton.Content = Loc.T("backup.changedir");
-        ListTitle.Text = Loc.T("backup.list");
+        ListTitle.Text = Loc.T("backup.list").ToUpperInvariant();
         RefreshBackup();
     }
 
@@ -104,68 +106,119 @@ public partial class ToolsView : UserControl
         NowButton.IsEnabled = SavesButton.IsEnabled = DirButton.IsEnabled = AutoCheck.IsEnabled = has && !_busy;
         if (m == null) { SourceText.Text = Loc.T("backup.none"); StoreText.Text = ""; return; }
 
-        ModlistRow.Children.Add(new TextBlock { Text = Loc.T("backup.for"), FontSize = 13, Foreground = (Brush)FindResource("Muted"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) });
-        foreach (var x in Supported)
-        {
-            var on = x.Id == m.Id;
-            var chip = new Button
-            {
-                Content = x.Title, Style = (Style)FindResource("SecondaryButton"), Height = 32, Padding = new Thickness(14, 0, 14, 0),
-                Margin = new Thickness(0, 0, 8, 0), BorderBrush = on ? (Brush)FindResource("Pink") : (Brush)FindResource("Line"),
-            };
-            chip.Click += (_, _) => { _modlistId = x.Id; Message.Text = ""; RefreshBackup(); };
-            ModlistRow.Children.Add(chip);
-        }
+        // iOS style (Design 11.12): the modlist as a segment like "Background" in Settings, names in normal case, no pink edge
+        ModlistPicker(ModlistRow, Supported, m.Id, id => { _modlistId = id; Message.Text = ""; RefreshBackup(); });
 
         var source = m.ResolveSaveFolder()!;
-        SourceText.Text = Directory.Exists(source) ? Loc.F("backup.source", source) : Loc.F("backup.source.missing", source);
+        var shown = Services.Build.Ui.ShownPath(source); // Design 11.12: paths with "\" only
+        SourceText.Text = Directory.Exists(source) ? Loc.F("backup.source", shown) : Loc.F("backup.source.missing", shown);
         var list = BackupService.List(S, m);
-        StoreText.Text = Loc.F("backup.store", BackupService.Root(S), Size(list.Sum(x => x.NewBytes)));
+        StoreText.Text = Loc.F("backup.store", Services.Build.Ui.ShownPath(BackupService.Root(S)), Size(list.Sum(x => x.NewBytes)));
         if (BackupService.GameRunning(m)) Message.Text = Loc.T("backup.running");
 
         if (list.Count == 0)
         {
-            ListPanel.Children.Add(new TextBlock { Text = Loc.T("backup.empty"), FontSize = 13, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap });
+            ListPanel.Children.Add(new TextBlock { Text = Loc.T("backup.empty"), Style = (Style)FindResource("SecondaryText"), FontSize = 12 });
             return;
         }
         foreach (var b in list) ListPanel.Children.Add(Row(m, b));
     }
 
-    private Border ToolCard(string icon, string title, string text, string color, string id, string? badge)
+    private Border ToolCard(string icon, string title, string text, string id, string? badge)
     {
         var active = _tool == id || _tool.StartsWith(id + ":");
-        var bc = new BrushConverter();
-        var head = new DockPanel();
-        // style v5: a soft brand-gradient tile with a white icon, the title, a line, and a cyan status / "Open ›"
+        // iOS style (Design 11.12, mockup 7): a pink-cyan glass tile (40, radius 12) with a white line icon, the title, "›" on the
+        // right — the whole card is the button (Advisor); a running tool says so in the theme colour under the text
         var tile = new Border
         {
-            Width = 46, Height = 46, CornerRadius = new CornerRadius(14), HorizontalAlignment = HorizontalAlignment.Left,
-            Background = new LinearGradientBrush(Color.FromArgb(0x55, 0xFF, 0x3F, 0xD2), Color.FromArgb(0x30, 0x7A, 0xE8, 0xFF), new Point(0, 0), new Point(1, 1)),
-            Child = new TextBlock { Text = icon, FontSize = 20, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
+            Width = 40, Height = 40, CornerRadius = new CornerRadius(12), VerticalAlignment = VerticalAlignment.Center,
+            Background = new LinearGradientBrush(ThemeColors.ResColor("ToolTile0"), ThemeColors.ResColor("ToolTile1"), new Point(0, 0), new Point(1, 1)),
+            BorderBrush = ThemeColors.Res("ToolTileEdge"), BorderThickness = new Thickness(1),
+            Child = new Viewbox
+            {
+                Width = 18, Height = 18,
+                Child = new Canvas
+                {
+                    Width = 24, Height = 24,
+                    Children =
+                    {
+                        new System.Windows.Shapes.Path
+                        {
+                            Data = (Geometry)FindResource(icon), Stroke = ThemeColors.Res("ToolTileIcon"), StrokeThickness = 1.7,
+                            StrokeLineJoin = PenLineJoin.Round, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round,
+                        },
+                    },
+                },
+            },
         };
+        var chevron = new TextBlock { Text = "›", FontSize = 23, FontWeight = FontWeights.Light, Foreground = ThemeColors.Res("Chevron"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, -3, 0, 0) };
+        var head = new DockPanel();
         DockPanel.SetDock(tile, Dock.Left);
+        DockPanel.SetDock(chevron, Dock.Right);
         head.Children.Add(tile);
-        head.Children.Add(new TextBlock { Text = title, FontFamily = (FontFamily)FindResource("TitleFont"), FontSize = 19, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 0, 0, 0) });
+        head.Children.Add(chevron);
+        head.Children.Add(new TextBlock { Text = title, FontFamily = (FontFamily)FindResource("TitleFont"), FontSize = 16, FontWeight = FontWeights.SemiBold, LineHeight = 19, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) });
         var body = new StackPanel();
         body.Children.Add(head);
-        body.Children.Add(new TextBlock { Text = text, FontSize = 13.5, Foreground = (Brush)FindResource("Text2"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 12, 0, 0) });
-        body.Children.Add(new TextBlock { Text = badge ?? (Loc.Lang == "en" ? "Open ›" : "Открыть ›"), FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = badge != null ? (Brush)FindResource("Pink") : (Brush)FindResource("Cyan"), Margin = new Thickness(0, 10, 0, 0) });
+        body.Children.Add(new TextBlock { Text = text, FontSize = 12, FontWeight = FontWeights.Light, LineHeight = 17, Foreground = (Brush)FindResource("Text2"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 9, 0, 0) });
+        if (badge != null)
+            body.Children.Add(new TextBlock { Text = badge, FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Pink"), Margin = new Thickness(0, 8, 0, 0) });
         var card = new Border
         {
-            Style = (Style)FindResource(active ? "SpecialCardBorder" : "CardBorder"), Padding = new Thickness(20, 18, 20, 18), Margin = new Thickness(0, 0, 16, 16),
-            BorderBrush = active ? new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0x3F, 0xD2)) : (Brush)FindResource("Line"),
+            // Advisor 11.12: seven cards pushed the open panel below the window; the cards are lower now (no fixed 150)
+            Style = (Style)FindResource(active ? "SpecialCardBorder" : "GlassCard"), CornerRadius = new CornerRadius(17), Padding = new Thickness(17, 13, 17, 13), Margin = new Thickness(0, 0, 13, 13),
             Cursor = System.Windows.Input.Cursors.Hand, Child = body,
         };
+        if (active) card.BorderBrush = ThemeColors.Res("SelectedBorder");
         card.MouseLeftButtonUp += (_, _) =>
         {
             if (id == "player") { OpenPlayer(); return; } // the player is its own window
             if (id == "discount") { PlayService.OpenUrl(Services.Build.Wishlist.Bot); return; } // the bot is in Telegram
             _tool = id; Refresh();
+            // the panel is under the cards: scroll to it smoothly (Advisor 11.12: a click seemed to do nothing)
+            Dispatcher.BeginInvoke(new Action(ScrollToPanel), System.Windows.Threading.DispatcherPriority.Loaded);
         };
         return card;
     }
 
-    /// <summary>Tool cards are at least ~250 px wide: a narrow window gets 3 per row (+ a second row), a wide one all in a row.</summary>
+    private System.Windows.Threading.DispatcherTimer? _scrollTimer;
+
+    /// <summary>Scrolls the page so the open tool panel's top is in view, in ~0.3 s with an ease-out.</summary>
+    private void ScrollToPanel()
+    {
+        try
+        {
+            var y = ToolPanelCard.TransformToAncestor(ToolsScroll).Transform(new Point(0, 0)).Y;
+            var from = ToolsScroll.VerticalOffset;
+            // the panel's top 12 px under the window top, but never further than the page can go
+            var to = Math.Clamp(from + y - 12, 0, ToolsScroll.ScrollableHeight);
+            if (Math.Abs(to - from) < 1) return;
+            _scrollTimer?.Stop();
+            var start = DateTime.Now;
+            _scrollTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(15) };
+            _scrollTimer.Tick += (_, _) =>
+            {
+                var t = Math.Min(1, (DateTime.Now - start).TotalMilliseconds / 300);
+                var e = 1 - Math.Pow(1 - t, 3);
+                ToolsScroll.ScrollToVerticalOffset(from + (to - from) * e);
+                if (t >= 1) _scrollTimer?.Stop();
+            };
+            _scrollTimer.Start();
+        }
+        catch { ToolPanelCard.BringIntoView(); }
+    }
+
+    /// <summary>
+    /// iOS style (Design 11.12): "For: [Neon Nights | Nova Nights]" — the modlist as a segment, the picked one glass, the
+    /// names in normal case (the catalog keeps them in capitals).
+    /// </summary>
+    private void ModlistPicker(Panel row, List<Modlist> list, string current, Action<string> pick)
+    {
+        row.Children.Add(new TextBlock { Text = Loc.T("backup.for"), Style = (Style)FindResource("SecondaryText"), FontSize = 12, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 6, 10, 0) });
+        row.Children.Add(Services.Build.Ui.Segment(list.Select(x => (Services.Build.Ui.Name(x.Title), x.Id == current, (Action)(() => pick(x.Id))))));
+    }
+
+    /// <summary>Tool cards are at least ~280 px wide: three in a row in the usual window (mockup 7), fewer in a narrow one.</summary>
     private const double MinCardWidth = 280;
 
     private void UpdateColumns()
@@ -173,7 +226,7 @@ public partial class ToolsView : UserControl
         var count = Math.Max(1, ToolCards.Children.Count);
         var width = ToolCards.ActualWidth > 0 ? ToolCards.ActualWidth : ActualWidth - 56;
         var fit = width > 0 ? (int)(width / MinCardWidth) : 3;
-        var cols = Math.Clamp(fit, 1, count);
+        var cols = Math.Clamp(fit, 1, Math.Min(3, count)); // at most three in a row (mockup 7: six cards in two rows)
         // balance the rows: 5 cards in a 4-wide window → 3 + 2 instead of 4 + 1
         var rows = (int)Math.Ceiling(count / (double)cols);
         cols = (int)Math.Ceiling(count / (double)rows);
@@ -186,7 +239,7 @@ public partial class ToolsView : UserControl
 
     private void RefreshDesk()
     {
-        DeskTitle.Text = Loc.T("tools.desktops");
+        DeskTitle.Text = Loc.T("tools.desktops").ToUpperInvariant(); // iOS style: the panel head in small capitals
         DeskStatus.Text = Loc.T(S.DesktopsOn ? "desk.status.on" : "desk.status.off");
         DeskStatus.Foreground = S.DesktopsOn ? (Brush)FindResource("Pink") : (Brush)FindResource("Muted");
         DeskIntro.Text = Loc.T("desk.intro");
@@ -268,7 +321,7 @@ public partial class ToolsView : UserControl
     {
         var st = GameMode.Load();
         var on = st?.Active == true;
-        GameTitle.Text = Loc.T("tools.game");
+        GameTitle.Text = Loc.T("tools.game").ToUpperInvariant(); // iOS style: the panel head in small capitals
         GameStatus.Text = on ? Loc.F("shoot.status.on", When(st!.Started)) : Loc.T("shoot.status.off");
         GameStatus.Foreground = on ? (Brush)FindResource("Pink") : (Brush)FindResource("Muted");
         GameIntro.Text = Loc.T("game.intro");
@@ -306,11 +359,11 @@ public partial class ToolsView : UserControl
         if (on)
         {
             var closed = GameMode.Load()?.Closed ?? new();
-            foreach (var a in closed) GameApps.Children.Add(new TextBlock { Text = "✓ " + a.Name, FontSize = 13, Foreground = (Brush)FindResource("Muted"), Margin = new Thickness(0, 0, 18, 6) });
+            foreach (var a in closed) GameApps.Children.Add(new TextBlock { Text = "✓ " + a.Name, Style = (Style)FindResource("SecondaryText"), FontSize = 12, Margin = new Thickness(0, 0, 18, 6) });
             return;
         }
         var list = (_apps ?? new()).Where(a => !a.Torrent).ToList();
-        if (list.Count == 0) { GameApps.Children.Add(new TextBlock { Text = Loc.T("game.apps.empty"), FontSize = 13, Foreground = (Brush)FindResource("Muted") }); return; }
+        if (list.Count == 0) { GameApps.Children.Add(new TextBlock { Text = Loc.T("game.apps.empty"), Style = (Style)FindResource("SecondaryText"), FontSize = 12 }); return; }
         foreach (var a in list)
         {
             var cb = new CheckBox
@@ -379,34 +432,29 @@ public partial class ToolsView : UserControl
     private string? _pcModlistId;
     private PcResult? _pcResult;
     private string? _pcResultFor;
+    private Func<PcResult>? _pcEvaluate; // the result texts are built again in the current language (EN after RU)
 
-    private static List<Modlist> PcModlists => Catalog.Items.Where(m => m.IsReleased && m.PcCheck != null).ToList();
+    private List<Modlist> PcModlists => Catalog.Tiles.Select(t => Services.Variants.Resolve(_main.Settings, t)).Where(m => m.IsReleased && m.PcCheck != null).ToList();
 
     private Modlist? PcCurrent => PcModlists.FirstOrDefault(m => m.Id == _pcModlistId) ?? PcModlists.FirstOrDefault(m => m.Id == _main.Selected.Id) ?? PcModlists.FirstOrDefault();
 
     /// <summary>Opens the PC check panel (e.g. from the developer test argument).</summary>
     public void ShowPc() { _tool = "pc"; Refresh(); }
 
+    /// <summary>The PC check with one modlist picked (from "Can my PC run it?" on the modlist's page).</summary>
+    public void ShowPcFor(string modlistId) { _pcModlistId = modlistId; ShowPc(); }
+
     private void RefreshPc()
     {
         var m = PcCurrent;
-        PcTitle.Text = Loc.T("tools.pc");
+        PcTitle.Text = Loc.T("tools.pc").ToUpperInvariant(); // iOS style: the panel head in small capitals
         PcButton.Content = Loc.T("pc.run");
         PcModlistRow.Children.Clear();
         PcButton.IsEnabled = m != null;
         if (m == null) { PcIntro.Text = Loc.T("pc.none"); return; }
         PcIntro.Text = Loc.T("pc.intro");
-        PcModlistRow.Children.Add(new TextBlock { Text = Loc.T("backup.for"), FontSize = 13, Foreground = (Brush)FindResource("Muted"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) });
-        foreach (var x in PcModlists)
-        {
-            var chip = new Button
-            {
-                Content = x.Title, Style = (Style)FindResource("SecondaryButton"), Height = 32, Padding = new Thickness(14, 0, 14, 0),
-                Margin = new Thickness(0, 0, 8, 0), BorderBrush = x.Id == m.Id ? (Brush)FindResource("Pink") : (Brush)FindResource("Line"),
-            };
-            chip.Click += (_, _) => { _pcModlistId = x.Id; RefreshPc(); };
-            PcModlistRow.Children.Add(chip);
-        }
+        ModlistPicker(PcModlistRow, PcModlists, m.Id, id => { _pcModlistId = id; RefreshPc(); });
+        if (_pcResultFor == m.Id && _pcEvaluate != null) _pcResult = _pcEvaluate();
         ShowPcResult(_pcResultFor == m.Id ? _pcResult : null);
     }
 
@@ -421,11 +469,13 @@ public partial class ToolsView : UserControl
         PcVerdictText.Text = Loc.T("pc.running");
         PcRows.Children.Clear();
         var installed = S.IsInstalled(m);
-        var dir = S.InstallDir(m);
+        var dir = S.ShownDir(m);
         try
         {
             var hw = await Task.Run(() => PcCheck.Read(dir));
-            _pcResult = PcCheck.Evaluate(hw, m.PcCheck, m, installed, DateTime.Now, S.VersionLevel(m));
+            var now = DateTime.Now; var level = S.VersionLevel(m); var req = m.PcCheck;
+            _pcEvaluate = () => PcCheck.Evaluate(hw, req, m, installed, now, level);
+            _pcResult = _pcEvaluate();
             _pcResultFor = m.Id;
             ShowPcResult(_pcResult);
         }
@@ -440,9 +490,9 @@ public partial class ToolsView : UserControl
         PcVerdict.Text = Loc.T(r.Verdict switch { CheckState.Ok => "pc.verdict.ok", CheckState.Warning => "pc.verdict.warn", _ => "pc.verdict.err" });
         PcVerdict.Foreground = r.Verdict switch
         {
-            CheckState.Ok => (Brush)FindResource("Cyan"),
-            CheckState.Warning => new SolidColorBrush(Color.FromRgb(0xFF, 0xC8, 0x3C)),
-            _ => (Brush)FindResource("Pink"),
+            CheckState.Ok => (Brush)FindResource("Ok"), // Design 11.12: green only for "fine", orange only for a problem
+            CheckState.Warning => ThemeColors.Res("PcWarning"),
+            _ => ThemeColors.Res("IssueRed"),
         };
         PcVerdictText.Text = Loc.T(r.Verdict switch { CheckState.Ok => "pc.verdict.ok.text", CheckState.Warning => "pc.verdict.warn.text", _ => "pc.verdict.err.text" });
         foreach (var row in r.Rows) PcRows.Children.Add(PcRowView(row));
@@ -452,9 +502,9 @@ public partial class ToolsView : UserControl
     {
         var (mark, color) = row.State switch
         {
-            CheckState.Ok => ("✓", (Brush)FindResource("Cyan")),
-            CheckState.Warning => ("!", (Brush)new SolidColorBrush(Color.FromRgb(0xFF, 0xC8, 0x3C))),
-            _ => ("✖", (Brush)FindResource("Pink")),
+            CheckState.Ok => ("✓", (Brush)FindResource("Ok")),
+            CheckState.Warning => ("!", ThemeColors.Res("PcWarning")),
+            _ => ("✖", ThemeColors.Res("IssueRed")),
         };
         var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(34) });
@@ -462,21 +512,21 @@ public partial class ToolsView : UserControl
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.Children.Add(new TextBlock { Text = mark, FontSize = 18, FontWeight = FontWeights.Bold, Foreground = color, VerticalAlignment = VerticalAlignment.Top });
         var text = new StackPanel();
-        text.Children.Add(new TextBlock { Text = row.Title, FontSize = 14.5, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
-        text.Children.Add(new TextBlock { Text = row.Detail, FontSize = 12.5, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
+        text.Children.Add(new TextBlock { Text = row.Title, FontSize = 13.5, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        text.Children.Add(new TextBlock { Text = row.Detail, Style = (Style)FindResource("SecondaryText"), FontSize = 12, Margin = new Thickness(0, 2, 0, 0) });
         if (!string.IsNullOrEmpty(row.AdviceText) && row.SoftId == null)
-            text.Children.Add(new TextBlock { Text = row.AdviceText, FontSize = 12.5, Foreground = (Brush)FindResource("Cyan"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
+            text.Children.Add(new TextBlock { Text = row.AdviceText, Style = (Style)FindResource("BodyText"), FontSize = 12, Margin = new Thickness(0, 2, 0, 0) });
         Grid.SetColumn(text, 1);
         grid.Children.Add(text);
         var soft = row.SoftId == null ? null : Catalog.Software.FirstOrDefault(s => s.Id == row.SoftId);
         if (soft != null)
         {
-            var b = new Button { Content = Loc.F("pc.open", soft.Name), ToolTip = row.AdviceText, Style = (Style)FindResource("SecondaryButton"), Height = 34, Padding = new Thickness(14, 0, 14, 0), Margin = new Thickness(10, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+            var b = new Button { Content = Loc.F("pc.open", soft.Name), ToolTip = row.AdviceText, Style = (Style)FindResource("QuietButton"), FontWeight = FontWeights.SemiBold, Margin = new Thickness(10, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
             b.Click += (_, _) => PlayService.OpenUrl(soft.Url);
             Grid.SetColumn(b, 2);
             grid.Children.Add(b);
         }
-        return new Border { Background = (Brush)FindResource("CardActive"), CornerRadius = new CornerRadius(10), Padding = new Thickness(14, 10, 14, 10), Margin = new Thickness(0, 0, 0, 8), Child = grid };
+        return new Border { Style = (Style)FindResource("GlassCardSmall"), Margin = new Thickness(0, 0, 0, 8), Child = grid };
     }
 
     // ---------- recording mode ----------
@@ -490,7 +540,7 @@ public partial class ToolsView : UserControl
 
     private void RefreshScreen()
     {
-        ScreenTitle.Text = Loc.T("tools.screen");
+        ScreenTitle.Text = Loc.T("tools.screen").ToUpperInvariant(); // iOS style: the panel head in small capitals
         ScreenIntro.Text = Loc.T("screen.intro");
         ScreenAreaButton.Content = Loc.T("screen.area");
         ScreenFullButton.Content = Loc.T("screen.full");
@@ -602,7 +652,7 @@ public partial class ToolsView : UserControl
     {
         var state = RecordingMode.Load();
         var on = state?.Active == true;
-        ShootTitle.Text = Loc.T("tools.shoot");
+        ShootTitle.Text = Loc.T("tools.shoot").ToUpperInvariant(); // iOS style: the panel head in small capitals
         ShootStatus.Text = on ? Loc.F("shoot.status.on", When(state!.Started)) : Loc.T("shoot.status.off");
         ShootStatus.Foreground = on ? (Brush)FindResource("Pink") : (Brush)FindResource("Muted");
         ShootIntro.Text = Loc.T("shoot.intro");
@@ -699,33 +749,33 @@ public partial class ToolsView : UserControl
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-        var pic = new Border { Width = 128, Height = 72, CornerRadius = new CornerRadius(8), Background = (Brush)FindResource("Panel"), Margin = new Thickness(0, 0, 14, 0) };
+        var pic = new Border { Width = 128, Height = 72, CornerRadius = new CornerRadius(10), Background = (Brush)FindResource("Panel"), Margin = new Thickness(0, 0, 14, 0) };
         var img = Preview(b.PreviewPath);
         if (img != null) pic.Background = new ImageBrush(img) { Stretch = Stretch.UniformToFill };
         grid.Children.Add(pic);
 
         var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        text.Children.Add(new TextBlock { Text = When(b.Date), FontSize = 15, FontWeight = FontWeights.Bold });
-        text.Children.Add(new TextBlock { Text = Kind(b.Kind), FontSize = 12, Foreground = b.Kind == BackupKind.Auto ? (Brush)FindResource("Muted") : (Brush)FindResource("Cyan"), Margin = new Thickness(0, 2, 0, 0) });
-        text.Children.Add(new TextBlock { Text = Loc.F("backup.line", Loc.Saves(b.Saves), Size(b.TotalBytes), Size(b.NewBytes)), FontSize = 12, Foreground = (Brush)FindResource("Muted"), Margin = new Thickness(0, 2, 0, 0) });
+        text.Children.Add(new TextBlock { Text = When(b.Date), FontSize = 14, FontWeight = FontWeights.SemiBold });
+        text.Children.Add(new TextBlock { Text = Kind(b.Kind), FontSize = 12, Foreground = b.Kind == BackupKind.Auto ? (Brush)FindResource("Secondary") : (Brush)FindResource("Text2"), Margin = new Thickness(0, 2, 0, 0) });
+        text.Children.Add(new TextBlock { Text = Loc.F("backup.line", Loc.Saves(b.Saves), Size(b.TotalBytes), Size(b.NewBytes)), Style = (Style)FindResource("SecondaryText"), FontSize = 12, Margin = new Thickness(0, 2, 0, 0) });
         Grid.SetColumn(text, 1);
         grid.Children.Add(text);
 
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        buttons.Children.Add(Small(Loc.T("backup.restore"), () => _ = Restore(m, b), pink: true));
+        buttons.Children.Add(Small(Loc.T("backup.restore"), () => _ = Restore(m, b)));
         buttons.Children.Add(Small(Loc.T("backup.open"), () => PlayService.OpenFolder(Path.Combine(b.Dir, "files"))));
         // automatic backups are rotated by the launcher; manual and "before restore" ones only by the player
         if (b.Kind != BackupKind.Auto) buttons.Children.Add(Small(Loc.T("backup.delete"), () => Delete(m, b)));
         Grid.SetColumn(buttons, 2);
         grid.Children.Add(buttons);
 
-        return new Border { Background = (Brush)FindResource("CardActive"), CornerRadius = new CornerRadius(10), Padding = new Thickness(10), Margin = new Thickness(0, 0, 0, 8), Child = grid };
+        return new Border { Style = (Style)FindResource("GlassCardSmall"), Padding = new Thickness(10), Margin = new Thickness(0, 0, 0, 8), Child = grid };
     }
 
-    private Button Small(string text, Action click, bool pink = false)
+    /// <summary>iOS style: a backup row's buttons are quiet glass ones; the one main pill of the panel is "Back up now".</summary>
+    private Button Small(string text, Action click)
     {
-        var b = new Button { Content = text, Style = (Style)FindResource("SecondaryButton"), Height = 34, Padding = new Thickness(14, 0, 14, 0), Margin = new Thickness(8, 0, 0, 0), IsEnabled = !_busy };
-        if (pink) b.BorderBrush = (Brush)FindResource("Pink");
+        var b = new Button { Content = text, Style = (Style)FindResource("QuietButton"), FontWeight = FontWeights.SemiBold, Margin = new Thickness(8, 0, 0, 0), IsEnabled = !_busy };
         b.Click += (_, _) => click();
         return b;
     }

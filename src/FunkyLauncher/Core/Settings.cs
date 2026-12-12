@@ -72,6 +72,10 @@ public sealed class Settings
     public Dictionary<string, Dictionary<string, bool>> ModChoices { get; set; } = new();
     /// <summary>The one-time "follow us" window after the first modlist install was shown.</summary>
     public bool SubscribeShown { get; set; }
+    /// <summary>11.12: the Russian "subscribe" window is shown once per modlist: the ids it was shown for.</summary>
+    public List<string> SubscribeShownFor { get; set; } = new();
+    /// <summary>11.12 (Legal): pressed "Subscribe" in the Russian window once = the window never shows again, for any modlist.</summary>
+    public bool SubscribedRu { get; set; }
     /// <summary>08.12 (Legal, item 11): the last "Send a video" consent (date, nick, text version); null = never agreed.</summary>
     public Views.ClipConsentRecord? ClipConsent { get; set; }
 
@@ -84,6 +88,8 @@ public sealed class Settings
 
     /// <summary>Install folder per modlist id.</summary>
     public Dictionary<string, string> InstallDirs { get; set; } = new();
+    /// <summary>0.1.30 (Neon in one tile): the variant the player picked for a tile (tile id → modlist id).</summary>
+    public Dictionary<string, string> VariantChoice { get; set; } = new();
 
     /// <summary>A .wabbajack file the user picked by hand, per modlist id.</summary>
     public Dictionary<string, string> ModlistFiles { get; set; } = new();
@@ -133,6 +139,10 @@ public sealed class Settings
     public string InstallDir(Modlist m) =>
         InstallDirs.TryGetValue(m.Id, out var d) && !string.IsNullOrWhiteSpace(d) ? d : m.DefaultInstallDir;
 
+    /// <summary>10.12: the folder shown to the player and opened by "Folder": GTA V mods go into the game folder, not InstallDir.</summary>
+    public string ShownDir(Modlist m) =>
+        m.Installer == "gta" && InstallDirs.TryGetValue(Services.GtaInstallService.GameKey, out var g) && !string.IsNullOrWhiteSpace(g) ? g : InstallDir(m);
+
     public void SetInstallDir(Modlist m, string dir) { InstallDirs[m.Id] = dir.Trim(); Save(); }
 
     /// <summary>Modlist version installed in the current folder, per modlist id.</summary>
@@ -144,8 +154,20 @@ public sealed class Settings
     /// <summary>The previous working version kept after an update (for rollback), per modlist id.</summary>
     public Dictionary<string, PreviousInstall> Previous { get; set; } = new();
 
-    public string DownloadsDir(Modlist m) =>
-        DownloadDirs.TryGetValue(m.Id, out var d) && !string.IsNullOrWhiteSpace(d) ? d : Path.Combine(InstallDir(m), "downloads");
+    public string DownloadsDir(Modlist m)
+    {
+        if (DownloadDirs.TryGetValue(m.Id, out var d) && !string.IsNullOrWhiteSpace(d)) return d;
+        // Funky 12.12 ("Для чего мы все это качаем, если у меня все это на компьютере есть?"): the variants of one tile
+        // (Neon 2.5 and the 2.51 beta) share most mods, so a variant starts with the archives folder of the other one
+        // and downloads only what is not there yet. The installed variant's folder first.
+        foreach (var v in Catalog.VariantsOf(m).Where(v => v.Id != m.Id).OrderByDescending(IsInstalled))
+            if (DownloadDirs.TryGetValue(v.Id, out var o) && !string.IsNullOrWhiteSpace(o) && Directory.Exists(o)) return o;
+        return Path.Combine(InstallDir(m), "downloads");
+    }
+
+    /// <summary>The archives folder is the one of another variant of this tile (shared, see <see cref="DownloadsDir"/>).</summary>
+    public bool SharedDownloads(Modlist m) =>
+        Catalog.VariantsOf(m).Any(v => v.Id != m.Id && DownloadDirs.TryGetValue(v.Id, out var o) && SameDir(o, DownloadsDir(m)));
 
     /// <summary>File the launcher writes into a folder after it installed (or checked) the modlist there.</summary>
     public const string MarkerName = "funkylauncher.json";

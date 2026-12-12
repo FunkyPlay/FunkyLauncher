@@ -12,7 +12,8 @@ public partial class MainWindow : Window
     public Settings Settings { get; } = Settings.Load();
 
     /// <summary>The modlist shown on Home / Install / Settings.</summary>
-    public Modlist Selected => Catalog.Find(Settings.SelectedId) ?? Catalog.Items.First();
+    /// <summary>The selected modlist; for a tile with variants (Neon Nights 2.5 / 2.51 beta) the variant the tile stands for now.</summary>
+    public Modlist Selected => Services.Variants.Resolve(Settings, Catalog.Find(Settings.SelectedId) ?? Catalog.Tiles.First());
 
     private readonly HomeView _home;
     private readonly LibraryView _library;
@@ -21,9 +22,58 @@ public partial class MainWindow : Window
     private readonly ToolsView _tools;
     private readonly SettingsView _settingsView;
 
+    private double _uiScale = 1;
+
+    /// <summary>How much larger the launcher draws itself on a big window (1 = as on a laptop); the other windows follow it.</summary>
+    public static double UiScale { get; private set; } = 1;
+
+    private void ScaleToWindow()
+    {
+        if (Content is not FrameworkElement root || ActualWidth <= 0) return;
+        // sizes are in Windows' own units, so the system scale (150%, 200%) is already in them: never larger twice.
+        // A laptop or 1920×1080 (up to 1600×1080 of room) stays as it was; 2.2 at most (ultra-wide screens).
+        // shots at a 4K layout: Windows keeps the off-screen window within the screen height, the scale follows the asked height
+        var h = ShotsMode ? Math.Max(ActualHeight, _shotBaseHeight) : ActualHeight;
+        var s = Math.Clamp(Math.Min(ActualWidth / 1600.0, h / 1080.0), 1.0, 2.2);
+        if (s < 1.05) s = 1; // 1920×1080 maximized: no change
+        if (Math.Abs(s - _uiScale) < 0.02) return;
+        _uiScale = UiScale = s;
+        root.LayoutTransform = s > 1.0001 ? new System.Windows.Media.ScaleTransform(s, s) : null;
+    }
+
+    /// <summary>Main 13.12: every other window (the Mods window, dialogs, manual download, the update window) is drawn
+    /// as much larger as the main one, otherwise a big launcher opens tiny windows on a 4K screen.</summary>
+    private static void ScaleOtherWindow(object sender, RoutedEventArgs e)
+    {
+        if (sender is MainWindow || sender is not Window w || UiScale <= 1.0001) return;
+        if (w.Content is not FrameworkElement c || c.LayoutTransform is System.Windows.Media.ScaleTransform) return;
+        var s = UiScale;
+        c.LayoutTransform = new System.Windows.Media.ScaleTransform(s, s);
+        var area = SystemParameters.WorkArea;
+        if (w.SizeToContent is SizeToContent.Manual or SizeToContent.Height && !double.IsNaN(w.Width)) w.Width = Math.Min(w.Width * s, area.Width);
+        if (w.SizeToContent is SizeToContent.Manual or SizeToContent.Width && !double.IsNaN(w.Height)) w.Height = Math.Min(w.Height * s, area.Height);
+        if (w.MinWidth > 0) w.MinWidth = Math.Min(w.MinWidth * s, area.Width);
+        if (w.MinHeight > 0) w.MinHeight = Math.Min(w.MinHeight * s, area.Height);
+        if (!double.IsInfinity(w.MaxWidth)) w.MaxWidth = Math.Min(w.MaxWidth * s, area.Width);
+        w.MaxHeight = double.IsInfinity(w.MaxHeight) ? area.Height : Math.Min(w.MaxHeight * s, area.Height);
+        // keep it centred on its owner (or the screen) at the new size
+        w.Dispatcher.BeginInvoke(() =>
+        {
+            var o = w.Owner;
+            double cx = o != null ? o.Left + o.ActualWidth / 2 : area.Left + area.Width / 2, cy = o != null ? o.Top + o.ActualHeight / 2 : area.Top + area.Height / 2;
+            if (o is { WindowState: WindowState.Maximized }) { cx = area.Left + area.Width / 2; cy = area.Top + area.Height / 2; }
+            w.Left = Math.Max(area.Left, cx - w.ActualWidth / 2);
+            w.Top = Math.Max(area.Top, cy - w.ActualHeight / 2);
+        }, System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
     public MainWindow()
     {
         InitializeComponent();
+        // Funky 13.12 (4K monitor at 100%: tiny text, the news ate the screen): a big window draws the whole layout larger,
+        // as on a laptop screen, instead of stretching it thin; the layout keeps at least 1600×1000 of its own room
+        SizeChanged += (_, _) => ScaleToWindow();
+        EventManager.RegisterClassHandler(typeof(Window), LoadedEvent, new RoutedEventHandler(ScaleOtherWindow));
         if (string.IsNullOrEmpty(Settings.Language)) Settings.Language = Loc.DefaultLang();
         Loc.Set(Settings.Language);
         Catalog.LoadBuiltIn();
@@ -43,7 +93,8 @@ public partial class MainWindow : Window
         Loc.Changed += ApplyTexts;
         ApplyTexts();
         Page.Content = _home;
-        _ = RefreshCatalogAsync();
+        _catalogRefresh = RefreshCatalogAsync(); // kept only so the shots mode can wait for it (links report)
+        _variantsFound = DetectVariantsAsync();
         Activated += (_, _) => RefreshNexus(); // e.g. after logging in through Wabbajack
         // 0.1.19: the Nexus login (Wabbajack writes its file) is noticed by itself, whatever button started it and
         // even while the launcher window stays in the background — a File.Exists every 2 s costs nothing
@@ -102,6 +153,22 @@ public partial class MainWindow : Window
         var pi = Array.IndexOf(args, "--test-player");
         if (pi >= 0)
             ContentRendered += (_, _) => { NavTools.IsChecked = true; _tools.OpenPlayer(pi + 1 < args.Length ? args[pi + 1] : null); };
+        // developer test: FunkyLauncher.exe --test-voice <modlistId> <file> [on|off] → the "I already have it" voice-over check and
+        // install without the file window (or only the switch), the result into launcher.log, then closes. For a test copy of the data only.
+        var vi = Array.IndexOf(args, "--test-voice");
+        if (vi >= 0 && vi + 2 < args.Length)
+            ContentRendered += async (_, _) =>
+            {
+                try
+                {
+                    var vm = Catalog.Items.First(x => x.Id == args[vi + 1]);
+                    if (args[vi + 2] is "on" or "off") { VoiceImport.SetOn(Settings, vm, args[vi + 2] == "on"); AppLog.Write("test-voice: switched " + args[vi + 2]); }
+                    else AppLog.Write("test-voice: " + await VoiceImport.ImportAsync(Settings, vm, args[vi + 2], CancellationToken.None));
+                    AppLog.Write("test-voice: ours=" + (VoiceImport.Ours(vm) is { } e ? (e.On ? "on" : "off") : "none") + " foreign=" + (VoiceImport.Foreign(Settings, vm) ?? "none"));
+                }
+                catch (Exception ex) { AppLog.Write("test-voice failed: " + ex); }
+                Application.Current.Shutdown();
+            };
         // developer test: FunkyLauncher.exe --test-desktops → opens Tools → Funky Desktops (changes nothing)
         if (args.Contains("--test-desktops"))
             ContentRendered += (_, _) => { NavTools.IsChecked = true; _tools.ShowDesktops(); };
@@ -187,6 +254,20 @@ public partial class MainWindow : Window
         Settings.Save();
     }
 
+    /// <summary>Neon in one tile (Funky 12.12): the game version decides which variant the tile shows; looked up once per start.</summary>
+    private Task _variantsFound = Task.CompletedTask;
+    private async Task DetectVariantsAsync()
+    {
+        try
+        {
+            if (_catalogRefresh is { } c) await c;
+            if (!await Services.Variants.DetectAsync(CancellationToken.None)) return;
+            _home.Refresh();
+            if (Page.Content != _setup) _library.Refresh();
+        }
+        catch (Exception ex) { Services.AppLog.Write("variants: " + ex.Message); }
+    }
+
     private async Task RefreshCatalogAsync()
     {
         if (!Settings.UpdateCatalog) return; // privacy: use the cached / built-in catalog only
@@ -207,11 +288,14 @@ public partial class MainWindow : Window
         NavHome.Content = Loc.T("nav.home");
         NavLibrary.Content = Loc.T("nav.library");
         NavSoft.Content = Loc.T("nav.soft");
+        Views.Glass.SetSub(NavSoft, Loc.T("nav.soft.sub")); // iOS style 11.12: a small second line under the menu row
+        Views.Glass.SetSub(NavTools, Loc.T("nav.tools.sub"));
         RefreshToolsDot();
         NavSettings.Content = Loc.T("nav.settings");
         RefreshNexus();
     }
 
+    // iOS style 11.12: the "Site" button left the side panel (the site is a small icon in the home header); the handler stays
     private void SiteSide_Click(object sender, RoutedEventArgs e)
     {
         try { Services.PlayService.OpenUrl(SiteLinks.Home); } catch { }
@@ -287,11 +371,9 @@ public partial class MainWindow : Window
     public void RefreshNexus()
     {
         SupportSideButton.Content = Loc.Lang == "en" ? "Support" : "Поддержка"; // Design r3
-        SiteSideText.Text = Loc.Lang == "en" ? "Website" : "Сайт";
         PlayersChatButton.Content = Loc.Lang == "en" ? "Players' chat" : "Чат игроков";
-        PlayersChatButton.Visibility = !AppConfig.NexusEdition && Catalog.Social.PlayersChat.StartsWith("https://t.me/") ? Visibility.Visible : Visibility.Collapsed;
-        SiteSideButton.ToolTip = Loc.T("site.tip");
-        SiteSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no link to our site
+        PlayersChatButton.ToolTip = Loc.Lang == "en" ? null : Loc.T("players.chat.tip"); // 11.12: the Russian chat is the FunkyPlayTV channel's chat
+        PlayersChatButton.Visibility = !AppConfig.NexusEdition && Catalog.Social.PlayersChat.StartsWith("https://") ? Visibility.Visible : Visibility.Collapsed; // EN: Discord since 11.12
         AboutSideButton.Content = Loc.T("about.side");
         AboutSideButton.ToolTip = Loc.T("about.side.tip");
         AboutSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Legal 27.11: never in the Nexus version
@@ -304,9 +386,9 @@ public partial class MainWindow : Window
         // Nexus version (Legal 27.11, Nexus rule on programs that go online): no Software page (winget), no built-in browser
         NavSoft.Visibility = BrowserButton.Visibility = SupportSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
         var ok = WabbajackService.IsNexusLoggedIn;
-        NexusStatus.Text = "● Nexus"; // 01.12 (23): short in the thin bottom line, the full words in the tooltip
+        NexusStatus.Text = "● " + Loc.T(ok ? "nexus.side.ok" : "nexus.side.no"); // iOS style 11.12: the status in words, green when logged in
         NexusCard.ToolTip = Loc.T(ok ? "check.nexus.ok" : "check.nexus.no") + " · " + Loc.T(ok ? "nexus.logout" : "nexus.login");
-        NexusStatus.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, ok ? "Ok" : "Pink"); // Design r3: a green dot when logged in
+        NexusStatus.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, ok ? "Ok" : "Pink");
         NexusAction.Text = Loc.T(ok ? "nexus.logout" : "nexus.login");
     }
 
@@ -428,7 +510,7 @@ public partial class MainWindow : Window
     /// <summary>Selects a modlist in the library.</summary>
     public void Select(Modlist m)
     {
-        Settings.SelectedId = m.Id;
+        Settings.SelectedId = m.TileId; // a variant opens its tile; the tile resolves to the variant again
         Settings.Save();
         _setup.ResetForModlist();
         ShowLibrary();
@@ -583,7 +665,7 @@ public partial class MainWindow : Window
             {
                 var own = Services.Build.BuildData.Current.ActiveProfile.TryGetValue(m.Id, out var p) && p.Length > 0 ? $" ({p})" : "";
                 var ml = m; // the window comes up too: the checks before PLAY may ask something
-                menu.Items.Add(Loc.F("tray.play", m.Title + own), null, (_, _) => Dispatcher.Invoke(() => { try { ShowFromTray(); PlayNow(ml); } catch (Exception ex) { AppLog.Write("tray play: " + ex.Message); } }));
+                menu.Items.Add(Loc.F("tray.play", m.Name + own), null, (_, _) => Dispatcher.Invoke(() => { try { ShowFromTray(); PlayNow(ml); } catch (Exception ex) { AppLog.Write("tray play: " + ex.Message); } }));
             }
         foreach (var (_, text, click) in TrayItems.List)
             menu.Items.Add(text, null, (_, _) => Dispatcher.Invoke(() => { try { click(); } catch (Exception ex) { AppLog.Write("tray item: " + ex.Message); } }));
@@ -671,6 +753,16 @@ public partial class MainWindow : Window
         if (id == "player") _tools.OpenPlayer(); else _tools.ShowById(id);
     }
 
+
+    /// <summary>"Can my PC run it?" from a modlist's page: the PC check in Tools for that modlist.</summary>
+    public void ShowPcCheck(Modlist m)
+    {
+        ShowTools();
+        _tools.ShowPcFor(m.Id);
+    }
+
+    /// <summary>The Library's list of modlists (not the selected modlist's page).</summary>
+    public void ShowLibraryGrid() { ShowLibrary(); _library.ShowGrid(); }
 
     public void ShowLibrary()
     {

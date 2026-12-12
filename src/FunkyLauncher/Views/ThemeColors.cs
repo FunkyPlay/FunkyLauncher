@@ -20,6 +20,12 @@ public static class ThemeColors
     public static Color Cyan => Get("Cyan", Color.FromRgb(0x7A, 0xE8, 0xFF));
     public static bool IsDefault => Pink == DefaultPink;
 
+    /// <summary>11.12: colours moved out of the screens live in App.xaml (values unchanged); the restyle edits them there.</summary>
+    public static Brush Res(string key) => (Brush)Application.Current.FindResource(key);
+    public static Color ResColor(string key) => (Color)Application.Current.FindResource(key);
+    /// <summary>A colour resource as "#AARRGGBB" for code that takes a colour string (tool cards, tinted buttons, home tiles).</summary>
+    public static string ResHex(string key) => ResColor(key).ToString();
+
     public static SolidColorBrush Brush(Color c) { var b = new SolidColorBrush(c); b.Freeze(); return b; }
 
     public static Color Mix(Color a, Color b, double t) => Color.FromArgb(
@@ -95,7 +101,37 @@ public sealed class PillConverter : IValueConverter
 public sealed class OnAccentConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
-        ThemeColors.Brush(value is SolidColorBrush b ? Services.Looks.OnAccentFor(b.Color) ?? ThemeColors.OnAccent(b.Color) : Colors.White); // style v5: Design's choice per theme
+        ThemeColors.Brush(value switch
+        {
+            SolidColorBrush b => Services.Looks.OnAccentFor(b.Color) ?? ThemeColors.OnAccent(b.Color), // style v5: Design's choice per theme
+            GradientBrush g when g.GradientStops.Count > 0 => ThemeColors.OnAccent(g.GradientStops[0].Color), // iOS style: white, dark on light accents
+            _ => Colors.White,
+        });
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
+}
+
+/// <summary>iOS style (11.12): the corner of a button — a fixed radius (Glass.Radius) or, when not set, a pill (half the height).</summary>
+public sealed class RadiusConverter : IMultiValueConverter
+{
+    public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+    {
+        var h = values.Length > 0 && values[0] is double d && d > 0 ? d : 0;
+        var r = values.Length > 1 && values[1] is double x && !double.IsNaN(x) ? x : h / 2;
+        return new System.Windows.CornerRadius(Math.Min(r, h / 2));
+    }
+
+    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) => throw new NotSupportedException();
+}
+
+/// <summary>iOS style (11.12): settings the shared styles read — a button's corner radius (NaN = a pill) and the second line of a side menu row.</summary>
+public static class Glass
+{
+    public static readonly DependencyProperty RadiusProperty = DependencyProperty.RegisterAttached("Radius", typeof(double), typeof(Glass), new PropertyMetadata(double.NaN));
+    public static double GetRadius(DependencyObject o) => (double)o.GetValue(RadiusProperty);
+    public static void SetRadius(DependencyObject o, double v) => o.SetValue(RadiusProperty, v);
+
+    public static readonly DependencyProperty SubProperty = DependencyProperty.RegisterAttached("Sub", typeof(string), typeof(Glass), new PropertyMetadata(null));
+    public static string? GetSub(DependencyObject o) => (string?)o.GetValue(SubProperty);
+    public static void SetSub(DependencyObject o, string? v) => o.SetValue(SubProperty, v);
 }

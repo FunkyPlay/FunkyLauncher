@@ -107,7 +107,7 @@ public static class AddonService
     }
 
     /// <summary>Installed and of the same Nexus file (a new modlist version may switch a mod to a newer file).</summary>
-    private static bool IsCurrent(string mods, AddonMod x)
+    internal static bool IsCurrent(string mods, AddonMod x)
     {
         var dir = Path.Combine(mods, x.ModFolder);
         if (!Directory.Exists(dir)) return false;
@@ -153,7 +153,7 @@ public static class AddonService
             token.ThrowIfCancellationRequested();
             counter?.Invoke(i, wanted.Count);
             var x = wanted[i];
-            var name = x.DisplayName.ToString();
+            var name = ModChoices.CleanName(x.DisplayName.ToString()); // shown in progress and errors: without the Nexus tail (11.12)
             var target = Path.Combine(mods, x.ModFolder);
             if (x.Install.Type == "bundled")
             {
@@ -400,6 +400,12 @@ public static class AddonService
     internal static async Task<bool> DownloadAsync(AddonMod x, string archive, CancellationToken token)
     {
         if (_cliFailsInARow >= CliGiveUp) return false; // free account: the manual window takes it
+        bool unknown; lock (UnknownGames) unknown = UnknownGames.Contains(x.Nexus.Game);
+        if (unknown)
+        {
+            AppLog.Write($"download-url skipped: Wabbajack does not know the game \"{x.Nexus.Game}\", {Path.GetFileName(archive)} goes to the manual window");
+            return false;
+        }
         if (ForceManual) { AppLog.Write($"download-url skipped (FUNKYLAUNCHER_FORCE_MANUAL test): {Path.GetFileName(archive)}"); return false; }
         var name = $"{x.Nexus.ModId}/{x.Nexus.FileId} {Path.GetFileName(archive)}";
         for (var attempt = 1; ; attempt++)
@@ -413,11 +419,26 @@ public static class AddonService
                 return true;
             }
             AppLog.Write($"download-url {name}: {kind}, try {attempt}: {why}");
+            if (kind == CliResult.UnknownGame)
+            {
+                // not the player's account and not the network: no tries, no counting; only this game goes to the manual window
+                lock (UnknownGames) UnknownGames.Add(x.Nexus.Game);
+                AppLog.Write($"download-url: Wabbajack does not know the game \"{x.Nexus.Game}\": its files go to the manual download window");
+                return false;
+            }
             if (kind == CliResult.NeedsPremium)
             {
                 _cliFailsInARow = CliGiveUp;
                 PremiumRefused = true;
                 AppLog.Write("download-url: Nexus Premium is required — this file and the rest go to the manual download window");
+                return false;
+            }
+            if (kind == CliResult.WrongFile)
+            {
+                // 12.12 (Neon 2.51 beta, Funky with Premium sent to clicking 15 files): Nexus gave a whole file, but not the one
+                // the list expects (the list points at an older file of the mod). Not the account and not the network: no
+                // tries, not counted towards "free account"; only this file goes to the manual window.
+                AppLog.Write($"download-url {name}: Nexus gave another file than the list expects (size), this file goes to the manual window");
                 return false;
             }
             if (kind == CliResult.Network && attempt <= NetRetryPauses.Length)
@@ -432,7 +453,15 @@ public static class AddonService
         }
     }
 
-    internal enum CliResult { Ok, NeedsPremium, Network, Other }
+    internal enum CliResult { Ok, NeedsPremium, Network, UnknownGame, WrongFile, Other }
+
+    /// <summary>
+    /// 10.12 (GTA chat): Wabbajack downloads a Nexus file through the login only for games it knows. For any other game
+    /// "download-url" fetches the web page instead and the site answers 403, so every try was wasted (with the network
+    /// pauses, about two minutes before the manual window). Wabbajack 4.3.2.2 knows no GTA at all. Games found unknown
+    /// during a run are added here as well.
+    /// </summary>
+    internal static readonly HashSet<string> UnknownGames = new(StringComparer.OrdinalIgnoreCase) { "gta5enhanced", "gta5" };
 
     /// <summary>
     /// FUNKYLAUNCHER_FORCE_MANUAL=1 (developer tests only, never in the Nexus version): every Nexus file goes to the manual
@@ -469,8 +498,10 @@ public static class AddonService
             string[] output;
             lock (lines) output = lines.ToArray();
             var kind = ClassifyCli(output);
-            // the program said nothing wrong, but the file is missing or cut short: the connection broke off
-            if (kind == CliResult.Other && code == 0) kind = CliResult.Network;
+            // the program said nothing wrong, but the file is missing or cut short: the connection broke off;
+            // 12.12: Wabbajack says the download is complete and the size differs: another file (a stale file id in the list)
+            if (kind == CliResult.Other && code == 0)
+                kind = size > 0 && output.Any(l => l.StartsWith("Download complete", StringComparison.OrdinalIgnoreCase)) ? CliResult.WrongFile : CliResult.Network;
             var why = code == 0 ? $"file {(size < 0 ? "missing" : $"{size} of {x.Archive.Size} bytes")}" : $"exit {code}";
             return (kind, why + (WhyLine(output) is { } w ? ": " + w : ""));
         }
@@ -484,6 +515,8 @@ public static class AddonService
         var text = string.Join("\n", output);
         bool Has(string s) => text.Contains(s, StringComparison.OrdinalIgnoreCase);
         if (Has("Premium is required") || Has("ManualDownloadRequired")) return CliResult.NeedsPremium;
+        // the login path always logs "Downloading Nexus File: <Game>|<mod>|<file>"; without it a 403 is the web page refused
+        if (Has("403") && Has("Forbidden") && !Has("Downloading Nexus File")) return CliResult.UnknownGame;
         if (Has("HttpRequestException") || Has("SocketException") || Has("IOException") || Has("timed out") || Has("TaskCanceledException")
             || Has("connection was reset") || Has("forcibly closed") || Has("response ended prematurely") || Has("SSL connection")
             || Has("No such host") || Has("Too Many Requests") || Has("Bad Gateway") || Has("Service Unavailable") || Has("Gateway Timeout"))
@@ -494,7 +527,10 @@ public static class AddonService
     /// <summary>The line of the output that names the error, for the journal: no web addresses (signed links), no user name.</summary>
     private static string? WhyLine(IReadOnlyList<string> output)
     {
-        var line = output.LastOrDefault(l => l.Contains("Exception", StringComparison.Ordinal) || l.Contains("rror", StringComparison.Ordinal)
+        // 12.12: not Wabbajack's own debug noise (its game search logs an EA Desktop decryption error on every run)
+        var line = output.Where(l => !l.Contains("[DEBUG]", StringComparison.Ordinal) && !l.TrimStart().StartsWith("at ", StringComparison.Ordinal)
+                                     && !l.Contains("Padding is invalid", StringComparison.Ordinal))
+            .LastOrDefault(l => l.Contains("Exception", StringComparison.Ordinal) || l.Contains("rror", StringComparison.Ordinal)
                                              || l.Contains("Premium", StringComparison.Ordinal) || l.Contains("refused", StringComparison.Ordinal));
         if (line == null) return null;
         line = System.Text.RegularExpressions.Regex.Replace(line.Trim(), @"https?://\S+", "<url>");

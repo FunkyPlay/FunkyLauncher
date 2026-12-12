@@ -21,7 +21,8 @@ public static class Dialog
         var result = buttons is MessageBoxButton.YesNo or MessageBoxButton.YesNoCancel ? MessageBoxResult.No
                    : buttons == MessageBoxButton.OKCancel ? MessageBoxResult.Cancel : MessageBoxResult.OK;
 
-        // style v5 (Design 01.12): a card of its own — width 560, radius 28, #1B1B22, no Windows frame; the launcher behind it is dimmed 55%
+        // iOS style (Design 11.12, mockup 1): a glass sheet — width 560, radius 23, no Windows frame; the launcher behind it is
+        // dimmed and blurred
         var win = new Window
         {
             Title = title, Owner = owner is { IsLoaded: true } ? owner : null,
@@ -31,43 +32,48 @@ public static class Dialog
             Foreground = Res("Text", Brushes.White),
         };
         if (app?.TryFindResource("UiFont") is FontFamily font) win.FontFamily = font;
-        win.Content = Card(Body(text, title, buttons, icon, defaultResult, r => { result = r; win.Close(); }, yesText, noText));
+        var dim = Dim(win.Owner);
+        win.Content = Card(Body(text, title, buttons, icon, defaultResult, r => { result = r; win.Close(); }, yesText, noText), dim != null, dense: true);
         win.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Escape) win.Close(); };
         win.MouseLeftButtonDown += (_, e) => { try { if (e.ButtonState == System.Windows.Input.MouseButtonState.Pressed) win.DragMove(); } catch { } };
-        var dim = Dim(win.Owner);
         try { win.ShowDialog(); }
         finally { dim?.Invoke(); }
         return result;
     }
 
-    /// <summary>The dialog card: #1B1B22, radius 28, a 1 px line, a soft shadow.</summary>
-    public static Border Card(UIElement body) => new()
+    /// <summary>The glass sheet (iOS style 11.12): radius 23, 160° violet glass, a white 16 % edge with a top highlight, a soft shadow.
+    /// overBlur: the launcher behind is dimmed and blurred, so the sheet may be see-through; otherwise it is a solid fill.
+    /// dense: a notice or a question (mockup 9): the glass is denser than the subscribe sheet's (92 %).</summary>
+    public static Border Card(UIElement body, bool overBlur = true, bool dense = false) => new()
     {
-        CornerRadius = new CornerRadius(28), Background = new SolidColorBrush(Color.FromRgb(0x1B, 0x1B, 0x22)),
-        BorderBrush = Application.Current?.TryFindResource("Line") as Brush ?? Brushes.DimGray, BorderThickness = new Thickness(1),
+        CornerRadius = new CornerRadius(23), Background = ThemeColors.Res(!overBlur ? "SheetSolid" : dense ? "SheetFillDense" : "SheetFill"),
+        BorderBrush = ThemeColors.Res("SheetEdge"), BorderThickness = new Thickness(1),
         Margin = new Thickness(24), Child = body,
-        Effect = new System.Windows.Media.Effects.DropShadowEffect { Color = Colors.Black, BlurRadius = 40, ShadowDepth = 12, Direction = 270, Opacity = 0.55 },
+        Effect = new System.Windows.Media.Effects.DropShadowEffect { Color = Colors.Black, BlurRadius = 53, ShadowDepth = 13, Direction = 270, Opacity = 0.45 },
     };
 
-    /// <summary>Dims the owner window 55% while a dialog is open; returns how to undo it (null = nothing dimmed).</summary>
+    /// <summary>Dims (38 %) and blurs the owner window while a popup is open; returns how to undo it (null = nothing dimmed).</summary>
     public static Action? Dim(Window? owner)
     {
         if (owner?.Content is not Panel p) return null;
-        var veil = new System.Windows.Shapes.Rectangle { Fill = new SolidColorBrush(Color.FromArgb(0x8C, 0, 0, 0)), IsHitTestVisible = false };
+        var veil = new System.Windows.Shapes.Rectangle { Fill = ThemeColors.Res("DialogVeil"), IsHitTestVisible = false };
         Grid.SetColumnSpan(veil, 99); Grid.SetRowSpan(veil, 99); Panel.SetZIndex(veil, 999);
         p.Children.Add(veil);
-        return () => p.Children.Remove(veil);
+        // the blur is one GPU effect on the window's content, only while the popup is open; a popup over a popup keeps the first blur
+        var before = p.Effect;
+        if (before == null) p.Effect = new System.Windows.Media.Effects.BlurEffect { Radius = 12, KernelType = System.Windows.Media.Effects.KernelType.Gaussian, RenderingBias = System.Windows.Media.Effects.RenderingBias.Performance };
+        return () => { p.Children.Remove(veil); if (before == null) p.Effect = null; };
     }
 
     /// <summary>For --shots: the dialog's content in a dark frame of the dialog's width, not shown on screen.</summary>
     internal static Border ForShots(string text, string title, MessageBoxButton buttons, MessageBoxImage icon, MessageBoxResult defaultResult = MessageBoxResult.None,
-        string? yesText = null, string? noText = null)
+        string? yesText = null, string? noText = null, string? mark = null)
     {
         var app = Application.Current;
         var b = new Border
         {
             Width = 608, Background = app?.TryFindResource("Bg") as Brush ?? Brushes.Black,
-            Child = Card(Body(text, title, buttons, icon, defaultResult, _ => { }, yesText, noText)),
+            Child = Card(Body(text, title, buttons, icon, defaultResult, _ => { }, yesText, noText, mark), dense: true),
         };
         if (app?.TryFindResource("UiFont") is FontFamily font) TextElement.SetFontFamily(b, font);
         TextElement.SetForeground(b, app?.TryFindResource("Text") as Brush ?? Brushes.White);
@@ -75,12 +81,13 @@ public static class Dialog
     }
 
     private static StackPanel Body(string text, string title, MessageBoxButton buttons, MessageBoxImage icon,
-        MessageBoxResult defaultResult, Action<MessageBoxResult> done, string? yesText = null, string? noText = null)
+        MessageBoxResult defaultResult, Action<MessageBoxResult> done, string? yesText = null, string? noText = null, string? mark = null)
     {
         var app = Application.Current;
         Brush Res(string key, Brush fallback) => app?.TryFindResource(key) as Brush ?? fallback;
 
-        var mark = icon switch
+        // mark: a sign of its own instead of the icon's (the report window: a tick, it is good news, mockup 9)
+        mark ??= icon switch
         {
             MessageBoxImage.Warning => "!",
             MessageBoxImage.Error => "×",
@@ -88,26 +95,49 @@ public static class Dialog
             MessageBoxImage.Information => "i",
             _ => "",
         };
-        // style v5: a round icon above the title, the title, the text, the buttons on the right — the grey ones first, the pink main one last
-        var root = new StackPanel { Margin = new Thickness(30, 28, 30, 26) };
+        // iOS style (mockup 9): a rounded square icon (43, radius 13) above the title, the title (21/600), the text (13/300),
+        // the buttons on the right: the grey ones first, the main one last
+        var root = new StackPanel { Margin = new Thickness(29, 27, 29, 23) };
         if (mark.Length > 0)
             root.Children.Add(new Border
             {
-                Width = 46, Height = 46, CornerRadius = new CornerRadius(23), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 16),
-                Background = icon is MessageBoxImage.Warning or MessageBoxImage.Error
-                    ? new LinearGradientBrush(Color.FromArgb(0xCC, 0xFF, 0x3F, 0xD2), Color.FromArgb(0x88, 0xFF, 0x3F, 0xD2), 45)
-                    : new LinearGradientBrush(Color.FromArgb(0x66, 0xFF, 0x3F, 0xD2), Color.FromArgb(0x44, 0x7A, 0xE8, 0xFF), 45),
-                Child = new TextBlock { Text = mark, FontWeight = FontWeights.Bold, FontSize = 18, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
+                Width = 43, Height = 43, CornerRadius = new CornerRadius(13), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 15),
+                // Design 11.12: an error is red only in its icon and its title; the buttons stay as everywhere
+                Background = icon == MessageBoxImage.Error
+                    ? new LinearGradientBrush(Color.FromRgb(0xFF, 0x5A, 0x6E), Color.FromRgb(0xE0, 0x2F, 0x4A), 45)
+                    : icon is MessageBoxImage.Warning
+                    ? new LinearGradientBrush(ThemeColors.ResColor("DialogMarkWarn0"), ThemeColors.ResColor("DialogMarkWarn1"), 45)
+                    : new LinearGradientBrush(ThemeColors.ResColor("DialogMark0"), ThemeColors.ResColor("DialogMark1"), 45),
+                Child = mark == "✓" && app?.TryFindResource("IcoToolPc") is Geometry tick
+                    // Design 11.12: the font draws "✓" like a root sign; the same line tick as the "Can my PC run it?" tool card
+                    ? new Viewbox
+                    {
+                        Width = 20, Height = 20, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+                        Child = new Canvas
+                        {
+                            Width = 24, Height = 24,
+                            Children =
+                            {
+                                new System.Windows.Shapes.Path
+                                {
+                                    Data = tick, Stroke = ThemeColors.Res("DialogMarkText"), StrokeThickness = 2.2,
+                                    StrokeLineJoin = PenLineJoin.Round, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round,
+                                },
+                            },
+                        },
+                    }
+                    : new TextBlock { Text = mark, FontWeight = FontWeights.SemiBold, FontSize = 20, Foreground = ThemeColors.Res("DialogMarkText"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
             });
-        root.Children.Add(new TextBlock { Text = title, FontSize = 24, FontWeight = FontWeights.Bold, FontFamily = app?.TryFindResource("TitleFont") as FontFamily ?? new FontFamily("Segoe UI"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) });
-        root.Children.Add(new TextBlock { Text = text, FontSize = 14.5, LineHeight = 22, TextWrapping = TextWrapping.Wrap, Foreground = Res("Text2", Brushes.White) });
+        root.Children.Add(new TextBlock { Text = title, FontSize = 21, FontWeight = FontWeights.SemiBold, Foreground = icon == MessageBoxImage.Error ? new SolidColorBrush(Color.FromRgb(0xFF, 0x6B, 0x7D)) : Res("Text", Brushes.White), FontFamily = app?.TryFindResource("TitleFont") as FontFamily ?? new FontFamily("Segoe UI"), TextWrapping = TextWrapping.Wrap });
+        root.Children.Add(new TextBlock { Text = text, FontSize = 13, FontWeight = FontWeights.Light, LineHeight = 20, TextWrapping = TextWrapping.Wrap, Foreground = Res("Text2", Brushes.White), Margin = new Thickness(0, 8, 0, 0) });
 
-        var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 22, 0, 0) };
+        var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 20, 0, 0) };
         var added = new List<(Button B, bool Primary)>();
         void Add(string label, MessageBoxResult r, bool primary)
         {
-            var b = new Button { Content = label, MinWidth = 90, Height = 44, Margin = new Thickness(10, 0, 0, 0), Padding = new Thickness(22, 0, 22, 0), FontSize = 14.5 };
+            var b = new Button { Content = label, MinWidth = 110, Height = 39, Margin = new Thickness(9, 0, 0, 0), Padding = new Thickness(22, 0, 22, 0), FontSize = 13.5 };
             if (app?.TryFindResource(primary ? "MainButton" : "SecondaryButton") is Style st) b.Style = st;
+            Glass.SetRadius(b, 12); // the sheet's buttons: radius 12 (mockup 1)
             b.Click += (_, _) => done(r);
             if (primary) b.IsDefault = true;
             added.Add((b, primary));

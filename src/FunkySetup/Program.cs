@@ -18,6 +18,11 @@ internal static unsafe class Program
     private static nint _wnd, _text, _bar;
     private static string _error = "";
 
+    // 10.12: the language of Windows, as in the launcher (Russian for ru/uk/be/kk, English for everything else).
+    // The app has no culture data (InvariantGlobalization), so the UI language comes from Windows itself.
+    private static readonly bool Ru = (GetUserDefaultUILanguage() & 0x3FF) is 0x19 or 0x22 or 0x23 or 0x3F;
+    private static string T(string ru, string en) => Ru ? ru : en;
+
     [STAThread]
     private static int Main()
     {
@@ -39,8 +44,9 @@ internal static unsafe class Program
         if (_error.Length > 0)
         {
             var answer = MessageBoxW(0,
-                $"Не получилось подготовить Funky Launcher:\n{_error}\n\nСкачать лаунчер вручную с funkylauncher.com/download?",
-                $"{_title} — установка", 0x4 | 0x30); // Yes/No, warning
+                T($"Не получилось подготовить Funky Launcher:\n{_error}\n\nСкачать лаунчер вручную с funkylauncher.com/download?",
+                  $"Could not get Funky Launcher ready:\n{_error}\n\nDownload the launcher yourself from funkylauncher.com/download?"),
+                T($"{_title}: установка", $"{_title}: setup"), 0x4 | 0x30); // Yes/No, warning
             if (answer == 6) Process.Start(new ProcessStartInfo(ManualUrl) { UseShellExecute = true });
             return 1;
         }
@@ -61,13 +67,13 @@ internal static unsafe class Program
             using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(30) };
             http.DefaultRequestHeaders.UserAgent.ParseAdd("FunkySetup/1.0");
 
-            Status("Проверяю последнюю версию Funky Launcher…", 0);
+            Status(T("Проверяю последнюю версию Funky Launcher…", "Checking for the latest Funky Launcher…"), 0);
             string? want = null;
             try { want = http.GetStringAsync(HashUrl).GetAwaiter().GetResult().Trim().Split(' ', '\t', '\r', '\n')[0].ToLowerInvariant(); }
             catch { /* offline: use the copy we have, if any */ }
 
             var have = File.Exists(exe) ? Sha256(exe) : null;
-            if (want == null && have == null) throw new Exception("нет связи с GitHub. Проверьте интернет.");
+            if (want == null && have == null) throw new Exception(T("нет связи с GitHub. Проверь интернет.", "no connection to GitHub. Check your internet connection."));
 
             if (want != null && have != want)
             {
@@ -89,17 +95,19 @@ internal static unsafe class Program
                         if (pct != lastPct)
                         {
                             lastPct = pct;
-                            Status($"Скачиваю Funky Launcher с GitHub… {done / 1048576} из {total / 1048576} МБ", pct);
+                            Status(T($"Скачиваю Funky Launcher с GitHub… {done / 1048576} из {total / 1048576} МБ",
+                                     $"Downloading Funky Launcher from GitHub… {done / 1048576} of {total / 1048576} MB"), pct);
                         }
                     }
                 }
-                Status("Проверяю файл…", 100);
-                if (Sha256(part) != want) { File.Delete(part); throw new Exception("файл скачался с ошибкой (не совпала контрольная сумма). Попробуйте ещё раз."); }
+                Status(T("Проверяю файл…", "Checking the file…"), 100);
+                if (Sha256(part) != want) { File.Delete(part); throw new Exception(T("файл скачался с ошибкой (не совпала контрольная сумма). Попробуй ещё раз.",
+                                                                                        "the file did not download correctly (the checksum does not match). Try again.")); }
                 try { File.Move(part, exe, true); }
                 catch when (have != null) { File.Delete(part); } // the launcher is open: it updates itself
             }
 
-            Status($"Открываю установку {_title}…", 100);
+            Status(T($"Открываю установку {_title}…", $"Opening the {_title} setup…"), 100);
             Process.Start(new ProcessStartInfo(exe, $"--open {_id} --from-setup") { WorkingDirectory = dir, UseShellExecute = false });
             Thread.Sleep(800);
         }
@@ -138,7 +146,7 @@ internal static unsafe class Program
             RegisterClassExW(&wc);
             var dpi = GetDpiForSystem();
             int S(int v) => v * (int)dpi / 96;
-            var title = $"{_title} — установка (Funky Launcher)";
+            var title = T($"{_title}: установка (Funky Launcher)", $"{_title}: setup (Funky Launcher)");
             fixed (char* tt = title)
             {
                 int w = S(480), h = S(150);
@@ -146,7 +154,7 @@ internal static unsafe class Program
                 _wnd = CreateWindowExW(0, cls, tt, 0x00C80000 | 0x00020000 | 0x10000000, x, y, w, h, 0, 0, inst, null); // caption|sysmenu|minimize|visible
             }
             var font = CreateFontW(-S(15), 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0, "Segoe UI");
-            fixed (char* st = "STATIC") fixed (char* empty = "Подготовка…")
+            fixed (char* st = "STATIC") fixed (char* empty = T("Подготовка…", "Getting ready…"))
                 _text = CreateWindowExW(0, st, empty, 0x50000000, S(16), S(16), S(430), S(40), _wnd, 0, inst, null);
             fixed (char* pb = "msctls_progress32")
                 _bar = CreateWindowExW(0, pb, null, 0x50000000, S(16), S(62), S(430), S(22), _wnd, 0, inst, null);
@@ -191,5 +199,6 @@ internal static unsafe class Program
     [DllImport("user32")] private static extern uint GetDpiForSystem();
     [DllImport("user32", CharSet = CharSet.Unicode)] private static extern int MessageBoxW(nint h, string text, string caption, uint type);
     [DllImport("kernel32", CharSet = CharSet.Unicode)] private static extern nint GetModuleHandleW(string? name);
+    [DllImport("kernel32")] private static extern ushort GetUserDefaultUILanguage();
     [DllImport("gdi32", CharSet = CharSet.Unicode)] private static extern nint CreateFontW(int h, int w, int esc, int orient, int weight, uint italic, uint underline, uint strike, uint charset, uint outPrec, uint clipPrec, uint quality, uint pitch, string face);
 }

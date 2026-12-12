@@ -30,6 +30,8 @@ public static class WebProfile
         {
             _env ??= CoreWebView2Environment.CreateAsync(null, Folder);
             await web.EnsureCoreWebView2Async(await _env);
+            // Legal 12.12: the launcher does not answer Nexus's cookie window for the player (it would act on the page instead of
+            // them); the manual download window says to make that choice first ("manual.hint.cookies")
         }
         catch (Exception ex)
         {

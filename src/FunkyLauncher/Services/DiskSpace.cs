@@ -58,6 +58,7 @@ public static class DiskSpace
             if (Mo2Profile.IsNexusList(m) && Addons.Base(m.Id) is { } main) list.Add(main);
             if (s.LangOf(m.Id) == "ru" && Addons.Russian(m.Id) is { } ru) list.Add(ru);
             list.AddRange(Addons.Extras(m.Id).Where(x => AddonService.Prefs(s, x.Pack).On && (x.Kind != "voice" || s.LangOf(m.Id) == "ru")).Select(x => x.Pack));
+            if (Addons.Adult(m.Id) is { } adult18 && AddonService.Prefs(s, adult18).On) list.Add(adult18); // 12.12: the 18+ pack the player has on comes right after
             if (!Mo2Profile.IsNexusList(m))
             {
                 // .wabbajack modlist: about half the size is the archives, half the installed modlist (Neon: 17.8 + 18.6 GB).
@@ -83,6 +84,32 @@ public static class DiskSpace
         }
 
         return need;
+    }
+
+    /// <summary>Funky 12.12: archives of the whole modlist (base, ticked packs) already in the archives folder, and still to
+    /// download, in bytes. A Nexus list only; (0, 0) otherwise.</summary>
+    public static (long Have, long Get, int HaveCount) Archives(Settings s, Modlist m)
+    {
+        if (!Mo2Profile.IsNexusList(m)) return (0, 0, 0);
+        var list = new List<AddonFile>();
+        if (Addons.Base(m.Id) is { } main) list.Add(main);
+        if (s.LangOf(m.Id) == "ru" && Addons.Russian(m.Id) is { } ru) list.Add(ru);
+        list.AddRange(Addons.Extras(m.Id).Where(x => AddonService.Prefs(s, x.Pack).On && (x.Kind != "voice" || s.LangOf(m.Id) == "ru")).Select(x => x.Pack));
+        // 12.12 (Atomic update at Funky's: "nothing to download", then 6.6 GB of 18+ archives came): the 18+ pack the player
+        // has on is fetched right after the install, so it is counted too
+        if (Addons.Adult(m.Id) is { } adult && AddonService.Prefs(s, adult).On) list.Add(adult);
+        var downloads = s.DownloadsDir(m);
+        var mods = Path.Combine(s.InstallDir(m), "mods");
+        long have = 0, get = 0; var n = 0;
+        // a mod already installed in its current file is not downloaded again (the install skips it the same way)
+        foreach (var a in list.SelectMany(p => p.Mods).Where(x => x.Install.Type != "bundled" && !AddonService.IsCurrent(mods, x))
+                     .SelectMany(x => x.Archives.Count > 0 ? x.Archives : new List<AddonArchive> { x.Archive }))
+        {
+            if (a.Size <= 0 && a.LocalFileName.Length == 0) continue;
+            if (a.LocalFileName.Length > 0 && ManualQueue.IsPresent(downloads, a.LocalFileName, a.Size)) { have += Math.Max(0, a.Size); n++; }
+            else get += Math.Max(0, a.Size);
+        }
+        return (have, get, n);
     }
 
     /// <summary>

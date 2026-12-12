@@ -143,7 +143,7 @@ public static class ScreenToast
         if (stop == null) return;
         var time = new TextBlock { FontSize = 14, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center, Foreground = (Brush)Application.Current.FindResource("Text") };
         var row = new StackPanel { Orientation = Orientation.Horizontal };
-        row.Children.Add(new TextBlock { Text = "●", FontSize = 16, Foreground = new SolidColorBrush(Color.FromRgb(0xFF, 0x3B, 0x5C)), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) });
+        row.Children.Add(new TextBlock { Text = "●", FontSize = 16, Foreground = ThemeColors.Res("ScreenRecDot"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) });
         row.Children.Add(time);
         row.Children.Add(new TextBlock { Text = Loc.T("screen.rec.hint"), FontSize = 12, Foreground = (Brush)Application.Current.FindResource("Muted"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 12, 0) });
         row.Children.Add(Btn(Loc.T("screen.rec.stop"), true, stop));

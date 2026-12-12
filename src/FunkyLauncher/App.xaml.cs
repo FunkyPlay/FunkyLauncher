@@ -70,11 +70,21 @@ public partial class App : Application
             if (hwnd == IntPtr.Zero) return;
             var on = 1;
             DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, ref on, sizeof(int));
-            var color = 0x00090606; // COLORREF 0x00BBGGRR → #060609, the launcher background (style v5)
+            // iOS style 11.12: the title bar takes the top colour of the window's background (the main window: the top of its
+            // gradient, #1B1A2B; the other windows: their plain fill, #121220). Mica / Acrylic is not used: WPF draws the whole
+            // client area opaque, and the transparent-client workaround breaks the --shots pictures and software rendering.
+            var bg = w is MainWindow ? Current?.TryFindResource("WindowBackdrop") as System.Windows.Media.Brush : w.Background;
+            var c = bg switch
+            {
+                System.Windows.Media.SolidColorBrush { Color.A: > 0 } sb => sb.Color,
+                System.Windows.Media.GradientBrush { GradientStops.Count: > 0 } gb => gb.GradientStops[0].Color,
+                _ => System.Windows.Media.Color.FromRgb(0x12, 0x12, 0x20),
+            };
+            var color = c.R | (c.G << 8) | (c.B << 16); // COLORREF 0x00BBGGRR
             DwmSetWindowAttribute(hwnd, DWMWA_CAPTION_COLOR, ref color, sizeof(int));
             // the first frame of a window (before WPF draws its content) is the launcher background, not white
             if (HwndSource.FromHwnd(hwnd)?.CompositionTarget is { } ct)
-                ct.BackgroundColor = System.Windows.Media.Color.FromRgb(0x0F, 0x0F, 0x14);
+                ct.BackgroundColor = System.Windows.Media.Color.FromRgb(c.R, c.G, c.B);
         }
         catch { /* older Windows: keep the default title bar */ }
     }

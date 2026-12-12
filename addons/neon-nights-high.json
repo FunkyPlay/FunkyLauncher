@@ -2,9 +2,9 @@
  "schema": 1,
  "modlistId": "neon-nights",
  "addonId": "neon-nights-high",
- "listVersion": "0.1.11",
- "forMainVersion": "0.1.11",
- "generated": "2026-11-24",
+ "listVersion": "0.1.12",
+ "forMainVersion": "0.1.12",
+ "generated": "2026-12-12",
  "default": true,
  "tiers": {
   "standard": "heavy off + high off",
@@ -13,9 +13,590 @@
  },
  "mods": [
   {
+   "id": "Merc Protocol - Perk Gameplay Expansion 26751 2.13 2026",
+   "modFolder": "Merc Protocol - Perk Gameplay Expansion 26751 2.13 2026",
+   "order": 286,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 26751,
+    "fileId": 167194,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/26751?tab=files&file_id=167194"
+   },
+   "archive": {
+    "localFileName": "Merc Protocol - Perk Gameplay Expansion 26751 2.13 2026-10-20T02-52Z NEnvE33QA.rar",
+    "size": 100992,
+    "sha256": "74923a6f98cb8c13d097dd73f7920fe34afe0a181cd9a83dce45f6dc518fb5b4"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "r6/scripts/MercProtocol/utils.reds",
+      "r6/scripts/MercProtocol/utils.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Player/player_setup.reds",
+      "r6/scripts/MercProtocol/Player/player_setup.reds"
+     ],
+     [
+      "r6/tweaks/MercProtocol/status_effects_body.yaml",
+      "r6/tweaks/MercProtocol/status_effects_body.yaml"
+     ],
+     [
+      "r6/scripts/MercProtocol/Player/player_setup_part2.reds",
+      "r6/scripts/MercProtocol/Player/player_setup_part2.reds"
+     ],
+     [
+      "r6/tweaks/MercProtocol/status_effects_cool.yaml",
+      "r6/tweaks/MercProtocol/status_effects_cool.yaml"
+     ],
+     [
+      "r6/scripts/MercProtocol/Progression/milestone_sync.reds",
+      "r6/scripts/MercProtocol/Progression/milestone_sync.reds"
+     ],
+     [
+      "r6/tweaks/MercProtocol/status_effects_intelligence.yaml",
+      "r6/tweaks/MercProtocol/status_effects_intelligence.yaml"
+     ],
+     [
+      "r6/scripts/MercProtocol/HubMenu/StatsComponent.reds",
+      "r6/scripts/MercProtocol/HubMenu/StatsComponent.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Progression/milestone_tracking.reds",
+      "r6/scripts/MercProtocol/Progression/milestone_tracking.reds"
+     ],
+     [
+      "r6/tweaks/MercProtocol/status_effects_iron_will.yaml",
+      "r6/tweaks/MercProtocol/status_effects_iron_will.yaml"
+     ],
+     [
+      "r6/scripts/MercProtocol/Localization/LocalizationProvider.reds",
+      "r6/scripts/MercProtocol/Localization/LocalizationProvider.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Progression/progression.reds",
+      "r6/scripts/MercProtocol/Progression/progression.reds"
+     ],
+     [
+      "r6/tweaks/MercProtocol/status_effects_keystone.yaml",
+      "r6/tweaks/MercProtocol/status_effects_keystone.yaml"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_body.reds",
+      "r6/scripts/MercProtocol/Perks/perk_body.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Progression/progression_part2.reds",
+      "r6/scripts/MercProtocol/Progression/progression_part2.reds"
+     ],
+     [
+      "r6/tweaks/MercProtocol/status_effects_overkill.yaml",
+      "r6/tweaks/MercProtocol/status_effects_overkill.yaml"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_body_part2.reds",
+      "r6/scripts/MercProtocol/Perks/perk_body_part2.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/UI/notification.reds",
+      "r6/scripts/MercProtocol/UI/notification.reds"
+     ],
+     [
+      "r6/tweaks/MercProtocol/status_effects_reflexes.yaml",
+      "r6/tweaks/MercProtocol/status_effects_reflexes.yaml"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_body_part3.reds",
+      "r6/scripts/MercProtocol/Perks/perk_body_part3.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/UI/notification_part2.reds",
+      "r6/scripts/MercProtocol/UI/notification_part2.reds"
+     ],
+     [
+      "r6/tweaks/MercProtocol/status_effects_technical.yaml",
+      "r6/tweaks/MercProtocol/status_effects_technical.yaml"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_cool.reds",
+      "r6/scripts/MercProtocol/Perks/perk_cool.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_cool_part2.reds",
+      "r6/scripts/MercProtocol/Perks/perk_cool_part2.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/HubMenu/Components/AssaultAdjuster.reds",
+      "r6/scripts/MercProtocol/HubMenu/Components/AssaultAdjuster.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_cool_part3.reds",
+      "r6/scripts/MercProtocol/Perks/perk_cool_part3.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/HubMenu/Components/FlavorText.reds",
+      "r6/scripts/MercProtocol/HubMenu/Components/FlavorText.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_intelligence.reds",
+      "r6/scripts/MercProtocol/Perks/perk_intelligence.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/HubMenu/Components/PerkArea.reds",
+      "r6/scripts/MercProtocol/HubMenu/Components/PerkArea.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_intelligence_hacklink.reds",
+      "r6/scripts/MercProtocol/Perks/perk_intelligence_hacklink.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/HubMenu/Components/Rewards.reds",
+      "r6/scripts/MercProtocol/HubMenu/Components/Rewards.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_intelligence_part2.reds",
+      "r6/scripts/MercProtocol/Perks/perk_intelligence_part2.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/HubMenu/Components/StatList.reds",
+      "r6/scripts/MercProtocol/HubMenu/Components/StatList.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_intelligence_part3.reds",
+      "r6/scripts/MercProtocol/Perks/perk_intelligence_part3.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/HubMenu/Components/StreetCredPanel.reds",
+      "r6/scripts/MercProtocol/HubMenu/Components/StreetCredPanel.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_keystone.reds",
+      "r6/scripts/MercProtocol/Perks/perk_keystone.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/HubMenu/Elements/CustomPerk.reds",
+      "r6/scripts/MercProtocol/HubMenu/Elements/CustomPerk.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_reflexes.reds",
+      "r6/scripts/MercProtocol/Perks/perk_reflexes.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/HubMenu/Elements/CustomUINotification.reds",
+      "r6/scripts/MercProtocol/HubMenu/Elements/CustomUINotification.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_reflexes_part2.reds",
+      "r6/scripts/MercProtocol/Perks/perk_reflexes_part2.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Localization/Packages/English.reds",
+      "r6/scripts/MercProtocol/Localization/Packages/English.reds"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/MercProtocol/GameSession.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/MercProtocol/GameSession.lua"
+     ],
+     [
+      "r6/config/redsUserHints/MercProtocol.toml",
+      "r6/config/redsUserHints/MercProtocol.toml"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_reflexes_part3.reds",
+      "r6/scripts/MercProtocol/Perks/perk_reflexes_part3.reds"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/MercProtocol/GameSettings.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/MercProtocol/GameSettings.lua"
+     ],
+     [
+      "r6/scripts/MercProtocol/config.reds",
+      "r6/scripts/MercProtocol/config.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_sharedfate.reds",
+      "r6/scripts/MercProtocol/Perks/perk_sharedfate.reds"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/MercProtocol/GameUI.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/MercProtocol/GameUI.lua"
+     ],
+     [
+      "r6/scripts/MercProtocol/FrameworkIntegration.reds",
+      "r6/scripts/MercProtocol/FrameworkIntegration.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_technical.reds",
+      "r6/scripts/MercProtocol/Perks/perk_technical.reds"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/MercProtocol/init.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/MercProtocol/init.lua"
+     ],
+     [
+      "r6/scripts/MercProtocol/hashmap.reds",
+      "r6/scripts/MercProtocol/hashmap.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_technical_part2.reds",
+      "r6/scripts/MercProtocol/Perks/perk_technical_part2.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/module.reds",
+      "r6/scripts/MercProtocol/module.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Perks/perk_technical_part3.reds",
+      "r6/scripts/MercProtocol/Perks/perk_technical_part3.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/perk_enum.reds",
+      "r6/scripts/MercProtocol/perk_enum.reds"
+     ],
+     [
+      "r6/scripts/MercProtocol/Player/inkVirtualAspectRatioListener.reds",
+      "r6/scripts/MercProtocol/Player/inkVirtualAspectRatioListener.reds"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 57
+   },
+   "displayName": {
+    "ru": "Merc Protocol - Perk Gameplay Expansion 26751 2.13 2026",
+    "en": "Merc Protocol - Perk Gameplay Expansion 26751 2.13 2026"
+   },
+   "guide": {
+    "keys": [
+     {
+      "key": "K",
+      "ru": "призвать фантома «Общая судьба», когда этот перк открыт",
+      "en": "call the Shared Fate phantom once that perk is unlocked"
+     }
+    ],
+    "menu": {
+     "ru": "Экран персонажа, кнопка дополнительных веток перков над прогрессом навыков. Там перки за работу наёмником.",
+     "en": "The character screen, the additional perk trees button above skill progression. The perks you earn for merc work are there."
+    },
+    "setup": {
+     "ru": "Клавиша меняется в Настройки, Mods, Merc Protocol.",
+     "en": "The key is changed in Settings, Mods, Merc Protocol."
+    }
+   },
+   "author": "0nlyQ"
+  },
+  {
+   "id": "gambling-system-blackjack 19575 1.1.5 2026",
+   "modFolder": "gambling-system-blackjack 19575 1.1.5 2026",
+   "order": 288,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 19575,
+    "fileId": 173782,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/19575?tab=files&file_id=173782"
+   },
+   "archive": {
+    "localFileName": "gambling-system-blackjack 19575 1.1.5 2026-11-04T23-38Z cB3xB01j8.zip",
+    "size": 458102,
+    "sha256": "ed69bd5748ee5612067aeea28d41fdc8e21a54f62d19440967098e6253b5789a"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/README.md",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/README.md"
+     ],
+     [
+      "1/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RelativeCoordinateCalulator.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/RelativeCoordinateCalulator.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/SimpleCasinoChip.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/SimpleCasinoChip.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/singleRoundLogic.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/singleRoundLogic.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/SpotManager.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/SpotManager.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/TableManager.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/TableManager.lua"
+     ],
+     [
+      "1/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/addons/null.txt",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/addons/null.txt"
+     ],
+     [
+      "2/bin/x64/plugins/cyber_engine_tweaks/mods/AppearanceMenuMod/External/Cron.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/External/Cron.lua"
+     ],
+     [
+      "0/archive/pc/mod/gambling-system-blackjack.archive",
+      "archive/pc/mod/gambling-system-blackjack.archive"
+     ],
+     [
+      "1/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/GameLocale.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/External/GameLocale.lua"
+     ],
+     [
+      "0/archive/pc/mod/gambling-system-blackjack.xl",
+      "archive/pc/mod/gambling-system-blackjack.xl"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/External/GameSession.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/External/GameSession.lua"
+     ],
+     [
+      "3/bin/x64/plugins/cyber_engine_tweaks/mods/ConflictBegone/Modules/GameUI.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/External/GameUI.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/External/interactionUI.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/External/interactionUI.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/lang/en-us.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/lang/en-us.lua"
+     ],
+     [
+      "1/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/addons/null.txt",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/sessions/null.txt"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/BlackjackCoordinates.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/BlackjackCoordinates.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/BlackjackMainMenu.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/BlackjackMainMenu.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/CardEngine.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/CardEngine.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/HandCountDisplay.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/HandCountDisplay.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/HolographicValueDisplay.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/HolographicValueDisplay.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/init.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/init.lua"
+     ],
+     [
+      "1/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/JsonData.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/JsonData.lua"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 23,
+    "perArchiveFolders": true
+   },
+   "displayName": {
+    "ru": "gambling-system-blackjack 19575 1.1.5 2026",
+    "en": "gambling-system-blackjack 19575 1.1.5 2026"
+   },
+   "archives": [
+    {
+     "localFileName": "gambling-system-blackjack 19575 1.1.5 2026-11-04T23-38Z cB3xB01j8.zip",
+     "size": 458102,
+     "sha256": "ed69bd5748ee5612067aeea28d41fdc8e21a54f62d19440967098e6253b5789a",
+     "nexus": {
+      "game": "cyberpunk2077",
+      "modId": 19575,
+      "fileId": 173782
+     }
+    },
+    {
+     "localFileName": "Gambling System - Roulette 15450 1.1.4 2026-11-05T02-23Z tvQTvsRxv.zip",
+     "size": 503433,
+     "sha256": "85a1f86d21d0e558056bd9c13f890df80f866c27213e1ed78fda28771ba22ff5",
+     "nexus": {
+      "game": "cyberpunk2077",
+      "modId": 15450,
+      "fileId": 173827
+     }
+    },
+    {
+     "localFileName": "Appearance Menu Mod 790 2.18.0 2026-11-14T19-32Z aI50IAR9z.zip",
+     "size": 103320667,
+     "sha256": "bcabad7b41bf460fe737daf39ce659d3ce5dca3df936b64351b8ac0b2f8f2c6c",
+     "nexus": {
+      "game": "cyberpunk2077",
+      "modId": 790,
+      "fileId": 178717
+     }
+    },
+    {
+     "localFileName": "Conflict Begone 21912 1.4.0 2026-08-08T21-00Z IieOigRcG.zip",
+     "size": 21036,
+     "sha256": "c7bdb485b842faf6e102051ba5995b31e81c6bfa41ac483e34132f0e3fe4eb66",
+     "nexus": {
+      "game": "cyberpunk2077",
+      "modId": 21912,
+      "fileId": 155422
+     }
+    }
+   ]
+  },
+  {
+   "id": "Gambling System - Roulette 15450 1.1.4 2026",
+   "modFolder": "Gambling System - Roulette 15450 1.1.4 2026",
+   "order": 290,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 15450,
+    "fileId": 173827,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/15450?tab=files&file_id=173827"
+   },
+   "archive": {
+    "localFileName": "Gambling System - Roulette 15450 1.1.4 2026-11-05T02-23Z tvQTvsRxv.zip",
+    "size": 503433,
+    "sha256": "85a1f86d21d0e558056bd9c13f890df80f866c27213e1ed78fda28771ba22ff5"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/GameLocale.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/GameLocale.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/GameSession.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/GameSession.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/GameUI.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/GameUI.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/chipBetPiles.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/chipBetPiles.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/interactionUI.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/interactionUI.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/chipPlayerPile.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/chipPlayerPile.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/lang/en-us.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/lang/en-us.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/chipUtils.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/chipUtils.lua"
+     ],
+     [
+      "0/archive/pc/mod/Gambling System - Roulette.archive",
+      "archive/pc/mod/Gambling System - Roulette.archive"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/EntityManager.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/EntityManager.lua"
+     ],
+     [
+      "0/archive/pc/mod/gambling_system_roulette.xl",
+      "archive/pc/mod/gambling_system_roulette.xl"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/HolographicValueDisplay.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/HolographicValueDisplay.lua"
+     ],
+     [
+      "0/archive/pc/mod/gambling_system_roulette_auto_generated.xl",
+      "archive/pc/mod/gambling_system_roulette_auto_generated.xl"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/init.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/init.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/JsonData.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/JsonData.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/README.md",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/README.md"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RelativeCoordinateCalulator.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RelativeCoordinateCalulator.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RouletteAnimations.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RouletteAnimations.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RouletteCoordinates.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RouletteCoordinates.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RouletteMainMenu.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RouletteMainMenu.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/SpotManager.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/SpotManager.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/TableManager.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/TableManager.lua"
+     ],
+     [
+      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/addons/null.txt",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/addons/null.txt"
+     ],
+     [
+      "1/bin/x64/plugins/cyber_engine_tweaks/mods/AppearanceMenuMod/External/Cron.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/Cron.lua"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 24,
+    "perArchiveFolders": true
+   },
+   "displayName": {
+    "ru": "Gambling System - Roulette 15450 1.1.4 2026",
+    "en": "Gambling System - Roulette 15450 1.1.4 2026"
+   },
+   "archives": [
+    {
+     "localFileName": "Gambling System - Roulette 15450 1.1.4 2026-11-05T02-23Z tvQTvsRxv.zip",
+     "size": 503433,
+     "sha256": "85a1f86d21d0e558056bd9c13f890df80f866c27213e1ed78fda28771ba22ff5",
+     "nexus": {
+      "game": "cyberpunk2077",
+      "modId": 15450,
+      "fileId": 173827
+     }
+    },
+    {
+     "localFileName": "Appearance Menu Mod 790 2.18.0 2026-11-14T19-32Z aI50IAR9z.zip",
+     "size": 103320667,
+     "sha256": "bcabad7b41bf460fe737daf39ce659d3ce5dca3df936b64351b8ac0b2f8f2c6c",
+     "nexus": {
+      "game": "cyberpunk2077",
+      "modId": 790,
+      "fileId": 178717
+     }
+    }
+   ]
+  },
+  {
    "id": "Night City Allies - AIO 27625 1.6.12 2026",
    "modFolder": "Night City Allies - AIO 27625 1.6.12 2026",
-   "order": 71,
+   "order": 295,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 27625,
@@ -704,590 +1285,9 @@
    }
   },
   {
-   "id": "Merc Protocol - Perk Gameplay Expansion 26751 2.13 2026",
-   "modFolder": "Merc Protocol - Perk Gameplay Expansion 26751 2.13 2026",
-   "order": 58,
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 26751,
-    "fileId": 167194,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/26751?tab=files&file_id=167194"
-   },
-   "archive": {
-    "localFileName": "Merc Protocol - Perk Gameplay Expansion 26751 2.13 2026-10-20T02-52Z NEnvE33QA.rar",
-    "size": 100992,
-    "sha256": "74923a6f98cb8c13d097dd73f7920fe34afe0a181cd9a83dce45f6dc518fb5b4"
-   },
-   "install": {
-    "type": "files",
-    "map": [
-     [
-      "r6/scripts/MercProtocol/utils.reds",
-      "r6/scripts/MercProtocol/utils.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Player/player_setup.reds",
-      "r6/scripts/MercProtocol/Player/player_setup.reds"
-     ],
-     [
-      "r6/tweaks/MercProtocol/status_effects_body.yaml",
-      "r6/tweaks/MercProtocol/status_effects_body.yaml"
-     ],
-     [
-      "r6/scripts/MercProtocol/Player/player_setup_part2.reds",
-      "r6/scripts/MercProtocol/Player/player_setup_part2.reds"
-     ],
-     [
-      "r6/tweaks/MercProtocol/status_effects_cool.yaml",
-      "r6/tweaks/MercProtocol/status_effects_cool.yaml"
-     ],
-     [
-      "r6/scripts/MercProtocol/Progression/milestone_sync.reds",
-      "r6/scripts/MercProtocol/Progression/milestone_sync.reds"
-     ],
-     [
-      "r6/tweaks/MercProtocol/status_effects_intelligence.yaml",
-      "r6/tweaks/MercProtocol/status_effects_intelligence.yaml"
-     ],
-     [
-      "r6/scripts/MercProtocol/HubMenu/StatsComponent.reds",
-      "r6/scripts/MercProtocol/HubMenu/StatsComponent.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Progression/milestone_tracking.reds",
-      "r6/scripts/MercProtocol/Progression/milestone_tracking.reds"
-     ],
-     [
-      "r6/tweaks/MercProtocol/status_effects_iron_will.yaml",
-      "r6/tweaks/MercProtocol/status_effects_iron_will.yaml"
-     ],
-     [
-      "r6/scripts/MercProtocol/Localization/LocalizationProvider.reds",
-      "r6/scripts/MercProtocol/Localization/LocalizationProvider.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Progression/progression.reds",
-      "r6/scripts/MercProtocol/Progression/progression.reds"
-     ],
-     [
-      "r6/tweaks/MercProtocol/status_effects_keystone.yaml",
-      "r6/tweaks/MercProtocol/status_effects_keystone.yaml"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_body.reds",
-      "r6/scripts/MercProtocol/Perks/perk_body.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Progression/progression_part2.reds",
-      "r6/scripts/MercProtocol/Progression/progression_part2.reds"
-     ],
-     [
-      "r6/tweaks/MercProtocol/status_effects_overkill.yaml",
-      "r6/tweaks/MercProtocol/status_effects_overkill.yaml"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_body_part2.reds",
-      "r6/scripts/MercProtocol/Perks/perk_body_part2.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/UI/notification.reds",
-      "r6/scripts/MercProtocol/UI/notification.reds"
-     ],
-     [
-      "r6/tweaks/MercProtocol/status_effects_reflexes.yaml",
-      "r6/tweaks/MercProtocol/status_effects_reflexes.yaml"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_body_part3.reds",
-      "r6/scripts/MercProtocol/Perks/perk_body_part3.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/UI/notification_part2.reds",
-      "r6/scripts/MercProtocol/UI/notification_part2.reds"
-     ],
-     [
-      "r6/tweaks/MercProtocol/status_effects_technical.yaml",
-      "r6/tweaks/MercProtocol/status_effects_technical.yaml"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_cool.reds",
-      "r6/scripts/MercProtocol/Perks/perk_cool.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_cool_part2.reds",
-      "r6/scripts/MercProtocol/Perks/perk_cool_part2.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/HubMenu/Components/AssaultAdjuster.reds",
-      "r6/scripts/MercProtocol/HubMenu/Components/AssaultAdjuster.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_cool_part3.reds",
-      "r6/scripts/MercProtocol/Perks/perk_cool_part3.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/HubMenu/Components/FlavorText.reds",
-      "r6/scripts/MercProtocol/HubMenu/Components/FlavorText.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_intelligence.reds",
-      "r6/scripts/MercProtocol/Perks/perk_intelligence.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/HubMenu/Components/PerkArea.reds",
-      "r6/scripts/MercProtocol/HubMenu/Components/PerkArea.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_intelligence_hacklink.reds",
-      "r6/scripts/MercProtocol/Perks/perk_intelligence_hacklink.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/HubMenu/Components/Rewards.reds",
-      "r6/scripts/MercProtocol/HubMenu/Components/Rewards.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_intelligence_part2.reds",
-      "r6/scripts/MercProtocol/Perks/perk_intelligence_part2.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/HubMenu/Components/StatList.reds",
-      "r6/scripts/MercProtocol/HubMenu/Components/StatList.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_intelligence_part3.reds",
-      "r6/scripts/MercProtocol/Perks/perk_intelligence_part3.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/HubMenu/Components/StreetCredPanel.reds",
-      "r6/scripts/MercProtocol/HubMenu/Components/StreetCredPanel.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_keystone.reds",
-      "r6/scripts/MercProtocol/Perks/perk_keystone.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/HubMenu/Elements/CustomPerk.reds",
-      "r6/scripts/MercProtocol/HubMenu/Elements/CustomPerk.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_reflexes.reds",
-      "r6/scripts/MercProtocol/Perks/perk_reflexes.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/HubMenu/Elements/CustomUINotification.reds",
-      "r6/scripts/MercProtocol/HubMenu/Elements/CustomUINotification.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_reflexes_part2.reds",
-      "r6/scripts/MercProtocol/Perks/perk_reflexes_part2.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Localization/Packages/English.reds",
-      "r6/scripts/MercProtocol/Localization/Packages/English.reds"
-     ],
-     [
-      "bin/x64/plugins/cyber_engine_tweaks/mods/MercProtocol/GameSession.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/MercProtocol/GameSession.lua"
-     ],
-     [
-      "r6/config/redsUserHints/MercProtocol.toml",
-      "r6/config/redsUserHints/MercProtocol.toml"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_reflexes_part3.reds",
-      "r6/scripts/MercProtocol/Perks/perk_reflexes_part3.reds"
-     ],
-     [
-      "bin/x64/plugins/cyber_engine_tweaks/mods/MercProtocol/GameSettings.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/MercProtocol/GameSettings.lua"
-     ],
-     [
-      "r6/scripts/MercProtocol/config.reds",
-      "r6/scripts/MercProtocol/config.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_sharedfate.reds",
-      "r6/scripts/MercProtocol/Perks/perk_sharedfate.reds"
-     ],
-     [
-      "bin/x64/plugins/cyber_engine_tweaks/mods/MercProtocol/GameUI.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/MercProtocol/GameUI.lua"
-     ],
-     [
-      "r6/scripts/MercProtocol/FrameworkIntegration.reds",
-      "r6/scripts/MercProtocol/FrameworkIntegration.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_technical.reds",
-      "r6/scripts/MercProtocol/Perks/perk_technical.reds"
-     ],
-     [
-      "bin/x64/plugins/cyber_engine_tweaks/mods/MercProtocol/init.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/MercProtocol/init.lua"
-     ],
-     [
-      "r6/scripts/MercProtocol/hashmap.reds",
-      "r6/scripts/MercProtocol/hashmap.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_technical_part2.reds",
-      "r6/scripts/MercProtocol/Perks/perk_technical_part2.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/module.reds",
-      "r6/scripts/MercProtocol/module.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Perks/perk_technical_part3.reds",
-      "r6/scripts/MercProtocol/Perks/perk_technical_part3.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/perk_enum.reds",
-      "r6/scripts/MercProtocol/perk_enum.reds"
-     ],
-     [
-      "r6/scripts/MercProtocol/Player/inkVirtualAspectRatioListener.reds",
-      "r6/scripts/MercProtocol/Player/inkVirtualAspectRatioListener.reds"
-     ]
-    ],
-    "fomod": false,
-    "fileCount": 57
-   },
-   "displayName": {
-    "ru": "Merc Protocol - Perk Gameplay Expansion 26751 2.13 2026",
-    "en": "Merc Protocol - Perk Gameplay Expansion 26751 2.13 2026"
-   },
-   "guide": {
-    "keys": [
-     {
-      "key": "K",
-      "ru": "призвать фантома «Общая судьба», когда этот перк открыт",
-      "en": "call the Shared Fate phantom once that perk is unlocked"
-     }
-    ],
-    "menu": {
-     "ru": "Экран персонажа, кнопка дополнительных веток перков над прогрессом навыков. Там перки за работу наёмником.",
-     "en": "The character screen, the additional perk trees button above skill progression. The perks you earn for merc work are there."
-    },
-    "setup": {
-     "ru": "Клавиша меняется в Настройки, Mods, Merc Protocol.",
-     "en": "The key is changed in Settings, Mods, Merc Protocol."
-    }
-   },
-   "author": "0nlyQ"
-  },
-  {
-   "id": "gambling-system-blackjack 19575 1.1.5 2026",
-   "modFolder": "gambling-system-blackjack 19575 1.1.5 2026",
-   "order": 100,
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 19575,
-    "fileId": 173782,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/19575?tab=files&file_id=173782"
-   },
-   "archive": {
-    "localFileName": "gambling-system-blackjack 19575 1.1.5 2026-11-04T23-38Z cB3xB01j8.zip",
-    "size": 458102,
-    "sha256": "ed69bd5748ee5612067aeea28d41fdc8e21a54f62d19440967098e6253b5789a"
-   },
-   "install": {
-    "type": "files",
-    "map": [
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/README.md",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/README.md"
-     ],
-     [
-      "1/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RelativeCoordinateCalulator.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/RelativeCoordinateCalulator.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/SimpleCasinoChip.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/SimpleCasinoChip.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/singleRoundLogic.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/singleRoundLogic.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/SpotManager.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/SpotManager.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/TableManager.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/TableManager.lua"
-     ],
-     [
-      "1/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/addons/null.txt",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/addons/null.txt"
-     ],
-     [
-      "2/bin/x64/plugins/cyber_engine_tweaks/mods/AppearanceMenuMod/External/Cron.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/External/Cron.lua"
-     ],
-     [
-      "0/archive/pc/mod/gambling-system-blackjack.archive",
-      "archive/pc/mod/gambling-system-blackjack.archive"
-     ],
-     [
-      "1/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/GameLocale.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/External/GameLocale.lua"
-     ],
-     [
-      "0/archive/pc/mod/gambling-system-blackjack.xl",
-      "archive/pc/mod/gambling-system-blackjack.xl"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/External/GameSession.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/External/GameSession.lua"
-     ],
-     [
-      "3/bin/x64/plugins/cyber_engine_tweaks/mods/ConflictBegone/Modules/GameUI.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/External/GameUI.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/External/interactionUI.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/External/interactionUI.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/lang/en-us.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/lang/en-us.lua"
-     ],
-     [
-      "1/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/addons/null.txt",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/sessions/null.txt"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/BlackjackCoordinates.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/BlackjackCoordinates.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/BlackjackMainMenu.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/BlackjackMainMenu.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/CardEngine.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/CardEngine.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/HandCountDisplay.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/HandCountDisplay.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/HolographicValueDisplay.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/HolographicValueDisplay.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/init.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/init.lua"
-     ],
-     [
-      "1/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/JsonData.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/gambling-system-blackjack/JsonData.lua"
-     ]
-    ],
-    "fomod": false,
-    "fileCount": 23,
-    "perArchiveFolders": true
-   },
-   "displayName": {
-    "ru": "gambling-system-blackjack 19575 1.1.5 2026",
-    "en": "gambling-system-blackjack 19575 1.1.5 2026"
-   },
-   "archives": [
-    {
-     "localFileName": "gambling-system-blackjack 19575 1.1.5 2026-11-04T23-38Z cB3xB01j8.zip",
-     "size": 458102,
-     "sha256": "ed69bd5748ee5612067aeea28d41fdc8e21a54f62d19440967098e6253b5789a",
-     "nexus": {
-      "game": "cyberpunk2077",
-      "modId": 19575,
-      "fileId": 173782
-     }
-    },
-    {
-     "localFileName": "Gambling System - Roulette 15450 1.1.4 2026-11-05T02-23Z tvQTvsRxv.zip",
-     "size": 503433,
-     "sha256": "85a1f86d21d0e558056bd9c13f890df80f866c27213e1ed78fda28771ba22ff5",
-     "nexus": {
-      "game": "cyberpunk2077",
-      "modId": 15450,
-      "fileId": 173827
-     }
-    },
-    {
-     "localFileName": "Appearance Menu Mod 790 2.18.0 2026-11-14T19-32Z aI50IAR9z.zip",
-     "size": 103320667,
-     "sha256": "bcabad7b41bf460fe737daf39ce659d3ce5dca3df936b64351b8ac0b2f8f2c6c",
-     "nexus": {
-      "game": "cyberpunk2077",
-      "modId": 790,
-      "fileId": 178717
-     }
-    },
-    {
-     "localFileName": "Conflict Begone 21912 1.4.0 2026-08-08T21-00Z IieOigRcG.zip",
-     "size": 21036,
-     "sha256": "c7bdb485b842faf6e102051ba5995b31e81c6bfa41ac483e34132f0e3fe4eb66",
-     "nexus": {
-      "game": "cyberpunk2077",
-      "modId": 21912,
-      "fileId": 155422
-     }
-    }
-   ]
-  },
-  {
-   "id": "Gambling System - Roulette 15450 1.1.4 2026",
-   "modFolder": "Gambling System - Roulette 15450 1.1.4 2026",
-   "order": 105,
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 15450,
-    "fileId": 173827,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/15450?tab=files&file_id=173827"
-   },
-   "archive": {
-    "localFileName": "Gambling System - Roulette 15450 1.1.4 2026-11-05T02-23Z tvQTvsRxv.zip",
-    "size": 503433,
-    "sha256": "85a1f86d21d0e558056bd9c13f890df80f866c27213e1ed78fda28771ba22ff5"
-   },
-   "install": {
-    "type": "files",
-    "map": [
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/GameLocale.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/GameLocale.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/GameSession.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/GameSession.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/GameUI.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/GameUI.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/chipBetPiles.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/chipBetPiles.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/interactionUI.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/interactionUI.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/chipPlayerPile.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/chipPlayerPile.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/lang/en-us.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/lang/en-us.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/chipUtils.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/chipUtils.lua"
-     ],
-     [
-      "0/archive/pc/mod/Gambling System - Roulette.archive",
-      "archive/pc/mod/Gambling System - Roulette.archive"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/EntityManager.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/EntityManager.lua"
-     ],
-     [
-      "0/archive/pc/mod/gambling_system_roulette.xl",
-      "archive/pc/mod/gambling_system_roulette.xl"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/HolographicValueDisplay.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/HolographicValueDisplay.lua"
-     ],
-     [
-      "0/archive/pc/mod/gambling_system_roulette_auto_generated.xl",
-      "archive/pc/mod/gambling_system_roulette_auto_generated.xl"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/init.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/init.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/JsonData.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/JsonData.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/README.md",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/README.md"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RelativeCoordinateCalulator.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RelativeCoordinateCalulator.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RouletteAnimations.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RouletteAnimations.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RouletteCoordinates.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RouletteCoordinates.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RouletteMainMenu.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/RouletteMainMenu.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/SpotManager.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/SpotManager.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/TableManager.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/TableManager.lua"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/addons/null.txt",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/addons/null.txt"
-     ],
-     [
-      "1/bin/x64/plugins/cyber_engine_tweaks/mods/AppearanceMenuMod/External/Cron.lua",
-      "bin/x64/plugins/cyber_engine_tweaks/mods/Gambling System - Roulette/External/Cron.lua"
-     ]
-    ],
-    "fomod": false,
-    "fileCount": 24,
-    "perArchiveFolders": true
-   },
-   "displayName": {
-    "ru": "Gambling System - Roulette 15450 1.1.4 2026",
-    "en": "Gambling System - Roulette 15450 1.1.4 2026"
-   },
-   "archives": [
-    {
-     "localFileName": "Gambling System - Roulette 15450 1.1.4 2026-11-05T02-23Z tvQTvsRxv.zip",
-     "size": 503433,
-     "sha256": "85a1f86d21d0e558056bd9c13f890df80f866c27213e1ed78fda28771ba22ff5",
-     "nexus": {
-      "game": "cyberpunk2077",
-      "modId": 15450,
-      "fileId": 173827
-     }
-    },
-    {
-     "localFileName": "Appearance Menu Mod 790 2.18.0 2026-11-14T19-32Z aI50IAR9z.zip",
-     "size": 103320667,
-     "sha256": "bcabad7b41bf460fe737daf39ce659d3ce5dca3df936b64351b8ac0b2f8f2c6c",
-     "nexus": {
-      "game": "cyberpunk2077",
-      "modId": 790,
-      "fileId": 178717
-     }
-    }
-   ]
-  },
-  {
    "id": "Go on a Date",
    "modFolder": "Go on a Date",
-   "order": 8,
+   "order": 303,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 31375,
@@ -1423,7 +1423,7 @@
   {
    "id": "Go on a Date (Panam)",
    "modFolder": "Go on a Date (Panam)",
-   "order": 45,
+   "order": 304,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 26613,
@@ -1617,579 +1617,592 @@
    ]
   },
   {
-   "id": "Ragdoll Physics Overhaul 3.0 BETA + HOTFIX",
-   "modFolder": "Ragdoll Physics Overhaul 3.0 BETA + HOTFIX",
-   "order": 75,
+   "id": "Ragdoll Physics Overhaul 3.0 BETA + HOTFIX upd 3.1 BETA (10.12)",
+   "modFolder": "Ragdoll Physics Overhaul 3.0 BETA + HOTFIX upd 3.1 BETA (10.12)",
+   "order": 322,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 3858,
-    "fileId": 175098,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/3858?tab=files&file_id=175098"
+    "fileId": 187438,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/3858?tab=files&file_id=187438"
    },
    "archive": {
-    "localFileName": "Ragdoll Physics Overhaul 3.0 BETA 3858 3.0 2026-11-07T18-42Z vD6JDHX5y.zip",
-    "size": 945537,
-    "sha256": "2490d60cf756cdad08501d515e77474a82ceeae9acaefa80b93c2826c15eae2f"
+    "localFileName": "Ragdoll_Physics_Overhaul-3858-187438.zip",
+    "size": 1034471,
+    "sha256": "e4d9934c12af9198341f7c91cf4377f0320d67058c2fcc14a58b8da5bfc9fbda"
    },
    "install": {
     "type": "files",
     "map": [
      [
-      "0/r6/scripts/RagdollPhysicsOverhaul/RPO_MaxTac.reds",
-      "r6/scripts/RagdollPhysicsOverhaul/RPO_MaxTac.reds"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_falling2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_falling2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateB4.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateB4.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotL3.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotL3.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_rollstopside.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_rollstopside.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotgunblast2after2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotgunblast2after2.txt"
-     ],
-     [
-      "0/r6/scripts/RagdollPhysicsOverhaul/RPO_Native.reds",
-      "r6/scripts/RagdollPhysicsOverhaul/RPO_Native.reds"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_falling3.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_falling3.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateC1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateC1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotR1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotR1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_rollstopsupine.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_rollstopsupine.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotlegL.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotlegL.txt"
-     ],
-     [
-      "0/r6/scripts/RagdollPhysicsOverhaul/RPO_Suite.reds",
-      "r6/scripts/RagdollPhysicsOverhaul/RPO_Suite.reds"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_falling4.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_falling4.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateC2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateC2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotR2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotR2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_settleLside.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_settleLside.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotlegR.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotlegR.txt"
-     ],
-     [
-      "0/r6/scripts/RagdollPhysicsOverhaul/RPO_Takedown.reds",
-      "r6/scripts/RagdollPhysicsOverhaul/RPO_Takedown.reds"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_fliptosupineA1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_fliptosupineA1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateC3.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateC3.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotR3.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotR3.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_settleRside.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_settleRside.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_torsosideL.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_torsosideL.txt"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/RagdollPhysicsSuite/info_popups.txt",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/RagdollPhysicsSuite/info_popups.txt",
       "bin/x64/plugins/cyber_engine_tweaks/mods/RagdollPhysicsSuite/info_popups.txt"
      ],
      [
-      "0/r6/scripts/RagdollPhysicsOverhaul/RPO_Throw.reds",
-      "r6/scripts/RagdollPhysicsOverhaul/RPO_Throw.reds"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_fliptosupineA2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_fliptosupineA2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateC4.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateC4.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotstateL1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotstateL1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmL.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmL.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_torsosideR.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_torsosideR.txt"
-     ],
-     [
-      "0/bin/x64/plugins/cyber_engine_tweaks/mods/RagdollPhysicsSuite/init.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/RagdollPhysicsSuite/init.lua",
       "bin/x64/plugins/cyber_engine_tweaks/mods/RagdollPhysicsSuite/init.lua"
      ],
      [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/activeragdoll.ini",
-      "red4ext/plugins/RagdollPhysicsOverhaul/activeragdoll.ini"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_fliptosupineA3.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_fliptosupineA3.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshot.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshot.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotstateL2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotstateL2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmL2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmL2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_tpose.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_tpose.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/modsettings.ini",
-      "red4ext/plugins/RagdollPhysicsOverhaul/modsettings.ini"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_fliptosupineB1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_fliptosupineB1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotback1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotback1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotstateL3.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotstateL3.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmL3.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmL3.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/ragdoll.ini",
-      "red4ext/plugins/RagdollPhysicsOverhaul/ragdoll.ini"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_fliptosupineB2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_fliptosupineB2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotback1after.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotback1after.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotstateL4.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotstateL4.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmL4.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmL4.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/ragdolladvanced.ini",
-      "red4ext/plugins/RagdollPhysicsOverhaul/ragdolladvanced.ini"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_fliptosupineB3.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_fliptosupineB3.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotback1after2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotback1after2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotstateR1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotstateR1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmL5.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmL5.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/ragdolleffects.ini",
-      "red4ext/plugins/RagdollPhysicsOverhaul/ragdolleffects.ini"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshot.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshot.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotfront1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotfront1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotstateR2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotstateR2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmL6.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmL6.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RagdollPhysicsOverhaul.dll",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RagdollPhysicsOverhaul.dll"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshot2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshot2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotfront1after.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotfront1after.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotstateR3.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotstateR3.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmR.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmR.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RagdollSuiteUIConfig.ini",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RagdollSuiteUIConfig.ini"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshot3.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshot3.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotfront1after2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotfront1after2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotstateR4.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotstateR4.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmR2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmR2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshot4.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshot4.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotfront2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotfront2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_meleedowntoup.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_meleedowntoup.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmR3.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmR3.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotprone1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotprone1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotfront2after.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotfront2after.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_meleelefttoright.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_meleelefttoright.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmR4.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmR4.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_backshot.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_backshot.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotprone2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotprone2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotfront2after2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotfront2after2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_meleerighttoleft.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_meleerighttoleft.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmR5.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmR5.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_deathpose1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_deathpose1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotprone3.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotprone3.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotsideL1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotsideL1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_pronedeath1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_pronedeath1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmR6.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotarmR6.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_deathposeprone1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_deathposeprone1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotprone4.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotprone4.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotsideL1after.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotsideL1after.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_pronetoRsideend.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_pronetoRsideend.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotchest1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotchest1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_deathposeprone2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_deathposeprone2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateA1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateA1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotsideL1after2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotsideL1after2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_pronetoRsidestart.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_pronetoRsidestart.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotchest2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotchest2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_deathposesup1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_deathposesup1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateA2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateA2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotsideR1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotsideR1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_pronetoRsideturn.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_pronetoRsideturn.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotchest3.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotchest3.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_deathposesup2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_deathposesup2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateA3.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateA3.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotsideR1after.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotsideR1after.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_roll1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_roll1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotgunblast1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotgunblast1.txt"
-     ],
-     [
-      "0/r6/scripts/RagdollPhysicsOverhaul/RPO_ActiveRagdoll.reds",
+      "r6/scripts/RagdollPhysicsOverhaul/RPO_ActiveRagdoll.reds",
       "r6/scripts/RagdollPhysicsOverhaul/RPO_ActiveRagdoll.reds"
      ],
      [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_deathspasm1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_deathspasm1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateA4.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateA4.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotsideR1after2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshotsideR1after2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_roll2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_roll2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotgunblast1after1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotgunblast1after1.txt"
-     ],
-     [
-      "1/r6/scripts/RagdollPhysicsOverhaul/RPO_DeathRagdoll.reds",
+      "r6/scripts/RagdollPhysicsOverhaul/RPO_DeathRagdoll.reds",
       "r6/scripts/RagdollPhysicsOverhaul/RPO_DeathRagdoll.reds"
      ],
      [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_decapitation.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_decapitation.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateB1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateB1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshot_after.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_headshot_after.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_roll3.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_roll3.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotgunblast1after2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotgunblast1after2.txt"
-     ],
-     [
-      "0/r6/scripts/RagdollPhysicsOverhaul/RPO_Delays.reds",
+      "r6/scripts/RagdollPhysicsOverhaul/RPO_Delays.reds",
       "r6/scripts/RagdollPhysicsOverhaul/RPO_Delays.reds"
      ],
      [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_decapitation2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_decapitation2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateB2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateB2.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotL1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotL1.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_roll4.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_roll4.txt"
-     ],
-     [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotgunblast2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotgunblast2.txt"
-     ],
-     [
-      "0/r6/scripts/RagdollPhysicsOverhaul/RPO_Dust.reds",
+      "r6/scripts/RagdollPhysicsOverhaul/RPO_Dust.reds",
       "r6/scripts/RagdollPhysicsOverhaul/RPO_Dust.reds"
      ],
      [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_falling1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_falling1.txt"
+      "r6/scripts/RagdollPhysicsOverhaul/RPO_MaxTac.reds",
+      "r6/scripts/RagdollPhysicsOverhaul/RPO_MaxTac.reds"
      ],
      [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateB3.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_gutshotstateB3.txt"
+      "r6/scripts/RagdollPhysicsOverhaul/RPO_Native.reds",
+      "r6/scripts/RagdollPhysicsOverhaul/RPO_Native.reds"
      ],
      [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotL2.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_legshotL2.txt"
+      "r6/scripts/RagdollPhysicsOverhaul/RPO_Suite.reds",
+      "r6/scripts/RagdollPhysicsOverhaul/RPO_Suite.reds"
      ],
      [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_rollstopprone.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_rollstopprone.txt"
+      "r6/scripts/RagdollPhysicsOverhaul/RPO_Takedown.reds",
+      "r6/scripts/RagdollPhysicsOverhaul/RPO_Takedown.reds"
      ],
      [
-      "0/red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotgunblast2after1.txt",
-      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_BlendPoses/BlendPose_shotgunblast2after1.txt"
+      "r6/scripts/RagdollPhysicsOverhaul/RPO_Throw.reds",
+      "r6/scripts/RagdollPhysicsOverhaul/RPO_Throw.reds"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_backshot.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_backshot.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_catchfallback.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_catchfallback.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_catchfallfront.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_catchfallfront.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_catchfallsideL.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_catchfallsideL.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_catchfallsideR.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_catchfallsideR.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_catchfallupsidedown.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_catchfallupsidedown.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_deathpose1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_deathpose1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_deathposeprone1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_deathposeprone1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_deathposeprone2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_deathposeprone2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_deathposesup1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_deathposesup1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_deathposesup2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_deathposesup2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_deathspasm1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_deathspasm1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_decapitation.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_decapitation.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_decapitation2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_decapitation2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_falling1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_falling1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_falling2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_falling2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_falling3.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_falling3.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_falling4.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_falling4.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_fliptosupineA1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_fliptosupineA1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_fliptosupineA2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_fliptosupineA2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_fliptosupineA3.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_fliptosupineA3.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_fliptosupineB1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_fliptosupineB1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_fliptosupineB2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_fliptosupineB2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_fliptosupineB3.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_fliptosupineB3.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshot.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshot.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshot2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshot2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshot3.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshot3.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshot4.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshot4.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotprone1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotprone1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotprone2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotprone2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotprone3.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotprone3.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotprone4.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotprone4.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateA1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateA1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateA2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateA2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateA3.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateA3.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateA4.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateA4.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateB1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateB1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateB2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateB2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateB3.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateB3.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateB4.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateB4.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateC1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateC1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateC2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateC2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateC3.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateC3.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateC4.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_gutshotstateC4.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshot.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshot.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshot_after.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshot_after.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotback1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotback1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotback1after.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotback1after.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotback1after2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotback1after2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotfront1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotfront1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotfront1after.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotfront1after.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotfront1after2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotfront1after2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotfront2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotfront2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotfront2after.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotfront2after.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotfront2after2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotfront2after2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotsideL1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotsideL1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotsideL1after.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotsideL1after.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotsideL1after2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotsideL1after2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotsideR1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotsideR1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotsideR1after.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotsideR1after.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotsideR1after2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_headshotsideR1after2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotL1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotL1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotL2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotL2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotL3.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotL3.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotR1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotR1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotR2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotR2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotR3.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotR3.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotstateL1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotstateL1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotstateL2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotstateL2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotstateL3.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotstateL3.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotstateL4.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotstateL4.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotstateR1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotstateR1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotstateR2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotstateR2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotstateR3.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotstateR3.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotstateR4.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_legshotstateR4.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_meleedowntoup.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_meleedowntoup.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_meleelefttoright.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_meleelefttoright.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_meleerighttoleft.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_meleerighttoleft.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_pronedeath1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_pronedeath1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_pronetoLsideend.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_pronetoLsideend.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_pronetoLsidestart.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_pronetoLsidestart.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_pronetoLsideturn.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_pronetoLsideturn.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_pronetoRsideend.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_pronetoRsideend.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_pronetoRsidestart.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_pronetoRsidestart.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_pronetoRsideturn.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_pronetoRsideturn.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_ragdollcrouched.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_ragdollcrouched.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_roll1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_roll1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_roll2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_roll2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_roll3.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_roll3.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_roll4.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_roll4.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_rollstopprone.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_rollstopprone.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_rollstopside.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_rollstopside.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_rollstopsupine.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_rollstopsupine.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_settleLside.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_settleLside.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_settleRside.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_settleRside.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmL.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmL.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmL2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmL2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmL3.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmL3.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmL4.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmL4.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmL5.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmL5.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmL6.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmL6.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmR.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmR.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmR2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmR2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmR3.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmR3.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmR4.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmR4.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmR5.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmR5.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmR6.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotarmR6.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotchest1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotchest1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotchest2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotchest2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotchest3.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotchest3.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotgunblast1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotgunblast1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotgunblast1after1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotgunblast1after1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotgunblast1after2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotgunblast1after2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotgunblast2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotgunblast2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotgunblast2after1.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotgunblast2after1.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotgunblast2after2.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotgunblast2after2.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotlegL.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotlegL.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotlegR.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_shotlegR.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_torsosideL.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_torsosideL.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_torsosideR.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_torsosideR.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_tpose.txt",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/RPO_BlendPoses/BlendPose_tpose.txt"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/activeragdoll.ini",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/activeragdoll.ini"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/modsettings.ini",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/modsettings.ini"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/ragdoll.ini",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/ragdoll.ini"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/ragdolladvanced.ini",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/ragdolladvanced.ini"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/ragdolleffects.ini",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_Default/ragdolleffects.ini"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_DefaultWIP/activeragdoll.ini",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RPO_Presets/RPOPreset_DefaultWIP/activeragdoll.ini"
+     ],
+     [
+      "red4ext/plugins/RagdollPhysicsOverhaul/RagdollPhysicsOverhaul.dll",
+      "red4ext/plugins/RagdollPhysicsOverhaul/RagdollPhysicsOverhaul.dll"
      ]
     ],
     "fomod": false,
-    "fileCount": 130,
-    "perArchiveFolders": true
+    "fileCount": 139
    },
    "displayName": {
-    "ru": "Ragdoll Physics Overhaul 3.0 BETA + HOTFIX",
-    "en": "Ragdoll Physics Overhaul 3.0 BETA + HOTFIX"
-   },
-   "archives": [
-    {
-     "localFileName": "Ragdoll Physics Overhaul 3.0 BETA 3858 3.0 2026-11-07T18-42Z vD6JDHX5y.zip",
-     "size": 945537,
-     "sha256": "2490d60cf756cdad08501d515e77474a82ceeae9acaefa80b93c2826c15eae2f",
-     "nexus": {
-      "game": "cyberpunk2077",
-      "modId": 3858,
-      "fileId": 175098
-     }
-    },
-    {
-     "localFileName": "RPO 3.0 HOTFIX - SlowMo-Related Crash 3858 3.0 2026-11-07T22-37Z ujWojT7Zm.zip",
-     "size": 20035,
-     "sha256": "d835563da35d03bf036d2fda87795e9fc14e1d7e43968ac79e26eb7dbdda1c99",
-     "nexus": {
-      "game": "cyberpunk2077",
-      "modId": 3858,
-      "fileId": 175215
-     }
-    }
-   ]
+    "ru": "Ragdoll Physics Overhaul 3.0 BETA + HOTFIX upd 3.1 BETA (10.12)",
+    "en": "Ragdoll Physics Overhaul 3.0 BETA + HOTFIX upd 3.1 BETA (10.12)"
+   }
   },
   {
    "id": "Enable Finisher Ragdolls v0.1",
    "modFolder": "Enable Finisher Ragdolls v0.1",
-   "order": 344,
+   "order": 335,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 9496,
@@ -2218,9 +2231,40 @@
    }
   },
   {
+   "id": "Lizzie's Braindances Language Pack 19713 3.22.1.1 2026",
+   "modFolder": "Lizzie's Braindances Language Pack 19713 3.22.1.1 2026",
+   "order": 350,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 19713,
+    "fileId": 188638,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/19713?tab=files&file_id=188638"
+   },
+   "archive": {
+    "localFileName": "Lizzie's Braindances Language Pack 19713 3.25.0.1 2026-12-06T10-17Z Q6xF6lc6G.zip",
+    "size": 1046505,
+    "sha256": "2ae657bd3ca811fe0b22f5f72aff24e331fb50c76e4e0b3f7957d91e126c6e0d"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/#LizziesBDsLanguages.archive",
+      "archive/pc/mod/#LizziesBDsLanguages.archive"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Lizzie's Braindances Language Pack 19713 3.22.1.1 2026",
+    "en": "Lizzie's Braindances Language Pack 19713 3.22.1.1 2026"
+   }
+  },
+  {
    "id": "Lizzie's Braindances 11077 3.22.1 2026",
    "modFolder": "Lizzie's Braindances 11077 3.22.1 2026",
-   "order": 55,
+   "order": 351,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 11077,
@@ -2357,40 +2401,9 @@
    }
   },
   {
-   "id": "Lizzie's Braindances Language Pack 19713 3.22.1.1 2026",
-   "modFolder": "Lizzie's Braindances Language Pack 19713 3.22.1.1 2026",
-   "order": 234,
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 19713,
-    "fileId": 188638,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/19713?tab=files&file_id=188638"
-   },
-   "archive": {
-    "localFileName": "Lizzie's Braindances Language Pack 19713 3.25.0.1 2026-12-06T10-17Z Q6xF6lc6G.zip",
-    "size": 1046505,
-    "sha256": "2ae657bd3ca811fe0b22f5f72aff24e331fb50c76e4e0b3f7957d91e126c6e0d"
-   },
-   "install": {
-    "type": "files",
-    "map": [
-     [
-      "archive/pc/mod/#LizziesBDsLanguages.archive",
-      "archive/pc/mod/#LizziesBDsLanguages.archive"
-     ]
-    ],
-    "fomod": false,
-    "fileCount": 1
-   },
-   "displayName": {
-    "ru": "Lizzie's Braindances Language Pack 19713 3.22.1.1 2026",
-    "en": "Lizzie's Braindances Language Pack 19713 3.22.1.1 2026"
-   }
-  },
-  {
    "id": "Missing Persons - Fixer's Hidden Gems",
    "modFolder": "Missing Persons - Fixer's Hidden Gems",
-   "order": 101,
+   "order": 379,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 5058,
@@ -2646,7 +2659,7 @@
   {
    "id": "DynamicNPCItems",
    "modFolder": "DynamicNPCItems",
-   "order": 119,
+   "order": 387,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 16158,
@@ -2687,9 +2700,421 @@
    }
   },
   {
+   "id": "Improved Env LODs 4923 (10.12)",
+   "modFolder": "Improved Env LODs 4923 (10.12)",
+   "order": 535,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 4923,
+    "fileId": 165723,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/4923?tab=files&file_id=165723"
+   },
+   "archive": {
+    "localFileName": "Improved_Env_LODs-4923-165723.zip",
+    "size": 7525,
+    "sha256": "09185e72b49af5629b9f3c91cd7280aef63bd4c9f0083e09463a136fb1dd2be4"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/ImprovedEnvironmentLODs/init.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/ImprovedEnvironmentLODs/init.lua"
+     ],
+     [
+      "r6/scripts/ImprovedEnvironmentLODs.reds",
+      "r6/scripts/ImprovedEnvironmentLODs.reds"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Improved Env LODs 4923 (10.12)",
+    "en": "Improved Env LODs 4923 (10.12)"
+   }
+  },
+  {
+   "id": "Not So Good Draw Distance 11240 (10.12)",
+   "modFolder": "Not So Good Draw Distance 11240 (10.12)",
+   "order": 536,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 11240,
+    "fileId": 183545,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/11240?tab=files&file_id=183545"
+   },
+   "archive": {
+    "localFileName": "Not_So_Good_Draw_Distance-11240-183545.zip",
+    "size": 34468,
+    "sha256": "df368c7b3a28a19353237f398e58b8a26a9e73932ce7bf7f1542c67ec20ea60a"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/NotSoGoodDrawDistance/init.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/NotSoGoodDrawDistance/init.lua"
+     ],
+     [
+      "r6/scripts/NotSoGoodDrawDistance.reds",
+      "r6/scripts/NotSoGoodDrawDistance.reds"
+     ],
+     [
+      "red4ext/plugins/NotSoGoodDrawDistance/NotSoGoodDrawDistance.dll",
+      "red4ext/plugins/NotSoGoodDrawDistance/NotSoGoodDrawDistance.dll"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 3
+   },
+   "displayName": {
+    "ru": "Not So Good Draw Distance 11240 (10.12)",
+    "en": "Not So Good Draw Distance 11240 (10.12)"
+   }
+  },
+  {
+   "id": "Better Building Windows 7160 (10.12)",
+   "modFolder": "Better Building Windows 7160 (10.12)",
+   "order": 537,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 7160,
+    "fileId": 158333,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/7160?tab=files&file_id=158333"
+   },
+   "archive": {
+    "localFileName": "Better_Windows-7160-158333.rar",
+    "size": 50452546,
+    "sha256": "0d8aa0ae34f3fb5112d30f0b53d6003cae55b6c7ac5d0fff6da1764df8bb186e"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/BetterWindows.archive",
+      "archive/pc/mod/BetterWindows.archive"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Better Building Windows 7160 (10.12)",
+    "en": "Better Building Windows 7160 (10.12)"
+   }
+  },
+  {
+   "id": "Fire and Explosions 15205 (10.12)",
+   "modFolder": "Fire and Explosions 15205 (10.12)",
+   "order": 538,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 15205,
+    "fileId": 152778,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/15205?tab=files&file_id=152778"
+   },
+   "archive": {
+    "localFileName": "Fire_Explosions-15205-152778.rar",
+    "size": 17093546,
+    "sha256": "b738cbefc86cead6f3f4918ed5a5d1cf53d08cd0bd95c809e2a56cfc4e24e9d5"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/~!!!! Optimized Fire + BoomBoom.archive",
+      "archive/pc/mod/~!!!! Optimized Fire + BoomBoom.archive"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Fire and Explosions 15205 (10.12)",
+    "en": "Fire and Explosions 15205 (10.12)"
+   }
+  },
+  {
+   "id": "Smoke Texture 15226 (10.12)",
+   "modFolder": "Smoke Texture 15226 (10.12)",
+   "order": 539,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 15226,
+    "fileId": 153916,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/15226?tab=files&file_id=153916"
+   },
+   "archive": {
+    "localFileName": "Smoke_Texture-15226-153916.rar",
+    "size": 49118572,
+    "sha256": "76462fd7b9d5e9374c8b66cd3a77c94efd95e7b699d16601cf85170558d57608"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/zsmoke overhaul (optimized).archive",
+      "archive/pc/mod/zsmoke overhaul (optimized).archive"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Smoke Texture 15226 (10.12)",
+    "en": "Smoke Texture 15226 (10.12)"
+   }
+  },
+  {
+   "id": "Cosmopolitan Night City 5909 (10.12)",
+   "modFolder": "Cosmopolitan Night City 5909 (10.12)",
+   "order": 540,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 5909,
+    "fileId": 171357,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/5909?tab=files&file_id=171357"
+   },
+   "archive": {
+    "localFileName": "Cosmopolitan_Night_City-5909-171357.zip",
+    "size": 1744428632,
+    "sha256": "86908cc04033e55712227b869e02dbca21cd4a783933c8be6b6ad9bf21f6a1c2"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "README.txt",
+      "README.txt"
+     ],
+     [
+      "archive/pc/mod/Cosmopolitan-Night-city.archive",
+      "archive/pc/mod/Cosmopolitan-Night-city.archive"
+     ],
+     [
+      "archive/pc/mod/Cosmopolitan-Night-city.archive.xl",
+      "archive/pc/mod/Cosmopolitan-Night-city.archive.xl"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Night city - CNC/CNC.Modsettings.reds",
+      "r6/scripts/Cosmopolitan Night city - CNC/CNC.Modsettings.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Night city - CNC/CNC.Profiles.reds",
+      "r6/scripts/Cosmopolitan Night city - CNC/CNC.Profiles.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Night city - CNC/CNC.Welcome.reds",
+      "r6/scripts/Cosmopolitan Night city - CNC/CNC.Welcome.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Night city - CNC/CNC_Audio_en-us.reds",
+      "r6/scripts/Cosmopolitan Night city - CNC/CNC_Audio_en-us.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Night city - CNC/CNC_Audio_ru-ru.reds",
+      "r6/scripts/Cosmopolitan Night city - CNC/CNC_Audio_ru-ru.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Night city - CNC/CNC_Subtitles_en-us.reds",
+      "r6/scripts/Cosmopolitan Night city - CNC/CNC_Subtitles_en-us.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Night city - CNC/CNC_Subtitles_ru-ru.reds",
+      "r6/scripts/Cosmopolitan Night city - CNC/CNC_Subtitles_ru-ru.reds"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 10
+   },
+   "displayName": {
+    "ru": "Cosmopolitan Night City 5909 (10.12)",
+    "en": "Cosmopolitan Night City 5909 (10.12)"
+   }
+  },
+  {
+   "id": "Cosmopolitan Framework 35340 1.1 (11.12)",
+   "modFolder": "Cosmopolitan Framework 35340 1.1 (11.12)",
+   "order": 541,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 35340,
+    "fileId": 173527,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/35340?tab=files&file_id=173527"
+   },
+   "archive": {
+    "localFileName": "Cosmopolitan Framework-35340-173527.zip",
+    "size": 860317,
+    "sha256": "7b4d266be9227e6b7008d54c3151b012b7d738281567654dd608c909b8f8ab2d"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/Cosmopolitan_framework.archive",
+      "archive/pc/mod/Cosmopolitan_framework.archive"
+     ],
+     [
+      "archive/pc/mod/Cosmopolitan_framework.archive.xl",
+      "archive/pc/mod/Cosmopolitan_framework.archive.xl"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Framework/CF.Bilingual.reds",
+      "r6/scripts/Cosmopolitan Framework/CF.Bilingual.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Framework/CF.Core.reds",
+      "r6/scripts/Cosmopolitan Framework/CF.Core.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Framework/CF.Debug_Integrations.reds",
+      "r6/scripts/Cosmopolitan Framework/CF.Debug_Integrations.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Framework/CF.Interface_Translation.reds",
+      "r6/scripts/Cosmopolitan Framework/CF.Interface_Translation.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Framework/CF.Kiroshi.reds",
+      "r6/scripts/Cosmopolitan Framework/CF.Kiroshi.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Framework/CF.Language_Indicator.reds",
+      "r6/scripts/Cosmopolitan Framework/CF.Language_Indicator.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Framework/CF.Live_Settings.reds",
+      "r6/scripts/Cosmopolitan Framework/CF.Live_Settings.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Framework/CF.Mod_Settings.reds",
+      "r6/scripts/Cosmopolitan Framework/CF.Mod_Settings.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Framework/CF.OnScreens.reds",
+      "r6/scripts/Cosmopolitan Framework/CF.OnScreens.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Framework/CF.Scene.reds",
+      "r6/scripts/Cosmopolitan Framework/CF.Scene.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Framework/CF.Settings.reds",
+      "r6/scripts/Cosmopolitan Framework/CF.Settings.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Framework/CF.Vocalizations.reds",
+      "r6/scripts/Cosmopolitan Framework/CF.Vocalizations.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Framework/CF.VoiceVariant.Catalog.reds",
+      "r6/scripts/Cosmopolitan Framework/CF.VoiceVariant.Catalog.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Framework/CF.Voice_Variant.reds",
+      "r6/scripts/Cosmopolitan Framework/CF.Voice_Variant.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Framework/CF.Welcome.reds",
+      "r6/scripts/Cosmopolitan Framework/CF.Welcome.reds"
+     ],
+     [
+      "r6/scripts/Cosmopolitan Framework/CNCNttn.Debug.reds",
+      "r6/scripts/Cosmopolitan Framework/CNCNttn.Debug.reds"
+     ],
+     [
+      "r6/tweaks/Cosmopolitan Night city/Cosmopolitan_Night_city.yaml",
+      "r6/tweaks/Cosmopolitan Night city/Cosmopolitan_Night_city.yaml"
+     ],
+     [
+      "red4ext/plugins/Cosmopolitan Night city/CNCNttnFramework.dll",
+      "red4ext/plugins/Cosmopolitan Night city/CNCNttnFramework.dll"
+     ],
+     [
+      "red4ext/plugins/Cosmopolitan Night city/Licences/Cosmopolitan-Framework-LICENSE.txt",
+      "red4ext/plugins/Cosmopolitan Night city/Licences/Cosmopolitan-Framework-LICENSE.txt"
+     ],
+     [
+      "red4ext/plugins/Cosmopolitan Night city/Licences/LLVM-LICENSE.txt",
+      "red4ext/plugins/Cosmopolitan Night city/Licences/LLVM-LICENSE.txt"
+     ],
+     [
+      "red4ext/plugins/Cosmopolitan Night city/Licences/MinGW-w64-runtime.txt",
+      "red4ext/plugins/Cosmopolitan Night city/Licences/MinGW-w64-runtime.txt"
+     ],
+     [
+      "red4ext/plugins/Cosmopolitan Night city/Licences/MinGW-w64.txt",
+      "red4ext/plugins/Cosmopolitan Night city/Licences/MinGW-w64.txt"
+     ],
+     [
+      "red4ext/plugins/Cosmopolitan Night city/Licences/MinHook-LICENSE.txt",
+      "red4ext/plugins/Cosmopolitan Night city/Licences/MinHook-LICENSE.txt"
+     ],
+     [
+      "red4ext/plugins/Cosmopolitan Night city/Licences/RED4ext.SDK-LICENSE.md",
+      "red4ext/plugins/Cosmopolitan Night city/Licences/RED4ext.SDK-LICENSE.md"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 26
+   },
+   "displayName": {
+    "ru": "Cosmopolitan Framework 35340 1.1 (11.12)",
+    "en": "Cosmopolitan Framework 35340 1.1 (11.12)"
+   }
+  },
+  {
+   "id": "Immersive Air Traffic",
+   "modFolder": "Immersive Air Traffic",
+   "order": 546,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 39414,
+    "fileId": 185356,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/39414?tab=files&file_id=185356"
+   },
+   "archive": {
+    "localFileName": "Immersive Air Traffic (2.5) 39414 1.1.1 2026-11-29T03-06Z 4rpqrK8lr.zip",
+    "size": 90292,
+    "sha256": "2499016b9d665a8a26b1e7334c5310e0ef6af8ad0cd18c959868dad151b79a15"
+   },
+   "displayName": {
+    "ru": "Immersive Air Traffic",
+    "en": "Immersive Air Traffic"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/ImmersiveAirTraffic.archive",
+      "archive/pc/mod/ImmersiveAirTraffic.archive"
+     ],
+     [
+      "archive/pc/mod/ImmersiveAirTraffic.archive.xl",
+      "archive/pc/mod/ImmersiveAirTraffic.archive.xl"
+     ],
+     [
+      "r6/scripts/ImmersiveAirTraffic/DensityNodes.reds",
+      "r6/scripts/ImmersiveAirTraffic/DensityNodes.reds"
+     ],
+     [
+      "r6/scripts/ImmersiveAirTraffic/ImmersiveAirTraffic.reds",
+      "r6/scripts/ImmersiveAirTraffic/ImmersiveAirTraffic.reds"
+     ],
+     [
+      "r6/scripts/ImmersiveAirTraffic/Settings.reds",
+      "r6/scripts/ImmersiveAirTraffic/Settings.reds"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 5
+   }
+  },
+  {
    "id": "Enhanced Air Traffic 20208 1.2.0 2026",
    "modFolder": "Enhanced Air Traffic 20208 1.2.0 2026",
-   "order": 238,
+   "order": 547,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 20208,
@@ -2738,9 +3163,234 @@
    }
   },
   {
+   "id": "ReLUX Plus 22129 2.1.0 (11.12)",
+   "modFolder": "ReLUX Plus 22129 2.1.0 (11.12)",
+   "order": 566,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 22129,
+    "fileId": 175609,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/22129?tab=files&file_id=175609"
+   },
+   "archive": {
+    "localFileName": "ReLUX Plus (Riders on the Storm)-22129-175609.zip",
+    "size": 266184,
+    "sha256": "947db712a89f2babbf5354b859710e80f5179a08a11ae55e9c9d92a7b4fb8242"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/ReLUX-RidersOnTheStorm.archive",
+      "archive/pc/mod/ReLUX-RidersOnTheStorm.archive"
+     ],
+     [
+      "archive/pc/mod/relux_riders_on_the_storm.xl",
+      "archive/pc/mod/relux_riders_on_the_storm.xl"
+     ],
+     [
+      "archive/pc/mod/relux_ridersonthestorm_removals.archive.xl",
+      "archive/pc/mod/relux_ridersonthestorm_removals.archive.xl"
+     ],
+     [
+      "r6/scripts/ReLUX/prefabToggler_ridersonthestorm_sq004.reds",
+      "r6/scripts/ReLUX/prefabToggler_ridersonthestorm_sq004.reds"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 4
+   },
+   "displayName": {
+    "ru": "ReLUX Plus 22129 2.1.0 (11.12)",
+    "en": "ReLUX Plus 22129 2.1.0 (11.12)"
+   }
+  },
+  {
+   "id": "ReLUX 20808 2.2.1 (11.12)",
+   "modFolder": "ReLUX 20808 2.2.1 (11.12)",
+   "order": 567,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 20808,
+    "fileId": 175556,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/20808?tab=files&file_id=175556"
+   },
+   "archive": {
+    "localFileName": "ReLUX-20808-175556.zip",
+    "size": 148260,
+    "sha256": "e7f8c717218545e63d7a6e2940aa2aa92c9cb376a70227b9c2590cc5d8217138"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/ReLUX-AIO.archive",
+      "archive/pc/mod/ReLUX-AIO.archive"
+     ],
+     [
+      "archive/pc/mod/relux.xl",
+      "archive/pc/mod/relux.xl"
+     ],
+     [
+      "archive/pc/mod/relux_removals.archive.xl",
+      "archive/pc/mod/relux_removals.archive.xl"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 3
+   },
+   "displayName": {
+    "ru": "ReLUX 20808 2.2.1 (11.12)",
+    "en": "ReLUX 20808 2.2.1 (11.12)"
+   }
+  },
+  {
+   "id": "ReImagined 25845 0.6.1 (11.12)",
+   "modFolder": "ReImagined 25845 0.6.1 (11.12)",
+   "order": 568,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 25845,
+    "fileId": 180409,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/25845?tab=files&file_id=180409"
+   },
+   "archive": {
+    "localFileName": "ReImagined-25845-180409.zip",
+    "size": 24350,
+    "sha256": "b6247d8d6c9272ef36393cb36bb3652bcaa6c5fd983342f46d83dceddebb3f27"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "r6/scripts/ReImagined/AreaModule.reds",
+      "r6/scripts/ReImagined/AreaModule.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/ReImagined.reds",
+      "r6/scripts/ReImagined/ReImagined.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/ReImaginedScheduler.reds",
+      "r6/scripts/ReImagined/ReImaginedScheduler.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/INCFCompat/area_INCF.reds",
+      "r6/scripts/ReImagined/mods/INCFCompat/area_INCF.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/aio.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/aio.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_Afterlife.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_Afterlife.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_AllFoods.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_AllFoods.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_Clouds.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_Clouds.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_Cottage.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_Cottage.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_Delamain.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_Delamain.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_ElCoyoteCojo.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_ElCoyoteCojo.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_H10.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_H10.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_JackieMeeting.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_JackieMeeting.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_JigJig.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_JigJig.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_JudysApartment.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_JudysApartment.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_KerryMeeting.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_KerryMeeting.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_LizziesBar.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_LizziesBar.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_Mistys.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_Mistys.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_NUSA.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_NUSA.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_NoTellMotel.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_NoTellMotel.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_Nomad.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_Nomad.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_RidersOnTheStorm.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_RidersOnTheStorm.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_Riot.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_Riot.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_RiversHouse.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_RiversHouse.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_TheRescue.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_TheRescue.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_Viks.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_Viks.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_VoodooBoys.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_VoodooBoys.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/area_WeaponsVendors.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/area_WeaponsVendors.reds"
+     ],
+     [
+      "r6/scripts/ReImagined/mods/ReLUX/session_NomadCamp.reds",
+      "r6/scripts/ReImagined/mods/ReLUX/session_NomadCamp.reds"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 29
+   },
+   "displayName": {
+    "ru": "ReImagined 25845 0.6.1 (11.12)",
+    "en": "ReImagined 25845 0.6.1 (11.12)"
+   }
+  },
+  {
    "id": "CET NPC Body Tweaks with Codeware Extensions 10458 2.2.6 2026",
    "modFolder": "CET NPC Body Tweaks with Codeware Extensions 10458 2.2.6 2026",
-   "order": 183,
+   "order": 614,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 10458,
@@ -2810,53 +3460,6 @@
      }
     }
    ]
-  },
-  {
-   "id": "Immersive Air Traffic",
-   "modFolder": "Immersive Air Traffic",
-   "order": 345,
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 39414,
-    "fileId": 185356,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/39414?tab=files&file_id=185356"
-   },
-   "archive": {
-    "localFileName": "Immersive Air Traffic (2.5) 39414 1.1.1 2026-11-29T03-06Z 4rpqrK8lr.zip",
-    "size": 90292,
-    "sha256": "2499016b9d665a8a26b1e7334c5310e0ef6af8ad0cd18c959868dad151b79a15"
-   },
-   "displayName": {
-    "ru": "Immersive Air Traffic",
-    "en": "Immersive Air Traffic"
-   },
-   "install": {
-    "type": "files",
-    "map": [
-     [
-      "archive/pc/mod/ImmersiveAirTraffic.archive",
-      "archive/pc/mod/ImmersiveAirTraffic.archive"
-     ],
-     [
-      "archive/pc/mod/ImmersiveAirTraffic.archive.xl",
-      "archive/pc/mod/ImmersiveAirTraffic.archive.xl"
-     ],
-     [
-      "r6/scripts/ImmersiveAirTraffic/DensityNodes.reds",
-      "r6/scripts/ImmersiveAirTraffic/DensityNodes.reds"
-     ],
-     [
-      "r6/scripts/ImmersiveAirTraffic/ImmersiveAirTraffic.reds",
-      "r6/scripts/ImmersiveAirTraffic/ImmersiveAirTraffic.reds"
-     ],
-     [
-      "r6/scripts/ImmersiveAirTraffic/Settings.reds",
-      "r6/scripts/ImmersiveAirTraffic/Settings.reds"
-     ]
-    ],
-    "fomod": false,
-    "fileCount": 5
-   }
   }
  ]
 }

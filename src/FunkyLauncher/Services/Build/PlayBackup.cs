@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -51,7 +51,7 @@ public static class PlayBackup
             {
                 BuildTools.Log($"play backup {m.Id}: {Path.GetFileName(b.Dir)}");
                 if (BuildData.Current.PlayBackupNotify)
-                    BuildTools.Notify(Ui.T("Бэкап сохранений сделан", "Saves backed up"), $"{m.Title} · {b.Date:HH:mm}");
+                    BuildTools.Notify(Ui.T("Бэкап сохранений сделан", "Saves backed up"), $"{m.Name} · {b.Date:HH:mm}");
             }
         }
         catch (Exception ex) { BuildTools.Log("play backup: " + ex.Message); } // a save being written right now — next time
@@ -62,18 +62,11 @@ public static class PlayBackup
     {
         root.Children.Clear();
         var d = BuildData.Current;
-        root.Children.Add(Ui.Text(Ui.T("Пока игра, запущенная кнопкой ИГРАТЬ, открыта, лаунчер сам копирует сохранения - только если они изменились. Вылет или битое сохранение - не страшно. Это обычные автобэкапы: лаунчер хранит последние " + BackupService.KeepAuto + ", закреплённые не удаляются никогда.",
-            "While a game started with PLAY runs, the launcher copies your saves - only when they changed. A crash or a broken save is no longer scary. These are normal automatic backups: the launcher keeps the newest " + BackupService.KeepAuto + ", pinned ones are never removed."), bottom: 8));
-        var every = Ui.Row();
-        foreach (var o in new[] { 0, 10, 20, 30 })
-        {
-            var on = d.PlayBackupMinutes == o;
-            every.Children.Add(Ui.Button((on ? "✓ " : "") + (o == 0 ? Ui.T("Выключено", "Off") : Ui.T($"Каждые {o} мин", $"Every {o} min")), () =>
-            {
-                d.PlayBackupMinutes = o; BuildData.Save(); BuildTools.Log("play backup every " + o); Restart(); Fill(root);
-            }, primary: on, height: 34));
-        }
-        root.Children.Add(every);
+        root.Children.Add(Ui.Text(Ui.T("Пока игра, запущенная кнопкой «Играть», открыта, лаунчер сам копирует сохранения, только если они изменились. Вылет или битое сохранение не страшно. Это обычные автобэкапы: лаунчер хранит последние " + BackupService.KeepAuto + ", закреплённые не удаляются никогда.",
+            "While a game started with \"Play\" runs, the launcher copies your saves, only when they changed. A crash or a broken save is no longer scary. These are normal automatic backups: the launcher keeps the newest " + BackupService.KeepAuto + ", pinned ones are never removed."), bottom: 8));
+        // iOS style (Design 11.12): how often, as a segment (the picked one glass, not pink)
+        root.Children.Add(Ui.Segment(new[] { 0, 10, 20, 30 }.Select(o => (o == 0 ? Ui.T("Выключено", "Off") : Ui.T($"Каждые {o} мин", $"Every {o} min"), d.PlayBackupMinutes == o,
+            (Action)(() => { d.PlayBackupMinutes = o; BuildData.Save(); BuildTools.Log("play backup every " + o); Restart(); Fill(root); })))));
         var notify = new CheckBox { Content = Ui.T("Показывать уведомление после бэкапа", "Show a pop-up after a backup"), IsChecked = d.PlayBackupNotify, Margin = new Thickness(0, 12, 0, 0) };
         notify.Click += (_, _) => { d.PlayBackupNotify = notify.IsChecked == true; BuildData.Save(); };
         root.Children.Add(notify);

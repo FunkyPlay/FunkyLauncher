@@ -25,62 +25,89 @@ public partial class SoftView : UserControl
         WeeklyLine.Visibility = Loc.Lang == "en" || AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Russian channel: RU only
         Items.Children.Clear();
         // 01.12 Funky (7): the FunkyDiscount bot moved to Tools
-        foreach (var s in Catalog.Software.Where(x => x.Id != "funkydiscount" && x.Url != Services.Build.Wishlist.Bot).Where(x => (x.Langs.Count == 0 || x.Langs.Contains(Loc.Lang)) && !(AppConfig.NexusEdition && PlayService.IsOwnLink(x.Url)))) Items.Children.Add(Card(s));
+        var list = Catalog.Software.Where(x => x.Id != "funkydiscount" && x.Url != Services.Build.Wishlist.Bot && !(Loc.Lang == "en" && x.Url.StartsWith("https://t.me/"))).Where(x => (x.Langs.Count == 0 || x.Langs.Contains(Loc.Lang)) && !(AppConfig.NexusEdition && PlayService.IsOwnLink(x.Url))).ToList();
+        // Advisor 11.12 (Design mockup 6): the two the modlists can't run without come first, with "Needed for modlists"
+        foreach (var s in list.Where(Needed).Concat(list.Where(x => !Needed(x)))) Items.Children.Add(Card(s));
     }
+
+    private static readonly string[] NeededIds = { "vcredist", "dotnet" };
+    private static bool Needed(SoftwareItem s) => NeededIds.Contains(s.Id);
 
     private Border Card(SoftwareItem s)
     {
-        Brush color;
-        try { color = (Brush)new BrushConverter().ConvertFrom(s.Color)!; } catch { color = (Brush)FindResource("Cyan"); }
+        Color color;
+        try { color = (Color)ColorConverter.ConvertFromString(s.Color); } catch { color = ThemeColors.Cyan; }
 
+        // iOS style (Design 11.12, mockup 6): the program's letter on its colour, a square 40 with radius 11 (a soft 145° shade)
         var tile = new Border
         {
-            Width = 52, Height = 52, CornerRadius = new CornerRadius(15), Background = color, // style v5: the coloured letter stays
+            Width = 40, Height = 40, CornerRadius = new CornerRadius(11), VerticalAlignment = VerticalAlignment.Top,
+            Background = new LinearGradientBrush(ThemeColors.Mix(color, Colors.White, 0.12), ThemeColors.Mix(color, Colors.Black, 0.22), 55),
             Child = new TextBlock
             {
                 Text = s.Name.TrimStart('.').Substring(0, 1).ToUpperInvariant(),
-                FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 22, Foreground = Brushes.White,
+                FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 18.5, Foreground = ThemeColors.Res("SoftTitleText"),
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             },
         };
         var head = new DockPanel();
         DockPanel.SetDock(tile, Dock.Left);
         head.Children.Add(tile);
-        var names = new StackPanel { Margin = new Thickness(14, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-        names.Children.Add(new TextBlock { Text = s.Shown, FontFamily = (FontFamily)FindResource("TitleFont"), FontSize = 19, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis, TextWrapping = TextWrapping.NoWrap });
-        names.Children.Add(new TextBlock { Text = s.Category.ToString(), FontSize = 12.5, Foreground = (Brush)FindResource("Muted") });
+        var names = new StackPanel { Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        // a long name goes to a second line instead of being cut (Advisor 11.12: "Display Driver Uninstaller (D…")
+        names.Children.Add(new TextBlock { Text = s.Shown, FontFamily = (FontFamily)FindResource("TitleFont"), FontSize = 16, FontWeight = FontWeights.SemiBold, LineHeight = 18.5, TextWrapping = TextWrapping.Wrap });
+        names.Children.Add(new TextBlock { Text = s.Category.ToString(), FontSize = 10.7, FontWeight = FontWeights.Light, Foreground = (Brush)FindResource("Secondary") });
         head.Children.Add(names);
 
-        FrameworkElement buttons;
+        var row = new DockPanel { Margin = new Thickness(0, 11, 0, 0), LastChildFill = false };
+        if (Needed(s))
+        {
+            var need = new Border
+            {
+                CornerRadius = new CornerRadius(7), Padding = new Thickness(8, 3, 8, 4), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0),
+                Background = ThemeColors.Res("NeededBadgeBg"), BorderBrush = ThemeColors.Res("NeededBadgeEdge"), BorderThickness = new Thickness(1),
+                Child = new TextBlock { Text = Loc.T("soft.needed"), FontSize = 9.5, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("PcCheckText"), TextWrapping = TextWrapping.NoWrap },
+            };
+            DockPanel.SetDock(need, Dock.Right);
+            row.Children.Add(need);
+        }
+        // "Install" a second button (30 high, radius 9), "Site ›" a link; installed: green text with a tick, no button
+        Button Second(string text)
+        {
+            var b = new Button
+            {
+                Content = text, Style = (Style)FindResource("SecondaryButton"), Height = 30, FontSize = 11.5, Padding = new Thickness(13, 0, 13, 0),
+                Background = ThemeColors.Res("SoftButtonBg"), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center,
+            };
+            Glass.SetRadius(b, 9);
+            return b;
+        }
         if (s.Winget.Length > 0)
         {
             // One-click install via winget + a small Website button; falls back to the website if winget is missing.
-            // style v5 (Design 01.12): "Install" a grey second button, "Site ›" a cyan link; installed — green text with a check, no button
-            var install = new Button { Content = Loc.T("soft.install"), Style = (Style)FindResource("SecondaryButton"), Height = 40, Background = new SolidColorBrush(Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF)), HorizontalAlignment = HorizontalAlignment.Left };
-            var site = new Button { Content = Loc.T("soft.site").TrimEnd('…', '.', ' ') + " ›", Style = (Style)FindResource("LinkButton"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 0, 0, 0) };
+            var install = Second(Loc.T("soft.install"));
+            var site = new Button { Content = Loc.T("soft.site").TrimEnd('…', '.', ' ') + " ›", Style = (Style)FindResource("LinkButton"), FontSize = 11.5, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
             site.Click += (_, _) => PlayService.OpenUrl(s.Url);
             install.Click += async (_, _) => await InstallAsync(s, install);
-            var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 12, 0, 0) };
             row.Children.Add(install);
             row.Children.Add(site);
-            buttons = row;
             _ = CheckInstalledAsync(s, install);
         }
         else
         {
-            var button = new Button { Content = Loc.T(s.Url.StartsWith("https://t.me/") ? "soft.open.tg" : "soft.open"), Style = (Style)FindResource("SecondaryButton"), Height = 40, Margin = new Thickness(0, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, Background = new SolidColorBrush(Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF)) };
+            var button = Second(Loc.T(s.Url.StartsWith("https://t.me/") ? "soft.open.tg" : "soft.open"));
             button.Click += (_, _) => PlayService.OpenUrl(s.Url);
-            buttons = button;
+            row.Children.Add(button);
         }
 
         var body = new DockPanel();
         DockPanel.SetDock(head, Dock.Top);
-        DockPanel.SetDock(buttons, Dock.Bottom);
+        DockPanel.SetDock(row, Dock.Bottom);
         body.Children.Add(head);
-        body.Children.Add(buttons);
-        body.Children.Add(new TextBlock { Text = s.Description.ToString(), FontSize = 13.5, LineHeight = 20, Foreground = (Brush)FindResource("Text2"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 14, 0, 0) });
+        body.Children.Add(row);
+        body.Children.Add(new TextBlock { Text = s.Description.ToString(), FontSize = 12, FontWeight = FontWeights.Light, LineHeight = 18, Foreground = (Brush)FindResource("Text2"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 11, 0, 0) });
 
-        return new Border { Style = (Style)FindResource("CardBorder"), Padding = new Thickness(22, 20, 22, 20), Margin = new Thickness(0, 0, 16, 16), Height = 230, Child = body };
+        return new Border { Style = (Style)FindResource("GlassCard"), CornerRadius = new CornerRadius(17), Padding = new Thickness(19, 15, 19, 15), Margin = new Thickness(0, 0, 13, 13), MinHeight = 160, Child = body };
     }
 
     private static readonly SemaphoreSlim WingetLock = new(1, 1); // one winget at a time

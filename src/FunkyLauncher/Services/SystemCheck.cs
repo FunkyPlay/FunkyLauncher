@@ -10,7 +10,7 @@ public enum CheckState { Ok, Warning, Error }
 /// PickGame: the game was not found and the player can show its folder — red row with "Show the game folder" (0.1.19).
 /// Copies: several copies of the game were found — "Pick a copy" (0.1.19).
 public sealed record CheckItem(CheckState State, string Title, string? Hint = null, RequiredTool? Tool = null, AdminFlag.Found? Admin = null, bool PickGame = false,
-    List<FoundGame>? Copies = null);
+    List<FoundGame>? Copies = null, string? Short = null);
 
 public sealed class GameInfo
 {
@@ -22,8 +22,28 @@ public sealed class GameInfo
 public static class SystemCheck
 {
     /// <summary>Support 08.12: a game newer than the modlist gets its own hint ("update the game" was wrong for 2.51).</summary>
-    private static string VersionHint(string have, string need) =>
-        LaunchWatcher.NewerGameVersion(have, need) ? Loc.F("check.version.newer.hint", need) : Loc.T("check.version.hint");
+    private static string VersionHint(Modlist ml, string have) =>
+        OtherForVersion(ml, have) is { } other ? OtherHint(ml, have, other)
+        : LaunchWatcher.NewerGameVersion(have, ml.GameVersion) ? Loc.F("check.version.newer.hint", ml.GameVersion) : Loc.T("check.version.hint");
+
+    /// <summary>Funky 12.12 (Neon in two tiles, 2.5 and the 2.51 beta): another released modlist of the same game made for
+    /// the installed game version, so the hint can point to it instead of "update the game" / "wait".</summary>
+    public static Modlist? OtherForVersion(Modlist ml, string have) =>
+        string.IsNullOrWhiteSpace(have) ? null
+        : Catalog.Items.FirstOrDefault(x => x.Id != ml.Id && x.IsReleased && x.Game == ml.Game && x.GameVersion.Length > 0
+            && LaunchWatcher.SameGameVersion(have, x.GameVersion));
+
+    /// <summary>The name of a modlist as the player sees it: "Neon Nights 2.51 бета" for a beta.</summary>
+    public static string ShownTitle(Modlist m)
+    {
+        var t = m.Title == m.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(m.Title.ToLowerInvariant()) : m.Title; // as on the tiles
+        return m.Beta ? t + " " + Loc.T("lib.beta").ToLower() : t;
+    }
+
+    /// <summary>"Your game is 2.51, but this modlist is for 2.5. There is "…" for your version: pick it in the Library."</summary>
+    public static string OtherHint(Modlist ml, string have, Modlist other) =>
+        other.TileId == ml.TileId ? Variants.Say("check.version.variant", other, have, Variants.Label(other)) // Neon in one tile: the switch is on the page
+        : Loc.F(ml.Beta ? "check.version.other.beta" : "check.version.other", have, ShownTitle(other), ml.GameVersion);
 
     /// <summary>Asks wabbajack-cli which games are installed (Steam, GOG, Epic).</summary>
     public static async Task<GameInfo?> FindGameAsync(string game, CancellationToken token)
@@ -60,6 +80,8 @@ public static class SystemCheck
 
     public static async Task<GameInfo?> FindGameAsync(Modlist ml, CancellationToken token)
     {
+        // shots only (13.12): draw the screens as on a PC without the game
+        if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_NOGAME") == "1") return null;
         // the folder the player picked comes first (a second copy elsewhere must not win over the player's choice)
         if (!string.IsNullOrEmpty(ml.GameExe) && GameFolders.Picked(ml) is { } picked && File.Exists(System.IO.Path.Combine(picked, ml.GameExePath)))
             return new GameInfo { Version = GameSearch.VersionOf(ml, System.IO.Path.Combine(picked, ml.GameExePath)), Path = System.IO.Path.GetFullPath(picked).TrimEnd('\\') };
@@ -161,14 +183,14 @@ public static class SystemCheck
             var main = Addons.Base(ml.Id);
             items.Add(main != null
                 ? new CheckItem(CheckState.Ok, Loc.F("check.list.ok", main.Mods.Count))
-                : new CheckItem(CheckState.Error, Loc.T("check.list.net"), Loc.T("check.list.net.hint")));
+                : new CheckItem(CheckState.Error, Loc.T("check.list.net"), Loc.T("check.list.net.hint"), Short: Loc.T("check.short.list")));
         }
         else
         {
             var file = settings.ResolveWabbajack(ml);
             if (file != null) items.Add(new CheckItem(CheckState.Ok, Loc.T("check.modlist.ok"), file));
             else if (!string.IsNullOrEmpty(ml.WabbajackUrl)) items.Add(new CheckItem(CheckState.Warning, Loc.T("check.modlist.download")));
-            else items.Add(new CheckItem(CheckState.Error, Loc.T("check.modlist.no"), Loc.T("check.modlist.hint")));
+            else items.Add(new CheckItem(CheckState.Error, Loc.T("check.modlist.no"), Loc.T("check.modlist.hint"), Short: Loc.T("check.short.modlist")));
         }
 
         var wjVer = WabbajackService.CliVersion();
@@ -186,13 +208,14 @@ public static class SystemCheck
         if (wjVer != null || nexusList)
         {
             try { game = await FindGameAsync(ml, token); } catch (OperationCanceledException) { throw; } catch { }
+            Variants.Seen(ml, game?.Version); // Neon in one tile: the variant follows the game found
         }
 
         if (game == null && nexusList)
         {
             // the launcher looks for the game itself; if it can't, the player shows the folder. 0.1.19: a red row with its own
             // button, first in the list (players didn't see the small "Game folder…" button, 21.11)
-            items.Insert(0, new CheckItem(CheckState.Error, Loc.F("check.game.no", ml.Game), Loc.F("check.game.pick", ml.GameExe), PickGame: true));
+            items.Insert(0, new CheckItem(CheckState.Error, Loc.F("check.game.no", ml.Game), Loc.F("check.game.pick", ml.GameExe), PickGame: true, Short: ml.Game));
         }
         else if (game == null && wjVer == null)
         {
@@ -201,7 +224,7 @@ public static class SystemCheck
         }
         else if (game == null)
         {
-            items.Add(new CheckItem(CheckState.Error, Loc.F("check.game.no", ml.Game), Loc.T("check.game.hint.wj")));
+            items.Add(new CheckItem(CheckState.Error, Loc.F("check.game.no", ml.Game), Loc.T("check.game.hint.wj"), Short: ml.Game));
         }
         else
         {
@@ -213,13 +236,13 @@ public static class SystemCheck
             if (!string.IsNullOrEmpty(ml.GameVersion))
                 items.Add(LaunchWatcher.SameGameVersion(game.Version, ml.GameVersion)
                     ? new CheckItem(CheckState.Ok, Loc.F("check.version.ok", game.Version))
-                    : new CheckItem(CheckState.Error, Loc.F("check.version.no", game.Version, ml.GameVersion), VersionHint(game.Version, ml.GameVersion)));
+                    : new CheckItem(CheckState.Error, Loc.F("check.version.no", game.Version, ml.GameVersion), VersionHint(ml, game.Version), Short: Loc.T("check.short.version")));
             if (!string.IsNullOrEmpty(ml.DlcCheckPath))
             {
                 var dlc = ml.DlcName?.ToString() ?? "DLC";
                 items.Add(DlcPresent(game.Path, ml.DlcCheckPath)
                     ? new CheckItem(CheckState.Ok, Loc.F("check.dlc.ok", dlc))
-                    : new CheckItem(CheckState.Error, Loc.F("check.dlc.no", dlc), Loc.T("check.dlc.hint")));
+                    : new CheckItem(CheckState.Error, Loc.F("check.dlc.no", dlc), Loc.T("check.dlc.hint"), Short: dlc));
             }
             // 0.1.19: key game files (only on this PC). Missing — a row; all matched — a green row; a differing build — only the log
             if (GameFiles.Has(ml))
@@ -233,7 +256,7 @@ public static class SystemCheck
             var missing = MissingTools(ml, game.Path);
             foreach (var t in ml.RequiredTools ?? new())
                 items.Add(missing.Contains(t)
-                    ? new CheckItem(CheckState.Error, Loc.F("check.tool.no", t.Name), ToolHint(t), t)
+                    ? new CheckItem(CheckState.Error, Loc.F("check.tool.no", t.Name), ToolHint(t), t, Short: t.Name.ToString())
                     : new CheckItem(CheckState.Ok, Loc.F("check.tool.ok", t.Name)));
             // 0.1.18: "Run as administrator" on the game exe → MO2 can't start it (error 740). A warning, not an error:
             // installing works, only PLAY doesn't — and PLAY asks again
@@ -243,9 +266,9 @@ public static class SystemCheck
         }
 
         items.Add(IsGameFolder(installDir, ml, game?.Path)
-            ? new CheckItem(CheckState.Error, Loc.T("check.folder.game"), Loc.F("check.folder.game.hint", ml.Game, ml.DefaultInstallDir))
+            ? new CheckItem(CheckState.Error, Loc.T("check.folder.game"), Loc.F("check.folder.game.hint", ml.Game, ml.DefaultInstallDir), Short: Loc.T("check.short.folder"))
             : IsBadFolder(installDir, game?.Path)
-            ? new CheckItem(CheckState.Error, Loc.T("check.folder.bad"), Loc.T("check.folder.hint"))
+            ? new CheckItem(CheckState.Error, Loc.T("check.folder.bad"), Loc.T("check.folder.hint"), Short: Loc.T("check.short.folder"))
             : new CheckItem(CheckState.Ok, Loc.T("check.folder.ok"), installDir));
         // 0.1.23 (support #249, chat Cyberpunk, Funky yes): MO2 and some mod tools trip over non-Latin letters and spaces
         // in the modlist path — a warning with a plain path to use instead (install is not blocked)
@@ -258,11 +281,11 @@ public static class SystemCheck
         var level = settings.VersionLevel(ml); // 02.12: the size of the chosen version
         items.Add(free >= ml.RequiredFreeBytesAt(level) || installed
             ? new CheckItem(CheckState.Ok, Loc.F("check.disk.ok", gb, drive))
-            : new CheckItem(CheckState.Error, Loc.F("check.disk.no", gb, drive, ml.SizeGbAt(level) + 5), Loc.T("check.disk.hint")));
+            : new CheckItem(CheckState.Error, Loc.F("check.disk.no", gb, drive, ml.SizeGbAt(level) + 5), Loc.T("check.disk.hint"), Short: Loc.T("check.short.disk")));
 
         items.Add(WabbajackService.IsNexusLoggedIn
             ? new CheckItem(CheckState.Ok, Loc.T("check.nexus.ok"))
-            : new CheckItem(CheckState.Error, Loc.T("check.nexus.no"), Loc.T("check.nexus.hint")));
+            : new CheckItem(CheckState.Error, Loc.T("check.nexus.no"), Loc.T("check.nexus.hint"), Short: Loc.T("check.short.nexus")));
 
         // honest note on how downloading works (wording checked by the legal chat): both ways, same weight, no sales pitch
         // 01.12 Funky (4): the Nexus Premium / Slow download note only for the modlists whose mods come from Nexus;
@@ -298,7 +321,7 @@ public static class SystemCheck
         if (game == null)
             throw new GameCheckException(Loc.F("check.game.no", ml.Game) + ". " + Loc.T("check.game.hint"));
         if (!string.IsNullOrEmpty(ml.GameVersion) && !LaunchWatcher.SameGameVersion(game.Version, ml.GameVersion))
-            throw new GameCheckException(Loc.F("check.version.no", game.Version, ml.GameVersion) + ". " + VersionHint(game.Version, ml.GameVersion));
+            throw new GameCheckException(Loc.F("check.version.no", game.Version, ml.GameVersion) + ". " + VersionHint(ml, game.Version));
         if (!string.IsNullOrEmpty(ml.DlcCheckPath) && !DlcPresent(game.Path, ml.DlcCheckPath))
         {
             var dlc = ml.DlcName?.ToString() ?? "DLC";

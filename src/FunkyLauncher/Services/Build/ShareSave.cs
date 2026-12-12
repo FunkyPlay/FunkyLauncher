@@ -23,7 +23,7 @@ public static partial class ShareSave
     {
         if (AppConfig.NexusEdition) return;
         BuildTools.Add("share", "⇪", () => Ui.T("Сохранение другу", "A save for a friend"),
-            () => Ui.T("Одно сохранение - одним файлом: отправь другу, он откроет его в своём лаунчере.", "One save in one file: send it to a friend, they open it in their launcher."),
+            () => Ui.T("Одно сохранение одним файлом: отправь другу, он откроет его в своём лаунчере.", "One save in one file: send it to a friend, they open it in their launcher."),
             () => { var r = new StackPanel(); Fill(r); return r; }, "saves");
     }
 
@@ -117,7 +117,7 @@ public static partial class ShareSave
     private static void Fill(StackPanel root)
     {
         root.Children.Clear();
-        root.Children.Add(Ui.Text(Ui.T("Поделиться прохождением: выбери сохранение - получишь один файл .funkysave. Друг открывает его здесь же, кнопкой «Открыть файл от друга». Сохранение со сборкой модов работает у друга только с той же сборкой.",
+        root.Children.Add(Ui.Text(Ui.T("Поделиться прохождением: выбери сохранение, получишь один файл .funkysave. Друг открывает его здесь же, кнопкой «Открыть файл от друга». Сохранение со сборкой модов работает у друга только с той же сборкой.",
             "Share a playthrough: pick a save and get one .funkysave file. Your friend opens it right here with \"Open a file from a friend\". A save from a modlist only works with the same modlist."), bottom: 8));
         var status = Ui.Text("", 12.5, Ui.Cyan, top: 6);
         root.Children.Add(Ui.Row(Ui.Button(Ui.T("Открыть файл от друга…", "Open a file from a friend…"), async () =>
@@ -129,15 +129,15 @@ public static partial class ShareSave
                 var info = Read(dlg.FileName);
                 var list = BuildTools.Modlists();
                 var m = list.FirstOrDefault(x => x.Id == info.Modlist) ?? list.FirstOrDefault(x => x.Game == info.Game);
-                if (m == null) { status.Text = Ui.T($"Нужна сборка «{info.Title}»: её нет на этом ПК.", $"You need the \"{info.Title}\" modlist - it isn't on this PC."); return; }
-                var warn = m.Id != info.Modlist ? Ui.T($"\n\n⚠ Сохранение из сборки «{info.Title}», а у тебя «{m.Title}» - может не загрузиться.", $"\n\n⚠ The save is from \"{info.Title}\", you have \"{m.Title}\" - it may not load.")
+                if (m == null) { status.Text = Ui.T($"Нужна сборка «{info.Title}»: её нет на этом ПК.", $"You need the \"{info.Title}\" modlist: it isn't on this PC."); return; }
+                var warn = m.Id != info.Modlist ? Ui.T($"\n\n⚠ Сохранение из сборки «{info.Title}», а у тебя «{m.Name}»: может не загрузиться.", $"\n\n⚠ The save is from \"{info.Title}\", you have \"{m.Title}\": it may not load.")
                     : (info.Version.Length > 0 && m.Version != null && info.Version != m.Version) ? Ui.T($"\n\n⚠ У друга версия сборки {info.Version}, у тебя {m.Version}.", $"\n\n⚠ Your friend's modlist version is {info.Version}, yours is {m.Version}.") : "";
                 var who = info.Hero.Length > 0 ? $"{info.Hero}" + (info.Level > 0 ? Ui.T($", ур. {info.Level}", $", lvl {info.Level}") : "") + " · " : "";
-                if (!Ui.Ask(Ui.T($"Добавить сохранение в «{m.Title}»?\n{who}{info.Date:dd.MM.yyyy HH:mm}\n\nТвои сохранения сначала скопируются в бэкап, свои не заменятся.{warn}",
-                                 $"Add the save to \"{m.Title}\"?\n{who}{info.Date:dd.MM.yyyy HH:mm}\n\nYour saves are backed up first; none of yours are replaced.{warn}"))) return;
+                if (!Ui.Ask(Ui.T($"Добавить сохранение в «{m.Name}»?\n{who}{info.Date:dd.MM.yyyy HH:mm}\n\nТвои сохранения сначала скопируются в бэкап, свои не заменятся.{warn}",
+                                 $"Add the save to \"{m.Name}\"?\n{who}{info.Date:dd.MM.yyyy HH:mm}\n\nYour saves are backed up first; none of yours are replaced.{warn}"))) return;
                 status.Text = Ui.T("Добавляю…", "Adding…");
                 var name = await ImportAsync(m, dlg.FileName);
-                status.Text = Ui.T($"Готово: «{name}» - загрузи его в игре.", $"Done: \"{name}\" - load it in the game.");
+                status.Text = Ui.T($"Готово: «{name}», загрузи его в игре.", $"Done: \"{name}\", load it in the game.");
             }
             catch (Exception ex) { status.Text = ex.Message; }
         }, primary: true, height: 30)));

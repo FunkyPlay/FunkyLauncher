@@ -72,8 +72,8 @@ public static class OwnMods
         if (File.Exists(Path.Combine(root, "fomod", "ModuleConfig.xml")))
         {
             Directory.Delete(tmp, true);
-            throw new InvalidOperationException(Ui.T("В этом моде есть установщик с выбором вариантов (FOMOD) - его ставь через Mod Organizer, лаунчер такие не разбирает.",
-                                                     "This mod has an installer with options (FOMOD) - install it with Mod Organizer, the launcher doesn't handle those."));
+            throw new InvalidOperationException(Ui.T("В этом моде есть установщик с выбором вариантов (FOMOD): его ставь через Mod Organizer, лаунчер такие не разбирает.",
+                                                     "This mod has an installer with options (FOMOD): install it with Mod Organizer, the launcher doesn't handle those."));
         }
         if (Directory.Exists(dst)) Directory.Delete(dst, true);
         if (root == tmp) Directory.Move(tmp, dst);
@@ -85,6 +85,34 @@ public static class OwnMods
         Apply(m);
         BuildTools.Log($"own mod {m.Id}: {name}");
         return e;
+    }
+
+    /// <summary>Funky 12.12 (voice-over by button): a mod folder already made by the launcher (the checked voice-over file in its
+    /// place) is moved into the store as the player's own mod; it comes back after a modlist update like any own mod.</summary>
+    public static Entry AddPrepared(ModlistInfo m, string name, string preparedDir)
+    {
+        var dst = Path.Combine(Store(m.Id), name);
+        if (Directory.Exists(dst)) Directory.Delete(dst, true);
+        Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
+        Directory.Move(preparedDir, dst);
+        var old = List(m.Id).FirstOrDefault(e => e.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+        if (old != null) List(m.Id).Remove(old);
+        var e = new Entry { Name = name, Added = DateTime.Now, From = "voice" };
+        List(m.Id).Add(e);
+        BuildData.Save();
+        var inMods = Path.Combine(m.InstallDir, "mods", Prefix + name);
+        if (Directory.Exists(inMods)) Directory.Delete(inMods, true); // an older copy: Apply lays the new one
+        Apply(m);
+        BuildTools.Log($"own mod {m.Id}: {name} (voice-over)");
+        return e;
+    }
+
+    /// <summary>Switches an own mod on or off in every profile (the files stay).</summary>
+    public static void SetOn(ModlistInfo m, Entry e, bool on)
+    {
+        e.On = on;
+        BuildData.Save();
+        Apply(m);
     }
 
     /// <summary>Folder names a mod keeps inside it (then it is not a wrapper).</summary>
@@ -110,7 +138,7 @@ public static class OwnMods
     {
         var profiles = Path.Combine(m.InstallDir, "profiles");
         yield return Path.Combine(profiles, m.Mo2Profile);
-        foreach (var p in Profiles.Own(m.Id)) yield return Path.Combine(profiles, Profiles.Prefix + p.Name);
+        foreach (var p in Profiles.Own(m.Id)) yield return Path.Combine(profiles, Profiles.Folder(p.Name));
     }
 
     private static bool IsPlugin(string f) => Path.GetExtension(f).ToLowerInvariant() is ".esp" or ".esm" or ".esl";
@@ -194,12 +222,12 @@ public static class OwnMods
         var m = BuildTools.Selected;
         if (m == null) { root.Children.Add(Ui.Text(Ui.T("Выбери установленную сборку в Библиотеке.", "Pick an installed modlist in Library."))); return; }
         var status = Ui.Text("", 12.5, Ui.Cyan, top: 6);
-        root.Children.Add(Ui.Title(Ui.T("Мои моды: ", "My mods: ") + m.Title));
-        root.Children.Add(Ui.Text(Ui.T("Свои файлы модов (архив или папка, которые уже есть у тебя) ставятся поверх сборки - выше всех модов, и возвращаются сами после её обновления. Лаунчер ничего не скачивает. Мод может конфликтовать со сборкой - если игра ведёт себя странно, выключи его здесь.",
-            "Your own mod files (an archive or a folder you already have) go on top of the modlist - above all mods, and come back by themselves after an update. The launcher downloads nothing. A mod may conflict with the modlist - if the game acts up, switch it off here."), bottom: 2));
+        root.Children.Add(Ui.Title(Ui.T("Мои моды: ", "My mods: ") + m.Name));
+        root.Children.Add(Ui.Text(Ui.T("Свои файлы модов (архив или папка, которые уже есть у тебя) ставятся поверх сборки, выше всех модов, и возвращаются сами после её обновления. Лаунчер ничего не скачивает. Мод может конфликтовать со сборкой: если игра ведёт себя странно, выключи его здесь.",
+            "Your own mod files (an archive or a folder you already have) go on top of the modlist, above all mods, and come back by themselves after an update. The launcher downloads nothing. A mod may conflict with the modlist: if the game acts up, switch it off here."), bottom: 2));
         // Legal 19.11
-        root.Children.Add(Ui.Text(Ui.T("Ты ставишь свои файлы на свою ответственность. Сборка с твоими модами не поддерживается - при проблемах сначала убери их. Соблюдай условия авторов модов. Не используй свои моды в сетевых режимах игры.",
-            "You install your own files at your own risk. A modlist with your mods is not supported - if something breaks, remove them first. Follow the mod authors' terms. Don't use your own mods in online game modes."), 12, Ui.Pink, bottom: 8));
+        root.Children.Add(Ui.Text(Ui.T("Ты ставишь свои файлы на свою ответственность. Сборка с твоими модами не поддерживается: при проблемах сначала убери их. Соблюдай условия авторов модов. Не используй свои моды в сетевых режимах игры.",
+            "You install your own files at your own risk. A modlist with your mods is not supported: if something breaks, remove them first. Follow the mod authors' terms. Don't use your own mods in online game modes."), 12, Ui.Warn, bottom: 8));
         root.Children.Add(Ui.Row(
             Ui.Button(Ui.T("Добавить архив…", "Add an archive…"), async () =>
             {

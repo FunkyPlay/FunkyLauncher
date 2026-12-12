@@ -87,16 +87,8 @@ Outside code contributions (pull requests) are not accepted for now. Found a bug
 Правки кода со стороны (pull requests) пока не принимаются. Нашли ошибку или есть идея? Откройте
 [issue](https://github.com/FunkyPlay/FunkyLauncher/issues) или напишите в [@FunkyLauncherBot](https://t.me/FunkyLauncherBot).
 
-## Disclaimer / Отказ от связи
-
-Funky Launcher is an independent, unofficial app. It is not affiliated with or endorsed by any game publisher or
-developer, Nexus Mods or Wabbajack. All game names and trademarks belong to their respective owners. Mods belong to
-their authors and are downloaded from their own pages.
-
-Funky Launcher это независимая неофициальная программа. Она не связана с издателями и разработчиками игр, с Nexus Mods
-и Wabbajack и не одобрена ими. Названия игр и товарные знаки принадлежат их владельцам. Моды принадлежат их авторам
-и скачиваются с их страниц.
-
 ## License
 
 GPL-3.0-or-later, see [LICENSE](LICENSE). Third-party components: [licenses/THIRD-PARTY-NOTICES.txt](licenses/THIRD-PARTY-NOTICES.txt). FunkyPatcher (src/FunkyPatcher, uses Mutagen) is a separate GPL-3.0 program run as its own process. The names “Funky Launcher”, “FunkyPlay”, “Neon Nights”, “Nova Nights” and “Atomic Nights” are not covered by the license.
+
+An independent, unofficial project. Независимый неофициальный проект.

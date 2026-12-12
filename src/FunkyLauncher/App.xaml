@@ -4,17 +4,18 @@
              xmlns:v="clr-namespace:FunkyLauncher.Views"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <!-- Palette — style v5 "like Apple" (Design 01.12, Funky 28.11): darker, fewer lines, colour only on the main action -->
-        <Color x:Key="BgColor">#060609</Color>
-        <Color x:Key="PanelColor">#111116</Color>
-        <Color x:Key="CardColor">#16161B</Color>
-        <Color x:Key="CardActiveColor">#22222A</Color>
-        <Color x:Key="TextColor">#F5F5F7</Color>
-        <Color x:Key="Text2Color">#D4D4DC</Color>
-        <Color x:Key="MutedColor">#A1A1AA</Color>
+        <!-- Palette — iOS glass style (Design 11.12, Funky: "да, стиль подходит"); values for the 1x window 1280×760.
+             Bg is the plain fill of the other windows; the main window draws WindowBackdrop + three soft spots under everything. -->
+        <Color x:Key="BgColor">#121220</Color>
+        <Color x:Key="PanelColor">#1A1A29</Color>
+        <Color x:Key="CardColor">#1D1D2C</Color>
+        <Color x:Key="CardActiveColor">#2A2A3A</Color>
+        <Color x:Key="TextColor">#F5F5FA</Color>
+        <Color x:Key="Text2Color">#D2D2DC</Color>
+        <Color x:Key="MutedColor">#9999A6</Color>
         <Color x:Key="PinkColor">#FF3FD2</Color>
         <Color x:Key="CyanColor">#7AE8FF</Color>
-        <Color x:Key="OkColor">#34D399</Color>
+        <Color x:Key="OkColor">#7DF0B4</Color>
         <SolidColorBrush x:Key="Bg" Color="{StaticResource BgColor}"/>
         <SolidColorBrush x:Key="Panel" Color="{StaticResource PanelColor}"/>
         <SolidColorBrush x:Key="Card" Color="{StaticResource CardColor}"/>
@@ -26,7 +27,65 @@
         <SolidColorBrush x:Key="Cyan" Color="{StaticResource CyanColor}"/>
         <SolidColorBrush x:Key="Ok" Color="{StaticResource OkColor}"/>
         <SolidColorBrush x:Key="PinkSoft" Color="#2A1426"/>
-        <SolidColorBrush x:Key="Line" Color="#232329"/>
+        <!-- lines and separators: white 12 % (rows inside a group use LineSoft, white 9 %) -->
+        <SolidColorBrush x:Key="Line" Color="#1FFFFFFF"/>
+        <SolidColorBrush x:Key="LineSoft" Color="#17FFFFFF"/>
+        <!-- links (Looks: the theme's second colour for the other themes) -->
+        <SolidColorBrush x:Key="Link" Color="#9FE9FF"/>
+        <!-- the main window background: 160° #1B1A2B → #121220 → #0E1220 (Looks: a plain colour for OLED and Violet) -->
+        <LinearGradientBrush x:Key="WindowBackdrop" StartPoint="0.33,0" EndPoint="0.67,1">
+            <GradientStop Color="#1B1A2B" Offset="0"/>
+            <GradientStop Color="#121220" Offset="0.55"/>
+            <GradientStop Color="#0E1220" Offset="1"/>
+        </LinearGradientBrush>
+        <!-- glass: fill 160° white 10 % → 4 %, a 1 px white 12 % edge with the 14 % highlight on top (the inset line) -->
+        <LinearGradientBrush x:Key="GlassFill" StartPoint="0.33,0" EndPoint="0.67,1">
+            <GradientStop Color="#1AFFFFFF" Offset="0"/>
+            <GradientStop Color="#0AFFFFFF" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="GlassBorder" StartPoint="0,0" EndPoint="0,1" MappingMode="RelativeToBoundingBox">
+            <GradientStop Color="#3DFFFFFF" Offset="0"/>
+            <GradientStop Color="#1FFFFFFF" Offset="0.06"/>
+            <GradientStop Color="#1FFFFFFF" Offset="1"/>
+        </LinearGradientBrush>
+        <!-- the main button: 100° #FF3FD2 → #C77DFF (Looks: the theme's accent → a mix towards its second colour) -->
+        <LinearGradientBrush x:Key="PrimaryFill" StartPoint="0,0.41" EndPoint="1,0.59">
+            <GradientStop Color="#FF3FD2" Offset="0"/>
+            <GradientStop Color="#C77DFF" Offset="1"/>
+        </LinearGradientBrush>
+        <!-- buttons: secondary white 16 % + edge 18 %, quiet white 8 % + edge 12 %, the PC check soft green -->
+        <SolidColorBrush x:Key="SecondaryBg" Color="#29FFFFFF"/>
+        <SolidColorBrush x:Key="SecondaryBgHover" Color="#38FFFFFF"/>
+        <SolidColorBrush x:Key="SecondaryEdge" Color="#2EFFFFFF"/>
+        <SolidColorBrush x:Key="QuietBg" Color="#14FFFFFF"/>
+        <SolidColorBrush x:Key="QuietBgHover" Color="#24FFFFFF"/>
+        <SolidColorBrush x:Key="QuietEdge" Color="#1FFFFFFF"/>
+        <SolidColorBrush x:Key="QuietText" Color="#E6F5F5FA"/>
+        <SolidColorBrush x:Key="QuietIcon" Color="#A6EBEBF5"/>
+        <SolidColorBrush x:Key="PcCheckBg" Color="#247DF0B4"/>
+        <SolidColorBrush x:Key="PcCheckBgHover" Color="#387DF0B4"/>
+        <SolidColorBrush x:Key="PcCheckEdge" Color="#597DF0B4"/>
+        <SolidColorBrush x:Key="PcCheckText" Color="#BFF7DA"/>
+        <!-- side menu: text white 82 %, icons white 60 %, the picked row white 14 %, its icon in the accent (#FF6FE0 for Neon) -->
+        <SolidColorBrush x:Key="NavText" Color="#D1F5F5FA"/>
+        <SolidColorBrush x:Key="NavIcon" Color="#99EBEBF5"/>
+        <SolidColorBrush x:Key="NavSubText" Color="#80EBEBF5"/>
+        <SolidColorBrush x:Key="NavActiveBg" Color="#24FFFFFF"/>
+        <SolidColorBrush x:Key="NavHoverBg" Color="#12FFFFFF"/>
+        <SolidColorBrush x:Key="NavActiveIcon" Color="#FF6FE0"/>
+        <SolidColorBrush x:Key="LogoLight" Color="#99EBEBF5"/>
+        <!-- picture badges: "Installed" green, "Not installed" white 85 %, "Beta" pink; plate dark 45 % with a white 18 % edge -->
+        <SolidColorBrush x:Key="BadgeBg" Color="#7314141E"/>
+        <SolidColorBrush x:Key="BadgeEdge" Color="#2EFFFFFF"/>
+        <SolidColorBrush x:Key="BadgeInstalled" Color="#7DF0B4"/>
+        <SolidColorBrush x:Key="BadgeNotInstalled" Color="#D9EBEBF5"/>
+        <SolidColorBrush x:Key="BadgeBeta" Color="#FF8FE8"/>
+        <!-- secondary text white 55–65 %, group headers white 55 % -->
+        <SolidColorBrush x:Key="Secondary" Color="#A6EBEBF5"/>
+        <SolidColorBrush x:Key="GroupHeadText" Color="#8CEBEBF5"/>
+        <!-- fields: black 25 %, edge white 10 % -->
+        <SolidColorBrush x:Key="FieldBg" Color="#40000000"/>
+        <SolidColorBrush x:Key="FieldEdge" Color="#1AFFFFFF"/>
         <SolidColorBrush x:Key="OnPink" Color="#12020E"/>
         <!-- v5: white veils instead of outlines -->
         <SolidColorBrush x:Key="Veil" Color="#1FFFFFFF"/>
@@ -45,18 +104,241 @@
         </LinearGradientBrush>
 
         <v:PillConverter x:Key="Pill"/>
-        <!-- the window's soft spots (Looks sets them to the theme's accents; OLED — none) -->
+        <v:RadiusConverter x:Key="Radius"/>
+        <!-- the window's soft spots (iOS style 11.12): pink-violet top right 30 %, blue-violet bottom left 22 %, faint violet
+             in the middle 16 %. Looks sets them to the theme's accents for the other themes; OLED — none -->
         <GradientStopCollection x:Key="SpotA">
-            <GradientStop Color="#33FF3FD2" Offset="0"/>
-            <GradientStop Color="#00FF3FD2" Offset="1"/>
+            <GradientStop Color="#4DC85ADC" Offset="0"/>
+            <GradientStop Color="#00C85ADC" Offset="1"/>
         </GradientStopCollection>
         <GradientStopCollection x:Key="SpotB">
-            <GradientStop Color="#217AE8FF" Offset="0"/>
-            <GradientStop Color="#007AE8FF" Offset="1"/>
+            <GradientStop Color="#385A6EE6" Offset="0"/>
+            <GradientStop Color="#005A6EE6" Offset="1"/>
         </GradientStopCollection>
-        <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI</FontFamily>
-        <!-- v5: Segoe UI Variable Display (Windows 11) with SemiBold set where it is used; Windows 10 falls back to Segoe UI -->
+        <GradientStopCollection x:Key="SpotC">
+            <GradientStop Color="#29785AC8" Offset="0"/>
+            <GradientStop Color="#00785AC8" Offset="1"/>
+        </GradientStopCollection>
+        <!-- 11.12: colours moved out of the screens (values unchanged); the iOS-style restyle edits them here -->
+        <!-- the logo plate's "LAUNCHER" text (window title, home header) -->
+        <SolidColorBrush x:Key="LogoPlateText" Color="#FF12020E"/>
+        <!-- home header: the left-to-right darkening over the picture -->
+        <Color x:Key="HeroFade0">#F2060609</Color>
+        <Color x:Key="HeroFade1">#C8060609</Color>
+        <Color x:Key="HeroFade2">#20060609</Color>
+        <!-- home "What's new" card: pink 16 % → cyan 7 % -->
+        <Color x:Key="WhatsNewCard0">#29FF3FD2</Color>
+        <Color x:Key="WhatsNewCard1">#127AE8FF</Color>
+        <SolidColorBrush x:Key="WhatsNewBoldText" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="NewsText" Color="#FFE2E2EA"/>
+        <!-- home: Neon (own look) values of the theme-coloured parts; other themes compute them -->
+        <Color x:Key="HomeBrandTag">#FFFF7AD9</Color>
+        <Color x:Key="HomeNewsDate">#FFFF7AD9</Color>
+        <Color x:Key="HomePremiumBg">#C02A1426</Color>
+        <Color x:Key="HomePremiumText">#FFFFC6EE</Color>
+        <Color x:Key="HomeFreeBg">#C00F2A33</Color>
+        <Color x:Key="HomeFreeText">#FFC6F7FF</Color>
+        <Color x:Key="HomeMixDark">#FF0F0F14</Color>
+        <Color x:Key="HomeMixLight">#FFFFFFFF</Color>
+        <Color x:Key="HomeTileVideo">#FFB9A2F2</Color>
+        <!-- modlist cards and the modlist page: plates over the picture, the picture's bottom fade, the no-picture fill -->
+        <SolidColorBrush x:Key="PictureChipBg" Color="#D90A0A10"/>
+        <SolidColorBrush x:Key="BannerPlateBg" Color="#990A0A10"/>
+        <SolidColorBrush x:Key="GameSwitchActiveBg" Color="#E63A2C46"/>
+        <Color x:Key="CardPictureFade0">#00060609</Color>
+        <Color x:Key="CardPictureFade1">#F2060609</Color>
+        <Color x:Key="NoPicture0">#FF24182C</Color>
+        <Color x:Key="NoPicture1">#FF12121A</Color>
+        <Color x:Key="BannerFade0">#EE060609</Color>
+        <Color x:Key="BannerFade1">#A0060609</Color>
+        <Color x:Key="BannerFade2">#10060609</Color>
+        <Color x:Key="BannerBottomFade0">#00060609</Color>
+        <Color x:Key="BannerBottomFade1">#CC060609</Color>
+        <SolidColorBrush x:Key="PageButtonBg" Color="#24FFFFFF"/>
+        <SolidColorBrush x:Key="DetailsPanelBg" Color="#0DFFFFFF"/>
+        <SolidColorBrush x:Key="StatusOkText" Color="#FFC9C9D6"/>
+        <!-- the picked card / profile / tool: a 50 % pink edge -->
+        <SolidColorBrush x:Key="SelectedBorder" Color="#80FF3FD2"/>
+        <!-- library buttons tinted by their own colour -->
+        <Color x:Key="TintFolder">#FFFFD166</Color>
+        <Color x:Key="TintMo2">#FF7AE8FF</Color>
+        <Color x:Key="TintFlaw">#FFFF3FD2</Color>
+        <!-- Tools: the card colours, the icon tile, the PC check warning -->
+        <Color x:Key="ToolColorBackup">#FFFF3FD2</Color>
+        <Color x:Key="ToolColorShoot">#FFDC71E2</Color>
+        <Color x:Key="ToolColorGame">#FFB9A2F2</Color>
+        <Color x:Key="ToolColorPc">#FF9AC5F8</Color>
+        <Color x:Key="ToolColorPlayer">#FF7AE8FF</Color>
+        <Color x:Key="ToolColorScreen">#FFFF8FE3</Color>
+        <Color x:Key="ToolColorBuild">#FF5FF0D0</Color>
+        <Color x:Key="ToolColorDiscount">#FFFF3FD2</Color>
+        <Color x:Key="ToolColorDesktops">#FFFFFFFF</Color>
+        <!-- the icon tile (iOS style 11.12, mockup 7): 135° pink 35 % → cyan 25 %, a white 16 % edge; the card's "›" white 45 % -->
+        <Color x:Key="ToolTile0">#59FF3FD2</Color>
+        <Color x:Key="ToolTile1">#407AE8FF</Color>
+        <SolidColorBrush x:Key="ToolTileIcon" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="ToolTileEdge" Color="#29FFFFFF"/>
+        <SolidColorBrush x:Key="Chevron" Color="#73EBEBF5"/>
+        <SolidColorBrush x:Key="PcWarning" Color="#FFFFC83C"/>
+        <!-- progress bars (install, manual download) before the theme gradient is set -->
+        <Color x:Key="ProgressFill0">#FFFF3FD2</Color>
+        <Color x:Key="ProgressFill1">#FF7AE8FF</Color>
+        <SolidColorBrush x:Key="DownloadAccentText" Color="#FFFF7AD9"/>
+        <!-- Setup: the "installed" note, the PC check rows -->
+        <SolidColorBrush x:Key="InstalledNoteBg" Color="#0F7AE8FF"/>
+        <!-- iOS style 11.12 (mockups 8, 8б): "All set" soft green rgba(125,240,180,.12) with a .30 edge, text #BFF7DA; a problem
+             soft orange rgba(255,170,90,.12) with a .35 edge, text #FFD9B0, its round "!" #FFB070 on orange 16 %; a hint (2 copies)
+             cyan rgba(122,232,255,.08) with a .22 edge; the green tick on green 16 % -->
+        <SolidColorBrush x:Key="CheckSummaryOkBg" Color="#1F7DF0B4"/>
+        <SolidColorBrush x:Key="CheckSummaryOkEdge" Color="#4D7DF0B4"/>
+        <SolidColorBrush x:Key="CheckSummaryOkText" Color="#BFF7DA"/>
+        <SolidColorBrush x:Key="CheckSummaryBadBg" Color="#1FFFAA5A"/>
+        <SolidColorBrush x:Key="CheckSummaryBadEdge" Color="#59FFAA5A"/>
+        <SolidColorBrush x:Key="CheckSummaryBadText" Color="#FFD9B0"/>
+        <SolidColorBrush x:Key="CheckIconOkBg" Color="#297DF0B4"/>
+        <SolidColorBrush x:Key="CheckIconInfoBg" Color="#297AE8FF"/>
+        <SolidColorBrush x:Key="CheckErrorRowBg" Color="#1FFF3FD2"/>
+        <SolidColorBrush x:Key="IssueRed" Color="#FFB070"/>
+        <SolidColorBrush x:Key="IssueNoticeIconBg" Color="#297AE8FF"/>
+        <SolidColorBrush x:Key="IssueErrorIconBg" Color="#29FFAA5A"/>
+        <SolidColorBrush x:Key="IssueHintText" Color="#BFEBEBF5"/>
+        <SolidColorBrush x:Key="IssueNoticeBg" Color="#147AE8FF"/>
+        <SolidColorBrush x:Key="IssueNoticeEdge" Color="#387AE8FF"/>
+        <SolidColorBrush x:Key="IssueErrorBg" Color="#1FFFAA5A"/>
+        <!-- Software (mockup 6): "Needed for modlists" soft green .12 with a .32 edge -->
+        <SolidColorBrush x:Key="NeededBadgeBg" Color="#1F7DF0B4"/>
+        <SolidColorBrush x:Key="NeededBadgeEdge" Color="#527DF0B4"/>
+        <!-- Settings: the switch -->
+        <SolidColorBrush x:Key="SettingsSwitchOffBg" Color="#29FFFFFF"/>
+        <SolidColorBrush x:Key="SettingsSwitchKnob" Color="#FFFFFFFF"/>
+        <!-- Software page -->
+        <SolidColorBrush x:Key="SoftTitleText" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="SoftButtonBg" Color="#1AFFFFFF"/>
+        <!-- dialogs (Dialog, Flaw): the card, the veil behind, the round mark -->
+        <SolidColorBrush x:Key="DialogCardBg" Color="#FF1E1C2D"/>
+        <!-- the popup sheet (iOS style 11.12): 160° rgba(70,60,95,.50) → rgba(30,28,45,.58) over the blurred launcher;
+             SheetSolid when nothing behind is blurred (no owner window) -->
+        <LinearGradientBrush x:Key="SheetFill" StartPoint="0.33,0" EndPoint="0.67,1">
+            <GradientStop Color="#80463C5F" Offset="0"/>
+            <GradientStop Color="#941E1C2D" Offset="1"/>
+        </LinearGradientBrush>
+        <!-- a notice window (mockup 9): the glass denser than usual, rgba(60,58,82,.92) → rgba(34,33,50,.94) -->
+        <LinearGradientBrush x:Key="SheetFillDense" StartPoint="0.33,0" EndPoint="0.67,1">
+            <GradientStop Color="#EB3C3A52" Offset="0"/>
+            <GradientStop Color="#F0222132" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="SheetSolid" StartPoint="0.33,0" EndPoint="0.67,1">
+            <GradientStop Color="#FF2A2640" Offset="0"/>
+            <GradientStop Color="#FF19182A" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="SheetEdge" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#45FFFFFF" Offset="0"/>
+            <GradientStop Color="#29FFFFFF" Offset="0.05"/>
+            <GradientStop Color="#29FFFFFF" Offset="1"/>
+        </LinearGradientBrush>
+        <SolidColorBrush x:Key="SheetClose" Color="#1FFFFFFF"/>
+        <SolidColorBrush x:Key="SheetCloseText" Color="#BFFFFFFF"/>
+        <SolidColorBrush x:Key="SheetDivider" Color="#1FFFFFFF"/>
+        <!-- the launcher behind a popup: dimmed 38 % and blurred -->
+        <SolidColorBrush x:Key="DialogVeil" Color="#6106060C"/>
+        <Color x:Key="DialogMarkWarn0">#CCFF3FD2</Color>
+        <Color x:Key="DialogMarkWarn1">#88FF3FD2</Color>
+        <Color x:Key="DialogMark0">#66FF3FD2</Color>
+        <Color x:Key="DialogMark1">#447AE8FF</Color>
+        <SolidColorBrush x:Key="DialogMarkText" Color="#FFFFFFFF"/>
+        <!-- windows built in code: the default text -->
+        <SolidColorBrush x:Key="CodeWindowText" Color="#FFFFFFFF"/>
+        <!-- "Report a flaw" window -->
+        <SolidColorBrush x:Key="FlawPlaceholder" Color="#FF77788A"/>
+        <SolidColorBrush x:Key="FlawLine" Color="#FF2E2E36"/>
+        <SolidColorBrush x:Key="FlawField" Color="#12FFFFFF"/>
+        <SolidColorBrush x:Key="FlawPlate" Color="#FF22222A"/>
+        <SolidColorBrush x:Key="FlawSoft" Color="#FF9D9EB0"/>
+        <SolidColorBrush x:Key="FlawSmall" Color="#FF8D8EA0"/>
+        <SolidColorBrush x:Key="FlawMuted" Color="#FFB4B5C4"/>
+        <SolidColorBrush x:Key="FlawInputText" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="FlawCaret" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="FlawCardLine" Color="#FF232329"/>
+        <SolidColorBrush x:Key="FlawTabsBg" Color="#FF17171F"/>
+        <SolidColorBrush x:Key="FlawSupportPlateText" Color="#FFD9DAE6"/>
+        <SolidColorBrush x:Key="FlawBodyText" Color="#FFB9B9C8"/>
+        <!-- Guide, GTA, Mods, Licenses, Subscribe, Tool help, Update windows -->
+        <SolidColorBrush x:Key="GuideTabSelectedBg" Color="#24FFFFFF"/>
+        <SolidColorBrush x:Key="GuideKeyBorder" Color="#55FFFFFF"/>
+        <SolidColorBrush x:Key="GuideKeyBg" Color="#14FFFFFF"/>
+        <SolidColorBrush x:Key="GtaText" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="ModsItemText" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="LicensesListText" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="LicensesTextBg" Color="#FF14151E"/>
+        <SolidColorBrush x:Key="LicensesTextFg" Color="#FFD9DAE6"/>
+        <SolidColorBrush x:Key="SubscribeText" Color="#DBF5F5FA"/>
+        <SolidColorBrush x:Key="ToolHelpStepBg" Color="#297AE8FF"/>
+        <SolidColorBrush x:Key="ToolHelpStepText" Color="#FFD9DAE6"/>
+        <SolidColorBrush x:Key="UpdateNotesText" Color="#FFC9C9D6"/>
+        <SolidColorBrush x:Key="ScreenRecDot" Color="#FFFF3B5C"/>
+        <!-- Nexus login: the drawn picture of the Nexus page -->
+        <SolidColorBrush x:Key="NexusStepText" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="NexusMockBox" Color="#FF1B1B22"/>
+        <SolidColorBrush x:Key="NexusMockHighlightBg" Color="#3300E5FF"/>
+        <SolidColorBrush x:Key="NexusMockText" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="NexusMockTabBg" Color="#FF2A2A33"/>
+        <!-- authors page -->
+        <Color x:Key="AuthorAvatar0">#FFFF3FD2</Color>
+        <Color x:Key="AuthorAvatar1">#FF7AE8FF</Color>
+        <SolidColorBrush x:Key="AuthorAvatarText" Color="#FF000000"/>
+        <SolidColorBrush x:Key="AuthorStepText" Color="#FF000000"/>
+        <SolidColorBrush x:Key="AuthorVerifiedBg" Color="#2634D399"/>
+        <!-- modlist tools (Build): cards, profiles, gallery, heroes, vote, wishlist -->
+        <SolidColorBrush x:Key="BuildCardBg" Color="#402A2A36"/>
+        <SolidColorBrush x:Key="BuildCardLine" Color="#FF2A2A36"/>
+        <SolidColorBrush x:Key="ProfilePickedButtonBg" Color="#29FFFFFF"/>
+        <Color x:Key="ProfilePicked0">#33FF3FD2</Color>
+        <Color x:Key="ProfilePicked1">#147AE8FF</Color>
+        <SolidColorBrush x:Key="GalleryTimeBg" Color="#990A0A10"/>
+        <SolidColorBrush x:Key="GalleryTimeText" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="GalleryShotBg" Color="#FF16161B"/>
+        <SolidColorBrush x:Key="HeroShotBg" Color="#FF24182C"/>
+        <SolidColorBrush x:Key="VoteTrackRest" Color="#14FFFFFF"/>
+        <Color x:Key="VotePicked0">#29FF3FD2</Color>
+        <Color x:Key="VotePicked1">#127AE8FF</Color>
+        <SolidColorBrush x:Key="VoteCardBg" Color="#0DFFFFFF"/>
+        <SolidColorBrush x:Key="VoteCardHoverBorder" Color="#55FFFFFF"/>
+        <Color x:Key="WishTile1">#FFFF3FD2</Color>
+        <Color x:Key="WishTile2">#FF7AE8FF</Color>
+        <Color x:Key="WishTile3">#FFFFB25C</Color>
+        <Color x:Key="WishTile4">#FF8B7BFF</Color>
+        <Color x:Key="WishTile5">#FF7CE38B</Color>
+        <Color x:Key="WishTileEnd">#FF3C2AA8</Color>
+        <SolidColorBrush x:Key="WishTileText" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="WishDiscountBg" Color="#337CE38B"/>
+        <SolidColorBrush x:Key="WishDiscountText" Color="#FF7CE38B"/>
+        <SolidColorBrush x:Key="WishDivider" Color="#30FFFFFF"/>
+        <!-- iOS style 11.12: Segoe UI Variable Display everywhere (Windows 10 falls back to Segoe UI) -->
+        <FontFamily x:Key="UiFont">Segoe UI Variable Display, Segoe UI</FontFamily>
         <FontFamily x:Key="TitleFont">Segoe UI Variable Display, Segoe UI</FontFamily>
+        <!-- line icons of the side menu (24×24, drawn with a 1.6 stroke; iOS style 11.12 mockups) -->
+        <Geometry x:Key="IcoHome">M 3 11 l 9 -7 l 9 7 v 9 a 1 1 0 0 1 -1 1 h -5 v -6 H 9 v 6 H 4 a 1 1 0 0 1 -1 -1 z</Geometry>
+        <Geometry x:Key="IcoLibrary">M 5 3 h 3 a 2 2 0 0 1 2 2 v 3 a 2 2 0 0 1 -2 2 h -3 a 2 2 0 0 1 -2 -2 v -3 a 2 2 0 0 1 2 -2 z M 16 3 h 3 a 2 2 0 0 1 2 2 v 3 a 2 2 0 0 1 -2 2 h -3 a 2 2 0 0 1 -2 -2 v -3 a 2 2 0 0 1 2 -2 z M 5 14 h 3 a 2 2 0 0 1 2 2 v 3 a 2 2 0 0 1 -2 2 h -3 a 2 2 0 0 1 -2 -2 v -3 a 2 2 0 0 1 2 -2 z M 16 14 h 3 a 2 2 0 0 1 2 2 v 3 a 2 2 0 0 1 -2 2 h -3 a 2 2 0 0 1 -2 -2 v -3 a 2 2 0 0 1 2 -2 z</Geometry>
+        <Geometry x:Key="IcoSoft">M 6 7 h 12 a 3 3 0 0 1 3 3 v 7 a 3 3 0 0 1 -3 3 h -12 a 3 3 0 0 1 -3 -3 v -7 a 3 3 0 0 1 3 -3 z M 8 7 V 5 a 2 2 0 0 1 2 -2 h 4 a 2 2 0 0 1 2 2 v 2</Geometry>
+        <Geometry x:Key="IcoTools">M 14.7 6.3 a 4 4 0 0 0 -5.4 5.4 L 3 18 l 3 3 l 6.3 -6.3 a 4 4 0 0 0 5.4 -5.4 l -2.5 2.5 l -2.4 -0.6 l -0.6 -2.4 z</Geometry>
+        <Geometry x:Key="IcoSettings">M 9 12 a 3 3 0 1 0 6 0 a 3 3 0 1 0 -6 0 z M 19.4 15 a 1.7 1.7 0 0 0 0.3 1.8 l 0.1 0.1 a 2 2 0 1 1 -2.8 2.8 l -0.1 -0.1 a 1.7 1.7 0 0 0 -1.8 -0.3 a 1.7 1.7 0 0 0 -1 1.5 V 21 a 2 2 0 1 1 -4 0 v -0.1 a 1.7 1.7 0 0 0 -1.1 -1.5 a 1.7 1.7 0 0 0 -1.8 0.3 l -0.1 0.1 a 2 2 0 1 1 -2.8 -2.8 l 0.1 -0.1 a 1.7 1.7 0 0 0 0.3 -1.8 a 1.7 1.7 0 0 0 -1.5 -1 H 3 a 2 2 0 1 1 0 -4 h 0.1 a 1.7 1.7 0 0 0 1.5 -1.1 a 1.7 1.7 0 0 0 -0.3 -1.8 l -0.1 -0.1 a 2 2 0 1 1 2.8 -2.8 l 0.1 0.1 a 1.7 1.7 0 0 0 1.8 0.3 H 9 a 1.7 1.7 0 0 0 1 -1.5 V 3 a 2 2 0 1 1 4 0 v 0.1 a 1.7 1.7 0 0 0 1 1.5 a 1.7 1.7 0 0 0 1.8 -0.3 l 0.1 -0.1 a 2 2 0 1 1 2.8 2.8 l -0.1 0.1 a 1.7 1.7 0 0 0 -0.3 1.8 V 9 a 1.7 1.7 0 0 0 1.5 1 H 21 a 2 2 0 1 1 0 4 h -0.1 a 1.7 1.7 0 0 0 -1.5 1 z</Geometry>
+        <Geometry x:Key="IcoDeals">M 20.6 13.4 l -7.2 7.2 a 2 2 0 0 1 -2.8 0 L 3 13 V 3 h 10 l 7.6 7.6 a 2 2 0 0 1 0 2.8 z M 6.0 7.5 a 1.5 1.5 0 1 0 3.0 0 a 1.5 1.5 0 1 0 -3.0 0 z</Geometry>
+        <Geometry x:Key="IcoVote">M 7 11 v 9 H 4 v -9 z M 7 11 l 4 -8 a 2 2 0 0 1 2 2 v 4 h 6 a 2 2 0 0 1 2 2.3 l -1.4 7 A 2 2 0 0 1 17.6 20 H 7</Geometry>
+        <Geometry x:Key="IcoAbout">M 3 12 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 z M 12 11 v 6 M 12 7.5 v 0.5</Geometry>
+        <Geometry x:Key="IcoAuthors">M 5.5 8 a 3.5 3.5 0 1 0 7.0 0 a 3.5 3.5 0 1 0 -7.0 0 z M 2.5 20 a 6.5 6.5 0 0 1 13 0 M 14.5 9 a 2.5 2.5 0 1 0 5.0 0 a 2.5 2.5 0 1 0 -5.0 0 z M 16 14.5 a 5 5 0 0 1 5.5 5</Geometry>
+        <Geometry x:Key="IcoSupport">M 21 12 a 8 8 0 0 1 -11.6 7.1 L 4 20 l 1 -4.6 A 8 8 0 1 1 21 12 z</Geometry>
+        <Geometry x:Key="IcoPlayersChat">M 16 10 a 6 6 0 0 1 -8.7 5.4 L 3.5 16.5 l 0.9 -3.4 A 6 6 0 1 1 16 10 z M 18.2 7.6 a 6 6 0 0 1 1.4 9.5 l 0.9 3.4 l -3.8 -1.1 a 6 6 0 0 1 -5.4 -0.4</Geometry>
+        <!-- line icons of the tool cards (mockup 7) -->
+        <Geometry x:Key="IcoToolPc">M 5 12 l 5 5 L 20 7</Geometry>
+        <Geometry x:Key="IcoToolBackup">M 3 12 a 9 9 0 1 0 3 -6.7 L 3 8 M 3 3 v 5 h 5</Geometry>
+        <Geometry x:Key="IcoToolShoot">M 8 12 a 4 4 0 1 0 8 0 a 4 4 0 1 0 -8 0 z M 3 12 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 z</Geometry>
+        <Geometry x:Key="IcoToolGame">M 7 5 l 12 7 l -12 7 z</Geometry>
+        <Geometry x:Key="IcoToolPlayer">M 6 5 h 12 a 3 3 0 0 1 3 3 v 8 a 3 3 0 0 1 -3 3 h -12 a 3 3 0 0 1 -3 -3 v -8 a 3 3 0 0 1 3 -3 z M 10 9 l 5 3 l -5 3 z</Geometry>
+        <Geometry x:Key="IcoToolScreen">M 4 8 V 5 a 1 1 0 0 1 1 -1 h 3 M 16 4 h 3 a 1 1 0 0 1 1 1 v 3 M 20 16 v 3 a 1 1 0 0 1 -1 1 h -3 M 8 20 H 5 a 1 1 0 0 1 -1 -1 v -3</Geometry>
+        <Geometry x:Key="IcoToolDiscount">M 19 5 L 5 19 M 4.5 7 a 2.5 2.5 0 1 0 5 0 a 2.5 2.5 0 1 0 -5 0 z M 14.5 17 a 2.5 2.5 0 1 0 5 0 a 2.5 2.5 0 1 0 -5 0 z</Geometry>
+        <Geometry x:Key="IcoToolBuild">M 4 6 h 16 M 4 12 h 16 M 4 18 h 16</Geometry>
+        <Geometry x:Key="IcoToolDesktops">M 4 4 h 7 v 7 h -7 z M 13 4 h 7 v 7 h -7 z M 4 13 h 7 v 7 h -7 z M 13 13 h 7 v 7 h -7 z</Geometry>
+        <Geometry x:Key="IcoGlobe">M 3 12 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 z M 3 12 h 18 M 12 3 a 14 14 0 0 1 0 18 M 12 3 a 14 14 0 0 0 0 18</Geometry>
 
         <Style TargetType="TextBlock">
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
@@ -64,22 +346,35 @@
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
 
-        <!-- The main pink action button (one per screen or card): a pill with a soft pink glow below -->
+        <!-- The main action button (iOS style 11.12): height 39, a pill, the theme gradient (Neon: 100° #FF3FD2 → #C77DFF), white text
+             (dark text on the light Sunset / Wasteland accents). The soft 35 % glow of the theme colour only on the one main button
+             of a screen (Tag="glow" — MainButton): a blurred copy of the fill 7 px lower, so it always follows the theme. -->
         <Style x:Key="PrimaryButton" TargetType="Button">
-            <Setter Property="Foreground" Value="{StaticResource OnPink}"/>
-            <Setter Property="Background" Value="{DynamicResource Pink}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{DynamicResource PrimaryFill}"/>
             <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="FontSize" Value="16"/>
-            <Setter Property="Height" Value="52"/>
-            <Setter Property="Padding" Value="30,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="39"/>
+            <Setter Property="Padding" Value="23,0"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Grid>
-                            <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource Pill}}"/>
-                            <Border x:Name="hover" Background="#FFFFFF" Opacity="0" CornerRadius="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource Pill}}"/>
+                            <Border x:Name="glow" Background="{TemplateBinding Background}" Opacity="0" Margin="4,7,4,-7" IsHitTestVisible="False"
+                                    CornerRadius="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource Pill}}">
+                                <Border.Effect><BlurEffect Radius="22" KernelType="Gaussian"/></Border.Effect>
+                            </Border>
+                            <Border x:Name="b" Background="{TemplateBinding Background}">
+                                <Border.CornerRadius>
+                                    <MultiBinding Converter="{StaticResource Radius}">
+                                        <Binding Path="ActualHeight" RelativeSource="{RelativeSource Self}"/>
+                                        <Binding Path="(v:Glass.Radius)" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                    </MultiBinding>
+                                </Border.CornerRadius>
+                            </Border>
+                            <Border x:Name="hover" Background="#FFFFFF" Opacity="0" CornerRadius="{Binding CornerRadius, ElementName=b}"/>
                             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <ContentPresenter.Resources>
                                     <v:OnAccentConverter x:Key="OnAccent"/>
@@ -89,7 +384,7 @@
                                         <Setter Property="Foreground" Value="{Binding Background, RelativeSource={RelativeSource AncestorType=Button}, Converter={StaticResource OnAccent}}"/>
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=Button}}" Value="False">
-                                                <Setter Property="Foreground" Value="#9C7A92"/>
+                                                <Setter Property="Foreground" Value="#73FFFFFF"/>
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
@@ -97,21 +392,16 @@
                             </ContentPresenter>
                         </Grid>
                         <ControlTemplate.Triggers>
-                            <!-- style v5 (Design 01.12): the soft glow only on the one main button of a screen (Tag="glow" — MainButton) -->
                             <Trigger Property="Tag" Value="glow">
-                                <Setter TargetName="b" Property="Effect">
-                                    <Setter.Value>
-                                        <DropShadowEffect Color="#FF3FD2" BlurRadius="40" ShadowDepth="10" Direction="270" Opacity="0.35"/>
-                                    </Setter.Value>
-                                </Setter>
+                                <Setter TargetName="glow" Property="Opacity" Value="0.35"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="hover" Property="Opacity" Value="0.14"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="b" Property="Background" Value="#3A2236"/>
-                                <Setter Property="Foreground" Value="#9C7A92"/>
-                                <Setter TargetName="b" Property="Effect" Value="{x:Null}"/>
+                                <Setter TargetName="b" Property="Background" Value="#1FFFFFFF"/>
+                                <Setter Property="Foreground" Value="#73FFFFFF"/>
+                                <Setter TargetName="glow" Property="Opacity" Value="0"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -119,31 +409,46 @@
             </Setter>
         </Style>
 
-        <!-- the one main button of a screen: the pink pill with the glow -->
+        <!-- the one main button of a screen: the theme pill with the glow -->
         <Style x:Key="MainButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
             <Setter Property="Tag" Value="glow"/>
         </Style>
 
-        <!-- The second button: a white veil, no outline (v5) -->
+        <!-- The second button (iOS style 11.12): the same shape, white 16 % with a white 18 % edge -->
         <Style x:Key="SecondaryButton" TargetType="Button">
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
-            <Setter Property="Background" Value="{StaticResource Veil}"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Background" Value="{StaticResource SecondaryBg}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource SecondaryEdge}"/>
+            <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Height" Value="46"/>
-            <Setter Property="Padding" Value="22,0"/>
+            <Setter Property="Height" Value="39"/>
+            <Setter Property="Padding" Value="19,0"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.5" CornerRadius="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource Pill}}" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                            <Border.CornerRadius>
+                                <MultiBinding Converter="{StaticResource Radius}">
+                                    <Binding Path="ActualHeight" RelativeSource="{RelativeSource Self}"/>
+                                    <Binding Path="(v:Glass.Radius)" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                </MultiBinding>
+                            </Border.CornerRadius>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <ContentPresenter.Resources>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+                                        <Setter Property="TextWrapping" Value="Wrap"/>
+                                        <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Control}}"/>
+                                    </Style>
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="b" Property="Background" Value="{StaticResource VeilHover}"/>
+                                <Setter TargetName="b" Property="Background" Value="{StaticResource SecondaryBgHover}"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Opacity" Value="0.45"/>
@@ -154,23 +459,61 @@
             </Setter>
         </Style>
 
-        <!-- "Support the author": the one outlined button left in v5 (pink outline 1.5) -->
+        <!-- "Support the author": the one outlined button (the theme colour edge 1.5) -->
         <Style x:Key="OutlinePinkButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderBrush" Value="{DynamicResource Pink}"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
         </Style>
 
-        <!-- A link: cyan SemiBold text with "›", no frame -->
+        <!-- The quiet button (Modlist folder, Mod manager, Report a flaw, Change…): height 32, radius 10, white 8 %, edge 12 %;
+             all the same, no coloured edges. Icon glyphs inside take QuietIcon. -->
+        <Style x:Key="QuietButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+            <Setter Property="Foreground" Value="{StaticResource QuietText}"/>
+            <Setter Property="Background" Value="{StaticResource QuietBg}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource QuietEdge}"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Padding" Value="13,0"/>
+            <Setter Property="v:Glass.Radius" Value="10"/>
+        </Style>
+
+        <!-- "Can my PC run it?": soft green, rgba(125,240,180,.14) with a .35 edge, text #BFF7DA -->
+        <Style x:Key="PcCheckButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+            <Setter Property="Foreground" Value="{StaticResource PcCheckText}"/>
+            <Setter Property="Background" Value="{StaticResource PcCheckBg}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource PcCheckEdge}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="33"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="v:Glass.Radius" Value="11"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PcCheckBgHover}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- A link: #9FE9FF text, no frame -->
         <Style x:Key="LinkButton" TargetType="Button">
-            <Setter Property="Foreground" Value="{DynamicResource Cyan}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Link}"/>
             <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="FontSize" Value="13"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <ContentPresenter x:Name="c" VerticalAlignment="Center"/>
+                        <ContentPresenter x:Name="c" VerticalAlignment="Center">
+                            <ContentPresenter.Resources>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+                                        <Setter Property="TextWrapping" Value="Wrap"/>
+                                        <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Control}}"/>
+                                    </Style>
+                                </ContentPresenter.Resources>
+                        </ContentPresenter>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="c" Property="Opacity" Value="0.8"/></Trigger>
                         </ControlTemplate.Triggers>
@@ -179,35 +522,57 @@
             </Setter>
         </Style>
 
-        <!-- Sidebar navigation: muted text; active — a white veil, white text, a pink icon (no stripe) -->
+        <!-- Side menu row (iOS style 11.12): a 17 px line icon (Tag = a Geometry of 24×24), 13.3 text white 82 %, an optional
+             second line (v:Glass.Sub, 9/300 white 50 %); picked — white 14 % row, white text, the icon in the theme colour -->
         <Style x:Key="NavButton" TargetType="RadioButton">
-            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Setter Property="Foreground" Value="{StaticResource NavText}"/>
             <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
-            <Setter Property="FontWeight" Value="Medium"/>
-            <Setter Property="FontSize" Value="15"/>
-            <Setter Property="Height" Value="44"/>
-            <Setter Property="Margin" Value="0,0,0,4"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="FontSize" Value="13.3"/>
+            <Setter Property="MinHeight" Value="33"/>
+            <Setter Property="Margin" Value="0,0,0,1"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="b" Background="Transparent" CornerRadius="12" Padding="14,0">
-                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock x:Name="icon" Text="{TemplateBinding Tag}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="17" Width="32" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" TextWrapping="NoWrap"/>
-                                <ContentPresenter VerticalAlignment="Center"/>
-                            </StackPanel>
+                        <Border x:Name="b" Background="Transparent" CornerRadius="11" Padding="11,7">
+                            <DockPanel VerticalAlignment="Center">
+                                <Viewbox x:Name="iconBox" DockPanel.Dock="Left" Width="17" Height="17" Margin="0,0,11,0" VerticalAlignment="Center">
+                                    <Canvas Width="24" Height="24">
+                                        <Path x:Name="icon" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Stroke="{StaticResource NavIcon}" StrokeThickness="1.6"
+                                              StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                    </Canvas>
+                                </Viewbox>
+                                <StackPanel VerticalAlignment="Center">
+                                    <ContentPresenter>
+                                        <ContentPresenter.Resources>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+                                        <Setter Property="TextWrapping" Value="Wrap"/>
+                                        <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Control}}"/>
+                                    </Style>
+                                </ContentPresenter.Resources>
+                                    </ContentPresenter>
+                                    <TextBlock x:Name="sub" Text="{TemplateBinding v:Glass.Sub}" FontSize="9" FontWeight="Light"
+                                               Foreground="{StaticResource NavSubText}" TextWrapping="NoWrap" Margin="0,0,0,1"/>
+                                </StackPanel>
+                            </DockPanel>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="Tag" Value="{x:Null}">
-                                <Setter TargetName="icon" Property="Visibility" Value="Collapsed"/>
+                                <Setter TargetName="iconBox" Property="Visibility" Value="Collapsed"/>
                             </Trigger>
-                            <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="b" Property="Background" Value="#1AFFFFFF"/>
-                                <Setter Property="Foreground" Value="{StaticResource Text}"/>
-                                <Setter TargetName="icon" Property="Foreground" Value="{DynamicResource Pink}"/>
+                            <Trigger Property="v:Glass.Sub" Value="{x:Null}">
+                                <Setter TargetName="sub" Property="Visibility" Value="Collapsed"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="{StaticResource NavHoverBg}"/>
                                 <Setter Property="Foreground" Value="{StaticResource Text}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="{StaticResource NavActiveBg}"/>
+                                <Setter Property="Foreground" Value="{StaticResource Text}"/>
+                                <Setter TargetName="icon" Property="Stroke" Value="{DynamicResource NavActiveIcon}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -215,17 +580,32 @@
             </Setter>
         </Style>
 
-        <!-- Segment (language, tabs): the parent gives a white 7% pill, the picked part is white 16% -->
+        <!-- Segment item (language, tabs): the parent (SegmentHost) is white 7 %, the picked part white 16 % -->
         <Style x:Key="LangButton" TargetType="RadioButton">
             <Setter Property="Foreground" Value="{StaticResource Muted}"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Height" Value="34"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="v:Glass.Radius" Value="9"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="b" CornerRadius="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource Pill}}" Background="Transparent">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Border x:Name="b" Background="Transparent">
+                            <Border.CornerRadius>
+                                <MultiBinding Converter="{StaticResource Radius}">
+                                    <Binding Path="ActualHeight" RelativeSource="{RelativeSource Self}"/>
+                                    <Binding Path="(v:Glass.Radius)" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                </MultiBinding>
+                            </Border.CornerRadius>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <ContentPresenter.Resources>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+                                        <Setter Property="TextWrapping" Value="Wrap"/>
+                                        <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Control}}"/>
+                                    </Style>
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
@@ -237,53 +617,74 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        <!-- a quiet row in the side column: text, a "›" on the right (About, For mod authors, the site) -->
+        <!-- a side menu row that is a plain button (Game deals, Voting, About, Mod authors, Support, Players' chat): looks like NavButton -->
         <Style x:Key="SideRow" TargetType="Button">
-            <Setter Property="Foreground" Value="{StaticResource Text2}"/>
+            <Setter Property="Foreground" Value="{StaticResource NavText}"/>
             <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="FontSize" Value="13.5"/>
-            <Setter Property="Height" Value="38"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="FontSize" Value="13.3"/>
+            <Setter Property="MinHeight" Value="33"/>
+            <Setter Property="Margin" Value="0,0,0,1"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="b" Background="Transparent" CornerRadius="12" Padding="14,0">
+                        <Border x:Name="b" Background="Transparent" CornerRadius="11" Padding="11,7">
                             <DockPanel VerticalAlignment="Center">
-                                <!-- Funky 01.12 (23), Design r3: one list like the top menu — an 18 px icon and the text, no arrow -->
-                                <TextBlock DockPanel.Dock="Left" Text="{TemplateBinding Tag}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="18" Width="32" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
-                                <ContentPresenter VerticalAlignment="Center"/>
+                                <Viewbox x:Name="iconBox" DockPanel.Dock="Left" Width="17" Height="17" Margin="0,0,11,0" VerticalAlignment="Center">
+                                    <Canvas Width="24" Height="24">
+                                        <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Stroke="{StaticResource NavIcon}" StrokeThickness="1.6"
+                                              StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                    </Canvas>
+                                </Viewbox>
+                                <ContentPresenter VerticalAlignment="Center">
+                                    <ContentPresenter.Resources>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+                                        <Setter Property="TextWrapping" Value="Wrap"/>
+                                        <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Control}}"/>
+                                    </Style>
+                                </ContentPresenter.Resources>
+                                </ContentPresenter>
                             </DockPanel>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#12FFFFFF"/></Trigger>
+                            <Trigger Property="Tag" Value="{x:Null}">
+                                <Setter TargetName="iconBox" Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="{StaticResource NavHoverBg}"/>
+                                <Setter Property="Foreground" Value="{StaticResource Text}"/>
+                            </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
 
-        <!-- a settings row: the name on the left (wraps), the switch on the right (style v5) -->
+        <!-- a settings row: the name on the left (wraps), the switch on the right (37×21, on — the theme gradient) -->
         <Style x:Key="SwitchRowApp" TargetType="CheckBox">
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
-            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontSize" Value="13"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="HorizontalAlignment" Value="Stretch"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="CheckBox">
                         <DockPanel Background="Transparent">
-                            <Border x:Name="Track" DockPanel.Dock="Right" Width="46" Height="27" CornerRadius="13.5" Background="#29FFFFFF" VerticalAlignment="Center" Margin="16,0,0,0">
-                                <Ellipse x:Name="Knob" Width="21" Height="21" Fill="White" HorizontalAlignment="Left" Margin="3,0,0,0"/>
+                            <Border x:Name="Track" DockPanel.Dock="Right" Width="37" Height="21" CornerRadius="10.5" Background="{StaticResource SettingsSwitchOffBg}" VerticalAlignment="Center" Margin="16,0,0,0">
+                                <Ellipse x:Name="Knob" Width="17" Height="17" Fill="White" HorizontalAlignment="Left" Margin="2,0,0,0">
+                                    <Ellipse.Effect><DropShadowEffect Color="Black" BlurRadius="4" ShadowDepth="1.3" Direction="270" Opacity="0.3"/></Ellipse.Effect>
+                                </Ellipse>
                             </Border>
                             <ContentPresenter VerticalAlignment="Center"/>
                         </DockPanel>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Track" Property="Background" Value="{DynamicResource Pink}"/>
+                                <Setter TargetName="Track" Property="Background" Value="{DynamicResource PrimaryFill}"/>
                                 <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
-                                <Setter TargetName="Knob" Property="Margin" Value="0,0,3,0"/>
+                                <Setter TargetName="Knob" Property="Margin" Value="0,0,2,0"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -298,7 +699,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ContextMenu">
-                        <Border Background="#F21B1B22" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="18" Padding="6" Margin="0,6,0,0">
+                        <Border Background="#F21E1D2E" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="17" Padding="6" Margin="0,6,0,0">
                             <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
                         </Border>
                     </ControlTemplate>
@@ -336,7 +737,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ToolTip">
-                        <Border Background="#F21B1B22" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10" Padding="10,6" MaxWidth="420">
+                        <Border Background="#F21E1D2E" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10" Padding="10,6" MaxWidth="420">
                             <ContentPresenter TextBlock.Foreground="{TemplateBinding Foreground}">
                                 <ContentPresenter.Resources>
                                     <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
@@ -348,44 +749,90 @@
             </Setter>
         </Style>
 
+        <!-- Segment (iOS style 11.12): the host white 7 %, radius 12; the picked part white 16 %, radius 9 -->
         <Style x:Key="SegmentHost" TargetType="Border">
             <Setter Property="Background" Value="#12FFFFFF"/>
-            <Setter Property="CornerRadius" Value="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Converter={StaticResource Pill}}"/>
-            <Setter Property="Padding" Value="4"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="3"/>
         </Style>
-        <!-- a tab of a segment made of plain buttons (built in code): Primary = picked, this = the rest -->
+        <!-- a tab of a segment made of plain buttons (built in code): SegmentActive = picked, this = the rest -->
         <Style x:Key="SegmentButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
             <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="v:Glass.Radius" Value="9"/>
         </Style>
         <Style x:Key="SegmentActive" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
             <Setter Property="Background" Value="{StaticResource VeilActive}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="v:Glass.Radius" Value="9"/>
         </Style>
 
+        <!-- Glass card (iOS style 11.12): fill 160° white 10 % → 4 %, a white 12 % edge with the 14 % top highlight, radius 20.
+             No live blur under cards (WPF cannot); the outer shadow is left out (it is not visible on the dark background and an
+             effect on a card would blur its text). -->
         <Style x:Key="CardBorder" TargetType="Border">
-            <Setter Property="Background" Value="{DynamicResource Card}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+            <Setter Property="Background" Value="{StaticResource GlassFill}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource GlassBorder}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="24"/>
+            <Setter Property="CornerRadius" Value="20"/>
             <Setter Property="Padding" Value="22"/>
+        </Style>
+        <Style x:Key="GlassCard" TargetType="Border" BasedOn="{StaticResource CardBorder}"/>
+        <!-- a small glass card (steps, rows of tiles): radius 17 -->
+        <Style x:Key="GlassCardSmall" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+            <Setter Property="CornerRadius" Value="17"/>
+            <Setter Property="Padding" Value="16,11"/>
         </Style>
         <Style x:Key="SpecialCardBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
             <Setter Property="Background" Value="{StaticResource SpecialCard}"/>
         </Style>
+        <!-- a badge over a picture ("Installed" / "Not installed" / "Beta"): dark 45 %, a white 18 % edge; text colours BadgeInstalled,
+             BadgeNotInstalled, BadgeBeta -->
+        <Style x:Key="TileBadge" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource BadgeBg}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BadgeEdge}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="9,3"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="TextElement.FontSize" Value="10"/>
+            <Setter Property="TextElement.Foreground" Value="{StaticResource BadgeNotInstalled}"/>
+        </Style>
+        <!-- texts: body 13/300, secondary white 65 %, a group header 10/600 capitals white 55 % (give it the text in capitals;
+             WPF has no letter spacing) -->
+        <Style x:Key="BodyText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Light"/>
+            <Setter Property="Foreground" Value="{StaticResource Text2}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style x:Key="SecondaryText" TargetType="TextBlock" BasedOn="{StaticResource BodyText}">
+            <Setter Property="Foreground" Value="{StaticResource Secondary}"/>
+        </Style>
+        <Style x:Key="GroupHead" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource GroupHeadText}"/>
+            <Setter Property="Margin" Value="0,0,0,9"/>
+        </Style>
 
+        <!-- a field (iOS style 11.12): black 25 %, a white 10 % edge, radius 9, height 32 -->
         <Style TargetType="TextBox">
-            <Setter Property="Background" Value="{StaticResource VeilSoft}"/>
+            <Setter Property="Background" Value="{StaticResource FieldBg}"/>
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource FieldEdge}"/>
             <Setter Property="CaretBrush" Value="{StaticResource Text}"/>
-            <Setter Property="FontSize" Value="15"/>
-            <Setter Property="Padding" Value="14,0"/>
-            <Setter Property="Height" Value="48"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Height" Value="32"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TextBox">
-                        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="14">
+                        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="9">
                             <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -401,25 +848,27 @@
             </Setter>
         </Style>
 
-        <!-- v5: check boxes are switches 46×27 (on — pink, off — white 16%, a white knob 21) -->
+        <!-- check boxes are switches 37×21 (iOS style 11.12): off white 16 %, on the theme gradient, a white knob 17 with a soft shadow -->
         <Style TargetType="CheckBox">
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
-            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontSize" Value="13"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="CheckBox">
                         <StackPanel Orientation="Horizontal" Background="Transparent">
-                            <Border x:Name="Track" Width="46" Height="27" CornerRadius="13.5" Background="#29FFFFFF" VerticalAlignment="Center">
-                                <Ellipse x:Name="Knob" Width="21" Height="21" Fill="White" HorizontalAlignment="Left" Margin="3,0,0,0"/>
+                            <Border x:Name="Track" Width="37" Height="21" CornerRadius="10.5" Background="#29FFFFFF" VerticalAlignment="Center">
+                                <Ellipse x:Name="Knob" Width="17" Height="17" Fill="White" HorizontalAlignment="Left" Margin="2,0,0,0">
+                                    <Ellipse.Effect><DropShadowEffect Color="Black" BlurRadius="4" ShadowDepth="1.3" Direction="270" Opacity="0.3"/></Ellipse.Effect>
+                                </Ellipse>
                             </Border>
                             <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Track" Property="Background" Value="{DynamicResource Pink}"/>
+                                <Setter TargetName="Track" Property="Background" Value="{DynamicResource PrimaryFill}"/>
                                 <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
-                                <Setter TargetName="Knob" Property="Margin" Value="0,0,3,0"/>
+                                <Setter TargetName="Knob" Property="Margin" Value="0,0,2,0"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Opacity" Value="0.45"/>
@@ -435,7 +884,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Thumb">
-                        <Border CornerRadius="3" Background="#3A3A44"/>
+                        <Border CornerRadius="3" Background="#2EFFFFFF"/>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>

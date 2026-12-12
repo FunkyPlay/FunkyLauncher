@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using System.IO.Compression;
 using System.Net.Http;
@@ -66,21 +66,7 @@ public static class WabbajackService
 
         Directory.CreateDirectory(ManagedRoot);
         var zipPath = Path.Combine(ManagedRoot, tag + ".zip");
-        using (var resp = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token))
-        {
-            resp.EnsureSuccessStatusCode();
-            await using var src = await resp.Content.ReadAsStreamAsync(token);
-            await using var dst = File.Create(zipPath);
-            var buffer = new byte[1 << 16];
-            long done = 0;
-            int read;
-            while ((read = await src.ReadAsync(buffer, token)) > 0)
-            {
-                await dst.WriteAsync(buffer.AsMemory(0, read), token);
-                done += read;
-                progress.Report((int)(done * 100 / Math.Max(1, size)));
-            }
-        }
+        await Downloader.GetFileAsync(url, zipPath, size, (done, _) => progress.Report((int)(done * 100 / Math.Max(1, size))), token); // 11.12: continues after a break
 
         var target = Path.Combine(ManagedRoot, tag);
         if (Directory.Exists(target)) Directory.Delete(target, true);
@@ -89,31 +75,10 @@ public static class WabbajackService
         return FindCli() ?? throw new InvalidOperationException("wabbajack-cli.exe not found after unpacking");
     }
 
-    /// <summary>Downloads any file (used for .wabbajack files from GitHub Releases).</summary>
-    public static async Task DownloadFileAsync(string url, string target, IProgress<int> progress, CancellationToken token)
-    {
-        using var http = new HttpClient();
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("FunkyLauncher");
-        using var resp = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);
-        resp.EnsureSuccessStatusCode();
-        var size = resp.Content.Headers.ContentLength ?? 0;
-        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-        var tmp = target + ".part";
-        await using (var src = await resp.Content.ReadAsStreamAsync(token))
-        await using (var dst = File.Create(tmp))
-        {
-            var buffer = new byte[1 << 16];
-            long done = 0;
-            int read;
-            while ((read = await src.ReadAsync(buffer, token)) > 0)
-            {
-                await dst.WriteAsync(buffer.AsMemory(0, read), token);
-                done += read;
-                if (size > 0) progress.Report((int)(done * 100 / size));
-            }
-        }
-        File.Move(tmp, target, true);
-    }
+    /// <summary>Downloads any file (used for .wabbajack files from GitHub Releases). 11.12: through <see cref="Downloader"/>,
+    /// so a break continues from the same byte and a short file is never taken as done.</summary>
+    public static Task DownloadFileAsync(string url, string target, IProgress<int> progress, CancellationToken token) =>
+        Downloader.GetFileAsync(url, target, 0, (done, size) => { if (size > 0) progress.Report((int)(done * 100 / size)); }, token);
 
     /// <summary>Runs wabbajack-cli and streams every output line.</summary>
     public static async Task<int> RunAsync(string args, Action<string> onLine, CancellationToken token)

@@ -3,10 +3,10 @@
  "modlistId": "neon-nights",
  "packId": "neon-nights-ru",
  "aiTranslated": true,
- "listVersion": "0.1.11",
- "forMainVersion": "0.1.11",
+ "listVersion": "0.1.12",
+ "forMainVersion": "0.1.12",
  "draft": true,
- "generated": "2026-11-24",
+ "generated": "2026-12-12",
  "rules": {
   "what": "Русский пакет: переводы модов поверх английской основы Neon Nights. Язык самой игры игрок ставит в настройках игры.",
   "hash": "sha256 обязателен; сверять скачанное по sha256, а не по имени файла",
@@ -19,7 +19,273 @@
   "afterMainReinstall": "После переустановки основы применить пакет заново.",
   "install.skip": "Пути из skip не распаковывать."
  },
+ "changes": [
+  "14.11: под 0.1.2 — якоря DigitalVixenCore, RedFunctions, Lizzie's Braindances переименованы на новые версии.",
+  "0.1.3 (2026-11-17): +5 переводов к новым модам — Better Loot Markers RU, Autoloot RU, Load Begone RU, Say Something Damn It RU, Immersive V Dialogue Expanded RU (русская озвучка).",
+  "0.1.4 (2026-11-19): +Auto Drive Enhanced RU 23229; +Neon Nights - RU Names — наш перевод названий предметов модов (3 517 строк, ИИ), новый тип установки 'bundled'.",
+  "26.11: +4 перевода людей с Nexus (у игрока скачиваются с Nexus, проверка sha256): Taxi Work in Night City RU 16336 (ValikBLR), Night City Interactions - Core RU 18452 (Masuryan), CallList-VehicleDetailsOverlay-CET-RU 20424 (Lavallet), Curbside RU 39020 (infinitirusorg). Сверены с нашими версиями модов (ключи/код). ИИ-строки Taxi Work 15624 из RU Names убраны.",
+  "04.12: +Project Capricorn RU 37250 (LIGINBILI) к Project Capricorn 36701; разрешение — Юридические 01.12.",
+  "0.1.12 (2026-12-12): pack rebuilt from the MO2 profiles by chat Cyberpunk"
+ ],
  "mods": [
+  {
+   "id": "Project Capricorn RU 37250 1.3.2 2026",
+   "modFolder": "Project Capricorn RU 37250 1.3.2 2026",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 37250,
+    "fileId": 183027,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/37250?tab=files&file_id=183027"
+   },
+   "version": "1.3.2",
+   "translates": [
+    {
+     "modId": 36701,
+     "name": "Project Capricorn"
+    }
+   ],
+   "modlist": {
+    "insertAbove": "Project Capricorn 36701 1.3.3 2026",
+    "fallbackInsertBelow": "Buttslinger Quickmelee"
+   },
+   "archive": {
+    "localFileName": "Project Capricorn RU 37250 1.3.2 2026-11-23T19-31Z ujWojT40i.zip",
+    "size": 96950363,
+    "sha256": "d43892c9a3785e4c1ef7dd667ff64537c32b77269a617d8b6c81add737b78803"
+   },
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false
+   },
+   "notes": "Полная копия мода с русским текстом и голосом (версия 1.3.2 поверх 1.3.3 основы). Проверено Funky 01.12: работает.",
+   "displayName": {
+    "ru": "Project Capricorn: русский перевод",
+    "en": "Project Capricorn: Russian translation"
+   }
+  },
+  {
+   "id": "Neon Nights - RU Names",
+   "modFolder": "Neon Nights - RU Names",
+   "nexus": {},
+   "version": "1.0",
+   "translates": [],
+   "own": true,
+   "modlist": {
+    "insertAbove": "Neon Nights - Archive Order",
+    "fallbackInsertBelow": "Neon Nights - Defaults"
+   },
+   "archive": {
+    "localFileName": ""
+   },
+   "install": {
+    "type": "bundled",
+    "note": "Our own mod: its folder comes with the base install (own files). The pack only switches it on."
+   },
+   "displayName": {
+    "ru": "Русские названия вещей из модов",
+    "en": "Russian names of mod items"
+   }
+  },
+  {
+   "id": "Auto Drive Enhanced RU 23229 0.0.0.22 2026",
+   "modFolder": "Auto Drive Enhanced RU 23229 0.0.0.22 2026",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 23229,
+    "fileId": 171034,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/23229?tab=files&file_id=171034"
+   },
+   "version": "0.0.0.22",
+   "translates": [
+    {
+     "modId": 23157,
+     "name": "Auto Drive Enhanced"
+    }
+   ],
+   "modlist": {
+    "insertAbove": "Auto Drive Enhanced 23157 0.0.0.22 2026",
+    "fallbackInsertBelow": "Neon Nights - Defaults"
+   },
+   "archive": {
+    "localFileName": "AutoDriveEnhancedRU-23229-171034.zip",
+    "size": 65247,
+    "sha256": "ff635d7d15ccf6c80a34a1ce3a868626dbef11f4522109cc54cde8381895f348"
+   },
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false,
+    "fileCount": 2
+   }
+  },
+  {
+   "id": "Immersive V Dialogue Expanded RU 24467 1.2.2 2026",
+   "modFolder": "Immersive V Dialogue Expanded RU 24467 1.2.2 2026",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 24467,
+    "fileId": 123067,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/24467?tab=files&file_id=123067"
+   },
+   "version": "1.2.2",
+   "translates": [
+    {
+     "modId": 24377,
+     "name": "Immersive V Dialogue Expanded"
+    }
+   ],
+   "modlist": {
+    "insertAbove": "Immersive V Dialogue Expanded 24377 1.1.0 2026",
+    "fallbackInsertBelow": "Neon Nights - Defaults"
+   },
+   "archive": {
+    "localFileName": "ImmersiveVDialogueExpandedRU-24467-123067.zip",
+    "size": 15108650,
+    "sha256": "5c10668a585483a67b28f213e964a14e6c3699d4f0a061ce0f6c479e8ba5e3d7"
+   },
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false,
+    "fileCount": 429
+   }
+  },
+  {
+   "id": "Better Loot Markers RU 28173 1.4.0 2026",
+   "modFolder": "Better Loot Markers RU 28173 1.4.0 2026",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 28173,
+    "fileId": 165932,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/28173?tab=files&file_id=165932"
+   },
+   "version": "1.4.0",
+   "translates": [
+    {
+     "modId": 3486,
+     "name": "Better Loot Markers"
+    }
+   ],
+   "modlist": {
+    "insertAbove": "Better Loot Markers 3486 1.4.1 2026",
+    "fallbackInsertBelow": "Neon Nights - Defaults"
+   },
+   "archive": {
+    "localFileName": "BetterLootMarkersRU-28173-165932.zip",
+    "size": 5532,
+    "sha256": "1ca97294846ca6583af181e3aed374065b4db613716cb21054284cb1ff2a775e"
+   },
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false,
+    "fileCount": 1
+   }
+  },
+  {
+   "id": "Load Begone RU 37043 3.4.0 2026",
+   "modFolder": "Load Begone RU 37043 3.4.0 2026",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 37043,
+    "fileId": 172717,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/37043?tab=files&file_id=172717"
+   },
+   "version": "3.4.0",
+   "translates": [
+    {
+     "modId": 8144,
+     "name": "Load Begone"
+    }
+   ],
+   "modlist": {
+    "insertAbove": "Load Begone 8144 3.4.0 2026",
+    "fallbackInsertBelow": "Neon Nights - Defaults"
+   },
+   "archive": {
+    "localFileName": "LoadBegoneRU-37043-172717.zip",
+    "size": 2698,
+    "sha256": "ed22fa6d9da3e09b780973e45b60b62d9b0d36a19b5a285bcbf0255450b2f926"
+   },
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false,
+    "fileCount": 1
+   }
+  },
+  {
+   "id": "Say Something Damn It RU 22270 1.18.1 2026",
+   "modFolder": "Say Something Damn It RU 22270 1.18.1 2026",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 22270,
+    "fileId": 175064,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/22270?tab=files&file_id=175064"
+   },
+   "version": "1.18.1",
+   "translates": [
+    {
+     "modId": 22228,
+     "name": "Say Something Damn It"
+    }
+   ],
+   "modlist": {
+    "insertAbove": "Say Something Damn It 22228 1.18.1 2026",
+    "fallbackInsertBelow": "Neon Nights - Defaults"
+   },
+   "archive": {
+    "localFileName": "SaySomethingDamnItRU-22270-175064.zip",
+    "size": 4757,
+    "sha256": "e15e053297344df4069ed34abd51467137a660bae5bdc7b9cdc8b1f17533dba1"
+   },
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false,
+    "fileCount": 1
+   }
+  },
+  {
+   "id": "Autoloot RU 14522 3.14.0 2026",
+   "modFolder": "Autoloot RU 14522 3.14.0 2026",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 14522,
+    "fileId": 175391,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/14522?tab=files&file_id=175391"
+   },
+   "version": "3.14.0",
+   "translates": [
+    {
+     "modId": 5202,
+     "name": "Autoloot"
+    }
+   ],
+   "modlist": {
+    "insertAbove": "Autoloot 5202 3.14.0 2026",
+    "fallbackInsertBelow": "Neon Nights - Defaults"
+   },
+   "archive": {
+    "localFileName": "AutoLootRU-14522-175391.zip",
+    "size": 4693,
+    "sha256": "8f8f44f4d99cf66e6679951e7572215de34afec63a50da76db01b3b763c14300"
+   },
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false,
+    "fileCount": 1
+   }
+  },
   {
    "id": "SpeedometerFixesRUS",
    "modFolder": "SpeedometerFixesRUS",
@@ -84,6 +350,138 @@
     "to": "",
     "fomod": false,
     "fileCount": 2
+   }
+  },
+  {
+   "id": "Taxi Work in Night City RU 16336 0.4.7",
+   "modFolder": "Taxi Work in Night City RU 16336 0.4.7",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 16336,
+    "fileId": 171948,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/16336?tab=files&file_id=171948"
+   },
+   "version": "d2026.11.26.0",
+   "translates": [
+    {
+     "modId": 15624,
+     "name": "Taxi Work in Night City"
+    }
+   ],
+   "modlist": {
+    "insertAbove": "AVA_Output",
+    "fallbackInsertBelow": "Neon Nights - Defaults"
+   },
+   "archive": {
+    "localFileName": "Taxi Work in Night City RU 16336 0.4.7 2026-11-01T09-38Z FKtYKrCCX.zip",
+    "size": 4425,
+    "sha256": "7577434a3203d86beae39af3d600c3691b781613f041a2e2ed31692d3f1a912f"
+   },
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false,
+    "fileCount": 2
+   }
+  },
+  {
+   "id": "Night City Interactions - Core RU 18452 2.1",
+   "modFolder": "Night City Interactions - Core RU 18452 2.1",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 18452,
+    "fileId": 173186,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/18452?tab=files&file_id=173186"
+   },
+   "version": "d2026.11.26.0",
+   "translates": [
+    {
+     "modId": 5519,
+     "name": "Night City Interactions - Core"
+    }
+   ],
+   "modlist": {
+    "insertAbove": "AVA_Output",
+    "fallbackInsertBelow": "Neon Nights - Defaults"
+   },
+   "archive": {
+    "localFileName": "Night City Interactions - Core 4.1.1 18452 2.1 2026-11-03T18-18Z YfTif7dz1.rar",
+    "size": 2847,
+    "sha256": "222e8c191b65823a7974bfb87c56d882f200fee585f50744d4e0bdbf87f8a055"
+   },
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false,
+    "fileCount": 3
+   }
+  },
+  {
+   "id": "CallList-VehicleDetailsOverlay-CET-RU 20424 1.6",
+   "modFolder": "CallList-VehicleDetailsOverlay-CET-RU 20424 1.6",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 20424,
+    "fileId": 104388,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/20424?tab=files&file_id=104388"
+   },
+   "version": "d2026.11.26.0",
+   "translates": [
+    {
+     "modId": 18920,
+     "name": "Call List Vehicle Details Overlay - CET"
+    }
+   ],
+   "modlist": {
+    "insertAbove": "AVA_Output",
+    "fallbackInsertBelow": "Neon Nights - Defaults"
+   },
+   "archive": {
+    "localFileName": "CallList-VehicleDetailsOverlay-CET-RU-20424-1-6-1742425711.zip",
+    "size": 6535,
+    "sha256": "61d8367edb149cf67d2f6530c8eb387cdf0e28c9a30ab822bb8a9e970684d541"
+   },
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false,
+    "fileCount": 1
+   }
+  },
+  {
+   "id": "Curbside RU 39020 1",
+   "modFolder": "Curbside RU 39020 1",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 39020,
+    "fileId": 180932,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/39020?tab=files&file_id=180932"
+   },
+   "version": "d2026.11.26.0",
+   "translates": [
+    {
+     "modId": 35922,
+     "name": "Curbside - Improved Vehicle Summoning"
+    }
+   ],
+   "modlist": {
+    "insertAbove": "AVA_Output",
+    "fallbackInsertBelow": "Neon Nights - Defaults"
+   },
+   "archive": {
+    "localFileName": "Curbside RU 39020 1 2026-11-19T19-16Z RXDpXN26D.zip",
+    "size": 1401,
+    "sha256": "41f9ee9dbe1ab1bd166caa22d5de818e20f0597895c73d9fd6af477d96559113"
+   },
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "to": "",
+    "fomod": false,
+    "fileCount": 1
    }
   },
   {
@@ -912,6 +1310,260 @@
    }
   },
   {
+   "id": "Crowd Variety Restored RU 37247 1.0.5 (11.12)",
+   "modFolder": "Crowd Variety Restored RU 37247 1.0.5 (11.12)",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 37247,
+    "fileId": 175967,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/37247?tab=files&file_id=175967"
+   },
+   "archive": {
+    "localFileName": "Crowd Variety Restored Russian Translation-37247-175967.zip",
+    "size": 7904,
+    "sha256": "adba6607954379430e7af749b3b49a002757cde2ae277d0f489b4feb5e2a96c9"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "r6/scripts/Crowd Variety Restored/CrowdVarietyRestored.reds",
+      "r6/scripts/Crowd Variety Restored/CrowdVarietyRestored.reds"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Crowd Variety Restored RU 37247 1.0.5 (11.12)",
+    "en": "Crowd Variety Restored RU 37247 1.0.5 (11.12)"
+   },
+   "modlist": {
+    "insertAbove": "Crowd Variety Restored 34908 1.0.6 (11.12)",
+    "fallbackInsertBelow": "Crowd Walks Restored 34789 1.0.1 (11.12)"
+   }
+  },
+  {
+   "id": "Looting QoL RU 25510 1.0 (11.12)",
+   "modFolder": "Looting QoL RU 25510 1.0 (11.12)",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 25510,
+    "fileId": 127007,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/25510?tab=files&file_id=127007"
+   },
+   "archive": {
+    "localFileName": "LootingQoL_RUS-25510-127007.zip",
+    "size": 1119,
+    "sha256": "e097067722438c1726b266281b1c9bfd7f1c4ded839a626ae59cef4cfe2388c5"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/LootingQoL_RUS.archive",
+      "archive/pc/mod/LootingQoL_RUS.archive"
+     ],
+     [
+      "archive/pc/mod/LootingQoL_RUS.archive.xl",
+      "archive/pc/mod/LootingQoL_RUS.archive.xl"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Looting QoL RU 25510 1.0 (11.12)",
+    "en": "Looting QoL RU 25510 1.0 (11.12)"
+   },
+   "modlist": {
+    "insertAbove": "Looting QoL 14730 2.3 (11.12)",
+    "fallbackInsertBelow": "Find-EX 8340 1.2.0 (11.12)"
+   }
+  },
+  {
+   "id": "Actual Chrome Compression RU 20380 1.0.0 (11.12)",
+   "modFolder": "Actual Chrome Compression RU 20380 1.0.0 (11.12)",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 20380,
+    "fileId": 104237,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/20380?tab=files&file_id=104237"
+   },
+   "archive": {
+    "localFileName": "Actual Chrome Compression RU-20380-104237.zip",
+    "size": 1678,
+    "sha256": "9e5311b9961dbad3471292a2dc981ac6aca0d84d8de4f1aef32210f148ee9bf1"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/Actual Chrome Compression Ru.archive",
+      "archive/pc/mod/Actual Chrome Compression Ru.archive"
+     ],
+     [
+      "archive/pc/mod/Actual Chrome Compression Ru.archive.xl",
+      "archive/pc/mod/Actual Chrome Compression Ru.archive.xl"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Actual Chrome Compression RU 20380 1.0.0 (11.12)",
+    "en": "Actual Chrome Compression RU 20380 1.0.0 (11.12)"
+   },
+   "modlist": {
+    "insertAbove": "Actual Chrome Compression 14044 1.0.0 (11.12)",
+    "fallbackInsertBelow": "Enemy Melee Moves Unlocked 34153 1.0.0 (11.12)"
+   }
+  },
+  {
+   "id": "Trigger Mode Control RU 21857 3.0.3 (11.12)",
+   "modFolder": "Trigger Mode Control RU 21857 3.0.3 (11.12)",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 21857,
+    "fileId": 172197,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/21857?tab=files&file_id=172197"
+   },
+   "archive": {
+    "localFileName": "Trigger Mode Control_RU-21857-172197.zip",
+    "size": 4334,
+    "sha256": "9a6f233f1f8f455f88b8366ae3b32f2f415bc72fe8fcb322ae517badc2608e41"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/TriggerModeControl.archive",
+      "archive/pc/mod/TriggerModeControl.archive"
+     ],
+     [
+      "archive/pc/mod/TriggerModeControl.archive.xl",
+      "archive/pc/mod/TriggerModeControl.archive.xl"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Trigger Mode Control RU 21857 3.0.3 (11.12)",
+    "en": "Trigger Mode Control RU 21857 3.0.3 (11.12)"
+   },
+   "modlist": {
+    "insertAbove": "Trigger Mode Control 13077 3.0.4 (11.12)",
+    "fallbackInsertBelow": "Extra Iconics 15889 (10.12)"
+   }
+  },
+  {
+   "id": "Nova Optics RU 32391 1.4.2 (11.12)",
+   "modFolder": "Nova Optics RU 32391 1.4.2 (11.12)",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 32391,
+    "fileId": 158945,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/32391?tab=files&file_id=158945"
+   },
+   "archive": {
+    "localFileName": "Nova Optics RU-32391-158945.zip",
+    "size": 14813,
+    "sha256": "cfeb261fb32ee65063b1a66160209abeaebc541dedfd2e03f8a4b8c865fa35cb"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/NovaOptics/init.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/NovaOptics/init.lua"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Nova Optics RU 32391 1.4.2 (11.12)",
+    "en": "Nova Optics RU 32391 1.4.2 (11.12)"
+   },
+   "modlist": {
+    "insertAbove": "Nova Optics 29190 1.4.2 (11.12)",
+    "fallbackInsertBelow": "Kiroshi Night Vision Mod 2.1 8326 2.1 2026"
+   }
+  },
+  {
+   "id": "The Grid RU 35496 1.0.1 (11.12)",
+   "modFolder": "The Grid RU 35496 1.0.1 (11.12)",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 35496,
+    "fileId": 167112,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/35496?tab=files&file_id=167112"
+   },
+   "archive": {
+    "localFileName": "The Grid Russian Translation-35496-167112.zip",
+    "size": 4246,
+    "sha256": "ec39b503e2a78a1b0e78eec1a0a1aa6c37422466ccae1ecfc0d76922d797950f"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "r6/scripts/TheGrid/GridSettings.reds",
+      "r6/scripts/TheGrid/GridSettings.reds"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "The Grid RU 35496 1.0.1 (11.12)",
+    "en": "The Grid RU 35496 1.0.1 (11.12)"
+   },
+   "modlist": {
+    "insertAbove": "The Grid 34592 1.0.1 (11.12)",
+    "fallbackInsertBelow": "Nova LUT 4 11622 4.0.0 (11.12)"
+   }
+  },
+  {
+   "id": "Nova City 2 RU 21229 2.5.1 (11.12)",
+   "modFolder": "Nova City 2 RU 21229 2.5.1 (11.12)",
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 21229,
+    "fileId": 187175,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/21229?tab=files&file_id=187175"
+   },
+   "archive": {
+    "localFileName": "Nova City 2_RU-21229-187175.zip",
+    "size": 5670,
+    "sha256": "3f6b1e5d09f480225e0b49fb226fc98e5946dd0513d01ab964bcf90c56426b03"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/WeatherSwitcher/Resources/customWeatherStates.json",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/WeatherSwitcher/Resources/customWeatherStates.json"
+     ],
+     [
+      "red4ext/plugins/NovaCity/scripts/NovaCityConfig.reds",
+      "red4ext/plugins/NovaCity/scripts/NovaCityConfig.reds"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Nova City 2 RU 21229 2.5.1 (11.12)",
+    "en": "Nova City 2 RU 21229 2.5.1 (11.12)"
+   },
+   "modlist": {
+    "insertAbove": "Nova City 2 12490 2.5.1 (11.12)",
+    "fallbackInsertBelow": "Weather Switcher 18027 (11.12)"
+   }
+  },
+  {
    "id": "DigitalVixen Core RU",
    "modFolder": "DigitalVixen Core RU",
    "nexus": {
@@ -971,403 +1623,6 @@
     "fomod": false,
     "fileCount": 1
    }
-  },
-  {
-   "id": "Better Loot Markers RU 28173 1.4.0 2026",
-   "modFolder": "Better Loot Markers RU 28173 1.4.0 2026",
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 28173,
-    "fileId": 165932,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/28173?tab=files&file_id=165932"
-   },
-   "version": "1.4.0",
-   "translates": [
-    {
-     "modId": 3486,
-     "name": "Better Loot Markers"
-    }
-   ],
-   "modlist": {
-    "insertAbove": "Better Loot Markers 3486 1.4.1 2026",
-    "fallbackInsertBelow": "Neon Nights - Defaults"
-   },
-   "archive": {
-    "localFileName": "BetterLootMarkersRU-28173-165932.zip",
-    "size": 5532,
-    "sha256": "1ca97294846ca6583af181e3aed374065b4db613716cb21054284cb1ff2a775e"
-   },
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "fileCount": 1
-   }
-  },
-  {
-   "id": "Autoloot RU 14522 3.14.0 2026",
-   "modFolder": "Autoloot RU 14522 3.14.0 2026",
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 14522,
-    "fileId": 175391,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/14522?tab=files&file_id=175391"
-   },
-   "version": "3.14.0",
-   "translates": [
-    {
-     "modId": 5202,
-     "name": "Autoloot"
-    }
-   ],
-   "modlist": {
-    "insertAbove": "Autoloot 5202 3.14.0 2026",
-    "fallbackInsertBelow": "Neon Nights - Defaults"
-   },
-   "archive": {
-    "localFileName": "AutoLootRU-14522-175391.zip",
-    "size": 4693,
-    "sha256": "8f8f44f4d99cf66e6679951e7572215de34afec63a50da76db01b3b763c14300"
-   },
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "fileCount": 1
-   }
-  },
-  {
-   "id": "Load Begone RU 37043 3.4.0 2026",
-   "modFolder": "Load Begone RU 37043 3.4.0 2026",
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 37043,
-    "fileId": 172717,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/37043?tab=files&file_id=172717"
-   },
-   "version": "3.4.0",
-   "translates": [
-    {
-     "modId": 8144,
-     "name": "Load Begone"
-    }
-   ],
-   "modlist": {
-    "insertAbove": "Load Begone 8144 3.4.0 2026",
-    "fallbackInsertBelow": "Neon Nights - Defaults"
-   },
-   "archive": {
-    "localFileName": "LoadBegoneRU-37043-172717.zip",
-    "size": 2698,
-    "sha256": "ed22fa6d9da3e09b780973e45b60b62d9b0d36a19b5a285bcbf0255450b2f926"
-   },
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "fileCount": 1
-   }
-  },
-  {
-   "id": "Say Something Damn It RU 22270 1.18.1 2026",
-   "modFolder": "Say Something Damn It RU 22270 1.18.1 2026",
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 22270,
-    "fileId": 175064,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/22270?tab=files&file_id=175064"
-   },
-   "version": "1.18.1",
-   "translates": [
-    {
-     "modId": 22228,
-     "name": "Say Something Damn It"
-    }
-   ],
-   "modlist": {
-    "insertAbove": "Say Something Damn It 22228 1.18.1 2026",
-    "fallbackInsertBelow": "Neon Nights - Defaults"
-   },
-   "archive": {
-    "localFileName": "SaySomethingDamnItRU-22270-175064.zip",
-    "size": 4757,
-    "sha256": "e15e053297344df4069ed34abd51467137a660bae5bdc7b9cdc8b1f17533dba1"
-   },
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "fileCount": 1
-   }
-  },
-  {
-   "id": "Immersive V Dialogue Expanded RU 24467 1.2.2 2026",
-   "modFolder": "Immersive V Dialogue Expanded RU 24467 1.2.2 2026",
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 24467,
-    "fileId": 123067,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/24467?tab=files&file_id=123067"
-   },
-   "version": "1.2.2",
-   "translates": [
-    {
-     "modId": 24377,
-     "name": "Immersive V Dialogue Expanded"
-    }
-   ],
-   "modlist": {
-    "insertAbove": "Immersive V Dialogue Expanded 24377 1.1.0 2026",
-    "fallbackInsertBelow": "Neon Nights - Defaults"
-   },
-   "archive": {
-    "localFileName": "ImmersiveVDialogueExpandedRU-24467-123067.zip",
-    "size": 15108650,
-    "sha256": "5c10668a585483a67b28f213e964a14e6c3699d4f0a061ce0f6c479e8ba5e3d7"
-   },
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "fileCount": 429
-   }
-  },
-  {
-   "id": "Auto Drive Enhanced RU 23229 0.0.0.22 2026",
-   "modFolder": "Auto Drive Enhanced RU 23229 0.0.0.22 2026",
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 23229,
-    "fileId": 171034,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/23229?tab=files&file_id=171034"
-   },
-   "version": "0.0.0.22",
-   "translates": [
-    {
-     "modId": 23157,
-     "name": "Auto Drive Enhanced"
-    }
-   ],
-   "modlist": {
-    "insertAbove": "Auto Drive Enhanced 23157 0.0.0.22 2026",
-    "fallbackInsertBelow": "Neon Nights - Defaults"
-   },
-   "archive": {
-    "localFileName": "AutoDriveEnhancedRU-23229-171034.zip",
-    "size": 65247,
-    "sha256": "ff635d7d15ccf6c80a34a1ce3a868626dbef11f4522109cc54cde8381895f348"
-   },
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "fileCount": 2
-   }
-  },
-  {
-   "id": "Taxi Work in Night City RU 16336 0.4.7",
-   "modFolder": "Taxi Work in Night City RU 16336 0.4.7",
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 16336,
-    "fileId": 171948,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/16336?tab=files&file_id=171948"
-   },
-   "version": "d2026.11.26.0",
-   "translates": [
-    {
-     "modId": 15624,
-     "name": "Taxi Work in Night City"
-    }
-   ],
-   "modlist": {
-    "insertAbove": "AVA_Output",
-    "fallbackInsertBelow": "Neon Nights - Defaults"
-   },
-   "archive": {
-    "localFileName": "Taxi Work in Night City RU 16336 0.4.7 2026-11-01T09-38Z FKtYKrCCX.zip",
-    "size": 4425,
-    "sha256": "7577434a3203d86beae39af3d600c3691b781613f041a2e2ed31692d3f1a912f"
-   },
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "fileCount": 2
-   }
-  },
-  {
-   "id": "Night City Interactions - Core RU 18452 2.1",
-   "modFolder": "Night City Interactions - Core RU 18452 2.1",
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 18452,
-    "fileId": 173186,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/18452?tab=files&file_id=173186"
-   },
-   "version": "d2026.11.26.0",
-   "translates": [
-    {
-     "modId": 5519,
-     "name": "Night City Interactions - Core"
-    }
-   ],
-   "modlist": {
-    "insertAbove": "AVA_Output",
-    "fallbackInsertBelow": "Neon Nights - Defaults"
-   },
-   "archive": {
-    "localFileName": "Night City Interactions - Core 4.1.1 18452 2.1 2026-11-03T18-18Z YfTif7dz1.rar",
-    "size": 2847,
-    "sha256": "222e8c191b65823a7974bfb87c56d882f200fee585f50744d4e0bdbf87f8a055"
-   },
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "fileCount": 3
-   }
-  },
-  {
-   "id": "CallList-VehicleDetailsOverlay-CET-RU 20424 1.6",
-   "modFolder": "CallList-VehicleDetailsOverlay-CET-RU 20424 1.6",
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 20424,
-    "fileId": 104388,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/20424?tab=files&file_id=104388"
-   },
-   "version": "d2026.11.26.0",
-   "translates": [
-    {
-     "modId": 18920,
-     "name": "Call List Vehicle Details Overlay - CET"
-    }
-   ],
-   "modlist": {
-    "insertAbove": "AVA_Output",
-    "fallbackInsertBelow": "Neon Nights - Defaults"
-   },
-   "archive": {
-    "localFileName": "CallList-VehicleDetailsOverlay-CET-RU-20424-1-6-1742425711.zip",
-    "size": 6535,
-    "sha256": "61d8367edb149cf67d2f6530c8eb387cdf0e28c9a30ab822bb8a9e970684d541"
-   },
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "fileCount": 1
-   }
-  },
-  {
-   "id": "Curbside RU 39020 1",
-   "modFolder": "Curbside RU 39020 1",
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 39020,
-    "fileId": 180932,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/39020?tab=files&file_id=180932"
-   },
-   "version": "d2026.11.26.0",
-   "translates": [
-    {
-     "modId": 35922,
-     "name": "Curbside - Improved Vehicle Summoning"
-    }
-   ],
-   "modlist": {
-    "insertAbove": "AVA_Output",
-    "fallbackInsertBelow": "Neon Nights - Defaults"
-   },
-   "archive": {
-    "localFileName": "Curbside RU 39020 1 2026-11-19T19-16Z RXDpXN26D.zip",
-    "size": 1401,
-    "sha256": "41f9ee9dbe1ab1bd166caa22d5de818e20f0597895c73d9fd6af477d96559113"
-   },
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false,
-    "fileCount": 1
-   }
-  },
-  {
-   "id": "Neon Nights - RU Names",
-   "modFolder": "Neon Nights - RU Names",
-   "nexus": {},
-   "version": "1.0",
-   "translates": [],
-   "own": true,
-   "modlist": {
-    "insertAbove": "Neon Nights - Archive Order",
-    "fallbackInsertBelow": "Neon Nights - Defaults"
-   },
-   "archive": {
-    "localFileName": ""
-   },
-   "install": {
-    "type": "bundled",
-    "note": "Our own mod: its folder comes with the base install (own files). The pack only switches it on."
-   },
-   "displayName": {
-    "ru": "Русские названия вещей из модов",
-    "en": "Russian names of mod items"
-   }
-  },
-  {
-   "id": "Project Capricorn RU 37250 1.3.2 2026",
-   "modFolder": "Project Capricorn RU 37250 1.3.2 2026",
-   "nexus": {
-    "game": "cyberpunk2077",
-    "modId": 37250,
-    "fileId": 183027,
-    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/37250?tab=files&file_id=183027"
-   },
-   "version": "1.3.2",
-   "translates": [
-    {
-     "modId": 36701,
-     "name": "Project Capricorn"
-    }
-   ],
-   "modlist": {
-    "insertAbove": "Project Capricorn 36701 1.3.3 2026",
-    "fallbackInsertBelow": "Buttslinger Quickmelee"
-   },
-   "archive": {
-    "localFileName": "Project Capricorn RU 37250 1.3.2 2026-11-23T19-31Z ujWojT40i.zip",
-    "size": 96950363,
-    "sha256": "d43892c9a3785e4c1ef7dd667ff64537c32b77269a617d8b6c81add737b78803"
-   },
-   "install": {
-    "type": "copyAll",
-    "from": "",
-    "to": "",
-    "fomod": false
-   },
-   "notes": "Полная копия мода с русским текстом и голосом (версия 1.3.2 поверх 1.3.3 основы). Проверено Funky 01.12: работает.",
-   "displayName": {
-    "ru": "Project Capricorn: русский перевод",
-    "en": "Project Capricorn: Russian translation"
-   }
   }
- ],
- "changes": [
-  "14.11: под 0.1.2 — якоря DigitalVixenCore, RedFunctions, Lizzie's Braindances переименованы на новые версии.",
-  "0.1.3 (2026-11-17): +5 переводов к новым модам — Better Loot Markers RU, Autoloot RU, Load Begone RU, Say Something Damn It RU, Immersive V Dialogue Expanded RU (русская озвучка).",
-  "0.1.4 (2026-11-19): +Auto Drive Enhanced RU 23229; +Neon Nights - RU Names — наш перевод названий предметов модов (3 517 строк, ИИ), новый тип установки 'bundled'.",
-  "26.11: +4 перевода людей с Nexus (у игрока скачиваются с Nexus, проверка sha256): Taxi Work in Night City RU 16336 (ValikBLR), Night City Interactions - Core RU 18452 (Masuryan), CallList-VehicleDetailsOverlay-CET-RU 20424 (Lavallet), Curbside RU 39020 (infinitirusorg). Сверены с нашими версиями модов (ключи/код). ИИ-строки Taxi Work 15624 из RU Names убраны.",
-  "04.12: +Project Capricorn RU 37250 (LIGINBILI) к Project Capricorn 36701; разрешение — Юридические 01.12."
  ]
 }
