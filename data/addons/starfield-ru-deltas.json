@@ -1,0 +1,4080 @@
+{
+ "schema": 1,
+ "modlistId": "starfield",
+ "generated": "2026-12-22",
+ "store": "https://raw.githubusercontent.com/funkyplaytv/ru-deltas/main/starfield",
+ "folder": "RU++ Тексты (FunkyPlay 15.12)",
+ "onlyWith": "ru",
+ "files": [
+  {
+   "modFolder": "Lexington - Lex",
+   "plugin": "1_Lex.esm",
+   "source": "a47e91d8e6d62e898c58e737619a1e86c6a6330da743a930ded5358e934dc356",
+   "result": "1dcd46c91e7e127e336824623a3689165611f603299e225b6b8e48372d3da17f",
+   "delta": "1_Lex.esm.fprd",
+   "deltaSha256": "f3bb282b330375a2871f04e4dda8f01ff46ac0939e4a5ae7680f879bb6d580c5",
+   "content": "df31d343a01ed3175e3c463b039dc82f94983ac316ec9fb848c51ebb60e48ca9",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "50 GS - 50GS - MEF - Small Master",
+   "plugin": "50GS.esm",
+   "source": "d1cfb199783c9a4125faf72ba03113b8a1b9594038320aae70d0aeeb69dd34aa",
+   "result": "27743116dedd715833ec30e3b6737cc2b91601694f85d34bf05389901ae622f2",
+   "delta": "50GS.esm.fprd",
+   "deltaSha256": "28bf216ab85b66db192775e659007ea44b1ccf49b0ba2b6c3bea29e82463dbfe",
+   "content": "20f1a4dce0c527885d679efe8b005216e23c63745e02906d68e3b99e35d064c7",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/shatteredspace_ru.DLSTRINGS",
+     "sha256": "64b2f4fe9f4e38cff045064a0f95f2dee7b4f01f1383a60921b9f73e791031e5"
+    }
+   ]
+  },
+  {
+   "modFolder": "Accurate Aiming",
+   "plugin": "AccurateADS.esm",
+   "source": "c899885c9237c50bb4325d58d033fabb8b38d32b9d78e22ac02ab8e80ca0cee7",
+   "result": "50adf4ab54fce9a9d587d11f82de2d3ae8f50df05d95b0da08c344f84dbb0199",
+   "delta": "AccurateADS.esm.fprd",
+   "deltaSha256": "7ac7d13392854f9deb55cda5d9d61fde1294d4f724dd4831229ba7ec57aff670",
+   "content": "34e090863e68546001ecbdd56b489b5ae03b53ee6364a5cd91eea60a30d2ef0b"
+  },
+  {
+   "modFolder": "Environmental Resistances Overhaul - Environmental Resistances Overhaul - Default",
+   "plugin": "aesenvironmentalconditioning.esm",
+   "source": "f7dc418f14f0048c7e0988315b48f9e7ad38c9dcc0e47a1a0871bce68d47e1a4",
+   "result": "e43193216bf1de15c347cbd2edf0f46fc533dca68d473e77d979f48e130ab612",
+   "delta": "aesenvironmentalconditioning.esm.fprd",
+   "deltaSha256": "8e76ed66e3925857e96a58c02acb6c3ff0c503ac45f20a24baee1a1b56b910ef",
+   "content": "7b611de494b3ff4cc5d8304152167fd832f369302d4807734901020c65bb41d5",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "AkiRacer - Akiracer",
+   "plugin": "Akiracer.esm",
+   "source": "7652e6a8997d5ecda0613bb74e7900ec9f6a11f76f45741094f187b4e7728678",
+   "result": "d1f857e9c4de590923224530058fa81ae6b01ca3a699a1db247334503b31b203",
+   "delta": "Akiracer.esm.fprd",
+   "deltaSha256": "092f4d2dfd4f1d9dd13609e3b8a901a887546876a2fb8662db6cf00554e32346",
+   "content": "4a7f5275aa2c16b3a6a64abf89bed8ca53eb3fbbc66183bbe1eb54eeb81d5f75",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Alternate Paradiso Solution - Eat The Rich - Alternate Paradiso Solution",
+   "plugin": "AlternateParadisoETR.esm",
+   "source": "a1669a9c127f6c5f92a1459956a3337b09aa9114608881c339a4a8fa5b450276",
+   "result": "06b69a6835e3234389fc94ab290488b8269ad31832445b0182341305e47164b6",
+   "delta": "AlternateParadisoETR.esm.fprd",
+   "deltaSha256": "96ceb26246692bf7ef33bcfedb03bed8b2d6968ade0821f2566c67ad7ef0f6a9",
+   "content": "c59c7de4de0360c08d5225fe4b7064456b87cfc4ca764c6595dbec124e6b7f70",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.ILSTRINGS",
+     "sha256": "91c9136158a47a945ac2835467fcdc2f7887ea6d36ba4a1564fea49efff8c880"
+    }
+   ]
+  },
+  {
+   "modFolder": "Andreja Redux",
+   "plugin": "Andreja Redux.esm",
+   "source": "a770864529e66f57b9c406ee25d6936eb8be2ad2f23db92e606c5ff1994d4635",
+   "result": "38adcc5be9f78cd2f28eb27c829da88dad207cbcc98799e9b9fa20b5121af175",
+   "delta": "Andreja Redux.esm.fprd",
+   "deltaSha256": "60418dbaa0f173016b8dcc5ef3f06df4de005a1ee70e7120ad4eebfa22782d69",
+   "content": "c78ef78d39b2a90128e4e0218ddcadeacab7ae9addf0df31a4e159683b8712d8",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Old World 50 Cal Barrett M82 M95 (Standalone and Replacer) - 50CalSniper-Standalone",
+   "plugin": "AntiMaterielRifle.esm",
+   "source": "94e410ae670e5693271fbdbf9351632616f89386cf8841e576a8fba81eb259a7",
+   "result": "70000353e4bc796f29a3185cc4c9706dbac8bc0c423f70570bde0e7ddd107978",
+   "delta": "AntiMaterielRifle.esm.fprd",
+   "deltaSha256": "f0833b5723ee5210b669679c11e6c4f589d15b3381cc3634d1b2c810aaec60eb",
+   "content": "0877c1c9fcb8ec0f429fa688fedf81e4910a74d05d0f8efe4d23d711a01f3646",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "The Vault - The Vault - Main 1.2.3",
+   "plugin": "arc_vault.esm",
+   "source": "2df2357d538e5eeaa3e0928a650157f9a1b87378dba084c3fe4113e7f5c3a127",
+   "result": "9834d2360c81cbb6184ef4578d8829fc61808215da2fe7f4432b6aeec7fc9d12",
+   "delta": "arc_vault.esm.fprd",
+   "deltaSha256": "7dde676dce373511e6382ff0c10f6e90e226b7af172a12b9a2bd28beddebf4f7",
+   "content": "4e92a9c8a0edc13a9ef8c8aafae335a252608a5d43f314c474ddea4ec8ca1a73",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Lived-In Outposts",
+   "plugin": "Aurie_LivedInOutposts.esm",
+   "source": "9ef9e1179819ca4cf11955d2a99b6f5ca7edabf52befdbbc77f705869e3352e3",
+   "result": "73359088403d243b5c3fbaf8dc6c1ca21788fa1a9979ae1afba06b7e2ab83edc",
+   "delta": "Aurie_LivedInOutposts.esm.fprd",
+   "deltaSha256": "d5061ffdb54a4c86c13a2163b392b6a034f618fbc11a82b8fa3a519ed029c038",
+   "content": "badbc5222d8e4792f10a56ce73573cb0163e43309099c730edd6e024a0bd99d4",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.STRINGS",
+     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
+    }
+   ]
+  },
+  {
+   "modFolder": "Aurie's Temple Quest Fixes (Power From Beyond) - Temple Quest Fixes",
+   "plugin": "Aurie_TempleQuestFixes.esm",
+   "source": "99413b43a706b74b159ddc9937951dcfac6f6ddc457253d2b919789521ef4433",
+   "result": "30a30db4ee5ff5fe27b203689236e93e3493bc89813c32a4f6356fecd10897e3",
+   "delta": "Aurie_TempleQuestFixes.esm.fprd",
+   "deltaSha256": "76f853f7627352fbc1d7bd9a3fd9c626c47a7f56f118c9c0762b764110c15b1b",
+   "content": "5b9af6bf2508aa2d99b30384fea4b6aa6a4209ac57526873130ebfda56484ace",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Autumn MacMillan Redux",
+   "plugin": "Autumn Redux.esm",
+   "source": "1e9673fabba917c9cbc7098e7017b0c3bdd4a81ccddd07f6b559fab21ea51746",
+   "result": "07db9c9408237020584cf7cfeb2f58ec01c628107e5692fb1598ad2328079629",
+   "delta": "Autumn Redux.esm.fprd",
+   "deltaSha256": "fd3cd58fb09e08aa1f2a189a9975f312486d5132427c93a3de67a2e38f3cdf0b",
+   "content": "4ef0f12d505181f20cae369034ed5cb03d9dd126426fc19dcc0852502a48a89c",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Banshee",
+   "plugin": "Banshee.esm",
+   "source": "d77b171db0df57a7d7ba24b9584651d102acbdb02694f61e001b3e817e77e492",
+   "result": "c810adcf54e07cfdea66732c4a06b9c78b408a72ff2b16be5e3db3bdac8ccae2",
+   "delta": "Banshee.esm.fprd",
+   "deltaSha256": "4fe0baa7c4d366e39c8b4e55435ab17ba8a20b98436dd87e61ee9760fff9c952",
+   "content": "1ea7525b2f1187d95cfa6fb86f0af6be7f16a45011f4ff0f7b2f31f44ec30bbd",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Bedlam Patches - Bedlam Clutter Patch",
+   "plugin": "BedlamClutterPatch.esm",
+   "source": "5dbad895457768737c2a7b9587d413d81337b16ba11a2f69381249966a43cc21",
+   "result": "f0009d15c5a42a12290cc93a34a7ad7be461680c6e08e5a886b3e175c3760974",
+   "delta": "BedlamClutterPatch.esm.fprd",
+   "deltaSha256": "17fd626b1cf04694b79e5a5943f9de844cd48d1bb86e402eca14001658ac4e25",
+   "content": "f9250408fba26ce2fd9d820c18bcc9879ab3dd922b1217746b82056fe70826d7"
+  },
+  {
+   "modFolder": "Better Boarding Encounters (BBE)",
+   "plugin": "BetterBoardingEncounters.esm",
+   "source": "97dfb81bf87a1bd33f7908c0f4cf827f1bff77ae75d86fc57ec4a9ae1f95e099",
+   "result": "4d31c608efb4c1c0215aa1687aa70caaca7c0780a8b2bff624f572cbd9b14d44",
+   "delta": "BetterBoardingEncounters.esm.fprd",
+   "deltaSha256": "e3ba77262942b0f7f7de9fa4ba3ec48fac3fff9496aff1b0a03d278db1ab87f3",
+   "content": "042736fdd50b531cfa5fc2e2966528e9166c472c517107d645356371bd20fabe",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.ILSTRINGS",
+     "sha256": "91c9136158a47a945ac2835467fcdc2f7887ea6d36ba4a1564fea49efff8c880"
+    }
+   ]
+  },
+  {
+   "modFolder": "Breathe Without Backpacks",
+   "plugin": "BreatheWithoutBackpack.esm",
+   "source": "f906cdd75dade6a4d8625b658c2dd39d692b1d7b0d5cb45ac5c1c58cfda3d235",
+   "result": "a7329a967eeb283f148f0c11f0d7fef313137c509ec5c28b3c0c96c395169cbd",
+   "delta": "BreatheWithoutBackpack.esm.fprd",
+   "deltaSha256": "c8761fe3cfa5da27becb472782de3d66c9fc5aa652cb66578950e2d3a6282714",
+   "content": "1f7f0439b70034f12338096c4a5e530789594c28c75bfdea899653a66ef05e22",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Chameleon Improved - CI - Chameleon Improved",
+   "plugin": "ChameleonImproved.esm",
+   "source": "ec9ae25c09b7357326f97e450e0e38c808cebd3be2cc2e5589dc18f405f23e56",
+   "result": "989d8fb3c60d3326048ef7a542a0e5134cd0515a2a045d4fb40bedab17a296b4",
+   "delta": "ChameleonImproved.esm.fprd",
+   "deltaSha256": "6a858d7a3a956d57e2d5847aeb7681bcb394d58782b86f4a0fb5b55d1d7c6312",
+   "content": "ad692e912b693e0064e9b5dd8a000e008603adc84ec26b1717ff40ccd54c2c1e",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "The Cheat Terminal gir489 Edition",
+   "plugin": "CheatTerminal.esm",
+   "source": "34e233eb356a7c67a0852fa2fd84e7d7cdfa3c835d49ccc6a6091cdd04dbf122",
+   "result": "7ba87f9b54b53cb8ae15a0fa4655e152b2271066494c6cea2d2d7b3daf18ccc5",
+   "delta": "CheatTerminal.esm.fprd",
+   "deltaSha256": "64d39e90bd7d8bef2b12dec45aafe7040e2fa7e4c72725e7eb6bedb58b0d9d8e",
+   "content": "fe049b0847b4da6222ab5a60bc3a5a3716c77cb94891ac1bb2e18ded5bb4cc31",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.ILSTRINGS",
+     "sha256": "91c9136158a47a945ac2835467fcdc2f7887ea6d36ba4a1564fea49efff8c880"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.STRINGS",
+     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs00d_ru.STRINGS",
+     "sha256": "c1506d38f990bf5b5ccbe049f6d321c5fbb208d4b5c8582baca3e85db49933a6"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/shatteredspace_ru.STRINGS",
+     "sha256": "bced02faa675c24b015a940ae672b0071b4a089bcb3cf19c20e0b32a39b7cd49"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/kinggathcreations_spaceship_ru.STRINGS",
+     "sha256": "03a81f0e6f83d97ccea0349fa7267ffe57fe6577160716d2c2ba992891042359"
+    }
+   ]
+  },
+  {
+   "modFolder": "Crimson X Distributed - Crimson X Distributed (SM)",
+   "plugin": "Crimson X Distributed [SM].esm",
+   "source": "7a909a56a04879275284fbeb4d9001477ed9e6a89984acdbd51f959dd480ca34",
+   "result": "578f721de5d0c09c43d2870aff964ba9363021386e97e85cce0ebee52e8765f7",
+   "delta": "Crimson X Distributed [SM].esm.fprd",
+   "deltaSha256": "66232ab7d74eaea55a61fbba7265c3841bd3a6e47d56ac727e0f4ea67d429c98",
+   "content": "0e9d511870529865b44d263a6c46602e68b9b300e5ce3476af7bd78fa71a136f",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Crowd Citizens Tweaks",
+   "plugin": "CrowdCitizensTweaks.esm",
+   "source": "4c71abf038d2450194346396e649e7a95ac20bd9ada0233d3142490294d05099",
+   "result": "326ac29304646049e499725f5171ac9784659b36294b19936d47e1137e79ce05",
+   "delta": "CrowdCitizensTweaks.esm.fprd",
+   "deltaSha256": "6d5571aca1ad7ed062ec37fedc3970241cf4fdb7a5bff86ba7a3c6dba8fbd7cb",
+   "content": "f178d0e644ce5ab7b9b00e2a94961f52d638208344113167456d0e581d93c13a",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Delta Reforged - Delta Reforged v2.0.0",
+   "plugin": "DeltaReforged.esm",
+   "source": "1a7783d7fe58561320e66eaeab5a060524910f4a433099450e6d200408a7e12b",
+   "result": "f4b9efbb782e6ba5cc70dc88f60e09071fff144322e7988a3d4ea989b01750fa",
+   "delta": "DeltaReforged.esm.fprd",
+   "deltaSha256": "c2b891c6cda081b37bf51b593a11773d014fba3405c9c9515671dd3ddf454682",
+   "content": "c9fd41a3cea23774f6d353fe86370726fdf2f64916c6036aba098dacb19f6180"
+  },
+  {
+   "modFolder": "Desolation - POI Overhaul - Desolation",
+   "plugin": "Desolation.esm",
+   "source": "e0fe09935f649e0e84e100ccffb6960d8986b531fe05c70fbd4fa6979ba16c64",
+   "result": "e43ace9939d62fb93e064c085d41eac53c764ff3c84fd8033d1eb785a9c92c16",
+   "delta": "Desolation.esm.fprd",
+   "deltaSha256": "dd7999a966507b3b873032d123527ccb004e088ce6e899f0725d2b57be7c4b52",
+   "content": "b39cff9498de673c930453bfac95bbd51ce499a3f893a2e1053d9f77986f3353",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs00d_ru.STRINGS",
+     "sha256": "c1506d38f990bf5b5ccbe049f6d321c5fbb208d4b5c8582baca3e85db49933a6"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Destiny 2 - armor pack - Destiny 2 Armor",
+   "plugin": "Destiny2_armor.esm",
+   "source": "de7791946f31940bf64cc20ddf3a8b295e64c2c93d27a8faec96e3cc4d3e9cbc",
+   "result": "b52ae527608ce4424b3fdd5a1a4c16f74efd4dae586d5a6ae31b8453717ed279",
+   "delta": "Destiny2_armor.esm.fprd",
+   "deltaSha256": "2083a420932abaa465ad93ebbd5f88d65e18e463540b86b186555bd4dbfdd22b",
+   "content": "46c1280f8c04a704c142857ad31067cf895b5317ee54ac9bf1ead19192818bc3"
+  },
+  {
+   "modFolder": "Kang Tao G58 Dian - Dian",
+   "plugin": "Dian.esm",
+   "source": "7a7c69dfb169acdc635cc8234e409948365584315e5cc3bef8c50c4a843563a6",
+   "result": "684a7e344ee1f4966b1553c2627644f2c7668457f306aa0419e7fff8c41172ff",
+   "delta": "Dian.esm.fprd",
+   "deltaSha256": "da10d0ac72a74984ee90c9ce4a058b5e4a0789ae38330e19378892810b2e8fb2",
+   "content": "52b08bc4ef9ee7df802b93453cab6cb7f2428c4aa8732f6d3b6ea359a24a8396",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Dave's Astral Lounge Enhanced - DALE - Dave's Astral Lounge Enhanced",
+   "plugin": "DTDAstralLounge.esm",
+   "source": "91f6a17a3a884d339f920cbc473dc1317108ea2fe501652a5b1ac57dd96444b2",
+   "result": "f2387c7bc7d46be59496358db8f0486f897175d8e83a1235a4f039a6d43d3f27",
+   "delta": "DTDAstralLounge.esm.fprd",
+   "deltaSha256": "97f1f0843ea8b82879028545a42e8d5fcd0722167e001dad016c23d805dbb2d2",
+   "content": "8a0f3c74d39a106ccc63b8516c01c26162fcbda685a53e8eda149424af7896d9",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Fortuna Ship Habs - Fortuna Ship Hab",
+   "plugin": "DWN_FortunaPlayerShipHab.esm",
+   "source": "cad7d65f40f8a67b9366469028f83a7f71ed7183d7ef44205a1c8b58db23a614",
+   "result": "3e95e199ebecc3e474586306b0cfca7cb5f780c85d64202557647da62761f118",
+   "delta": "DWN_FortunaPlayerShipHab.esm.fprd",
+   "deltaSha256": "df08731ada15055374f7e8dc5b8eed4888c93715b50ffe0b684f86819e2e94c0",
+   "content": "ebbc3e7ddf49c414e71674125d5b3d1134b6bc5d273f04ed3b64352b9607fce9",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Human Activity on Earth - Man-made Points of Interest - Human Activity on Earth",
+   "plugin": "Earth POIs.esm",
+   "source": "ecdabafa65e3b76dbffe37fbe0d2cb517cf2e29b9b4615ab7abd5c088e19132d",
+   "result": "0a53be6c43a4d2ef61116bcfb59f48a5ca657d390839529b5c0654eccad94c4d",
+   "delta": "Earth POIs.esm.fprd",
+   "deltaSha256": "36ef742ff2425e28cb223d5710f134498eae3bd6de86b7874dae4d792d349da1",
+   "content": "2876abb2a67a2cbfdf8a3b13de9d2cb04d974f6227b302c44827f6d1617d2045",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Ecliptic Mercenary (Replacer or Standalone) - Ecliptic Merc (Replacer)",
+   "plugin": "Ecliptic_Merc_Z.esm",
+   "source": "5f326881c19364818b8e348e7a490896337461becbd48389b4ebb8a29e25758c",
+   "result": "4155d1de15eb31f0105a04de4f636ac0ee772f17d5b9ef3a184f026b86840209",
+   "delta": "Ecliptic_Merc_Z.esm.fprd",
+   "deltaSha256": "aa9d2a85a5bb6c8f5f815468578e2f4d3103bc0acc934349aaeeb61e93048f4c",
+   "content": "e411e8539b13228c2bc5732cc99ec1a3fe2742d52aa285fca346b5b21d54422f",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Spacers EIT Z Distributed - Spacers EIT Z Distributed (SM)",
+   "plugin": "EIT Z Distributed [SM].esm",
+   "source": "8f50d23cf5372c4673edf9bf50e956a36fae29343a34838de29663facd37ba2b",
+   "result": "c35ee24c36b3fa4f89309dd36e3230b5ddb2bba459f0c5b24d0b79ab4a96a6ae",
+   "delta": "EIT Z Distributed [SM].esm.fprd",
+   "deltaSha256": "8a8ce5c76e3aad5a4a0f2390526bda0f0a449bcfc9e3d812d1381a52f248ce26",
+   "content": "76b6349633e7f697c77f606012fd6110417695551de0a503c54abd89c42f1a87",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Eit Clothiers Plus - Legendary Mod Patch - Eit Clothiers Legendary Patch (Vanilla and VBB)",
+   "plugin": "Eit_Clothiers_Z_legendaryPatch.esm",
+   "source": "e3a605e4a89985378a33a9b46ac921ad87a3d0754ae0e0dd7e9dc92eceaf1873",
+   "result": "2aefdc57cd2679159a8db0ad40b35a0ad65630109f3cfae46662a72c1d079694",
+   "delta": "Eit_Clothiers_Z_legendaryPatch.esm.fprd",
+   "deltaSha256": "e707e24659af574b405b4f7aff1d1cc126e67d7f8ea09ffcc0222b63a39bdfcb",
+   "content": "984a621cd19a5f04e47a2e0cf2b7f77feeba60e9be4eec640f447be2ccdf1142",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "El Jefe Space Combat AI",
+   "plugin": "El Jefe Space Combat AI.esm",
+   "source": "cd398461ed1821d85aa20c7e20a1e1f0f78b20a33dd9599fbef9f0b345e5507d",
+   "result": "a7cc491096188c7e452bb4c6ea084e00400c2a2c1ccc872e343fdfea8d1f49f1",
+   "delta": "El Jefe Space Combat AI.esm.fprd",
+   "deltaSha256": "41dad3fde695db39cc310e31c386b99f40bbd23d4d2a2bb4ffe33e7ffc539721",
+   "content": "d981cca9f53f477cf8cea9c80a14161dda029f899a8602a26526ba2eba0cd625",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Eli's Akila Stretch Home Overhaul - Eli's Akila Home 1.2.0",
+   "plugin": "Eli_SHO_AkilaPoor.esm",
+   "source": "77fcfb94234ebb8b1749ab9d31c2d33910d2392fef205dccd14539535a0556fb",
+   "result": "aa24dc68532718ece7f4a93e11be5682f8f8738605477384ffedcd5b6725e915",
+   "delta": "Eli_SHO_AkilaPoor.esm.fprd",
+   "deltaSha256": "2a179e58b2142d6ad034895d8c02f7a1055e9b652bd2f0e8eb79d324c4b29509",
+   "content": "8ed5f791b87a01e36570c1a5b1a647c20b5ed46b39f49e04d2856fef882bbff5",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.STRINGS",
+     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
+    }
+   ]
+  },
+  {
+   "modFolder": "Elite Sniper Outfit",
+   "plugin": "EliteSniperOutfit.esm",
+   "source": "4dba4c940c983c309404dcb1d71a2a7256bd875c2cd9857ec81002daf5ce88a4",
+   "result": "76c4482725d0bad6584aeb822ecfc9f890b9436462f4f8f071443be643ad2d8c",
+   "delta": "EliteSniperOutfit.esm.fprd",
+   "deltaSha256": "f3e09bd189480f2648294bc1feaef8b1b693ee20319e8e18211607e617bdab0a",
+   "content": "d456f2acd516c99ceb2f03532b9d7088c270989843e83554654dd5ce36331b55"
+  },
+  {
+   "modFolder": "Elysium 2154 - AKM - elysiumAKM",
+   "plugin": "elysiumAKM.esm",
+   "source": "391b87da3bf6bd76f0f6c4b9c79eed87be0ba6892a6e1311926a3287d5c5879e",
+   "result": "9458f6371a48176f63de258c1e186e6183a91c47927f14fc5d97bfe71c981f41",
+   "delta": "elysiumAKM.esm.fprd",
+   "deltaSha256": "f857030e489c656625c443bfa82c19f1e03eb8bad4da9bc85e5b570870f1108e",
+   "content": "0b5541f3b1aeb6a026e88675825fcbe9532d4aeb6a426033ad4ab50767345a0c",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Enemies Boarding My Ship",
+   "plugin": "Encounters_Boarding_MyShip.esm",
+   "source": "4df6f27de7975305dc6ff5ed6bab93e4aa14b26e838171ecd12a44a4fa3be62f",
+   "result": "c1f388712fa6e9555cda816a9003731887c177ccfc98ace9af9266fd21f82469",
+   "delta": "Encounters_Boarding_MyShip.esm.fprd",
+   "deltaSha256": "938a7d07c1230cfd7ce876ee5b8c3c41a2332f7e2213ee497c01bf19e9a310ec",
+   "content": "0eeb0166b67ee8d1b48594fab45c008393e520800261cc00a35e15240b8d657a"
+  },
+  {
+   "modFolder": "Enhanced Surrender - Enhanced Surrender V1.2",
+   "plugin": "EnhancedSurrender.esm",
+   "source": "ca9864da484aedb89ea6e83bfce7bc2aa28a9473b6f653ee7a14167d77d9a226",
+   "result": "18b737245a512fe00996a3881d1c246d28c7fa01dbab67d22561b80f8c3bfbce",
+   "delta": "EnhancedSurrender.esm.fprd",
+   "deltaSha256": "73bd9a922d13cbff0e3f0e48aa5cf15230bc3c8596f81b48d1ba425033fd11fa",
+   "content": "9a0b8ce9d5a94590d2626d89a2984c7e09c38ae58c870c64f10125a547a3b329",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs00d_ru.STRINGS",
+     "sha256": "c1506d38f990bf5b5ccbe049f6d321c5fbb208d4b5c8582baca3e85db49933a6"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Shadow Freight - Smuggling Contracts - Shadow Freight - Smuggling Contracts v2.0.3",
+   "plugin": "EtchRadiantDeliveries.esm",
+   "source": "6a0fc7d5510528cacd43f873f35fe4b90a106248f351291b2362b3a4b64c559f",
+   "result": "12263d458ec637972a24348443eff5619d2400a8981e1aaca6825e3afac97033",
+   "delta": "EtchRadiantDeliveries.esm.fprd",
+   "deltaSha256": "d7a9f5495081e876d88229ff5fee5e1a07246f0ddb3f76268ab63728b3cc92a6",
+   "content": "1f5fa2b4e3a54440ee490b2f11c84ef716684cfbf81ea4033d2071147e510640",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.ILSTRINGS",
+     "sha256": "91c9136158a47a945ac2835467fcdc2f7887ea6d36ba4a1564fea49efff8c880"
+    }
+   ]
+  },
+  {
+   "modFolder": "Exile",
+   "plugin": "Exile.esm",
+   "source": "393ae104d88975285a3fc378faf647ee03f9c5a5ef6f9739eb9fbcb18c2fc3db",
+   "result": "f00592914bb4e2f05e3f187754afa15d11daa5786c140bd2037676fa79cd3b99",
+   "delta": "Exile.esm.fprd",
+   "deltaSha256": "c012f07f41af2de84d68e50369c73ba3058515ecd281b4d1c37326028093405a",
+   "content": "3ff5657d9edd54965a17c515a8dccb6c08aae8f9c7ade4c026f9b2c4fb6b19b4",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs00d_ru.STRINGS",
+     "sha256": "c1506d38f990bf5b5ccbe049f6d321c5fbb208d4b5c8582baca3e85db49933a6"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Pariah - Armor Mash-Up - ExileAI - Pariah",
+   "plugin": "ExileAI_Pariah.esm",
+   "source": "5bf76ef3ebbe5eb7a70a64c9327ebd437dcdfe5ea65a07c31d06b9d3f9a173f6",
+   "result": "4697245adfd3b525060dd762c96d4f8df02d45814af36be77fadf2fa35dbea8b",
+   "delta": "ExileAI_Pariah.esm.fprd",
+   "deltaSha256": "e65442b6f498e736c103febece6ce0a5f6cd2a79ce50f9abae567bf6948a7f34",
+   "content": "1ea298a68a8bc3041bbae3453b8668c5c9c08f5b1308db9baa69cbecef2efe6b",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Eyewitness Startup Fix",
+   "plugin": "EyewitnessStartupFix.esm",
+   "source": "e9efaaa778ba332b4466355f0fc2ec136a2141d55e5fa86f95f88f5bb9f11706",
+   "result": "13dda5b1cd5ae29352ec1656e9a8ad4c64a208c4dc763854ded4828f75c2ffd7",
+   "delta": "EyewitnessStartupFix.esm.fprd",
+   "deltaSha256": "1a08aa59aa9544c8480cc856aed5c718e8f7b1001d796bd389195cd9ddcf305a",
+   "content": "d309595d6cee6258852e1dca39320430a297f77ac01d314b3312d46c25f07c6d",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Flashy(JoeR) - Sometimes They Leave - Sometimes They Leave",
+   "plugin": "Flashy_STL.esm",
+   "source": "8056820a74ac908fac3fae8e3172ed12f531959a86fcc3e1b7b9bf4ec5a55d7b",
+   "result": "79d6c990bd8fb7edc48340b9b5255750886dfefce205fbd26a85082962c4c7db",
+   "delta": "Flashy_STL.esm.fprd",
+   "deltaSha256": "68ddd0b3b184d4e1648995e14f079987085abe2291f2a71bb12bb1a7d894f8b1",
+   "content": "a50b03b9f7f8d7866433fa3a1aa08861b859c6dfcca46d404e6f8aa3b2309800"
+  },
+  {
+   "modFolder": "Flashy(JoeR) - These Are The Voyages",
+   "plugin": "Flashy_TATV.esm",
+   "source": "c4675d2be27a03966d9a53838172c9a396a714f9997c754879dd8a1533f41f2a",
+   "result": "43a83799ed540fc41d2296f191889bac61834f4abeb44baa10a30fef443eee24",
+   "delta": "Flashy_TATV.esm.fprd",
+   "deltaSha256": "d94fd8daf51f65e5e0a8465b00c567ec0c51800f1fca2e636e8ec31208d8e35b",
+   "content": "f9c3a3b31a8cac6dbeb5dbec6f3c744a188b00c2e0c18eb1596d8b3c45782ede"
+  },
+  {
+   "modFolder": "More Power Assist Spacesuit Colors - More Power Assist Spacesuit Colors - V1",
+   "plugin": "G231_PowerAssistSpacesuitSkinColors.esm",
+   "source": "d70fdfd8f15dcb2e47e79b658f0165c71b4cb9e9ffd9c26884927e01c4563f5f",
+   "result": "be2255fe8149f2bbe018ba7f56ac20792537c70ba6c357cd9db7eeb18bbf6d5f",
+   "delta": "G231_PowerAssistSpacesuitSkinColors.esm.fprd",
+   "deltaSha256": "f4e44106e8a7c95a80c7a983d51d804541511ed2d9f5b46ccbd6bbd3670b2bd6",
+   "content": "a078cec660f094aae552545601256764f25d8867984e29de155b5c6e3fe91add"
+  },
+  {
+   "modFolder": "Xeno Master - DLC Support Addon - DLC Support addon for Xeno Master - v1.2",
+   "plugin": "G231_XenoMaster_DLCSupport.esm",
+   "source": "30d023a0e6451d3875b18ef5e7b75a175d8b8870060b6a7e8c94bf785241988d",
+   "result": "566bf5a927dcb6bfb5db824224d03e13e59eeb527e626788f852709c859a06ef",
+   "delta": "G231_XenoMaster_DLCSupport.esm.fprd",
+   "deltaSha256": "8a8bcf8c3e78bd55567db50be5f55ad96c402714cf2544e3108a46a3f9f0c2a2",
+   "content": "44ab7f9fa570e2dbe90ba06f293d7cc1f19c73227e390f7603f97f328eb436f9"
+  },
+  {
+   "modFolder": "Gagarin - New Dawn",
+   "plugin": "GagarinNewDawn.esm",
+   "source": "5e20d204d33b9b41b165e6c938d8854af01f19f599dd7a9b97ead6e3f2343d34",
+   "result": "ed63ea206e7384a3df6ed1e0408f77fbecf74853367062396715ed200f507f55",
+   "delta": "GagarinNewDawn.esm.fprd",
+   "deltaSha256": "78cc509f8fadb9a7f75f95c8d20b9d7d07d3f357e9d4c44a4891c5d1618fc584",
+   "content": "b18f7039313f1b25bbc8b0cbce5a9f5e7e0cbb3941b06c19b9084534e416f077",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Gallion - Immersive Finance - Gallion",
+   "plugin": "Gallion.esm",
+   "source": "d0c2e95906c49cd5bdc51348b185265f690dc1b61accd876add097090acc6161",
+   "result": "6e0b73aff30549870e0d6df1d50dd346583561dd963b83d7a0226384f96b7ea8",
+   "delta": "Gallion.esm.fprd",
+   "deltaSha256": "6062e6a0a66594a0f91c58c22381ad9e2a10d45e38a4e037fa6074a398958d49",
+   "content": "37cdf58c0aba39240a26f1b8d30734b5f0612d0b352662e026daa5ea30737596",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs008_ru.STRINGS",
+     "sha256": "ad7e214032d6a176d03d4afc3476758d1c4e82ea119767edf1d82d5b0f6ded82"
+    }
+   ]
+  },
+  {
+   "modFolder": "Gallion x Refined Reliant Medical Patch - GallionxRefinedRM",
+   "plugin": "GallionxRefinedRM.esm",
+   "source": "54cd319dccfb40381963124d0948b23c9f79c30e5873173a6507e9329f818821",
+   "result": "9a6553b18011743576e6e6cbfded3f11e72d7d89f4ac7961f2b4248a58203844",
+   "delta": "GallionxRefinedRM.esm.fprd",
+   "deltaSha256": "eab729af2d3e55439332c857a985270487714ef7bae8f6722705e88a0debd68b",
+   "content": "d6c19d5cd81aa87e5f40ceeb3f676793f0cf17452d5e7f18d3fba8bb61292fd9",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Glock 19 - Glock 19 - MEF - Small Master",
+   "plugin": "Glock19.esm",
+   "source": "ff04a8f156472e0de38cf8faebc8038452a4cea74439e63ba1bb7e49799c5553",
+   "result": "cf9d139cec85a9792660d8ed9fda65ba29bddb0f0ef4705e042f2866973f4d5d",
+   "delta": "Glock19.esm.fprd",
+   "deltaSha256": "196b6eaf185b04d1a54ed93156504d389afd420b198a77ed773b7a09b87a8d94",
+   "content": "68a58923f51ebb7d3c74f2b82a1bc33748d4fcad57e9cc71126594c52121b97d",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Gluttony - Food and Drink Overhaul - Gluttony",
+   "plugin": "Gluttony.esm",
+   "source": "d7a99fec56f0e3dd1d54e332df3b330ec2679ede2bbc3d2b983f3e893a450828",
+   "result": "b959a217fd5651f8a0921d5f02eea0ea696ffabb5d580873915eb2ed8a4e2bf7",
+   "delta": "Gluttony.esm.fprd",
+   "deltaSha256": "1f4465eb85f2d443c096f2638ce9e14aea9b4e20f54d2a6cb5de85305c9cabab",
+   "content": "f5be90bcb9b4308f22d83067ba2078365e58bc76def106867f661c628a2949c9",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/blueprintships-starfield_ru.STRINGS",
+     "sha256": "6fbba4f203bd3df4893c678f53031a284de226ff66170210eac91122b6f75639"
+    }
+   ]
+  },
+  {
+   "modFolder": "Graf's Habs - Nova Galactic 1x1s",
+   "plugin": "GrafsHabs-Nova1x1.esm",
+   "source": "0941d2212eaface501dbc62c5a4461c8ba19ad905ea2b1f3b7545da6088f50a3",
+   "result": "d7dd7039837024e00006768713f74ba33854500e256b0616ac856fa86060c162",
+   "delta": "GrafsHabs-Nova1x1.esm.fprd",
+   "deltaSha256": "9539bcad7ab873d9bbcbaa3f3a4cde0d25844090e28e36a7cb238b5b6a65a1f5",
+   "content": "db9fec5b80529e8bf35e385469ed88cc5f41f1c329014d62cb8f4e35515ffa9f",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs00d_ru.STRINGS",
+     "sha256": "c1506d38f990bf5b5ccbe049f6d321c5fbb208d4b5c8582baca3e85db49933a6"
+    }
+   ]
+  },
+  {
+   "modFolder": "Places Of Intrigue- GRiNDTerra POI - GrindTerralocations",
+   "plugin": "GrindTerralocations.esm",
+   "source": "3dcaa5aa1cf05eaa03638fb6fb66836d366342280270e417cbe03bc818989ed7",
+   "result": "23da2812cc9e745216daf7e6892033903b695b36d917b280cece3cfbe9d3b93c",
+   "delta": "GrindTerralocations.esm.fprd",
+   "deltaSha256": "7167699c8296deb391e261f4c188402a1b1ddad404d9fbbe36f603c6a957ab81",
+   "content": "406e061c3f7b811bd9c8f979b04aa4cfeda01f399aa8d43d07004735113d7b3e",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/blueprintships-starfield_ru.STRINGS",
+     "sha256": "6fbba4f203bd3df4893c678f53031a284de226ff66170210eac91122b6f75639"
+    }
+   ]
+  },
+  {
+   "modFolder": "Encounters- a GRiNDTerra Mod - GRiNDTerraProcGenEncounters",
+   "plugin": "GRiNDTerraverseProcGenEncounters.esm",
+   "source": "4d6c7fd7d753a4c98159aa907df8ff85b32054b0ec8f41fb931b745c4a1a4bdc",
+   "result": "84fcae04589f5f0579d9ab42bba8e5ac7e780c83887a91b61dea16261dc07b6d",
+   "delta": "GRiNDTerraverseProcGenEncounters.esm.fprd",
+   "deltaSha256": "ec958625e8cbba0faef5b073dd0982e2eaa05af852874c8a0011bf6506d6fb2c",
+   "content": "04ecc6c0c3a0350e7ddb52148949c0e30de465ae974dcf36c419a763f984c433",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies",
+   "plugin": "GroundedEnemies.esm",
+   "source": "895b48badc7b5079d0e6b850ef46191b50fc70b5476e8cdb0dc0be7d7983b08f",
+   "result": "1693c4ca0c3fba0b45f4fe1fdd30646b7fe96486fc0e964d93e1e7ecd9def5ef",
+   "delta": "GroundedEnemies.esm.fprd",
+   "deltaSha256": "bd0a2bd3fb089d2a6530fb8eada6461c41bff418284f72bc71de69b4b8b59ed1",
+   "content": "4ea99a92b818e52d5348af5eb0cec87277cc602f70747e474f069f006a3106e2",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies SS DLC",
+   "plugin": "GroundedEnemiesSS.esm",
+   "source": "da124409db58b4c450aa0b306ba52bd4046a56a55c66fd73e35cf45059cbb2a4",
+   "result": "8f36a08cece53e2c1cc89ee52d7127a3d8fc4b688ca36010adaeec97d9f0aeab",
+   "delta": "GroundedEnemiesSS.esm.fprd",
+   "deltaSha256": "5757bba7f5930ddf01345e4a7cb42ba08f3fe4ed995e4b69b63cde5b6a2f9481",
+   "content": "484e5eda784976c2852e3e5ea0b62932a19ab5e144a9bd8a6f05f1245234e73a",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/shatteredspace_ru.STRINGS",
+     "sha256": "bced02faa675c24b015a940ae672b0071b4a089bcb3cf19c20e0b32a39b7cd49"
+    }
+   ]
+  },
+  {
+   "modFolder": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies TA DLC",
+   "plugin": "GroundedEnemiesTA.esm",
+   "source": "7463b6d2f4f8d195c41954330c57331472f69e6ab8770caded795b298629e84b",
+   "result": "3636ae7d0e0a1631b12774647e654cbb9552836e63adcbcc602b650844c5a95b",
+   "delta": "GroundedEnemiesTA.esm.fprd",
+   "deltaSha256": "6ce8513bc01a295353a3a734ecfaa67158935745245ca05e774043c99bd0cd36",
+   "content": "8bce9c8203918d9e54d697f8b7aff9f387276413fc0a22b4a3504442cecc1f55",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.STRINGS",
+     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Gun Kata - A Pistol Certification Rework - Gun Kata",
+   "plugin": "Gun Kata.esm",
+   "source": "440710678b3b7226aed8d5c0fb8563fd5cf2aa0d6a37ad250b2ae28c6994cfed",
+   "result": "e6d56c316f9ed6a21f91bafc01dc4343551810b10206bf779816ba230e38dcb2",
+   "delta": "Gun Kata.esm.fprd",
+   "deltaSha256": "cbefd2aa33551e5ea80fead2600cdff6399a41544bdb1d67cbaa2e94060daf00",
+   "content": "fc423a8595fd6d6d7cbcee2bcbf180e0f33637e646d33727c7e4e3d133261512",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "POI - Abandoned UC Radar Station",
+   "plugin": "H0LZPOIExpansion.esm",
+   "source": "05c680201a87875290a75166421fd9ab6c36963bc54eebf27e50757027b824f6",
+   "result": "28b1112426958bf9b3490e7bd5a2f932b50910debe22311adf53c2348663d014",
+   "delta": "H0LZPOIExpansion.esm.fprd",
+   "deltaSha256": "7b08a5797d85cb17a4145f8632ae0f87cae124b1b1422242b7184a6afab9a582",
+   "content": "a62cd3491d15a0e711b8ac7cfc519b1cec9bd9600e8ddfc0d05a43e19fca2875"
+  },
+  {
+   "modFolder": "Hi-Point JXP 10mm - Hi-Point JXP 10mm - MEF - Small Master",
+   "plugin": "Hi-PointJXP.esm",
+   "source": "d8c24ef2054c207b0b558f6c6b984e7dc07959909d6efa304f4698b96a679ef3",
+   "result": "07086d9a13e13b3771465ff495b7e302966667e8a2a5990efe8c70456c36223f",
+   "delta": "Hi-PointJXP.esm.fprd",
+   "deltaSha256": "fe822f8ab7b83befd833d633be3553d85d8d5a7de7298bfa43dfbcd8a7b0581e",
+   "content": "2d7dfb2cd48f1531382486b1483890f183b141f7991e866c8b66b89d22d761d8",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Hjalmere's Aquariums",
+   "plugin": "HjalmereAquariums.esm",
+   "source": "e8c0d51b9fa17016c80de1959245c6c828788c6e81db142db0c3f7df6a21b32f",
+   "result": "42d2e167d7c5b3f901b666e147765ff9a68691443e26c1402adcfbb464058ae9",
+   "delta": "HjalmereAquariums.esm.fprd",
+   "deltaSha256": "08a688fb26e59ce1a210ac8f51c34d3f532b31cd4ac318e713d147baa5042218",
+   "content": "21d8d037c5f9861c7888d15f7740296264abbab5307129ed135eef56a8840cf4"
+  },
+  {
+   "modFolder": "More Crew Slots",
+   "plugin": "HO_crewslots.esm",
+   "source": "7f82c13425ff7823993b0b4a842c79a2adfeb691ac03460b360f3a6007ae2c80",
+   "result": "4e8234d0b9d5f30434700e5e2fa1cb0bef89fc557449324131312f65d60c6831",
+   "delta": "HO_crewslots.esm.fprd",
+   "deltaSha256": "c4d67d4f3f409d3a37393450d9231cbf13e51814b6946f53815aae1f53d98120",
+   "content": "b7f50bf4b937566281fa5a08172f5889af31c38392874bca7f0ef9d7286a00e3"
+  },
+  {
+   "modFolder": "Hopetown - New Dawn",
+   "plugin": "HopetownNewDawn.esm",
+   "source": "4e013852fb5d5ce2925b9010cf4856dacd7fb7cb86efac3b183442eaedd7ef44",
+   "result": "429c75e280850c0cfc84657e8c6016bc95e1fe99a50d015150a4f72cefa8ea84",
+   "delta": "HopetownNewDawn.esm.fprd",
+   "deltaSha256": "c1f98485eac0ee5b6d8e4d16a2559fedc4cd6c8ea9d3909ef7394ed1ea32c6fe",
+   "content": "1f24f5f2f3b6ce4ca72fb4e4beb7e2a9fbef38c5682b307fd7e493597fd289f7",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "HtH - Hunting the Hunters - HtH - Hunting the Hunters (BSA version)",
+   "plugin": "HTH_HuntingTheHunters.esm",
+   "source": "e31eff05aa37e90a9616212466301b9faa164a5266480cc1b4adf3e18a3d1636",
+   "result": "244c22002ba6b64e928bcf91630b7f570aa3d6ae3b385a88ea4abf68fbc704a6",
+   "delta": "HTH_HuntingTheHunters.esm.fprd",
+   "deltaSha256": "7f14069bca9bd79f4c857137dbaac31b5b67011a262171c9957d0a90d6d40ea8",
+   "content": "8437af7ba5eab530e0ca194b807c6379ab57cf3bdab1cdc49bbbe2eaadb9c806",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/blueprintships-starfield_ru.STRINGS",
+     "sha256": "6fbba4f203bd3df4893c678f53031a284de226ff66170210eac91122b6f75639"
+    }
+   ]
+  },
+  {
+   "modFolder": "Improved Follower Behavior",
+   "plugin": "ImprovedFollowerBehavior.esm",
+   "source": "fa7c50904a152621eb74acd83ef705310697e14b6edefe05b9099029cd1c73cd",
+   "result": "bc16d2b56f99dcead445fd3a6c2a89171c2f8ec327406264483b1f7bc87c8e73",
+   "delta": "ImprovedFollowerBehavior.esm.fprd",
+   "deltaSha256": "3e7c3d9800ed8e980e1df4fd17587c97bba33377c92c5e623f43a72934c16d49",
+   "content": "63f5a5156cd41422240823504fad99fdb9f454ab0b629f231619ede5b2d2a3d9"
+  },
+  {
+   "modFolder": "Terran Armada Quest Bug Fixes",
+   "plugin": "IntoTheVoidFix.esm",
+   "source": "c78266ffa3ca31c36b4a4e3f9476eb7ec378ac5d46e05b33261a1c9edf89bde5",
+   "result": "324f0449d6df5f890361806f130b59ad365934594ca5cef94da50806fe5e358e",
+   "delta": "IntoTheVoidFix.esm.fprd",
+   "deltaSha256": "d6b99db9a52d92e60d770493cf093c1d15cd02a255ecee0f783f953bf7f2685e",
+   "content": "38e63b3d6001f5acde4be9ef4bbe5a35f39aa05d9e058b02a225b8cbd73cbed9",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.STRINGS",
+     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "kine's Armada Skin Pack Repository - kine's Apollo Skin Pack",
+   "plugin": "kine_spacesuit_apollo.esm",
+   "source": "d454538dcc86a21be4b115c8d6dedbe983f3df9c8568bf5752849ab81fa5cf8c",
+   "result": "d08d2f407a6e9b88020f108cff43e170345726868297f2244475acbbeb691f18",
+   "delta": "kine_spacesuit_apollo.esm.fprd",
+   "deltaSha256": "022680282ea51aa09b50794ccc2946f773507e0e70eaab43842e8ab7f14256d9",
+   "content": "f60a5b746f68534814fde896f673f8e30463cf3cbb33e5517f4aee42084eae93",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.STRINGS",
+     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
+    }
+   ]
+  },
+  {
+   "modFolder": "kine's Armada Skin Pack Repository - kine's Armada Skin Pack",
+   "plugin": "kine_spacesuit_armada.esm",
+   "source": "4d2056b0702e38aec2f7a265f2b40d14dbc339ad2729a83e0287587965639fd5",
+   "result": "f187143c8f4314fc238c9384db1738c6f9bb76131bc1520f6c2048f8bce6eb3f",
+   "delta": "kine_spacesuit_armada.esm.fprd",
+   "deltaSha256": "18cae892537fbf04617c63d3269af60aa25197ee0ce3fde86f0f24bb2614198a",
+   "content": "03bf1d8dacd305f26c8685dbb9db65783c954dc5d635249576cc40440a77825d",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "kine's Armada Skin Pack Repository - kine's Heavy Miner Skin Pack   V1.000",
+   "plugin": "kine_spacesuit_hmpr.esm",
+   "source": "9608108e839ac90e5c9cbebc08123cd7d84c99de585ba8d4381037fa5667d7c4",
+   "result": "bf1933916accb9abd7d30867f6be5297877c324d35c96290da291442ae3b3dc6",
+   "delta": "kine_spacesuit_hmpr.esm.fprd",
+   "deltaSha256": "116f8d4c499b08da57f79348430ea930ed9f0be21842c093a9f39a3d4d0b3920",
+   "content": "be2b5004b888a69c9aaefb479d9fff639ae73461d0d7c2325975832020614aa9"
+  },
+  {
+   "modFolder": "kine's Armada Skin Pack Repository - kine's Hyperpadded Skin Pack",
+   "plugin": "kine_spacesuit_hyperpadded.esm",
+   "source": "bdbb71713ba3ebecf8164e504733696ce1cf124bf7c59d8a107c7fe25743bb26",
+   "result": "40693edb03d2be7b07b64b20b22cee75b95be110df3c851baed1dfa51992594e",
+   "delta": "kine_spacesuit_hyperpadded.esm.fprd",
+   "deltaSha256": "daf9317a92f2398d25e66aa66c4926f39149552f31a5f738240c5dada6a620c1",
+   "content": "10645b6be233e95b205509d09e035545b304de9ca4049392e47532f262d44fb4",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.STRINGS",
+     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
+    }
+   ]
+  },
+  {
+   "modFolder": "kine's Armada Skin Pack Repository - kine's Luxurious Spacesuit Skin Pack  - v1.000",
+   "plugin": "kine_spacesuit_luxurious.esm",
+   "source": "a842fcdc2c37282e74004a230dd404a6b25e3a819abe7806062128970a586306",
+   "result": "44378fd13e1d70e4fbc505f5372df921d62bb1541921eded0e410abcf817cafd",
+   "delta": "kine_spacesuit_luxurious.esm.fprd",
+   "deltaSha256": "70926600eb6633551953135cf36b4dcc42ff30f48c700102b30ab062caac9d5f",
+   "content": "fc869cb34ffd953adffed407740c784bded0d3382b8dbd74d800e5d35ada0aa6",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.STRINGS",
+     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "kine's Armada Skin Pack Repository - kine's Power Assist Skin Pack",
+   "plugin": "kine_spacesuit_powerassistarmor.esm",
+   "source": "226888b5246eb8be996f44b6f011beb04ba031c9a15314c563779f46c014be0d",
+   "result": "eeff849c0fe425f73087ea27861d2b5c7d8e41055f51f644e73d31da9d74206a",
+   "delta": "kine_spacesuit_powerassistarmor.esm.fprd",
+   "deltaSha256": "e21bf4fec43cfddf95b6e0712e192da188c64f4a6acffe063969af24ee8bca51",
+   "content": "3ebe0361efb88bbf35a942a3974dd5f11b889a0bd0c9680d24c32b096321913e",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "kine's Armada Skin Pack Repository - kine's Ryujin Stealth Skin Pack",
+   "plugin": "kine_spacesuit_ryujinstealth.esm",
+   "source": "cdb71113e5c2313631625212da5f626b952354dc5f22c3c84fa64eafcbf58409",
+   "result": "af6740ef1558d9fa00510f200d35e627756f3270238f859b879a9a0616f3debc",
+   "delta": "kine_spacesuit_ryujinstealth.esm.fprd",
+   "deltaSha256": "1b76a502262e45f88c7a9c28845a611903891e4e871e2dbf7e74fcf6141a399d",
+   "content": "c4407bf0a1239021378d1de074024edd33a37e9d7597fcd4287882a8005b24e3",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.STRINGS",
+     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
+    }
+   ]
+  },
+  {
+   "modFolder": "kine's Armada Skin Pack Repository - kine's Scavenger Skin Pack - v1.000",
+   "plugin": "kine_spacesuit_scav.esm",
+   "source": "69fe8ccc8053013dc767d8a88a5f4623786acb69a14da0ca99c95212b7fa39ed",
+   "result": "c86abb0657afbda7e445377c4db304595c042fc136bd53c7438f632f00a22f0d",
+   "delta": "kine_spacesuit_scav.esm.fprd",
+   "deltaSha256": "741b633e8cab3e0f625e86e3e5ba543ad0bd04684a55fb09762f80dacd89392f",
+   "content": "6d570c9e1fa0fa5f2dca49480da24cd979d1f1e5f5248d11f10a46ed1dbdecf8",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.STRINGS",
+     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "kine's Armada Skin Pack Repository - kine's Tactical Agility Skin Pack",
+   "plugin": "kine_spacesuit_uctactical.esm",
+   "source": "5de76339e5dccfb149a314480a810b763c9e1ea46685c4c76c8abb5c7002e50a",
+   "result": "77f65ca08955dcf0d4774e4199711cd4bd86fe967baf453bc2100f1f1ba9e88a",
+   "delta": "kine_spacesuit_uctactical.esm.fprd",
+   "deltaSha256": "676fd2577a4aa6a8ee227b63da5dccf8f029c8498569719b00eff5bfbd1064da",
+   "content": "5f9322b1a5a8c406fad64755a64cc2bba53be92aef4601aab14753f0bbce955a",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Kriss Vector Gen 2 - Kriss Vector Gen 2 - MEF - Small Master",
+   "plugin": "KrissVectorGen2.esm",
+   "source": "8e7f96ec0490f6258ef2b345d4cc8b5e8bdf4280d3735b392b7f9a8b7b71dfd0",
+   "result": "3e7fdc448096823470218770cc6c4fcbf0f2ef30da6012f1b1aa3ce8421e830e",
+   "delta": "KrissVectorGen2.esm.fprd",
+   "deltaSha256": "9a1e68a3d3a63eb4b771f44c59756084c1bd784490be692419ec8d71c065fd0a",
+   "content": "4aac60e7e65ff4ce695f1dc064665da758ac0dcb3b3610b864d9894cc1dc5472",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/kgcdoom_ru.STRINGS",
+     "sha256": "d7632532a5585271e90ab7a7597f053d30b08e4d26389d9c9081c39877b2deda"
+    }
+   ]
+  },
+  {
+   "modFolder": "KZ Clothes and Spacesuit NPC distribution - KZ Techno-Corporate Repository Distributor",
+   "plugin": "KZ_TCR_OutfitDistribution.esm",
+   "source": "4fa4c3d1666f299d327be4935ca0e1b096afa5cf1ca84e7f16abc6d5e2f9c66f",
+   "result": "20d2c10ea87e4f81b6deb4f4c712e73c4380eccee78cf4ecff8c0f3c5b982a1a",
+   "delta": "KZ_TCR_OutfitDistribution.esm.fprd",
+   "deltaSha256": "625b41795fda1f2177e6c8aa43bb2b666f8ea1a917511ced72e51d8552006e1a",
+   "content": "917a5d2fd59041947bb31071ceda9e0b66b7719eb5288d309d34939a2ccc1276",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Lunokhod-1 Landmark",
+   "plugin": "Lunokhod-1Landmark.esm",
+   "source": "d1122bcb32ab56fea9a4728bd8fd6807ad806b743176789470768e71b60a0a64",
+   "result": "4be55be7c60bd3e380edf016fe6125fae36e4e77c04d490d7e54c86be39dec2e",
+   "delta": "Lunokhod-1Landmark.esm.fprd",
+   "deltaSha256": "3ae2193f1a5d581e8af2b32105530b4d1bc5011fd8128560826c6b061c3e8153",
+   "content": "f123313d42c3194e963f49666a20719dea27730d512fd776a57cf09e907eaf9a",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Xeno's Malorian Arms 3516 Free Lanes Patch - Xeno's Malorian Arms FL Compatibility Patch",
+   "plugin": "MAL3516_FreeLanesPatch.esm",
+   "source": "341a8dcfdbcf523e0f308d465f3c73595e6b8918193e0eb251b61091aaf2e9a4",
+   "result": "6871c7fee163a71681df4f94aeabb17b68d5aca443881fb35ee815e1e9373357",
+   "delta": "MAL3516_FreeLanesPatch.esm.fprd",
+   "deltaSha256": "1decde87196e01f2af5008aa32e6607356806c16fa1474c2765492330253f78b",
+   "content": "5d69cf60a1d8f2e075cd223563918c793aa078b8cdeccff1eeb6fc2dccb5908c",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Mark M",
+   "plugin": "MarkM.esm",
+   "source": "d87e7dabf7173458c4a5780a9123efcf5957bde9375c265ca27b543aeb22900c",
+   "result": "d49f9dc33bb30c53fed3c27704fcb6964a0d59b98dad7a1a8d441315736e64e4",
+   "delta": "MarkM.esm.fprd",
+   "deltaSha256": "b2e894afc425c695df38809542b58b38a32940f0961748135edad8f5d00d4874",
+   "content": "ec17dccbe11a0ba7c1d44ceea4d30ba7318a9e7f15d377a46400c1b9b65e50e4",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Midnight Shroud - Stealth and Style",
+   "plugin": "MidnightShroudOutfit.esm",
+   "source": "3d33343bc19dfccda5f58be1220791991cf6dfefe9d4f5dc8bc9bea2db6656aa",
+   "result": "68474784ad39ced6a01c23ecfd25afa137090f1ecb85249f53d9c38e4928073a",
+   "delta": "MidnightShroudOutfit.esm.fprd",
+   "deltaSha256": "8e81f38eda224c23cd8bd9934cbf9e52af3d3dd73fedde18202182c746e23109",
+   "content": "26836ded23f70d08ac6a543016f33e497d962a3fcf68903a46e02060e70eecc1",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Milkdrinker's Lightweight Melee Overhaul",
+   "plugin": "MilkdrinkersLightweightMeleeOverhaul.esm",
+   "source": "54a8f07ef2766f128e2936e18eb6f4615f637e18a32b45921487e1592678c446",
+   "result": "c5cec335d13e831049ca0eb0e9cee51e0370031d63db8166153192b30f24851a",
+   "delta": "MilkdrinkersLightweightMeleeOverhaul.esm.fprd",
+   "deltaSha256": "c94d6d24d01deaed8f8cd72a8b90fdaa5dd6fa40166825a45bfebed631e93c64",
+   "content": "98c4b47d1c58f3394fa272f1f996d301157d59c26c154b3a2f3729d6f1b7d29c",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Starborn Temple Overhaul - Temple Guardian Miniboss - Starborn Temple Guardian",
+   "plugin": "MojoSTC.esm",
+   "source": "d414c50a98b4f02923b389b343eb0e9ee1d63c225da6eac3148b88156fd3fd67",
+   "result": "04a3eb46949f6e4fb038a6e3f2de56babb9651a6371988cd0d310d32b2f6cde2",
+   "delta": "MojoSTC.esm.fprd",
+   "deltaSha256": "d8f30105c852818d9f4c709de6bf55c1d365f3261070cd83afba191666feff15",
+   "content": "0f81ef57882d5c06063ef61591bd5e8073aaa87e23e814fa1754037887582fb4",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Constellation Followers Dialogues",
+   "plugin": "Mosher_BetterConstellationConversationBehavior.esm",
+   "source": "6d738fcc427624c95568de00c23bb7cbc69f3e12b2f7606d775d82be724e61c6",
+   "result": "49415f8e7e23d9d161efd0a36cf9d0ef1db38f5054c9684c67bf9d8d361018ed",
+   "delta": "Mosher_BetterConstellationConversationBehavior.esm.fprd",
+   "deltaSha256": "7d94a314c5f1f338d89d3cc0cd2fccbf2f49a5a2748b2558ae84eba119589b1b",
+   "content": "0d505b7a67bc11939d19e5e44e985d4d6572f727945187d124c334d5130e4474",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Munitions Expansion Framework",
+   "plugin": "MunitionsExpansionFramework.esm",
+   "source": "2338c9aab93b2862d2f0af29aa52f1971e5c2592e0f647d9663e893f2dff1607",
+   "result": "ddec4b9190a89ff5dff782483a1a769a713c50a5cf1317e3213eb496d30fdf3d",
+   "delta": "MunitionsExpansionFramework.esm.fprd",
+   "deltaSha256": "861b1d600419063d8a7d290ab588b63ef9113e88ca2919cc7eed144bfc33a279",
+   "content": "ee337fe921b96477acf17e389b7f1053c5b846fc65bf6810b0d867bcabb4bc43",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Muria The Hex - A Visual Replacer - Muria Visual Replacer",
+   "plugin": "MuriaHex.esm",
+   "source": "f57526f7de1ac45afb28488567becb9fd13eae52f8e762780364757c3b0ea8c2",
+   "result": "2b0aeeff8d8507d16f016e9c88d71f93bf2512582fab7329153c78d76731a871",
+   "delta": "MuriaHex.esm.fprd",
+   "deltaSha256": "45aa719be0c2c51ee6d79c740248d8f6ef468e4643b07f8654aa32f25f85d392",
+   "content": "51fb4a95fb3ef38f6587e432082c63d2c252ddb08363e7765939bc9065c34c58",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Muria Mended",
+   "plugin": "MuriaMended.esm",
+   "source": "48555d4f6add3550ba6c4695e6a7922440e5cdcc1907a9425f0271007bb24d8c",
+   "result": "c09c1d6e46c7e8187ff43c43d01217affc443a4d7da33ecc555122a72960beae",
+   "delta": "MuriaMended.esm.fprd",
+   "deltaSha256": "2cbbb44cc3cdda1e9a609906c0466191426210206f554cc5dceeff5a4873f036",
+   "content": "09d0f087d729c7cfd737bb4448033b876ee29f546bb7f37193cd1908db2ba98f",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "New Landmark Quests - Cut Content Restored - New Landmark Quests",
+   "plugin": "NASALandmark.esm",
+   "source": "8cfd5967f343a9bd1d0b7c049a7202f256c9a2d846b7e896a5958549090e2a71",
+   "result": "a3d57b196f4eae576ecf7f4c6aa092d231debf07b07810b1fea3510b7830bc7c",
+   "delta": "NASALandmark.esm.fprd",
+   "deltaSha256": "6728c357c39b302527c4b3647457e2de5fb3dae0f3f30dc1c0c555be42543bcd",
+   "content": "4e64bb9a509972168c9558af80bfce5e71bc6e16befbc85d494a0759e025c017",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "NeonExpansion",
+   "plugin": "NeonExpansion.esm",
+   "source": "ff2360fa02a648db5ef9ec90b1c45e6b0c869aec99255aa2805aad7284b0a14f",
+   "result": "c6177f2e07095f349dfae95ca63693712d4f81a6de9b898afdbc2cbeaf1fbb3c",
+   "delta": "NeonExpansion.esm.fprd",
+   "deltaSha256": "4f1704676769a67443f5d72abf78a6eabcbc35992c4cf3298875af128fed57d4",
+   "content": "7c206577a8a88982e348b1081523a238eccd3c7425744973a33304482223f019",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "New Homestead - New Dawn",
+   "plugin": "NewHomesteadNewDawn.esm",
+   "source": "b3bdb60d0d8420159f0c2f5cf023963a9906f63e6f57103e834ecc006670d090",
+   "result": "9e157cb150427768f814f7ff7170ee4eb86903ac18f8b7291638aa96611f592c",
+   "delta": "NewHomesteadNewDawn.esm.fprd",
+   "deltaSha256": "eab51e1b39faf0af07b85a61524dd260da6771650ef38cd3860b3a4b55c5bc9f",
+   "content": "3e3d51b3b4a64322f4006092394b60cd0494426f4a659ed5b9f06af392d14088",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Non-Lethal Framework",
+   "plugin": "Non-Lethal Framework.esm",
+   "source": "821b40b5f20b569fbc43a71bf3180e971300ac8912f9c715f2147f5333f93a7f",
+   "result": "347160e1f7c4a12dd64b169a4c45d21c395f7201d075422d2feaa81945f88236",
+   "delta": "Non-Lethal Framework.esm.fprd",
+   "deltaSha256": "3b9c4e5a4b4afb2e79a7e94f53442f2cefcf411d937cfb170c7bac14359ed1a3",
+   "content": "e3c5291630d7552079ea860672abc3352e4f0c025a9394b6c793296de4959f73",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Remove Crimson Fleet spacesuits in breathable conditions - NoSuitCrimsonFIX",
+   "plugin": "NoSuitCrimson.esm",
+   "source": "77eb5542d38b7e7d29b8b04e066e3b0ea5cab57dc80a24658bb7cd6937824763",
+   "result": "2cd4b2fcbd3286ef0dac4267c5776a8dbc15636dbe446f38246ce869a55bc889",
+   "delta": "NoSuitCrimson.esm.fprd",
+   "deltaSha256": "58bc637b094a4ff2936d90fa69bf9d020dfa6df74458d216ed3be5c95322d1a0",
+   "content": "ab918d9ecf2fe56b555a40cec8eb978275ffe677485bc6620e1761d30319ba83",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Remove Spacer spacesuits in breathable conditions - No Suit Spacer",
+   "plugin": "nosuitspacer.esm",
+   "source": "9813c04d468a7a40efdd604dc44e443657c2297574328b56cb789889ea0c3d8e",
+   "result": "d30371bed52ea50db33aba2035703bb7cc5b094e37ffbb8992786e74291e002e",
+   "delta": "nosuitspacer.esm.fprd",
+   "deltaSha256": "393dd8f40b1687704e3f43b23bcb59fe7eea2c19e475919353b415a4a56e26f3",
+   "content": "a8c278c2b1ead55ee713f774cfdc605c548e8b1f634b9fdafb0fb031ed6c021b",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "New Workbenches Essential Framework NWEF - NWEF 6",
+   "plugin": "NWEF.esm",
+   "source": "0cf74b257f13320f71db5b422bf1482a25f6a25cc4698c32c53dbc604d78b5c8",
+   "result": "7529e9ac2fb0d1b9c76884c0dfba4ce6fdfab55cdb01a7302b2bad60a25e8500",
+   "delta": "NWEF.esm.fprd",
+   "deltaSha256": "e65418fc03f05bc94925043480f194471b59c22b47c9c29379734b9b819826b6",
+   "content": "97c54f523459bb612a5a64905f17313b759df20c224b12d78a840d2c0cf3b3be"
+  },
+  {
+   "modFolder": "Old Earth Rearmed",
+   "plugin": "OldEarthArsenal.esm",
+   "source": "ca4619ab6164d70fbe1d9c5191c9927ad0403d9565aa41233500441406410cef",
+   "result": "896fb191b2207385dfed11f410e0fb83356480a3e68d919802a4d67502837736",
+   "delta": "OldEarthArsenal.esm.fprd",
+   "deltaSha256": "03b3e72e5b2c2507472924e09a8ea77b929c31dd09a358a737bcb1eca43e1645",
+   "content": "c7197ecdeff0f3d1a1ac5f661157518cb6f70c0769b0dcf1eebded45b9292fbe",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Orbital Defense - Capital Ships (Optimized) - Orbital Defense - Capital Ships",
+   "plugin": "OrbitalDefense_CapitalShips.esm",
+   "source": "b6cc0db7f924c0dd310c2939a474d5a3b3d7a7658a7901d8e7dd01fa50b89e06",
+   "result": "b25261d1d879ad178efd14f83eac57093257156c13cdb9b3740bff313dd22840",
+   "delta": "OrbitalDefense_CapitalShips.esm.fprd",
+   "deltaSha256": "7a0038947a3487c591c04950e8807c6c8a590f01a8254b4cd49d8acf9ef3dad5",
+   "content": "fde959d745c90a9a0756d8dbfbf09c9b750ef68d9ed9501e2bc798d3d7d07b86"
+  },
+  {
+   "modFolder": "Outpost Showers",
+   "plugin": "OS_OutpostShower.esm",
+   "source": "01cc7b8b4100db4cd1f4d4e302dbe4f026ace31cbe4bf99e4f1b30f221e60f01",
+   "result": "ec83b8c5fc3010b35843723a53cd8c1bbda3dcfae3b7a19c73a4177ec6435428",
+   "delta": "OS_OutpostShower.esm.fprd",
+   "deltaSha256": "bdc3477b399020568c1e7c36f37f079c1d968dc2b2ba11117bd50ca214774316",
+   "content": "4a9805d7c9efc6136bdfd6a2f27d7141cdbbf018cbade8a00b579b08419c77ff"
+  },
+  {
+   "modFolder": "Star Parcel Courier Missions - Ouc Starparcelcourier",
+   "plugin": "OUC_StarParcelCourier.esm",
+   "source": "4afa50ff54b903f6fd3a380ac7ec750d4c784fd8e4afc1eb2efaa962852071bf",
+   "result": "e3bdd4d987425ea007a8778d5c3ad3dfd268dc824eba139c40e8ae88fa0427e0",
+   "delta": "OUC_StarParcelCourier.esm.fprd",
+   "deltaSha256": "ce146b4e8e3e69a4ed849dca5398b30e7142c52040102c9d6c1b9b71329a2bb8",
+   "content": "061bb630765ccc69971037da8cb0b9285f02660011d066267fdfc2c8a9eedd96",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.ILSTRINGS",
+     "sha256": "91c9136158a47a945ac2835467fcdc2f7887ea6d36ba4a1564fea49efff8c880"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs003_ru.ILSTRINGS",
+     "sha256": "4f6f1988de51339a27dd0b2db881ede4938510ae10bbfaa3ec7cd2c2392176bf"
+    }
+   ]
+  },
+  {
+   "modFolder": "Crowd Outfit Variety - Paradiso",
+   "plugin": "outfit_variety_paradiso.esm",
+   "source": "814b80e71f7b41eb71d791f61d0a37f2510346e8f5d2595ef40705bc37774c96",
+   "result": "6fa5636dbfdab8e9f407b6c146565de002eab56d41f39c7bd677518baf1f8153",
+   "delta": "outfit_variety_paradiso.esm.fprd",
+   "deltaSha256": "93ebc70f0e851927374f9132cd9db4e4f239b7763db6ed6cbca1757a4fd8d3a0",
+   "content": "0302ef39e9d161edd28db0d931b1a70d9c883af2cf44b35c83d3afda3bedbc55",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Outland - Frontier Ready",
+   "plugin": "OUTLAND_FrontierReady.esm",
+   "source": "df2c28c6ac26fefef4132fed169fa8e862f6ad031df06ae37b73a4613a09ed6b",
+   "result": "9fb99e7d2b93932cb0932b10fdd5e46e2d600234699b8715439f997f7d63780e",
+   "delta": "OUTLAND_FrontierReady.esm.fprd",
+   "deltaSha256": "1470e74e978890b6b6a1c4ec7af6634e421dfa44dd7d8f250ccf142424d8347f",
+   "content": "515f65f5ebe9bb565e7dd97315a5657c462f142274f48842712fe863c4711b0a",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Outpost Shipbuilder Unlocked",
+   "plugin": "OutpostShipbuilderUnlocked.esm",
+   "source": "d241d23ba6aa936a1bb1f1be59a8f7740a65ad817813f676ce37d8eaf62cee7f",
+   "result": "82cb8137e8758a85120bb91f6e5c5d59a7750fa20fa0a29fb556ed45caea4793",
+   "delta": "OutpostShipbuilderUnlocked.esm.fprd",
+   "deltaSha256": "4b1a6e652ffe63b69fca9a38ebc85a0389e7747f890eb53b0b9d93d89b05a1e0",
+   "content": "cbb780765bd9a8495390d41321cf1752f5f3d18abeab6c4bfe0770e2d6b84d6d",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Owl Tech Ship Living - OwlTech_Ship_Living",
+   "plugin": "OwlTech_Habs_Ship_Living.esm",
+   "source": "3c4c4d7782a36670e6c23c639a49b96ab707c748a1918d18bd3a5bd3a875b5e5",
+   "result": "ab9b9f5f0862cd7d4ee465cd8e7d190858b7f3d3d21031aac562fae48fe63403",
+   "delta": "OwlTech_Habs_Ship_Living.esm.fprd",
+   "deltaSha256": "0f1e2fba03d289354c81809b0314708a318e832693740bb86a3db1f02f21e287",
+   "content": "41fbeac4227960742bcb29fc1a17c201e97727ee7995409dd7267660e415bf11",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs006_ru.STRINGS",
+     "sha256": "c7802306b0df9623465c563cc371d750dbc2bcd6be029d8726a759c40d19c0bb"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Paradiso Evolved",
+   "plugin": "ParadisoEvolved.esm",
+   "source": "5bc48b9819bbfa013ffd17a701e952e4f334cbcdcefbff3e60704f5814f72fa9",
+   "result": "427e0b18ba6394b5aa0dd56b4b839ab81cc5bdae05067bc393ce6a75a9d03b78",
+   "delta": "ParadisoEvolved.esm.fprd",
+   "deltaSha256": "c174655a514b36a5275d7f6156653d031fca59fcbe5b14f5171725629ebcc32c",
+   "content": "1a170bfe45b80cd8d0fe5dc7b60dd2783b73fc4f90613d29005ce93c00c772bf",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Patch - SPE x Place Doors Yourself - Patch SBExPDY",
+   "plugin": "Patch-SPE-PDY.esm",
+   "source": "bb9c40e915897f693b1f69b75adc3d521e5188601a48d3a1e1bbea90fe173936",
+   "result": "3ead838f5ce9e2a430d2a376e68d8c838a94a0e7771fa668eb5f14f193299ea2",
+   "delta": "Patch-SPE-PDY.esm.fprd",
+   "deltaSha256": "2e972e6f5d7de0883210192a3cb83b640fdbedd2168382cfb1f6a15b5ae2e72a",
+   "content": "fa37f66eb1318776ae617c1b40b66b86e1e0e46119febcdf66f3a1563a8272cc",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Patch - SPE x Useful brigs - Patch SPE x usefull Brigs",
+   "plugin": "Patch-SPE-UB.esm",
+   "source": "f4125522b1d0af8cf90342c1ee4ac7d6ecbff3790937f9384a3f037b08dd52d3",
+   "result": "d47a1906d0ed9e689b18d8dda138101855b0d38440528217f938fd003b259af8",
+   "delta": "Patch-SPE-UB.esm.fprd",
+   "deltaSha256": "d3f9e181cc85c149105d2e9d1a9845f5f8d9883bad29a5877dceb042fe66f6cb",
+   "content": "17d8f2b3a7d39f5f97e9dff0264d6c9415e98ca987659562e0b6efcb6efc9123"
+  },
+  {
+   "modFolder": "Patch - SPE x Viewport Hotel - Patch SBExVH",
+   "plugin": "Patch_SPE_VH.esm",
+   "source": "14a034deabfc02c39adea895cd38daba37f1d97e9895bb457e38425ddb6b5a51",
+   "result": "4f5d8fc6415720e753ff17f3ae19e06022cdeb5df1dcd15f0e59e07daa3cb5fc",
+   "delta": "Patch_SPE_VH.esm.fprd",
+   "deltaSha256": "4fb635d0800e872fbfc02ab138ab1583c44014a38d11a639c59ecd303a017f33",
+   "content": "79824bda681a7a18ea1d48b4548730f5ba84808972036d548a697dffe0d5567d",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Pathfinder - Starfield Extended Patch",
+   "plugin": "Pathfinder - Starfield Extended Patch.esm",
+   "source": "99563af764a4a63e5299651c970537aa8fa948f3c040a1536be5abfea4bed35a",
+   "result": "61580cc04bced305ff184effc911d869c599ccd7bc9cc9f7c64b035417fa437d",
+   "delta": "Pathfinder - Starfield Extended Patch.esm.fprd",
+   "deltaSha256": "d761cf08b61d2145e354b35134a7448d5738ebb4b0e32d3242cc464172e822b3",
+   "content": "c1f6f6a5c30f62723ec1262c27dc8810a3caadeec4113bba9f9ffe7577b2124a",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Pathfinder Armor",
+   "plugin": "Pathfinder_f.esm",
+   "source": "ca7cc147978b671d8b4cb770b6c2895fdf1284a2cbb62a954fdb3c624cdbe212",
+   "result": "8bbe6d114e533fea473993eaa7924b46bba0bbd829c053020a7915025ac333b0",
+   "delta": "Pathfinder_f.esm.fprd",
+   "deltaSha256": "a30a02176441b8b0670c7f763bb6ba968cfb0dc25702b8cbd94ffed54885c157",
+   "content": "e3726d759e8fb6d2d047beb0d4bc99cad0831ad0019b47553f3f5b85176d91a6",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "PDSW 528 - PDSW 528 - MEF - Small Master",
+   "plugin": "PDSW528.esm",
+   "source": "7ff48f96a199a0a19b6909556266c02bfd93d084e1b7bc61ba10761b3a0a1edf",
+   "result": "f30a49281aeb85609076b53bce16670ddf370505775cbac5af80a71171bad9ee",
+   "delta": "PDSW528.esm.fprd",
+   "deltaSha256": "19583cf7c63ec0097fef50b8d10051fa43dddb1d0348db4bc53de967279d64a6",
+   "content": "5abb97b35db44c78ffd2e4913c37e0a16075a7c94f2b8e45ff68db864f4dd6c2",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Perk Up - Quality of Life Skills Improved - Perk Up - QoL Skills - No Challenges",
+   "plugin": "PerkUp_QoLskills_NoChallenges.esm",
+   "source": "27e0af974ec88611ee9c54344cb4466d343a015eb4b865e7636e0dd63b569e20",
+   "result": "ed67056c029dbd904ca6ebe7d35e65e73877e058495c7e44dd71265b284706f0",
+   "delta": "PerkUp_QoLskills_NoChallenges.esm.fprd",
+   "deltaSha256": "3db71162abe8d9b1844b86cd28608c127e410d90c6988643be1ab20b12ca4f93",
+   "content": "ba3989b1b8635f7aace8ee97c64ea0726673e801ad22815e43b1b559df040e26",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Perk Up - Quality of Life Skills Improved - Perk Up - Rested XP Bonus (x10)",
+   "plugin": "PerkUp_RestedXP.esm",
+   "source": "d1ed37e761023a9d933e9b321b6ae3022fb42e213357b03989d00b24b3163d24",
+   "result": "58b74ce5676dbba38e1c62d9a281d5e7b5b5096834b7b3979eee49572b969414",
+   "delta": "PerkUp_RestedXP.esm.fprd",
+   "deltaSha256": "501eaa5542a2b104e9da8ff4958ef5ae37250dae13c6b2cee7055a406273e931",
+   "content": "b4c64817f04a2b6816a4cb6076e35511723d313e60d74ffc4dd7a6e915adee8b",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Permanent POIs - Darkness Beckons",
+   "plugin": "PermanentPOIs-DB.esm",
+   "source": "de374376fe6b92430c60e5288f58e91bd9dc18877e5d504aee1f23e217146cca",
+   "result": "9e933b9e25379522588bb0a20832fd200407f084c3bc56d313244fd674b25b3a",
+   "delta": "PermanentPOIs-DB.esm.fprd",
+   "deltaSha256": "5493c5693bf3e25002705950129c7df34e0475761137eff00a48f88a4eede77c",
+   "content": "a6e22c9de5b1cab62720142caa0fac7780ec84268cda24ff41a08cdf64815ab3",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/blueprintships-starfield_ru.STRINGS",
+     "sha256": "6fbba4f203bd3df4893c678f53031a284de226ff66170210eac91122b6f75639"
+    }
+   ]
+  },
+  {
+   "modFolder": "Permanent POIs - Evil Beyond",
+   "plugin": "PermanentPOIs-Ex.esm",
+   "source": "12bfab0bba640cc94c50718c1b33397253b3fcdd1d62260f2d3fd5c3f924bcf6",
+   "result": "fa8657395013ff89850fe5e81fea49209f1bdd11ba14623f5511c7cdb245c400",
+   "delta": "PermanentPOIs-Ex.esm.fprd",
+   "deltaSha256": "a750b636444f0043f323bd11ab3501f4b363fd7f8226fdf156af3ebcac36a48e",
+   "content": "dee317859c6ff999d6b80f842630abff944e6cbd744df337259d36d901ef6346",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs003_ru.STRINGS",
+     "sha256": "09b2b547496b5a41ca2e77020d9211cc92f3a684fa27bded5d6281034e626e21"
+    }
+   ]
+  },
+  {
+   "modFolder": "Permanent POIs - Rogue Science",
+   "plugin": "PermanentPOIs-RS.esm",
+   "source": "53c708726209f7e451b325a9e17fc6495c13744f5d1a936e440e6bfd14a6619f",
+   "result": "43bea85ccca93a53165dea94cf75c1dda3b0af5922e4e388c0b16dc1d59ac0bc",
+   "delta": "PermanentPOIs-RS.esm.fprd",
+   "deltaSha256": "8f14735132a5965011d6fc9d39bd790301078b3f2aa015acf5d6e40f9b5c4486",
+   "content": "3161492eff4735bb3b2237042ab25722f29323b0539748f0c4f43940e2364b79",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "POI Variations - No More Duplicates - poi_variations_shuffle",
+   "plugin": "poi_variations_shuffle.esm",
+   "source": "df1d62c6018de8457e07c14b559d2536df95ddcf3887dd27b6816aeb799df426",
+   "result": "dd51e674e35ce18454f8c7000e58fb7376a0c00e8039fbbb7f97553c0fed8fcb",
+   "delta": "poi_variations_shuffle.esm.fprd",
+   "deltaSha256": "46e73bcab233d373e04fda08000b2b62a66551897073c713352d852cd360d39f",
+   "content": "1d64ccd3f5824cd137fb914174049d9b2035ed5ff9b3ebfaf00b76db6eebabe3",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Permanent POIs - Silent Echoes",
+   "plugin": "PPOIMissions.esm",
+   "source": "18d1de8ccda06e8d32161a47c82a05bbd770ba55410e637c29acd9a4e5f93132",
+   "result": "bf19ef82d037454dc8b63075acd2546818556c0048b07016a33b3da4868953fa",
+   "delta": "PPOIMissions.esm.fprd",
+   "deltaSha256": "81c5f1c803409e9c401f8c7a67e1328268b37cbed56e3b7a89b0decddeccfa8d",
+   "content": "02648522d08cd67059ced8c41f459257c608c453b68985114b69c8732b77f49c",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfta05_ru.STRINGS",
+     "sha256": "06ce2b2fa5be2f896ec2e78461fee9e04f1bd55b076dca4bd08e5eae0a887f3e"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.ILSTRINGS",
+     "sha256": "91c9136158a47a945ac2835467fcdc2f7887ea6d36ba4a1564fea49efff8c880"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.ILSTRINGS",
+     "sha256": "ad0555276e66d71f3fc04466e99229e962cad7ebfc938ec10512dced574427f8"
+    }
+   ]
+  },
+  {
+   "modFolder": "Project Warfare - Hardened Edition - Project Warfare 1.16",
+   "plugin": "ProjectWarfare.esm",
+   "source": "6f9ce829b330b4e86fed2beb10a9aefee0c0c82042be6983cc49310b0ab0e35c",
+   "result": "d92bd4327b1f51a1aa5151b3033d5448f3e0712ed223a4f0066f84b3e30350d1",
+   "delta": "ProjectWarfare.esm.fprd",
+   "deltaSha256": "2eabde8cc3263821990ee2f6fe312c80de8e1ea1284e58a2b5eb54a5bec76625",
+   "content": "376ebbbe565a7a1525b1c5f525431c50b818954f463cab7e8595b57670952bbd",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.ILSTRINGS",
+     "sha256": "91c9136158a47a945ac2835467fcdc2f7887ea6d36ba4a1564fea49efff8c880"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/shatteredspace_ru.DLSTRINGS",
+     "sha256": "64b2f4fe9f4e38cff045064a0f95f2dee7b4f01f1383a60921b9f73e791031e5"
+    }
+   ]
+  },
+  {
+   "modFolder": "Allied Armaments PDW-27 Redux - AA PDW27 Redux",
+   "plugin": "PXC_AA_PDW27_Redux.esm",
+   "source": "e956a3ed5b15fef568d487201348b21ec1ef335574dda851cd44f3829fc881ed",
+   "result": "299cdd99a97128449d20bbc5aaf5673c3becba0c5a5806596b427fed5a167b11",
+   "delta": "PXC_AA_PDW27_Redux.esm.fprd",
+   "deltaSha256": "c71c307904c844bed07d1ab85afd68a59ea768acf1897cd7c8c86cf7ea00eb77",
+   "content": "bf7174318527817ed43dd30034b3c0e3c5095d67069db55225f02bf474dd6c01",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Allied Armaments PDW-27 Redux - AA PDW27 Redux",
+   "plugin": "PXC_AA_PDW27_Redux_SE_CraftableQuality.esm",
+   "source": "4fae880abb353fe38af5627947a42573614794d2345f3f5e9ac9e32bcfe75070",
+   "result": "ed1753c9fd671c7c114476bc0069c384bb1f7e82cf626cbfbf7abf64432da940",
+   "delta": "PXC_AA_PDW27_Redux_SE_CraftableQuality.esm.fprd",
+   "deltaSha256": "57006601ae130c057598c9dae1c84ea22335dcdb158dade0ed1d07e4104c0e9a",
+   "content": "56b70dd95eea965923f7119bdcaa61331d8b9dd9d8a1bef0579aa6a86c15cee3",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Mech Enemies - Mech",
+   "plugin": "radmech.esm",
+   "source": "13933295295fdd28406a7c132ad17e8a8ff8874e558ab9bed3fab3a9641a52fb",
+   "result": "0f60b1b16ff58dccf8ef524ebd786756bf358e602ae00651356cf5de9f705d5a",
+   "delta": "radmech.esm.fprd",
+   "deltaSha256": "0238e5d0e931e73076fa53b247dedd46334ad68856c6583b1cb72fcb08dfdf7f",
+   "content": "d04d2c75cedd7a2ae204b277ce705e74ec00342a083c8c991b671ccb0638d9b4",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Real Earth Atmosphere With Tutorial - Real Earth Atmosphere",
+   "plugin": "RealEarthAtmosphere.esm",
+   "source": "0667a53170733a2129da4b126c681a1e33dae58a7ec9fe626162d3d66cc90562",
+   "result": "fef0f2acc825ff4a926dac2d6c26e75391fd766d62e46116e865ba18bf5b0ca0",
+   "delta": "RealEarthAtmosphere.esm.fprd",
+   "deltaSha256": "f1f7c92e66e46b2c8452dd5648e4d5bc08fb55a4fd9fb3b2803cbd673c87ebf9",
+   "content": "165cf2d18d14c8795762b8b73d61761a2959a3ce4d6fe5c7aedcfdbfa7e861c5",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Rebalanced SN6 (510deshawn) - Rebalance 510deshawn Sn6",
+   "plugin": "rebalance_510deshawn_sn6.esm",
+   "source": "1216cd585d7b6f4aade54115e3909ac453965a5dddd0748e6c9312c74ced63c6",
+   "result": "c6ef8cdeac493e9f5a0cebb05b5519ea92123301516df5a35efd0dc7686b8ce6",
+   "delta": "rebalance_510deshawn_sn6.esm.fprd",
+   "deltaSha256": "5a7dd9ff1f0ca778bd1c3d8fcf66ca4cfc5975223044aaaaaa1a61a6c73c3cd2",
+   "content": "981ec276606e1fe939f54bdb1d4e21e4940ea9734a808fefab5ff1fe6603da01",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Refined Reliant Medical",
+   "plugin": "refinedreliantmedical.esm",
+   "source": "09bd2a9085f02fe447223a14f93c3fc455c653124611467aba4cb7170ee817f4",
+   "result": "e0cb8d1513c31d68558d9f8bf51b079e96e0cb8ad5f51877553bd4d864b9e192",
+   "delta": "refinedreliantmedical.esm.fprd",
+   "deltaSha256": "bd8dfacb513e4547e014145d1d4dd1bed193071ce7b21f6438d24a577b6f7ae4",
+   "content": "a0a9622fb068dce4b85898e66e90f222a898862d69f9d08d97954bdaf91f1b03",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Revelation - Main Quest Overhaul - Revelation",
+   "plugin": "Revelation.esm",
+   "source": "782d6b6664ed6d5f4498ff9cc7f5fdfe41e2c7e4e60f11773e8eb956183a2e35",
+   "result": "27731fc6736f7dafc3d0c0e8ffe7e7fceff73544f5c63b7632f3acfa7e081dbf",
+   "delta": "Revelation.esm.fprd",
+   "deltaSha256": "851abd9b14f4d84cff685bbac56aa2ec9fb80efc840d5a04da7afc72e90a97ea",
+   "content": "c02b703743514de75b6fb1497107a914c628e47d1e56165930ef15900fc7f157",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Royal Space Magic - Starborn Powers Overhaul - Royal Space Magic",
+   "plugin": "RoyalSpaceMagic.esm",
+   "source": "9113c556550088bb0ed2dbb9d1e51cea70efc5a42063cc4dcb907ad4c54cfd5b",
+   "result": "4f971bc5bd70c7b9a7d680333316f63cb682e265f549fe21975685c34b919811",
+   "delta": "RoyalSpaceMagic.esm.fprd",
+   "deltaSha256": "21adb50ed4737de64f0f74aed592e792776c6ea939c40d0dba1c57a112f19ab6",
+   "content": "9687ca055d0eb079d9136516df0142c50731b3432fcff8b9e9353429cb3b606b",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Royal Starborn - Leveled Starborn Bosses With More Magic - Royal Starborn NPCs",
+   "plugin": "RoyalStarbornNPCs.esm",
+   "source": "e83bad989cec891b7d5db55f47a84128f19cf964a5c585a5d840bfd4c35fafd0",
+   "result": "fd6b27eabc878deb5d55258ab591e84b2375d9dee04e1e017fb3f64708f6b32d",
+   "delta": "RoyalStarbornNPCs.esm.fprd",
+   "deltaSha256": "8135b751995896e257d4a62ca77bb610baeb52ab2f6561a0ceb38b466cef4f3f",
+   "content": "22874c008b20010a6dd33a25a1c41b9613b4d85b42c1a6c5921b2f291149ebfa",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/blueprintships-starfield_ru.STRINGS",
+     "sha256": "6fbba4f203bd3df4893c678f53031a284de226ff66170210eac91122b6f75639"
+    }
+   ]
+  },
+  {
+   "modFolder": "Royal Terror - Better Faster Stronger Terrormorphs - Royal Terror - Terrormorphs Redone",
+   "plugin": "RoyalTerror.esm",
+   "source": "c7537c4d7e864c8bcea4a407c7feed7b4d6936ebeadd69beeab46f417d65503c",
+   "result": "0f7de63cc0aef221ae41e4edacd710a152791aab19a5d3b2e720adc556ade5bb",
+   "delta": "RoyalTerror.esm.fprd",
+   "deltaSha256": "7f81d3f8f9b5f52e1013a22cf2f06ac93adc33dcbd77231475c00902cb602b1d",
+   "content": "bd21e02a7779f878ab70beaf23076d0159f83c094b5a3313e11248c32cb08964",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Royal Weathers  - An Immersive Starfield Climate Overhaul - Royal Weathers - Climate and Proc Gen Improvements",
+   "plugin": "RoyalWeathers.esm",
+   "source": "ea71cab55deff389a40a4516d538c49acf6eb6255b1220b85787b669e3587fd9",
+   "result": "0c94264ae6ec783300686e3f70a91a03a24967bacda02c913bec0f07e17d81af",
+   "delta": "RoyalWeathers.esm.fprd",
+   "deltaSha256": "91200cd2f18bd4de92400d63508a843e1e854fbbf9616b223965dbea0a0e252c",
+   "content": "baa71252c2c35bc4aaf18b0a64426aff1e120a509e5c88a8e6d4f564a1ea9483",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Rabbit's Real Lights Dazra - RRLD- Rabbit's Real Lights Dazra",
+   "plugin": "RRLD - Rabbit's Real Lights Dazra.esm",
+   "source": "2d5030abe9252698224cb3d00dee6b09e9df9db29e9715f324443e86d56a3029",
+   "result": "555a6daa5abb5c1b40ff67b8cd728b779772779059ef72e3c83e85439afb81c1",
+   "delta": "RRLD - Rabbit's Real Lights Dazra.esm.fprd",
+   "deltaSha256": "b99c84036e9acec51986a2794fcf88e54a2f9f3a9e103f870fa9a993300f879f",
+   "content": "c8e252e80d0d52512db8dcbbcdad2095b5cbfe4910a7e856d370dece44c9d202",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/shatteredspace_ru.STRINGS",
+     "sha256": "bced02faa675c24b015a940ae672b0071b4a089bcb3cf19c20e0b32a39b7cd49"
+    }
+   ]
+  },
+  {
+   "modFolder": "Rabbit's REAL LIGHTS New Atlantis - RRLNA - Rabbit's Real Lights New Atlantis",
+   "plugin": "RRLNA - Rabbit's Real Lights New Atlantis.esm",
+   "source": "771e62d82747c2b2c1a610f3e9f0309d0684cd146d9ac9095a09013cbdf95ea6",
+   "result": "9a1c961012d18d648e443437b5ffa894fd8edd21ba5bf06b631b6c3636f053c5",
+   "delta": "RRLNA - Rabbit's Real Lights New Atlantis.esm.fprd",
+   "deltaSha256": "049febdc557cf44ef9351a982ea670b4f0561430642b70b4a5e9dbdcacaa3a6a",
+   "content": "1c00dd5ff5e2b3489de9cba821c7d372f06a503ab43ff597a4285a41751f0907",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Akila Nomad Cave",
+   "plugin": "RVNomadCave.esm",
+   "source": "36f444fbc15e6017af0d4d403f575af889d963ef4f7675adb5f93398c3b39c2c",
+   "result": "e550182b79154cee2846354965febf4db82ae86721dbce5c082a1df080d87b5b",
+   "delta": "RVNomadCave.esm.fprd",
+   "deltaSha256": "e32b7e1394ef1783d96718d636b97f4aeb0f4850aa45024e9a45e667ac5f2403",
+   "content": "372df6eea13ca6c3aa5131f66cfd84432b21231a547a5c5e28639d5a4baa0989",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Sam The Cowboy - A Visual Replacer - Sam Visual Replacer",
+   "plugin": "SamCowboy.esm",
+   "source": "f612211af4f00cd4b1ec398577f9d0ecf8f95b44e8e0e55a6f0363289ab45051",
+   "result": "b228ac18c3b3021724f249ce1400c014ecea6de43c6aea45a6feb1ac25fdc9c0",
+   "delta": "SamCowboy.esm.fprd",
+   "deltaSha256": "621f504b7366714261c6a469bec930cc05360cb91a29779590544ecc760d8649",
+   "content": "0a41faab4667fb3bb6bb998e62a58c7eabd2af70f9019b5b17ec51613a5e22fa",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Sarah Morgan Redux",
+   "plugin": "Sarah Morgan Redux.esm",
+   "source": "7fce956038c61695bae67600e377c4dac1870472ab090f0abf2cb2463c4cd7a7",
+   "result": "2a6801f3d3da627a96fa42a2640fb0dc7865105381ab0d8016c664df1d1bae6c",
+   "delta": "Sarah Morgan Redux.esm.fprd",
+   "deltaSha256": "89bbbf9c17e80718ea3fbfd6fb483a4c2ef5e1efb4e92f3048951444077d452a",
+   "content": "ca5758e8e1c7394abe281b64e3575ca621ff421350c87f8bceadeababcfd37a1",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Scared of Shootings - NPCs react to shootings",
+   "plugin": "Scared of Shooting.esm",
+   "source": "93b04f70605650c1265a801cc264dabb6b407e192d227ead285119000813c7ba",
+   "result": "01ee292041d2f19326c50797ca4de2b80efeaf534539dc1838e270d190e9bcde",
+   "delta": "Scared of Shooting.esm.fprd",
+   "deltaSha256": "6dd4c6c559c62e16f0fe93d645f8a8a218a4e35649fd6851235c1dca2541ed0f",
+   "content": "7033a90bd64b739cada7fae64bd72cde8ece24de80b2c63ac8b6b4de2789eceb"
+  },
+  {
+   "modFolder": "Better Piracy - GalBank Ships Have More Loot",
+   "plugin": "ScientificGorillaBetterGalbankShipLoot.esm",
+   "source": "6b6834ec649f719ff4a61e7028005cc49e0fb0e920367d69b931f1f126e9626a",
+   "result": "bd123cdabcfe2da91e6ca1cc08be31d9b50ec15fde36bf7444f0dfb786030e47",
+   "delta": "ScientificGorillaBetterGalbankShipLoot.esm.fprd",
+   "deltaSha256": "368505e8a96d0e3d6dde8c2120dedd532aafb457cb8c75e6fdc971f1ff644db7",
+   "content": "2c74de310adfc72aa21ace719599a925a8fc7cbe951d209b115bf5136db74d59",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Arasaka Shingen (Homing bullets) - Shingen",
+   "plugin": "Shingen 2.esm",
+   "source": "ce83322f3c3f01a76b4668a136ed518cd0527479d2079242467d1a04c7c12dd7",
+   "result": "6010f7e1b7a878ee0035505b9d7d0051ee967215b0740f5c9cdb2de2e5f57dcb",
+   "delta": "Shingen 2.esm.fprd",
+   "deltaSha256": "783fed92829fcc31092935675fbd9f9e54005f29bb31963603c25f87080ee9ac",
+   "content": "8e050c4fe06b27fddf1f1ae7a4f7455478ce241b2302c45831fb3a4cd77c6860",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Ship Crew Assignments",
+   "plugin": "ShipWorkshopAssignments.esm",
+   "source": "816bd8f7554bf57790db3b574c91afbd82e21fe5924aaea9954f413367d67c89",
+   "result": "7a51b1d49c2db5f0ea230e722464a7bf78a9c99b7ca13274420de639ba2133cc",
+   "delta": "ShipWorkshopAssignments.esm.fprd",
+   "deltaSha256": "80bace41317fc49ca2ca51572064defce9a5d20a9854d3f6a92e0a21ad71f236",
+   "content": "9eeb5b5870d09ac20129eae85e5dc2903ea8c3ed75a650fc114f9d04105acc76",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Shotgunner's Momentum - A Shotgun Cert Rework - Shotgunner's Momentum",
+   "plugin": "Shotgunner's Momentum.esm",
+   "source": "5b2864d3423bfafaa5f2aba83fa9dcae649ded8ba961f112e49f8f962867b266",
+   "result": "eb93dac62d737f7ba47b5e5bd6dc07fc97f3271b10779e91a994e235730b54d0",
+   "delta": "Shotgunner's Momentum.esm.fprd",
+   "deltaSha256": "f3a68f150b44cf8f5b68b81f07dc219d65332dc72d0d7c3cad03cfa934cb934c",
+   "content": "8f037a2bc5848119c191f0d9f8f03c6f6dcb6a7692453d79c17af36b0e298d35",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Malorian Arms 3516 - Cyberpunk 2077 Port - Malorian Arms 3516 v2.0.1",
+   "plugin": "Silverhand3516.esm",
+   "source": "b378813dcb1347bdb7afc4e743cd1e3815a330362c06a0bf699ad078c8a8309d",
+   "result": "b308f2d13d7303d090896e9244a56ba2a5d4827941971ca4aae94cfc3935b07d",
+   "delta": "Silverhand3516.esm.fprd",
+   "deltaSha256": "60e7bb9d016a6165b896b039eb80b4102613c0cb4c0eb2dc13a9d6f239be7926",
+   "content": "cc915900e800a66215c52e6a8e63d4bb132bd7b475da3c6292fa271d11240966",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Simple Immersive Looting",
+   "plugin": "SimpleImmersiveLooting.esm",
+   "source": "3dbfeaf95eab3635cddf8c83b559fa296a969205fbdddd692f6a38a6e3550111",
+   "result": "42d96a6c85d127a67c67f89a5941817a609ba1ad93c982e151c3e3dea035e6bb",
+   "delta": "SimpleImmersiveLooting.esm.fprd",
+   "deltaSha256": "c7b750953c7e7a27e54235d551c263a8450c9a03d046d0611ec7fe4fbf4553b6",
+   "content": "b881ff0512596b6c71ac3bcc3be897dccf0729049c95ba40cd180b614f91bedb"
+  },
+  {
+   "modFolder": "SKK Fast Start New Game (Starfield) - SKKFastStartNewGame_017",
+   "plugin": "SKKFastStartNewGame.esm",
+   "source": "c1a584801f4aa3361e70997d432ae8c27405cee6e4dfc771adb3e244818a9902",
+   "result": "88dd510ff92f2a3493a320a81f20709770c5bb14fe275c533b04ce492d134dc7",
+   "delta": "SKKFastStartNewGame.esm.fprd",
+   "deltaSha256": "ac5293041c1b7ac4e9d4f714f7232c32a1031a61c572e7e252a824a2a5729424",
+   "content": "7865b5e97c61310efb26dc4a3982f0e3e8ce09965dc1f6dcad75e594c36dc4be",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Neon - Sky Suite Expanded and Furnished - Sky Suite Furnished and Expanded",
+   "plugin": "SkySuiteFurnished.esm",
+   "source": "989499bdd3d69f5c1bf0112a4bd22adaf21d1875777ad5f780454c8e8935b98e",
+   "result": "1ccea53001e660b87a16060e87f1439fe3488f40223ee0a3d548db7c260191de",
+   "delta": "SkySuiteFurnished.esm.fprd",
+   "deltaSha256": "cf733728eebdfd2fdfc6baac7054c1db427a068f00033eb6fef6982c8f306b72",
+   "content": "971d8c0842e7b6899b68bb36d8b4787f17ff20a678de6fbc039a7a8a03d0b883",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "SN6 - Advanced Warfare - SN6AdvancedWarfare",
+   "plugin": "SN6AdvancedWarfare.esm",
+   "source": "7eb7bef341860787e191922d974d5bd3f775716ad48a3114198f7ee3431e1af4",
+   "result": "abfa6af84b9ec12a3469a82ae44d7a7632ae1e2d59dc94ff0bf217311b7e71e7",
+   "delta": "SN6AdvancedWarfare.esm.fprd",
+   "deltaSha256": "766a1cb50dcf301b726354b6a43673ee357708cf845791bec117a9189ec2e7a0",
+   "content": "c084a7df102ce8bd6fafd7e14f250ed1b49aa6ec966bff5832440ce200fea862",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Show Date When Waking Up",
+   "plugin": "SP2_ShowDateWhenWakingUp.esm",
+   "source": "e4626f12065e6368fe1400def5344b31d938602206231c755bf03fe127d7f175",
+   "result": "4a0be22f26346690eff6f3d92acfdcd44170730f06fe8c0bcb17282ab162affa",
+   "delta": "SP2_ShowDateWhenWakingUp.esm.fprd",
+   "deltaSha256": "7fb4962afdf539368c5bb7207ae750f501785a08ef635372e57112733928ebe2",
+   "content": "343207c76738d769a5aa036f81ee42f654ace281d7ba363a55a26aa110261c68"
+  },
+  {
+   "modFolder": "Simple Immersive Music Players",
+   "plugin": "SP2_SimpleImmersiveMusicPlayers.esm",
+   "source": "ea95bd571f5b5fbb47c54ca57abca150e701b25e8158b0b36e54139f4b1a8f68",
+   "result": "acf15a7dffafc6243e3c10677bb6c815c51c53794d54076092c1de0926702029",
+   "delta": "SP2_SimpleImmersiveMusicPlayers.esm.fprd",
+   "deltaSha256": "c69f7a0921a615fe56cd683869bd3b43b7c6f8c1ac0f0a562ed9d620032743ec",
+   "content": "3743cae06c3b9ec5ef8dddfc27ba60f26f12d70a7be62b56f2f8fa0c22be143b",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs00d_ru.STRINGS",
+     "sha256": "c1506d38f990bf5b5ccbe049f6d321c5fbb208d4b5c8582baca3e85db49933a6"
+    }
+   ]
+  },
+  {
+   "modFolder": "CJ's Store Improved - CJ'S Store Improved",
+   "plugin": "sr_cj.esm",
+   "source": "d015aa1b3fcbe7c0270210226392343e5ec30a4e1a2a274fa71e907f4a7b1470",
+   "result": "50a0de4f9ebe01d07e7e7f732dbc6c5206f3608c2d11d75e7f30a8412c72e568",
+   "delta": "sr_cj.esm.fprd",
+   "deltaSha256": "6555d28582acebeb680a7e22ea46f68083f0d4dd80174247949993d69e2bbea5",
+   "content": "aa8db17d4fa4c0fd018ce0eefabf7a513e090ba9636679d1553140a05e864482",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Slightly Better Ryujin Tower Lobby",
+   "plugin": "sr_ryujinlobby.esm",
+   "source": "3a2e19f48b08db75787e9b3a59b6810ead83ea52c33563fcb3ad6f9cf743d82c",
+   "result": "f1d2dddb5e63e861850fafb3fe5aa81357c3ff497c0f6ad7e94f0cd89c75df24",
+   "delta": "sr_ryujinlobby.esm.fprd",
+   "deltaSha256": "73e75030527747bf6f0fe299245be8d16e08f48d2f4b0188c6e76e86c504227b",
+   "content": "66b28f6e6a0fd4c86d17cde6931723af2099eefa75274df9215bdad82026852e",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Slightly Better UC Security Office",
+   "plugin": "sr_ucsecurity.esm",
+   "source": "d19ed4b8a17ab48e49e6846431edda0fb16fed81ec903090fbfdedf9cdc57c48",
+   "result": "c6398ff4376728d02a4c73f800969f07b06777f4712dcd9165268ba84daea296",
+   "delta": "sr_ucsecurity.esm.fprd",
+   "deltaSha256": "798b440213e312081bb75fb1312902b4cb6258792b09ed59ed2167039a5cc639",
+   "content": "a46767c655505b018b78230b2a23f1b683c853cc561731d9be6f01a843c5efff",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Starborn Unity - StarbornUnity - Default furniture marker",
+   "plugin": "StarbornUnity.esm",
+   "source": "bdc7d4e774e1b4265e919f74d9982c3cd9c458e39dced458b95c71053f3a4e91",
+   "result": "d7dccb3ac32b5cb9ea5a0d18c3ee6cd1306cdcd914012612b6c34de18e9d4d43",
+   "delta": "StarbornUnity.esm.fprd",
+   "deltaSha256": "93220cfd2bc78a419c1eabbed46cf1cb9bfb8e92701f4fa817dd86a684f76bd8",
+   "content": "7a33aa3359962f3b5b6b2898274c2194e1d9c3d45abfef0dd4f8e86a6069a5b3",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Starfield Extended - Craftable Quality - Shattered Space Patch",
+   "plugin": "Starfield Extended - Craftable Quality - Shattered Space Patch.esm",
+   "source": "4bc22391e9257c9f7665098d15b3834d8a1d31312219c008791c6862aa4cf169",
+   "result": "7fdece0af40f0b1bba264291143ca39d2ef13e51def15967e93f18e5dd7ee2bb",
+   "delta": "Starfield Extended - Craftable Quality - Shattered Space Patch.esm.fprd",
+   "deltaSha256": "eea94baa61233866b66948300cdc151a267a762c786de62a9bd52e0c8f41f05f",
+   "content": "b3f3468c8da50b8cf0aa425ae64b3074d677485f09223253fd3049711b8a38ed",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/shatteredspace_ru.STRINGS",
+     "sha256": "bced02faa675c24b015a940ae672b0071b4a089bcb3cf19c20e0b32a39b7cd49"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Starfield Extended - Craftable Quality - Terran Armada Patch",
+   "plugin": "Starfield Extended - Craftable Quality - Terran Armada Patch.esm",
+   "source": "94aa78fbfe9a46fc1e6cb5154ae44f5b177cdb7b61da07ac857ef7385b0d8206",
+   "result": "a098a03de1378329419bd04e3e7c1191d3c8a4df9d1edbbd458f29529e8f7ff2",
+   "delta": "Starfield Extended - Craftable Quality - Terran Armada Patch.esm.fprd",
+   "deltaSha256": "4f73af6ef730ac945456c25ce574778ffa19b8e0518e90bb185c3739bff67bee",
+   "content": "87fb766210a02a3354f8469031be3f971958eee72c4f140beabd635596ebc559",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.STRINGS",
+     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Starfield Extended - Craftable Quality Extended - Shattered Space Patch",
+   "plugin": "Starfield Extended - Craftable Quality Extended - Shattered Space Patch.esm",
+   "source": "37d52cf32e6b6acce99da4d64bd6a72079b772422db9fd4a585018ccbccd6422",
+   "result": "1d3e418e7f72732bbc4576472baf8a9dad5ff21acf2dab3da0f253b36fdc6e8f",
+   "delta": "Starfield Extended - Craftable Quality Extended - Shattered Space Patch.esm.fprd",
+   "deltaSha256": "d61481ee48729f359c59f7f5e83a9fd0deffa1b84defeb1787cb77c879d40e54",
+   "content": "2bdf88abb7435f75a16034102b41ae172805c3bd29c7295b617ba7c130b75297",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/shatteredspace_ru.STRINGS",
+     "sha256": "bced02faa675c24b015a940ae672b0071b4a089bcb3cf19c20e0b32a39b7cd49"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Starfield Extended - Craftable Quality Extended - Terran Armada Patch",
+   "plugin": "Starfield Extended - Craftable Quality Extended - Terran Armada Patch.esm",
+   "source": "b4982f1000630fb1d100ce3152dd81ff00ffe2f6da99870742d03c40970124bf",
+   "result": "2dccb131e1312642ac33eb735b43079d1d987918c79890614d35c18f7bfa8c94",
+   "delta": "Starfield Extended - Craftable Quality Extended - Terran Armada Patch.esm.fprd",
+   "deltaSha256": "af3db7a16ddc2f889057fc83d14fdad51731e2ef1ca2f03e569b7cba29ac9d24",
+   "content": "2f08b3685483209453e2488255f7c5603a28a944aea7e8b4282b893b8efea55e",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.STRINGS",
+     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Starfield Extended - Craftable Quality Extended",
+   "plugin": "Starfield Extended - Craftable Quality Extended.esm",
+   "source": "919a8baffcf6dcf6b2f5e5cfdb8d32a5a288d21591f1ba2279c1b2e25af50114",
+   "result": "821c14e54b0d88e52ffeb9ee4c2139b0621b01e0ff5b13b7f9486980fab6cf5a",
+   "delta": "Starfield Extended - Craftable Quality Extended.esm.fprd",
+   "deltaSha256": "925349a2414c5cfa8dce59cb1ba13380a5e6946ea203258c63247465e248b5fa",
+   "content": "e619a94fd7da734112461d0d53005cc6f4b126d85976741e8bef469f216f749b",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs003_ru.STRINGS",
+     "sha256": "09b2b547496b5a41ca2e77020d9211cc92f3a684fa27bded5d6281034e626e21"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs00d_ru.STRINGS",
+     "sha256": "c1506d38f990bf5b5ccbe049f6d321c5fbb208d4b5c8582baca3e85db49933a6"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/blueprintships-starfield_ru.STRINGS",
+     "sha256": "6fbba4f203bd3df4893c678f53031a284de226ff66170210eac91122b6f75639"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Starfield Extended - Craftable Quality",
+   "plugin": "Starfield Extended - Craftable Quality.esm",
+   "source": "dc6e6ef13a1e7e7771779048c03ec42a285c41e27046397a466673d093c4e84c",
+   "result": "2e1fb8ad5b91c3e8537118263c563a51018080f577eba0dc469e6e1707dcdb40",
+   "delta": "Starfield Extended - Craftable Quality.esm.fprd",
+   "deltaSha256": "e6bcbaf8926337a1ef1136af62f8876588567ff1b8fc162786a93282c98e7396",
+   "content": "bc1ed3b0ea6e92a999130788bbb11ce5c97a14cf78e30ebcca54d2a5720250e5",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs003_ru.STRINGS",
+     "sha256": "09b2b547496b5a41ca2e77020d9211cc92f3a684fa27bded5d6281034e626e21"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs00d_ru.STRINGS",
+     "sha256": "c1506d38f990bf5b5ccbe049f6d321c5fbb208d4b5c8582baca3e85db49933a6"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/blueprintships-starfield_ru.STRINGS",
+     "sha256": "6fbba4f203bd3df4893c678f53031a284de226ff66170210eac91122b6f75639"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Starfield Disciples Overhaul",
+   "plugin": "Starfield_Disciples_Overhaul_Z.esm",
+   "source": "cdf580f1f9824d2ead0c2b8176819526518071f9de8b81dbee2a67fded4bbe2d",
+   "result": "fd8adb7ee76f532516c7b6efc44a15f69132fb9798242a291c426468b69a1130",
+   "delta": "Starfield_Disciples_Overhaul_Z.esm.fprd",
+   "deltaSha256": "8043b868fc4dc3c02ea0bdf3578fb8e657d49e4a28903a9572425a13c3607def",
+   "content": "face3724030430179075ecce9e5fedb193710ecb94911585de64d7a4c96666b4",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.ILSTRINGS",
+     "sha256": "91c9136158a47a945ac2835467fcdc2f7887ea6d36ba4a1564fea49efff8c880"
+    }
+   ]
+  },
+  {
+   "modFolder": "Melee Madness",
+   "plugin": "Starfield_Melee_Weapons_Z.esm",
+   "source": "29d632ac688ce50c64cfecd23998eafdbb1808ce64fec4eda1d73ccc139b14ec",
+   "result": "55e35cc4c4d3255d83657e3e361a619535ca0c889cdc51c82423fe7bb78c4a56",
+   "delta": "Starfield_Melee_Weapons_Z.esm.fprd",
+   "deltaSha256": "7ba1a95c1a084d4e9b7e7b1a1ce5d5d0f6700f595b9038ef4c719d5909d13688",
+   "content": "b38d9cc1195819bd5f2532fd484e7bdcbdba6d4171545914735700e83bd73135",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/blueprintships-starfield_ru.STRINGS",
+     "sha256": "6fbba4f203bd3df4893c678f53031a284de226ff66170210eac91122b6f75639"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Avontech Suit Power Cores",
+   "plugin": "suitpowercores.esm",
+   "source": "e29af8f2bc1faf31e73e79980b4aa79b1e6e96203a733a3619cdc197ada66d0c",
+   "result": "4929f96a341a55f1b1b0d7051a5cc65329491027019a7b74bd5fdb09dc442840",
+   "delta": "suitpowercores.esm.fprd",
+   "deltaSha256": "6984ade3e7777a63e2e02d3164874ed5ca052365bf6dda5d7f45c1f12841c1b1",
+   "content": "725764e25dc1473be2cfdd77ff7e301254c2f478778bc5f8f4b10447581ce5bf",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Take Your Time - Quests Don't Autostart - Take Your Time",
+   "plugin": "Take Your Time.esm",
+   "source": "a0b269bf8c44dc8f94e54a2d5e1951fa5143806b0b6a0b4e5c50f2da883429a6",
+   "result": "d7e2c5065fd2197274a6182c925afebd90eae8211f882f762d5f3179be936afc",
+   "delta": "Take Your Time.esm.fprd",
+   "deltaSha256": "657fb439f3ad0ddcec3becc799379b14f9bb6276e6c31a3d598ac7e60f0a87bd",
+   "content": "94fa79ef531068160d07b4a7f5739b51ea55919baf24bdda435750f936a70fe3",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs00d_ru.STRINGS",
+     "sha256": "c1506d38f990bf5b5ccbe049f6d321c5fbb208d4b5c8582baca3e85db49933a6"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs00d_ru.DLSTRINGS",
+     "sha256": "49f064d17d6110a0ffc32f1c2bcba5f6871cbb19303e260dabe988419daf10e3"
+    }
+   ]
+  },
+  {
+   "modFolder": "CPF-MANTIS BLADE - CPF MANTIS BLADE 1.1",
+   "plugin": "tgg_CPF_MantisBlade.esm",
+   "source": "dea6d343f684621f7cb4e2ebfa231fa0632c1bb0944d7c7b6219f16c296f0348",
+   "result": "4454e596c802122142c128c9793995e03c7761bd6b3edb049ec720ef0e7316b5",
+   "delta": "tgg_CPF_MantisBlade.esm.fprd",
+   "deltaSha256": "043da6cbebfbd70e8af8b5d9a335ad7ab96ae60344b441afdb656d3467530049",
+   "content": "a6906fe190fba81e6731f66c09f38d100147d9e158031b4b96495a0b418bdade",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "CPF-RYUJIN DEATH CLAW - CPF RYUJIN DEATH CLAW",
+   "plugin": "tgg_CPF_ryujin_death_claw.esm",
+   "source": "8c0115962e3b53e1a72f281b2284b649b9f1e1821ab3ff6b92a5386384b0f861",
+   "result": "a5005171cef9e86019a26464f5f8b3b8939e9dbc228b6c08eba0dec310ea6977",
+   "delta": "tgg_CPF_ryujin_death_claw.esm.fprd",
+   "deltaSha256": "bad9b8a350f8a06a5e39bb0f70c641d43dc4d952e679780f232cd53b074de11b",
+   "content": "0b897a8659c41eff534079b7f395373e1322dcd240a9a7df8b0a09efaf74d49e",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "CPF-STARBORN POWER FIST UNITY - CPF STARBORN POWER FIST",
+   "plugin": "tgg_CPF_Starborn.esm",
+   "source": "ffde06db26551468482a3d1570be039804f764dfdf9d0de49d4893649a45e42f",
+   "result": "907ad4729c0d23bf447bd71213749a7e03600c960c230c9812d603dfb73646f0",
+   "delta": "tgg_CPF_Starborn.esm.fprd",
+   "deltaSha256": "0a0523eea23e003328f7b8b298e571ae5b01427291b07b2ab3553b15a4d85066",
+   "content": "2ce849de95393562fa07258dc588a3c57c14ef975f3cbf9dc160ba982e9c972b",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "THE TERMINUS - THE TERMINUS 1.63",
+   "plugin": "tgg_starborn_sword.esm",
+   "source": "c3413b21d2349ff547f40bdaeea64669e41508c806e1c2fd103c85a65a1baca4",
+   "result": "2c703caa5ae796182758d238f61e9a9affa7adf1bdb4d2532f079eddf5fce25d",
+   "delta": "tgg_starborn_sword.esm.fprd",
+   "deltaSha256": "fba865a3a07157d11b2fd26cb703d75fe2fc6b72048af1cc91315a4beb6f1376",
+   "content": "7cc4851fba145631383fbe32db95aef7ae023d2113b987c280d3d8114d4f1e51",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Akila - The Core Expanded and Furnished - The Core Expanded and Furnished",
+   "plugin": "TheCoreFurnished.esm",
+   "source": "379cab21239a1983a836b80cea120820bbdac2887911b3765628e2e7b1a1e6af",
+   "result": "22de984493b32fdb183460d622e07db948d202e9f1008e649012a6be1d92892d",
+   "delta": "TheCoreFurnished.esm.fprd",
+   "deltaSha256": "201654257e93e08fddb66365a61f9d43b1cbcb267b5e19f3530e00d10ee3294c",
+   "content": "0c1dbf821bae8219132869ff9a7645dc61ff737d1129e11a9fdf02dd53e5ec31",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.STRINGS",
+     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
+    }
+   ]
+  },
+  {
+   "modFolder": "theenco's Glasses Updated - Theenco's Glasses Rework Requirement",
+   "plugin": "TheencoGlasses.esm",
+   "source": "1d3f4ffa8c81d0853ab71ba9f7c18db1637e1edc859287a081f659b00f39955f",
+   "result": "106b190fdb07210bd14c8eb78099f8a1eb33a364a3db28757781b95279423168",
+   "delta": "TheencoGlasses.esm.fprd",
+   "deltaSha256": "40ac4e879cf1262df327372e52e7b45bfd99a031c879abed47c107758903e74f",
+   "content": "e1c537a2a25f3b32495a2094767f0f84c755baa43010f41e8b05d339bfb497d7"
+  },
+  {
+   "modFolder": "Partisans - The First Overhaul (Archived)",
+   "plugin": "TheFirst.esm",
+   "source": "9051520268913d6369d418a036fb1a70adc6f1ce0d9199e3c977a105e5a03d46",
+   "result": "14f65b905a0160621d5ba499fd268f5fffebf7e947303444306cb358edd91573",
+   "delta": "TheFirst.esm.fprd",
+   "deltaSha256": "21ccfc07a6a3f073e6203d6d2e0d03acf6458c7864591f9d8529b227ff8b24e8",
+   "content": "4288ab385c4be5630179dbd9b2e4d82a95fa1ca5bef806889fbd3998bd179f6d",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "The Sword - theSword",
+   "plugin": "theSword.esm",
+   "source": "81ffd612b23a955212f48eca65b83e42605419b5240b44d6ea74adf3efd4e75c",
+   "result": "c8007fb66ad6f302cd0bca9eb21f328212b49d12249eed3ea226c60b99c31c6d",
+   "delta": "theSword.esm.fprd",
+   "deltaSha256": "41d2c41b2763db562bfe4822cd805d38bb550350dfddd1b7672191b805aa6f4c",
+   "content": "ec3475a012220d79c60245688d13cea54883fbdf3698a278c074fb0e4ea38b38",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Titanfall 2 Weapon Pack",
+   "plugin": "Titanfall2WeaponPack.esm",
+   "source": "adfc7ab58756d5e4c4c89d76b36185d17faa8ea78e254aede11df19570b13ae4",
+   "result": "39232a62539f2f2a891ab8f3141d1689ff54d98e2d43ee3fb5bb37afd266b055",
+   "delta": "Titanfall2WeaponPack.esm.fprd",
+   "deltaSha256": "c0f0eeeb46581726db201bcee1439b0012f2417c63f6c6a96f912e288eff7908",
+   "content": "f73b4665a33febbf4b75c4ef872d1088320496633cffbea2b2dd0fb823434bd8",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "TN's Class M (and Starborn Guardian) Ship Building - TN's Class M Ship Building",
+   "plugin": "TNClassM.esm",
+   "source": "1cf0222cbcfadb8d079d5b1138e525d31f35026b408b5d968f4ed7008a33966b",
+   "result": "8874b0ed6216009bdf121f2ab19e95569f00abcf46963950208ea159b869e91b",
+   "delta": "TNClassM.esm.fprd",
+   "deltaSha256": "9eb8be3fba1e82bda882641c84835b4cd78af64898fe65e1d9482e2c43b7022a",
+   "content": "97f0323c9eef3318dc935b70d04bf187b6bda36525fe927bf786d31a1701fd27",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/blueprintships-starfield_ru.STRINGS",
+     "sha256": "6fbba4f203bd3df4893c678f53031a284de226ff66170210eac91122b6f75639"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs003_ru.STRINGS",
+     "sha256": "09b2b547496b5a41ca2e77020d9211cc92f3a684fa27bded5d6281034e626e21"
+    }
+   ]
+  },
+  {
+   "modFolder": "Trackers Alliance Space Bounties Fix",
+   "plugin": "TrackersAllianceSpaceBounties.esm",
+   "source": "a947629c38061be495e84faac33826f3e9000f53554adc53d68dc12a97ccb294",
+   "result": "fa0601124e7a556a3481a7c16b2e7937b66a97fc43465ef582796569f3302b6d",
+   "delta": "TrackersAllianceSpaceBounties.esm.fprd",
+   "deltaSha256": "6f2c2acb14925320fbade3d0df2090ac51d1bf965bff5b3bdaf27c37c0f60e15",
+   "content": "1f25a98516583e5da941abf95fc83e95989a83a45a0f28a7bd2c86bcd28f96c6",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs003_ru.STRINGS",
+     "sha256": "09b2b547496b5a41ca2e77020d9211cc92f3a684fa27bded5d6281034e626e21"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Nightlife VS Corpo Life - Astral Lounge and Trade Tower - Nightlife VS Corpo Life",
+   "plugin": "TradeTower_AstralLounge.esm",
+   "source": "c5cbd1c1cb44601fac3e736e230c985b0ede9414aa1d0a045a7e8b263b89b71d",
+   "result": "dbd346332d496439c38373a58ab415d6d24982a53b7051ed382e4cbde7a50ed4",
+   "delta": "TradeTower_AstralLounge.esm.fprd",
+   "deltaSha256": "a1924378f91b66d96ab20ada8e9ce56e80e6b9614397a371a212ddc326aa4b7e",
+   "content": "ac9dde4fb0365a0a71b9b218504b89d1234b9f59f101da5fa9b371bc22580381",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "UC Distribution Center - On Duty",
+   "plugin": "UCDC_OnDuty.esm",
+   "source": "cf987e176598a889659a1137f264ab2abda5b6c7cd35ada5b72aff49ca5b740a",
+   "result": "ecebe620650256ee3766913303d069049c4a075802b0f133e6e8488d775eed7e",
+   "delta": "UCDC_OnDuty.esm.fprd",
+   "deltaSha256": "3e105c21cf27b66b508cfe5080246fc4677c87760af84c56ab1efd668a64af2d",
+   "content": "8322a3374e9cdedde30b50a57665e37f3b8c4aa91f7ea4d20703d08d44a1b14b",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "UC Vanguard - Expanded Presence",
+   "plugin": "UCVanguard_ExpandedPresence.esm",
+   "source": "6f5a4df0b93753ff0e3804e9a7db66c24586f3abb9a2e86757991162619308af",
+   "result": "394b2a533075107f53777daef5d6198f09be7be60d8875a7f10ef6c12c3ab96e",
+   "delta": "UCVanguard_ExpandedPresence.esm.fprd",
+   "deltaSha256": "df26163e7f535f49d5870523e4fd7b35ca5fad4e0d45408b6d7042596f911739",
+   "content": "10dc72fc28db5db2b9a579bc634d915947d407a53d0332b8ef12f7c5f0439127",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Variable Contraband Prices - Contraband More Valuable in Locations with Scans - Variable Contraband Prices",
+   "plugin": "Variable Contraband Prices.esm",
+   "source": "cde60b36b22261d4cedad2a62ee76ad53b9264aa17f03d12303a5d14ec206d6a",
+   "result": "5834e629a07c9c72825a1f4c8394e368cb9232cde675397caf761d82e44acecd",
+   "delta": "Variable Contraband Prices.esm.fprd",
+   "deltaSha256": "4aa5e6a2f94ca2eaa0dc77c75f5eb7d7babb848f5e2110d9a79427fd11273079",
+   "content": "c591ba5afad322bdd354844deda941307154fac2af7daf7d405996f162b51c4e",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Varuun Spacesuit Remade - Varuun Spacesuit Remade (Red)",
+   "plugin": "Varuun_Spacesuit_Z.esm",
+   "source": "97ff311f1eb54a69c04b556ea4b699cf7924e3d5d21945168041c68cabe6e714",
+   "result": "0ea22cb43a0ffa9034bd372fc19d0e127046f03912a92d7e94ff9dbb1e940084",
+   "delta": "Varuun_Spacesuit_Z.esm.fprd",
+   "deltaSha256": "94e27b867b085e3831d579ed51ba63d043ad29e9bee65089e7611777b511f478",
+   "content": "68a6cca7ea61b2ddce2cf3f1f9949bb6b7d20da13b73b4a5e8308a5bf1198b30",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "HopeTech Hammer V Land Vehicle - Hammer V Update 104",
+   "plugin": "vehiclerhyno2.esm",
+   "source": "6d06fc233477dcdb1a1eee74e30ac08a36b3ea9338764b285ac033f15cb4dad7",
+   "result": "51a4c21023b22deaf4909b7bb46214eeba446408a7aba3b14216a0b662bb95f1",
+   "delta": "vehiclerhyno2.esm.fprd",
+   "deltaSha256": "e8600add23f9868487c9bdd351e2ffed24be901f96da8aa541794dce8c163423",
+   "content": "f80b51c417162a9fc90e2e3acd9b6c9cc987ad5175da337557ca7825e57adf76",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs047_ru.STRINGS",
+     "sha256": "4a2674937bdb1191abe0cc3cb82149ba4ad013a4d63bc82cbddc17668030e80d"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs004_ru.STRINGS",
+     "sha256": "9a27a597913d57a6afa4c3f4f7df8946bdda2dd0ef23794bfe2dd1ad1879b23a"
+    }
+   ]
+  },
+  {
+   "modFolder": "Visible Companion Affinity - Visible Companion Affinity v1.5",
+   "plugin": "VisibleCompanionAffinity.esm",
+   "source": "460f8c88126224aee3373d9b2b83929a8d7fe6843f93ce4a92ff168bbfe364a2",
+   "result": "2efab41c3ad6d5382680fb9012c45caa61e2495515ea926de86da1f7e4733ac6",
+   "delta": "VisibleCompanionAffinity.esm.fprd",
+   "deltaSha256": "838c6f3ea0408aa8b3bb0ef7309167e510b35d2a4af3c410f3fcfed28886e757",
+   "content": "37c9d530f28373f11798b0a4091b4267fede3bd7906839b19dfa8af65af8a976",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.ILSTRINGS",
+     "sha256": "91c9136158a47a945ac2835467fcdc2f7887ea6d36ba4a1564fea49efff8c880"
+    }
+   ]
+  },
+  {
+   "modFolder": "T77 7.77mm Pistol 2277 - weap_T77Pistol",
+   "plugin": "weap_T77_Pistol.esm",
+   "source": "11405b6f9549dd4e4a0a891ddc98a146d91a3e21dd6cdafbd85ef06a62dd83f8",
+   "result": "e9d731b625a2ae255a76e21c51e0c2126637aa723894126a55e3436046d45bc4",
+   "delta": "weap_T77_Pistol.esm.fprd",
+   "deltaSha256": "6831ade013915000bc55fcc5eaab1dc6f5ffd0e8875292cd0976eacdd6fc242d",
+   "content": "dede59d53c2925da54e4832965b105c65febb07eb458bc94c4b975c64db725ed",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Wicked Workshop- Outpost Projeckt 2 - Wicked Workshop- Outpost Projeckt 2 v2.0.2",
+   "plugin": "Wicked Outpost Projeckt 2.esm",
+   "source": "c9f2bd7ddd6760599715f8f3019a116ff515402da596c5019aac5b4e34ba57f0",
+   "result": "8a0172b4a926ef96f46ec8038b987429606d0bb80f4ba2de4b2b9206e2007834",
+   "delta": "Wicked Outpost Projeckt 2.esm.fprd",
+   "deltaSha256": "f4939d3a55dd34017fe9c0fba1209c1a89fd29e4475eaa454235e3703b84cea9",
+   "content": "c73fa670dd01c8ced047b74d582086769b63b6bc1481d77958524f656e149592",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Simple Ship Crew Command Skill",
+   "plugin": "x2357simplecommandskill.esm",
+   "source": "af0d99b415252804eb42a3213dee5700113df37654d5f1b2fe5cbfb6c1f63e0d",
+   "result": "702e2b3596a42e90705981aa9d24e7c305f2f43b04d2967fc012d6194c4c4813",
+   "delta": "x2357simplecommandskill.esm.fprd",
+   "deltaSha256": "71ecc127b7f213a19b17d20c13c5b15838da363b2a123bb0246a78a52e60bf89",
+   "content": "aaba2f160b80ac29a42622480e30bfbfa562a5dee2612b87f281165578928946",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "ENHANCE Slooty Flightsuit - Standalone Outfit. ESM (Light) - ZY1S Slooty Flightsuit",
+   "plugin": "ZY1S_Slooty_Flightsuit.esm",
+   "source": "17131468afa752057dfd01d934d58ee84b3f8646a35cb4ace4d994981981ceed",
+   "result": "d69973a9f4f2ce086a3c355cc3285461e6d8609ca6c7867c4ebc7d55101c15f2",
+   "delta": "ZY1S_Slooty_Flightsuit.esm.fprd",
+   "deltaSha256": "06ef27ebe1e313c475357f7c9abf0c936d30041509889824f09ea0b197c7badc",
+   "content": "deb8c89a40a9471cf3619989d480895ca3a63f164004480d549fca3f05085182",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "ENHANCE Outfits - Tank Tops and Mini Skirts - ZY5 Tank Top and Miniskirts",
+   "plugin": "ZY5_TankTop_and_Skirts.esm",
+   "source": "5aef1fabb627b0ac5d6bb7d6326a12853a752a0a0843debe8f7dfa8dd67fc79d",
+   "result": "6caf743ed7af929ecdc7d9e6c5afe08604b3d565ef42aa507d15c933afd38008",
+   "delta": "ZY5_TankTop_and_Skirts.esm.fprd",
+   "deltaSha256": "638ccf0632ac5f37e8fa97bf69e65b3d5ec5a27c4848752f81394d6f63cd2fbe",
+   "content": "bce3dc78871c22bfa2807dad7541fa8c0ab58cfa97a4263bfc8fe332f47f1e3d",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.STRINGS",
+     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
+    }
+   ]
+  },
+  {
+   "modFolder": "Starfield Extended - Mod Armor Distribution",
+   "plugin": "Starfield Extended - Mod Armor Distribution.esm",
+   "source": "964031439f9496d00082c2d0a8c0bf3fc9a4bf61abf4c49ed0e5ef5f9f2d2165",
+   "result": "e5d777dcd76c14f57952e924a93909900cfee2c83bdc2b7a8e06e25414ca2051",
+   "content": "71e2c0dc0a07c605c99926f433d60d9e8f3b720f53774d4ebaca235e631d2504",
+   "delta": "Starfield Extended - Mod Armor Distribution.esm.fprd",
+   "deltaSha256": "58a8c5ba5d4d7b483ba792b25b5103ca4132d518a087808bbafd746ce82ad56b",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "FunkyPlay - Mod Armor Distribution Fix",
+   "plugin": "FunkyPlay - Mod Armor Distribution Fix.esm",
+   "source": "c4f7e5d88508116e4eb044127cfcda29025ab939502e58857ce41c7c10740484",
+   "result": "a92a28eef3f355ce3a2184a40c234a9c5550d2543872c723c5df1986e0dd2826",
+   "content": "f0fee9fbfd776a09a18af17c04e79e1f5b2ee50c29ec3310e140d32091aa7632",
+   "delta": "FunkyPlay - Mod Armor Distribution Fix.esm.fprd",
+   "deltaSha256": "4ddd5846764bd82a9b93ef1fbee93018c73e0c7f081bb18d9d38b9eb174f7d7c",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Infiltrator 2 - Spacesuit Outfit and Weapon - Infiltrator 2 (ZBB)",
+   "plugin": "Infiltrator2_Z.esm",
+   "source": "663da3da338c1da462ab69ce9beb51337d0cbec30f1a7e73f75ef963c8ae3a8c",
+   "result": "42dd2ee564265ea107e180464882c2dd8ade8cadadeb8ff8bcb185f80eb5b84d",
+   "delta": "Infiltrator2_Z.esm.fprd",
+   "deltaSha256": "6ebe7807bd95ab4d5b8115c45f66179e0b0acefd7937044884eec6309fde004c",
+   "content": "db893da143b5ea80927364c6912bd7c9fed5d61dfa43e3b75c45841600725f38",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 11177,
+    "fileId": 44153,
+    "filePage": "https://www.nexusmods.com/starfield/mods/11177?tab=files&file_id=44153"
+   },
+   "source2": "d5160239c0b7f53d44b651848379c994781cbdd72366913ad0085328867a001b",
+   "archive2": {
+    "localFileName": "Infiltrator 2 Russian Translation-11177-1-8-1727110406.zip",
+    "size": 7228,
+    "sha256": "cc255f1d28260faf133e2e28864a7b202e5a6cf9ca90dcdeaac60a6a354b57e8"
+   },
+   "file2": "data/Infiltrator2_Z.esm"
+  },
+  {
+   "modFolder": "All Vehicles Have Storage",
+   "plugin": "AllVehiclesHaveStorage.esm",
+   "source": "9e32e0a3e9f8390d710d1c40dc753877dd230a9d20b7b78bd6ff8fd3d1064cee",
+   "result": "9f2387af7c17fa7794f6aa7e4315bafff42ff37ae4883af6e1a2252d243c0c40",
+   "delta": "AllVehiclesHaveStorage.esm.fprd",
+   "deltaSha256": "e94aba99cd049cfbe8d26e1ce1a799a3f9751f558c5fdff4f021028dd8186591",
+   "content": "7b817b60a4be8464e9c51f293f0f442b0b73953b0e621fbf28449271756c333b",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 14014,
+    "fileId": 53209,
+    "filePage": "https://www.nexusmods.com/starfield/mods/14014?tab=files&file_id=53209"
+   },
+   "source2": "63e0dcb1b4e452c2b6f306457308582a56e160733de2b168793cfcfe84749b43",
+   "archive2": {
+    "localFileName": "All Vehicles Have Storage RUS-14014-1-0-0-1748854774.7z",
+    "size": 2352,
+    "sha256": "38ae812685baa01d2c78c82962fdbe24f5d8a2663350e3657e13d10e18069f27"
+   },
+   "file2": "AllVehiclesHaveStorage.esm"
+  },
+  {
+   "modFolder": "Balanced Ballistics",
+   "plugin": "BalancedBallistics_RE.esm",
+   "source": "9097ca18201e9acf054bc93bec2451efcb046b34ccc3ccf75868eaaaca04bde7",
+   "result": "935bd08faea7c5c88b9a10da75f9809da062014514bfa74b7a127bfe1c5b27e3",
+   "delta": "BalancedBallistics_RE.esm.fprd",
+   "deltaSha256": "af7238ba9e80f1102436abf581b92be3308676296da44e001509ce08e956cee9",
+   "content": "166d9c05c4e5c5cb1d7cd4492a8a6f50570e2169e50f663bcd87e5323add3b75",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 15473,
+    "fileId": 68440,
+    "filePage": "https://www.nexusmods.com/starfield/mods/15473?tab=files&file_id=68440"
+   },
+   "source2": "68ea6c6f52cc16d69813b977c3b89c6798eaee9ddb0313e1410bb7ce4efb01d1",
+   "archive2": {
+    "localFileName": "Balanced Ballistics (And Lasers) - RU 15473 1.2 2026-06-23T16-54Z b0Lq8BB8i.zip",
+    "size": 6716,
+    "sha256": "411c2f0584b22cce0649c04524e2b024bdb99233de972e515cdc5eb60c6d4b74"
+   },
+   "file2": "BalancedBallistics_RE.esm",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Community Spaceship Expansion",
+   "plugin": "strings/dwn_communityspaceshipexpansion_ru.dlstrings",
+   "source": "a4b3f43602e17b681261bd2677b2f2198b3b1823d1dded88e5365f083c64cb5a",
+   "result": "8ae780a5330d28a7465ba4dc1d8392678576d9db8c6629086d4817a88beb150f",
+   "delta": "dwn_communityspaceshipexpansion_ru.dlstrings.fpsd",
+   "deltaSha256": "5e61ce533daf289ed42d53a9e656beff15a2101a6089a3c4c77783dcdf13c66d",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 14985,
+    "fileId": 58756,
+    "filePage": "https://www.nexusmods.com/starfield/mods/14985?tab=files&file_id=58756"
+   },
+   "source2": "cbd68d8986859169ae12c8a880a79f16b397251095808d4378d5fe31236da15a",
+   "ba2": "DWN_CommunitySpaceshipExpansion - Main.ba2",
+   "file3": "strings/dwn_communityspaceshipexpansion_en.dlstrings",
+   "source3": "8ae780a5330d28a7465ba4dc1d8392678576d9db8c6629086d4817a88beb150f",
+   "archive2": {
+    "localFileName": "Community Spaceship Expansion - RU-14985-1-3-2-1764713898.7z",
+    "size": 12073116,
+    "sha256": "c7d9053b5dbcaf32706b2043536a33751671fe6f19b4de38c67c3979bab7be7c"
+   },
+   "file2": "DWN_CommunitySpaceshipExpansion.esm",
+   "basis": "DWN_CommunitySpaceshipExpansion.esm"
+  },
+  {
+   "modFolder": "Community Spaceship Expansion",
+   "plugin": "strings/dwn_communityspaceshipexpansion_ru.ilstrings",
+   "source": "a4b3f43602e17b681261bd2677b2f2198b3b1823d1dded88e5365f083c64cb5a",
+   "result": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+   "delta": "dwn_communityspaceshipexpansion_ru.ilstrings.fpsd",
+   "deltaSha256": "3c1e954cb98aac593372fa7b017a5735d7e815ee93194cac28f3c3fd1d9175d8",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 14985,
+    "fileId": 58756,
+    "filePage": "https://www.nexusmods.com/starfield/mods/14985?tab=files&file_id=58756"
+   },
+   "source2": "cbd68d8986859169ae12c8a880a79f16b397251095808d4378d5fe31236da15a",
+   "ba2": "DWN_CommunitySpaceshipExpansion - Main.ba2",
+   "file3": "strings/dwn_communityspaceshipexpansion_en.ilstrings",
+   "source3": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+   "archive2": {
+    "localFileName": "Community Spaceship Expansion - RU-14985-1-3-2-1764713898.7z",
+    "size": 12073116,
+    "sha256": "c7d9053b5dbcaf32706b2043536a33751671fe6f19b4de38c67c3979bab7be7c"
+   },
+   "file2": "DWN_CommunitySpaceshipExpansion.esm",
+   "basis": "DWN_CommunitySpaceshipExpansion.esm"
+  },
+  {
+   "modFolder": "Community Spaceship Expansion",
+   "plugin": "strings/dwn_communityspaceshipexpansion_ru.strings",
+   "source": "a4b3f43602e17b681261bd2677b2f2198b3b1823d1dded88e5365f083c64cb5a",
+   "result": "0f22a6047abb688ee2f9fd7165bd63be35aeb3da68e5680a6443631cf7288ac0",
+   "delta": "dwn_communityspaceshipexpansion_ru.strings.fpsd",
+   "deltaSha256": "57295d1942a3afcacd4b379c545b1ff2a619d70f84ebb75d006b1988137495a0",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 14985,
+    "fileId": 58756,
+    "filePage": "https://www.nexusmods.com/starfield/mods/14985?tab=files&file_id=58756"
+   },
+   "source2": "cbd68d8986859169ae12c8a880a79f16b397251095808d4378d5fe31236da15a",
+   "ba2": "DWN_CommunitySpaceshipExpansion - Main.ba2",
+   "file3": "strings/dwn_communityspaceshipexpansion_en.strings",
+   "source3": "edc54ff0828c30c7597117232b92ce8bf731fea3ffcc60467472d20f1c1f76e7",
+   "archive2": {
+    "localFileName": "Community Spaceship Expansion - RU-14985-1-3-2-1764713898.7z",
+    "size": 12073116,
+    "sha256": "c7d9053b5dbcaf32706b2043536a33751671fe6f19b4de38c67c3979bab7be7c"
+   },
+   "file2": "DWN_CommunitySpaceshipExpansion.esm",
+   "basis": "DWN_CommunitySpaceshipExpansion.esm"
+  },
+  {
+   "modFolder": "Crimson X - Clothing Jackets Glasses Masks Belts Gloves Gear - ZBB - CrimsonX (ZBB)",
+   "plugin": "CrimsonX_Z.esm",
+   "source": "56f59d24bfb9cb33090280aca64e2ab3a6285e9a0dbea450a26286a0c9ae56d5",
+   "result": "0241bedcd0d92bfb7475e68f2c60df07ea16da9af7d44481f095b6fb5e62c58a",
+   "delta": "CrimsonX_Z.esm.fprd",
+   "deltaSha256": "5cc513ee0c2d658e268cd2e38e8b646e8a4c6a0e2a602fc8018f8ddd959514c5",
+   "content": "1bd957de30e10b86e92a921eefa24d312f0995e59cde626c500f2cd330b8dbe6",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 11293,
+    "fileId": 50259,
+    "filePage": "https://www.nexusmods.com/starfield/mods/11293?tab=files&file_id=50259"
+   },
+   "source2": "b0be68b5f44a441d1fa60a9a4bfae45291bf8af32db96236c9edee9279559356",
+   "archive2": {
+    "localFileName": "Crimson X Clothing Weapons - Rus-11293-2-0-1739089054.zip",
+    "size": 8328,
+    "sha256": "5afb932c1acaa1db55f29e20568164e78402dfb64b5ac1aba21d79503ba7b081"
+   },
+   "file2": "CrimsonX_Z.esm"
+  },
+  {
+   "modFolder": "Dark Universe - Takeover - Dark Universe Takeover",
+   "plugin": "du_takeover.esm",
+   "source": "36bb646ee4ffcc1153e76b151485f05d0f6d15ce677581bbd9b801915d3451b8",
+   "result": "1dfbdc6dbde689cb09fb0b7d37890c49420f680b038b6890d8f4900555b795a2",
+   "delta": "du_takeover.esm.fprd",
+   "deltaSha256": "a1322ad5ba1401dd2815e46fd60b685b007862e4a168b2f46419affb74f7d121",
+   "content": "e15870037ad338ac7119aea594b2badc20143c976679a69b7f11f322caa1e024",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 13629,
+    "fileId": 57068,
+    "filePage": "https://www.nexusmods.com/starfield/mods/13629?tab=files&file_id=57068"
+   },
+   "source2": "4bf3ee092b608877394a9f4937bad4b02f54cc9ccbf6c8eb6fc41356bab17458",
+   "archive2": {
+    "localFileName": "Dark Universe - Takeover 2.0.0 RUSSIAN TRANSLATE-13629-2-0-0-1759226139.rar",
+    "size": 48475415,
+    "sha256": "8bad935446bea2b726b51017cf5a86bd61e2ba8700eef363dc9ccbec4090ba20"
+   },
+   "file2": "du_takeover.esm"
+  },
+  {
+   "modFolder": "Dream Home - Overhaul - Dream Home Overhaul - Main",
+   "plugin": "DWN_DreamHomeOverhaul.esm",
+   "source": "0abdc0948682a3a464f31786196c92c160b47bf6fca1588e8d89c5c46531ef99",
+   "result": "493c08ffbf2671f40894ce857b92fcd42c908020f2a5b457e0df4d98a1b7ef38",
+   "delta": "DWN_DreamHomeOverhaul.esm.fprd",
+   "deltaSha256": "514df0004854fbf13bfc122f4fa62f0283ceba10cf3f99af92eef0c3b137820a",
+   "content": "b7a84b56812ecd69d31df9e1afe4776c91fecd94f9793837345d3785cc6f224a",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 15032,
+    "fileId": 68982,
+    "filePage": "https://www.nexusmods.com/starfield/mods/15032?tab=files&file_id=68982"
+   },
+   "source2": "e9e78a1f1b888c23ed2c6e59dab7382f9d45d209a3791123d4080a91dea80049",
+   "archive2": {
+    "localFileName": "Dream Home - Overhaul - RU 15032 2.10 2026-07-05T21-34Z kRcAwxo5W.zip",
+    "size": 1767540,
+    "sha256": "28b3cb2c1f5ba14faf97d67deb22d748a2d8460c0344fe068fd29d4a0a3f96ae"
+   },
+   "file2": "DWN_DreamHomeOverhaul.esm"
+  },
+  {
+   "modFolder": "Earth Dome Home",
+   "plugin": "DWN_EarthDomeHome.esm",
+   "source": "c1a2cd1608913dd242104ad59e25231f9ca6ff31aaddf1f23b828cebbbb28314",
+   "result": "0c979fe87f83601ca1f83773b573e522945f38baedaff9313d93a97791eda845",
+   "delta": "DWN_EarthDomeHome.esm.fprd",
+   "deltaSha256": "9f5d684975890270d77cb626feb568beeb366c74643beca25476fd2f35f124e7",
+   "content": "e54e2b7c126772381845918995f651bd7d4642e1d8561b07be43e8da56bee249",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 15037,
+    "fileId": 68980,
+    "filePage": "https://www.nexusmods.com/starfield/mods/15037?tab=files&file_id=68980"
+   },
+   "source2": "d15acf69edf8e389c243190e9eda9892dd3134cf12404e44111895befa203c15",
+   "archive2": {
+    "localFileName": "Earth Dome Home - RU 15037 1.4 2026-07-05T21-33Z NhJ2vW0ck.zip",
+    "size": 4302737,
+    "sha256": "ed5b899ad388d9fc7863374393e0e53817a5a104879b6841546eea6e71034aa9"
+   },
+   "file2": "DWN_EarthDomeHome.esm"
+  },
+  {
+   "modFolder": "Laredo M2 .45acp Pistol - Pistol_Laredo_M2",
+   "plugin": "Pistol_Laredo_M2.esm",
+   "source": "a3def60b221fdb7cae882e57760c9240b2b4ceef1fbb4d47014bed0ec0ea7298",
+   "result": "2a01ec38fea54b13629c2c51950c3c8b7f69ad30266bc08c59194954c715667e",
+   "delta": "Pistol_Laredo_M2.esm.fprd",
+   "deltaSha256": "497b46dc899716786a3fb50d4b7377e4687736c8106391c35fe52fb4fb780e5a",
+   "content": "283911cbaa6b9265f94be9ce88dd96dce8387fd3cf3f587fc279aea4fc03808a",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 15721,
+    "fileId": 59249,
+    "filePage": "https://www.nexusmods.com/starfield/mods/15721?tab=files&file_id=59249"
+   },
+   "source2": "481f352fd7e682c762b249725709c30fa0f5828a49092201d79ec4ba85cef96f",
+   "archive2": {
+    "localFileName": "Laredo M2 .45acp Pistol - RU-15721-2-0-1766259828.7z",
+    "size": 8410,
+    "sha256": "27eea9701c992ded97dd0bb6790123e19f9eb1e77ab4540fb1949f958ab4e80c"
+   },
+   "file2": "Pistol_Laredo_M2.esm"
+  },
+  {
+   "modFolder": "Legacy's End - Wild Card",
+   "plugin": "LegacysEndWildcard.esm",
+   "source": "10c51d9bb7b4c1a61bbc0cc5d0fd0acc18b69a6fbcc6d2faf49d65d6967a8e06",
+   "result": "be35b673f770254d7ef504a1de611e4d070cf05b7cd9d0e1da0d392eb9a49b6a",
+   "delta": "LegacysEndWildcard.esm.fprd",
+   "deltaSha256": "f6d4b658db9237a20ab3248232c2fbbaf7596bd64fa799c4f0b205fad35f11bb",
+   "content": "2d46f8da37f4e267d3dd170f96f29fcc035b3b6768a8fb4d24a4c664d53cd765",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 18392,
+    "fileId": 72534,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18392?tab=files&file_id=72534"
+   },
+   "source2": "4091f41b3215883b4f5e5cad1f5074db9c728f49303dde69d6e160ad66bf4f23",
+   "archive2": {
+    "localFileName": "Legacy'S End - Wild Card V1.1 Russian V1.0 18392 1 2026-10-07T18-23Z gn9b52YeN.7z",
+    "size": 6607281,
+    "sha256": "6c7a0c1c9d3e2178156b9423ed02a04beae3d1c249c64887d22e91bddf1cdcb7"
+   },
+   "file2": "Legacy's End - Wild Card V1.1 - Russian Translation V1.0\\LegacysEndWildcard.esm"
+  },
+  {
+   "modFolder": "Legendary Module Recycler - dmLegendaryRecycler_v212",
+   "plugin": "dmLegendaryRecycler.esm",
+   "source": "4f6f2c9697e7cbde8373581df5133ea4e065b1218b3692a588556f94a5dd20ea",
+   "result": "d9d82a89683c565fe6bc6af8f9ec188de9bfcd2f9b76dc1972dbdd921d182e1e",
+   "delta": "dmLegendaryRecycler.esm.fprd",
+   "deltaSha256": "3e516c8dd999018e4589acf235eedee774822bab8c060ee774c6639afefc908b",
+   "content": "96a6c4d8f61ff7dd98cc04d72f1414fbb4ae2b21e4c90d755fa5a067ff68f5f5",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 6668,
+    "fileId": 64520,
+    "filePage": "https://www.nexusmods.com/starfield/mods/6668?tab=files&file_id=64520"
+   },
+   "source2": "b01998d1d6a0d13a3da3e91fa4dc7dd7092004c4033f8141ceb26e90dff403be",
+   "archive2": {
+    "localFileName": "Legendary Module Recycler v.2.12 - RU-6668-2-12-1777316460.7z",
+    "size": 18914,
+    "sha256": "337d47b585cced83487ba7f17322085218c8d36e640402fdf707163ad7ad27d9"
+   },
+   "file2": "dmLegendaryRecycler.esm"
+  },
+  {
+   "modFolder": "Mantis - Vigilante 2",
+   "plugin": "Mantis_Vigilante_Z.esm",
+   "source": "eb333e817523b55433822d19352e96e3960f3503bdef3ae00c13681a874bbeee",
+   "result": "4f2295ead3a7039d4b98fde4f191e72d8e2a932e83daedd7985ced41e78e1695",
+   "delta": "Mantis_Vigilante_Z.esm.fprd",
+   "deltaSha256": "e015a4584c7f6f4e23cecf446b95c29933d1014bcb21e2aa536e526d8e31001b",
+   "content": "53a5eb053bfe922ac73c0ef44d6aa99abb0632e83593696c357bf0cec1b67dbc",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 11295,
+    "fileId": 42654,
+    "filePage": "https://www.nexusmods.com/starfield/mods/11295?tab=files&file_id=42654"
+   },
+   "source2": "5809db0014cff1dce313ad6de589dc1f5cf22f4101aa064b561330a7b681a64a",
+   "archive2": {
+    "localFileName": "Mantis - Vigilante 2 - Russian Translation-11295-1-5-1724924573.zip",
+    "size": 390053,
+    "sha256": "1ff0796560f402cebfa9b542f81147bae8092ada911ca047d8eb4783fcba4d34"
+   },
+   "file2": "data/Mantis_Vigilante_Z.esm"
+  },
+  {
+   "modFolder": "Mercury Penthouse - Redone",
+   "plugin": "DWN_MercuryTowerPenthouseRedone.esm",
+   "source": "54e5ce4a3f950e18b9fe82ebd8b9ebd4026558347e6deb10d39f6abcf5c98ca8",
+   "result": "29bd6c411b52a9ca6cfaa9aecd6c340e837d7831bb7bd25dfa92e10ab34863d3",
+   "delta": "DWN_MercuryTowerPenthouseRedone.esm.fprd",
+   "deltaSha256": "46b07d1df5ce9d03a88e6808f9bcb97a0d4958c2982c890924a23997b8b36a92",
+   "content": "aafe11de9cfbb99d19745125c2083c85ab9efed07c3d10fa44a9b210f14541ee",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 15036,
+    "fileId": 68830,
+    "filePage": "https://www.nexusmods.com/starfield/mods/15036?tab=files&file_id=68830"
+   },
+   "source2": "234c9fc116cf5cea92557c1397985ddc191d252940fa5daa3436d2af367b54b0",
+   "archive2": {
+    "localFileName": "Mercury Penthouse - Redone - RU 15036 1.1.2 2026-07-02T14-48Z RbjHpzzsG.zip",
+    "size": 1168485,
+    "sha256": "bfe00aebaa2cbd363aea7c10fa5d58beab5fd45ca023bc5c12fca80031b56791"
+   },
+   "file2": "DWN_MercuryTowerPenthouseRedone.esm"
+  },
+  {
+   "modFolder": "New Atlantis Awaits",
+   "plugin": "NewNewAtlantis.esm",
+   "source": "e641a6dceaef06156ff63911cf01b0bff0d08165f1489d7056f68addbc3dd6ee",
+   "result": "42a3b8a607aa47cba79a7983901245f51031ef17c2fa357d3e2f85c927a3e152",
+   "delta": "NewNewAtlantis.esm.fprd",
+   "deltaSha256": "1c9d9e5b5fb0fa9dd16294f95b201d1c4f3c7bce2fd4c4bf1da6740d3c1ba71f",
+   "content": "ad375c69827d7b2f670170bf67703cacb802bf49200140ee0ebcf2fce79faa61",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 15606,
+    "fileId": 58914,
+    "filePage": "https://www.nexusmods.com/starfield/mods/15606?tab=files&file_id=58914"
+   },
+   "source2": "d302894cdd4ba0469e8ef380ab28d7c9edacadde9c9eedbccec6b3da3e47db53",
+   "archive2": {
+    "localFileName": "New Atlantis Awaits - RU-15606-1-0rc-1765227889.7z",
+    "size": 30221201,
+    "sha256": "37ef70617cddb254fdeabc80401f41e7b7ecfab9ecc1d2d41fa22bd92a8f54e2"
+   },
+   "file2": "NewNewAtlantis.esm",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    }
+   ]
+  },
+  {
+   "modFolder": "Nomad Spacesuit - Weapon -  Player Home - Nomad Spacesuit",
+   "plugin": "Nomad_Spacesuit_Z.esm",
+   "source": "d8f3924f9c5fb9c50769c67b8028d1a28dfff98aa74d8c49fe5b168340ee1a7d",
+   "result": "f2fdc94657b443429d496f94a493efb3610442c59c29bc54020afb9f835a84f8",
+   "delta": "Nomad_Spacesuit_Z.esm.fprd",
+   "deltaSha256": "1127246a6587e12cb6598dbbcd059af03779fb707fe1c1fb478ac4107116f35b",
+   "content": "96a8c33f3fdf8f66702df78543cb89dcb20f603155fd47a7adc770a9e7e91fca",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 11291,
+    "fileId": 42648,
+    "filePage": "https://www.nexusmods.com/starfield/mods/11291?tab=files&file_id=42648"
+   },
+   "source2": "83e430872aa3b81ad6ed6fee38b9c9b37fec451535bdd986041916ea9526cc5c",
+   "archive2": {
+    "localFileName": "Nomad Spacesuit - Russian Translation-11291-1-8-1724917395.zip",
+    "size": 5660,
+    "sha256": "7ff50565e48d165ff9c8921aa00a11fb38782f95a1469c1e394f30df11a59b97"
+   },
+   "file2": "data/Nomad_Spacesuit_Z.esm",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.STRINGS",
+     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.ILSTRINGS",
+     "sha256": "91c9136158a47a945ac2835467fcdc2f7887ea6d36ba4a1564fea49efff8c880"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "Owl Tech Lets Work Habs - OwlTech_Lets_Work_Habs",
+   "plugin": "OwlTech_Lets_Work_Habs.esm",
+   "source": "b983c752a9e5686d7ae8d66397c15301f0ac2e55a4969c5cb049df0abf4bbad6",
+   "result": "cd5d04b54516cdebdfbeb8832a67a4b6479d1dd027bc158654b685358839969b",
+   "delta": "OwlTech_Lets_Work_Habs.esm.fprd",
+   "deltaSha256": "83204e55c82c1b6ae883ba3dfebc0b6dabc084c3bff6be5774a379bfdfccc337",
+   "content": "31cad653049a7b00de44896722578164f7f22d8d6fdc316242b9f9b141ec1e82",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 16697,
+    "fileId": 63711,
+    "filePage": "https://www.nexusmods.com/starfield/mods/16697?tab=files&file_id=63711"
+   },
+   "source2": "70c8cd5149033a087fb65de9252bd17d1e4758499fc8ae7a508053681d0bf00f",
+   "archive2": {
+    "localFileName": "Owl Tech Lets Work Habs - RU Translation-16697-5-5-1776747499.zip",
+    "size": 3611077,
+    "sha256": "b43fce5c044871cb18abcee8ac1f19fcc2f4c9cd9b3acf4ab83f9f45777e4dc3"
+   },
+   "file2": "Data/OwlTech_Lets_Work_Habs.esm"
+  },
+  {
+   "modFolder": "Security Checkpoints Dialog Fixes",
+   "plugin": "Security Checkpoints Dialog Fix.esm",
+   "source": "f2044f433d1f0b8072955f3c64f7b4183418e1bde4b73a270e764dde4d63d379",
+   "result": "51e54c9f258daf2676494350a6be2bada615ea59fce0bba024f3354b6a38ab56",
+   "delta": "Security Checkpoints Dialog Fix.esm.fprd",
+   "deltaSha256": "48d8c5d8e1518a83bd86d39c13dcf0e566da56aec578c4c617ba6028d5bfc760",
+   "content": "dc9cd910b50ae4e378bedc1e8a3d565f7011f2bb725b3c52e69e6fca3975e4a1",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 16711,
+    "fileId": 63754,
+    "filePage": "https://www.nexusmods.com/starfield/mods/16711?tab=files&file_id=63754"
+   },
+   "source2": "51e54c9f258daf2676494350a6be2bada615ea59fce0bba024f3354b6a38ab56",
+   "archive2": {
+    "localFileName": "Security Checkpoints Dialog Fixes - RU Translation-16711-0-1-2-1776791888.zip",
+    "size": 11853,
+    "sha256": "5f7186b5c6bcc885aad3a2666094e017df89cb5a48b270e25f4282cc9325889b"
+   },
+   "file2": "Data/Security Checkpoints Dialog Fix.esm"
+  },
+  {
+   "modFolder": "Shades Immersive Looting (strip and loot equipped armor) - Shade's Immersive Looting",
+   "plugin": "Shades_Immersive_Looting.esm",
+   "source": "6bfb64cc3b76663339f5683d878bb4c22ba2a5e78536d273e7b5898eb4dcefd6",
+   "result": "9ea60b6d1ded9f7d96014c4fcbc19e72c5c8dbae5679bcf5c1aabaa1f9f6ad54",
+   "delta": "Shades_Immersive_Looting.esm.fprd",
+   "deltaSha256": "a09d414a17aeb0e06d786c43f867bed9f2508a0068828088a0ce5a479bac5f03",
+   "content": "b08078ef8b089da8154027b6e9a51b46447faaff7d37c2cd8dfcdc8d50785c49",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 11361,
+    "fileId": 44539,
+    "filePage": "https://www.nexusmods.com/starfield/mods/11361?tab=files&file_id=44539"
+   },
+   "source2": "3e7630cbf7208d25323539b3cf31f8c0a2fcbf98c3afb2ec175b79067962f22b",
+   "archive2": {
+    "localFileName": "Shades Immersive Looting - Russian Translation-11361-3-1-3-FixTra-1727714123.zip",
+    "size": 13047,
+    "sha256": "63ca98ca69ec9143727f7bfdcc4f9dcb49ac429e16c972fad80af7e0da7edede"
+   },
+   "file2": "data/Shades_Immersive_Looting.esm"
+  },
+  {
+   "modFolder": "Stroud Premium Edition",
+   "plugin": "strings/stroudpremiumedition_ru.DLSTRINGS",
+   "source": "4c915e14ec3ee0aaa73df4e9015ea763394f0838cf07531e2f2eb11190886c22",
+   "result": "40ae3db4548c54d72ef7da84ba7f1222711e5bed810a9a9dc4a4519b60dbe9ef",
+   "delta": "stroudpremiumedition_ru.DLSTRINGS.fpsd",
+   "deltaSha256": "cd21d2c877eb364466c84866f16ebc6f17a5c2bce7d6b751b9bcec77c1294762",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 14696,
+    "fileId": 65505,
+    "filePage": "https://www.nexusmods.com/starfield/mods/14696?tab=files&file_id=65505"
+   },
+   "source2": "cb7751fb7924b9044a8bd44ef1d9a404367f4ca2e0b5c2a0436886dc16ce2b13",
+   "ba2": "StroudPremiumEdition - Main.ba2",
+   "file3": "strings/stroudpremiumedition_en.dlstrings",
+   "source3": "b796d871f2e358e5d686c13bdb51ad313a0f9a714e10e59d1f73ccedb0baadc5",
+   "archive2": {
+    "localFileName": "Stroud Premium Edition Rus-14696-2-5-3-1778319939.zip",
+    "size": 9243478,
+    "sha256": "06452e1e2f0949a1c7e20814071dc1e193f67eb73aa5d145db44212a274410c7"
+   },
+   "file2": "strings/stroudpremiumedition_ru.DLSTRINGS",
+   "basis": "stroudpremiumedition.esm"
+  },
+  {
+   "modFolder": "Stroud Premium Edition",
+   "plugin": "strings/stroudpremiumedition_ru.ILSTRINGS",
+   "source": "4c915e14ec3ee0aaa73df4e9015ea763394f0838cf07531e2f2eb11190886c22",
+   "result": "9b8dcc98e8df234fcbe2cd63d23d0671cde8d69d4ded221db47b8b7ee3cba966",
+   "delta": "stroudpremiumedition_ru.ILSTRINGS.fpsd",
+   "deltaSha256": "06d37fe86b7691f273287f9b352bf4c373a23fd64a261803f6fa49ea25d65394",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 14696,
+    "fileId": 65505,
+    "filePage": "https://www.nexusmods.com/starfield/mods/14696?tab=files&file_id=65505"
+   },
+   "source2": "5935355c8cc26a557a0e902e3a74fd96786a0e171c97f065a2f38b2695b8827c",
+   "ba2": "StroudPremiumEdition - Main.ba2",
+   "file3": "strings/stroudpremiumedition_en.ilstrings",
+   "source3": "cd52c73caa5bdd0a059562a65797266af3c6155e54e305695c0e1a255dcf15e4",
+   "archive2": {
+    "localFileName": "Stroud Premium Edition Rus-14696-2-5-3-1778319939.zip",
+    "size": 9243478,
+    "sha256": "06452e1e2f0949a1c7e20814071dc1e193f67eb73aa5d145db44212a274410c7"
+   },
+   "file2": "strings/stroudpremiumedition_ru.ILSTRINGS",
+   "basis": "stroudpremiumedition.esm"
+  },
+  {
+   "modFolder": "Stroud Premium Edition",
+   "plugin": "strings/stroudpremiumedition_ru.STRINGS",
+   "source": "4c915e14ec3ee0aaa73df4e9015ea763394f0838cf07531e2f2eb11190886c22",
+   "result": "f5689f0a2f5d6e7de51d005a2a0d36de7d65d9bf09fe7275a9ef989fa9ffc37e",
+   "delta": "stroudpremiumedition_ru.STRINGS.fpsd",
+   "deltaSha256": "0e745268f8552b5a7d4a771a7d0c5d9b8a21b204015150992a8aeae1d7ff8aa7",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 14696,
+    "fileId": 65505,
+    "filePage": "https://www.nexusmods.com/starfield/mods/14696?tab=files&file_id=65505"
+   },
+   "source2": "b3b858cd8efbd335f5226c8930e5cd6421e16d20321f7e56ef28708f2f173b11",
+   "ba2": "StroudPremiumEdition - Main.ba2",
+   "file3": "strings/stroudpremiumedition_en.strings",
+   "source3": "5ffc608aabe3064804984b9e9d313dbce596f82dbae38cfc322779129fe58b73",
+   "archive2": {
+    "localFileName": "Stroud Premium Edition Rus-14696-2-5-3-1778319939.zip",
+    "size": 9243478,
+    "sha256": "06452e1e2f0949a1c7e20814071dc1e193f67eb73aa5d145db44212a274410c7"
+   },
+   "file2": "strings/stroudpremiumedition_ru.STRINGS",
+   "basis": "stroudpremiumedition.esm"
+  },
+  {
+   "modFolder": "Tell Me Your Name - SFSE",
+   "plugin": "TellMeYourName.esm",
+   "source": "75bef84307272699018451c5ae29f80365ffaa9ee420203046a833001c3c9183",
+   "result": "41c2f7fb28aaaba48488c9ffb5d3c9c5d5e1f4ba7d465b229dfb377c9f4b441d",
+   "delta": "TellMeYourName.esm.fprd",
+   "deltaSha256": "2685a9f83512777a8e22c035c40da2029b71b9fd044b65206c3bc742244a99ba",
+   "content": "696534d3a918ab0bb82eb18fd7598983ab31723b7a3339f3151e578656abdeab",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 16020,
+    "fileId": 60517,
+    "filePage": "https://www.nexusmods.com/starfield/mods/16020?tab=files&file_id=60517"
+   },
+   "source2": "af2c409ed6846a7b06f4626d25392adbe3470b98944efd41e9cfb96a4eb1b2ba",
+   "archive2": {
+    "localFileName": "Tell Me Your Name - SFSE RUS-16020-2-8-1770924832.zip",
+    "size": 125294,
+    "sha256": "7c9e5efdb68c097261eaca676baa72171a1df3f51056d2fa5a89041d00afe3f2"
+   },
+   "file2": "TellMeYourName.esm"
+  },
+  {
+   "modFolder": "The Lodge Improved",
+   "plugin": "DWN_TheLodgeImproved.esm",
+   "source": "787acd5fa4b636d912985d06cab5580a1e56ecfe9ba96b0816d000485f106a5e",
+   "result": "8c84077c80728984b787c42e12b7fce52b0c02513d59317071f8edb8f3b12c79",
+   "delta": "DWN_TheLodgeImproved.esm.fprd",
+   "deltaSha256": "85f886ca8027c9568b7113402566a9043b8a0666312d18d96ec0f34dd6fed218",
+   "content": "9a1c590549e4dbd9249dd3c25b74faa1f5c73e011d97b1052d65c36ab53b65c9",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 15031,
+    "fileId": 68673,
+    "filePage": "https://www.nexusmods.com/starfield/mods/15031?tab=files&file_id=68673"
+   },
+   "source2": "a809658f1d4e3bfe310cf078dcddb2352aaeda7873caad7db87229218147f462",
+   "archive2": {
+    "localFileName": "The Lodge Improved - RU 15031 1.1.1 2026-06-28T13-55Z ZTp3RjjHy.zip",
+    "size": 2710454,
+    "sha256": "4d75843eb8d6ee507dc826ebc884cc12a4f793b3092a56e11d01cb049634bb6b"
+   },
+   "file2": "DWN_TheLodgeImproved.esm"
+  },
+  {
+   "modFolder": "Vanilla Biomes Enhanced- A GRiNDTerra Mod - GRiNDTerraVBO",
+   "plugin": "GRiNDTerraVBO.esm",
+   "source": "435c63fb696d0106eb6decb6f10fe949434fa41bb7cd6dbc2eae59203c3fcc17",
+   "result": "99965b463436db8829bff9c3fd17874bcd9b771afdd847e7b5796660345ea4fa",
+   "delta": "GRiNDTerraVBO.esm.fprd",
+   "deltaSha256": "eaf5ea28b451b593a28ebb77045c29f55f8e50dd320473b32b51546160c923e9",
+   "content": "e2478df71500bac6e01cc7f56bfd7946eff3861e9086bbbb5447b4b2d04bd05f",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 16179,
+    "fileId": 64887,
+    "filePage": "https://www.nexusmods.com/starfield/mods/16179?tab=files&file_id=64887"
+   },
+   "source2": "90fcc9710ca8df851dc83d6cc375428736662d1039e22e24f40bab56dd738e11",
+   "archive2": {
+    "localFileName": "Vanilla Biomes Enhanced- A GRiNDTerra Mod RUS-16179-3-1777616631.zip",
+    "size": 750026,
+    "sha256": "ece48854e07889f707c0cb8cd19d93c401c481c307be83215bfdf4ee07e5490a"
+   },
+   "file2": "GRiNDTerraVBO.esm"
+  },
+  {
+   "modFolder": "Varuun X - Clothing Jackets hoods Masks Belts Gloves Gear ZBB - Varuun X (ZBB)",
+   "plugin": "VaruunX_Z.esm",
+   "source": "29b347324dd9b1a7a89c1dff614cdbd74257774ca4c49f63115619aec0e92937",
+   "result": "e39b52e2da19e4e950c1e13cd80d96a851ab39fc95b1b3a6cbc7b0b1d8a8a612",
+   "delta": "VaruunX_Z.esm.fprd",
+   "deltaSha256": "f9fa95b2fddfa372104ed26caa5505356a08c8814e03799a7d5742357e04eb35",
+   "content": "09a9eb593db7cc963c06f67f104946df8d826e271f1541b705d03f8abcd31102",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 11725,
+    "fileId": 44318,
+    "filePage": "https://www.nexusmods.com/starfield/mods/11725?tab=files&file_id=44318"
+   },
+   "source2": "48e81ee6587d774676bf2b0bb8edd8bb21a7e140786be7c28d8838f3d39bc95b",
+   "archive2": {
+    "localFileName": "Varuun X - Russian Translation-11725-1-4-1727378992.zip",
+    "size": 9105,
+    "sha256": "d4789987312d0fe60f2f0d27f938f232b7401255bb90a271fc6044f75b934e22"
+   },
+   "file2": "data/VaruunX_Z.esm"
+  },
+  {
+   "modFolder": "ZoNE79 Spacesuit Pack - ZBB - ZoNE79 SpacesuitPack - Standalone ZBB",
+   "plugin": "SpacesuitPack_Standalone_Z.esm",
+   "source": "84309fb99d80af238d4b7e2f63ecbd76c1415459507e7ab5365e8cfdf102a707",
+   "result": "2090c5790fb67d444c66a113ba92e5a630e12dabb68d7b4e588246262c824327",
+   "delta": "SpacesuitPack_Standalone_Z.esm.fprd",
+   "deltaSha256": "c9428e759d10302242761e01218dca8c837cf07d8d5e4cc6977d26127ff245f8",
+   "content": "5212f9e7a20137ecf5df4b1f99887b034dea8fdd9c2942f67e6da2cadef13686",
+   "nexus2": {
+    "game": "starfield",
+    "modId": 11294,
+    "fileId": 47958,
+    "filePage": "https://www.nexusmods.com/starfield/mods/11294?tab=files&file_id=47958"
+   },
+   "source2": "b48cd211064ecb7179666341d57b27e155803a6c5182f7f9fd6acbfcd1698f78",
+   "archive2": {
+    "localFileName": "ZoNE79 Spacesuit Pack - Russian Translation-11294-1-5-1733073984.zip",
+    "size": 405582,
+    "sha256": "6bcecb59ac797e248d3e87ffb18fe6c48229f359d282e745a05b8636eaadb1c5"
+   },
+   "file2": "SpacesuitPack_All_Z.esm",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs050_ru.STRINGS",
+     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.ILSTRINGS",
+     "sha256": "91c9136158a47a945ac2835467fcdc2f7887ea6d36ba4a1564fea49efff8c880"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    }
+   ]
+  },
+  {
+   "modFolder": "PoI Faction Diversity",
+   "plugin": "PoINPCDiversity.esm",
+   "source": "25d0c6fa839bb81265cfc0cad27a5fb856d1f65d1d08a76a5010a1a108a76267",
+   "result": "5922aa9ab0b42736c40db3b6d7f8473f6001ed1e1dace16b7923efb8578d2a0d",
+   "delta": "PoINPCDiversity.esm.fprd",
+   "deltaSha256": "19d8d320bf1e8ae8d0538e3530ddf33a87bad7056c4c805497025ab44a07dcdc",
+   "content": "2c660fb36b4cdd94012ae8deed09b4ba94cf8f46403398a3541fca07af4055e6",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.ILSTRINGS",
+     "sha256": "91c9136158a47a945ac2835467fcdc2f7887ea6d36ba4a1564fea49efff8c880"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/sfbgs003_ru.STRINGS",
+     "sha256": "09b2b547496b5a41ca2e77020d9211cc92f3a684fa27bded5d6281034e626e21"
+    }
+   ]
+  },
+  {
+   "modFolder": "The Pumpkin Protocol",
+   "plugin": "NCCPumpkinFacility.esm",
+   "source": "a5624022eed86aaa5864f727fb58dd1137154c373537cb0dddfbfbf9cbd162b3",
+   "result": "2d19a2bc1c617479ad89ca26a3448c077df778b91bd9dc65aa9bab48f45c608d",
+   "delta": "NCCPumpkinFacility.esm.fprd",
+   "deltaSha256": "a0ffb27932e7906ae39c273af1d0095197bd29902df6b4e52055ee7ccc0d82d1",
+   "content": "985ec02c1992977482eee698d77a9fc72321da606cecc47b79f1319f61554afc",
+   "more": [
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.DLSTRINGS",
+     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.STRINGS",
+     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/shatteredspace_ru.STRINGS",
+     "sha256": "bced02faa675c24b015a940ae672b0071b4a089bcb3cf19c20e0b32a39b7cd49"
+    },
+    {
+     "modFolder": "Segnet - Russian translation",
+     "file": "Strings/starfield_ru.ILSTRINGS",
+     "sha256": "91c9136158a47a945ac2835467fcdc2f7887ea6d36ba4a1564fea49efff8c880"
+    }
+   ]
+  }
+ ]
+}

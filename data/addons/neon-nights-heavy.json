@@ -1,0 +1,876 @@
+{
+ "schema": 1,
+ "modlistId": "neon-nights",
+ "addonId": "neon-nights-heavy",
+ "listVersion": "0.1.13",
+ "forMainVersion": "0.1.13",
+ "generated": "2026-12-12",
+ "default": false,
+ "mods": [
+  {
+   "id": "Named NPCs AIO 2K",
+   "modFolder": "Named NPCs AIO 2K",
+   "order": 385,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 14999,
+    "fileId": 79393,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/14999?tab=files&file_id=79393"
+   },
+   "archive": {
+    "localFileName": "Named NPCs AIO 2K-14999-1-01-1717540265.7z",
+    "size": 1394354069,
+    "sha256": "d3dccd2d861166d258952d91fb1ce4046aed47404fbac811979877ccde196540"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/zz-NPCs-Kerry.archive",
+      "archive/pc/mod/zz-NPCs-Kerry.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Mama.archive",
+      "archive/pc/mod/zz-NPCs-Mama.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Misty.archive",
+      "archive/pc/mod/zz-NPCs-Misty.archive"
+     ],
+     [
+      "archive/pc/mod/zz-Johnny 2.0.archive",
+      "archive/pc/mod/zz-Johnny 2.0.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Nancy.archive",
+      "archive/pc/mod/zz-NPCs-Nancy.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPC-Panam.archive",
+      "archive/pc/mod/zz-NPC-Panam.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Oda.archive",
+      "archive/pc/mod/zz-NPCs-Oda.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPC-Ripperdoc.archive",
+      "archive/pc/mod/zz-NPC-Ripperdoc.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Ozob.archive",
+      "archive/pc/mod/zz-NPCs-Ozob.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPC-Wakako.archive",
+      "archive/pc/mod/zz-NPC-Wakako.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Placide.archive",
+      "archive/pc/mod/zz-NPCs-Placide.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-8ug8ear.archive",
+      "archive/pc/mod/zz-NPCs-8ug8ear.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-River.archive",
+      "archive/pc/mod/zz-NPCs-River.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Alt.archive",
+      "archive/pc/mod/zz-NPCs-Alt.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Rogue.archive",
+      "archive/pc/mod/zz-NPCs-Rogue.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Clair.archive",
+      "archive/pc/mod/zz-NPCs-Clair.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Royce.archive",
+      "archive/pc/mod/zz-NPCs-Royce.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Dakota.archive",
+      "archive/pc/mod/zz-NPCs-Dakota.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Saburo.archive",
+      "archive/pc/mod/zz-NPCs-Saburo.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Delamain.archive",
+      "archive/pc/mod/zz-NPCs-Delamain.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Saul.archive",
+      "archive/pc/mod/zz-NPCs-Saul.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Denny.archive",
+      "archive/pc/mod/zz-NPCs-Denny.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Sebastian.archive",
+      "archive/pc/mod/zz-NPCs-Sebastian.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Dex.archive",
+      "archive/pc/mod/zz-NPCs-Dex.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-T-Bug.archive",
+      "archive/pc/mod/zz-NPCs-T-Bug.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Dino.archive",
+      "archive/pc/mod/zz-NPCs-Dino.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Takemura.archive",
+      "archive/pc/mod/zz-NPCs-Takemura.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-DumDum.archive",
+      "archive/pc/mod/zz-NPCs-DumDum.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Thiago.archive",
+      "archive/pc/mod/zz-NPCs-Thiago.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-ElCoyoteBarman.archive",
+      "archive/pc/mod/zz-NPCs-ElCoyoteBarman.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Thompson.archive",
+      "archive/pc/mod/zz-NPCs-Thompson.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Evelyn.archive",
+      "archive/pc/mod/zz-NPCs-Evelyn.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Us Cracks.archive",
+      "archive/pc/mod/zz-NPCs-Us Cracks.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Fingers.archive",
+      "archive/pc/mod/zz-NPCs-Fingers.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Weldon.archive",
+      "archive/pc/mod/zz-NPCs-Weldon.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Hanako.archive",
+      "archive/pc/mod/zz-NPCs-Hanako.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Wilson.archive",
+      "archive/pc/mod/zz-NPCs-Wilson.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCS-Jackie.archive",
+      "archive/pc/mod/zz-NPCS-Jackie.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Yorinobu.archive",
+      "archive/pc/mod/zz-NPCs-Yorinobu.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Josh.archive",
+      "archive/pc/mod/zz-NPCs-Josh.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Judy.archive",
+      "archive/pc/mod/zz-NPCs-Judy.archive"
+     ],
+     [
+      "archive/pc/mod/zz-NPCs-Karina.archive",
+      "archive/pc/mod/zz-NPCs-Karina.archive"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 42
+   },
+   "displayName": {
+    "ru": "Named NPCs AIO 2K",
+    "en": "Named NPCs AIO 2K"
+   }
+  },
+  {
+   "id": "ETO 2K 13372 (12.12)",
+   "modFolder": "ETO 2K 13372 (12.12)",
+   "order": 542,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 13372,
+    "fileId": 162328,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/13372?tab=files&file_id=162328"
+   },
+   "archive": {
+    "localFileName": "ETO_2K-13372-162328.zip",
+    "size": 668918436,
+    "sha256": "b519923a227c0e718b20845d50ccd200f85ef3f20258a9a61a3a445f6e42c930"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/ETO_2K.archive",
+      "archive/pc/mod/ETO_2K.archive"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "ETO 2K 13372 (12.12)",
+    "en": "ETO 2K 13372 (12.12)"
+   }
+  },
+  {
+   "id": "Hair Overhaul 38654 (10.12)",
+   "modFolder": "Hair Overhaul 38654 (10.12)",
+   "order": 543,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 38654,
+    "fileId": 184931,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/38654?tab=files&file_id=184931"
+   },
+   "archive": {
+    "localFileName": "Hair_Overhaul-38654-184931.zip",
+    "size": 426023,
+    "sha256": "f8038883046a651c07d46eae516ccfe26445085c2e325e358eb748abbcd0d1d0"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/CyberpunkHairOverhaul/init.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/CyberpunkHairOverhaul/init.lua"
+     ],
+     [
+      "r6/scripts/CyberpunkHairOverhaul/CyberpunkHairOverhaul.reds",
+      "r6/scripts/CyberpunkHairOverhaul/CyberpunkHairOverhaul.reds"
+     ],
+     [
+      "red4ext/plugins/CyberpunkHairOverhaul/CyberpunkHairOverhaul.dll",
+      "red4ext/plugins/CyberpunkHairOverhaul/CyberpunkHairOverhaul.dll"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 3
+   },
+   "displayName": {
+    "ru": "Hair Overhaul 38654 (10.12)",
+    "en": "Hair Overhaul 38654 (10.12)"
+   }
+  },
+  {
+   "id": "Hair Overhaul Beards 38654 (10.12)",
+   "modFolder": "Hair Overhaul Beards 38654 (10.12)",
+   "order": 544,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 38654,
+    "fileId": 184924,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/38654?tab=files&file_id=184924"
+   },
+   "archive": {
+    "localFileName": "Hair_Overhaul_Beards-38654-184924.zip",
+    "size": 216096870,
+    "sha256": "69cba5ab711d89986b383cbf9465a36b3c03c5880f04fcf22e3b0d60054fa8b0"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/cho_beards.archive",
+      "archive/pc/mod/cho_beards.archive"
+     ],
+     [
+      "archive/pc/mod/cho_morph_beards.archive",
+      "archive/pc/mod/cho_morph_beards.archive"
+     ],
+     [
+      "red4ext/plugins/CyberpunkHairOverhaul/sets.d/beards.txt",
+      "red4ext/plugins/CyberpunkHairOverhaul/sets.d/beards.txt"
+     ],
+     [
+      "red4ext/plugins/CyberpunkHairOverhaul/sets.d/v_morph_beards.txt",
+      "red4ext/plugins/CyberpunkHairOverhaul/sets.d/v_morph_beards.txt"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 4
+   },
+   "displayName": {
+    "ru": "Hair Overhaul Beards 38654 (10.12)",
+    "en": "Hair Overhaul Beards 38654 (10.12)"
+   }
+  },
+  {
+   "id": "Hair Overhaul Hairstyles 38654 (10.12)",
+   "modFolder": "Hair Overhaul Hairstyles 38654 (10.12)",
+   "order": 545,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 38654,
+    "fileId": 181285,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/38654?tab=files&file_id=181285"
+   },
+   "archive": {
+    "localFileName": "Hair_Overhaul_Hairstyles-38654-181285.zip",
+    "size": 457368654,
+    "sha256": "b9e99a616f572f9caa86886ad77d0485bda513aa3a8aee0a1d08413734293aa2"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/CyberpunkHairOverhaul_strands.archive",
+      "archive/pc/mod/CyberpunkHairOverhaul_strands.archive"
+     ],
+     [
+      "red4ext/plugins/CyberpunkHairOverhaul/strands_sets.txt",
+      "red4ext/plugins/CyberpunkHairOverhaul/strands_sets.txt"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Hair Overhaul Hairstyles 38654 (10.12)",
+    "en": "Hair Overhaul Hairstyles 38654 (10.12)"
+   }
+  },
+  {
+   "id": "Egghanced Blood Fx v2 - BALANCED",
+   "modFolder": "Egghanced Blood Fx v2 - BALANCED",
+   "order": 552,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 11834,
+    "fileId": 70297,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/11834?tab=files&file_id=70297"
+   },
+   "archive": {
+    "localFileName": "Egghanced Blood Fx v2 - BALANCED-11834-v1-0-0-0-1709270069.rar",
+    "size": 108521592,
+    "sha256": "def5bda55b9304544fe0afa4fc7a2267d78c23a82cb17d7068b19519d8115824"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/##EgghancedBloodFx/##EgghancedBloodFx.log",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/##EgghancedBloodFx/##EgghancedBloodFx.log"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/##EgghancedBloodFx/db.sqlite3",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/##EgghancedBloodFx/db.sqlite3"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/##EgghancedBloodFx/init.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/##EgghancedBloodFx/init.lua"
+     ],
+     [
+      "archive/pc/mod/aa_EgghancedBloodPuddles.archive",
+      "archive/pc/mod/aa_EgghancedBloodPuddles.archive"
+     ],
+     [
+      "archive/pc/mod/aa_EgghancedGore.archive",
+      "archive/pc/mod/aa_EgghancedGore.archive"
+     ],
+     [
+      "archive/pc/mod/EgghancedBloodFx.archive",
+      "archive/pc/mod/EgghancedBloodFx.archive"
+     ],
+     [
+      "r6/tweaks/EgghancedBloodFx/MeleeMaterialFx_CyberwareFlesh.yaml",
+      "r6/tweaks/EgghancedBloodFx/MeleeMaterialFx_CyberwareFlesh.yaml"
+     ],
+     [
+      "r6/tweaks/EgghancedBloodFx/WeaponMaterialFx_CyberwareFlesh.yaml",
+      "r6/tweaks/EgghancedBloodFx/WeaponMaterialFx_CyberwareFlesh.yaml"
+     ],
+     [
+      "r6/tweaks/EgghancedBloodFx/zArmor_Impact.yaml",
+      "r6/tweaks/EgghancedBloodFx/zArmor_Impact.yaml"
+     ],
+     [
+      "r6/tweaks/EgghancedBloodFx/_MeleeMaterialFx_Flesh.yaml",
+      "r6/tweaks/EgghancedBloodFx/_MeleeMaterialFx_Flesh.yaml"
+     ],
+     [
+      "r6/tweaks/EgghancedBloodFx/_WeaponMaterialFx_Flesh.yaml",
+      "r6/tweaks/EgghancedBloodFx/_WeaponMaterialFx_Flesh.yaml"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 11
+   },
+   "displayName": {
+    "ru": "Egghanced Blood Fx v2 - BALANCED",
+    "en": "Egghanced Blood Fx v2 - BALANCED"
+   }
+  },
+  {
+   "id": "Improved Distant Shadows 20623 0.4 2026",
+   "modFolder": "Improved Distant Shadows 20623 0.4 2026",
+   "order": 557,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 20623,
+    "fileId": 165839,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/20623?tab=files&file_id=165839"
+   },
+   "archive": {
+    "localFileName": "Improved Distant Shadows 20623 0.4 2026-10-13T17-56Z KRvfRxmpg.zip",
+    "size": 2771399291,
+    "sha256": "9064cef42d21652d22d3e9571cdce112b5467b88a81146b0a8add8c3256022b5"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/ImprovedDistantShadows.archive",
+      "archive/pc/mod/ImprovedDistantShadows.archive"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Improved Distant Shadows 20623 0.4 2026",
+    "en": "Improved Distant Shadows 20623 0.4 2026"
+   }
+  },
+  {
+   "id": "Rainmap_DistantShadows",
+   "modFolder": "Rainmap_DistantShadows",
+   "order": 558,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 8610,
+    "fileId": 158351,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/8610?tab=files&file_id=158351"
+   },
+   "archive": {
+    "localFileName": "Rainmap_DistantShadows 8610 0.2 2026-08-29T22-19Z ujWojT3N6.rar",
+    "size": 427,
+    "sha256": "6026fdaf6cdf7aca3c68629210f1cf9a4e597c20dfe959f16ef045d31067f93e"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "engine/config/platform/pc/RainMap_DistantShadows.ini",
+      "engine/config/platform/pc/RainMap_DistantShadows.ini"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Rainmap_DistantShadows",
+    "en": "Rainmap_DistantShadows"
+   }
+  },
+  {
+   "id": "Ultra Plus 10490 10.2.0.6 (11.12)",
+   "modFolder": "Ultra Plus 10490 10.2.0.6 (11.12)",
+   "order": 584,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 10490,
+    "fileId": 185175,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/10490?tab=files&file_id=185175"
+   },
+   "archive": {
+    "localFileName": "Cyberpunk2077 Ultra Plus X v10.2.0_rc9 for 2.5-10490-185175.zip",
+    "size": 22865463,
+    "sha256": "99713b9a83d59fa04f8c1411b7b2a053d8e8591956a48ecbc1736a939d91528f"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/UltraPlusH10DoorLights.archive",
+      "archive/pc/mod/UltraPlusH10DoorLights.archive"
+     ],
+     [
+      "archive/pc/mod/UltraPlusH10DoorLights.xl",
+      "archive/pc/mod/UltraPlusH10DoorLights.xl"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/LICENSE",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/LICENSE"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/common.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/common.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/crowds.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/crowds.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/debug.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/debug.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/features.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/features.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/hair.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/hair.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/lighting.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/lighting.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/modes.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/modes.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/qualities.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/qualities.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/sharc.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/sharc.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/skin.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/skin.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/streaming.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/streaming.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/themes.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/themes.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/init.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/init.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Config.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Config.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Cyberpunk.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Cyberpunk.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Debug.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Debug.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Dialog.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Dialog.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Engine.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Engine.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Functions.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Functions.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/GameMenu.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/GameMenu.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Logger.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Logger.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/RendererGate.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/RendererGate.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Themes.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Themes.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/UI.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/UI.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Variables.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/Variables.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/psiberx/Cron.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/psiberx/Cron.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/psiberx/GameSession.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/psiberx/GameSession.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/psiberx/GameUI.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/lib/psiberx/GameUI.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/README.md",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/README.md"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/br-RT.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/br-RT.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/de-DE.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/de-DE.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/en-US.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/en-US.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/es-ES.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/es-ES.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/fr-FR.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/fr-FR.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/it-IT.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/it-IT.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/ja-JP.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/ja-JP.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/pi-RT.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/pi-RT.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/pt-BR.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/pt-BR.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/ru-RU.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/ru-RU.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/zh-CN.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/zh-CN.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/zh-TW.ini",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/zh-TW.ini"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/modules/setautoquality.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/modules/setautoquality.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/modules/setcrowds.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/modules/setcrowds.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/modules/setmode.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/modules/setmode.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/modules/setquality.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/modules/setquality.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/modules/setsharc.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/modules/setsharc.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/modules/setstreaming.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/modules/setstreaming.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/render.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/render.lua"
+     ],
+     [
+      "red4ext/plugins/Underware/Underware.dll",
+      "red4ext/plugins/Underware/Underware.dll"
+     ],
+     [
+      "red4ext/plugins/Underware/Underware.ini",
+      "red4ext/plugins/Underware/Underware.ini"
+     ],
+     [
+      "red4ext/plugins/Underware/distant_light_sources.vanilla.cache",
+      "red4ext/plugins/Underware/distant_light_sources.vanilla.cache"
+     ],
+     [
+      "red4ext/plugins/Underware/light_collision.vanilla.cache",
+      "red4ext/plugins/Underware/light_collision.vanilla.cache"
+     ],
+     [
+      "red4ext/plugins/Underware/light_removals.ini",
+      "red4ext/plugins/Underware/light_removals.ini"
+     ],
+     [
+      "red4ext/plugins/Underware/mesh_bounds.vanilla.cache",
+      "red4ext/plugins/Underware/mesh_bounds.vanilla.cache"
+     ],
+     [
+      "red4ext/plugins/Underware/proxy_chains.vanilla.cache",
+      "red4ext/plugins/Underware/proxy_chains.vanilla.cache"
+     ],
+     [
+      "red4ext/plugins/Underware/proxy_handoff.vanilla.cache",
+      "red4ext/plugins/Underware/proxy_handoff.vanilla.cache"
+     ],
+     [
+      "red4ext/plugins/Underware/sector_bounds.vanilla.cache",
+      "red4ext/plugins/Underware/sector_bounds.vanilla.cache"
+     ],
+     [
+      "red4ext/plugins/Underware/sector_exclusions.ini",
+      "red4ext/plugins/Underware/sector_exclusions.ini"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 61
+   },
+   "displayName": {
+    "ru": "Ultra Plus 10490 10.2.0.6 (11.12)",
+    "en": "Ultra Plus 10490 10.2.0.6 (11.12)"
+   },
+   "replaces": [
+    "Improved Env LODs 4923 (10.12)",
+    "Not So Good Draw Distance 11240 (10.12)",
+    "Vehicle Lights 5082 2.8 2026"
+   ]
+  },
+  {
+   "id": "Cyberpunk Render Tweaks 33943 1.0.3 (11.12)",
+   "modFolder": "Cyberpunk Render Tweaks 33943 1.0.3 (11.12)",
+   "order": 585,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 33943,
+    "fileId": 181322,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/33943?tab=files&file_id=181322"
+   },
+   "archive": {
+    "localFileName": "Cyberpunk Render Tweaks-33943-181322.zip",
+    "size": 10180579,
+    "sha256": "b8e62b263128a01174dde005143ef82d59508c432065fa45a8a0661eea28a856"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/CyberpunkRenderTweaks/fog_sweep.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/CyberpunkRenderTweaks/fog_sweep.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/CyberpunkRenderTweaks/init.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/CyberpunkRenderTweaks/init.lua"
+     ],
+     [
+      "bin/x64/plugins/cyber_engine_tweaks/mods/CyberpunkRenderTweaks/options.lua",
+      "bin/x64/plugins/cyber_engine_tweaks/mods/CyberpunkRenderTweaks/options.lua"
+     ],
+     [
+      "red4ext/plugins/CyberpunkRenderTweaks/CyberpunkRenderTweaks.dll",
+      "red4ext/plugins/CyberpunkRenderTweaks/CyberpunkRenderTweaks.dll"
+     ],
+     [
+      "red4ext/plugins/CyberpunkRenderTweaks/scripts/CRTSettings.reds",
+      "red4ext/plugins/CyberpunkRenderTweaks/scripts/CRTSettings.reds"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 5
+   },
+   "displayName": {
+    "ru": "Cyberpunk Render Tweaks 33943 1.0.3 (11.12)",
+    "en": "Cyberpunk Render Tweaks 33943 1.0.3 (11.12)"
+   }
+  },
+  {
+   "id": "Loud Noises Fix 34270 1.0.3 (11.12)",
+   "modFolder": "Loud Noises Fix 34270 1.0.3 (11.12)",
+   "order": 586,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 34270,
+    "fileId": 167623,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/34270?tab=files&file_id=167623"
+   },
+   "archive": {
+    "localFileName": "AudioPoolFix-34270-167623.zip",
+    "size": 30376,
+    "sha256": "0c0328eb2503cb927b2b673ce02ad9492ff9bd80394908edaac6e1f5e80c90a6"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "red4ext/plugins/AudioPoolFix/AudioPoolFix.dll",
+      "red4ext/plugins/AudioPoolFix/AudioPoolFix.dll"
+     ],
+     [
+      "red4ext/plugins/AudioPoolFix/AudioPoolFix.ini",
+      "red4ext/plugins/AudioPoolFix/AudioPoolFix.ini"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "Loud Noises Fix 34270 1.0.3 (11.12)",
+    "en": "Loud Noises Fix 34270 1.0.3 (11.12)"
+   }
+  },
+  {
+   "id": "Cyberpunk 2077 HD Reworked Project Balanced",
+   "modFolder": "Cyberpunk 2077 HD Reworked Project Balanced",
+   "order": 588,
+   "nexus": {
+    "game": "cyberpunk2077",
+    "modId": 7652,
+    "fileId": 52301,
+    "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/7652?tab=files&file_id=52301"
+   },
+   "archive": {
+    "localFileName": "Cyberpunk 2077 HD Reworked Project Balanced-7652-2-0-1696952040.zip",
+    "size": 696056651,
+    "sha256": "3569925c14b5ae9dad937673b0af995f7e63e8d2ad3b999aa0b8f7c740998e08"
+   },
+   "install": {
+    "type": "files",
+    "map": [
+     [
+      "archive/pc/mod/HD Reworked Project.archive",
+      "archive/pc/mod/HD Reworked Project.archive"
+     ]
+    ],
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Cyberpunk 2077 HD Reworked Project Balanced",
+    "en": "Cyberpunk 2077 HD Reworked Project Balanced"
+   }
+  }
+ ]
+}

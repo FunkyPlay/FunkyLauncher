@@ -1,0 +1,3343 @@
+{
+  "schema": 1,
+  "modlistId": "fallout4",
+  "kind": "about",
+  "generated": "2026-11-25",
+  "mods": {
+    "F4SE Scripts": {
+      "ru": "Расширение скриптов игры, нужно другим модам",
+      "en": "Script extender other mods need",
+      "author": "F4SE Team",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Address Library for F4SE Plugins": {
+      "ru": "Нужен модам-плагинам F4SE",
+      "en": "Needed by F4SE plugin mods",
+      "author": "Ryan",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Runtime Database": {
+      "ru": "Помогает модам работать на любой версии игры",
+      "en": "Keeps mods working across game versions",
+      "author": "Zzyxzz",
+      "authorId": 8515543,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Unofficial Fallout 4 Patch - UFO4P": {
+      "ru": "Неофициальный патч: исправляет тысячи ошибок игры",
+      "en": "Unofficial patch: fixes thousands of game bugs",
+      "author": "The Unofficial Patch Project Team",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Community Fixes Merged": {
+      "ru": "Сборник исправлений от сообщества",
+      "en": "A collection of community fixes",
+      "author": "The Community",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Addictol - Addictol 1.8.0": {
+      "ru": "Исправления движка игры",
+      "en": "Game engine fixes",
+      "author": "Dear Modding FO4 and DoubleYouC",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Addictol - Addictol Crash Logger": {
+      "ru": "Записывает причину вылета для разбора",
+      "en": "Records crash details for diagnosis",
+      "author": "Dear Modding FO4 and DoubleYouC",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "High FPS Physics Fix": {
+      "ru": "Игра не ускоряется при высоком FPS, быстрее загрузки",
+      "en": "Game speed no longer tied to FPS, faster loading",
+      "author": "Antonix35",
+      "authorId": 1133204,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Weapon Debris Crash Fix": {
+      "ru": "Нет вылетов от осколков при стрельбе",
+      "en": "No crashes from weapon debris",
+      "author": "Antonix35",
+      "authorId": 1133204,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Sprint Stuttering Fix": {
+      "ru": "Нет рывков камеры при беге от первого лица",
+      "en": "No stutter when sprinting in first person",
+      "author": "AntoniX",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Long Loading Times Fix": {
+      "ru": "Загрузки заметно быстрее",
+      "en": "Much faster loading screens",
+      "author": "Antonix35",
+      "authorId": 1133204,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Armor Penetration Bug Fix - F4SE": {
+      "ru": "Правильный расчёт бронепробития",
+      "en": "Correct armour penetration stats",
+      "author": "Zzyxzz",
+      "authorId": 8515543,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Magic Effect and Spell Engine Fixes - F4SE": {
+      "ru": "Исправления эффектов, перков и улучшений предметов",
+      "en": "Fixes for effects, perks and item enhancements",
+      "author": "LarannKiar",
+      "authorId": 50285091,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Empty Vendor List Bug Fix - F4SE": {
+      "ru": "У торговцев не пропадает список товаров",
+      "en": "Vendors no longer show an empty item list",
+      "author": "LarannKiar",
+      "authorId": 50285091,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Follower AI Approach Reaction Fix - F4SE": {
+      "ru": "Спутники не отворачиваются, подходя к тебе",
+      "en": "Companions no longer turn away when approaching",
+      "author": "LarannKiar",
+      "authorId": 50285091,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Companion Shoots At Player Fix - F4SE": {
+      "ru": "Спутники не стреляют в тебя после боя",
+      "en": "Companions no longer shoot at you after combat",
+      "author": "LarannKiar",
+      "authorId": 50285091,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Energy Weapon Calculation Fix": {
+      "ru": "Энергетическое оружие наносит правильный урон",
+      "en": "Energy weapons deal correct damage",
+      "author": "Zzyxzz",
+      "authorId": 8515543,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Garden of Eden Papyrus Script Extender": {
+      "ru": "Нужен модам: 1150 новых функций скриптов",
+      "en": "1,150 new script functions other mods need",
+      "author": "LarannKiar",
+      "authorId": 50285091,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Crafting Highlight Fix": {
+      "ru": "Видно предмет на верстаке, без подсветки",
+      "en": "See items at workbenches without the glow",
+      "author": "registrator2000",
+      "authorId": 17152929,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Smooth Cell Loading - F4SE": {
+      "ru": "Нет рывков при входе в новые места",
+      "en": "No stutter when entering new areas",
+      "author": "Zzyxzz",
+      "authorId": 8515543,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Light Gobo Fix - F4SE": {
+      "ru": "Фонарик и узоры света отображаются правильно",
+      "en": "Flashlights and light patterns display correctly",
+      "author": "Zzyxzz",
+      "authorId": 8515543,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Godrays Performance Fix Redux": {
+      "ru": "Лучи солнца без потери FPS",
+      "en": "God rays without the FPS hit",
+      "author": "bp42s",
+      "authorId": 58864591,
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "low"
+      }
+    },
+    "Wetness Shader Fix": {
+      "ru": "Предметы не блестят слишком сильно под дождём",
+      "en": "Objects no longer over-shine in rain",
+      "author": "Ablaze666",
+      "authorId": 4312368,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Fallout 4 Particle Patch - No More Glowing Objects": {
+      "ru": "Предметы больше не светятся без причины",
+      "en": "No more glowing objects",
+      "author": "fadingsignal",
+      "authorId": 2546964,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Flutter Flicker Fixer For Foliage": {
+      "ru": "Листва не мерцает на ветру",
+      "en": "Foliage no longer flickers in the wind",
+      "author": "DoubleYou",
+      "authorId": 5045901,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Blood Fixes": {
+      "ru": "Пятна крови лежат ровно",
+      "en": "Blood decals placed properly",
+      "author": "Glitchfinder",
+      "authorId": 3027732,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "3rd Person Behavior Fixes": {
+      "ru": "Исправления камеры от третьего лица",
+      "en": "Third-person camera fixes",
+      "author": "Bingle",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Mod Configuration Menu": {
+      "ru": "Меню настроек для модов",
+      "en": "Settings menu for mods",
+      "author": "reg2k - Neanka - shadowslasher410",
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FallUI - Inventory": {
+      "ru": "Удобный инвентарь для ПК",
+      "en": "A better PC inventory",
+      "author": "m8r98a4f2",
+      "authorId": 13457320,
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FallUI - HUD": {
+      "ru": "Интерфейс на экране, который можно настроить",
+      "en": "A fully configurable HUD",
+      "author": "m8r98a4f2",
+      "authorId": 13457320,
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FallUI - Workbench": {
+      "ru": "Удобный верстак: больше места и сравнение модов",
+      "en": "Better workbench menu with mod comparison",
+      "author": "m8r98a4f2",
+      "authorId": 13457320,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FallUI - Map": {
+      "ru": "Карта со списком мест, поиском и избранным",
+      "en": "Map with a location list, search and favourites",
+      "author": "m8r98a4f2",
+      "authorId": 13457320,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FallUI - Confirm Boxes (incl. Yes Im Sure)": {
+      "ru": "Новые окна подтверждения",
+      "en": "New confirmation boxes",
+      "author": "m8r98a4f2",
+      "authorId": 13457320,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FallUI - Icon Library": {
+      "ru": "Набор значков для FallUI",
+      "en": "Icon library for FallUI",
+      "author": "m8r98a4f2",
+      "authorId": 13457320,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FallUI - Sleep and Wait": {
+      "ru": "Удобное меню сна и ожидания",
+      "en": "Better sleep and wait menu",
+      "author": "m8r98a4f2",
+      "authorId": 13457320,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Extended Dialogue Interface": {
+      "ru": "Больше четырёх вариантов в диалогах",
+      "en": "More than four dialogue options",
+      "author": "reg2k and Neanka",
+      "authors": [
+        "reg2k",
+        "Neanka"
+      ],
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "HUDFramework": {
+      "ru": "Нужен модам, которые добавляют элементы на экран",
+      "en": "Lets mods add HUD elements",
+      "author": "registrator2000",
+      "authorId": 17152929,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "LooksMenu": {
+      "ru": "Больше настроек в редакторе персонажа",
+      "en": "More options in character creation",
+      "author": "Expired6978",
+      "authorId": 2950481,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Place Everywhere": {
+      "ru": "Строй в поселениях где угодно",
+      "en": "Build anywhere in settlements",
+      "author": "TheLich",
+      "authorId": 943197,
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Simple FOV Slider": {
+      "ru": "Настройка угла обзора",
+      "en": "Field of view slider",
+      "author": "SoleVaultBoy",
+      "authorId": 108352933,
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Faster Terminal Displays": {
+      "ru": "Текст на терминалах выводится быстрее",
+      "en": "Faster terminal text",
+      "author": "Old Nick",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Visible Companion Affinity": {
+      "ru": "Видно, как спутник к тебе относится",
+      "en": "See your companion's affinity",
+      "author": "CDante",
+      "authorId": 1008186,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Faster Workbench Exit": {
+      "ru": "Быстрый выход из верстака",
+      "en": "Faster workbench exit",
+      "author": "Hudd",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "True Storms - Wasteland Edition (Thunder-Rain-Weather Redone)": {
+      "ru": "Настоящие грозы и новая погода",
+      "en": "Real thunderstorms and new weather",
+      "author": "fadingsignal",
+      "authorId": 2546964,
+      "load": {
+        "cpu": "medium",
+        "gpu": "medium",
+        "ram": "medium"
+      }
+    },
+    "Darker Nights": {
+      "ru": "Ночи темнее",
+      "en": "Darker nights",
+      "author": "unforbidable",
+      "authorId": 90117,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Interiors Enhanced - Darker Ambient Light and Fog": {
+      "ru": "Помещения темнее и с туманом",
+      "en": "Darker interiors with fog",
+      "author": "fadingsignal",
+      "authorId": 2546964,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Water Enhanced": {
+      "ru": "Вода в высоком разрешении",
+      "en": "High-resolution water",
+      "author": "jmane2009",
+      "authorId": 4705181,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Valentine REBORN - Nick Face Retexture - HD Synth Eyes and Teeth - Gen1 Metal Skeleton": {
+      "ru": "Новое лицо Ника Валентайна в HD",
+      "en": "HD face for Nick Valentine",
+      "author": "83Willow",
+      "authorId": 938388,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Delightful Ivy - HD Vine Retexture - a natural and realistic green and brown plant overhaul": {
+      "ru": "Плющ и лозы в HD",
+      "en": "HD ivy and vines",
+      "author": "83Willow",
+      "authorId": 938388,
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "medium"
+      }
+    },
+    "Fallout Texture Overhaul PipBoy (Pip-Boy) UHD 4K": {
+      "ru": "Пип-Бой в 4K",
+      "en": "4K Pip-Boy",
+      "author": "Gorgulla",
+      "authorId": 23516994,
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "medium"
+      }
+    },
+    "Fallout Texture Overhaul Stars": {
+      "ru": "Звёзды в 4K",
+      "en": "4K stars",
+      "author": "Gorgulla",
+      "authorId": 23516994,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Immersive Mouth and Teeth": {
+      "ru": "Более аккуратные рты и зубы у персонажей",
+      "en": "Cleaner mouths and teeth",
+      "author": "ClearanceClarence",
+      "authorId": 19333159,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Eye Normal Map Fix Fallout 4 Edition": {
+      "ru": "Исправляет отображение глаз",
+      "en": "Fixes how eyes look",
+      "author": "Mr Dave",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Ponytail Hairstyles by Azar v3.0": {
+      "ru": "Новые причёски с хвостом",
+      "en": "New ponytail hairstyles",
+      "author": "Azar",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Commonwealth Cuts - KS Hairdos - ApachiiSkyHair": {
+      "ru": "Причёски, перенесённые из Skyrim",
+      "en": "Hairstyles converted from Skyrim",
+      "author": "Aarwyn and ANiceOakTree",
+      "authors": [
+        "Aarwyn",
+        "ANiceOakTree"
+      ],
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "low"
+      }
+    },
+    "Lots More Male Hairstyles": {
+      "ru": "Около 150 новых мужских причёсок",
+      "en": "About 150 new male hairstyles",
+      "author": "Recluse",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Lots More Female Hairstyles": {
+      "ru": "Много новых женских причёсок",
+      "en": "Lots of new female hairstyles",
+      "author": "Recluse",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Beards N' Staches - A Facial Hair Expansion": {
+      "ru": "Больше бород и усов",
+      "en": "More beards and moustaches",
+      "author": "iSiralex",
+      "authorId": 75507043,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Rusty Face Fix": {
+      "ru": "Лица не становятся коричневыми после загрузки",
+      "en": "Faces no longer turn brown after loading",
+      "author": "Seb263",
+      "authorId": 825950,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "High Res DLC Black Face Fix": {
+      "ru": "Лица не чернеют с HD-текстурами",
+      "en": "No black faces with the HD texture pack",
+      "author": "HizFather",
+      "authorId": 5035730,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Everyone's Best Friend (Dogmeat and Companion At Same Time - No Console - No Hack)": {
+      "ru": "Псина ходит вместе с другим спутником",
+      "en": "Dogmeat plus another companion at once",
+      "author": "Valdacil",
+      "authorId": 23176,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Lowered Weapons": {
+      "ru": "Оружие опущено, когда не целишься",
+      "en": "Weapon lowered when not aiming",
+      "author": "lesma666",
+      "authorId": 697436,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "See Through Scopes": {
+      "ru": "Прицелы, через которые всё видно",
+      "en": "See-through scopes",
+      "author": "henkspamadres",
+      "authorId": 17659929,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Bullet Counted Reload System (BCR)": {
+      "ru": "Перезарядка по одному патрону",
+      "en": "Bullet-by-bullet reloads",
+      "author": "shavkacagarikia",
+      "authorId": 19761729,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Classic Holstered Weapons System (CHW)": {
+      "ru": "Оружие видно на теле, когда убрано",
+      "en": "Holstered weapons visible on the body",
+      "author": "shavkacagarikia",
+      "authorId": 19761729,
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Tactical Reload": {
+      "ru": "Быстрая перезарядка, если в магазине остались патроны",
+      "en": "Tactical reload when the magazine is not empty",
+      "author": "Bwones",
+      "authorId": 9566340,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Immersive Animation Framework": {
+      "ru": "Анимации еды, питья и лечения",
+      "en": "Animations for eating, drinking and healing",
+      "author": "AnotherOne aka RetroPaladin - Octodecoy",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Pip-Boy Flashlight (Pipboy - Power Armor - Lamp Overhaul)": {
+      "ru": "Фонарь Пип-Боя светит лучом",
+      "en": "Pip-Boy light becomes a beam",
+      "author": "AKcelsior",
+      "authorId": 4817563,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Durable Vertibirds": {
+      "ru": "Винтокрылы крепче и умеют отступать",
+      "en": "Tougher vertibirds that can retreat",
+      "author": "Utherix",
+      "authorId": 841098,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Nuka World - Skip raiding your own settlements": {
+      "ru": "Можно не нападать на свои поселения в Нука-Мире",
+      "en": "Skip raiding your own settlements in Nuka-World",
+      "author": "raznek34",
+      "authorId": 20586099,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "To Your Face FO4": {
+      "ru": "Прохожие здороваются в лицо, а не в спину",
+      "en": "NPCs greet you face to face, not from behind",
+      "author": "underthesky and PK0",
+      "authors": [
+        "underthesky",
+        "PK0"
+      ],
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Eli's Armour Compendium - EAC - EAC - 2.1.1 VANILLA BODY": {
+      "ru": "80+ новых видов брони",
+      "en": "80+ new armour pieces",
+      "author": "Elianora",
+      "authorId": 3231858,
+      "load": {
+        "cpu": "low",
+        "gpu": "high",
+        "ram": "medium"
+      }
+    },
+    "Eli's Armour Compendium - EAC - Eli Armour Compendium HOTFIX 2.1.1": {
+      "ru": "Исправление для набора брони Eli",
+      "en": "Hotfix for Eli's armour pack",
+      "author": "Elianora",
+      "authorId": 3231858,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Backpacks of the Commonwealth": {
+      "ru": "29 новых рюкзаков",
+      "en": "29 new backpacks",
+      "author": "BmanBlazer",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Enhanced Vanilla Armor and Clothing - EVAC": {
+      "ru": "Обновлённый вид брони и одежды игры",
+      "en": "Overhauled look for vanilla armour and clothing",
+      "author": "DoubleYou",
+      "authorId": 5045901,
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "medium"
+      }
+    },
+    "K-9 Harness -- Tactical Body Armor and Backpack for Dogmeat": {
+      "ru": "Бронежилет и рюкзак для Псины",
+      "en": "Armour and a backpack for Dogmeat",
+      "author": "fadingsignal",
+      "authorId": 2546964,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Service Rifle": {
+      "ru": "Служебная винтовка из New Vegas",
+      "en": "Service Rifle from New Vegas",
+      "author": "Painter2099",
+      "authorId": 11550578,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Wattz 3000 mkII Laser gun": {
+      "ru": "Лазерный пистолет Wattz 3000",
+      "en": "Wattz 3000 laser gun",
+      "author": "Painter2099",
+      "authorId": 11550578,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Hunting Shotgun - A New Vegas Classic - Remington 870": {
+      "ru": "Охотничий дробовик из New Vegas",
+      "en": "Hunting shotgun from New Vegas",
+      "author": "Commonwealth Weaponry",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "The 9mm Pistol (Browning Hi-Power) Fallout New Vegas": {
+      "ru": "Пистолет 9 мм из New Vegas",
+      "en": "9mm pistol from New Vegas",
+      "author": "Commonwealth Weaponry",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "The Riot Shotgun - Fallout New Vegas": {
+      "ru": "Штурмовой дробовик из New Vegas",
+      "en": "Riot shotgun from New Vegas",
+      "author": "Dak and Peg",
+      "authors": [
+        "Dak",
+        "Peg"
+      ],
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Laser RCW - Fallout New Vegas": {
+      "ru": "Лазерный пистолет-пулемёт из New Vegas",
+      "en": "Laser RCW from New Vegas",
+      "author": "Commonwealth Weaponry",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "The Plasma Defender - Fallout New Vegas Classic": {
+      "ru": "Плазменный пистолет из New Vegas",
+      "en": "Plasma Defender from New Vegas",
+      "author": "Commonwealth Weaponry",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "The Light Machine Gun - Fallout New Vegas LMG": {
+      "ru": "Ручной пулемёт из New Vegas",
+      "en": "Light machine gun from New Vegas",
+      "author": "Commonwealth Weaponry",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Sidearms of the Wasteland (Classic 10mm - Wattz 1000 - Glock 86 - 45 pistol (1911) - 9mm pistol (Hi Power) - Beretta 92)": {
+      "ru": "Набор пистолетов Пустоши",
+      "en": "A pack of wasteland pistols",
+      "author": "Gecko In A Can 77",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "The Attachment Pack": {
+      "ru": "Новые обвесы для оружия",
+      "en": "New weapon attachments",
+      "author": "DegenerateDak and Pig",
+      "authors": [
+        "DegenerateDak",
+        "Pig"
+      ],
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Dak's Combat Rifle remesh REDUX": {
+      "ru": "Обновлённая боевая винтовка",
+      "en": "Remade combat rifle",
+      "author": "DegenerateDak And Pig",
+      "authors": [
+        "DegenerateDak",
+        "Pig"
+      ],
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Unique Uniques - Unique Weapons Redone": {
+      "ru": "Уникальный вид для всего уникального оружия",
+      "en": "Unique looks for all unique weapons",
+      "author": "Trainwiz",
+      "authorId": 370317,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Homemaker - Expanded Settlements": {
+      "ru": "1000+ новых предметов для поселений",
+      "en": "1,000+ new settlement objects",
+      "author": "bombasticmori",
+      "authorId": 8512234,
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "low"
+      }
+    },
+    "Settlement Menu Manager": {
+      "ru": "Нужен модам с меню строительства",
+      "en": "Lets mods add build menus",
+      "author": "cadpnq",
+      "authorId": 7654429,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Longer Power Lines": {
+      "ru": "Провода можно тянуть дальше",
+      "en": "Longer power lines",
+      "author": "Puma",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Better Settlers": {
+      "ru": "240+ новых поселенцев",
+      "en": "240+ new settlers",
+      "author": "Thom293",
+      "authorId": 2631690,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Quieter Settlements": {
+      "ru": "Поселения тише: генераторы и турели",
+      "en": "Quieter settlements: generators and turrets",
+      "author": "Lemures",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Salvage Beacons": {
+      "ru": "Поселенцы относят добычу в поселение",
+      "en": "Settlers carry your loot home",
+      "author": "kinggath",
+      "authorId": 21096919,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Wall Pass-Through Power Conduits": {
+      "ru": "Провода через стены",
+      "en": "Power conduits through walls",
+      "author": "Daedragon",
+      "authorId": 40308350,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Workshop Highlight Fix": {
+      "ru": "При строительстве видно контур, а не заливку",
+      "en": "Workshop shows an outline, not a full highlight",
+      "author": "SoleVaultBoy",
+      "authorId": 108352933,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Reverb and Ambiance Overhaul": {
+      "ru": "Реалистичное эхо и звуки окружения",
+      "en": "Realistic reverb and ambience",
+      "author": "mm137",
+      "authorId": 3326056,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Project Reality Footsteps FO4": {
+      "ru": "Реалистичные звуки шагов",
+      "en": "Realistic footstep sounds",
+      "author": "HULKHOD3N x PR BF2 DevTeam",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "P.A.M.S - Power Armor Movement Sounds": {
+      "ru": "Силовая броня звучит тяжелее",
+      "en": "Heavier power armour sounds",
+      "author": "ONIXer",
+      "authorId": 1245677,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Fallout 4 Resound Project - Guns": {
+      "ru": "Новые звуки оружия",
+      "en": "New gun sounds",
+      "author": "ReeseSFX",
+      "authorId": 87290588,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Hydra": {
+      "ru": "Нужен другим модам: инструменты и исправления",
+      "en": "Utilities and engine fixes other mods need",
+      "author": "SoleVaultBoy",
+      "authorId": 108352933,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Interiors Enhanced  - PRP 81.x Patch (Previsibines Repair Pack)": {
+      "ru": "Совместимость Interiors Enhanced с PRP",
+      "en": "Interiors Enhanced patch for PRP",
+      "author": "Xsrw",
+      "authorId": 269596636,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Previsibines Repair Pack Stable Branch - PRP": {
+      "ru": "Меньше просадок FPS в городе",
+      "en": "Fewer FPS drops in built-up areas",
+      "author": "BenRierimanu",
+      "authorId": 900685,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "medium"
+      }
+    },
+    "RobCo Patcher": {
+      "ru": "Нужен модам, которые меняют данные игры",
+      "en": "Lets mods change game data",
+      "author": "Zzyxzz",
+      "authorId": 8515543,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Scopes Framework": {
+      "ru": "Нужен модам со своими прицелами",
+      "en": "Lets mods add custom scopes",
+      "author": "Scrivener07",
+      "authorId": 1493226,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "America Rising 2 - Legacy of the Enclave": {
+      "ru": "Большое сюжетное дополнение про Анклав",
+      "en": "A big Enclave story expansion",
+      "author": "Otellino",
+      "authorId": 615835,
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "low"
+      }
+    },
+    "America Rising 2 - Patches and Resources - America Rising 2 - DLC PreVis Patch": {
+      "ru": "Исправление для America Rising 2",
+      "en": "Patch for America Rising 2",
+      "author": "Otellino",
+      "authorId": 615835,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "America Rising 2 - Patches and Resources - America Rising 2 - The Remnants Patch": {
+      "ru": "Совместимость America Rising 2 с The Remnants",
+      "en": "America Rising 2 and The Remnants patch",
+      "author": "Otellino",
+      "authorId": 615835,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Outcasts and Remnants - Quest Mod Plus": {
+      "ru": "Большое задание: 20 часов, новые фракции и места",
+      "en": "Big quest mod: 20 hours, new factions and places",
+      "author": "Thuggysmurf Recluse and Formado721",
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "medium"
+      }
+    },
+    "Atomic Radio and Tales from the Commonwealth - Tales from the Commonwealth": {
+      "ru": "Новые задания и спутники",
+      "en": "New quests and companions",
+      "author": "Kris Takahashi",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Atomic Radio and Tales from the Commonwealth - Atomic Radio v2.6": {
+      "ru": "Новая радиостанция",
+      "en": "A new radio station",
+      "author": "Kris Takahashi",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Heather Casdin - A Unique Companion Experience by llamaRCA": {
+      "ru": "Новый спутник Хизер с историей",
+      "en": "Heather, a story-driven companion",
+      "author": "llamaRCA",
+      "authorId": 1200978,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Amazing FollowerTweaks": {
+      "ru": "Несколько спутников и много настроек для них",
+      "en": "Multiple followers and lots of options",
+      "author": "Dheuster",
+      "authorId": 1683112,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Equipment and Crafting Overhaul (ECO) - Redux": {
+      "ru": "Обновлённое снаряжение и крафт",
+      "en": "Equipment and crafting overhaul",
+      "author": "Dank Rafft",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Better Locational Damage and Optional Gameplay Overhauls": {
+      "ru": "Урон зависит от места попадания",
+      "en": "Damage depends on where you hit",
+      "author": "Zzyxzz",
+      "authorId": 8515543,
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Modern Combat AI - F4SE": {
+      "ru": "Враги воюют отрядом: фланги, прикрытие, гранаты за укрытие",
+      "en": "Enemies fight as a squad: flanks, cover fire, grenades behind cover",
+      "author": "Zzyxzz",
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Bastion - A Power Armor Overhaul": {
+      "ru": "Силовая броня держит урон по частям",
+      "en": "Power armour absorbs damage part by part",
+      "author": "Zzyxzz",
+      "authorId": 8515543,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Campsite - Simple Wasteland Camping (and HD Sleeping Bags)": {
+      "ru": "Лагерь в Пустоши и спальники",
+      "en": "Wasteland camping and sleeping bags",
+      "author": "fadingsignal",
+      "authorId": 2546964,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Survival Options": {
+      "ru": "Настройка режима выживания",
+      "en": "Survival mode options",
+      "author": "Jekod",
+      "authorId": 2731261,
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Cheat Terminal": {
+      "ru": "Голодиск с читами: крышки, стимпаки, очки",
+      "en": "Cheat holotape: caps, stimpaks, points",
+      "author": "BriskyMods",
+      "authorId": 7249916,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Combined Arms - Modern Weapon Pack": {
+      "ru": "Большой набор современного оружия",
+      "en": "A big modern weapon pack",
+      "author": "Nova and Friends",
+      "load": {
+        "cpu": "low",
+        "gpu": "high",
+        "ram": "high"
+      }
+    },
+    "RU556 - Assault rifle": {
+      "ru": "Автомат RU556",
+      "en": "RU556 assault rifle",
+      "author": "FX0x01 - F34R - Navaro  - other",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "MK18 CQBR": {
+      "ru": "Карабин MK18 с заданием",
+      "en": "MK18 carbine with a quest",
+      "author": "FX0x01 - F34R - Navaro - Yukzx - Spiffy",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "AK74M - Assault Rifle": {
+      "ru": "Автомат АК-74М",
+      "en": "AK-74M assault rifle",
+      "author": "FX0x01 - Ha_ru - Navaro -  Vadim Spiridonov",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Russian Assault Pack - SVD Dragunov - Saiga 12 - PP-19 Bizon - Stechkin APS - MP412 REX": {
+      "ru": "Российское оружие: СВД, Сайга, Бизон, АПС",
+      "en": "Russian weapons: SVD, Saiga, Bizon, APS",
+      "author": "Nova i_code_i Darkman",
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "low"
+      }
+    },
+    "West Tek Tactical Optics - Night Vision Thermal Vision Goggles and More": {
+      "ru": "Очки ночного и теплового зрения",
+      "en": "Night vision and thermal goggles",
+      "author": "fadingsignal",
+      "authorId": 2546964,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "NCR Ranger Veteran Armor": {
+      "ru": "Броня ветерана рейнджеров НКР",
+      "en": "NCR Veteran Ranger armour",
+      "author": "DogtoothCG Unoctium",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Tumbajamba's Gunner Armor Collection": {
+      "ru": "Броня стрелков, 24+ предмета",
+      "en": "Gunner armour, 24+ items",
+      "author": "tumbajamba and tenhats",
+      "authors": [
+        "tumbajamba",
+        "Tenhats"
+      ],
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Militarized Minutemen": {
+      "ru": "Военная форма для минитменов",
+      "en": "Military gear for the Minutemen",
+      "author": "Corvalho",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Legendary Modification": {
+      "ru": "Легендарный эффект можно поставить на верстаке",
+      "en": "Craft legendary mods at the workbench",
+      "author": "teaLz",
+      "authorId": 5225295,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Better Goodneighbor": {
+      "ru": "Обновлённый Добрососедство с новыми NPC",
+      "en": "Goodneighbor overhaul with new NPCs",
+      "author": "Mika999",
+      "authorId": 2181031,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Companion Status HUD": {
+      "ru": "Здоровье спутников на экране",
+      "en": "Companion health on the HUD",
+      "author": "registrator2000",
+      "authorId": 17152929,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "HoloTime - HUD Clock Widget": {
+      "ru": "Часы на экране",
+      "en": "A clock on the HUD",
+      "author": "registrator2000",
+      "authorId": 17152929,
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "powerofthree's Photo Mode": {
+      "ru": "Фоторежим",
+      "en": "Photo mode",
+      "author": "powerofthree",
+      "authorId": 2148728,
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Settlement Objects Expansion Pack": {
+      "ru": "Новые предметы для поселений",
+      "en": "New settlement objects",
+      "author": "ccmads",
+      "authorId": 28092975,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Snap'n Build 2.0": {
+      "ru": "Детали стыкуются при строительстве",
+      "en": "Snap building pieces together",
+      "author": "ad3d0",
+      "authorId": 1156866,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Workshop Rearranged": {
+      "ru": "Новые предметы и функции мастерской",
+      "en": "New workshop items and features",
+      "author": "d81",
+      "authorId": 3536159,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Transfer Settlements - Shareable Settlement Blueprints": {
+      "ru": "Можно сохранить и перенести поселение",
+      "en": "Save and share your settlements",
+      "author": "CDante",
+      "authorId": 1008186,
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "OLD WORLD RADIO - BOSTON": {
+      "ru": "30+ новых радиостанций с озвучкой",
+      "en": "30+ new voiced radio stations",
+      "author": "Brandoman neeher and cdante",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "high"
+      }
+    },
+    "Baka Framework": {
+      "ru": "Нужен другим модам, исправляет ошибки",
+      "en": "Data and bug fixes other mods need",
+      "author": "shad0wshayd3",
+      "authorId": 5232181,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "ImGui Fonts": {
+      "ru": "Шрифты для фоторежима",
+      "en": "Fonts for photo mode",
+      "author": "powerofthree",
+      "authorId": 2148728,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Boon Island - Isles Of New England": {
+      "ru": "Новый остров Бун",
+      "en": "A new location: Boon Island",
+      "author": "Tenhats and Shreddah4",
+      "authors": [
+        "Tenhats",
+        "Shreddah4"
+      ],
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Misery Island - Isles Of New England": {
+      "ru": "Новый остров Мизери",
+      "en": "A new location: Misery Island",
+      "author": "Tenhats and Shreddah4",
+      "authors": [
+        "Tenhats",
+        "Shreddah4"
+      ],
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "medium"
+      }
+    },
+    "Caves Of The Commonwealth": {
+      "ru": "5 новых пещер и 5 заданий",
+      "en": "5 new caves and 5 quests",
+      "author": "shreddah4",
+      "authorId": 134072553,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Subway Runner - Revival": {
+      "ru": "Подземка: новые туннели и задания",
+      "en": "Subway tunnels with quests",
+      "author": "haplessAccreditation ghostfc3s and Tenhats",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "In The Flesh - A Horror Quest Mod": {
+      "ru": "Хоррор-подземелье с новыми врагами",
+      "en": "A horror dungeon with new enemies",
+      "author": "RascalArt",
+      "authorId": 99822463,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Mutant Menagerie - Life Finds A Way - Mutant Menagerie Main Files (No Textures)": {
+      "ru": "Больше мутантов и живности в Пустоши",
+      "en": "More mutants and creatures in the wasteland",
+      "author": "StamperDoesMods",
+      "authorId": 2593245,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Mutant Menagerie - Life Finds A Way - Mutant Menagerie Textures - Performance": {
+      "ru": "Текстуры для мутантов (облегчённые)",
+      "en": "Mutant textures (performance)",
+      "author": "StamperDoesMods",
+      "authorId": 2593245,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Basement Living - Bunker and Basement Player Homes (with standalone Workshops)": {
+      "ru": "10 домов-бункеров и подвалов",
+      "en": "10 bunker and basement homes",
+      "author": "Rob Vogel - fadingsignal",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Rockin' Red Rocket": {
+      "ru": "Обновлённая заправка «Красная ракета»",
+      "en": "Red Rocket truck stop overhaul",
+      "author": "Elianora",
+      "authorId": 3231858,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Loot Detector": {
+      "ru": "Подсветка добычи с перком «Мусорщик»",
+      "en": "Loot glows with the Scrapper perk",
+      "author": "xatmos",
+      "authorId": 92245,
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Locksmith - Lock Your Doors 'n' Containers": {
+      "ru": "Можно запереть двери и контейнеры",
+      "en": "Lock your doors and containers",
+      "author": "Testudini",
+      "authorId": 23338819,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Shaikujin's Better warning for settlements being attacked": {
+      "ru": "Заметное предупреждение о нападении на поселение",
+      "en": "Clear warning when a settlement is attacked",
+      "author": "Shaikujin",
+      "authorId": 983499,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Munitions - Ammo Expansion Project": {
+      "ru": "Новые виды патронов",
+      "en": "New ammo types",
+      "author": "Crash and many others",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Brawl Bug Fix": {
+      "ru": "Драки в заданиях не ломаются",
+      "en": "Quest brawls no longer break",
+      "author": "Ersh",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Rain Bug Fix - F4SE": {
+      "ru": "Дождь не пропадает при повороте",
+      "en": "Rain no longer disappears when you turn",
+      "author": "Zzyxzz",
+      "authorId": 8515543,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Stuck LOD Fix - F4SE": {
+      "ru": "Дальние объекты не застревают в низкой детализации",
+      "en": "Distant objects no longer stay low-detail",
+      "author": "Zzyxzz",
+      "authorId": 8515543,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Faster Cell Lookup": {
+      "ru": "Места загружаются быстрее",
+      "en": "Faster area loading",
+      "author": "Asciim0v",
+      "authorId": 86202768,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Terrain Freckles Be Gone": {
+      "ru": "Земля вдали без пятен",
+      "en": "No speckles on distant terrain",
+      "author": "DoubleYou",
+      "authorId": 5045901,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Mod Configuration Menu - RD": {
+      "ru": "Меню настроек модов, новая версия",
+      "en": "Mod settings menu, updated version",
+      "author": "Zzyxzz",
+      "authorId": 8515543,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Ranger Power Armor": {
+      "ru": "Силовая броня рейнджеров НКР",
+      "en": "NCR Ranger power armour",
+      "author": "AriesThe_Ram - TEMMIS",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Full Body First Person - F4SE": {
+      "ru": "Видно своё тело от первого лица",
+      "en": "See your full body in first person",
+      "author": "Zzyxzz",
+      "authorId": 8515543,
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Modern Military Pack": {
+      "ru": "Современная военная форма",
+      "en": "Modern military clothing",
+      "author": "FafnyB aka Fafnesbane",
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "low"
+      }
+    },
+    "Diamond City Expansion": {
+      "hidden": true,
+      "author": "Statsmakten",
+      "authorId": 970215,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Weapon Subgraph Accelerator - F4SE": {
+      "ru": "Нет рывков при смене оружия, загрузки быстрее",
+      "en": "No stutter when switching weapons, faster loading",
+      "author": "tryname",
+      "authorId": 231914346,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Lighting Fixes": {
+      "ru": "Исправляет ошибки освещения, например у стекла",
+      "en": "Fixes lighting bugs, such as on glass",
+      "author": "doodlum",
+      "authorId": 28038035,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Draw Calls Reducer - FPS Boost": {
+      "ru": "Больше FPS: тени и объекты рисуются экономнее",
+      "en": "More FPS: shadows and objects are drawn more efficiently",
+      "author": "Antonix35",
+      "authorId": 1133204,
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Dynamic Grass": {
+      "ru": "Трава не растёт сквозь полы и постройки",
+      "en": "Grass no longer grows through floors and buildings",
+      "author": "Zzyxzz",
+      "authorId": 8515543,
+      "load": {
+        "cpu": "medium",
+        "gpu": "medium",
+        "ram": "medium"
+      }
+    },
+    "Acoustic Occlusion - F4SE": {
+      "ru": "Стены и двери глушат звук",
+      "en": "Walls and doors muffle sound",
+      "author": "Zzyxzz",
+      "authorId": 8515543,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Workshop and Settlement Fixes": {
+      "ru": "Исправления строительства и жизни поселений",
+      "en": "Fixes for building and settlement life",
+      "author": "Zzyxzz",
+      "authorId": 8515543,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Black Landscape Fix - F4SE": {
+      "ru": "Земля больше не бывает чёрной",
+      "en": "No more black ground textures",
+      "author": "Zzyxzz",
+      "authorId": 8515543,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "CSEP Presents - Detour - New Town and Quest Mod": {
+      "ru": "Новый город с жителями, заданиями и торговцами (только английская версия)",
+      "en": "A new town with characters, quests and vendors",
+      "author": "Pig",
+      "authorId": 108296588,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Sons of Steel - Brotherhood Infantry Armor": {
+      "ru": "Новая броня пехоты Братства Стали (только английская версия)",
+      "en": "New Brotherhood of Steel infantry armour",
+      "author": "PrincessAries",
+      "authorId": 71940798,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Model and Material Fixes": {
+      "ru": "Исправляет больше 1000 моделей и 700 материалов игры",
+      "en": "Fixes over 1000 models and 700 materials of the game",
+      "author": "DoubleYou",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Clean And Simple Flora Collision Improvements": {
+      "ru": "Кусты и растения меньше мешают ходить",
+      "en": "Bushes and plants get in your way less",
+      "author": "Glitchfinder",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "LooksMenu Search": {
+      "ru": "Поиск по причёскам, бородам и деталям в редакторе внешности",
+      "en": "Search for hairstyles, beards and details in the character editor",
+      "author": "JohnDongSilvers",
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Crafting Menu Stuttering Fix - F4SE": {
+      "ru": "Убирает подтормаживания в меню крафта",
+      "en": "Removes stutter in the crafting menus",
+      "author": "tryname",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Classy Glass": {
+      "ru": "Красивое стекло в окнах, бутылках и банках",
+      "en": "Nicer glass in windows, bottles and jars",
+      "author": "Glitchfinder",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Fallout 4 High Heels System - FO4HHS Main Fomod": {
+      "ru": "Каблуки поднимают героя, чтобы ноги не уходили в пол",
+      "en": "High heels lift the body so feet don't sink into the floor",
+      "author": "PK0",
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "NPCs Travel": {
+      "ru": "Люди сами ходят по Содружеству и заходят в твои поселения",
+      "en": "NPCs travel the Commonwealth and visit your settlements",
+      "author": "aiueoooo",
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "NPCs Use Items": {
+      "ru": "Враги и спутники в бою сами лечатся и принимают препараты",
+      "en": "Enemies and companions heal and use chems in combat",
+      "author": "Zzyxzz",
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Upscaling": {
+      "ru": "Больше FPS через DLSS 4 или FSR 3.1",
+      "en": "More FPS with DLSS 4 or FSR 3.1",
+      "author": "doodlum",
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "NPC Drinking Fix": {
+      "ru": "Персонажи правильно пьют из бутылок",
+      "en": "NPCs drink from bottles properly",
+      "author": "Elzee",
+      "authorId": 2284157,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Power Armor Ownership Fix": {
+      "ru": "Силовую броню поселенцев больше не считают краденой",
+      "en": "Settlers' power armor no longer counts as stolen",
+      "author": "Valour549",
+      "authorId": 3241203,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "MCM Settings Manager": {
+      "ru": "Сохраняет и переносит все настройки модов разом",
+      "en": "Save and load all mod settings at once",
+      "author": "m8r98a4f2",
+      "authorId": 13457320,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Canary Save File Monitor": {
+      "ru": "Предупредит, если сохранение начнёт портиться",
+      "en": "Warns you if a save starts to get corrupted",
+      "author": "kinggath",
+      "authorId": 21096919,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Decal Fix": {
+      "ru": "Следы от пуль больше не мигают",
+      "en": "Bullet decals no longer flicker",
+      "author": "Bingle",
+      "authorId": 2398600,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Puddle Reflection Flicker Fix": {
+      "ru": "Отражения в лужах и крови не дрожат",
+      "en": "Puddle and blood reflections no longer shimmer",
+      "author": "fadingsignal",
+      "authorId": 2546964,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Fixed Alpha Maps": {
+      "ru": "Исправлена прозрачность листвы, сеток и заборов",
+      "en": "Fixed transparency on foliage, grates and fences",
+      "author": "ScottyX2 and Neolithicjay",
+      "authors": [
+        "ScottyX2",
+        "Neolithicjay"
+      ],
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "WEEL 2": {
+      "ru": "Колесо избранного вместо старого списка",
+      "en": "A favorites wheel instead of the old list",
+      "author": "ThanaKahn",
+      "authorId": 6528234,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Encounter Zone Recalculation": {
+      "ru": "Враги растут в уровне вместе с тобой",
+      "en": "Enemies keep up with your level",
+      "author": "Ea6t",
+      "authorId": 4327119,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Improved Map with Visible Roads": {
+      "ru": "Карта Пип-Боя с дорогами",
+      "en": "Pip-Boy map with roads",
+      "author": "mm137",
+      "authorId": 3326056,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Improved Map with Visible Roads - Far Harbor": {
+      "ru": "Карта с дорогами для Far Harbor",
+      "en": "Map with roads for Far Harbor",
+      "author": "mm137",
+      "authorId": 3326056,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Improved Map with Visible Roads - Nuka World": {
+      "ru": "Карта с дорогами для Nuka-World",
+      "en": "Map with roads for Nuka-World",
+      "author": "mm137",
+      "authorId": 3326056,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Running with Hands": {
+      "ru": "Бег от первого лица с руками в кадре",
+      "en": "First-person running with visible hands",
+      "author": "neeher",
+      "authorId": 1490203,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "First-Person Swimming": {
+      "ru": "Плавание от первого лица",
+      "en": "First-person swimming",
+      "author": "neeher",
+      "authorId": 1490203,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Corpse Flies": {
+      "ru": "Мухи над трупами",
+      "en": "Flies over corpses",
+      "author": "Glitchfinder",
+      "authorId": 3027732,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Christmas Encounters": {
+      "ru": "Зимой появляются праздничные встречи",
+      "en": "Holiday encounters in winter",
+      "author": "Glitchfinder",
+      "authorId": 3027732,
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "CSEP Under The STARS": {
+      "ru": "Новые подземелья и задания",
+      "en": "New dungeons and quests",
+      "author": "CSEP Team",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Vault 120": {
+      "ru": "Новое Убежище 120 с заданием",
+      "en": "Vault 120 with its own quest",
+      "author": "MinitelRouge",
+      "authorId": 3899462,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Project Valkyrie": {
+      "ru": "Новое задание с собственным сюжетом",
+      "en": "A new story quest",
+      "author": "Thuggysmurf, Sybsidian and Formado721",
+      "authors": [
+        "Thuggysmurf",
+        "Sybsidian",
+        "Formado721"
+      ],
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Miniguns Rebirth": {
+      "ru": "Обновлённые миниганы",
+      "en": "Reworked miniguns",
+      "author": "Skibadaa",
+      "authorId": 1062747,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Machineguns Rebirth": {
+      "ru": "Обновлённые пулемёты",
+      "en": "Reworked machine guns",
+      "author": "Skibadaa",
+      "authorId": 1062747,
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "low"
+      }
+    },
+    "Classic Fallout Leather Armor": {
+      "ru": "Классическая кожаная броня",
+      "en": "Classic leather armor",
+      "author": "TPOl7uHKA",
+      "authorId": 2189921,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Hellcat Power Armor": {
+      "ru": "Силовая броня Hellcat",
+      "en": "Hellcat power armor",
+      "author": "NewerMind43 and Captain-Ultima",
+      "authors": [
+        "NewerMind43",
+        "Captain-Ultima"
+      ],
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Hellcat Power Armor - Fix": {
+      "ru": "Исправление для брони Hellcat",
+      "en": "Fix for the Hellcat armor",
+      "author": "NewerMind43 and Captain-Ultima",
+      "authors": [
+        "NewerMind43",
+        "Captain-Ultima"
+      ],
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Hellcat Power Armor - Mesh Fix": {
+      "ru": "Исправление моделей брони Hellcat",
+      "en": "Mesh fix for the Hellcat armor",
+      "author": "NewerMind43 and Captain-Ultima",
+      "authors": [
+        "NewerMind43",
+        "Captain-Ultima"
+      ],
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "ZP's Interior Texture Pack": {
+      "ru": "Новые текстуры интерьеров",
+      "en": "New interior textures",
+      "author": "zlostnypopolnik",
+      "authorId": 3085408,
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "medium"
+      }
+    },
+    "LevelUpMenuEx": {
+      "ru": "Удобное меню перков",
+      "en": "A cleaner perk menu",
+      "author": "Neanka",
+      "authorId": 6719842,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "PipboyTabs": {
+      "ru": "Новые вкладки в Пип-Бое",
+      "en": "New Pip-Boy tabs",
+      "author": "Neanka",
+      "authorId": 6719842,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Custom Camera": {
+      "ru": "Настройка камеры от третьего лица",
+      "en": "Third-person camera settings",
+      "author": "Qudix",
+      "authorId": 46589442,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Sun Shadow Sync Fix": {
+      "ru": "Тени солнца двигаются плавно",
+      "en": "Smooth sun shadow movement",
+      "author": "Asciim0v",
+      "authorId": 86202768,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Apply Combat Hit Spell Fix": {
+      "ru": "Исправлены эффекты оружия при попадании",
+      "en": "Fixes on-hit weapon effects",
+      "author": "Asciim0v",
+      "authorId": 86202768,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Command Mode Activation Fix": {
+      "ru": "Исправлены команды нескольким спутникам",
+      "en": "Fixes commands to several companions",
+      "author": "LarannKiar",
+      "authorId": 50285091,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Head Body Color Match": {
+      "ru": "Цвет головы совпадает с цветом тела",
+      "en": "Head color matches the body",
+      "author": "MrTony",
+      "authorId": 1770270,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Breathing Room": {
+      "ru": "Полоска воздуха под водой",
+      "en": "An air meter under water",
+      "author": "Frysix",
+      "authorId": 158799018,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Wasteland Wardrobe": {
+      "ru": "Наборы одежды, которые меняются одной кнопкой",
+      "en": "Outfit sets you switch with one key",
+      "author": "JohnDongSilvers",
+      "authorId": 9516081,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Quartermaster": {
+      "ru": "Наборы снаряжения для спутников",
+      "en": "Outfit and weapon sets for companions",
+      "author": "DuduPhudu",
+      "authorId": 165440728,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Survival Mode Console Enabler": {
+      "ru": "Консоль работает и в режиме выживания",
+      "en": "Console works in Survival mode",
+      "author": "AkihiroKytori",
+      "authorId": 1125137,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Water Tower Interiors": {
+      "ru": "Внутри водонапорных башен теперь есть помещения",
+      "en": "Interiors inside water towers",
+      "author": "Suinier",
+      "authorId": 66383781,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "TG'z Cambridge Interiors": {
+      "ru": "Открытые дома в Кембридже",
+      "en": "Enterable houses in Cambridge",
+      "author": "Tommygunner321",
+      "authorId": 65249816,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Al's Stained Glass Vault Windows": {
+      "ru": "Витражи в окнах убежищ",
+      "en": "Stained glass vault windows",
+      "author": "Alundra - AlunnyBunny",
+      "authorId": 2536707,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "ZP's Institute Console Mesh": {
+      "ru": "Обновлённые пульты Института",
+      "en": "Reworked Institute consoles",
+      "author": "zlostnypopolnik",
+      "authorId": 3085408,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "ZP's Brain Fungus": {
+      "ru": "Обновлённый мозговой гриб",
+      "en": "Reworked brain fungus",
+      "author": "zlostnypopolnik",
+      "authorId": 3085408,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "ZP's Lootable Containers": {
+      "ru": "Больше ящиков, которые можно обыскать",
+      "en": "More containers you can loot",
+      "author": "zlostnypopolnik",
+      "authorId": 3085408,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Better Console": {
+      "ru": "Новая консоль с поиском",
+      "en": "A new console with search",
+      "author": "Kassent",
+      "authorId": 25244584,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Ownership Fixes": {
+      "ru": "Исправлено, чьи вещи в мире",
+      "en": "Item ownership fixes",
+      "author": "Ungeziefi - Audixas",
+      "authorId": 204130013,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Midnight Cult Fix": {
+      "ru": "Исправлена сцена культа «Полночь»",
+      "en": "Midnight cult scene fix",
+      "author": "Glitchfinder",
+      "authorId": 3027732,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "RU - Crafting Highlight Fix - RU": {
+      "author": "NiBlockGames"
+    },
+    "RU - Ponytail Hairstyles by Azar - Russian translation": {
+      "author": "Koul99"
+    },
+    "RU - Mutant Menagerie - Life Finds A Way (RUS)": {
+      "author": "NezertortheaT"
+    },
+    "RU - LooksMenu - RU": {
+      "author": "NiBlockGames"
+    },
+    "RU - Interiors Enhanced - Darker Ambient Light and Fog -RU- 2.0": {
+      "author": "xLetiso"
+    },
+    "RU - The Riot Shotgun - Fallout New Vegas - RU": {
+      "author": "NiBlockGames"
+    },
+    "Vtaw Wardrobe 8 - Materials": {
+      "author": "Vtaw",
+      "ru": "Текстуры к одежде Vtaw Wardrobe 8, ставятся вместе с ней",
+      "en": "Textures for the Vtaw Wardrobe 8 clothing, come with it",
+      "load": {
+        "cpu": "low",
+        "gpu": "high",
+        "ram": "high"
+      }
+    },
+    "Commonwealth Encounter Pack": {
+      "author": "Glitchfinder",
+      "ru": "Новые случайные встречи в Содружестве: путники, засады, стычки",
+      "en": "New random encounters in the Commonwealth: travellers, ambushes, skirmishes",
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "check": "сверить: описание написано по памяти, сверить со страницей Nexus"
+    },
+    "RU - You And What Army 2 - 1.08 RU": {
+      "author": "NiBlockGames"
+    },
+    "RU - America Rising 2 - Legacy of the Enclave - Russian Translation": {
+      "author": "IGorkaI"
+    },
+    "A Little Bit of Green (Realistic Touch of Green Edit)": {
+      "author": "dragonalex155",
+      "ru": "Немного зелени на деревьях и кустах, пустошь чуть живее",
+      "en": "A bit of green on trees and bushes, the wasteland looks a little more alive",
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "medium"
+      }
+    },
+    "RU - Companion Status HUD - MCM Settings Menu RU": {
+      "author": "MrBeard8"
+    },
+    "RU - RUS Beards N Staches v1.2": {
+      "author": "BARRSSIK"
+    },
+    "RU - K-9 Harness - Russian": {
+      "author": "Snoopy81S"
+    },
+    "Motion Vector Fixes": {
+      "author": "doodlum",
+      "ru": "Убирает дрожание и смазанные края при DLSS и FSR",
+      "en": "Removes shimmering and smeared edges with DLSS and FSR",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Random Encounter Framework Patch Hub": {
+      "author": "Glitchfinder",
+      "ru": "Встречи с отрядами Анклава из America Rising 2 на дорогах",
+      "en": "Enclave squads from America Rising 2 show up in road encounters",
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "check": "сверить: описание написано по памяти, сверить со страницей Nexus"
+    },
+    "RU - Everyone's Best Friend - Russian Translation": {
+      "author": "Djezendopus"
+    },
+    "Random Encounter Framework": {
+      "author": "Glitchfinder",
+      "ru": "Основа для случайных встреч в пустоши, её используют другие моды",
+      "en": "The base for random encounters in the wasteland, other mods use it",
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "check": "сверить: описание написано по памяти, сверить со страницей Nexus"
+    },
+    "BodySlide and Outfit Studio": {
+      "author": "ousnius",
+      "ru": "Программа подгоняет одежду под форму тела, лаунчер запускает её сам",
+      "en": "A tool that fits clothing to the body shape, the launcher runs it itself",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "RU - Blood Fixes RU - 1.02": {
+      "author": "MrBeard8"
+    },
+    "RU - Wattz 3000 mkII Laser gun - RU": {
+      "author": "NiBlockGames"
+    },
+    "RU - Place Everywhere - RU": {
+      "author": "Newermond"
+    },
+    "RU - MK18 CQBR - Russian Localization": {
+      "author": "rmbeon"
+    },
+    "RU - Workshop Rearranged Russian with SMM Patch (Rus)": {
+      "author": "Slavor"
+    },
+    "RU - Basement Living - Bunker and Basement Player Homes (RU)": {
+      "author": "Basil44"
+    },
+    "RU - Full Body First Person - F4SE RU - 1.2.3": {
+      "author": "MrBeard8"
+    },
+    "RU - Fusion City Rising (RUS) cat-boy": {
+      "author": "kokokobana"
+    },
+    "Take Cover": {
+      "author": "registrator2000",
+      "ru": "Герой прижимается к укрытию и выглядывает из-за него, чтобы стрелять",
+      "en": "The hero hugs cover and leans out of it to shoot",
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "check": "сверить: описание написано по памяти, сверить со страницей Nexus"
+    },
+    "RU - Diamond City Expansion (RU)": {
+      "hidden": true,
+      "author": "Basil44"
+    },
+    "RU - Lots More Male Hairstyles - RU": {
+      "author": "Keshadion"
+    },
+    "Savrenx Dogmeat HD V2": {
+      "author": "SavrenX",
+      "ru": "Псина с чёткой шерстью и мордой",
+      "en": "Dogmeat with sharp fur and face",
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "medium"
+      }
+    },
+    "RU - Community Fixes Merged - 4.7.5 RU": {
+      "author": "NiBlockGames"
+    },
+    "This Made My Spline Stiff": {
+      "author": "DoubleYou",
+      "ru": "Провода и кабели не дрожат при DLSS и FSR",
+      "en": "Wires and cables stop shimmering with DLSS and FSR",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "RU - Legendary Modification RUS": {
+      "author": "SIGISTroll"
+    },
+    "RU Voice - Russian voice for Fallout 4 - RusVoiceVanilla": {
+      "author": "87taiti"
+    },
+    "Real HD Face Textures 2k - Real HD Main File": {
+      "author": "Avallonkao",
+      "ru": "Лица людей чётче и живее, кожа в 2K",
+      "en": "Sharper, livelier human faces, 2K skin",
+      "load": {
+        "cpu": "low",
+        "gpu": "high",
+        "ram": "medium"
+      }
+    },
+    "RU - Better Locational Damage- Russian translate": {
+      "author": "Kotin0"
+    },
+    "RU - NPCs Use Items (Ru)": {
+      "author": "CosmoP1lot"
+    },
+    "RU - In The Flesh - Russian translation": {
+      "author": "Kandeha"
+    },
+    "RU - Better Goodneighbor - Russian (Full and ESP)": {
+      "author": "buildanation"
+    },
+    "RU - FallUI Inventory - RU MCM": {
+      "author": "JonySnowball"
+    },
+    "RU - Salvage Beacons Russian Translation": {
+      "author": "intervision"
+    },
+    "RU - Survival Options - Russian Translation": {
+      "author": "outlndrr"
+    },
+    "Vtaw Wardrobe 9 - CBBE - BodySlide - Vtaw Wardrobe 9 Main 2K": {
+      "author": "Vtaw",
+      "ru": "Набор женской и мужской одежды Vtaw Wardrobe 9",
+      "en": "Vtaw Wardrobe 9 set of female and male clothing",
+      "load": {
+        "cpu": "low",
+        "gpu": "high",
+        "ram": "medium"
+      }
+    },
+    "Fusion City Rising - Quest Mod Plus": {
+      "author": "rbddc12",
+      "ru": "Большой город Fusion City с новыми квестами и персонажами",
+      "en": "The big city of Fusion City with new quests and characters",
+      "load": {
+        "cpu": "medium",
+        "gpu": "medium",
+        "ram": "medium"
+      }
+    },
+    "Vivid Fallout - All in One - Textures in HD - ORIGINAL SIZE - LOWER RESOLUTION": {
+      "author": "Hein84",
+      "ru": "Чётче земля, скалы, дороги и деревья по всей карте",
+      "en": "Sharper ground, rocks, roads and trees across the map",
+      "load": {
+        "cpu": "low",
+        "gpu": "high",
+        "ram": "medium"
+      }
+    },
+    "RU - Outcasts and Remnants - Quest Mod Plus RUS": {
+      "author": "DeVviL1994"
+    },
+    "Real HD Face Textures 2k - Real HD Faces Textures": {
+      "author": "Avallonkao",
+      "ru": "Вторая часть лиц в 2K, ставится вместе с первой",
+      "en": "Second part of the 2K faces, comes with the first",
+      "load": {
+        "cpu": "low",
+        "gpu": "high",
+        "ram": "medium"
+      }
+    },
+    "RU - Snap'n Build 2.0 -RUS-": {
+      "author": "xLetiso"
+    },
+    "RU - Unofficial Fallout 4 Patch - RUS (2.2.2a)": {
+      "author": "Djezendopus"
+    },
+    "RU - Better Settlers (RU)": {
+      "author": "Basil44"
+    },
+    "RU - CSEP Under The STARS": {
+      "author": "pinaevsergey"
+    },
+    "RU - True Storms - Wasteland Edition (Russian translation)": {
+      "author": "MENTALNEKIT"
+    },
+    "RU - Visible Companion Affinity RUS": {
+      "author": "Elijah1358"
+    },
+    "RU - Project Valkyrie": {
+      "author": "DeVviL1994"
+    },
+    "RU - Shaikujin's Better warning for settlements being attacked - RU": {
+      "author": "Newermond"
+    },
+    "RU - AK74M - Assault Rifle -RUS- 3.5": {
+      "author": "xLetiso"
+    },
+    "RU - Militarized Minutemen (Rus)": {
+      "author": "kokokobana"
+    },
+    "RU - The Attachment Pack - RU": {
+      "author": "NiBlockGames"
+    },
+    "RU - Previsibines Repair Pack - PRP RU - 81.11": {
+      "author": "MrBeard8"
+    },
+    "Vivid Fallout - LOD and Distant Detail - Far Harbor": {
+      "author": "Hein84",
+      "ru": "Дальний вид на острове Far Harbor чётче",
+      "en": "Sharper distant view on the Far Harbor island",
+      "load": {
+        "cpu": "low",
+        "gpu": "high",
+        "ram": "medium"
+      }
+    },
+    "RU - Immersive Animation Framework - RU": {
+      "author": "NiBlockGames"
+    },
+    "Reinforcements and Retribution": {
+      "author": "Glitchfinder",
+      "ru": "Враги зовут подмогу, а фракции мстят за своих",
+      "en": "Enemies call for help and factions take revenge",
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "check": "сверить: описание написано по памяти, сверить со страницей Nexus"
+    },
+    "HiPoly Faces REDUX (Seamless Kit - CBBE - TWB - FG - AB)": {
+      "author": "SQr17",
+      "ru": "Более гладкие лица без ступенек на щеках и подбородке",
+      "en": "Smoother faces without jagged cheeks and chins",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "RU - Russian Assault Pack (Russian translation)": {
+      "author": "Thompson228"
+    },
+    "RU - FO4HHS Russian Translation": {
+      "author": "JonnyBr0"
+    },
+    "RU - Campsite - RUS": {
+      "author": "BEFOREGAMES"
+    },
+    "Wasteland Creatures Redone - Retexture Compilation": {
+      "author": "DOOMBASED",
+      "ru": "Новые текстуры для мутантов и зверей пустоши",
+      "en": "New textures for the mutants and beasts of the wasteland",
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "medium"
+      }
+    },
+    "RU - The Light Machine Gun - Fallout New Vegas LMG - RU": {
+      "author": "NiBlockGames"
+    },
+    "Live Dismemberment": {
+      "author": "DeathclawAlpha",
+      "ru": "Части тела можно отстрелить, пока враг жив",
+      "en": "Limbs can be shot off while the enemy is still alive",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "RU - Mod Configuration Menu - RU (outlndrr)": {
+      "author": "outlndrr"
+    },
+    "RU - Reverb and Ambiance Overhaul RUS": {
+      "author": "StalkerBoss"
+    },
+    "RU - RU556 - Assault Rifle - Russian Localization": {
+      "author": "rmbeon"
+    },
+    "RU - The 9mm Pistol (Browning HiPower) Fallout New Vegas - RU": {
+      "author": "NiBlockGames"
+    },
+    "RU - Backpacks of the Commonwealth - 2.1.3 RU": {
+      "author": "NiBlockGames"
+    },
+    "RU Voice - Russian voice for Fallout 4 - RusVoiceDLC": {
+      "author": "87taiti"
+    },
+    "RU - Modern Military Pack - Russian Translate": {
+      "author": "hxntxihero"
+    },
+    "RU - HiPoly Faces REDUX (Seamless Kit - CBBE - TWB - FG - AB) RUS": {
+      "author": "XaB4er"
+    },
+    "RU - Flutter Flicker Fixer For Foliage - RU": {
+      "author": "pinaevsergey"
+    },
+    "Vtaw Wardrobe 9 - CBBE - BodySlide - Vtaw Wardrobe 9 Materials 2K": {
+      "author": "Vtaw",
+      "ru": "Текстуры к одежде Vtaw Wardrobe 9, ставятся вместе с ней",
+      "en": "Textures for the Vtaw Wardrobe 9 clothing, come with it",
+      "load": {
+        "cpu": "low",
+        "gpu": "high",
+        "ram": "high"
+      }
+    },
+    "RU - Locksmith - Russian Translate": {
+      "author": "gnilobaiter"
+    },
+    "RU - Bastion - A Power Armor Overhaul - Russian Translation": {
+      "author": "Kandeha"
+    },
+    "RU - Sons of Steel - Brotherhood Infantry Armor - RU": {
+      "author": "NiBlockGames"
+    },
+    "Caliente's Beautiful Bodies Enhancer -CBBE-": {
+      "author": "Caliente and Ousnius",
+      "ru": "Тело женских персонажей и одежда под него. 18+",
+      "en": "Body for female characters and clothing made for it. 18+",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Vtaw Wardrobe 8 - BodySlide": {
+      "author": "Vtaw",
+      "ru": "Заготовки, по которым лаунчер подгоняет одежду Vtaw Wardrobe 8 под тело",
+      "en": "Sets the launcher uses to fit the Vtaw Wardrobe 8 clothing to the body",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "medium"
+      }
+    },
+    "RU - Simple FOV Slider - RU MCM": {
+      "author": "NiBlockGames"
+    },
+    "Fallout 4 High Heels System - FO4HHS AE 1.11.240": {
+      "author": "PK0",
+      "ru": "Каблуки поднимают героя, ноги не проваливаются в пол",
+      "en": "Heels lift the character so the feet do not sink into the floor",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "RU - Cheat Terminal RU - 1.79": {
+      "author": "MrBeard8"
+    },
+    "RU - West Tek Tactical Optics - Russian": {
+      "author": "SystemBreakdown"
+    },
+    "RU - NCR Ranger Veteran Armor - Russian Translation": {
+      "author": "Djezendopus"
+    },
+    "Enhanced Blood Textures": {
+      "author": "dDefinder",
+      "ru": "Кровь выглядит реалистичнее",
+      "en": "More realistic blood",
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "medium"
+      }
+    },
+    "CROSS Crit Gore-verhaul": {
+      "author": "Niero",
+      "ru": "Яркие смерти от критических попаданий: огонь, плазма, лазер",
+      "en": "Showy deaths from critical hits: fire, plasma, laser",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "RU - CSEP Presents - Detour - RU": {
+      "author": "pinaevsergey"
+    },
+    "Frame Generation": {
+      "author": "doodlum",
+      "ru": "Генерация кадров для DLSS и FSR, по умолчанию выключена",
+      "en": "Frame generation for DLSS and FSR, off by default",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "RU - Extended Dialogue Interface - RU": {
+      "author": "Newermond"
+    },
+    "RU - Ranger Power Armor - RU": {
+      "author": "NiBlockGames"
+    },
+    "RU - Commonwealth Encounter Pack - 1.02 - RU": {
+      "author": "pinaevsergey"
+    },
+    "RU - Laser RCW - Fallout New Vegas - RU": {
+      "author": "NiBlockGames"
+    },
+    "RU - Subway Runner - Revival - RU": {
+      "author": "NiBlockGames"
+    },
+    "Vivid Fallout - LOD and Far Distant Detail - Nuka World": {
+      "author": "Hein84",
+      "ru": "Дальний вид в Nuka-World чётче",
+      "en": "Sharper distant view in Nuka-World",
+      "load": {
+        "cpu": "low",
+        "gpu": "high",
+        "ram": "medium"
+      }
+    },
+    "RU - Service Rifle - Russian": {
+      "author": "buildanation"
+    },
+    "RU - Amazing Follower Tweaks - Russian Translation": {
+      "author": "n0fate666"
+    },
+    "RU - The Plasma Defender - Fallout New Vegas Classic - RU": {
+      "author": "NiBlockGames"
+    },
+    "RU - Combined Arms - Modern Weapon Pack (Russian Translate) - Translate": {
+      "author": "hxntxihero"
+    },
+    "Vivid Fallout - LOD and Far Distant Detail - Commonwealth LOD": {
+      "author": "Hein84",
+      "ru": "Дальние горы и здания Содружества чётче",
+      "en": "Sharper distant hills and buildings in the Commonwealth",
+      "load": {
+        "cpu": "low",
+        "gpu": "high",
+        "ram": "medium"
+      }
+    },
+    "Realistic Ragdoll Force": {
+      "author": "dDefinder",
+      "ru": "Тела от выстрелов и взрывов падают правдоподобно, без улёта в небо",
+      "en": "Bodies fall believably after shots and blasts instead of flying off",
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "RU - FallUI HUD - RU MCM": {
+      "author": "JonySnowball"
+    },
+    "RU - Sidearms of the Wasteland - RU (ESL)": {
+      "author": "NiBlockGames"
+    },
+    "RU - Hunting Shotgun - A New Vegas Classic - Remington 870 - RU": {
+      "author": "NiBlockGames"
+    },
+    "You And What Army 2": {
+      "author": "Glitchfinder",
+      "ru": "Больше врагов в лагерях и на локациях, бои крупнее",
+      "en": "More enemies in camps and locations, bigger fights",
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "check": "сверить: описание написано по памяти, сверить со страницей Nexus"
+    },
+    "RU - Commonwealth Cuts - KS Hairdos - Russian": {
+      "author": "CookieDLC"
+    },
+    "RU - Tumbajamba's Gunner Armor Collection - RU": {
+      "author": "NiBlockGames"
+    },
+    "Vtaw Wardrobe 8": {
+      "author": "Vtaw",
+      "ru": "Набор одежды Vtaw Wardrobe 8: повседневная, военная, наряды",
+      "en": "Vtaw Wardrobe 8 clothing set: casual, military, outfits",
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "medium"
+      }
+    },
+    "RU - Settlement Menu Manager - RU": {
+      "author": "NiBlockGames"
+    },
+    "The Eyes of Beauty Fallout Edition - Remastered": {
+      "author": "wammy",
+      "ru": "Обычные глаза героя и NPC в высоком разрешении",
+      "en": "Vanilla eyes of the hero and NPCs in high resolution",
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "medium"
+      }
+    },
+    "RU - Munitions - Ammo Expansion Project - 1.3.4 RU": {
+      "author": "NiBlockGames"
+    },
+    "RU - Darker Nights RU - 1.12p1": {
+      "author": "MrBeard8"
+    },
+    "RU - Wall Pass-Through Power Conduits (RU)": {
+      "author": "Mi4ok"
+    },
+    "RU - Heather Casdin - A Unique Companion by llamaRCA - RU": {
+      "author": "Djezendopus"
+    },
+    "RU - FallUI Sleep and Wait - RU MCM": {
+      "author": "JonySnowball"
+    },
+    "Nuanced Eye Reflection": {
+      "ru": "Живой блеск в глазах у героя и NPC",
+      "en": "Natural reflections in the eyes of the hero and NPCs",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "check": "сверить: автора нет, без автора в выпуск не идёт"
+    },
+    "WX Hair Colors - LMCC Update": {
+      "ru": "Больше цветов волос в создании персонажа",
+      "en": "More hair colors in character creation",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "check": "сверить: автора нет, без автора в выпуск не идёт"
+    },
+    "Simply Gorgy Look - Piper Curie Cait": {
+      "ru": "Пайпер, Кюри и Кейт получают лицо из шаблона Simply Gorgy Look",
+      "en": "Piper, Curie and Cait get the Simply Gorgy Look face",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "check": "сверить: автора нет, без автора в выпуск не идёт"
+    },
+    "Simply Gorgy Look": {
+      "ru": "Готовое женское лицо для создания персонажа. В списке шаблонов ищи «Ж - Gorgy», а если Windows не на русской кодировке, «F03». У автора оно называется «Simply Gorgy Look»",
+      "en": "A ready-made female face for character creation. Look for “F03” in the preset list. The author calls it “Simply Gorgy Look”",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "check": "сверить: автора нет, без автора в выпуск не идёт"
+    },
+    "Picturesque Presets - 9 Female": {
+      "ru": "9 готовых женских лиц из набора Picturesque Presets. В списке шаблонов ищи «Ж - Crystal», «Ж - Dani» и другие, а если Windows не на русской кодировке, «F01», «F02» и дальше. У автора они называются Preset_Crystal, Preset_Dani и так далее",
+      "en": "9 ready-made female faces from Picturesque Presets. Look for “F01”, “F02” and so on in the preset list. The author calls them Preset_Crystal, Preset_Dani and so on",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "check": "сверить: автора нет, без автора в выпуск не идёт"
+    },
+    "10 Male Presets": {
+      "ru": "10 готовых мужских лиц для создания персонажа",
+      "en": "10 ready-made male faces for character creation",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "check": "сверить: автора нет, без автора в выпуск не идёт"
+    },
+    "Looks Menu Customization Compendium": {
+      "ru": "Сотни новых деталей лица в создании персонажа: макияж, шрамы, татуировки, цвета",
+      "en": "Hundreds of new face details in character creation: makeup, scars, tattoos, colors",
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "medium"
+      },
+      "check": "сверить: автора нет, без автора в выпуск не идёт"
+    },
+    "The Eyes Of Beauty - Preset Plugin": {
+      "ru": "Сотни цветов глаз в создании персонажа, их берут готовые шаблоны лиц",
+      "en": "Hundreds of eye colors in character creation, used by the ready face presets",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "check": "сверить: автора нет, без автора в выпуск не идёт"
+    },
+    "Lots More Facial Hair": {
+      "ru": "Больше бород и усов для героя и NPC",
+      "en": "More beards and mustaches for the hero and NPCs",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "check": "сверить: автора нет, без автора в выпуск не идёт"
+    },
+    "FunkyPlay - 18+ Fixes": {
+      "ru": "Подписи ползунков тела CBBE в меню внешности. 18+",
+      "en": "CBBE body slider captions in the looks menu. 18+",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyPlay - 18+ RU": {
+      "ru": "Русские подписи ползунков тела CBBE в меню внешности. 18+",
+      "en": "Russian CBBE body slider captions in the looks menu. 18+",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyTerminals (FunkyPlay 22.12)": {
+      "ru": "Текст на терминалах печатается в 20 раз быстрее, читать можно сразу. Свой мод FunkyPlay вместо Faster Terminal Displays.",
+      "en": "Terminal text prints 20 times faster, so you can read it right away. My own FunkyPlay mod in place of Faster Terminal Displays.",
+      "author": "FunkyPlay"
+    },
+    "FunkyPowerLines (FunkyPlay 22.12)": {
+      "ru": "В поселениях провода тянутся в 3 раза дальше, проще вести свет между домами. Свой мод FunkyPlay вместо Longer Power Lines.",
+      "en": "Settlement power wires reach 3 times farther, so it's easier to run power between buildings. My own FunkyPlay mod in place of Longer Power Lines.",
+      "author": "FunkyPlay"
+    },
+    "FunkySurvivalConsole (FunkyPlay 22.12)": {
+      "ru": "Консоль открывается и на сложности «Выживание». Свой мод FunkyPlay вместо Survival Mode Console Enabler.",
+      "en": "The console opens on Survival difficulty too. My own FunkyPlay mod in place of Survival Mode Console Enabler.",
+      "author": "FunkyPlay"
+    },
+    "Take Cover RU (FunkyPlay 22.12)": {
+      "ru": "Русский перевод мода Take Cover (автор registrator2000, nexusmods.com/fallout4/mods/10875). Перевод сделан ИИ по тексту мода. Отдельный плагин, файлы автора не тронуты.",
+      "en": "Russian translation of Take Cover (by registrator2000). Translated by AI from the mod's text. A plugin of its own, the author's files are not touched.",
+      "author": "FunkyPlay"
+    },
+    "Remove Ammo from Dropped Guns": {
+      "ru": "В оружии, которое выпало у врага, нет лишних патронов",
+      "en": "No extra ammo in guns dropped by enemies",
+      "author": "ScottyDoesKnow",
+      "authorId": 3485624
+    },
+    "Faster Loose Files": {
+      "ru": "Быстрее читает отдельные файлы модов",
+      "en": "Faster loading of loose mod files",
+      "author": "Asciim0v",
+      "authorId": 86202768
+    },
+    "Keep Actors Animated": {
+      "ru": "Персонажи не замирают, пока ты в меню или консоли",
+      "en": "Characters keep moving while menus are open",
+      "author": "LarannKiar",
+      "authorId": 50285091
+    },
+    "ZK Fluid Movement": {
+      "ru": "Герой перелезает через заборы и ящики",
+      "en": "Vault over fences and crates",
+      "author": "imtherealzk",
+      "authorId": 213033023
+    },
+    "SS2 Ruined Homes and Gardens": {
+      "ru": "Разрушенные дома и сады для Sim Settlements 2",
+      "en": "Ruined homes and gardens for Sim Settlements 2",
+      "author": "Ruinedworld",
+      "authorId": 36996135
+    },
+    "Faster Archives": {
+      "ru": "Архивы модов читаются быстрее",
+      "en": "Faster loading of mod archives",
+      "author": "Asciim0v",
+      "authorId": 86202768
+    },
+    "Dynamic Terrain Deformation": {
+      "ru": "Следы на земле",
+      "en": "Footprints in the ground",
+      "author": "Asciim0v",
+      "authorId": 86202768
+    },
+    "Visible Favorites - F4SE": {
+      "ru": "Избранное оружие видно на теле",
+      "en": "Favourite weapons visible on the body",
+      "author": "Flip777",
+      "authorId": 9524408
+    },
+    "Ultimate Window Overhaul": {
+      "ru": "Обновлённые окна и стёкла",
+      "en": "Reworked windows and glass",
+      "author": "UFRI",
+      "authorId": 38229115
+    },
+    "Sim Settlements 2 - Chapter 3": {
+      "ru": "Sim Settlements 2, глава 3: финал",
+      "en": "Sim Settlements 2, chapter 3: the finale",
+      "author": "Sim Settlements Team"
+    },
+    "Sim Settlements 2 - Chapter 2": {
+      "ru": "Sim Settlements 2, глава 2",
+      "en": "Sim Settlements 2, chapter 2",
+      "author": "Sim Settlements Team"
+    },
+    "Sim Settlements 2": {
+      "ru": "Sim Settlements 2: город строится сам, большой сюжет",
+      "en": "Sim Settlements 2: self-building towns and a story",
+      "author": "Sim Settlements Team"
+    },
+    "Workshop Plus": {
+      "ru": "Строительство как в симуляторе: полёт, отмена, копирование",
+      "en": "Builder tools: flight, undo, cloning",
+      "author": "kinggath",
+      "authorId": 21096919
+    },
+    "Workshop Framework": {
+      "ru": "Основа для модов поселений, скрипты стабильнее",
+      "en": "Settlement framework, more stable scripts",
+      "author": "kinggath",
+      "authorId": 21096919
+    },
+    "Player Comments and Head Tracking": {
+      "ru": "Герой сам говорит в бою и при встрече и поворачивает голову",
+      "en": "Your character talks in combat and on meeting, and turns their head",
+      "author": "Gargorias",
+      "nameSaysItEn": true
+    },
+    "Looksmenu Camera": {
+      "ru": "Камера вокруг героя в редакторе внешности",
+      "en": "An orbit camera in the character editor",
+      "author": "Mikey4300",
+      "nameSaysItEn": true
+    }
+  },
+  "loadNote": "17.12 Fallout 4: load у каждого мода, шкала как у GTA (low/medium/high). Оценка, в игре не замерял: gpu по весу текстур (>0,4 ГБ medium, >2,5 ГБ high, плюс погода, лучи, трава), ram по весу мода (>1 ГБ medium, >4 ГБ high), cpu по роду мода (ИИ, встречи и спавн, крупные квесты, погода, трава)."
+}

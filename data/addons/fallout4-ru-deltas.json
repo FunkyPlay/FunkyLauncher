@@ -1,0 +1,978 @@
+{
+  "schema": 1,
+  "modlistId": "fallout4",
+  "generated": "2026-12-17",
+  "store": "",
+  "folder": "FunkyPlay - Перенос переводов",
+  "onlyWith": "ru",
+  "files": [
+    {
+      "modFolder": "Vtaw Wardrobe 9 - CBBE - BodySlide - Vtaw Wardrobe 9 Main 2K",
+      "plugin": "VtawWardrobe9.esp",
+      "source": "37e5bfe8f53281e95dc9febf9c91559359e7b45135afefcbceae71b3c4e652c9",
+      "result": "b54b07c0c6f056f8bcc8a84d2bad051ac2ae84993d72eb798a76b58a8897f67c",
+      "transfer": true,
+      "nexus2": {
+        "game": "fallout4",
+        "modId": 102402,
+        "fileId": 389160,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/102402?tab=files&file_id=389160"
+      },
+      "archive2": {
+        "nexusFileName": "VtawWardrobe 9 Main RU-102402-1-01-1773135067.zip",
+        "localFileName": "VtawWardrobe 9 Main RU-102402-1-01-1773135067.zip",
+        "size": 144252,
+        "sha256": "c328f45817feb6256b57313e2b3971d19e11d761f2a373073c3e1d63dd6d5d27"
+      },
+      "file2": "VtawWardrobe9.esp",
+      "source2": "71568336b57a785d5bf33c8ca9ba4639c6521a2c2c6b069af44c3d4ba0d35b9c",
+      "author2": "icrybaby"
+    },
+    {
+      "modFolder": "Misery Island - Isles Of New England",
+      "plugin": "INE_MiseryIsland.esp",
+      "source": "85f405906510bb1f5a58e2679ba863165b47590cba363936fd0ddd84e37f8f5c",
+      "result": "b90b68b06f371ace49a006d2bdf38f42a86c7b31b30423c56a543d24d3c587f3",
+      "transfer": true,
+      "nexus2": {
+        "game": "fallout4",
+        "modId": 98188,
+        "fileId": 375634,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/98188?tab=files&file_id=375634"
+      },
+      "archive2": {
+        "nexusFileName": "RU-98188-1-06-1764289252.zip",
+        "localFileName": "RU-98188-1-06-1764289252.zip",
+        "size": 15393023,
+        "sha256": "400a58b457a48d97a1989ad3443810fea79ce9c0a2e44fb1d1873e125520bffe"
+      },
+      "file2": "INE_MiseryIsland.esp",
+      "source2": "0d5380df0d7788e9063a6f4cd8ef1e38f2e70bfaea398cf787ef829e285c6280",
+      "author2": "shreddah4"
+    },
+    {
+      "modFolder": "See Through Scopes",
+      "plugin": "3dscopes.esp",
+      "source": "0451425e66ac8ac53e70ff78b2787c8672db3363a5c2e7640a0c3040b6d26b8d",
+      "result": "2cf0f69b32eadd3d1ce2628c28f9ceae2bbe696203a7c6fe57896f84a19a4c4e",
+      "transfer": true,
+      "nexus2": {
+        "game": "fallout4",
+        "modId": 90546,
+        "fileId": 380221,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/90546?tab=files&file_id=380221"
+      },
+      "archive2": {
+        "nexusFileName": "See Through Scopes 2.6.3 RUS-90546-2-6-3-1767777263.zip",
+        "localFileName": "See Through Scopes 2.6.3 RUS-90546-2-6-3-1767777263.zip",
+        "size": 59105697,
+        "sha256": "9db785bd5b6a8eb625a2e773e8550714890ea5525bde8e2c0ff0698a218317d6"
+      },
+      "file2": "00 - Main/3dscopes.esp",
+      "source2": "2074a3d89a212a0285cee67cd3b538ee844f456803d3f79c5773dd37553fb6d1",
+      "author2": "CherryPie86"
+    },
+    {
+      "modFolder": "Boon Island - Isles Of New England",
+      "plugin": "INE_BoonIsland.esp",
+      "source": "d2e39fc48481a4231ee6b4440771efee864aa810b2e412593ac790c0ecb25466",
+      "result": "b6ad8bb9e95d30533cabb03fb5dd19c78eb731f97a06fed55f33a0734ade7aa7",
+      "transfer": true,
+      "nexus2": {
+        "game": "fallout4",
+        "modId": 84944,
+        "fileId": 325199,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/84944?tab=files&file_id=325199"
+      },
+      "archive2": {
+        "nexusFileName": "Boon Island 1.0.4 Rus-84944-1-0-4-1719857632.7z",
+        "localFileName": "Boon Island 1.0.4 Rus-84944-1-0-4-1719857632.7z",
+        "size": 1535617,
+        "sha256": "e3f988d5747d8ee8ca9e8ca5f47682f156560c51e56f5b174b71a48e423ac140"
+      },
+      "file2": "Boon Island 1.0.4 (Русский перевод)/INE_BoonIsland.esp",
+      "source2": "938d9463da4ceb612e86873a4a732c092281d5ec29766dde73b8793d1f650a71",
+      "author2": "CookieDLC"
+    },
+    {
+      "modFolder": "Eli's Armour Compendium - EAC - Eli Armour Compendium HOTFIX 2.1.1",
+      "plugin": "Eli_Armour_Compendium.esp",
+      "source": "816c11c668d261d8e8c671ba9a553fd0a99ea6a39bfe75efcc4ef25ac2fb7fa6",
+      "result": "86b89b51f268b300fc1f5ff297b7f489e1d8c9f392f6377d009538e220b4bd40",
+      "transfer": true,
+      "nexus2": {
+        "game": "fallout4",
+        "modId": 92237,
+        "fileId": 350784,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/92237?tab=files&file_id=350784"
+      },
+      "archive2": {
+        "nexusFileName": "Eli's Armour Compendium -RU- 2.1.0-92237-2-1-0-1742029184.7z",
+        "localFileName": "Eli's Armour Compendium -RU- 2.1.0-92237-2-1-0-1742029184.7z",
+        "size": 128729,
+        "sha256": "afb1ff1f3a9f0f9be202c6f1c3c1717d3ed5ed987848782b81cdbf1837983698"
+      },
+      "file2": "Data/Eli_Armour_Compendium.esp",
+      "source2": "98704c90abac04a77cd3f8cb92f14d0a16267b57b952d74fc4dda79237c3fc46",
+      "author2": "kopasov"
+    },
+    {
+      "modFolder": "Loot Detector",
+      "plugin": "Loot Detector.esl",
+      "source": "06e7a6d4f733684d3eaddb532407ab170787d48043c4c19285d931ad48ff968c",
+      "result": "e8f6345374fc45b9700cc4071476057366a6fdd917bc4b65bce3b6e32a6e57f7",
+      "transfer": true,
+      "nexus2": {
+        "game": "fallout4",
+        "modId": 41897,
+        "fileId": 170130,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/41897?tab=files&file_id=170130"
+      },
+      "archive2": {
+        "nexusFileName": "Loot Detector-41897-3800-1572736989.7z",
+        "localFileName": "Loot Detector-41897-3800-1572736989.7z",
+        "size": 103349,
+        "sha256": "56404cac3f63df8b1313237ebf490ed6cf6c84b9f8a99d3b33f4fa0de03fb68a"
+      },
+      "file2": "data/Loot Detector.esp",
+      "source2": "22454a2d75a46529f978a6a3f7c73b1e2cbe922289e8e81b0787cc5ef7d3b3ff",
+      "author2": "stone"
+    },
+    {
+      "modFolder": "Caves Of The Commonwealth",
+      "plugin": "CavesOfTheCommonwealth.esp",
+      "source": "3325a38f75cf1c911cde36ba01150dccdbffdef46f1cd126efc815180f977a75",
+      "result": "c0de43b4c4d8bebbee5d53b5fdf16e9421fc42c7627234d78719699654f9a69b",
+      "transfer": true,
+      "nexus2": {
+        "game": "fallout4",
+        "modId": 75846,
+        "fileId": 293563,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/75846?tab=files&file_id=293563"
+      },
+      "archive2": {
+        "nexusFileName": "Caves Of The Commonwealth 1.2-75846-1-2-1699349680.7z",
+        "localFileName": "Caves Of The Commonwealth 1.2-75846-1-2-1699349680.7z",
+        "size": 1339877,
+        "sha256": "4f34beaa222f2f7af0dd0105ade0e88330e866c5fa7f0db85d73c24c2049deb1"
+      },
+      "file2": "Normal/CavesOfTheCommonwealth.esp",
+      "source2": "1f854ed6ade3fecb8ed55f901e9635467db048ba5ed852056faf476e89661a8e",
+      "author2": "Evi1Panda"
+    }
+  ],
+  "scripts": [
+    {
+      "modFolder": "Tumbajamba's Gunner Armor Collection",
+      "mod": "Tumbajamba's Gunner Armor Collection",
+      "author": "tumbajamba",
+      "page": "https://www.nexusmods.com/fallout4/mods/87501",
+      "ba2": "Tumba_Gunner_Collection - Main.ba2",
+      "script": "Scripts/dank_armorllinject.pex",
+      "source": "01f9c6e348de7ce68fdeceac1c0000edca3539ed1e391587c14f392d5067d430",
+      "result": "70c88eed49a9df463a5a031e7998cb0a195edef4c60d88e53dac7335c738611c",
+      "line": 495,
+      "text": "Добавлено в игру: "
+    },
+    {
+      "modFolder": "Tumbajamba's Gunner Armor Collection",
+      "mod": "Tumbajamba's Gunner Armor Collection",
+      "author": "tumbajamba",
+      "page": "https://www.nexusmods.com/fallout4/mods/87501",
+      "ba2": "Tumba_Gunner_Collection - Main.ba2",
+      "script": "Scripts/dank_gunllinject2.pex",
+      "source": "a68a33d0d500cf52944de962e3f1a0eacec675a4eef71cbb1274ad531512d694",
+      "result": "6a66430c535fad577e1c963b125d6bbbe108af52d9196c25649349d263844535",
+      "line": 380,
+      "text": "Добавлено в игру: "
+    },
+    {
+      "modFolder": "Russian Assault Pack - SVD Dragunov - Saiga 12 - PP-19 Bizon - Stechkin APS - MP412 REX",
+      "mod": "Russian Assault Pack",
+      "author": "NovaFinch",
+      "page": "https://www.nexusmods.com/fallout4/mods/42283",
+      "ba2": "RussianAssaultPack - Main.ba2",
+      "script": "Scripts/dank_gunllinject.pex",
+      "source": "14df0454b64e520ade8e417561b098ee76fa5bbbd634a7ff51b328704d17cdef",
+      "result": "3d6c1e2bd231dfa6fad30d19934fe887ede77413c7f95188d3474f9c8e109cbe",
+      "line": 227,
+      "text": "Добавлено в игру: "
+    },
+    {
+      "modFolder": "Combined Arms - Modern Weapon Pack",
+      "mod": "Combined Arms",
+      "author": "NovaFinch",
+      "page": "https://www.nexusmods.com/fallout4/mods/50505",
+      "ba2": "CombinedArmsNV - Main.ba2",
+      "script": "Scripts/dank_gunllinject.pex",
+      "source": "14df0454b64e520ade8e417561b098ee76fa5bbbd634a7ff51b328704d17cdef",
+      "result": "3d6c1e2bd231dfa6fad30d19934fe887ede77413c7f95188d3474f9c8e109cbe",
+      "line": 227,
+      "text": "Добавлено в игру: "
+    },
+    {
+      "modFolder": "Machineguns Rebirth",
+      "mod": "Machineguns Rebirth",
+      "author": "skibadaa",
+      "page": "https://www.nexusmods.com/fallout4/mods/53660",
+      "ba2": "Skb_MachinegunsRebirth - Main.BA2",
+      "script": "Scripts/skibadaascripts/skb_enemyturretinjector.pex",
+      "source": "3836ba175a3bea44e0b9c045217495422989c6c3b1426c75471b08004994dbc9",
+      "result": "0095bdbb29ef2fa37d2668a1551800dca11db8aaaefec57e15568623abb51a2e",
+      "line": 58,
+      "text": "Добавлено во вражеские турели: "
+    },
+    {
+      "modFolder": "Machineguns Rebirth",
+      "mod": "Machineguns Rebirth",
+      "author": "skibadaa",
+      "page": "https://www.nexusmods.com/fallout4/mods/53660",
+      "ba2": "Skb_MachinegunsRebirth - Main.BA2",
+      "script": "Scripts/skibadaascripts/skb_enemyturretinjector2.pex",
+      "source": "e929f9ed1bd9533f9afccc9278c3516fcb5c35a97c97f80988261172b2939f3c",
+      "result": "18bcc005d01396ef821d5e70d0b9a75a533a0568fb0adf3dc2e8bbddef551dd8",
+      "line": 50,
+      "text": "Добавлено во вражеские турели: "
+    },
+    {
+      "modFolder": "Machineguns Rebirth",
+      "mod": "Machineguns Rebirth",
+      "author": "skibadaa",
+      "page": "https://www.nexusmods.com/fallout4/mods/53660",
+      "ba2": "Skb_MachinegunsRebirth - Main.BA2",
+      "script": "Scripts/skibadaascripts/skb_mgrebirth_enemyspawninjection.pex",
+      "source": "6333009340e2ddab1d75befff8f69f8fb386520673a4ae7ed946120030b01787",
+      "result": "ca00eac21d26b2500273623f176d0ea767ce186b848a5fe76e569916266e0fea",
+      "line": 77,
+      "text": "Добавлено врагам: "
+    }
+  ],
+  "menus": [
+    {
+      "modFolder": "Quartermaster",
+      "mod": "Quartermaster",
+      "author": "DuduPhudu",
+      "page": "https://www.nexusmods.com/fallout4/mods/110714",
+      "file": "MCM/Config/Quartermaster/config.json",
+      "source": "a42153f721dedc066da7a029a077dce521e30f5599af7f4ada5d7e31926d97b6",
+      "result": "76c9f0fc9ffc34fb2ba3cd213e90b905563eb436707d2340eadd69b5f82cbdc2",
+      "texts": [
+        {
+          "path": "content/1/text",
+          "text": "<p align='center'><font size='28'><b>QUARTERMASTER</b></font><br><font size='12'>Одежда и наборы оружия для спутников</font></p>"
+        },
+        {
+          "path": "content/2/text",
+          "text": "Окно"
+        },
+        {
+          "path": "content/3/text",
+          "text": "Одевай и вооружай спутников в окне Quartermaster: их вещи и твои, щелчок, чтобы надеть или передать, наборы одежды для боя, повседневной жизни и дома и правила оружия, которые переключаются сами."
+        },
+        {
+          "path": "content/4/text",
+          "text": "Открыть окно"
+        },
+        {
+          "path": "content/4/help",
+          "text": "Открывает окно для ближайшего спутника (кнопки < > переключают на остальных). Повторное нажатие закрывает его."
+        },
+        {
+          "path": "content/5/text",
+          "text": "Открыть сейчас"
+        },
+        {
+          "path": "content/5/help",
+          "text": "Открывает окно для ближайшего спутника, когда ты закроешь это меню."
+        },
+        {
+          "path": "content/6/text",
+          "text": "Размер окна (%)"
+        },
+        {
+          "path": "content/6/help",
+          "text": "Размер окна. Окно всегда целиком помещается на экране; если оно закрывает слишком много, уменьши его. По умолчанию 100."
+        },
+        {
+          "path": "content/7/text",
+          "text": "Гардероб"
+        },
+        {
+          "path": "content/8/text",
+          "text": "Примерь свою одежду: камера повернётся к тебе, щёлкни по вещи, чтобы надеть или снять её. Keep сохраняет образ; Put back (или Esc) возвращает ровно то, что было на тебе раньше."
+        },
+        {
+          "path": "content/9/text",
+          "text": "Открыть гардероб"
+        },
+        {
+          "path": "content/10/text",
+          "text": "Открыть сейчас"
+        },
+        {
+          "path": "content/10/help",
+          "text": "Открывает гардероб, когда ты закроешь это меню."
+        },
+        {
+          "path": "content/11/text",
+          "text": "Горячие клавиши одежды"
+        },
+        {
+          "path": "content/12/text",
+          "text": "Надень набор вручную: каждый спутник носит этот набор, пока не изменится ситуация, а потом одежда снова переключается сама. Спутник без такого набора остаётся в том, что на нём."
+        },
+        {
+          "path": "content/13/text",
+          "text": "Боевая одежда"
+        },
+        {
+          "path": "content/13/help",
+          "text": "Каждый спутник сейчас надевает боевой набор и носит его, пока не изменится ситуация (бой, поселение, дом, радиация или выход из них); потом одежда снова переключается сама. По умолчанию не назначено."
+        },
+        {
+          "path": "content/14/text",
+          "text": "Повседневная одежда"
+        },
+        {
+          "path": "content/14/help",
+          "text": "Каждый спутник сейчас надевает повседневный набор и носит его, пока не изменится ситуация (бой, поселение, дом, радиация или выход из них); потом одежда снова переключается сама. По умолчанию не назначено."
+        },
+        {
+          "path": "content/15/text",
+          "text": "Одежда для поселения"
+        },
+        {
+          "path": "content/15/help",
+          "text": "Каждый спутник сейчас надевает набор для поселения и носит его, пока не изменится ситуация (бой, поселение, дом, радиация или выход из них); потом одежда снова переключается сама. По умолчанию не назначено."
+        },
+        {
+          "path": "content/16/text",
+          "text": "Домашняя одежда"
+        },
+        {
+          "path": "content/16/help",
+          "text": "Каждый спутник сейчас надевает домашний набор и носит его, пока не изменится ситуация (бой, поселение, дом, радиация или выход из них); потом одежда снова переключается сама. По умолчанию не назначено."
+        },
+        {
+          "path": "content/17/text",
+          "text": "Защитная одежда"
+        },
+        {
+          "path": "content/17/help",
+          "text": "Каждый спутник сейчас надевает защитный набор и носит его, пока не изменится ситуация (бой, поселение, дом, радиация или выход из них); потом одежда снова переключается сама. По умолчанию не назначено."
+        },
+        {
+          "path": "content/18/text",
+          "text": "Переключение"
+        },
+        {
+          "path": "content/19/text",
+          "text": "Автоматическое оружие"
+        },
+        {
+          "path": "content/19/help",
+          "text": "Правила оружия сразу для всех спутников. Выкл.: оружие выбирает их собственный ИИ. У каждого спутника есть и свой переключатель на вкладке Weapons в окне."
+        },
+        {
+          "path": "content/20/text",
+          "text": "Автоматическая одежда"
+        },
+        {
+          "path": "content/20/help",
+          "text": "Наборы одежды (боевой, повседневный, домашний) сразу для всех спутников. У каждого спутника есть и свой переключатель на вкладке Outfits."
+        },
+        {
+          "path": "content/21/text",
+          "text": "Не давать игре переодевать их"
+        },
+        {
+          "path": "content/21/help",
+          "text": "Игра возвращает спутникам стандартные одежду и оружие, когда ты передаёшь им предмет и при некоторых загрузках. Вкл.: Quartermaster этого не допускает для спутников, которых он одел или вооружил. Выкл.: он через мгновение возвращает свой выбор обратно."
+        },
+        {
+          "path": "content/22/text",
+          "text": "Ближний бой: ближе (м)"
+        },
+        {
+          "path": "content/22/help",
+          "text": "Цель ближе этого расстояния считается на ближней дистанции. По умолчанию 8 м."
+        },
+        {
+          "path": "content/23/text",
+          "text": "Дальний бой: дальше (м)"
+        },
+        {
+          "path": "content/23/help",
+          "text": "Цель дальше этого расстояния считается на дальней дистанции; всё, что между ними, средняя. По умолчанию 30 м."
+        },
+        {
+          "path": "content/24/text",
+          "text": "Держать новый выбор (с)"
+        },
+        {
+          "path": "content/24/help",
+          "text": "Новое победившее правило должно побеждать столько времени, прежде чем спутник переключится, чтобы цель, переходящая границу дистанции, не заставляла менять оружие туда-сюда. По умолчанию 1,5 с."
+        },
+        {
+          "path": "content/25/text",
+          "text": "Пауза между переключениями (с)"
+        },
+        {
+          "path": "content/25/help",
+          "text": "Два переключения оружия идут друг за другом не чаще этого. По умолчанию 6 с."
+        },
+        {
+          "path": "content/26/text",
+          "text": "Боевая одежда после боя (с)"
+        },
+        {
+          "path": "content/26/help",
+          "text": "Через сколько после последнего боя снова надевается повседневный (или домашний) набор. По умолчанию 10 с."
+        },
+        {
+          "path": "content/27/text",
+          "text": "Ситуации"
+        },
+        {
+          "path": "content/28/text",
+          "text": "Толпа: врагов"
+        },
+        {
+          "path": "content/28/help",
+          "text": "Сколько врагов считается толпой для угрозы «Толпа». По умолчанию 4."
+        },
+        {
+          "path": "content/29/text",
+          "text": "Тяжело ранен: ниже (% здоровья)"
+        },
+        {
+          "path": "content/29/help",
+          "text": "Если здоровья у спутника меньше этой доли, он считается тяжело раненым (условие Them). По умолчанию 35 %."
+        },
+        {
+          "path": "content/30/text",
+          "text": "Защитная одежда при радиации"
+        },
+        {
+          "path": "content/30/help",
+          "text": "Вкл.: спутники надевают защитный набор (вкладка Outfits), пока ты в зоне радиации или над головой радиационная буря, в том числе в бою. Спутник с пустым защитным набором остаётся в том, что на нём."
+        },
+        {
+          "path": "content/31/text",
+          "text": "Защитная одежда держится (с)"
+        },
+        {
+          "path": "content/31/help",
+          "text": "Сколько защитный набор остаётся на спутнике после последних признаков радиации. По умолчанию 15 с."
+        }
+      ]
+    },
+    {
+      "modFolder": "Breathing Room",
+      "mod": "Breathing Room",
+      "author": "Frysix",
+      "page": "https://www.nexusmods.com/fallout4/mods/110785",
+      "file": "MCM/Config/BreathingRoom/config.json",
+      "source": "6a3618d0565cb93acd5542153bc0a39f332c2acecac8ed8bf2cc13cee16601b1",
+      "result": "71ea9dca123ea5b4b180cd67698485cb79b6d3d5a6851f466109b65574b1fefb",
+      "texts": [
+        {
+          "path": "pages/0/pageDisplayName",
+          "text": "Общие"
+        },
+        {
+          "path": "pages/0/content/1/text",
+          "text": "Показывает, сколько воздуха у тебя осталось, пока голова под водой. Изменения применяются, когда ты закрываешь меню; перезапуск не нужен."
+        },
+        {
+          "path": "pages/0/content/2/text",
+          "text": "Включить"
+        },
+        {
+          "path": "pages/0/content/2/help",
+          "text": "Включает и выключает шкалу. Мод только показывает: включена она или нет, твой запас воздуха работает одинаково."
+        },
+        {
+          "path": "pages/0/content/3/text",
+          "text": "Стиль шкалы"
+        },
+        {
+          "path": "pages/0/content/3/help",
+          "text": "Пузыри: десять пузырьков, которые лопаются по одному. Полоса: тонкая полоса как шкала ОД."
+        },
+        {
+          "path": "pages/0/content/3/valueOptions/options/0",
+          "text": "Пузыри"
+        },
+        {
+          "path": "pages/0/content/3/valueOptions/options/1",
+          "text": "Полоса"
+        },
+        {
+          "path": "pages/0/content/4/text",
+          "text": "Плавающие пузыри"
+        },
+        {
+          "path": "pages/0/content/4/help",
+          "text": "Пока у тебя убывает воздух, от шкалы поднимаются крошечные пузырьки, а когда воздуха мало, быстрее."
+        },
+        {
+          "path": "pages/0/content/5/text",
+          "text": "Показывать секунды"
+        },
+        {
+          "path": "pages/0/content/5/help",
+          "text": "Пишет, на сколько секунд хватит воздуха, рядом со словом AIR. Удобно в силовой броне: шлем даёт в пять раз больше времени."
+        },
+        {
+          "path": "pages/0/content/6/text",
+          "text": "Показывать при бесконечном воздухе"
+        },
+        {
+          "path": "pages/0/content/6/help",
+          "text": "При безлимитном воздухе шкала пишет INFINITE: Акваюноша / Акваледи, пирог из рыбоглаза, снаряжение для дыхания под водой, режим бога. Выкл.: тогда шкалы нет вообще."
+        },
+        {
+          "path": "pages/0/content/7/text",
+          "text": "Свечение при бесконечном воздухе"
+        },
+        {
+          "path": "pages/0/content/7/help",
+          "text": "При безлимитном воздухе шкала светится синим, а пузыри идут медленной волной. Это видно с первого взгляда, даже если подпись скрыта. Выкл.: она выглядит как обычная полная шкала."
+        },
+        {
+          "path": "pages/0/content/8/text",
+          "text": "Предупреждение о нехватке воздуха (%)"
+        },
+        {
+          "path": "pages/0/content/8/help",
+          "text": "Когда воздуха остаётся меньше, шкала принимает цвет предупреждения интерфейса и начинает пульсировать. 0: никогда."
+        },
+        {
+          "path": "pages/1/pageDisplayName",
+          "text": "Пресеты"
+        },
+        {
+          "path": "pages/1/content/0/text",
+          "text": "Пресеты"
+        },
+        {
+          "path": "pages/1/content/1/text",
+          "text": "Пресет сразу задаёт все параметры, а потом их можно подправить на других страницах. Переключатель «Включить», предпросмотр и слова на шкале остаются как были, если только загруженный пресет не меняет их."
+        },
+        {
+          "path": "pages/1/content/2/text",
+          "text": "Загрузить пресет"
+        },
+        {
+          "path": "pages/1/content/2/help",
+          "text": "По умолчанию: пузыри над компасом. Vanilla Bar: простая полоса над шкалой ОД. Minimal: мелкие пузыри, ничего лишнего, шкалы нет при бесконечном воздухе. Out Of The Way: мелко, в правом верхнем углу, для загруженного интерфейса. Countdown: полоса с оставшимися секундами, сверху по центру. No Words: пузыри без текста. Deep Diver: крупные пузыри с секундами и ранним предупреждением. Above Health: простая полоса над шкалой здоровья."
+        },
+        {
+          "path": "pages/1/content/2/valueOptions/options/0",
+          "text": "Выбери..."
+        },
+        {
+          "path": "pages/1/content/2/valueOptions/options/1",
+          "text": "По умолчанию"
+        },
+        {
+          "path": "pages/1/content/3/text",
+          "text": "Твои пресеты"
+        },
+        {
+          "path": "pages/1/content/4/text",
+          "text": "Сохрани настройки под именем, чтобы они остались или чтобы поделиться ими со сборкой: одним небольшим файлом. Пресеты из сборки или загрузки тоже появляются здесь: выбери нужный, потом загрузи. Файлы: Data\\MCM\\Config\\BreathingRoom\\Presets\\<имя>.ini"
+        },
+        {
+          "path": "pages/1/content/5/text",
+          "text": "Просмотр установленных пресетов"
+        },
+        {
+          "path": "pages/1/content/5/help",
+          "text": "Перебирает все пресеты в папке Presets (сначала встроенные) и подставляет имя в поле «Имя пресета» ниже. Потом выбери «Загрузить этот пресет»."
+        },
+        {
+          "path": "pages/1/content/5/valueOptions/options/0",
+          "text": "Выбери..."
+        },
+        {
+          "path": "pages/1/content/5/valueOptions/options/1",
+          "text": "Следующий пресет"
+        },
+        {
+          "path": "pages/1/content/5/valueOptions/options/2",
+          "text": "Предыдущий пресет"
+        },
+        {
+          "path": "pages/1/content/6/text",
+          "text": "Имя пресета"
+        },
+        {
+          "path": "pages/1/content/6/help",
+          "text": "Пресет, который нужно загрузить, или имя для сохранения (имя файла без .ini): до 64 байт (около 20 китайских иероглифов), без символов, которые Windows не принимает в именах файлов, без точки в начале и в конце. Встроенные имена можно загрузить, но не перезаписать."
+        },
+        {
+          "path": "pages/1/content/7/text",
+          "text": "Действие с именем пресета"
+        },
+        {
+          "path": "pages/1/content/7/help",
+          "text": "Загрузить: применяет пресет с именем выше. Сохранить: записывает текущие настройки в файл с этим именем, чтобы поделиться или сохранить. Пресет с тем же именем перезаписывается, в том числе скачанный (в MO2: файл в папке его мода)."
+        },
+        {
+          "path": "pages/1/content/7/valueOptions/options/0",
+          "text": "Выбери..."
+        },
+        {
+          "path": "pages/1/content/7/valueOptions/options/1",
+          "text": "Загрузить этот пресет"
+        },
+        {
+          "path": "pages/1/content/7/valueOptions/options/2",
+          "text": "Сохранить мои настройки как этот пресет"
+        },
+        {
+          "path": "pages/2/pageDisplayName",
+          "text": "Положение"
+        },
+        {
+          "path": "pages/2/content/0/text",
+          "text": "Положение"
+        },
+        {
+          "path": "pages/2/content/1/text",
+          "text": "Выбери место, которое подходит твоему интерфейсу и другим модам интерфейса. В каждом месте шкала не мешает родному интерфейсу игры."
+        },
+        {
+          "path": "pages/2/content/2/text",
+          "text": "Предпросмотр на суше"
+        },
+        {
+          "path": "pages/2/content/2/help",
+          "text": "Показывает шкалу всё время и прогоняет её по всем состояниям: убывание, нет воздуха, наполнение, бесконечный воздух. Включи, закрой меню, посмотри, потом вернись и настрой. Не забудь выключить."
+        },
+        {
+          "path": "pages/2/content/3/text",
+          "text": "Размещение"
+        },
+        {
+          "path": "pages/2/content/3/help",
+          "text": "Где шкала находится на экране. Она учитывает безопасную область и форму экрана, как родной интерфейс игры. Снизу по центру: прямо над компасом. В силовой броне «Справа внизу» сдвигается вверх, чтобы не закрывать диск ОД шлема."
+        },
+        {
+          "path": "pages/2/content/3/valueOptions/options/0",
+          "text": "Снизу по центру"
+        },
+        {
+          "path": "pages/2/content/3/valueOptions/options/1",
+          "text": "Снизу слева"
+        },
+        {
+          "path": "pages/2/content/3/valueOptions/options/2",
+          "text": "Снизу справа"
+        },
+        {
+          "path": "pages/2/content/3/valueOptions/options/3",
+          "text": "Сверху по центру"
+        },
+        {
+          "path": "pages/2/content/3/valueOptions/options/4",
+          "text": "Сверху слева"
+        },
+        {
+          "path": "pages/2/content/3/valueOptions/options/5",
+          "text": "Сверху справа"
+        },
+        {
+          "path": "pages/2/content/4/text",
+          "text": "Сдвиг по горизонтали"
+        },
+        {
+          "path": "pages/2/content/4/help",
+          "text": "Сдвигает шкалу от её места. Отрицательное значение: влево. 0: ровно на месте."
+        },
+        {
+          "path": "pages/2/content/5/text",
+          "text": "Сдвиг по вертикали"
+        },
+        {
+          "path": "pages/2/content/5/help",
+          "text": "Сдвигает шкалу от её места. Отрицательное значение: вверх. 0: ровно на месте."
+        },
+        {
+          "path": "pages/2/content/6/text",
+          "text": "Размер"
+        },
+        {
+          "path": "pages/2/content/6/help",
+          "text": "1: размер по умолчанию."
+        },
+        {
+          "path": "pages/2/content/7/text",
+          "text": "Непрозрачность"
+        },
+        {
+          "path": "pages/2/content/7/help",
+          "text": "1: полностью видно."
+        },
+        {
+          "path": "pages/2/content/8/text",
+          "text": "Подпись"
+        },
+        {
+          "path": "pages/2/content/9/text",
+          "text": "Показывать подпись"
+        },
+        {
+          "path": "pages/2/content/9/help",
+          "text": "Текст рядом со шкалой. Всегда: AIR, а также INFINITE и NO AIR, когда это нужно. Только когда важно: без AIR, но INFINITE, NO AIR и секунды (если включено «Показывать секунды») остаются. Никогда: совсем без текста. Шкала всё равно подскажет: синее свечение значит бесконечный воздух, красная пульсация значит мало, пустая быстрая пульсация значит воздуха нет."
+        },
+        {
+          "path": "pages/2/content/9/valueOptions/options/0",
+          "text": "Всегда"
+        },
+        {
+          "path": "pages/2/content/9/valueOptions/options/1",
+          "text": "Только когда важно"
+        },
+        {
+          "path": "pages/2/content/9/valueOptions/options/2",
+          "text": "Никогда"
+        },
+        {
+          "path": "pages/2/content/10/text",
+          "text": "Положение подписи"
+        },
+        {
+          "path": "pages/2/content/10/help",
+          "text": "Где находится текст относительно пузырей или полосы. Автоматически: под пузырями, слева от полосы."
+        },
+        {
+          "path": "pages/2/content/10/valueOptions/options/0",
+          "text": "Автоматически"
+        },
+        {
+          "path": "pages/2/content/10/valueOptions/options/1",
+          "text": "Сверху"
+        },
+        {
+          "path": "pages/2/content/10/valueOptions/options/2",
+          "text": "Снизу"
+        },
+        {
+          "path": "pages/2/content/10/valueOptions/options/3",
+          "text": "Слева"
+        },
+        {
+          "path": "pages/2/content/10/valueOptions/options/4",
+          "text": "Справа"
+        }
+      ]
+    },
+    {
+      "modFolder": "HoloTime - HUD Clock Widget",
+      "mod": "HoloTime",
+      "author": "registrator2000",
+      "page": "https://www.nexusmods.com/fallout4/mods/20300",
+      "file": "MCM/Config/HoloTime/config.json",
+      "source": "90a6abcac6d0d28d5c2cfd43c946ccdda1207f993016861524085f3652e83083",
+      "result": "2ff693a3eed715b58c900d5f2b081deb93ea96e8668c5f052e3aff54de10d099",
+      "texts": [
+        {
+          "path": "content/1/text",
+          "text": "О моде"
+        },
+        {
+          "path": "content/2/text",
+          "text": "HoloTime добавляет виджет интерфейса, который показывает текущее игровое или реальное время."
+        },
+        {
+          "path": "content/4/text",
+          "text": "Управление модом"
+        },
+        {
+          "path": "content/5/text",
+          "text": "Состояние"
+        },
+        {
+          "path": "content/5/help",
+          "text": "Определяет, включён ли HoloTime."
+        },
+        {
+          "path": "content/6/text",
+          "text": "Режим времени"
+        },
+        {
+          "path": "content/6/help",
+          "text": "Выбери, какое время показывает виджет: игровое или реальное."
+        },
+        {
+          "path": "content/6/valueOptions/options/0",
+          "text": "Игровое время"
+        },
+        {
+          "path": "content/6/valueOptions/options/1",
+          "text": "Реальное время"
+        },
+        {
+          "path": "content/7/text",
+          "text": "Показывать время"
+        },
+        {
+          "path": "content/8/text",
+          "text": "Показывать шкалу времени"
+        },
+        {
+          "path": "content/9/text",
+          "text": "Положение виджета"
+        },
+        {
+          "path": "content/9/help",
+          "text": "Выбери этот пункт, чтобы задать положение виджета."
+        },
+        {
+          "path": "content/11/text",
+          "text": "Горячие клавиши"
+        },
+        {
+          "path": "content/12/text",
+          "text": "Переключить показ HoloTime"
+        },
+        {
+          "path": "content/12/help",
+          "text": "Нажми эту клавишу, чтобы включить или выключить HoloTime."
+        },
+        {
+          "path": "content/13/text",
+          "text": "Кнопка HoloTime (удерживать для показа)"
+        },
+        {
+          "path": "content/13/help",
+          "text": "HoloTime показывается, пока эта клавиша зажата."
+        }
+      ]
+    },
+    {
+      "modFolder": "Sun Shadow Sync Fix",
+      "mod": "Sun Shadow Sync Fix",
+      "author": "Asciim0v",
+      "page": "https://www.nexusmods.com/fallout4/mods/110675",
+      "file": "MCM/Config/SunShadowSyncFix/config.json",
+      "source": "fe0411e2b5a132bdc32ce11ac111b5ccf161b7aa0f110369226cfc6fbdf0332d",
+      "result": "46842f3b860a9164ff71a2f4a0f8899571c784bbcf54cbfd127bb3ad93bdfa99",
+      "texts": [
+        {
+          "path": "content/0/text",
+          "text": "Изменения применяются сразу. Полные пояснения в SunShadowSyncFix.ini."
+        },
+        {
+          "path": "content/2/text",
+          "text": "Общие"
+        },
+        {
+          "path": "content/3/help",
+          "text": "Выкл.: родные тени и часы игры."
+        },
+        {
+          "path": "content/4/text",
+          "text": "Клавиша сравнения (F11)"
+        },
+        {
+          "path": "content/4/help",
+          "text": "Клавиша из INI (по умолчанию F11) включает и выключает изменения теней, чтобы сравнить с родными."
+        },
+        {
+          "path": "content/6/text",
+          "text": "Тени от солнца"
+        },
+        {
+          "path": "content/7/text",
+          "text": "Скорость теней от солнца"
+        },
+        {
+          "path": "content/7/help",
+          "text": "Доля скорости солнца. 1 следует за солнцем; меньше отстаёт и незаметно догоняет. 0,05 = реальное время при масштабе времени 20."
+        },
+        {
+          "path": "content/8/text",
+          "text": "Макс. отставание (градусы)"
+        },
+        {
+          "path": "content/8/help",
+          "text": "Насколько тени могут отстать от солнца. Больше: дольше медленные, но дальше от света. 0 следует за солнцем."
+        },
+        {
+          "path": "content/10/text",
+          "text": "Игровые часы"
+        },
+        {
+          "path": "content/11/text",
+          "text": "Масштаб времени"
+        },
+        {
+          "path": "content/11/help",
+          "text": "Игровых минут на реальную минуту (20 обычно, 1 реальное время), для солнца и всего игрового времени. 0 = по умолчанию в игре."
+        }
+      ]
+    },
+    {
+      "modFolder": "Quartermaster",
+      "mod": "Quartermaster",
+      "author": "DuduPhudu",
+      "page": "https://www.nexusmods.com/fallout4/mods/110714",
+      "file": "MCM/Config/Quartermaster/keybinds.json",
+      "source": "6936cb466fcdfec25b11e60ce6f119d03dfe3e5b1e96cb0671b8c2810ce8d02e",
+      "result": "cc438d09b4bd8745364216496c0957ce4fe960b8f2c02a1392261bb23609f07b",
+      "texts": [
+        {
+          "path": "keybinds/0/desc",
+          "text": "Quartermaster: открыть окно"
+        },
+        {
+          "path": "keybinds/1/desc",
+          "text": "Quartermaster: открыть гардероб"
+        },
+        {
+          "path": "keybinds/2/desc",
+          "text": "Quartermaster: боевая одежда"
+        },
+        {
+          "path": "keybinds/3/desc",
+          "text": "Quartermaster: повседневная одежда"
+        },
+        {
+          "path": "keybinds/4/desc",
+          "text": "Quartermaster: одежда для поселения"
+        },
+        {
+          "path": "keybinds/5/desc",
+          "text": "Quartermaster: домашняя одежда"
+        },
+        {
+          "path": "keybinds/6/desc",
+          "text": "Quartermaster: защитная одежда"
+        }
+      ]
+    },
+    {
+      "modFolder": "HoloTime - HUD Clock Widget",
+      "mod": "HoloTime",
+      "author": "registrator2000",
+      "page": "https://www.nexusmods.com/fallout4/mods/20300",
+      "file": "MCM/Config/HoloTime/keybinds.json",
+      "source": "c6ceb2e9f241c02c8ed0b74f34f3a29b949e8063157314e84550d31ebb67843b",
+      "result": "d8081b7199e208a404d86191611078ccd61c8dc9346f425db8c47f49e7bfb037",
+      "texts": [
+        {
+          "path": "keybinds/0/desc",
+          "text": "Переключить показ HoloTime"
+        },
+        {
+          "path": "keybinds/1/desc",
+          "text": "Показать HoloTime (удерживать)"
+        }
+      ]
+    }
+  ]
+}
