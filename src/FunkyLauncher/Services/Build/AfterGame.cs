@@ -8,7 +8,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №48 (free since 28.11, Funky) "after the game": back up the saves and then close the launcher / sleep / shut down the
+/// №48 "after the game": back up the saves and then close the launcher / sleep / shut down the
 /// PC once a game started with PLAY is closed. A crash never leads to sleep or shutdown; both can be cancelled from the
 /// tray. Not in the Nexus version.
 /// </summary>
@@ -25,7 +25,7 @@ public static class AfterGame
         BuildTools.GameExited += (m, r) => { if (r.Result != LaunchResult.NotStarted) _ = RunAsync(m, r); };
         BuildTools.Add("after", "⏻", () => Ui.T("После игры", "After the game"),
             () => Ui.T("Закрыл игру: лаунчер сам сделает бэкап и, если надо, усыпит или выключит ПК.", "Closed the game: the launcher backs up and, if you want, puts the PC to sleep or shuts it down."),
-            () => { var r = new StackPanel(); Fill(r); return r; }, "menu"); // 28.11: the "···" menu next to PLAY
+            () => { var r = new StackPanel(); Fill(r); return r; }, "menu"); // the "···" menu next to PLAY
     }
 
     private static string ActionText(string a) => a switch

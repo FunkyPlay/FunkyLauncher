@@ -37,21 +37,26 @@ public partial class SetupView : UserControl
     }
 
     /// <summary>Called when another modlist is selected in the library.</summary>
-    /// <summary>"Translation credits" opened by the player (folded by default, Advisor + Legal 12.12).</summary>
+    /// <summary>"Translation credits" opened by the player.</summary>
     private bool _creditsOpen;
+
+    /// <summary>the modlist the page was last opened for (the variant switch after the game is found compares with it).</summary>
+    internal string ShownId { get; private set; } = "";
 
     public void ResetForModlist()
     {
         // an install is running: keep its page, its progress bar and its log — the player only looked elsewhere
         if (_busy) { ApplyTexts(); return; }
+        ShownId = Ml.Id;
         FolderBox.Text = _main.Settings.InstallDir(Ml);
-        SideScroll.ScrollToTop(); // 12.12 live test: another modlist page opened scrolled down, the folder card hidden
+        SideScroll.ScrollToTop(); // live test: another modlist page opened scrolled down, the folder card hidden
         ProgressPanel.Visibility = Visibility.Collapsed;
+        _todo.Clear();
         _checks.Clear();
         ApplyTexts();
     }
 
-    private void Back_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => _main.ShowLibraryGrid(); // Advisor 13.12: "‹ Library" leads to the Library
+    private void Back_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => _main.ShowLibraryGrid(); // "‹ Library" leads to the Library
 
     public void OnShown()
     {
@@ -71,11 +76,12 @@ public partial class SetupView : UserControl
     private void ApplyTexts()
     {
         BackLink.Text = "‹ " + Loc.T("lib.title"); // as on the modlist page
-        // iOS style (Advisor 11.12): we install the modlist, not the game — the title is "<Modlist>: installation" (ApplyMode),
+        // iOS style: we install the modlist, not the game — the title is "<Modlist>: installation" (ApplyMode),
         // the line under it "Modlist for <game> · version 0.1.3" in the link colour
         var tag = Ml.Tag.ToString();
         var game = tag.IndexOf(" · ", StringComparison.Ordinal) is var gi && gi > 0 ? tag[..gi] : Ml.Game;
-        SetupTag.Text = Loc.F("setup.tag", game) + (Ml.Version.Length > 0 ? (Loc.Lang == "en" ? " · version " : " · версия ") + Ml.Version : "");
+        _tagGame = game;
+        ShowTag();
         Subtitle.Text = Ml.GameLoaders.Count == 0 ? Loc.T("setup.subtitle.none")
             : Loc.F("setup.subtitle", Loc.Count(Ml.GameLoaders.Count, "служебный файл", "служебных файла", "служебных файлов", "small service file", "small service files"));
         CheckTitle.Text = Loc.T("setup.check").ToUpperInvariant();
@@ -85,7 +91,7 @@ public partial class SetupView : UserControl
         NotStartedText.Text = Loc.T("setup.notstarted");
         BrowseButton.Content = Loc.T("setup.browse");
         ShowDownloads();
-        // 12.12 (Neon in two tiles): the folder box follows the shown modlist like the line above, so it never keeps
+        // (Neon in two tiles): the folder box follows the shown modlist like the line above, so it never keeps
         // another modlist's folder (leaving the box would save that folder for this modlist: the 2.51 beta over Neon 2.5)
         if (!_busy && !FolderBox.IsKeyboardFocusWithin) FolderBox.Text = _main.Settings.InstallDir(Ml);
         NexusButton.Content = Loc.T("setup.nexus.login");
@@ -96,27 +102,73 @@ public partial class SetupView : UserControl
         ApplyMode();
     }
 
+    /// <summary>
+    /// the name of the button that continues after a failed install, as ApplyMode will show it:
+    /// a stopped first install "Continue install", an installed modlist "Reinstall", an update "Update to X". Worked out from
+    /// the state, not read from the button, because during the install the button still shows the busy state.
+    /// </summary>
+    /// <summary>an install or update of this modlist stopped (paused, the Nexus limit, an error) and is not finished.</summary>
+    /// <summary>Started and not running now: paused, stopped, waiting out Nexus' limit or cut off.</summary>
+    private bool Unfinished => InstallState.Of(_main.Settings, Ml).State is InstallState.Paused or InstallState.Stopped
+        || (!_busy && InstallState.Of(_main.Settings, Ml).State == InstallState.Run) || _main.Settings.Interrupted(Ml);
+
+    internal string ContinueButtonName()
+    {
+        if (Unfinished) return Loc.T("setup.resume"); // after "Pause", the limit or a stop: "Continue"
+        if (Updating) return Loc.F("setup.update", Loc.Ver(Ml.Version, _main.Settings.InstalledVersion(Ml)));
+        if (Installed) return Loc.T("setup.reinstall");
+        if (Found) return Loc.T("setup.found.reinstall");
+        return _main.Settings.Interrupted(Ml) ? Loc.T("setup.resume") : Loc.T("setup.install");
+    }
+
     /// <summary>Not installed: big INSTALL. Installed: big VERIFY FILES + small Reinstall.</summary>
+    private string _tagGame = "";
+
+    /// <summary>"Modlist for Starfield · version X": X is the picked card's (its installed version for "Current").</summary>
+    private void ShowTag()
+    {
+        if (_tagGame.Length == 0) return; // the texts are not set yet
+        var s = _main.Settings;
+        var cards = ChoiceShown && Installed;
+        var v = TagVersion(cards, Installed, cards && Pick == BuildPick.Current, cards ? SeparateBuild.VersionOf(s, Ml, KindOf(Pick)) : null, s.InstalledVersion(Ml), Ml.Version);
+        SetupTag.Text = Loc.F("setup.tag", _tagGame) + (v.Length > 0 ? Loc.F("setup.tag.version", v) : "");
+    }
+
+    /// <summary>The version on the page (tests 137): the picked card's own when it is installed; "Current" its installed one;
+    /// a card not installed yet the catalog's. Never the "-test" tail.</summary>
+    internal static string TagVersion(bool cards, bool installed, bool current, string? cardVersion, string? installedVersion, string catalog)
+    {
+        var v = cards ? cardVersion ?? (current ? installedVersion ?? catalog : catalog) : catalog;
+        return PlayerVersion(v);
+    }
+
+    /// <summary>"0.2.0-test" → "0.2.0": the tail is for us.</summary>
+    internal static string PlayerVersion(string v) => Loc.Ver(v);
+
     private void ApplyMode()
     {
+        ShowTag();
         var installed = Installed;
         var updating = Updating;
         var found = Found;
         // 0.1.27: an install this launcher started and that stopped — one CONTINUE button, no "someone else's modlist"
         var resume = !installed && !updating && !found && _main.Settings.Interrupted(Ml);
-        InstallButton.Content = updating ? Loc.F("setup.update", Ml.Version) : installed ? Loc.T("setup.verify")
+        var unfinished = Unfinished; // paused, stopped or waiting out Nexus' limit
+        InstallButton.Content = updating ? Loc.F("setup.update", Loc.Ver(Ml.Version, _main.Settings.InstalledVersion(Ml))) : installed ? Loc.T("setup.verify")
             : found ? Loc.T("setup.found.use") : resume ? Loc.T("setup.resume") : Loc.T("setup.install");
+        if (unfinished && !canPlayNow()) InstallButton.Content = Loc.T("setup.resume");
+        bool canPlayNow() => installed && !updating;
         InstalledNote.Visibility = installed || found || resume ? Visibility.Visible : Visibility.Collapsed;
         InstalledText.Text = updating
             // a Nexus-list modlist updates in place (InstallAsync drops the new folder for it); the others go into a new folder
             ? Mo2Profile.IsNexusList(Ml)
-                ? Loc.F("setup.update.note.inplace", Ml.Version, _main.Settings.InstallDir(Ml), _main.Settings.InstalledVersion(Ml) ?? "")
-                : Loc.F("setup.update.note", Ml.Version, _main.Settings.UpdateDir(Ml), _main.Settings.InstalledVersion(Ml) ?? "")
+                ? Loc.F("setup.update.note.inplace", Loc.Ver(Ml.Version, _main.Settings.InstalledVersion(Ml)), _main.Settings.InstallDir(Ml), Loc.Ver(_main.Settings.InstalledVersion(Ml), Ml.Version))
+                : Loc.F("setup.update.note", Loc.Ver(Ml.Version, _main.Settings.InstalledVersion(Ml)), _main.Settings.UpdateDir(Ml), Loc.Ver(_main.Settings.InstalledVersion(Ml), Ml.Version))
             : found ? Loc.F("setup.found", _main.Settings.InstallDir(Ml))
             : resume ? Loc.F("setup.resume.note", _main.Settings.InstallDir(Ml))
             : Loc.T("setup.installed");
         InstalledText.TextWrapping = TextWrapping.Wrap;
-        // 0.1.27 (Copywriter + Legal 04.12): next to "updates in place" the line about the modlist's own folder reads as
+        // 0.1.27: next to "updates in place" the line about the modlist's own folder reads as
         // a contradiction, and an update changes nothing in the game folder: not shown then
         Subtitle.Visibility = updating && Mo2Profile.IsNexusList(Ml) ? Visibility.Collapsed : Visibility.Visible;
         ReinstallButton.Content = updating ? Loc.T("setup.verify.small") : found ? Loc.T("setup.found.reinstall") : Loc.T("setup.reinstall");
@@ -131,23 +183,85 @@ public partial class SetupView : UserControl
         InstallButton.FontSize = canPlay ? 13 : 14.5;
         InstallButton.Margin = new Thickness(0, canPlay ? 8 : 15, 0, 0);
         Glass.SetRadius(InstallButton, canPlay ? 12 : 13);
-        // Advisor 11.12: "<Modlist>: installation" before the install, "<Modlist>: check" once it is on the PC
+        // "<Modlist>: installation" before the install, "<Modlist>: check" once it is on the PC
         var name = Ml.Title == Ml.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(Ml.Title.ToLowerInvariant()) : Ml.Title;
         PageTitle.Text = Loc.F(canPlay ? "setup.title.check" : "setup.title.install", name);
-        SetupTags.Content = HomeView.VariantTags(Ml, 12); // Main 12.12: the variant and "Beta" seen on every screen of the modlist
+        SetupTags.Content = HomeView.VariantTags(Ml, 12); // the variant and "Beta" seen on every screen of the modlist
         SetupTags.Visibility = ((StackPanel)SetupTags.Content).Children.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         // nothing started yet: say so in big letters (a new player after "Install" on the modlist page)
         NotStartedText.Visibility = !installed && !updating && !found && !resume && !_busy && ProgressPanel.Visibility != Visibility.Visible
             ? Visibility.Visible : Visibility.Collapsed;
         var noErrors = _checks.Count > 0 && _checks.All(c => c.State != CheckState.Error);
-        InstallButton.IsEnabled = !_busy && Ml.IsReleased && noErrors;
+        // while the check runs INSTALL stays pink and works (a press waits for the check), no second login button
+        InstallButton.IsEnabled = !_busy && Ml.IsReleased && (noErrors || _checking) && !NexusWaiting();
+        // INSTALL is grey only where it cannot install (no game, wrong version, no expansion…), the reason next to it
+        var stops = _checks.Where(c => c.State == CheckState.Error).Select(c => c.Short ?? c.Title).ToList();
+        BlockedText.Text = stops.Count > 0 ? Loc.F("setup.blocked", string.Join(", ", stops)) : "";
+        BlockedText.Visibility = !_busy && Ml.IsReleased && stops.Count > 0 && !canPlay ? Visibility.Visible : Visibility.Collapsed;
         ReinstallButton.IsEnabled = InstallButton.IsEnabled;
         // already logged in to Nexus (the check list says so): no "Log in" button; when the check list shows the Nexus row with its
         // own "Log in to Nexus" button (mockup 8б), not twice
-        NexusButton.Visibility = WabbajackService.IsNexusLoggedIn || _checks.Any(IsNexusRow) ? Visibility.Collapsed : Visibility.Visible;
+        NexusButton.Visibility = WabbajackService.IsNexusLoggedIn || _checking || _checks.Any(IsNexusRow) ? Visibility.Collapsed : Visibility.Visible;
         // games the launcher finds itself (Starfield outside Steam): the player can show the game folder
         GameFolderButton.Visibility = Mo2Profile.IsNexusList(Ml) && !_busy ? Visibility.Visible : Visibility.Collapsed;
+        LayoutActions(canPlay, installed, updating, found, resume);
+        RenderChoice();
         RenderComposition();
+    }
+
+    /// <summary>under the cards the big button (40, radius 11), under it "Verify files" and "Reinstall"
+    /// side by side (34, radius 9) when the picked modlist is installed. Without the cards: as before.</summary>
+    private void LayoutActions(bool canPlay, bool installed, bool updating, bool found, bool resume)
+    {
+        var cards = ChoiceShown;
+        var blocked = SideBlocked;
+        SoonText.Text = Loc.T("build.side.note");
+        SoonText.Visibility = blocked && !_busy ? Visibility.Visible : Visibility.Collapsed;
+        // the build in use was installed beside another one: its saves are one button away
+        var take = cards && installed && !blocked && !_busy && KindOf(Pick) == SeparateBuild.Active(_main.Settings, Ml) ? TakeSavesCard.Make(_main, _main.Settings, Ml, ApplyMode) : null;
+        TakeSavesHost.Content = take;
+        TakeSavesHost.Visibility = take != null ? Visibility.Visible : Visibility.Collapsed;
+        // next to a new version only: an update in place, or a new build beside the one he has
+        var before = (updating || blocked) && !_busy ? UpdateWarning.For(_main.Settings, Ml) : null;
+        BeforeUpdate.Visibility = before != null ? Visibility.Visible : Visibility.Collapsed;
+        BeforeUpdate.Content = before == null ? null : TodoCard.Frame(new Border
+        {
+            CornerRadius = new CornerRadius(12), Padding = new Thickness(13, 10, 13, 10),
+            Child = new TextBlock { Text = before, FontSize = 11.5, LineHeight = 17, TextWrapping = TextWrapping.Wrap, Foreground = (Brush)FindResource("Text2") },
+        });
+        if (blocked)
+        {
+            PlayButton.Visibility = ReinstallButton.Visibility = Visibility.Collapsed;
+            InstallButton.Content = Loc.T(SeparateBuild.Started(_main.Settings, Ml, KindOf(Pick)) ? "setup.resume" : "setup.install");
+            InstallButton.IsEnabled = !_busy && !NexusWaiting();
+            InstalledNote.Visibility = Visibility.Collapsed;
+        }
+        else if (cards && installed && !updating) InstalledNote.Visibility = Visibility.Collapsed; // the "Current" card says it
+        // while the install runs, one "Pause" in INSTALL's place (as in GTA V), no grey INSTALL above it
+        var running = _busy && CancelButton.Visibility == Visibility.Visible;
+        InstallButton.Visibility = running ? Visibility.Collapsed : Visibility.Visible;
+        if (running)
+        {
+            CancelButton.Style = (Style)FindResource("MainButton"); CancelButton.Height = 40; CancelButton.FontSize = 15; CancelButton.Margin = new Thickness(0, 4, 0, 0); Glass.SetRadius(CancelButton, 11);
+        }
+        else
+        {
+            CancelButton.Style = (Style)FindResource("SecondaryButton"); CancelButton.Height = 36; CancelButton.FontSize = 13; CancelButton.Margin = new Thickness(0, 8, 0, 0); Glass.SetRadius(CancelButton, 12);
+        }
+        var side = cards && canPlay && !blocked;
+        ActionGrid.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
+        ActionGrid.ColumnDefinitions[1].Width = new GridLength(side ? 8 : 0);
+        ActionGrid.ColumnDefinitions[2].Width = side ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+        Grid.SetColumnSpan(InstallButton, side ? 1 : 3);
+        Grid.SetRow(ReinstallButton, side ? 0 : 1);
+        Grid.SetColumn(ReinstallButton, side ? 2 : 0);
+        Grid.SetColumnSpan(ReinstallButton, side ? 1 : 3);
+        if (!cards) return;
+        void Big(Button b) { b.Style = (Style)FindResource("MainButton"); b.Height = 40; b.FontSize = 15; b.Margin = new Thickness(0, 4, 0, 0); Glass.SetRadius(b, 11); }
+        void Small(Button b) { b.Style = (Style)FindResource("SecondaryButton"); b.Height = 34; b.FontSize = 12; b.FontWeight = FontWeights.SemiBold; b.Margin = new Thickness(0, 8, 0, 0); Glass.SetRadius(b, 9); }
+        Big(PlayButton);
+        if (canPlay && !blocked) Small(InstallButton); else Big(InstallButton);
+        Small(ReinstallButton);
     }
 
     // ---------- Modlist composition: language and 18+ add-on ----------
@@ -165,7 +279,7 @@ public partial class SetupView : UserControl
         if (string.IsNullOrEmpty(have)) return Loc.T(have == null ? "variant.hint.pick" : "variant.hint.nogame");
         if (Variants.For(Ml, have) is not { } fit) return Loc.F("variant.hint.unknown", have);
         if (fit.Id != Ml.Id) return Loc.F("variant.hint.other", have, Variants.Label(fit));
-        return Loc.F(Ml.Beta ? "variant.hint.beta" : "variant.hint.fit", have);
+        return Loc.F("variant.hint.fit", have); // (text 27): one line for the 2.5 and the 2.51 modlists
     }
 
     /// <summary>The player switches the variant: remembered for the tile, the page shows that variant (its own folder and packs).</summary>
@@ -179,36 +293,98 @@ public partial class SetupView : UserControl
         _ = RunChecksAsync();
     }
 
+    // ---- 18.12: what is still to download or to do by the player, on cards that stand out (TodoCard)
+    private sealed record Todo(string Kind, string Text, string? Button, Func<Task>? Do);
+    /// <summary>Left by the last action (translations, mods, the 18+ clothes, downloads by hand). The voice-over is not here: it is
+    /// looked up on disk every time, so its card is there when the launcher is opened again.</summary>
+    private readonly List<Todo> _todo = new();
+
+    private void AddTodo(Todo t) { _todo.RemoveAll(x => x.Kind == t.Kind); _todo.Add(t); RenderTodo(); }
+
+    private void RenderTodo()
+    {
+        TodoBelow.Children.Clear();
+        if (_busy) return;
+        // "variant A", under "✓ The modlist is installed", the whole width, in every game
+        void Put(Border b) { b.Margin = new Thickness(0, 12, 0, 0); TodoBelow.Children.Add(b); }
+        if (Loc.Lang == "ru" && Installed && !Updating && !SideBlocked && AddonService.VoicePending(_main.Settings, Ml) // the voice-over is for the Russian window
+            && ForThisVersion(AddonService.VoicePack(Ml)) is { } voice)
+            Put(TodoCard.Make(Loc.T("comp.voice.missing"), Loc.T("comp.voice.missing.hint"), Loc.T("comp.voice.get"), () => _ = ExtraClickedAsync(voice, true)));
+        // no Russian voice pack of the game itself: said before PLAY
+        if (Loc.Lang == "ru" && Installed && !Updating && !SideBlocked && VoiceImport.SayNoVoice(_main.Settings, Ml))
+            Put(TodoCard.Make(Loc.T("voice.nobase"), Loc.T("voice.nobase.hint"), Loc.T("setup.recheck"), RenderComposition));
+        // the clothes did not build and the launcher was opened again: the card and "Try again" are still there
+        if (Installed && !Updating && !SideBlocked && Mo2Profile.IsNexusList(Ml) && !_main.Settings.NoAdult
+            && !_todo.Any(t => t.Kind == "bodyslide") && OnPcBuild.Held(_main.Settings.InstallDir(Ml)))
+            Put(TodoCard.Make("", Loc.T("inst.bodyslide.held"), Loc.T("inst.bodyslide.retry"), () => _ = InstallAsync()));
+        foreach (var t in _todo)
+            Put(TodoCard.Make("", t.Text, t.Button, t.Do == null ? null : () => _ = t.Do()));
+    }
+
+    private Todo LangTodo(int left, AddonFile ru) => new("lang", Loc.F("comp.lang.notdownloaded", left), Loc.T("comp.apply"), async () =>
+    {
+        BeginBusy();
+        try { ProgressText.Text = await ApplyLanguageAsync(ru, "ru"); }
+        catch (Exception ex) { ProgressText.Text = PlayerError.Say(ex); }
+        finally { await EndBusyAsync(); }
+    });
+
+    private Todo ModsTodo(int count, long bytes, Func<Task> again) => new("mods", Loc.F("build.get.ask", count, ModsWindow.Gb(bytes)), Loc.T("build.get.yes"), again);
+
+    /// <summary>Shots: a card as the launcher puts it up.</summary>
+    internal void ShotTodo(string kind, int count)
+    {
+        if (kind == "manual")
+        {
+            InstallState.Set(_main.Settings, Ml, InstallState.Stopped); // as after a real stop: the button says "Continue"
+            ApplyMode();
+            ManualLeft(count);
+            InstallState.Clear(_main.Settings, Ml);
+        }
+        else if (kind == "lang" && Packs(() => Addons.Russian(Ml.Id)) is { } ru) AddTodo(LangTodo(count, ru));
+        else if (kind == "mods") AddTodo(ModsTodo(count, 1_288_490_189, () => Task.CompletedTask));
+    }
+
+    /// <summary>The install stopped with files to download by hand: the card names the button that goes on.</summary>
+    private void ManualLeft(int count)
+    {
+        ProgressPanel.Visibility = Visibility.Collapsed; // nothing runs: the card says it all
+        AddTodo(new("manual", Loc.F("inst.manual", count, ContinueButtonName()), null, null));
+    }
+
     private void RenderComposition()
     {
+        RenderTodo();
         var s = _main.Settings;
         var ru = ForThisVersion(Packs(() => Addons.Russian(Ml.Id)));
-        var adult = ForThisVersion(Packs(() => Addons.Adult(Ml.Id)));
+        // no separate 18+ add-on where it is in the modlist itself
+        var adult = AdultInside ? null : ForThisVersion(Packs(() => Addons.Adult(Ml.Id)));
         var extras = Packs(() => Addons.Extras(Ml.Id).ToList()).Select(x => (x.Kind, Pack: ForThisVersion(x.Pack))).Where(x => x.Pack != null).ToList();
         CompositionPanel.Children.Clear();
-        var installed = Installed && !Updating;
+        // under a card whose build is not installed yet everything is as for a new player, and what is picked here
+        // is that build's (SeparateBuild.Plan), never a change of the build in use
+        var side = SideBlocked;
+        var sideKind = KindOf(Pick);
+        var installed = Installed && !Updating && !side;
         var variants = Catalog.VariantsOf(Ml).Where(x => x.IsReleased).ToList();
         if (ru == null && adult == null && extras.Count == 0 && variants.Count < 2) { CompositionBox.Visibility = ApplyButton.Visibility = Visibility.Collapsed; return; }
         CompositionBox.Visibility = Visibility.Visible;
 
-        CompositionPanel.Children.Add(new TextBlock
-        {
-            Text = Loc.T("comp.title").ToUpperInvariant(), Style = (Style)FindResource("GroupHead"),
-            Margin = new Thickness(0, 0, 0, 10), // iOS style: the group head in capitals, as over the check list
-        });
+        if (!ChoiceShown) // with the cards the head "Modlist" is over them already
+            CompositionPanel.Children.Add(new TextBlock
+            {
+                Text = Loc.T("comp.title").ToUpperInvariant(), Style = (Style)FindResource("GroupHead"),
+                Margin = new Thickness(0, 0, 0, 10), // iOS style: the group head in capitals, as over the check list
+            });
 
-        // Funky 12.12 (Advisor): the modlist level first, right under "Install" (it was the last row, under the credits)
-        var highPack = extras.FirstOrDefault(x => x.Kind == "high").Pack;
-        var heavyPack = extras.FirstOrDefault(x => x.Kind == "heavy").Pack;
-        if (heavyPack != null || highPack != null)
-        {
-            CompositionPanel.Children.Add(heavyPack != null ? (highPack != null ? GraphicsRow3(heavyPack, highPack) : GraphicsRow(heavyPack)) : GraphicsRow3(null, highPack!));
-            if (variants.Count >= 2 || ru != null || adult != null) CompositionPanel.Children.Add(Separator());
-        }
-
+        var showLang = ru == null ? "" : (_pendingLang ?? (installed ? AppliedLang(ru) : side ? SeparateBuild.LangFor(s, Ml, sideKind) : s.LangOf(Ml.Id)));
+        // in the English window the
+        // Russian / English choice is shown only to a player whose modlist is Russian (so that he can switch it to English)
+        var langRow = ru != null && (Loc.Lang == "ru" || showLang == "ru" || installed && AppliedLang(ru) == "ru");
+        var top = CompositionPanel.Children.Count;
         if (variants.Count >= 2)
         {
-            // Funky 12.12 (Neon in one tile): which variant this tile installs — picked by the game version, the player can change it
+            // (Neon in one tile): which variant this tile installs — picked by the game version, the player can change it
             var row = Row(Loc.T("variant.title"), VariantHint(), out var right, stacked: true);
             var seg = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
             foreach (var v in variants)
@@ -219,13 +395,13 @@ public partial class SetupView : UserControl
             }
             right.Child = new Border { Style = (Style)FindResource("SegmentHost"), Child = seg };
             CompositionPanel.Children.Add(row);
-            if (ru != null || adult != null) CompositionPanel.Children.Add(Separator());
+            if (langRow || (adult != null && !ChoiceShown)) CompositionPanel.Children.Add(Separator());
         }
 
-        if (ru != null)
+        if (langRow)
         {
-            var lang = _pendingLang ?? (installed ? AppliedLang(ru) : s.LangOf(Ml.Id));
-            var row = Row(Loc.T("comp.lang"), Loc.T(installed ? "comp.lang.hint.installed" : "comp.lang.hint") + (ru.AiTranslated ? " " + Loc.T("comp.lang.ai") : ""), out var right);
+            var lang = showLang;
+            var row = Row(Loc.T("comp.lang"), Loc.T(installed ? "comp.lang.hint.installed" : "comp.lang.hint") + (ru!.AiTranslated ? " " + Loc.T("comp.lang.ai") : ""), out var right);
             var seg = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
             seg.Children.Add(Segment(Loc.T("comp.lang.ru"), lang == "ru", () => PickLang("ru")));
             seg.Children.Add(Segment(Loc.T("comp.lang.en"), lang == "en", () => PickLang("en")));
@@ -233,12 +409,12 @@ public partial class SetupView : UserControl
             CompositionPanel.Children.Add(row);
         }
 
-        if (adult != null)
+        if (adult != null && !ChoiceShown) // with the cards the question is in the picked card
         {
-            if (ru != null) CompositionPanel.Children.Add(Separator());
+            if (langRow) CompositionPanel.Children.Add(Separator());
             var on = AddonService.Prefs(s, adult).On;
-            // an update keeps 18+ if it is on now (installed with Prefs.On) — the tick shows that (the Fallout 4 chat, 01.12)
-            var wanted = installed ? on : Updating ? on || s.AdultWanted.Contains(Ml.Id) : s.AdultWanted.Contains(Ml.Id);
+            // an update keeps 18+ if it is on now (installed with Prefs.On) — the tick shows that
+            var wanted = installed ? on : side ? SeparateBuild.AdultFor(s, Ml, sideKind) : Updating ? on || s.AdultWanted.Contains(Ml.Id) : s.AdultWanted.Contains(Ml.Id);
             var row = Row(Loc.T("comp.adult"), Loc.T(installed && on ? "comp.adult.hint.on" : "comp.adult.hint"), out var right);
             var box = new CheckBox { IsChecked = wanted, VerticalAlignment = VerticalAlignment.Center, IsEnabled = !_busy };
             box.Click += (_, _) => AdultClicked(adult, box.IsChecked == true);
@@ -247,8 +423,7 @@ public partial class SetupView : UserControl
         }
 
         // a Russian voice-over we may only link to: a visible button for the Russian version (not hidden in the description)
-        var showLang = ru == null ? "" : (_pendingLang ?? (installed ? AppliedLang(ru) : s.LangOf(Ml.Id)));
-        // Funky 12.12 ("and only in the ru version"): the voice-over block only in the Russian launcher with the Russian modlist
+        // ("and only in the ru version"): the voice-over block only in the Russian launcher with the Russian modlist
         if (Ml.VoiceFile != null && Ml.VoiceLink.StartsWith("https://") && showLang == "ru" && Loc.Lang == "ru")
         {
             CompositionPanel.Children.Add(Separator());
@@ -270,7 +445,7 @@ public partial class SetupView : UserControl
         }
 
         // Russian names of items from the mods (made on this PC): what it is, who the authors are, and a rebuild button
-        if (showLang == "ru" && TranslationService.Spec(Ml) is { } names)
+        if (showLang == "ru" && Loc.Lang == "ru" && Packs(() => TranslationService.Spec(Ml)) is { } names)
         {
             CompositionPanel.Children.Add(Separator());
             var row = Row(Loc.T("trans.title"), Loc.T("trans.note") + (names.GameType == "starfield" ? " " + Loc.T("trans.note.starfield") : ""), out var right);
@@ -285,7 +460,7 @@ public partial class SetupView : UserControl
             CompositionPanel.Children.Add(row);
             if (names.Credits.Count > 0)
             {
-                // Advisor + Legal 12.12: the credits take several screens and hid the level picker: folded into one line,
+                // we +: the credits take several screens and hid the level picker: folded into one line,
                 // the whole texts and links inside; "All mods belong to their authors" stays visible
                 var inner = new StackPanel { Visibility = _creditsOpen ? Visibility.Visible : Visibility.Collapsed };
                 var toggle = new TextBlock { FontSize = 12, Foreground = (Brush)FindResource("Cyan"), Cursor = System.Windows.Input.Cursors.Hand, Margin = new Thickness(0, 6, 0, 0),
@@ -300,7 +475,7 @@ public partial class SetupView : UserControl
                 foreach (var c in names.Credits)
                 {
                     var line = new TextBlock { FontSize = 12, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) };
-                    // Advisor 12.12: an installed modlist keeps the credits of its version (the snapshot), older ones had " — " in them
+                    // an installed modlist keeps the credits of its version (the snapshot), older ones had " — " in them
                     line.Inlines.Add(new System.Windows.Documents.Run(Loc.F("trans.credit", c.Mod.Replace(" — ", ", "), c.Author.Replace(" — ", ", "))));
                     if (c.Url.StartsWith("https://"))
                     {
@@ -321,18 +496,24 @@ public partial class SetupView : UserControl
         foreach (var (kind, pack) in extras)
         {
             if (kind is "high" or "heavy") continue; // the level row is drawn first (Standard / High / Ultra; the 2.51 beta: two)
-            if (kind == "voice" && (Loc.Lang != "ru" || showLang != "ru")) continue; // Funky 12.12: the voice-over only in the Russian launcher with the Russian modlist
+            if (kind == "voice" && (Loc.Lang != "ru" || showLang != "ru")) continue; // the voice-over only in the Russian launcher with the Russian modlist
             CompositionPanel.Children.Add(Separator());
-            var on = AddonService.Prefs(s, pack!).On;
+            var on = side ? SeparateBuild.PackOn(s, Ml, sideKind, pack!) : AddonService.Prefs(s, pack!).On;
             // space on disk: the archive plus what it unpacks to (about the same again), in GB as the cards write it
-            var gb = Math.Max(1, (int)Math.Round(pack!.Mods.Sum(x => x.Archive.Size + x.Archives.Sum(p => p.Size)) * 2 / 1e9));
-            var row = Row(Loc.T("comp." + kind), Loc.F(Loc.For("comp." + kind + ".hint", Ml.Id), gb), out var right);
+            var bytes = pack!.Mods.Sum(x => x.Archive.Size + x.Archives.Sum(p => p.Size));
+            var gb = Math.Max(1, (int)Math.Round(bytes * 2 / 1e9));
+            // the voice-over and DLSS say what they download, in
+            // the units of "To download" (their archives are counted there); HD planets keep the space on disk
+            // a voice-over already in the mods folder is not "in To download"
+            var row = Row(Loc.T("comp." + kind), kind == "voice" && AddonService.OnDisk(s, Ml, pack) ? Loc.T("voice.done") : kind is "voice" or "upscaling"
+                ? Loc.F(Loc.For("comp." + kind + ".hint", Ml.Id), ModsWindow.Gb(bytes))
+                : Loc.F(Loc.For("comp." + kind + ".hint", Ml.Id), gb), out var right);
             var box = new CheckBox { IsChecked = on, VerticalAlignment = VerticalAlignment.Center, IsEnabled = !_busy };
             var p = pack;
             box.Click += (_, _) => _ = ExtraClickedAsync(p, box.IsChecked == true);
             right.Child = box;
             CompositionPanel.Children.Add(row);
-            // 0.1.25 (promised to NGC404, 26.11): the author and his support page right under the pack
+            // 0.1.25: the author and his support page right under the pack
             foreach (var v in pack.Mods.Where(x => x.Author is { Length: > 0 } && x.Support is { } sup && sup.StartsWith("https://")))
             {
                 var vline = new TextBlock { FontSize = 12, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) };
@@ -342,13 +523,49 @@ public partial class SetupView : UserControl
                 vlink.Click += (_, _) => PlayService.OpenUrl(vurl);
                 vline.Inlines.Add(vlink);
                 CompositionPanel.Children.Add(vline);
-                if (kind == "voice") // Legal 12.12: said next to the voice-over, not ours
+                if (kind == "voice") // said next to the voice-over, not ours
                     CompositionPanel.Children.Add(new TextBlock { Text = Loc.T("voice.notours"), FontSize = 12, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
             }
         }
 
-        // 0.1.22 (Funky 24.11): single mods on/off without MO2 — once the modlist is on disk
-        if (installed && Mo2Profile.IsNexusList(Ml) && Addons.Order(Ml.Id) != null)
+        // saves set aside (a put-back, a removed profile, a deleted previous version) are never deleted; the player finds them here, in every game
+        if (installed && DlcService.SetAsideDir(s, Ml) is { } aside)
+        {
+            CompositionPanel.Children.Add(Separator());
+            var arow = Row(Loc.T("dlc.aside.title"), Loc.T(Ml.Mo2LocalSaves ? "dlc.aside.hint" : "dlc.aside.hint.game"), out var aright);
+            var open = new Button { Content = Loc.T("dlc.aside.open"), Style = (Style)FindResource("SecondaryButton"), Height = 34, Padding = new Thickness(14, 0, 14, 0), FontSize = 13 };
+            open.Click += (_, _) => PlayService.OpenFolder(aside);
+            aright.Child = open;
+            CompositionPanel.Children.Add(arow);
+        }
+        // an expansion found in the game whose mods are off — offered, never switched on by itself;
+        // and "put it back as it was" while a copy made before such a change is there
+        if (installed && !Updating && Mo2Profile.IsNexusList(Ml) && DlcService.All(Ml).Count > 0)
+        {
+            foreach (var d in DlcService.Offer(s, Ml))
+            {
+                CompositionPanel.Children.Add(Separator());
+                var drow = Row(Loc.F("dlc.offer", d.Name, d.Mods), Loc.T("dlc.offer.hint"), out var dright);
+                var go = new Button { Content = Loc.T("dlc.enable"), Style = (Style)FindResource("SecondaryButton"), Height = 34, Padding = new Thickness(14, 0, 14, 0), FontSize = 13, IsEnabled = !_busy };
+                var id = d.Id;
+                go.Click += (_, _) => _ = EnableDlcAsync(id);
+                dright.Child = go;
+                CompositionPanel.Children.Add(drow);
+            }
+            if (DlcService.LastBackup(s, Ml) is { } copy)
+            {
+                CompositionPanel.Children.Add(Separator());
+                var when = Directory.GetCreationTime(copy).ToString("dd.MM HH:mm");
+                var urow = Row(Loc.T("dlc.undo.title"), Loc.F("dlc.undo.hint", when), out var uright);
+                var back = new Button { Content = Loc.T("dlc.undo"), Style = (Style)FindResource("SecondaryButton"), Height = 34, Padding = new Thickness(14, 0, 14, 0), FontSize = 13, IsEnabled = !_busy };
+                back.Click += (_, _) => UndoDlc();
+                uright.Child = back;
+                CompositionPanel.Children.Add(urow);
+            }
+        }
+
+        // 0.1.22: single mods on/off without MO2 — once the modlist is on disk
+        if (installed && Mo2Profile.IsNexusList(Ml) && Addons.Order(Ml.Id) != null && !ModChoices.HasChoice(Ml))
         {
             CompositionPanel.Children.Add(Separator());
             var changed = ModChoices.Of(s, Ml).Count;
@@ -363,6 +580,10 @@ public partial class SetupView : UserControl
             CompositionPanel.Children.Add(row);
         }
 
+        // a row left out above must not leave its line at the top, nor an empty box
+        while (CompositionPanel.Children.Count > top && CompositionPanel.Children[top] is FrameworkElement { Tag: "line" }) CompositionPanel.Children.RemoveAt(top);
+        if (CompositionPanel.Children.Count == top) CompositionBox.Visibility = Visibility.Collapsed;
+
         var pending = installed && ru != null && _pendingLang != null && _pendingLang != AppliedLang(ru);
         ApplyButton.Content = Loc.T("comp.apply");
         ApplyButton.Visibility = pending ? Visibility.Visible : Visibility.Collapsed;
@@ -376,21 +597,27 @@ public partial class SetupView : UserControl
     private AddonFile? ForThisVersion(AddonFile? a)
     {
         if (a == null) return null;
-        // 01.12 (the Fallout 4 chat): an update installs the catalog's version — its packs are compared with that version,
+        // an update installs the catalog's version — its packs are compared with that version,
         // not the installed one (else RU / High / Ultra / 18+ vanished from an update 0.1.2 → 0.1.3)
-        var v = Updating ? Ml.Version : Installed ? _main.Settings.InstalledVersion(Ml) ?? Ml.Version : Ml.Version;
+        var v = NewLists ? Ml.Version : Installed ? _main.Settings.InstalledVersion(Ml) ?? Ml.Version : Ml.Version;
         return a.ForMainVersion.Length == 0 || a.ForMainVersion == v ? a : null;
     }
+
+    /// <summary>under a
+    /// card whose build is not installed yet the page shows the new version's lists, not those of the build he has.</summary>
+    private bool NewLists => Updating || SideBlocked;
+
+    private bool AdultInside => Packs(() => ModChoices.AdultInBuild(Ml));
 
     /// <summary>A pack of this modlist: while an update is offered — the new version's (not the pinned copy of the installed one).</summary>
     private T Packs<T>(Func<T> get)
     {
         var prev = Addons.CurrentFor;
-        Addons.CurrentFor = Updating ? Ml.Id : prev;
+        Addons.CurrentFor = NewLists ? Ml.Id : prev;
         try { return get(); } finally { Addons.CurrentFor = prev; }
     }
 
-    /// <summary>Funky 12.12 (0.1.30), Legal 12.12: DreamVoice. The authors' page opens in the player's own browser, the player
+    /// <summary>(0.1.30),: DreamVoice. The authors' page opens in the player's own browser, the player
     /// downloads the voice-over there and gives the launcher the file; the launcher checks it and puts it in as their own mod.</summary>
     private FrameworkElement VoiceBlock(VoiceFile v, bool installed)
     {
@@ -399,9 +626,9 @@ public partial class SetupView : UserControl
         var foreign = ours == null && installed ? VoiceImport.Foreign(s, Ml) : null;
         var row = Row(Loc.T("comp.voice"), Loc.T("voice.dv.sub"), out var right, stacked: ours == null && foreign == null);
         var box = new StackPanel();
-        // Main 12.12 (the Cyberpunk chat): without the game's own Russian voice pack the game drops the voice-over back to English
+        // without the game's own Russian voice pack the game drops the voice-over back to English
         var noBase = VoiceImport.GameFileMissing(Ml);
-        // Funky 13.12 (heard it himself): Phantom Liberty speaks Russian without the game's pack too, so a calm note, not a stop
+        // (heard it himself): Phantom Liberty speaks Russian without the game's pack too, so a calm note, not a stop
         TextBlock BaseLine() => new() { Text = Loc.T("voice.dv.base"), FontSize = 12, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 4) };
         if (ours != null)
         {
@@ -414,16 +641,28 @@ public partial class SetupView : UserControl
             wrap.Children.Add(new TextBlock { Text = Loc.T(ours.On ? "voice.state.on" : "voice.state.off"), FontSize = 12, Foreground = (Brush)FindResource(ours.On ? "BadgeInstalled" : "Muted"), Margin = new Thickness(0, 2, 0, 0) });
             wrap.Children.Add(new TextBlock { Text = Loc.T("voice.dv.after"), FontSize = 12, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
             if (noBase && ours.On) wrap.Children.Add(BaseLine());
+            if (v.Repair)
+            {
+                var orig = !s.VoiceFix;
+                wrap.Children.Add(new TextBlock { Text = Loc.T(orig ? "voice.dv.original" : "voice.dv.fixed"), FontSize = 12, Foreground = (Brush)FindResource("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 6) });
+                var back = new Button { Content = Loc.T(orig ? "voice.dv.tofix" : "voice.dv.toorig"), Style = (Style)FindResource("SecondaryButton"), Height = 32, Padding = new Thickness(12, 0, 12, 0), FontSize = 13, HorizontalAlignment = HorizontalAlignment.Left, IsEnabled = !_busy && installed };
+                back.Click += (_, _) => _ = VoiceOriginalAsync(!orig);
+                wrap.Children.Add(back);
+            }
+            // the author's name (the row above) and page stay also once it is put in; the player's own browser
+            var by = new TextBlock { Text = Loc.T("comp.voice.link"), FontSize = 12, Foreground = (Brush)FindResource("Link"), Cursor = System.Windows.Input.Cursors.Hand, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 8, 0, 0) };
+            var site = Ml.VoiceLink;
+            by.MouseLeftButtonUp += (_, _) => PlayService.OpenUrl(site);
+            wrap.Children.Add(by);
             return wrap;
         }
         if (foreign != null)
         {
             // put in by hand (Mod Organizer): said so, nothing second is offered
             right.Child = new TextBlock { Text = Loc.T("voice.done"), FontSize = 12, Foreground = (Brush)FindResource("BadgeInstalled"), VerticalAlignment = VerticalAlignment.Center };
-            if (!noBase) return row;
             var fw = new StackPanel();
             fw.Children.Add(row);
-            fw.Children.Add(BaseLine());
+            if (noBase) fw.Children.Add(BaseLine());
             return fw;
         }
         foreach (var k in noBase ? new[] { "voice.notours", "voice.dv.step1", "voice.dv.step2", "voice.dv.step3", "voice.dv.after", "voice.dv.base" } : new[] { "voice.notours", "voice.dv.step1", "voice.dv.step2", "voice.dv.step3", "voice.dv.after" })
@@ -431,7 +670,7 @@ public partial class SetupView : UserControl
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 6, 0, 0) };
         var page = new Button { Content = Loc.T("comp.voice.link"), Style = (Style)FindResource("SecondaryButton"), Height = 32, Padding = new Thickness(12, 0, 12, 0), FontSize = 13, Margin = new Thickness(0, 0, 8, 0) };
         var url = Ml.VoiceLink;
-        page.Click += (_, _) => PlayService.OpenUrl(url); // the player's own browser (Legal 12.12: not a launcher window)
+        page.Click += (_, _) => PlayService.OpenUrl(url); // the player's own browser
         var have = new Button { Content = Loc.T("voice.have"), Style = (Style)FindResource("SecondaryButton"), Height = 32, Padding = new Thickness(12, 0, 12, 0), FontSize = 13, IsEnabled = !_busy && installed };
         have.Click += (_, _) => _ = VoiceImportAsync(v);
         buttons.Children.Add(page);
@@ -447,6 +686,8 @@ public partial class SetupView : UserControl
         var dlg = new Microsoft.Win32.OpenFileDialog
         {
             Title = Loc.T("voice.pick.dv"),
+            // opens where the player's download is (a test can name its own folder)
+            InitialDirectory = Environment.GetEnvironmentVariable("FUNKYLAUNCHER_PICK_DIR") is { Length: > 0 } t && System.IO.Directory.Exists(t) ? t : KnownFolders.Downloads,
             // the archive or the voice-over file itself; a .torrent is not offered
             Filter = Loc.T("voice.pick.filter") + "|*.zip;*.7z;*.rar;*" + System.IO.Path.GetExtension(v.Name),
         };
@@ -472,7 +713,7 @@ public partial class SetupView : UserControl
             };
         }
         catch (OperationCanceledException) { ProgressText.Text = Loc.T("inst.stopped"); }
-        catch (Exception ex) { ProgressText.Text = Failure(ex.Message, ex.ToString()); }
+        catch (Exception ex) { ProgressText.Text = Failure(PlayerError.Say(ex), ex.ToString()); }
         finally { await EndBusyAsync(); }
     }
 
@@ -497,6 +738,16 @@ public partial class SetupView : UserControl
         if (_retry is { } r) { _retry = null; await r(); }
     }
 
+    private async Task VoiceOriginalAsync(bool original)
+    {
+        var s = _main.Settings;
+        if (Mo2Blocks(() => VoiceOriginalAsync(original))) return;
+        BeginBusy();
+        try { ProgressText.Text = Loc.T("voice.working"); await Task.Run(() => VoiceRepair.Choose(s, !original)); ProgressText.Text = Loc.T(original ? "voice.dv.original" : "voice.dv.fixed"); }
+        catch (Exception ex) { ProgressText.Text = PlayerError.Say(ex); }
+        finally { await EndBusyAsync(); }
+    }
+
     private void VoiceSwitch(bool on)
     {
         var s = _main.Settings;
@@ -508,7 +759,7 @@ public partial class SetupView : UserControl
 
     private Grid Row(string title, string hint, out Border right) => Row(title, hint, out right, false);
 
-    /// <summary>stacked: the buttons go under the text on the full width (Funky 24.11: three buttons squeezed the text into a column).</summary>
+    /// <summary>stacked: the buttons go under the text on the full width.</summary>
     private Grid Row(string title, string hint, out Border right, bool stacked)
     {
         if (stacked)
@@ -538,7 +789,309 @@ public partial class SetupView : UserControl
         return g;
     }
 
-    private Border Separator() => new() { Height = 1, Background = (Brush)FindResource("Line"), Margin = new Thickness(0, 12, 0, 12) };
+    // ---- 16.12:
+    // "Funky's modlist", "Current" (only when a modlist is installed), "Build it yourself", one under another
+
+    private enum BuildPick { Funky, Current, Custom }
+    private BuildPick? _pick;
+    private string? _pickFor;
+    private bool _hwOpen; // "Details" open: never remembered between starts
+
+    private BuildPick Pick
+    {
+        get
+        {
+            if (_pickFor != Ml.Id) { _pickFor = Ml.Id; _pick = null; _hwOpen = false; }
+            var installed = Installed;
+            if (_pick is { } p && (p != BuildPick.Current || installed)) return p;
+            if (installed) return SeparateBuild.Active(_main.Settings, Ml) switch { SeparateBuild.Funky => BuildPick.Funky, SeparateBuild.Custom => BuildPick.Custom, _ => BuildPick.Current };
+            return ModChoices.Custom(_main.Settings, Ml) ? BuildPick.Custom : BuildPick.Funky;
+        }
+    }
+
+    private bool ChoiceShown => ModChoices.HasChoice(Ml);
+
+    private static string KindOf(BuildPick p) => p switch { BuildPick.Funky => SeparateBuild.Funky, BuildPick.Custom => SeparateBuild.Custom, _ => SeparateBuild.Current };
+
+    /// <summary>a modlist is installed and the picked build is not: "Install" puts it into its own folder, the build
+    /// the player has stays as it is (SeparateBuild).</summary>
+    private bool SideBlocked => ChoiceShown && Installed && !SeparateBuild.Installed(_main.Settings, Ml, KindOf(Pick));
+
+    private static SolidColorBrush Rgb(byte a, byte r, byte g, byte b) => new(Color.FromArgb(a, r, g, b));
+
+    /// <summary>
+    /// a modlist whose 18+ is a pack of its own (Neon Nights 2.50, an old Starfield
+    /// "Current") asks about 18+ inside the picked card, as the modlists with 18+ inside, instead of an "18+ add-on" switch row.
+    /// Only the place changes: the same state (the pack's own switch, the wish before the install) and the same click
+    /// (<see cref="AdultClicked"/>: the age window, the saves warning). The age answer of other modlists is never read here,
+    /// so an installed modlist keeps its 18+ as it was.
+    /// </summary>
+    /// <summary>whether 18+ shows as on: installed — the pack's own switch; a build not installed yet — its plan; an update —
+    /// on now or wished; a new install — the wish made on this page. Never the age answer of another modlist.</summary>
+    internal static bool AdultTicked(Settings s, Modlist m, AddonFile adult, bool installed, string? sideKind, bool updating)
+    {
+        var on = AddonService.Prefs(s, adult).On;
+        return installed ? on : sideKind != null ? SeparateBuild.AdultFor(s, m, sideKind) : updating ? on || s.AdultWanted.Contains(m.Id) : s.AdultWanted.Contains(m.Id);
+    }
+
+    /// <summary>the 18+ question is in the card (a pack of its own beside the cards), not a switch row.</summary>
+    internal static bool AdultInCard(Modlist m) => !ModChoices.AdultInBuild(m) && ModChoices.HasChoice(m) && Addons.Adult(m.Id) is { Mods.Count: > 0 };
+
+    private void AdultQuestion(Panel card)
+    {
+        if (AdultInside || ForThisVersion(Packs(() => Addons.Adult(Ml.Id))) is not { } adult) return;
+        var s = _main.Settings;
+        var side = SideBlocked;
+        var installed = Installed && !Updating && !side;
+        var wanted = AdultTicked(s, Ml, adult, installed, side ? KindOf(Pick) : null, Updating);
+        card.Children.Add(new TextBlock { Text = Loc.T("before.age.title"), FontSize = 11.5, Foreground = (Brush)FindResource("Secondary"), Margin = new Thickness(0, 8, 0, 0), TextWrapping = TextWrapping.Wrap });
+        var row = new WrapPanel { Margin = new Thickness(0, 6, 0, 0) };
+        Button Option(string text, bool selected, bool want)
+        {
+            var b = new Button
+            {
+                Content = (selected ? "✓ " : "") + text, Style = (Style)FindResource(selected ? "MainButton" : "SecondaryButton"), Height = 28, FontSize = 11,
+                FontWeight = FontWeights.SemiBold, Padding = new Thickness(12, 0, 12, 0), Margin = new Thickness(0, 0, 8, 4), IsEnabled = !_busy,
+            };
+            Glass.SetRadius(b, 14);
+            b.Click += (_, e) => { e.Handled = true; if (want != wanted) { AdultClicked(adult, want); RenderChoice(); } };
+            return b;
+        }
+        row.Children.Add(Option(Loc.T("before.age.full.title"), wanted, true));
+        row.Children.Add(Option(Loc.T("before.age.none"), !wanted, false));
+        card.Children.Add(row);
+    }
+
+    private void RenderChoice()
+    {
+        ChoicePanel.Children.Clear();
+        if (!ChoiceShown) { ChoicePanel.Visibility = Visibility.Collapsed; return; }
+        ChoicePanel.Visibility = Visibility.Visible;
+        var installed = Installed;
+        var pick = Pick;
+        ChoicePanel.Children.Add(new TextBlock { Text = Loc.T("build.label").ToUpperInvariant(), Style = (Style)FindResource("GroupHead"), Margin = new Thickness(0, 18, 0, 0) });
+        ChoicePanel.Children.Add(new TextBlock { Text = Loc.T("build.title"), FontSize = 15, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 12, 0, 0) });
+        if (!installed)
+            ChoicePanel.Children.Add(new TextBlock { Text = Loc.T("build.hint"), FontSize = 11, FontWeight = FontWeights.Light, Foreground = (Brush)FindResource("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
+        var cards = new StackPanel { Margin = new Thickness(0, 12, 0, 0) };
+        ChoicePanel.Children.Add(cards);
+
+        // Funky's modlist: the name and, where there are test results, "Tested for stability" with the PC behind "Details"
+        var funky = new StackPanel();
+        var st = _main.Settings;
+        funky.Children.Add(CardHead(Loc.T("build.funky"), null, pick == BuildPick.Funky, installed && SeparateBuild.Installed(st, Ml, SeparateBuild.Funky)));
+        // the player said "no 18+": the card says so under its name
+        if (st.NoAdult && AdultInside)
+            funky.Children.Add(new TextBlock { Text = Loc.T("build.noadult.line"), FontSize = 11.5, Foreground = (Brush)FindResource("Secondary"), Margin = new Thickness(0, 3, 0, 0), TextWrapping = TextWrapping.Wrap });
+        // the variant "without 18+" is not tested on the shared test yet: no "Tested for stability" for it
+        if (Ml.StableTested && !(st.NoAdult && AdultInside))
+        {
+            var line = new Grid { Margin = new Thickness(0, 3, 0, 0), Background = Brushes.Transparent, Cursor = System.Windows.Input.Cursors.Hand };
+            line.ColumnDefinitions.Add(new ColumnDefinition());
+            line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            line.Children.Add(new TextBlock { Text = "✓ " + Loc.T("build.stable"), FontSize = 11.5, FontWeight = FontWeights.SemiBold, Foreground = Rgb(0xFF, 0x8F, 0xE0, 0xB0), TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center });
+            var link = new TextBlock { Text = Loc.T(_hwOpen ? "build.less" : "build.more") + (_hwOpen ? " ▴" : " ▾"), FontSize = 10, FontWeight = FontWeights.SemiBold, Foreground = Rgb(0xFF, 0x7F, 0xD8, 0xFF), Margin = new Thickness(10, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+            Grid.SetColumn(link, 1);
+            line.Children.Add(link);
+            // opens or closes only: the card's own click (pick) never gets it
+            line.MouseLeftButtonUp += (_, e) => { e.Handled = true; _hwOpen = !_hwOpen; RenderChoice(); };
+            funky.Children.Add(line);
+            if (_hwOpen)
+            {
+                var hw = new StackPanel();
+                foreach (var key in new[] { "build.cpu", "build.gpu", "build.ram" })
+                {
+                    var t = new TextBlock { FontSize = 10, MinHeight = 18, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Padding = new Thickness(0, 2, 0, 2) };
+                    t.Inlines.Add(new System.Windows.Documents.Run(Loc.T(key) + ": ") { Foreground = Rgb(0xFF, 0xA9, 0xA5, 0xB8) });
+                    t.Inlines.Add(new System.Windows.Documents.Run(Loc.T(key + ".v")) { Foreground = Brushes.White });
+                    hw.Children.Add(t);
+                }
+                funky.Children.Add(new Border { BorderBrush = Rgb(0x24, 0xFF, 0xFF, 0xFF), BorderThickness = new Thickness(1.5, 0, 0, 0), Padding = new Thickness(8, 0, 0, 0), Margin = new Thickness(0, 4, 0, 0), Child = hw });
+            }
+        }
+        if (pick == BuildPick.Funky) AdultQuestion(funky);
+        cards.Children.Add(Card(funky, pick == BuildPick.Funky, () => PickBuild(BuildPick.Funky)));
+
+        // Current: the modlist the player has now, as it is
+        if (installed && SeparateBuild.Installed(st, Ml, SeparateBuild.Current))
+        {
+            var cur = new StackPanel();
+            var name = Ml.Title == Ml.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(Ml.Title.ToLowerInvariant()) : Ml.Title;
+            cur.Children.Add(CardHead(Loc.T("build.current"), (name + " " + Loc.Ver(SeparateBuild.VersionOf(st, Ml, SeparateBuild.Current))).Trim(), pick == BuildPick.Current, true));
+            cur.Children.Add(CardText(Loc.T("build.current.text")));
+            if (pick == BuildPick.Current) AdultQuestion(cur);
+            cards.Children.Add(Card(cur, pick == BuildPick.Current, () => PickBuild(BuildPick.Current)));
+        }
+
+        // Build it yourself: the text on the left, "Open the mod list" on the right
+        var mine = new Grid();
+        mine.ColumnDefinitions.Add(new ColumnDefinition());
+        mine.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        var left = new StackPanel();
+        left.Children.Add(CardHead(Loc.T("build.custom"), null, pick == BuildPick.Custom, installed && SeparateBuild.Installed(st, Ml, SeparateBuild.Custom)));
+        left.Children.Add(CardText(Loc.T("build.custom.text")));
+        if (pick == BuildPick.Custom) AdultQuestion(left);
+        mine.Children.Add(left);
+        var open = new Button
+        {
+            Content = Loc.T("build.custom.open") + " ›", Style = (Style)FindResource("SecondaryButton"), Height = 28, FontSize = 10, FontWeight = FontWeights.SemiBold,
+            Padding = new Thickness(12, 0, 12, 0), Margin = new Thickness(11, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, IsEnabled = !_busy,
+        };
+        Glass.SetRadius(open, 14);
+        // the button on this card is "Build it yourself" too: a new player sees the required
+        // mods only, not Funky's set (the card was not picked before, so the list opened with 234 of 244 on)
+        open.Click += (_, e) => { e.Handled = true; if (!Installed) PickBuild(BuildPick.Custom); _ = OpenModListAsync(); };
+        Grid.SetColumn(open, 1);
+        mine.Children.Add(open);
+        cards.Children.Add(Card(mine, pick == BuildPick.Custom, () => PickBuild(BuildPick.Custom)));
+    }
+
+    /// <summary>For the shots: which card is picked and whether "Details" is open.</summary>
+    internal void ShotChoice(string pick, bool open)
+    {
+        _ = Pick; // resets the state for this modlist first
+        _pick = pick switch { "funky" => BuildPick.Funky, "custom" => BuildPick.Custom, "current" => BuildPick.Current, _ => null };
+        _hwOpen = open;
+        ApplyMode();
+    }
+
+    private void PickBuild(BuildPick p)
+    {
+        if (_busy || p == Pick) return;
+        _pick = p;
+        // an installed build is put in use right away (its folder, its mod choices); PLAY starts it
+        var kind = KindOf(p);
+        if (Installed && kind != SeparateBuild.Active(_main.Settings, Ml) && SeparateBuild.Installed(_main.Settings, Ml, kind))
+        {
+            try { SeparateBuild.Switch(_main.Settings, Ml, kind); }
+            catch (Exception ex) { ProgressText.Text = PlayerError.Say(ex); }
+            _main.RefreshNexus();
+        }
+        // a new player: "Funky's modlist" is Funky's set again (the choices from the mod list are dropped)
+        if (p == BuildPick.Funky && !Installed && ModChoices.Custom(_main.Settings, Ml)) { _ = FunkyPickedAsync(); return; }
+        // a new player's "Build it yourself" starts from the required mods only
+        if (p == BuildPick.Custom && !Installed && !ModChoices.Custom(_main.Settings, Ml))
+            if (ModChoices.CoreOnly(_main.Settings, Ml) is { } core) ModChoices.Save(_main.Settings, Ml, core.Select(x => (x.Key, x.Value)));
+        ApplyMode();
+    }
+
+    private Border Card(UIElement content, bool selected, Action pick)
+    {
+        var b = new Border
+        {
+            Child = content, CornerRadius = new CornerRadius(14), Padding = selected ? new Thickness(13, 10, 13, 10) : new Thickness(14, 11, 14, 11),
+            Margin = new Thickness(0, 0, 0, 8), Cursor = System.Windows.Input.Cursors.Hand,
+            Background = selected ? Rgb(0x33, 0xF0, 0x4F, 0xD6) : Rgb(0x12, 0xFF, 0xFF, 0xFF),
+            BorderBrush = selected ? Rgb(0xFF, 0xFF, 0x45, 0xD0) : Rgb(0x21, 0xFF, 0xFF, 0xFF),
+            BorderThickness = new Thickness(selected ? 2 : 1),
+        };
+        b.MouseLeftButtonUp += (_, _) => pick(); // a button inside handles its own click (WPF marks it handled), so it never picks
+        return b;
+    }
+
+    private FrameworkElement CardHead(string title, string? version, bool selected, bool installedTag)
+    {
+        var w = new WrapPanel();
+        w.Children.Add(new TextBlock { Text = title, FontSize = 16, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White, Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center });
+        if (version is { Length: > 0 })
+            w.Children.Add(new TextBlock { Text = version, FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = Rgb(0xFF, 0xD9, 0xD5, 0xE6), Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center });
+        Border Tag(string text, Brush bg, Brush fg) => new()
+        {
+            Background = bg, CornerRadius = new CornerRadius(6), Padding = new Thickness(7, 2, 7, 2), Margin = new Thickness(0, 2, 6, 2), VerticalAlignment = VerticalAlignment.Center,
+            Child = new TextBlock { Text = "✓ " + text, FontSize = 10, FontWeight = FontWeights.SemiBold, Foreground = fg },
+        };
+        if (selected) w.Children.Add(Tag(Loc.T("build.selected"), Rgb(0xFF, 0xFF, 0x45, 0xD0), Brushes.White));
+        if (installedTag) w.Children.Add(Tag(Loc.T("build.installed"), Rgb(0x40, 0x50, 0xC8, 0x8C), Rgb(0xFF, 0x8F, 0xE0, 0xB0)));
+        return w;
+    }
+
+    private TextBlock CardText(string t) => new()
+    {
+        Text = t, FontSize = 11, FontWeight = FontWeights.Light, Foreground = Rgb(0xFF, 0xB3, 0xAF, 0xC2), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0),
+    };
+
+    private async Task FunkyPickedAsync()
+    {
+        var s = _main.Settings;
+        try { ModChoices.Save(s, Ml, Array.Empty<(string, bool)>()); }
+        catch (Exception ex) { Views.Dialog.Show(_main, PlayerError.Say(ex), Loc.T("build.funky"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        ApplyMode();
+        await GetMissingAsync();
+    }
+
+    private async Task OpenModListAsync()
+    {
+        // a player who has another build ("Current" 0.1.4): "Build it yourself" is chosen by the catalog's lists
+        // (the new build's), kept as a draft for its install; the build in use and its MO2 profile stay as they are
+        if (CustomDraftMode)
+        {
+            // the card is picked once the list is saved, not by opening it and closing it again
+            if (!ShowCustomDraft()) return;
+            PickBuild(BuildPick.Custom);
+            Note(Loc.T("build.saved"));
+            ApplyMode();
+            return;
+        }
+        if (!ModsWindow.Show(_main, _main.Settings, Ml, custom: _pick == BuildPick.Custom)) return;
+        Note(Loc.T("build.saved"));
+        if (!Installed) _pick = ModChoices.Custom(_main.Settings, Ml) ? BuildPick.Custom : BuildPick.Funky;
+        ApplyMode();
+        await GetMissingAsync();
+    }
+
+    /// <summary>the window's title names the build in use, in the words of its card.</summary>
+    internal string BuildTitle() => Loc.T(ModChoices.Custom(_main.Settings, Ml) ? "build.custom" : "build.funky");
+
+    /// <summary>a mod switched on that is not on disk is downloaded (asked first, with the size).</summary>
+    private async Task GetMissingAsync()
+    {
+        var s = _main.Settings;
+        if (!(Installed && !Updating)) return; // before the install the choice only says what the install downloads
+        var mods = AddonService.ModsDir(s, Ml);
+        var packs = new List<AddonFile>();
+        if (Mo2Profile.IsNexusList(Ml) && Addons.Base(Ml.Id) is { } main) packs.Add(main);
+        foreach (var kind in ModChoices.Kinds(Ml))
+            if (Addons.OfKind(Ml.Id, kind) is { } p && AddonService.Prefs(s, p).On) packs.Add(p);
+        var missing = packs.Select(p => (Pack: p, Mods: AddonService.Wanted(s, Ml, p, true).Where(x => x.Install.Type != "bundled" && !AddonService.IsCurrent(mods, x)).ToList()))
+            .Where(x => x.Mods.Count > 0).ToList();
+        var count = missing.Sum(x => x.Mods.Count);
+        if (count == 0) return;
+        var bytes = missing.SelectMany(x => x.Mods).Sum(x => x.Archive.Size + x.Archives.Sum(a => a.Size));
+        if (Views.Dialog.Show(_main, Loc.F("build.get.ask", count, ModsWindow.Gb(bytes)), BuildTitle(), MessageBoxButton.YesNo,
+                MessageBoxImage.Question, MessageBoxResult.Yes, Loc.T("build.get.yes"), Loc.T("build.get.no")) != MessageBoxResult.Yes)
+        {
+            AddTodo(ModsTodo(count, bytes, GetMissingAsync)); // "Later": it stays in sight
+            return;
+        }
+        if (!DiskSpace.Confirm(_main, s, Ml, missing.Select(x => x.Pack))) return;
+        BeginBusy();
+        try
+        {
+            var progress = new UiProgress<string>(t => { ProgressText.Text = Loc.T("build.get.running"); LogLine.Text = t; });
+            var errors = new List<string>();
+            var left = new List<ManualItem>();
+            foreach (var (pack, _) in missing)
+            {
+                AddonService.NewRun("mods switched on " + pack.AddonId);
+                var r = await AddonService.InstallAsync(s, Ml, pack, level2: true, progress, _cts!.Token);
+                if (r.NeedManual.Count > 0)
+                {
+                    new ManualDownloadWindow(r.NeedManual, s.DownloadsDir(Ml)) { Owner = _main }.ShowDialog();
+                    if (r.NeedManual.Any(i => i.Done)) r = await AddonService.InstallAsync(s, Ml, pack, level2: true, progress, _cts!.Token);
+                }
+                errors.AddRange(r.Errors);
+                left.AddRange(r.NeedManual.Where(i => !i.Done));
+            }
+            ProgressText.Text = errors.Count > 0 ? Failure(Loc.F("addon.errors", string.Join(Environment.NewLine, errors)), string.Join(Environment.NewLine, errors.Take(8)))
+                : left.Count > 0 ? "" : Loc.T("build.get.done");
+            if (left.Count > 0) AddTodo(ModsTodo(left.Count, left.Sum(i => i.Size), GetMissingAsync)); // not "translations"
+        }
+        catch (OperationCanceledException) { ProgressText.Text = Loc.T("inst.stopped"); }
+        catch (Exception ex) { ProgressText.Text = Failure(PlayerError.Say(ex), NetErrors.Describe(ex)); }
+        finally { await EndBusyAsync(); }
+    }
+
+    private Border Separator() => new() { Tag = "line", Height = 1, Background = (Brush)FindResource("Line"), Margin = new Thickness(0, 12, 0, 12) };
 
     /// <summary>One half of the Русский / English switch — a real button (mouse-up on a plain Border was lost after the install).</summary>
     private Button Segment(string text, bool selected, Action click)
@@ -547,7 +1100,7 @@ public partial class SetupView : UserControl
         {
             Content = text, Style = (Style)FindResource(selected ? "SegmentActive" : "SegmentButton"), // style v5: a segment
             Height = 32, MinWidth = 80, Padding = new Thickness(12, 0, 12, 0), Margin = new Thickness(0),
-            FontSize = 13, FontWeight = FontWeights.SemiBold, IsEnabled = !_busy, // Design 21.11: the selected (pink) one as bold as the other
+            FontSize = 13, FontWeight = FontWeights.SemiBold, IsEnabled = !_busy, // the selected (pink) one as bold as the other
         };
         b.Click += (_, _) => click();
         return b;
@@ -555,6 +1108,7 @@ public partial class SetupView : UserControl
 
     private void PickLang(string lang)
     {
+        if (SideBlocked) { SeparateBuild.Plan(Ml, KindOf(Pick)).Lang = lang; RenderComposition(); return; } // the new build's, not Current's
         var ru = ForThisVersion(Packs(() => Addons.Russian(Ml.Id)));
         if (Installed && !Updating && ru != null) _pendingLang = lang == AppliedLang(ru) ? null : lang;
         else { _main.Settings.ModlistLang[Ml.Id] = lang; _main.Settings.Save(); }
@@ -564,6 +1118,7 @@ public partial class SetupView : UserControl
     private void AdultClicked(AddonFile adult, bool want)
     {
         var s = _main.Settings;
+        if (SideBlocked) { SeparateBuild.Plan(Ml, KindOf(Pick)).Adult = want; RenderComposition(); return; }
         if (!(Installed && !Updating))
         {
             // before the install: remember the wish; age confirmation and levels come right after the install.
@@ -573,7 +1128,7 @@ public partial class SetupView : UserControl
             RenderComposition();
             return;
         }
-        // 0.1.21: switching 18+ off on a started game — saves made with it may lose the character's head (Fallout 4 chat, 24.11)
+        // 0.1.21: switching 18+ off on a started game — saves made with it may lose the character's head
         if (!want && AddonService.Prefs(s, adult).On
             && Views.Dialog.Show(_main, Loc.T("adult.off.saves"), Ml.Title, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
         {
@@ -585,168 +1140,11 @@ public partial class SetupView : UserControl
         RenderComposition();
     }
 
-    /// <summary>Video memory, read once in the background (WMI can take a second); null = not known yet.</summary>
-    private static double? _vramGb;
-    private static bool _vramAsked;
-
-    /// <summary>
-    /// 0.1.19 "Full graphics / Light" (Funky 21.11: "a light version — a switch with a recommendation"). Light = the
-    /// modlist's heavy pack is off. With 8 GB of video memory or less the light version is recommended — a line and the
-    /// option marked; the choice stays the player's and nothing is switched by itself.
-    /// </summary>
-    private Grid GraphicsRow(AddonFile heavy)
-    {
-        var s = _main.Settings;
-        var full = AddonService.Prefs(s, heavy).On;
-        var gb = Math.Max(1, (int)Math.Round(heavy.Mods.Sum(x => x.Archive.Size + x.Archives.Sum(p => p.Size)) * 2 / 1e9));
-        if (!_vramAsked)
-        {
-            _vramAsked = true;
-            _ = Task.Run(PcCheck.VramGb).ContinueWith(t => Dispatcher.BeginInvoke(() => { _vramGb = t.Result; RenderComposition(); }),
-                TaskContinuationOptions.OnlyOnRanToCompletion);
-        }
-        var recommendLight = _vramGb is > 0 and <= 8.5; // 8 GB cards report a little over 8
-        // Design mock-up state 1: before the install, with ≤ 8 GB and no choice of the player yet, Lightweight is picked in
-        // advance (an installed modlist never changes by itself)
-        if (recommendLight && full && !(Installed && !Updating) && !s.GraphicsChosen.Contains(Ml.Id))
-        {
-            AddonService.Prefs(s, heavy).On = full = false;
-            s.Save();
-        }
-        // Design mock-up 21.11: a row under the language; the selected option's hint; with ≤ 8 GB a cyan line and the
-        // "RECOMMENDED" badge on the light option (plus a cyan frame while it is not selected)
-        var row = Row(Loc.T("gfx.title"), Loc.T(full ? "gfx.full.hint" : "gfx.light.hint"), out var right);
-        if (recommendLight && row.Children[0] is StackPanel left)
-            left.Children.Add(new TextBlock { Text = Loc.F("gfx.recommend", Math.Round(_vramGb!.Value)), FontSize = 12, Foreground = (Brush)FindResource("Cyan"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) });
-        var seg = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        seg.Children.Add(Segment(Loc.T("gfx.full"), full, () => { if (!full) _ = GraphicsPickedAsync(heavy, true, gb); }));
-        var lite = Segment(Loc.T("gfx.light"), !full, () => { if (full) _ = GraphicsPickedAsync(heavy, false, gb); });
-        if (recommendLight && full) { lite.BorderBrush = (Brush)FindResource("Cyan"); lite.BorderThickness = new Thickness(1.5); }
-        if (recommendLight)
-        {
-            var holder = new Grid();
-            holder.Children.Add(lite);
-            holder.Children.Add(new Border
-            {
-                Background = (Brush)FindResource("Cyan"), CornerRadius = new CornerRadius(4), Padding = new Thickness(5, 1, 5, 1),
-                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, -10, 0, 0),
-                IsHitTestVisible = false,
-                Child = new TextBlock { Text = Loc.T("gfx.badge"), FontSize = 9, FontWeight = FontWeights.Bold, Foreground = (Brush)FindResource("Bg") },
-            });
-            seg.Children.Add(holder);
-        }
-        else seg.Children.Add(lite);
-        right.Child = new Border { Style = (Style)FindResource("SegmentHost"), Child = seg };
-        return row;
-    }
-
-    /// <summary>Installed: asks first (light: the heavy mods go off, files stay; full: they come back, downloaded if missing).</summary>
-    private async Task GraphicsPickedAsync(AddonFile heavy, bool full, int gb)
-    {
-        if (Installed && !Updating && Views.Dialog.Show(_main, full ? Loc.F("gfx.switch.full", gb) : Loc.T("gfx.switch.light"),
-                Loc.T("gfx.title"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.Yes) != MessageBoxResult.Yes) return;
-        _main.Settings.GraphicsChosen.Add(Ml.Id); // the player's own choice: no more picking in advance
-        await ExtraClickedAsync(heavy, full);
-        if (ProgressText.Text == Loc.T("comp.extra.on") || ProgressText.Text == Loc.T("comp.extra.off"))
-            ProgressText.Text = Loc.T(full ? "gfx.done.full" : "gfx.done.light");
-    }
-
-    /// <summary>
-    /// 0.1.21 (Funky 24.11 via the Cyberpunk chat): three versions — Standard / High / Ultra, Ultra by default.
-    /// Ultra = heavy and high on; High = heavy off, high on; Standard = both off. With little video memory a version is
-    /// recommended (≤ 6.5 GB Standard, ≤ 8.5 GB High; thresholds to be confirmed by the game chats' measurements).
-    /// </summary>
-    private Grid GraphicsRow3(AddonFile? heavy, AddonFile high)
-    {
-        var s = _main.Settings;
-        var levels = heavy != null ? 3 : 2; // no heavy pack (Neon 2.51 beta, Funky 12.12): Standard and High only
-        var level = heavy != null && AddonService.Prefs(s, heavy).On ? 2 : AddonService.Prefs(s, high).On ? 1 : 0;
-        if (!_hwAsked)
-        {
-            _hwAsked = true;
-            var dir = s.InstallDir(Ml);
-            _ = Task.Run(() => PcCheck.Read(dir)).ContinueWith(t => Dispatcher.BeginInvoke(() => { _hw = t.Result; RenderComposition(); }),
-                TaskContinuationOptions.OnlyOnRanToCompletion);
-        }
-        // Funky 24.11: not by the video card alone — the weakest part of the PC decides (video memory, RAM, processor, HDD)
-        var (recommend, reason) = Recommend(_hw);
-        if (recommend is { } r && level > r && !(Installed && !Updating) && !s.GraphicsChosen.Contains(Ml.Id))
-        {
-            if (heavy != null) AddonService.Prefs(s, heavy).On = r >= 2;
-            AddonService.Prefs(s, high).On = r >= 1;
-            s.Save();
-            level = r;
-        }
-        string[] keys = { "gfx3.standard", "gfx3.high", "gfx3.ultra" };
-        var row = Row(Loc.T("gfx3.title"), Loc.T("gfx3.load") + " " + Loc.T(keys[level] + ".hint"), out var right, stacked: true);
-        if (recommend != null && recommend.Value < levels && row.Children[0] is StackPanel left)
-            left.Children.Add(new TextBlock { Text = Loc.F("gfx3.recommend", reason, Loc.T(keys[recommend.Value])), FontSize = 12, Foreground = (Brush)FindResource("Cyan"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) });
-        var seg = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        for (var i = 0; i < levels; i++)
-        {
-            var target = i;
-            var b = Segment(Loc.T(keys[i]), level == i, () => { if (level != target) _ = GraphicsPicked3Async(heavy, high, target, keys[target]); });
-            if (recommend == i && level != i) { b.BorderBrush = (Brush)FindResource("Cyan"); b.BorderThickness = new Thickness(1.5); }
-            seg.Children.Add(b);
-        }
-        right.Child = new Border { Style = (Style)FindResource("SegmentHost"), Child = seg };
-        return row;
-    }
-
-    private static HardwareInfo? _hw;
-    private static bool _hwAsked;
-
-    /// <summary>The suggested version (0 Standard, 1 High; null = Ultra is fine) and the weakest part that decided it.
-    /// Thresholds are a first guess, to be tuned by the game chats' measurements.</summary>
-    private static (int? Level, string Reason) Recommend(HardwareInfo? h)
-    {
-        if (h == null) return (null, "");
-        var parts = new List<(int Level, string Why)>();
-        if (h.VramGb > 0) parts.Add((h.VramGb <= 6.5 ? 0 : h.VramGb <= 8.5 ? 1 : 2, Loc.F("gfx3.why.vram", Math.Round(h.VramGb))));
-        if (h.RamGb > 0) parts.Add((h.RamGb < 12 ? 0 : h.RamGb < 24 ? 1 : 2, Loc.F("gfx3.why.ram", Math.Round(h.RamGb))));
-        if (h.Threads > 0) parts.Add((h.Threads < 8 ? 0 : h.Threads < 12 ? 1 : 2, Loc.F("gfx3.why.cpu", h.Threads)));
-        if (h.Ssd == false) parts.Add((1, Loc.T("gfx3.why.hdd")));
-        // 0.1.9 (support 025, 26.11): 16 GB of RAM together with an 8 GB card ran out of memory on the full modlist
-        // (under 1.2 GB of RAM free, video memory full) — each alone says High, both at once: Standard
-        if (h.RamGb is > 0 and < 24 && h.VramGb is > 0 and <= 8.5)
-            parts.Add((0, Loc.F("gfx3.why.both", Math.Round(h.RamGb), Math.Round(h.VramGb))));
-        if (parts.Count == 0) return (null, "");
-        var worst = parts.OrderBy(p => p.Level).First();
-        return worst.Level >= 2 ? (null, "") : (worst.Level, worst.Why);
-    }
-
-    private async Task GraphicsPicked3Async(AddonFile? heavy, AddonFile high, int level, string key)
-    {
-        if (Installed && !Updating && Views.Dialog.Show(_main, Loc.F("gfx3.switch", Loc.T(key)),
-                Loc.T("gfx.title"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.Yes) != MessageBoxResult.Yes) return;
-        _main.Settings.GraphicsChosen.Add(Ml.Id);
-        // turn off first (nothing to download), then on
-        if (heavy != null && level < 2 && AddonService.Prefs(_main.Settings, heavy).On) await ExtraClickedAsync(heavy, false);
-        if (level < 1 && AddonService.Prefs(_main.Settings, high).On) await ExtraClickedAsync(high, false);
-        if (level >= 1 && !AddonService.Prefs(_main.Settings, high).On) await ExtraClickedAsync(high, true);
-        if (heavy != null && level >= 2 && !AddonService.Prefs(_main.Settings, heavy).On) await ExtraClickedAsync(heavy, true);
-        ProgressText.Text = Loc.F("gfx3.done", Loc.T(key));
-    }
-
-    /// <summary>For --shots (the install guide video): a sample PC for the Standard / High / Ultra hint.</summary>
-    internal static void ShotHardware(HardwareInfo h) { _hw = h; _hwAsked = true; }
-
-    /// <summary>For --shots: the graphics row with a test pack and a 6 GB card (the light version recommended).</summary>
-    internal Grid ShotGraphicsRow(AddonFile heavy, double vramGb, bool full)
-    {
-        _vramAsked = true;
-        _vramGb = vramGb;
-        var s = _main.Settings;
-        AddonService.Prefs(s, heavy).On = full;
-        var chosen = s.GraphicsChosen.Add(Ml.Id); // the state as drawn, without picking in advance
-        try { return GraphicsRow(heavy); }
-        finally { if (chosen) s.GraphicsChosen.Remove(Ml.Id); }
-    }
-
     /// <summary>HD planets: before the install only the wish is kept; installed — download / switch on, or switch off.</summary>
     private async Task ExtraClickedAsync(AddonFile hd, bool want)
     {
         var s = _main.Settings;
+        if (SideBlocked) { SeparateBuild.Plan(Ml, KindOf(Pick)).Packs[hd.AddonId] = want; RenderComposition(); return; }
         if (!(Installed && !Updating))
         {
             AddonService.Prefs(s, hd).On = want;
@@ -761,7 +1159,8 @@ public partial class SetupView : UserControl
             if (!want) { AddonService.Disable(s, Ml, hd); ProgressText.Text = Loc.T("comp.extra.off"); }
             else
             {
-                var progress = new Progress<string>(t => { ProgressText.Text = Loc.T("comp.extra.working"); LogLine.Text = t; });
+                var progress = new UiProgress<string>(t => { ProgressText.Text = Loc.T("comp.extra.working"); LogLine.Text = t; });
+                AddonService.NewRun("pack " + hd.AddonId);
                 var r = await AddonService.InstallAsync(s, Ml, hd, level2: false, progress, _cts!.Token);
                 if (r.NeedManual.Count > 0)
                 {
@@ -769,12 +1168,15 @@ public partial class SetupView : UserControl
                     if (r.NeedManual.Any(i => i.Done)) r = await AddonService.InstallAsync(s, Ml, hd, level2: false, progress, _cts!.Token);
                 }
                 ProgressText.Text = r.Errors.Count > 0 ? Failure(Loc.F("addon.errors", string.Join(Environment.NewLine, r.Errors)), string.Join(Environment.NewLine, r.Errors.Take(8)))
-                    : r.NeedManual.Any(i => !i.Done) ? Loc.F("comp.lang.notdownloaded", r.NeedManual.Count(i => !i.Done))
+                    : r.NeedManual.Any(i => !i.Done) ? ""
                     : Loc.T("comp.extra.on");
+                // the voice-over has its own card (VoicePending); it was "translations not downloaded" for any pack
+                if (!AddonService.IsVoice(Ml, hd) && r.NeedManual.Where(i => !i.Done).ToList() is { Count: > 0 } left)
+                    AddTodo(ModsTodo(left.Count, left.Sum(i => i.Size), () => ExtraClickedAsync(hd, true)));
             }
         }
         catch (OperationCanceledException) { ProgressText.Text = Loc.T("inst.stopped"); }
-        catch (Exception ex) { ProgressText.Text = Failure(ex.Message, NetErrors.Describe(ex)); }
+        catch (Exception ex) { ProgressText.Text = Failure(PlayerError.Say(ex), NetErrors.Describe(ex)); }
         finally { await EndBusyAsync(); }
     }
 
@@ -786,14 +1188,14 @@ public partial class SetupView : UserControl
         try
         {
             ProgressText.Text = Loc.T("trans.building");
-            var progress = new Progress<string>(t => LogLine.Text = t);
+            var progress = new UiProgress<string>(t => LogLine.Text = t);
             var r = await TranslationService.BuildAsync(s, Ml, progress, _cts!.Token);
             ProgressText.Text = r.Skipped ? Loc.T("trans.skipped")
                 : r.Error != null ? Loc.F("trans.failed", r.Error)
                 : Loc.F("trans.done", r.Made);
         }
         catch (OperationCanceledException) { ProgressText.Text = Loc.T("inst.stopped"); }
-        catch (Exception ex) { ProgressText.Text = ex.Message; }
+        catch (Exception ex) { ProgressText.Text = PlayerError.Say(ex); }
         finally { await EndBusyAsync(); }
     }
 
@@ -806,12 +1208,16 @@ public partial class SetupView : UserControl
         BeginBusy();
         try
         {
-            ProgressText.Text = await ApplyLanguageAsync(ru, lang);
+            // the language first: the profile is written by it (our Russian folders stayed on after "English")
+            var was = _main.Settings.ModlistLang.TryGetValue(Ml.Id, out var old) ? old : null;
             _main.Settings.ModlistLang[Ml.Id] = lang;
+            try { ProgressText.Text = await ApplyLanguageAsync(ru, lang); }
+            catch { if (was == null) _main.Settings.ModlistLang.Remove(Ml.Id); else _main.Settings.ModlistLang[Ml.Id] = was; throw; }
             _main.Settings.Save();
             _pendingLang = null;
+            SeparatorSwitch.Apply(_main.Settings, Ml); // our separators take the names of the new language
         }
-        catch (Exception ex) { ProgressText.Text = ex.Message; }
+        catch (Exception ex) { ProgressText.Text = PlayerError.Say(ex); }
         finally { await EndBusyAsync(); }
     }
 
@@ -821,10 +1227,15 @@ public partial class SetupView : UserControl
         var s = _main.Settings;
         if (lang == "en")
         {
+            var had = AddonService.Prefs(s, ru).On;
             AddonService.Disable(s, Ml, ru);
-            return Loc.T("comp.lang.done.en");
+            AddonService.RenameForLanguage(s, Ml);
+            return had ? Loc.T("comp.lang.done.en") : ""; // an English install had no translations, nothing to say
         }
-        var progress = new Progress<string>(t => { ProgressText.Text = Loc.T("comp.lang.working"); LogLine.Text = t; });
+        AddonService.RenameForLanguage(s, Ml);
+        var progress = new UiProgress<string>(t => { ProgressText.Text = Loc.T("comp.lang.working"); LogLine.Text = t; });
+        AddonService.NewRun("pack " + ru.AddonId);
+        TranslationService.Last = null;
         var r = await AddonService.InstallAsync(s, Ml, ru, level2: false, progress, CancellationToken.None);
         if (r.NeedManual.Count > 0)
         {
@@ -833,7 +1244,8 @@ public partial class SetupView : UserControl
             if (r.NeedManual.Any(i => i.Done)) r = await AddonService.InstallAsync(s, Ml, ru, level2: false, progress, CancellationToken.None);
         }
         var lines = new List<string> { Loc.F("comp.lang.done.ru", Loc.Translations(r.Installed)) };
-        if (r.NeedManual.Count > 0) lines.Add(Loc.F("comp.lang.notdownloaded", r.NeedManual.Count));
+        if (TranslationService.Last?.Error is { } names) lines.Add(Loc.F("trans.failed", names)); // never "done" in silence
+        if (r.NeedManual.Count > 0) AddTodo(LangTodo(r.NeedManual.Count, ru));
         if (r.Errors.Count > 0) lines.Add(Loc.F("addon.errors", string.Join("\n", r.Errors)));
         return string.Join("\n", lines);
     }
@@ -849,12 +1261,13 @@ public partial class SetupView : UserControl
         if (ru != null)
         {
             var lang = s.LangOf(Ml.Id);
+            var done = ProgressText.Text; // "✓ The modlist is installed" and what is said under it stay; the language line goes below
             if (Mo2Profile.IsNexusList(Ml))
-                ProgressText.Text = await ApplyLanguageAsync(ru, lang); // mods of the other language stay on disk, switched off
+                ProgressText.Text = (done + "\n" + await ApplyLanguageAsync(ru, lang)).TrimEnd('\n'); // mods of the other language stay on disk, switched off
             else
             {
                 AddonService.Prefs(s, ru).On = false; // the install just removed the pack's mods
-                if (lang == "ru") ProgressText.Text = await ApplyLanguageAsync(ru, "ru");
+                if (lang == "ru") ProgressText.Text = done + "\n" + await ApplyLanguageAsync(ru, "ru");
             }
         }
         // Neon Nights (Wabbajack install wipes extra mods): ticked optional packs go on top again — the Russian
@@ -864,7 +1277,8 @@ public partial class SetupView : UserControl
             {
                 var p = ForThisVersion(pack);
                 if (p == null || !AddonService.Prefs(s, p).On || (kind == "voice" && s.LangOf(Ml.Id) != "ru")) continue;
-                var progress = new Progress<string>(t => { ProgressText.Text = Loc.T("comp.extra.working"); LogLine.Text = t; });
+                var progress = new UiProgress<string>(t => { ProgressText.Text = Loc.T("comp.extra.working"); LogLine.Text = t; });
+                AddonService.NewRun("pack " + p.AddonId);
                 var r = await AddonService.InstallAsync(s, Ml, p, level2: false, progress, CancellationToken.None);
                 if (r.NeedManual.Count > 0)
                 {
@@ -872,7 +1286,7 @@ public partial class SetupView : UserControl
                     if (r.NeedManual.Any(i => i.Done)) await AddonService.InstallAsync(s, Ml, p, level2: false, progress, CancellationToken.None);
                 }
             }
-        var adult = ForThisVersion(Packs(() => Addons.Adult(Ml.Id)));
+        var adult = AdultInside ? null : ForThisVersion(Packs(() => Addons.Adult(Ml.Id)));
         if (adult != null && (s.AdultWanted.Contains(Ml.Id) || AddonService.Prefs(s, adult).On))
         {
             s.AdultWanted.Remove(Ml.Id);
@@ -886,16 +1300,19 @@ public partial class SetupView : UserControl
         if (_checking || !Ml.IsReleased) return;
         var checkedId = Ml.Id;
         _checking = true;
+        CheckSummary.Visibility = Visibility.Collapsed; // not the last modlist's verdict while this one is checked
         CheckList.Children.Clear();
         CheckList.Children.Add(new TextBlock { Text = Loc.T("check.running"), Foreground = (Brush)FindResource("Muted") });
-        InstallButton.IsEnabled = ReinstallButton.IsEnabled = false;
+        ReinstallButton.IsEnabled = false;
+        if (!_busy) ApplyMode(); // INSTALL as it is while checking, no "Log in" button under it
         try
         {
             _checks = await SystemCheck.RunAllAsync(_main.Settings, Ml, CancellationToken.None);
+            if (DlcService.All(Ml).Count > 0 && checkedId == Ml.Id) RenderComposition(); // an expansion found or gone
         }
         catch (Exception ex)
         {
-            _checks = new List<CheckItem> { new(CheckState.Error, ex.Message) };
+            _checks = new List<CheckItem> { new(CheckState.Error, PlayerError.Say(ex)) };
         }
         finally
         {
@@ -914,7 +1331,7 @@ public partial class SetupView : UserControl
     private bool _detailsOpen;
 
     /// <summary>
-    /// iOS style (Design mockups 8 and 8б, Advisor 11.12): the summary counts only the checks — "All set" without numbers, or
+    /// iOS style: the summary counts only the checks — "All set" without numbers, or
     /// "Needs fixing: Nexus login, …" by name; the problems first and open, then "Details: 9 checks passed" with the green rows and
     /// the service lines folded under it, then the hints ("Found 2 copies", how the files download) open. A hint is not a check.
     /// </summary>
@@ -934,7 +1351,7 @@ public partial class SetupView : UserControl
         CheckSummaryText.Foreground = ThemeColors.Res(bad ? "CheckSummaryBadText" : "CheckSummaryOkText");
         CheckSummaryText.Text = bad
             ? "! " + Loc.F("check.needfix", string.Join(", ", problems.Select(c => c.Short ?? c.Title)))
-            : "✓ " + Loc.T("check.allset");
+            : "✓ " + Loc.T(AllSetKey(Mo2Profile.IsNexusList(Ml), WabbajackService.IsNexusLoggedIn));
 
         foreach (var c in problems) CheckList.Children.Add(CheckRow(c));
         if (folded.Count > 0)
@@ -952,15 +1369,15 @@ public partial class SetupView : UserControl
         foreach (var c in hints) CheckList.Children.Add(CheckRow(c));
     }
 
-    private bool IsNexusRow(CheckItem c) => c.State == CheckState.Error && c.Title == Loc.T("check.nexus.no");
+    private bool IsNexusRow(CheckItem c) => c.State != CheckState.Ok && c.Title == Loc.T("check.nexus.no"); // a hint, not a stop
 
     private Border CheckRow(CheckItem c)
     {
         if (c.Tool != null || c.Admin != null || c.PickGame || c.Copies != null) return ToolRow(c);
         var error = c.State == CheckState.Error;
         var okState = c.State == CheckState.Ok;
-        // a hint: a soft cyan plate, the title in the link colour (mockup 8, "Found 2 copies")
-        if (!error && !okState && !string.IsNullOrEmpty(c.Hint)) return Plate(c.Title, c.Hint, null);
+        // a hint: a soft cyan plate, the title in the link colour (mockup 8, "Found 2 copies"); the Nexus login keeps its row
+        if (!error && !okState && !string.IsNullOrEmpty(c.Hint) && !IsNexusRow(c)) return Plate(c.Title, c.Hint, null);
         // a row with a thin line under it: a green tick on green 16 %, a cyan "i", an orange "!" (a problem: mockup 8б)
         var icon = new Border
         {
@@ -1071,12 +1488,26 @@ public partial class SetupView : UserControl
     internal Border ShotToolRow(RequiredTool tool) =>
         ToolRow(new CheckItem(CheckState.Error, Loc.F("check.tool.no", tool.Name), SystemCheck.ToolHint(tool), tool));
 
+    /// <summary>For --shots (stage 1): any check row with test data.</summary>
+    internal Border ShotCheckRow(CheckItem c) => CheckRow(c);
+
     /// <summary>For --shots: the "Run as administrator" row with test data (the button does nothing here).</summary>
     internal Border ShotAdminRow(string exe, string gameExe) =>
         ToolRow(new CheckItem(CheckState.Warning, Loc.F("admin.flag.title", gameExe),
             Loc.T("admin.flag.hint") + "\n" + AdminFlag.Steps(new AdminFlag.Found(exe, true, false)), Admin: new AdminFlag.Found("", false, false)));
 
-    private void Recheck_Click(object sender, RoutedEventArgs e) => _ = RunChecksAsync();
+    private async void Recheck_Click(object sender, RoutedEventArgs e)
+    {
+        await RunChecksAsync();
+        // "Check again" is the player's click, so the Nexus login is checked again too (one file),
+        // e.g. after buying Premium on the same account
+        if (!_busy && Mo2Profile.IsNexusList(Ml) && WabbajackService.IsNexusLoggedIn)
+        {
+            NexusPremiumCheck.Forget();
+            await CheckNexusLoginAsync(afterLogin: false, quiet: true);
+            _main.RefreshNexus();
+        }
+    }
 
     private void GameFolder_Click(object sender, RoutedEventArgs e)
     {
@@ -1133,7 +1564,7 @@ public partial class SetupView : UserControl
         ToolRow(new CheckItem(CheckState.Warning, Loc.F("check.game.copies", 2, ml.Game), Loc.F("check.game.copies.hint", @"D:\Games\Starfield", ml.GameVersion),
             Copies: new() { new FoundGame(@"D:\Games\Starfield", ml.GameVersion), new FoundGame(@"E:\Games\Starfield", "1.15.222") }));
 
-    /// <summary>"Mod archives will be saved to: …"; Funky 12.12: when some are already there (the other variant's folder, an
+    /// <summary>"Mod archives will be saved to: …"; when some are already there (the other variant's folder, an
     /// earlier try), how much is on the disk and how much is left to download.</summary>
     private void ShowDownloads()
     {
@@ -1146,14 +1577,17 @@ public partial class SetupView : UserControl
             const double gb = 1024.0 * 1024 * 1024;
             var get = t.Result.Get;
             AppLog.Write($"archives {ml.Id}: on disk {t.Result.HaveCount} ({t.Result.Have} bytes), to download {get} bytes, {dir}");
-            // 12.12 (Nova update): none of the needed archives on disk yet: still say how much will be downloaded
+            // an installed build with nothing to update downloads nothing; archives deleted after
+            // the install must not bring back "To download 56 GB" — only where the archives are kept
+            if (DownloadsSizeHidden(s.IsInstalled(ml), s.IsInstalled(ml) && s.NeedsUpdate(ml), get)) return;
+            // (Nova update): none of the needed archives on disk yet: still say how much will be downloaded
             if (t.Result.HaveCount == 0)
             {
                 if (get > 0) DownloadsText.Text = Loc.F("setup.downloads.get", dir, (get >= gb ? (get / gb).ToString("0.#", Loc.Num) + (Loc.Lang == "en" ? " GB" : " ГБ")
                     : Math.Max(1, get / (1024 * 1024)).ToString(Loc.Num) + (Loc.Lang == "en" ? " MB" : " МБ")));
                 return;
             }
-            // Advisor 12.12: under 1 GB in MB; nothing left: its own line
+            // under 1 GB in MB; nothing left: its own line
             string Size(long bytes) => bytes >= gb ? (bytes / gb).ToString("0.#", Loc.Num) + (Loc.Lang == "en" ? " GB" : " ГБ")
                 : Math.Max(1, bytes / (1024 * 1024)).ToString(Loc.Num) + (Loc.Lang == "en" ? " MB" : " МБ");
             DownloadsText.Text = Loc.F((s.SharedDownloads(ml) ? "setup.downloads.shared" : "setup.downloads.have") + (get <= 0 ? ".none" : ""), dir,
@@ -1161,9 +1595,13 @@ public partial class SetupView : UserControl
         }, TaskScheduler.FromCurrentSynchronizationContext());
     }
 
+    /// <summary>no "to download" size on the page of an installed build that has no update (tests 132).</summary>
+    internal static bool DownloadsSizeHidden(bool installed, bool updating, long get) => installed && !updating && get > 0;
+
     private void ApplyFolder(string dir)
     {
         _main.Settings.SetInstallDir(Ml, dir);
+        _main.Settings.FreeDownloads(Ml); // the archives follow the new folder
         FolderBox.Text = _main.Settings.InstallDir(Ml);
         ShowDownloads();
         _ = RunChecksAsync();
@@ -1202,7 +1640,7 @@ public partial class SetupView : UserControl
             ContinueHint.Text = ""; // "the install continues next time" is about installing, not this download
             try
             {
-                var dl = new Progress<int>(p =>
+                var dl = new UiProgress<int>(p =>
                 {
                     ProgressText.Text = Loc.F("inst.wj.download", p);
                     ProgressFill.Width = ((FrameworkElement)ProgressFill.Parent).ActualWidth * p / 100.0;
@@ -1211,7 +1649,7 @@ public partial class SetupView : UserControl
             }
             catch (Exception ex)
             {
-                ProgressText.Text = Failure(Loc.F("inst.failed", ex.Message), NetErrors.Describe(ex));
+                ProgressText.Text = Failure(PlayerError.Say(ex), NetErrors.Describe(ex));
                 NexusButton.IsEnabled = true;
                 return;
             }
@@ -1229,7 +1667,7 @@ public partial class SetupView : UserControl
     /// After "Log in to Nexus" the player logs in inside Wabbajack. The main window watches the login file and calls
     /// <see cref="NexusChanged"/> the moment it appears — INSTALL lights up by itself, no need to close Wabbajack or click anything.
     /// </summary>
-    private void WaitForNexusLogin() => _waitingLogin = !WabbajackService.IsNexusLoggedIn;
+    internal void WaitForNexusLogin() => _waitingLogin = !WabbajackService.IsNexusLoggedIn;
 
     /// <summary>The Nexus login appeared or was removed (from any page): re-run the checks.</summary>
     public void NexusChanged(bool loggedIn)
@@ -1237,19 +1675,137 @@ public partial class SetupView : UserControl
         if (loggedIn && _waitingLogin)
         {
             _waitingLogin = false;
-            if (!_busy) ProgressText.Text = Loc.T("nexus.login.done");
+            if (!_busy) ProgressText.Text = Loc.F("nexus.login.done", ContinueButtonName());
+            if (!_busy) _ = CheckAfterLoginAsync();
         }
         if (!_busy) _ = RunChecksAsync();
     }
 
-    private void Install_Click(object sender, RoutedEventArgs e)
+    /// <summary>right after the player's login, the check says whether files will download by themselves.</summary>
+    private async Task CheckAfterLoginAsync()
     {
-        if (Updating) _ = InstallAsync(_main.Settings.UpdateDir(Ml));
+        await CheckNexusLoginAsync(afterLogin: true);
+        _main.RefreshNexus();
+    }
+
+    private async void Install_Click(object sender, RoutedEventArgs e)
+    {
+        // pressed while the check runs: wait for it; it found a stop (no game…), INSTALL turns grey with the reason and nothing starts
+        if (_checking)
+        {
+            InstallButton.IsEnabled = false;
+            while (_checking) await Task.Delay(200);
+            ApplyMode();
+            if (!InstallButton.IsEnabled) return;
+        }
+        if (SideBlocked) _ = InstallSeparateAsync();
+        else if (Updating) _ = InstallAsync(_main.Settings.UpdateDir(Ml));
         else if (Installed || Found) _ = VerifyAsync();
         else _ = InstallAsync();
     }
 
     private void Play_Click(object sender, RoutedEventArgs e) => _main.PlaySelected();
+
+    /// <summary>the picked build into its own folder next to the one the player has. Big game files both hold
+    /// byte for byte are shared (hard links), the rest is this build's own copy. Stopped at any step: the build the player had is
+    /// in use again as it was, the card shows CONTINUE.</summary>
+    private bool _spaceChecked;
+
+    /// <summary>Installed, and "Build it yourself" is not: its mod list is a draft by the catalog's lists.</summary>
+    private bool CustomDraftMode => Installed && ChoiceShown && !SeparateBuild.Installed(_main.Settings, Ml, SeparateBuild.Custom)
+        && !SeparateBuild.Started(_main.Settings, Ml, SeparateBuild.Custom);
+
+    private bool ShowCustomDraft()
+    {
+        var s = _main.Settings;
+        var prev = Addons.CurrentFor;
+        Addons.CurrentFor = Ml.Id; // the catalog's lists, not the pinned ones of the installed build
+        try
+        {
+            var start = CustomStart(s, Ml);
+            // a copy of the settings with the draft as the choice: the window reads it, nothing of it is saved
+            var copy = System.Text.Json.JsonSerializer.Deserialize<Settings>(System.Text.Json.JsonSerializer.Serialize(s))!;
+            copy.ModChoices.Remove(Ml.Id);
+            if (start != null)
+            {
+                var diff = ModChoices.Items(copy, Ml).Where(i => !i.Core && i.DlcNeeded.Length == 0 && start.TryGetValue(i.Folder, out var on) && on != i.DefaultOn)
+                    .ToDictionary(i => i.Folder, i => start[i.Folder], StringComparer.OrdinalIgnoreCase);
+                if (diff.Count > 0) copy.ModChoices[Ml.Id] = diff;
+            }
+            return ModsWindow.Show(_main, copy, Ml, custom: true, draft: d => { s.CustomDraft[Ml.Id] = d; s.Save(); });
+        }
+        finally { Addons.CurrentFor = prev; }
+    }
+
+    /// <summary>What "Build it yourself" installs with, by the catalog's lists (tests 138): the player's draft, else the required
+    /// mods only, else (no "core" list) the full set.</summary>
+    internal static Dictionary<string, bool>? CustomStart(Settings s, Modlist m)
+    {
+        var prev = Addons.CurrentFor;
+        Addons.CurrentFor = m.Id;
+        try
+        {
+            if (s.CustomDraft.TryGetValue(m.Id, out var d) && d.Count > 0) return new Dictionary<string, bool>(d, StringComparer.OrdinalIgnoreCase);
+            return ModChoices.CoreOnly(s, m);
+        }
+        finally { Addons.CurrentFor = prev; }
+    }
+
+    private async Task InstallSeparateAsync()
+    {
+        var s = _main.Settings;
+        var kind = KindOf(Pick);
+        var dir = SeparateBuild.NewDir(s, Ml, kind);
+        // "Build it yourself" starts from the required mods only; the player switches the rest on in the mod list
+        // (no "core" list yet: the player's choices as they are, the full set)
+        // by the catalog's lists (CustomStart), never the pinned ones of the build the player has; the player's draft first
+        var choices = kind == SeparateBuild.Custom && !SeparateBuild.Started(s, Ml, kind)
+            ? CustomStart(s, Ml) ?? (s.ModChoices.TryGetValue(Ml.Id, out var c) ? new Dictionary<string, bool>(c, StringComparer.OrdinalIgnoreCase) : null) : null;
+        if (kind == SeparateBuild.Custom) s.CustomDraft.Remove(Ml.Id);
+        SeparateBuild.Begin(s, Ml, kind, dir, choices);
+        try
+        {
+            // what it really takes on the disk, with the shared files and without (another disk), before anything starts
+            var root = Path.GetPathRoot(Path.GetFullPath(dir)) ?? "C:\\";
+            var full = DiskSpace.Needs(s, Ml).Where(x => x.Key.Equals(root, StringComparison.OrdinalIgnoreCase)).Sum(x => x.Value);
+            var twinRoot = SeparateBuild.Twin(s, Ml)?.Invoke("") is { } tw ? Path.GetPathRoot(tw) : null;
+            var shared = string.Equals(twinRoot, root, StringComparison.OrdinalIgnoreCase) ? SeparateBuild.Shareable(s, Ml) : 0;
+            var real = Math.Max(0, full - shared);
+            var free = new DriveInfo(root).AvailableFreeSpace;
+            const long Gb = 1L << 30;
+            string G(long b) => ((b + Gb / 2) / Gb).ToString();
+            AppLog.Write($"build: {Ml.Id} {kind} into {dir}: about {G(full)} GB, shared {G(shared)} GB, free {G(free)} GB");
+            if (free < real + 2 * Gb)
+            {
+                Dialog.Show(_main, Loc.F("build.side.nospace", root.TrimEnd('\\'), G(real), G(free)), Loc.T("disk.short.title"), MessageBoxButton.OK, MessageBoxImage.Warning);
+                SeparateBuild.Back(s, Ml);
+                ApplyMode();
+                return;
+            }
+            if (Dialog.Show(_main, Loc.F("build.side.space", dir, G(real)), Loc.T("build.side.title"), MessageBoxButton.YesNo, MessageBoxImage.Question,
+                    MessageBoxResult.Yes, Loc.T("setup.install"), Loc.T("inst.wj.reinstall.no")) != MessageBoxResult.Yes)
+            {
+                SeparateBuild.Back(s, Ml);
+                ApplyMode();
+                return;
+            }
+            FolderBox.Text = dir;
+            AddonService.LinkTwin = SeparateBuild.Twin(s, Ml);
+            AddonService.LinkedBytes = 0;
+            _spaceChecked = true;
+            try { await InstallAsync(); }
+            finally { AddonService.LinkTwin = null; _spaceChecked = false; }
+            AppLog.Write($"build: {Ml.Id} {kind}: {G(AddonService.LinkedBytes)} GB shared with the other build");
+        }
+        catch (Exception ex) { ProgressText.Text = PlayerError.Say(ex); }
+        finally
+        {
+            if (Installed) SeparateBuild.Finished(s, Ml);
+            else SeparateBuild.Back(s, Ml); // stopped: the build the player had, CONTINUE on the card
+            FolderBox.Text = s.InstallDir(Ml);
+            ApplyMode();
+        }
+    }
 
     private void Reinstall_Click(object sender, RoutedEventArgs e)
     {
@@ -1261,8 +1817,11 @@ public partial class SetupView : UserControl
     {
         _busyMl = _main.Selected;
         _busy = true;
+        _todo.Clear(); // a new action: what it leaves is said at its end
         ContinueHint.Text = Loc.T("inst.continue");
         DoneTelegram.Visibility = Visibility.Collapsed;
+        LogLine.Text = "";
+        ProgressText.ClearValue(TextBlock.ForegroundProperty);
         DetailsLink.Visibility = DetailsText.Visibility = Visibility.Collapsed;
         _cts = new CancellationTokenSource();
         RecheckButton.IsEnabled = BrowseButton.IsEnabled = FolderBox.IsEnabled = false;
@@ -1270,6 +1829,7 @@ public partial class SetupView : UserControl
         ProgressPanel.Visibility = Visibility.Visible;
         ProgressPercent.Text = "";
         ProgressFill.Width = 0;
+        _lastPct = 0;
         ProgressFill.Background = new LinearGradientBrush(ThemeColors.Pink, ThemeColors.Cyan, 0); // 0.1.22: the theme colours
         ApplyMode();
     }
@@ -1283,29 +1843,167 @@ public partial class SetupView : UserControl
         CancelButton.Visibility = Visibility.Collapsed;
         RecheckButton.IsEnabled = BrowseButton.IsEnabled = FolderBox.IsEnabled = true;
         if (finished != null && finished.Id != _main.Selected.Id) ResetForModlist();
+        if (ProgressText.Text.Length == 0) ProgressPanel.Visibility = Visibility.Collapsed; // a card says it, no empty bar
+        RenderTodo();
         await RunChecksAsync();
     }
 
-    private Progress<InstallProgress> MakeProgress() => new(p =>
+    /// <summary>how far the running install got (0..1), kept for the bar after "Pause" or the limit.</summary>
+    private double _lastPct;
+
+    /// <summary>a stopped install (paused, the limit, waiting for the player): the line, and the bar on
+    /// the percent it had reached, not empty.</summary>
+    /// <summary>The green line over the check list when nothing stops the install: a Nexus modlist without the login yet says
+    /// the PC is ready and the login is left (not "All set").</summary>
+    internal static string AllSetKey(bool nexusList, bool loggedIn) => nexusList && !loggedIn ? "check.allset.nologin" : "check.allset";
+
+    private System.Windows.Threading.DispatcherTimer? _waitTimer;
+
+    /// <summary>Nexus asked to wait (its limit): until that time INSTALL / CONTINUE is grey (the install goes on by itself
+    /// then); at that time the page is drawn again and the button works.</summary>
+    internal bool NexusWaiting() => NexusWaitingAt(_main.Settings, DateTime.Now, this);
+
+    internal static bool NexusWaitingAt(Settings s, DateTime now, SetupView? page = null)
     {
-        if (p.Downloaded < 0) { if (!string.IsNullOrWhiteSpace(p.LogLine)) LogLine.Text = p.LogLine; return; } // text only, keep the bar
+        if (s.NexusWaitUntil is not { } until || until <= now) return false;
+        if (page != null && page._waitTimer == null)
+        {
+            page._waitTimer = new System.Windows.Threading.DispatcherTimer { Interval = until - now + TimeSpan.FromSeconds(1) };
+            page._waitTimer.Tick += (_, _) => { page._waitTimer?.Stop(); page._waitTimer = null; page.ApplyMode(); };
+            page._waitTimer.Start();
+        }
+        return true;
+    }
+
+    internal void ShowStopped(string text)
+    {
+        ProgressPanel.Visibility = Visibility.Visible;
+        DoneTelegram.Visibility = Visibility.Collapsed;
+        ProgressText.Text = text;
+        ProgressText.ClearValue(TextBlock.ForegroundProperty);
+        LogLine.Text = "";
+        ContinueHint.Text = "";
+        var part = InstallState.PercentOf(_main.Settings, Ml);
+        ProgressPercent.Text = part > 0 ? $"{(int)(part * 100)}%" : "";
+        Dispatcher.BeginInvoke(new Action(() => ProgressFill.Width = ((FrameworkElement)ProgressFill.Parent).ActualWidth * part), System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
+    private UiProgress<InstallProgress> MakeProgress() => new(p =>
+    {
+        if (p.Downloaded < 0) { if (!string.IsNullOrWhiteSpace(p.LogLine)) LogLine.Text = p.LogLine; NetLook(); return; } // text only, keep the bar
         ProgressText.Text = p.Total > 0 ? $"{p.Status} · {Loc.F("inst.downloaded", p.Downloaded, p.Total)}" : p.Status;
+        NetLook();
         var pct = p.Total > 0 ? Math.Min(100, p.Downloaded * 100 / p.Total) : 0;
+        if (p.Total > 0) _lastPct = pct / 100.0;
         ProgressPercent.Text = p.Total > 0 ? pct + "%" : "";
         ProgressFill.Width = ((FrameworkElement)ProgressFill.Parent).ActualWidth * pct / 100.0;
         if (!string.IsNullOrWhiteSpace(p.LogLine)) LogLine.Text = p.LogLine;
     });
 
+    /// <summary>(sketch "Если пропал интернет"): while the connection is gone the title says so in orange, the line under it
+    /// says the install goes on by itself; the bar stays where it was.</summary>
+    private void NetLook()
+    {
+        if (AddonService.NetworkDown && _busy)
+        {
+            ProgressText.Text = Loc.T("inst.net.waiting");
+            ProgressText.Foreground = (Brush)FindResource("PcWarning");
+        }
+        else ProgressText.ClearValue(TextBlock.ForegroundProperty);
+    }
+
     private void DoneTelegram_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(Catalog.TelegramRu); // shown in Russian only
 
-    /// <summary>Shots (guides, 10.12): the progress panel as after a finished install ("Done!").</summary>
+    /// <summary>Shots: the progress panel with a status line and the line under it.</summary>
+    /// <summary>a short answer on a page where the progress panel may be folded (before an install): it must show.</summary>
+    internal void Note(string text)
+    {
+        ProgressPanel.Visibility = Visibility.Visible;
+        ProgressText.ClearValue(TextBlock.ForegroundProperty);
+        ProgressText.Text = text;
+        LogLine.Text = "";
+        ApplyMode();
+        ContinueHint.Text = ""; // not "the install goes on": none is running
+    }
+
+    /// <summary>Shots: a line under the progress text, as after a finished install.</summary>
+    internal void ShotAppend(string line) => ProgressText.Text += "\n" + line;
+
+    internal void ShotText(string status, string log)
+    {
+        ProgressPanel.Visibility = Visibility.Visible;
+        DoneTelegram.Visibility = Visibility.Collapsed;
+        ProgressText.Text = status;
+        LogLine.Text = log;
+        ProgressPercent.Text = "";
+        ContinueHint.Text = "";
+        ProgressFill.Width = 0;
+    }
+
+    /// <summary>Shots: the page while installing: "Pause", the bar, "you can close the launcher"; net = no connection (orange).</summary>
+    internal void ShotBusy(string status, string log, double part, bool net = false)
+    {
+        ShotText(status, log);
+        _busy = true;
+        ApplyMode();
+        CancelButton.Visibility = Visibility.Visible;
+        CancelButton.Content = Loc.T("inst.pause");
+        ContinueHint.Text = Loc.T("inst.continue");
+        ProgressPercent.Text = $"{(int)(part * 100)}%";
+        if (net) ProgressText.Foreground = (Brush)FindResource("PcWarning"); else ProgressText.ClearValue(TextBlock.ForegroundProperty);
+        Dispatcher.BeginInvoke(new Action(() => ProgressFill.Width = ((FrameworkElement)ProgressFill.Parent).ActualWidth * part), System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
+    /// <summary>Shots: back to the page at rest after <see cref="ShotBusy"/>.</summary>
+    /// <summary>--shots: the page while the check runs: INSTALL as it is, no second login button.</summary>
+    internal void ShotChecking(bool on)
+    {
+        _checking = on;
+        if (on)
+        {
+            CheckSummary.Visibility = Visibility.Collapsed;
+            CheckList.Children.Clear();
+            CheckList.Children.Add(new TextBlock { Text = Loc.T("check.running"), Foreground = (Brush)FindResource("Muted") });
+        }
+        else RenderChecks();
+        ApplyMode();
+    }
+
+    internal void ShotIdle()
+    {
+        _busy = false;
+        CancelButton.Visibility = Visibility.Collapsed;
+        CancelButton.Content = Loc.T("setup.cancel");
+        ProgressText.ClearValue(TextBlock.ForegroundProperty);
+        ApplyMode();
+        RenderComposition(); // what a shot laid down after the page opened (a profile copy) shows up
+    }
+
+    /// <summary>Shots: the progress panel as after a finished install ("Done!").</summary>
     internal void ShotDone()
     {
         ProgressPanel.Visibility = Visibility.Visible;
         ProgressText.Text = Loc.T("inst.done");
+        ProgressText.Foreground = (Brush)FindResource("Ok"); // as the real end (green, the modlist's name, PLAY here)
+        LogLine.Text = $"{Ml.Title}, {Ml.Game}";
         DoneTelegramText.Text = Loc.T("inst.done.telegram");
         DoneTelegram.Visibility = Loc.Lang == "en" || AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
         Dispatcher.BeginInvoke(new Action(FillDone), System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
+    /// <summary>the 18+ clothes did not build — the line and "Try again" (the install and the shots use this one).</summary>
+    private void BodySlideFailed(bool heldAdult)
+    {
+        AddTodo(new("bodyslide", Loc.T(heldAdult ? "inst.bodyslide.held" : "inst.bodyslide.kept"), Loc.T("inst.bodyslide.retry"), () => InstallAsync()));
+    }
+
+    /// <summary>Shots: "Done" with the BodySlide failure line; null takes the line and the button away again.</summary>
+    internal void ShotBodySlide(bool? heldAdult)
+    {
+        _todo.Clear();
+        RenderTodo();
+        ShotDone();
+        if (heldAdult is { } h) BodySlideFailed(h);
     }
 
     private void FillDone()
@@ -1322,43 +2020,132 @@ public partial class SetupView : UserControl
     /// 0.1.19: key game files missing — "Install anyway" / "Cancel" before installing (always allowed; remembered for
     /// this game folder and version). Everything is checked on this PC only.
     /// </summary>
-    private async Task<bool> GameFilesOkAsync()
+    /// <summary>
+    /// what the player still has to do before the install, in one
+    /// window (<see cref="BeforeInstallWindow"/>): the 18+ question, the Nexus login, "18+ on Nexus", a path with non-Latin letters
+    /// (0.1.23), missing game files (0.1.19) and low disk space. Nothing left: no window. False = closed, nothing is installed.
+    /// </summary>
+    private async Task<bool> BeforeInstallAsync(bool auto = false)
     {
-        if (!GameFiles.Has(Ml)) return true;
-        GameInfo? game = null;
-        try { game = await SystemCheck.FindGameAsync(Ml, CancellationToken.None); } catch { }
-        if (game == null) return true; // the install itself says the game is not found
-        var r = await Task.Run(() => GameFiles.Check(Ml, game.Path));
-        var key = $"{Ml.Id}|{game.Path}|{game.Version}";
-        if (r.Missing.Count == 0 || _main.Settings.GameFilesAccepted.Contains(key)) return true;
-        if (Views.Dialog.Show(_main, Loc.F("files.warn.text", Ml.GameVersion, GameFiles.Names(r.Missing), Ml.Game), Loc.T("files.warn.title"),
-                MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No, Loc.T("files.warn.go"), Loc.T("files.warn.cancel")) != MessageBoxResult.Yes)
-            return false;
-        _main.Settings.GameFilesAccepted.Add(key);
-        _main.Settings.Save();
-        AppLog.Write($"game files: install anyway ({GameFiles.Names(r.Missing)} missing)");
-        return true;
-    }
-
-    private async Task InstallAsync(string? updateDir = null)
-    {
-        if (!await GameFilesOkAsync()) return;
-        // 0.1.23 (Funky 26.11): a simple path for everyone — non-Latin letters or spaces in the modlist folder break MO2
-        // on some PCs, so a first install offers the same drive with a plain folder name (one click)
-        if (!Installed && !SystemCheck.IsPlainPath(_main.Settings.InstallDir(Ml)))
+        var s = _main.Settings;
+        string? missing = null, key = null;
+        if (GameFiles.Has(Ml))
         {
-            var plain = SystemCheck.PlainSuggestion(_main.Settings.InstallDir(Ml), Ml);
-            if (Dialog.Show(_main, Loc.F("plainpath.text", _main.Settings.InstallDir(Ml), plain), Loc.T("check.folder.chars"),
-                    MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.Yes, Loc.T("plainpath.yes"), Loc.T("plainpath.no")) == MessageBoxResult.Yes)
+            GameInfo? game = null;
+            try { game = await SystemCheck.FindGameAsync(Ml, CancellationToken.None); } catch { }
+            if (game != null) // not found: the install itself says so
             {
-                _main.Settings.SetInstallDir(Ml, plain);
-                FolderBox.Text = plain;
+                var r = await Task.Run(() => GameFiles.Check(Ml, game.Path));
+                key = $"{Ml.Id}|{game.Path}|{game.Version}";
+                if (r.Missing.Count > 0 && !s.GameFilesAccepted.Contains(key)) missing = GameFiles.Names(r.Missing);
             }
         }
-        if (!DiskSpace.Confirm(_main, _main.Settings, Ml, update: Installed)) return;
+        var plain = !Installed && !SystemCheck.IsPlainPath(s.InstallDir(Ml)) ? SystemCheck.PlainSuggestion(s.InstallDir(Ml), Ml) : null;
+        var installed = Installed;
+        var ok = BeforeInstallWindow.Ask(_main, auto, new BeforeInstallWindow.Context
+        {
+            S = s, M = Ml, PlainPath = plain, FilesMissing = missing, FilesKey = key,
+            // a separate build counted its shared files already
+            DiskShort = () =>
+            {
+                if (_spaceChecked) return null;
+                try { var sh = DiskSpace.Check(s, Ml, null, installed); return sh.Count == 0 ? null : DiskSpace.Describe(sh); }
+                catch (Exception ex) { AppLog.Write("disk check failed: " + ex.Message); return null; }
+            },
+            StartLogin = OpenNexusLoginAsync,
+        });
+        FolderBox.Text = s.InstallDir(Ml);
+        if (!ok && auto)
+        {
+            AppLog.Write("before installing: the unfinished install needs the player first, it waits for the button");
+            ShowStopped(Loc.F("inst.resume.needs", ContinueButtonName()));
+            return false;
+        }
+        if (!ok) AppLog.Write("before installing: the window was closed, nothing is installed");
+        RenderComposition(); // the 18+ answer may have changed the modlist
+        return ok;
+    }
+
+    /// <summary>"Log in" in the "Before installing" window: Wabbajack (downloaded first for a new player) opens on its login.</summary>
+    private async Task OpenNexusLoginAsync(IProgress<int> progress)
+    {
+        if (WabbajackService.FindGui() == null) await WabbajackService.DownloadAsync(progress, CancellationToken.None);
+        _main.NexusAsked();
+        PlayService.OpenWabbajackGui();
+    }
+
+    /// <summary>
+    /// where the 18+
+    /// pack is part of the modlist and some of its mods are wanted, every install and update asks first. A warning, not a choice
+    /// of mods: "Cancel" stops the install. The same window says how to let Nexus give the adult files (else the install stops
+    /// halfway: Nexus does not give them to an account with adult content hidden).
+    /// </summary>
+
+    /// <summary>one install at a time. The buttons stay live while the questions and the login check before it
+    /// run, and "Повторить" pressed twice started two installs at once.</summary>
+    private bool _installing;
+
+    private async Task InstallAsync(string? updateDir = null, bool auto = false)
+    {
+        if (_installing || _busy) { AppLog.Write($"install {Ml.Id}: already running, the second press is ignored"); return; }
+        _installing = true;
+        try { await InstallOnceAsync(updateDir, auto); }
+        finally { _installing = false; }
+    }
+
+    /// <summary>the modlist's lists are known and no archive is left to download (Mod Organizer comes from its own page).</summary>
+    internal static bool NothingFromNexus(Settings s, Modlist m)
+    {
+        try { return Mo2Profile.IsNexusList(m) && Addons.Base(m.Id) is { Mods.Count: > 0 } && DiskSpace.FilesToGet(s, m) == 0; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
+    }
+
+    private async Task InstallOnceAsync(string? updateDir, bool auto)
+    {
+        // Nexus asked to wait (its limit): not before its time
+        if (_main.Settings.NexusWaitUntil is { } until && until > DateTime.Now)
+        {
+            ShowStopped(Loc.F("inst.limit.wait", until.ToString("HH:mm")));
+            return;
+        }
+        // the 18+ question, the Nexus login, "18+ on Nexus", the folder path, the game files and the
+        // disk space in one window, only what is not done yet; closed = nothing is installed. Continued by itself at the launcher's
+        // start: no window pops up; if something needs the player, the page says so and waits for the button.
+        if (!await BeforeInstallAsync(auto)) return;
+        // the folder was changed in an older launcher or in that window: the archives go with it
+        if (updateDir == null && _main.Settings.FreeDownloads(Ml)) ShowDownloads();
+        // Wabbajack's install over the player's own install erases what is not in the list; ask first, Cancel by default
+        var overOwn = false;
+        if (!Mo2Profile.IsNexusList(Ml) && Ml.Installer != "gta" && updateDir == null && !_main.Settings.Interrupted(Ml)
+            && InstallService.HoldsModlist(_main.Settings.InstallDir(Ml)))
+        {
+            if (!InstallService.OwnInstall(_main.Settings, Ml)) { ProgressText.Text = Loc.T("inst.wj.overinstall"); return; }
+            if (Dialog.Show(_main, Loc.T("inst.wj.reinstall.text"), Loc.T("inst.wj.reinstall.title"), MessageBoxButton.YesNo, MessageBoxImage.Warning,
+                    MessageBoxResult.No, Loc.T("inst.wj.reinstall.yes"), Loc.T("inst.wj.reinstall.no")) != MessageBoxResult.Yes) return;
+            overOwn = true;
+        }
+        // (Cyberpunk 2.51 test): every mod is already here: Nexus is not asked and no test file is downloaded
+        var asked = Ml;
+        if (!await Task.Run(() => NothingFromNexus(_main.Settings, asked)))
+        {
+            if (!await NexusReachableAsync()) return; // stage 1: seconds, not 8.5 minutes on the first file
+            if (!await CheckNexusLoginAsync(afterLogin: false, quiet: auto)) return; // the login checked before the install, not after 325 files
+        }
         BeginBusy();
+        // this install goes on by itself at the next start of the launcher until it ends, is paused or
+        // stops for a reason the player has to fix (not for a separate build: its stop brings the player's build back)
+        var tracked = !_spaceChecked;
+        if (tracked) InstallState.Set(_main.Settings, Ml, InstallState.Run, updateDir);
+        _pausing = false;
+        CancelButton.Content = Loc.T("inst.pause");
         var firstInstall = !Installed; // an update of an installed modlist is not "the first install"
+        // a reinstall of "Current" stays its own version (it is no update)
+        var keepVersion = Installed && !Updating ? _main.Settings.InstalledVersion(Ml) : null;
+        _translatorsSkipped.Clear(); // a new install asks for the translators' archives again
         if (firstInstall && Ml.Installer != "gta") _main.Settings.MarkStarted(Ml); // 0.1.27: a stop shows CONTINUE, not "someone else's"
+        var statsUpd = keepVersion == null && Installed; // statistics: an update of an installed modlist
+        Stats.Send(statsUpd ? "update_start" : "install_start", Ml.Id);
+        InstallOutcome? statsLast = null;
         try
         {
             while (true)
@@ -1367,10 +2154,19 @@ public partial class SetupView : UserControl
                 if (nexus) updateDir = null; // a Nexus-list modlist updates in place: only changed mods are downloaded again
                 var (outcome, code, manual) = nexus
                     ? await NexusInstallService.RunAsync(_main.Settings, Ml, MakeProgress(), _cts!.Token)
-                    : await InstallService.RunAsync(_main.Settings, Ml, MakeProgress(), _cts!.Token, updateDir);
+                    : await InstallService.RunAsync(_main.Settings, Ml, MakeProgress(), _cts!.Token, updateDir, overOwn);
+                _lastInstallOk = outcome == InstallOutcome.Success; // the expansion's mods stay only after a full install
+                statsLast = outcome;
                 if (outcome == InstallOutcome.NeedsManualDownloads && OpenManualDownloads())
                     continue; // everything was downloaded by hand — run the install again
+                // only translators' archives are missing (a free account): the same window, can be skipped;
+                // anything downloaded there: the install runs again and puts those translations in
+                if (outcome == InstallOutcome.Success && nexus && TranslatorsToOffer().Count > 0 && OpenManualDownloads())
+                    continue;
                 var s = _main.Settings;
+                if (tracked) InstallState.After(s, Ml, outcome, _pausing, nexus && AddonService.RateLimited && !_pausing, updateDir, _lastPct);
+                if (tracked && nexus && AddonService.RateLimited && !_pausing) _main.ResumeAfterLimit(); // goes on by itself after Nexus' time
+                if (_reloginAfter) { ProgressText.Text = Loc.F("inst.relogin", ContinueButtonName()); break; } // a new Nexus login first
                 if (outcome == InstallOutcome.Success)
                 {
                     if (updateDir != null)
@@ -1380,45 +2176,318 @@ public partial class SetupView : UserControl
                         s.InstallDirs[Ml.Id] = updateDir;
                         FolderBox.Text = updateDir;
                     }
-                    s.MarkInstalled(Ml, s.InstallDir(Ml), Ml.Version);
+                    s.MarkInstalled(Ml, s.InstallDir(Ml), updateDir == null && keepVersion is { Length: > 0 } kv ? kv : Ml.Version);
                 }
                 ProgressText.Text = outcome switch
                 {
-                    InstallOutcome.Success when updateDir != null => Loc.F("inst.update.done", Ml.Version),
+                    InstallOutcome.Success when updateDir != null => Loc.F("inst.update.done", Loc.Ver(Ml.Version)),
                     InstallOutcome.Success => Loc.T("inst.done"),
-                    InstallOutcome.NeedsManualDownloads => Loc.F("inst.manual", manual),
+                    InstallOutcome.NeedsManualDownloads => "", // the card (ManualLeft)
+                    InstallOutcome.Cancelled when _pausing => Loc.F("inst.paused", ContinueButtonName()),
                     InstallOutcome.Cancelled => Loc.T("inst.stopped"),
+                    // stage 1: an outdated login and the Nexus limit — one plain line, then the other errors if any
+                    _ when nexus && AddonService.LoginExpired =>
+                        Loc.F("inst.login.expired", AddonService.LoginExpiredFiles, ContinueButtonName()) + OtherErrors("addon.err.expired"),
+                    _ when nexus && AddonService.RateLimited =>
+                        Loc.F("inst.limit.wait", (s.NexusWaitUntil ?? DateTime.Now + InstallState.LimitWait).ToString("HH:mm")) + OtherErrors("addon.err.limit"),
+                    // no connection to Nexus' file server — one plain line instead of a list of files
+                    _ when nexus && AddonService.NetworkDownFiles > 0 && NexusInstallService.LastErrors.Count == AddonService.NetworkDownFiles =>
+                        Loc.F("inst.net.down", AddonService.NetworkDownFiles, ContinueButtonName()),
                     _ when nexus && NexusInstallService.LastErrors.Count > 0 =>
                         Loc.F("addon.errors", string.Join(Environment.NewLine, NexusInstallService.LastErrors.Take(8))),
                     _ => Loc.F("inst.failed", code),
                 };
+                // (the report's summary): the last problem, as the player saw it
+                if (outcome is not InstallOutcome.Success and not InstallOutcome.Cancelled)
+                    ReportSummary.Problem(_main.Settings, Ml, updateDir != null ? Services.Build.Ui.T("обновление сборки", "modlist update") : Services.Build.Ui.T("установка", "install"), ProgressText.Text);
                 if (outcome == InstallOutcome.Failed) // 0.1.27: an SSL failure gets plain steps, the raw text goes under "More"
                     ProgressText.Text = Failure(ProgressText.Text, nexus ? string.Join(Environment.NewLine, NexusInstallService.LastErrors.Take(8))
                         : InstallService.LastNetError ?? $"Wabbajack exit code {code}");
+                // translations that could not be put in: those mods stay English, the modlist works
+                if (outcome == InstallOutcome.Success && nexus && TranslationDeltaService.LastSkipped > 0)
+                    ProgressText.Text += "\n" + Loc.F("inst.tr.skipped", TranslationDeltaService.LastSkipped);
+                // the 18+ clothes did not build: the first time the 18+ pack stays off, a rebuild keeps the old clothes
+                if (outcome == InstallOutcome.Success && nexus && OnPcBuild.Last is { Failed: true } bs) BodySlideFailed(bs.HeldAdult);
+                // installed without the voice-over (not downloaded): it plays; the card under the line says it
+                if (outcome == InstallOutcome.NeedsManualDownloads) ManualLeft(manual);
+                // (the Starfield test): the journal says how the install ended
+                AppLog.Write($"install {Ml.Id}: {outcome}{(code != 0 ? $", code {code}" : "")}{(manual > 0 ? $", {manual} to download by hand" : "")}"
+                    + (outcome == InstallOutcome.Success && AddonService.VoicePending(s, Ml) ? ", the voice-over is not downloaded" : ""));
                 if (outcome == InstallOutcome.Success)
                 {
+                    // a new player's first install is the card he picked ("Funky's modlist" or "Make it
+                    // yours"), marked "Installed" there; "Current" stays for a modlist installed before the cards or an older version
+                    if (firstInstall && ModChoices.HasChoice(Ml) && !s.ActiveBuild.ContainsKey(Ml.Id))
+                    {
+                        s.ActiveBuild[Ml.Id] = ModChoices.Custom(s, Ml) ? SeparateBuild.Custom : SeparateBuild.Funky;
+                        s.Save();
+                        ApplyMode();
+                    }
+                    // (sketch 4): "✓ The modlist is installed" in green, PLAY right on this page
+                    ProgressText.Foreground = (Brush)FindResource("Ok");
                     FillDone();
+                    LogLine.Text = $"{Ml.Title}, {Ml.Game}";
                     DoneTelegramText.Text = Loc.T("inst.done.telegram");
                     DoneTelegram.Visibility = Loc.Lang == "en" || AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Russian channel: RU only; none in the Nexus version
                     try { await AfterInstallAsync(); }
-                    catch (Exception ex) { ProgressText.Text += "\n" + ex.Message; }
-                    if (firstInstall) SubscribeWindow.ShowOnce(_main, Ml.Id); // after a first install, not an update: RU once per modlist, EN once ever
+                    catch (Exception ex) { ProgressText.Text += "\n" + PlayerError.Say(ex); }
+                    LogLine.Text = ""; // "Building the Russian names…" stayed under "You can play" after they were built
+                    // the subscribe window never covers PLAY: it waits for the next start of the launcher, after the first PLAY
+                    if (firstInstall && !AppConfig.NexusEdition) { _main.Settings.SubscribePending.Add(Ml.Id); _main.Settings.Save(); }
                 }
                 break;
             }
+            if (statsLast == InstallOutcome.Success) Stats.Send(statsUpd ? "update_done" : "install_done", Ml.Id);
+            else Stats.Send("install_error", Ml.Id, statsLast == InstallOutcome.Cancelled ? "cancel" : statsLast == InstallOutcome.NeedsManualDownloads ? "download" : "install");
         }
         catch (GameCheckException ex)
         {
+            Stats.Send("install_error", Ml.Id, "check");
+            if (tracked) InstallState.Set(_main.Settings, Ml, InstallState.Stopped, updateDir);
             ProgressText.Text = ex.Message;
+            ReportSummary.Problem(_main.Settings, Ml, Services.Build.Ui.T("проверка перед установкой", "the check before installing"), ex.Message);
         }
         catch (Exception ex)
         {
-            ProgressText.Text = Failure(Loc.F("inst.failed", ex.Message), NetErrors.Describe(ex));
+            Stats.Send("install_error", Ml.Id, Stats.StepOf(ex));
+            if (tracked) InstallState.Set(_main.Settings, Ml, InstallState.Stopped, updateDir);
+            ProgressText.Text = Failure(PlayerError.Say(ex), NetErrors.Describe(ex));
+            ReportSummary.Problem(_main.Settings, Ml, "установка", ex.Message);
         }
         finally
         {
+            CancelButton.Content = Loc.T("setup.cancel");
             await EndBusyAsync();
         }
+        if (_reloginAfter)
+        {
+            // (support #581): the player asked for a new Nexus login in the manual window: Wabbajack's old login is
+            // forgotten and the usual login starts (in Wabbajack); once the launcher sees it, INSTALL downloads by itself
+            _reloginAfter = false;
+            Relogin();
+        }
+    }
+
+    /// <summary>forget Wabbajack's login and start the usual login (only once the player agreed to log in now).</summary>
+    private void Relogin()
+    {
+        if (!NexusLoginWindow.Ask(_main)) return;
+        try { WebProfile.ForgetWabbajackLogin(); } catch (Exception ex) { AppLog.Write("nexus: could not forget the login: " + ex.Message); }
+        NexusPremiumCheck.Forget();
+        _main.RefreshNexus();
+        _main.NexusAsked();
+        StartNexusLogin();
+    }
+
+    /// <summary>
+    /// the Nexus login check — one small file of this modlist through Wabbajack, after the
+    /// player's click (Log in, Install). Says the result on the page; false = the player chose not to go on now.
+    /// </summary>
+    private async Task<bool> CheckNexusLoginAsync(bool afterLogin, bool quiet = false)
+    {
+        if (!Mo2Profile.IsNexusList(Ml) || !WabbajackService.IsNexusLoggedIn) return true;
+        var known = NexusPremiumCheck.Current;
+        NexusPremium r;
+        if (known != NexusPremium.Unknown) r = known;
+        else
+        {
+            ProgressPanel.Visibility = Visibility.Visible;
+            ProgressPercent.Text = "";
+            ContinueHint.Text = "";
+            ProgressText.Text = Loc.T("nexus.check.running");
+            NexusButton.IsEnabled = InstallButton.IsEnabled = false;
+            try { r = await NexusPremiumCheck.CheckAsync(_main.Settings, Ml, CancellationToken.None); }
+            catch (Exception ex) { AppLog.Write("Nexus login check: " + ex.Message); r = NexusPremium.Failed; }
+            finally { NexusButton.IsEnabled = true; ApplyMode(); }
+        }
+        switch (r)
+        {
+            case NexusPremium.Yes:
+                ProgressText.Text = Loc.T("nexus.check.yes");
+                return true;
+            case NexusPremium.Failed:
+                ProgressText.Text = Loc.T("nexus.check.failed");
+                return true;
+            case NexusPremium.Expired:
+                // stage 1: Wabbajack's login is outdated (401): every file would fail, so a new login first
+                ProgressText.Text = Loc.T("nexus.check.expired");
+                if (quiet) return true;
+                if (Dialog.Show(_main, Loc.T("nexus.check.expired.text"), Loc.T("nexus.check.expired.title"), MessageBoxButton.YesNo,
+                        MessageBoxImage.Warning, MessageBoxResult.Yes, Loc.T("manual.relogin"), Loc.T("addon.cancel")) == MessageBoxResult.Yes)
+                    Relogin();
+                return false;
+            case NexusPremium.No:
+                ProgressText.Text = Loc.T("nexus.check.no");
+                if (quiet) return true;
+                // "Slow download" is explained once; "Log in again" stays in the manual window for a
+                // player with Premium whose login is not the right one
+                if (_main.Settings.NoPremiumExplained) { AppLog.Write("Nexus login without Premium: explained before, not asked again"); return true; }
+                _main.Settings.NoPremiumExplained = true;
+                _main.Settings.Save();
+                if (afterLogin)
+                {
+                    // the same step: the free account's own login, on the site in the launcher's browser (the manual window uses it)
+                    var a = Dialog.Show(_main, Loc.T("nexus.check.no.login.text"), Loc.T("nexus.check.no.title"), MessageBoxButton.YesNoCancel,
+                        MessageBoxImage.Information, MessageBoxResult.Yes, Loc.T("nexus.check.site"), Loc.T("manual.relogin"));
+                    if (a == MessageBoxResult.Yes) OpenNexusSiteLogin();
+                    else if (a == MessageBoxResult.No) Relogin();
+                    return true;
+                }
+                var b = Dialog.Show(_main, Loc.T("nexus.check.no.install.text"), Loc.T("nexus.check.no.title"), MessageBoxButton.YesNoCancel,
+                    MessageBoxImage.Information, MessageBoxResult.Yes, Loc.T("nexus.check.go"), Loc.T("manual.relogin"));
+                if (b == MessageBoxResult.No) { Relogin(); return false; }
+                return b == MessageBoxResult.Yes;
+            default:
+                return true; // nothing to check (every file downloaded already)
+        }
+    }
+
+    /// <summary>
+    /// Stage 1: on "Install", a short check that Nexus answers (only modlists whose mods come from
+    /// Nexus). No answer: say so at once — check again, go on anyway, or cancel.
+    /// </summary>
+    private async Task<bool> NexusReachableAsync()
+    {
+        if (Ml.Game.Contains("Sims", StringComparison.OrdinalIgnoreCase)) return true; // CurseForge, not Nexus
+        while (true)
+        {
+            ProgressPanel.Visibility = Visibility.Visible;
+            ProgressPercent.Text = "";
+            ContinueHint.Text = "";
+            ProgressText.Text = Loc.T("nexus.reach.running");
+            NexusButton.IsEnabled = InstallButton.IsEnabled = false;
+            bool ok;
+            try { ok = await PreInstall.NexusReachableAsync(CancellationToken.None); }
+            finally { NexusButton.IsEnabled = true; ApplyMode(); }
+            if (ok) { ProgressText.Text = ""; return true; }
+            // no question any more: the install starts and waits for the connection by itself
+            AppLog.Write("Nexus connection check: no answer, the install starts and waits for the connection");
+            ProgressText.Text = "";
+            return true;
+        }
+    }
+
+    /// <summary>Stage 1: the errors of the run other than the lines of one reason (its line is said above them).</summary>
+    private static string OtherErrors(string key)
+    {
+        var tail = Loc.F(key, "");
+        var rest = NexusInstallService.LastErrors.Where(e => !e.EndsWith(tail, StringComparison.Ordinal)).Take(8).ToList();
+        return rest.Count == 0 ? "" : "\n\n" + Loc.F("addon.errors", string.Join(Environment.NewLine, rest));
+    }
+
+    /// <summary>the Nexus site's login page in the launcher's own browser (the same profile as the manual download window).</summary>
+    private void OpenNexusSiteLogin()
+    {
+        if (AppConfig.NexusEdition) return;
+        try { new BrowserWindow(NexusSiteLogin) { Owner = _main }.Show(); }
+        catch (Exception ex) { AppLog.Write("nexus: the site login did not open: " + ex.Message); PlayService.OpenUrl(NexusSiteLogin); }
+    }
+
+    private const string NexusSiteLogin = "https://users.nexusmods.com/auth/sign_in";
+
+    /// <summary>"Log in again" was pressed in the manual download window of this install.</summary>
+    private bool _reloginAfter;
+    private bool _lastInstallOk;
+    private bool _dlcRunning;
+
+    /// <summary>the player agreed to switch on the mods of an expansion found in the game. A copy of the profile
+    /// (lists, INIs, saves) first, then the usual install downloads only what is missing and rebuilds our plugins; only a full
+    /// install keeps the new profile, anything less puts the copy back (nothing half on).</summary>
+    /// <summary>The careful mods of an expansion: apart under the question, unticked, each with its reason; null when none.</summary>
+    internal static StackPanel? CarefulPanel(Modlist m, string id, List<(string Folder, CheckBox Box)> boxes)
+    {
+        var careful = DlcService.Careful(m, id);
+        if (careful.Count == 0) return null;
+        var extra = new StackPanel { Margin = new Thickness(0, 14, 0, 0) };
+        extra.Children.Add(new TextBlock { Text = Loc.T("dlc.careful"), FontSize = 13, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6) });
+        foreach (var (folder, title, why) in careful)
+        {
+            var row = new StackPanel { Margin = new Thickness(0, 4, 0, 4) };
+            var cb = new CheckBox { Content = title, IsChecked = false, FontSize = 13 };
+            row.Children.Add(cb);
+            if (why.Length > 0) row.Children.Add(new TextBlock { Text = why, FontSize = 12, FontWeight = FontWeights.Light, TextWrapping = TextWrapping.Wrap, Opacity = 0.8, Margin = new Thickness(22, 1, 0, 0) });
+            extra.Children.Add(row);
+            boxes.Add((folder, cb));
+        }
+        return extra;
+    }
+
+    /// <summary>--shots: the two expansion rows of the Install page (found: switch on; the copy: put back) with sample values.</summary>
+    /// <summary>rows of this page as they are drawn (title, hint, a button), for states hard to reach.</summary>
+    internal FrameworkElement ShotRows(params (string Title, string Hint, string? Button)[] rows)
+    {
+        var p = new StackPanel();
+        foreach (var (title, hint, button) in rows)
+        {
+            if (p.Children.Count > 0) p.Children.Add(Separator());
+            var row = Row(title, hint, out var right);
+            if (button != null) right.Child = new Button { Content = button, Style = (Style)FindResource("SecondaryButton"), Height = 34, Padding = new Thickness(14, 0, 14, 0), FontSize = 13 };
+            p.Children.Add(row);
+        }
+        return p;
+    }
+
+    internal FrameworkElement ShotDlcRows(string name, int mods, string when, Modlist? m = null)
+    {
+        var p = new StackPanel();
+        var drow = Row(Loc.F("dlc.offer", name, mods), Loc.T("dlc.offer.hint"), out var dright);
+        dright.Child = new Button { Content = Loc.T("dlc.enable"), Style = (Style)FindResource("SecondaryButton"), Height = 34, Padding = new Thickness(14, 0, 14, 0), FontSize = 13 };
+        p.Children.Add(drow);
+        p.Children.Add(Separator());
+        var urow = Row(Loc.T("dlc.undo.title"), Loc.F("dlc.undo.hint", when), out var uright);
+        uright.Child = new Button { Content = Loc.T("dlc.undo"), Style = (Style)FindResource("SecondaryButton"), Height = 34, Padding = new Thickness(14, 0, 14, 0), FontSize = 13 };
+        p.Children.Add(urow);
+        p.Children.Add(Separator());
+        var arow = Row(Loc.T("dlc.aside.title"), Loc.T((m ?? Ml).Mo2LocalSaves ? "dlc.aside.hint" : "dlc.aside.hint.game"), out var aright);
+        aright.Child = new Button { Content = Loc.T("dlc.aside.open"), Style = (Style)FindResource("SecondaryButton"), Height = 34, Padding = new Thickness(14, 0, 14, 0), FontSize = 13 };
+        p.Children.Add(arow);
+        return p;
+    }
+
+    public async Task EnableDlcAsync(string id)
+    {
+        var s = _main.Settings;
+        if (_busy || _dlcRunning || !Installed) return;
+        if (AddonService.Mo2Running(s, Ml)) { ProgressText.Text = Loc.T("addon.err.mo2"); return; }
+        var name = DlcService.NameOf(Ml, id);
+        // mods with quests or scripts are better switched on in a new game — apart, unticked, with the reason
+        var boxes = new List<(string Folder, CheckBox Box)>();
+        var extra = CarefulPanel(Ml, id, boxes);
+        if (Dialog.Show(_main, Loc.F("dlc.offer.text", name, DlcService.ModsNeeding(Ml, id)), Loc.F("dlc.offer", name, DlcService.ModsNeeding(Ml, id)),
+                MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.Yes, Loc.T("dlc.enable"), Loc.T("addon.cancel"), extra: extra) != MessageBoxResult.Yes) return;
+        _dlcRunning = true;
+        _lastInstallOk = false;
+        DlcService.Pending? pending = null;
+        try
+        {
+            pending = DlcService.BeginEnable(s, Ml, id, boxes.Where(b => b.Box.IsChecked == true).Select(b => b.Folder));
+            await InstallAsync();
+        }
+        finally
+        {
+            if (pending != null)
+            {
+                string? failed = null;
+                try { DlcService.EndEnable(s, Ml, pending, _lastInstallOk); }
+                catch (Exception ex) { AppLog.Write("dlc: could not put the copy back: " + ex.Message); failed = DlcService.MoveErrorText(ex, "move.busy.profile"); }
+                // not "the modlist stayed as it was" when the profile could not be put back
+                if (failed != null) ProgressText.Text = failed;
+                else if (!_lastInstallOk) ProgressText.Text = Loc.T("dlc.enable.back");
+            }
+            _dlcRunning = false;
+            RenderComposition();
+        }
+    }
+
+    private void UndoDlc()
+    {
+        var s = _main.Settings;
+        if (_busy) return;
+        ProgressPanel.Visibility = Visibility.Visible; // on a page with no install shown the panel is folded, the answer must show
+        if (AddonService.Mo2Running(s, Ml)) { ProgressText.Text = Loc.T("addon.err.mo2"); return; }
+        try { ProgressText.Text = DlcService.Undo(s, Ml) ? Loc.T("dlc.undo.done") : ""; }
+        catch (Exception ex) { AppLog.Write("dlc undo: " + ex.Message); ShowStopped(DlcService.MoveErrorText(ex, "move.busy.profile")); } // the panel may be folded here, the line must show
+        RenderComposition();
     }
 
     /// <summary>
@@ -1443,16 +2512,24 @@ public partial class SetupView : UserControl
         DetailsLinkText.Text = open ? Loc.T("lib.less") : Loc.T("lib.more");
     }
 
+    /// <summary>translators' archives skipped in this install are not asked for again (that mod stays in English).</summary>
+    private readonly HashSet<string> _translatorsSkipped = new(StringComparer.OrdinalIgnoreCase);
+    private List<ManualItem> TranslatorsToOffer() =>
+        TranslationDeltaService.LastManual.Where(i => !_translatorsSkipped.Contains(i.ArchiveName)).ToList();
+
     /// <summary>Shows the manual download window. True = every missing file is now downloaded.</summary>
     private bool OpenManualDownloads()
     {
         if (Mo2Profile.IsNexusList(Ml))
         {
-            var list = NexusInstallService.LastManual;
+            // the mods' own files first, then the translators' archives (RU+) the player has not skipped yet
+            var list = NexusInstallService.LastManual.Concat(TranslatorsToOffer()).ToList();
             if (list.Count == 0) return false;
-            var w = new ManualDownloadWindow(list, _main.Settings.DownloadsDir(Ml)) { Owner = _main };
+            var w = new ManualDownloadWindow(list, _main.Settings.DownloadsDir(Ml)) { Owner = _main, CanRelogin = true };
             w.ShowDialog();
-            return w.AllDone;
+            _reloginAfter = w.ReloginAsked;
+            foreach (var i in list.Where(i => i.Optional && !i.Done)) _translatorsSkipped.Add(i.ArchiveName);
+            return w.AllDone && (NexusInstallService.LastManual.Count > 0 || w.AnyOptionalDone);
         }
         var file = _main.Settings.ResolveWabbajack(Ml);
         if (file == null) return false;
@@ -1467,16 +2544,33 @@ public partial class SetupView : UserControl
     {
         var adopting = Found; // a folder the launcher did not install: it becomes "installed" only if the check passes
         BeginBusy();
+        // the check left nothing in the journal, so nobody could tell from a report whether it ran and how it ended
+        var name = $"verify files {Ml.Id}";
+        AppLog.Write($"{name}: started, {_main.Settings.InstallDir(Ml)}{(adopting ? ", a folder the launcher did not install" : "")}");
         try
         {
             bool ok; int problems, ignored = 0;
+            // an older installed version whose lists are neither on disk nor in the history is never checked
+            // against the newer version's lists (that would call its own mods wrong): said plainly, nothing is changed
+            if (Mo2Profile.IsNexusList(Ml) && ModlistRollback.ListsUnknown(_main.Settings, Ml)
+                && !await ModlistRollback.FillMissingListsAsync(_main.Settings, Ml, _cts!.Token))
+            {
+                ProgressText.Text = Loc.F("inst.verify.nolists", Loc.Ver(_main.Settings.InstalledVersion(Ml)));
+                AppLog.Write($"{name}: not checked, the lists of the installed version are unknown");
+                return;
+            }
             if (Mo2Profile.IsNexusList(Ml))
             {
-                var (good, missing) = await Task.Run(() => NexusInstallService.Verify(_main.Settings, Ml));
+                var (good, missing, count) = await Task.Run(() => NexusInstallService.Verify(_main.Settings, Ml));
                 ok = good; problems = missing.Count;
+                AppLog.Write($"{name}: {NexusInstallService.VerifyLine(count, missing)}");
                 if (!good) LogLine.Text = string.Join(", ", missing.Take(10));
             }
-            else (ok, problems, ignored) = await InstallService.VerifyAsync(_main.Settings, Ml, MakeProgress(), _cts!.Token);
+            else
+            {
+                (ok, problems, ignored) = await InstallService.VerifyAsync(_main.Settings, Ml, MakeProgress(), _cts!.Token);
+                AppLog.Write($"{name}: {(ok ? "ok" : "problems")}, files that differ {problems}, changed by playing {ignored}");
+            }
             if (ok && adopting) _main.Settings.MarkInstalled(Ml, _main.Settings.InstallDir(Ml), Ml.Version);
             ProgressText.Text = !ok ? Loc.F(adopting ? "inst.found.fail" : "inst.verify.fail", problems)
                 : adopting ? Loc.T("inst.found.ok")
@@ -1487,10 +2581,12 @@ public partial class SetupView : UserControl
         catch (OperationCanceledException)
         {
             ProgressText.Text = Loc.T("inst.stopped");
+            AppLog.Write($"{name}: stopped by the player");
         }
         catch (Exception ex)
         {
-            ProgressText.Text = Failure(Loc.F("inst.failed", ex.Message), NetErrors.Describe(ex));
+            ProgressText.Text = Failure(PlayerError.Say(ex), NetErrors.Describe(ex));
+            AppLog.Write($"{name}: failed, {ex.GetType().Name}: {ex.Message}");
         }
         finally
         {
@@ -1498,5 +2594,31 @@ public partial class SetupView : UserControl
         }
     }
 
-    private void Cancel_Click(object sender, RoutedEventArgs e) => _cts?.Cancel();
+    /// <summary>"Pause" was pressed (an install): it stops, keeps what is downloaded and does not go on by itself.</summary>
+    private bool _pausing;
+
+    private void Cancel_Click(object sender, RoutedEventArgs e)
+    {
+        _pausing = Equals(CancelButton.Content, Loc.T("inst.pause"));
+        if (_pausing) AppLog.Write($"install {Ml.Id}: paused by the player");
+        _cts?.Cancel();
+    }
+
+    /// <summary>
+    /// the launcher was closed (or the PC restarted) in the middle of an install or an update: at the next
+    /// start it goes on by itself. Not after "Pause", not while the game runs, not before Nexus' limit is over, never a window: if
+    /// something needs the player (the Nexus login, the 18+ question), the page says so and waits for the button.
+    /// </summary>
+    internal async Task ResumeAsync()
+    {
+        var s = _main.Settings;
+        var (kind, dir) = InstallState.Of(s, Ml);
+        if (kind != InstallState.Run || _busy) return;
+        AppLog.Write($"install {Ml.Id}: unfinished, continued by itself at the launcher's start");
+        ProgressPanel.Visibility = Visibility.Visible;
+        ProgressText.Text = Loc.T("inst.resuming");
+        if (Updating) await InstallAsync(Mo2Profile.IsNexusList(Ml) ? null : dir ?? s.UpdateDir(Ml), auto: true);
+        else if (!Installed) await InstallAsync(auto: true);
+        else InstallState.Clear(s, Ml); // installed meanwhile (an older launcher, by hand): nothing to go on with
+    }
 }

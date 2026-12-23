@@ -122,7 +122,7 @@ public static class NexusLoginWindow
     /// <summary>Step 1: "Settings" at the bottom of the Wabbajack menu, framed.</summary>
     private static UIElement Settings()
     {
-        // Wabbajack 4.3.2.2 (checked 21.11): the left menu Home / Browse lists / Create a list, Settings at its very bottom
+        // Wabbajack 4.3.2.2: the left menu Home / Browse lists / Create a list, Settings at its very bottom
         var menu = new DockPanel { Margin = new Thickness(10, 6, 10, 6), LastChildFill = false };
         var top = new TextBlock { Text = "Home · Browse lists · Create a list", FontSize = 11, Foreground = Res("Muted", Brushes.Gray) };
         DockPanel.SetDock(top, Dock.Top);

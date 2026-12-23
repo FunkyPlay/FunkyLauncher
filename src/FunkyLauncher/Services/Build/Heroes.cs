@@ -11,7 +11,7 @@ namespace FunkyLauncher.Services.Build;
 /// №4 hero slots: saves of other heroes are moved aside (next to the save folder), so the game's list shows only
 /// the hero you play now; one button switches. №5 save cards. №7 broken saves are checked before every start.
 /// Nothing is deleted: saves are only moved between the save folder and the "FunkyLauncher-Heroes-…" folder beside it.
-/// Free since 28.11 (Funky); not in the Nexus version.
+/// Free since 28.11; not in the Nexus version.
 /// </summary>
 public static class Heroes
 {
@@ -99,14 +99,14 @@ public static class Heroes
         {
             if (keep != null && !Path.GetFileName(hero).Equals(keep, StringComparison.OrdinalIgnoreCase)) continue;
             foreach (var e in Directory.EnumerateFileSystemEntries(hero).ToList()) Move(e, Path.Combine(folder, Path.GetFileName(e)));
-            if (!Directory.EnumerateFileSystemEntries(hero).Any()) Directory.Delete(hero); // our own empty folder
+            if (!Directory.EnumerateFileSystemEntries(hero).Any()) SafeFile.DeleteDir(hero); // our own empty folder
         }
-        if (keep == null) { if (Directory.Exists(store) && !Directory.EnumerateFileSystemEntries(store).Any()) Directory.Delete(store); return; }
+        if (keep == null) { if (Directory.Exists(store) && !Directory.EnumerateFileSystemEntries(store).Any()) SafeFile.DeleteDir(store); return; }
         // aside: everyone else in the game's folder
         foreach (var s in SaveReader.List(folder).Where(s => s.HeroId.Length > 0 && !s.HeroId.Equals(keep, StringComparison.OrdinalIgnoreCase)))
         {
             var dir = Path.Combine(store, s.HeroId);
-            Directory.CreateDirectory(dir);
+            SafeFile.CreateDir(dir);
             foreach (var p in s.Parts) Move(p, Path.Combine(dir, Path.GetFileName(p)));
         }
     }
@@ -116,8 +116,8 @@ public static class Heroes
     {
         if (File.Exists(to) || Directory.Exists(to))
             to = Path.Combine(Path.GetDirectoryName(to)!, Path.GetFileNameWithoutExtension(to) + "_" + DateTime.Now.ToString("HHmmss") + Path.GetExtension(to));
-        if (Directory.Exists(from)) Directory.Move(from, to);
-        else File.Move(from, to);
+        if (Directory.Exists(from)) SafeFile.MoveDir(from, to);
+        else SafeFile.Move(from, to);
     }
 
     // ---------- panel ----------
@@ -171,7 +171,7 @@ public static class Heroes
         {
             var filters = Ui.Row(Ui.Button((_filter == null ? "✓ " : "") + Ui.T("Все герои", "All heroes"), () => { _filter = null; Fill(root, false); }, primary: _filter == null, height: 30));
             foreach (var h in heroes.Take(6))
-                filters.Children.Add(Ui.Button((_filter == h.Id ? "✓ " : "") + h.Label + (h.Level > 0 ? Ui.T($" · ур. {h.Level}", $" · lvl {h.Level}") : ""), // Advisor 12.12: four "Corpo, fem." looked the same
+                filters.Children.Add(Ui.Button((_filter == h.Id ? "✓ " : "") + h.Label + (h.Level > 0 ? Ui.T($" · ур. {h.Level}", $" · lvl {h.Level}") : ""), // four "Corpo, fem." looked the same
                     () => { _filter = h.Id; Fill(root, false); }, primary: _filter == h.Id, height: 30));
             root.Children.Add(filters);
             root.Children.Add(new Border { Height = 8 });

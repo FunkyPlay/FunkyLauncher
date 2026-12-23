@@ -1,3 +1,4 @@
+﻿using FunkyLauncher.Core;
 // Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.IO;
 using System.Security.Cryptography;
@@ -32,7 +33,7 @@ public static class OctoDelta
 
         var tmp = file + ".funkypatch";
         using (var src = File.OpenRead(file))
-        using (var dst = File.Create(tmp))
+        using (var dst = SafeFile.Create(tmp))
         {
             var buf = new byte[1 << 16];
             while (delta.Position < delta.Length)
@@ -68,10 +69,10 @@ public static class OctoDelta
         if ((expectedSize > 0 && new FileInfo(tmp).Length != expectedSize)
             || (resultSha256.Length > 0 && !Sha256(tmp).Equals(resultSha256, StringComparison.OrdinalIgnoreCase)))
         {
-            File.Delete(tmp);
+            SafeFile.Delete(tmp);
             throw new InvalidDataException("patched file is not the expected result");
         }
-        File.Move(tmp, file, overwrite: true);
+        SafeFile.Move(tmp, file, overwrite: true);
         return true;
     }
 

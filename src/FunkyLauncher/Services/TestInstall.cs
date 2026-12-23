@@ -13,13 +13,18 @@ public static class TestInstall
 {
     public static bool Is(string[] args) => Array.IndexOf(args, "--test-install") >= 0;
 
+    /// <summary>the tests that read and save the settings never start on the player's real ones.</summary>
+    internal static bool NeedsTestData(string[] args) =>
+        args.Length < 2 || args[1] is not ("--extract" or "--gta" or "--gta-restore" or "--authorize-url" or "--own-folder" or "--patcher");
+
     public static async Task<int> RunAsync(string[] args)
     {
+        if (NeedsTestData(args) && Environment.GetEnvironmentVariable("FUNKYLAUNCHER_DATA") is not { Length: > 0 }) return 2;
         // "--test-install --extract <archive> <folder>": unpack one archive exactly like an install does
         if (args.Length >= 4 && args[1] == "--extract")
         {
             try { await Archives.ExtractAsync(args[2], args[3], CancellationToken.None); return 0; }
-            catch (Exception ex) { File.WriteAllText(args[3].TrimEnd('\\') + ".error.txt", ex.ToString()); return 1; }
+            catch (Exception ex) { SafeFile.WriteAllText(args[3].TrimEnd('\\') + ".error.txt", ex.ToString()); return 1; }
         }
         // "--test-install --gta <game folder copy> <downloads> <0|1|2>": install GTA V mods like the INSTALL button; "--gta-restore <game>"
         if (args.Length >= 5 && args[1] == "--gta")
@@ -30,28 +35,28 @@ public static class TestInstall
                 var plan = GtaInstallService.MakePlan(args[2], args[3], int.Parse(args[4])) ?? throw new InvalidOperationException("no packs");
                 var lines = new List<string> { $"nve: {plan.Nve}, install {plan.Install.Count}" };
                 lines.AddRange(plan.Manual.Select(x => $"manual: {x.Mod.Id} done={x.Done} required={x.Required}"));
-                if (plan.Blocking.Any()) { lines.Add("BLOCKED"); File.WriteAllLines(glog, lines); return 2; }
-                var r = await GtaInstallService.InstallAsync(args[2], args[3], plan, new Progress<string>(t => { lock (glog) File.AppendAllText(glog + ".progress", t + Environment.NewLine); }), CancellationToken.None);
+                if (plan.Blocking.Any()) { lines.Add("BLOCKED"); SafeFile.WriteAllLines(glog, lines); return 2; }
+                var r = await GtaInstallService.InstallAsync(args[2], args[3], plan, new Progress<string>(t => { lock (glog) SafeFile.AppendAllText(glog + ".progress", t + Environment.NewLine); }), CancellationToken.None);
                 lines.Add($"installed {r.Installed}, manual {r.NeedManual.Count}, errors {r.Errors.Count}, skipped {r.Skipped.Count}");
                 lines.AddRange(r.NeedManual.Select(m => "need manual: " + m.ModName));
                 lines.AddRange(r.Errors.Select(e => "error: " + e));
                 lines.AddRange(r.Skipped.Select(e => "skipped: " + e));
-                File.WriteAllLines(glog, lines);
+                SafeFile.WriteAllLines(glog, lines);
                 return r.Errors.Count == 0 ? 0 : 1;
             }
-            catch (Exception ex) { File.WriteAllText(glog, ex.ToString()); return 1; }
+            catch (Exception ex) { SafeFile.WriteAllText(glog, ex.ToString()); return 1; }
         }
         if (args.Length >= 3 && args[1] == "--gta-restore")
         {
             var (rm, rs, errs) = GtaInstallService.Restore(args[2]);
-            File.WriteAllLines(Path.GetFullPath(args[2]).TrimEnd(Path.DirectorySeparatorChar) + ".restore.log",
+            SafeFile.WriteAllLines(Path.GetFullPath(args[2]).TrimEnd(Path.DirectorySeparatorChar) + ".restore.log",
                 new[] { $"removed {rm}, restored {rs}" }.Concat(errs));
             return errs.Count == 0 ? 0 : 1;
         }
         // "--test-install --authorize-url <wabbajack logs folder> <out file>": the Nexus login link the launcher would offer
         if (args.Length >= 4 && args[1] == "--authorize-url")
         {
-            File.WriteAllText(args[3], PlayService.AuthorizeUrl(args[2], DateTime.MinValue.AddDays(1)) ?? "none");
+            SafeFile.WriteAllText(args[3], PlayService.AuthorizeUrl(args[2], DateTime.MinValue.AddDays(1)) ?? "none");
             return 0;
         }
         // "--test-install --own-folder <modlistId> <folder> <mod folder>": lay down one of our own mod folders from the launcher's files
@@ -59,7 +64,7 @@ public static class TestInstall
         {
             var errs = new List<string>();
             var ok = Addons.Order(args[2]) is { } o && NexusInstallService.ExtractOwnFolder(args[3], o, args[4], errs);
-            if (errs.Count > 0) File.WriteAllText(args[3].TrimEnd('\\') + ".error.txt", string.Join("\n", errs));
+            if (errs.Count > 0) SafeFile.WriteAllText(args[3].TrimEnd('\\') + ".error.txt", string.Join("\n", errs));
             return ok ? 0 : 1;
         }
         // "--test-install --profile <modlistId> <install folder>": write the MO2 profile (and our fixes) like after an install
@@ -76,7 +81,7 @@ public static class TestInstall
                 Mo2Profile.EnsureFixes(es, eml);
                 return 0;
             }
-            catch (Exception ex) { File.WriteAllText(Path.GetFullPath(args[3]).TrimEnd('\\') + ".ensure.error.txt", ex.ToString()); return 1; }
+            catch (Exception ex) { SafeFile.WriteAllText(Path.GetFullPath(args[3]).TrimEnd('\\') + ".ensure.error.txt", ex.ToString()); return 1; }
         }
         // "--test-install --patcher <MO2 folder> <profile> <game folder> <dictionary> <out folder> <starfield|fallout4>":
         // FunkyPatcher as a separate process, like the translation does (result in <out>.patcher.log; the install is only read)
@@ -88,10 +93,10 @@ public static class TestInstall
                 var pr = await PatcherTool.BuildAsync(args[2], args[3], args[4], new[] { args[5] }, args[6], args[7], "FunkyPlay_RU_Names",
                     Path.Combine(args[6], "report.json"), plog.Add, CancellationToken.None);
                 plog.Add($"ok={pr.Ok} made={pr.Made} skipped={pr.Skipped} patches={pr.Patches} error={pr.Error}");
-                File.WriteAllLines(args[6].TrimEnd('\\') + ".patcher.log", plog);
+                SafeFile.WriteAllLines(args[6].TrimEnd('\\') + ".patcher.log", plog);
                 return pr.Ok ? 0 : 1;
             }
-            catch (Exception ex) { File.WriteAllLines(args[6].TrimEnd('\\') + ".patcher.log", plog.Append(ex.ToString())); return 1; }
+            catch (Exception ex) { SafeFile.WriteAllLines(args[6].TrimEnd('\\') + ".patcher.log", plog.Append(ex.ToString())); return 1; }
         }
 
         // "--test-install --translate <modlistId> <install folder> [en]": build the Russian item names for an installed modlist
@@ -109,11 +114,19 @@ public static class TestInstall
                 ts.SetInstallDir(tml, Path.GetFullPath(args[3]));
                 if (Addons.Russian(tml.Id) is { } tru) AddonService.Prefs(ts, tru).On = !(args.Length > 4 && args[4] == "en");
                 var lines = new List<string>();
+                // "deltas": our translations of the mods first, then the profile, as an install does
+                if (args.Contains("deltas"))
+                {
+                    ts.ModlistLang[tml.Id] = "ru";
+                    await TranslationDeltaService.ApplyAsync(ts, tml, ts.InstallDir(tml), true, CancellationToken.None);
+                    Mo2Profile.Write(ts, tml, Addons.Order(tml.Id)!, full: true);
+                    lines.Add($"deltas: left in English {TranslationDeltaService.LastSkipped}, for the manual window {TranslationDeltaService.LastManual.Count}");
+                }
                 var tr = await TranslationService.BuildAsync(ts, tml, new Progress<string>(lines.Add), CancellationToken.None);
-                File.WriteAllLines(tlog, lines.Append($"built={tr.Built} skipped={tr.Skipped} made={tr.Made} patches={tr.Patches} error={tr.Error}"));
+                SafeFile.WriteAllLines(tlog, lines.Append($"built={tr.Built} skipped={tr.Skipped} made={tr.Made} patches={tr.Patches} error={tr.Error}"));
                 return tr.Error == null ? 0 : 1;
             }
-            catch (Exception ex) { File.WriteAllText(tlog, ex.ToString()); return 1; }
+            catch (Exception ex) { SafeFile.WriteAllText(tlog, ex.ToString()); return 1; }
         }
         // "--test-install --report <modlistId> <folder>": the "Error report" zip of one modlist, into <folder> instead of the Desktop
         if (args.Length >= 4 && args[1] == "--report")
@@ -123,16 +136,16 @@ public static class TestInstall
                 Catalog.LoadBuiltIn();
                 var rs = Settings.Load();
                 var rml = Catalog.Find(args[2]) ?? throw new InvalidOperationException("no modlist " + args[2]);
-                Directory.CreateDirectory(args[3]);
+                SafeFile.CreateDir(args[3]);
                 await ReportService.CreateAsync(rs, rml, CancellationToken.None, args[3]);
                 return 0;
             }
-            catch (Exception ex) { File.WriteAllText(Path.Combine(args[3], "report.error.txt"), ex.ToString()); return 1; }
+            catch (Exception ex) { SafeFile.WriteAllText(Path.Combine(args[3], "report.error.txt"), ex.ToString()); return 1; }
         }
         if (args.Length >= 4 && args[1] == "--profile")
         {
             var plog = Path.GetFullPath(args[3]).TrimEnd('\\') + ".profile.log";
-            void PLog(string t) => File.AppendAllText(plog, t + Environment.NewLine);
+            void PLog(string t) => SafeFile.AppendAllText(plog, t + Environment.NewLine);
             try
             {
                 Catalog.LoadBuiltIn();
@@ -160,7 +173,7 @@ public static class TestInstall
         var dir = Path.GetFullPath(args[i + 2]);
         var opts = args.Skip(i + 3).Select(a => a.ToLowerInvariant()).ToHashSet();
         var log = dir.TrimEnd('\\') + ".log";
-        void Log(string t) { try { File.AppendAllText(log, $"{DateTime.Now:HH:mm:ss} {t}\r\n"); } catch { } }
+        void Log(string t) { try { SafeFile.AppendAllText(log, $"{DateTime.Now:HH:mm:ss} {t}\r\n"); } catch { } }
 
         try
         {

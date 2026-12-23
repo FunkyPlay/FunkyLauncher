@@ -26,7 +26,7 @@ public static class LauncherUpdate
     /// <summary>Launcher betas: all releases, prereleases included (the newest is taken).</summary>
     public const string AllApi = "https://api.github.com/repos/FunkyPlay/FunkyLauncher/releases?per_page=15";
 
-    /// <summary>Beta channel: the player's choice in Settings (free since 27.11; the launcher only, never modlists).</summary>
+    /// <summary>Beta channel: the player's choice in Settings.</summary>
     private static bool Beta => Settings.Load().LauncherBeta;
 
     private static HttpClient Http(int seconds)
@@ -97,8 +97,8 @@ public static class LauncherUpdate
             var dir = Path.GetDirectoryName(exe)!;
             if (File.Exists(Path.Combine(dir, "FunkyLauncher.dll"))) return null;
             var probe = Path.Combine(dir, ".funky-write-test-" + Environment.ProcessId);
-            File.WriteAllText(probe, "");
-            File.Delete(probe);
+            SafeFile.WriteAllText(probe, "");
+            SafeFile.Delete(probe);
             return exe;
         }
         catch { return null; }
@@ -122,20 +122,20 @@ public static class LauncherUpdate
 
         try
         {
-            // 11.12: through Downloader (continues after a break); the SHA-256 below still decides
+            // through Downloader (continues after a break); the SHA-256 below still decides
             await Downloader.GetFileAsync(r.ExeUrl, fresh, 0, (done, total) => { if (total > 0) progress.Report((double)done / total); }, token, "Funky Launcher", canContinue: false);
             string actual;
             await using (var f = File.OpenRead(fresh)) actual = Convert.ToHexString(await SHA256.HashDataAsync(f, token));
             if (!actual.Equals(expected, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("SHA-256 mismatch");
 
-            if (File.Exists(old)) File.Delete(old);
-            File.Move(exe, old);                       // a running exe can be renamed, not overwritten
-            try { File.Move(fresh, exe); }
-            catch { File.Move(old, exe); throw; }      // put the current one back
+            if (File.Exists(old)) SafeFile.Delete(old);
+            SafeFile.Move(exe, old);                       // a running exe can be renamed, not overwritten
+            try { SafeFile.Move(fresh, exe); }
+            catch { SafeFile.Move(old, exe); throw; }      // put the current one back
         }
         catch
         {
-            try { if (File.Exists(fresh)) File.Delete(fresh); } catch { }
+            try { if (File.Exists(fresh)) SafeFile.Delete(fresh); } catch { }
             throw;
         }
         Process.Start(new ProcessStartInfo(exe, $"--after-update {Environment.ProcessId}") { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(exe)! });
@@ -159,7 +159,7 @@ public static class LauncherUpdate
         {
             for (var i = 0; i < 10 && File.Exists(old); i++)
             {
-                try { File.Delete(old); } catch { await Task.Delay(1000); }
+                try { SafeFile.Delete(old); } catch { await Task.Delay(1000); }
             }
         });
     }

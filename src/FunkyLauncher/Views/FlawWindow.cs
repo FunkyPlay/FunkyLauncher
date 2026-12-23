@@ -13,7 +13,7 @@ namespace FunkyLauncher.Views;
 /// <summary>
 /// "Report a flaw" window (free, 0.1.15): "What's wrong?" + one screenshot (a file / the clipboard / the last Funky Screen
 /// shot), what is sent, a support plate, the consent line, Cancel / Send → "Thanks". Look: the design team's approved
-/// mock-up (Бренд\Стиль v4\make_launcher_report.py, 20.11); texts: Copywriter + Legal (Сообщить о недочёте — тексты).
+/// mock-up; texts: we + we (Сообщить о недочёте — тексты).
 /// </summary>
 public sealed class FlawWindow : Window
 {
@@ -56,7 +56,7 @@ public sealed class FlawWindow : Window
         if (_open == null)
         {
             _open = new FlawWindow(s, m);
-            if (owner is { IsVisible: true }) _open.Owner = owner; else _open.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            LiveWindow.Attach(_open, owner); // over the whole launcher, as the support chat
             _open.Show();
         }
         else { _open.Activate(); if (_open.WindowState == WindowState.Minimized) _open.WindowState = WindowState.Normal; }
@@ -67,7 +67,7 @@ public sealed class FlawWindow : Window
     public static Modlist? Target(Settings s, Modlist? selected) =>
         selected != null && s.IsInstalled(selected) ? selected : Catalog.Items.FirstOrDefault(x => x.IsReleased && s.IsInstalled(x));
 
-    /// <summary>For --shots: the form (with the last Funky Screen shot) and the thank-you screen, not shown on screen.</summary>
+    /// <summary>For --shots: the form and the thank-you screen, not shown on screen.</summary>
     internal static (FrameworkElement Form, FrameworkElement Thanks, Brush Bg, double Width) ForShots(Settings s, Modlist m, string kind = "flaw")
     {
         var w = new FlawWindow(s, m);
@@ -136,7 +136,7 @@ public sealed class FlawWindow : Window
         _addShot = Btn(Loc.T("mod.addshot"), false, (_, _) => { _shotOpen = true; ShowShotBlock(); }, small: true);
         _frame = new Border
         {
-            Width = 610, Padding = new Thickness(30, 28, 30, 26), Background = ThemeColors.Res("DialogCardBg"), // style v5 (Design 01.12): #1B1B22, radius 28
+            Width = 610, Padding = new Thickness(30, 28, 30, 26), Background = ThemeColors.Res("DialogCardBg"), // style v5: #1B1B22, radius 28
             BorderBrush = ThemeColors.Res("FlawCardLine"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(28),
             Margin = new Thickness(8),
         };
@@ -172,6 +172,15 @@ public sealed class FlawWindow : Window
         legal.Click += (_, _) => PlayService.OpenUrl("https://funkylauncher.com/legal");
         if (!AppConfig.NexusEdition) _agreeText.Inlines.Add(legal);
         if (mod) _agreeText.Inlines.Add(new System.Windows.Documents.Run("."));
+        // a flaw goes with the summary (game, modlist, mods on, the PC): the same line as the chat and "View"
+        if (!mod)
+        {
+            _agreeText.Inlines.Add(new System.Windows.Documents.LineBreak());
+            _agreeText.Inlines.Add(new System.Windows.Documents.Run(Loc.T("report.notice") + " "));
+            var view = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(Loc.T("report.view"))) { Foreground = R("Cyan") };
+            view.Click += async (_, _) => ReportPreview.Show(this, await SummaryAsync());
+            _agreeText.Inlines.Add(view);
+        }
         _send.Content = Loc.T(mod ? "mod.send" : "flaw.send");
         ShowShotBlock();
         if (_tabFlaw != null && _tabMod != null)
@@ -199,7 +208,7 @@ public sealed class FlawWindow : Window
         head.Inlines.Add(new System.Windows.Documents.Run(Loc.T("flaw.title")));
         head.Inlines.Add(new System.Windows.Documents.Run(" · " + NiceTitle(_m.Title)) { Foreground = Muted, FontWeight = FontWeights.Normal });
         root.Children.Add(head);
-        var tags = HomeView.VariantTags(_m, 11); // Main 12.12: which variant the report is about
+        var tags = HomeView.VariantTags(_m, 11); // which variant the report is about
         if (tags.Children.Count > 0) { tags.HorizontalAlignment = HorizontalAlignment.Left; tags.Margin = new Thickness(0, 6, 0, 0); root.Children.Add(tags); }
 
         // 0.1.16: two equal buttons in one plate, the chosen one pink (like the language choice on the setup page)
@@ -243,7 +252,7 @@ public sealed class FlawWindow : Window
         {
             var dlg = new OpenFileDialog { Filter = Loc.T("flaw.pictures") + "|*.png;*.jpg;*.jpeg;*.webp;*.bmp" };
             if (Directory.Exists(FunkyScreen.ShotsDir)) dlg.InitialDirectory = FunkyScreen.ShotsDir;
-            if (dlg.ShowDialog(this) == true) SetPicture(dlg.FileName);
+            if (LiveWindow.OwnDialog(this, () => dlg.ShowDialog(this)) == true) SetPicture(dlg.FileName);
         }, small: true));
         Add(Btn(Loc.T("flaw.paste"), false, (_, _) =>
         {
@@ -267,7 +276,7 @@ public sealed class FlawWindow : Window
         plate.Children.Add(new TextBlock { Text = Loc.T("flaw.support.plate"), FontSize = 12.5, Foreground = ThemeColors.Res("FlawSupportPlateText"), TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) });
         root.Children.Add(new Border { Child = plate, Background = Plate, CornerRadius = new CornerRadius(10), Padding = new Thickness(12, 9, 9, 9), Margin = new Thickness(0, 12, 0, 0) });
 
-        // Legal 20.11: the consent line next to Send, no tick box (its own text for a mod)
+        // the consent line next to Send, no tick box (its own text for a mod)
         root.Children.Add(_agreeText);
         root.Children.Add(_status);
         var end = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 15, 0, 0) };
@@ -317,7 +326,7 @@ public sealed class FlawWindow : Window
             var file = Path.Combine(Path.GetTempPath(), $"funky-flaw-{DateTime.Now:yyyyMMdd-HHmmss}.png");
             var enc = new PngBitmapEncoder();
             enc.Frames.Add(BitmapFrame.Create(img));
-            using (var fs = File.Create(file)) enc.Save(fs);
+            using (var fs = SafeFile.Create(file)) enc.Save(fs);
             return file;
         }
         catch { return null; }
@@ -330,7 +339,7 @@ public sealed class FlawWindow : Window
         _status.Visibility = text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    /// <summary>Shows the picture before it is sent (Legal: the player sees it and can take it back).</summary>
+    /// <summary>Shows the picture before it is sent.</summary>
     private void SetPicture(string? file)
     {
         _picture = file != null && File.Exists(file) ? file : null;
@@ -354,6 +363,22 @@ public sealed class FlawWindow : Window
         _shotHint.Inlines.Add(drop);
     }
 
+    /// <summary>The report's summary without the file list, masked like the report (no user or computer name, hidden mods).</summary>
+    private async Task<string> SummaryAsync()
+    {
+        try
+        {
+            var game = await SystemCheck.FindGameAsync(_m, CancellationToken.None);
+            return await Task.Run(() =>
+            {
+                var p = ReportSummary.Build(_s, _m, game, Services.Build.Ui.T("окно «Сообщить о недочёте»", "the “Report a flaw” window"), withMods: false);
+                ReportMask.Hidden = ReportMask.HiddenNames(_m.Id).Concat(p.HiddenNames).Distinct(StringComparer.OrdinalIgnoreCase).OrderByDescending(n => n.Length).ToList();
+                return ReportMask.Text(p.Summary);
+            });
+        }
+        catch (Exception ex) { AppLog.Write("flaw: summary failed: " + ex.Message); return ReportSummary.Unknown; }
+    }
+
     private async Task SendAsync()
     {
         if (_kind == "mod")
@@ -366,7 +391,8 @@ public sealed class FlawWindow : Window
         _status.Foreground = R("Cyan"); _status.Text = Loc.T("flaw.sending"); _status.Visibility = Visibility.Visible;
         try
         {
-            await FlawReport.SendAsync(_s, _m, _box.Text, _picture, CancellationToken.None, _kind, _modName.Text, FlawReport.NexusUrl(_modUrl.Text));
+            var summary = _kind == "mod" ? null : await SummaryAsync();
+            await FlawReport.SendAsync(_s, _m, _box.Text, _picture, CancellationToken.None, _kind, _modName.Text, FlawReport.NexusUrl(_modUrl.Text), summary);
             _frame.Child = Thanks();
             _frame.Width = 560;
         }

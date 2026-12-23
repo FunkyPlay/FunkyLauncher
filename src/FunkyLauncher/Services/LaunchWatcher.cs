@@ -19,6 +19,13 @@ public static class LaunchWatcher
 
     public static async Task<LaunchReport> WatchAsync(Settings settings, Modlist ml, CancellationToken token, Action<int>? started = null, Process? mo2Process = null)
     {
+        Stats.Send("play", ml.Id); // statistics (only with "Allow")
+        try { return await WatchCoreAsync(settings, ml, token, started, mo2Process); }
+        finally { Stats.Playing = null; }
+    }
+
+    private static async Task<LaunchReport> WatchCoreAsync(Settings settings, Modlist ml, CancellationToken token, Action<int>? started, Process? mo2Process)
+    {
         var launched = DateTime.Now;
         var name = Path.GetFileNameWithoutExtension(ml.GameExe);
         if (string.IsNullOrEmpty(name)) { LaunchLog.Write("no game exe in the catalog: not watched"); return new LaunchReport(LaunchResult.Ok, TimeSpan.Zero, null); }
@@ -35,19 +42,21 @@ public static class LaunchWatcher
             mo2.HideAll();
             game = Process.GetProcessesByName(name).FirstOrDefault();
             if (game != null) break;
-            // 01.12 launch log: MO2 ended before the game appeared — say what it answered (once)
+            // launch log: MO2 ended before the game appeared — say what it answered (once)
             if (!mo2Gone && mo2Process != null) { try { mo2Gone = mo2Process.HasExited; } catch { } if (mo2Gone) LaunchLog.Mo2Answer(mo2Process, dir, launched, $"MO2 ended before {name}.exe appeared"); }
             if (DateTime.Now - launched > StartTimeout)
             {
                 mo2.ShowAll(); // the game never started — MO2 may be showing an error, let the player see it
                 var c = FindCrash(settings, ml, launched);
                 LaunchLog.Mo2Answer(mo2Process, dir, launched, $"{name}.exe did not appear in {StartTimeout.TotalMinutes:0} min" + (c != null ? " · crash file " + c : ""));
+                Stats.Send("play_result", ml.Id, ok: false);
                 return new LaunchReport(LaunchResult.NotStarted, TimeSpan.Zero, c);
             }
             await Task.Delay(300, token);
         }
 
         LaunchLog.Write($"{name}.exe started pid {game.Id} after {(DateTime.Now - launched).TotalSeconds:0} s");
+        Stats.Playing = ml.Id; Stats.Send("play_result", ml.Id, ok: true);
         try { started?.Invoke(game.Id); } catch { /* a listener never breaks the watch */ }
 
         // 2) wait for it to close

@@ -17,19 +17,19 @@ public sealed class SupportChatWindow : Window
 {
     private static SupportChatWindow? _open;
     private readonly StackPanel _list = new();
-    // Design 11.12: the conversation is not a field; while empty, one grey line in the middle (the only input is below)
+    // the conversation is not a field; while empty, one grey line in the middle (the only input is below)
     private readonly TextBlock _empty = new() { FontSize = 13, FontWeight = FontWeights.Light, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center,
         HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(30, 0, 30, 0), IsHitTestVisible = false };
     private readonly ScrollViewer _scroll;
     private readonly TextBox _box;
     private readonly TextBlock _status;
-    /// <summary>For the shots (11.12): put a text into the status line under the chat (the send errors: orange).</summary>
+    /// <summary>For the shots: put a text into the status line under the chat (the send errors: orange).</summary>
     internal void ShowStatusForShots(string text) => Say(text, Tone.Bad);
     private Action? _openData;
-    /// <summary>Shots (13.12): the folded "What data we receive" block opened.</summary>
+    /// <summary>Shots: the folded "What data we receive" block opened.</summary>
     internal void OpenDataForShots() => _openData?.Invoke();
 
-    /// <summary>iOS style (Design 11.12): the line under the chat is green when done, orange for a problem, grey while working.</summary>
+    /// <summary>iOS style: the line under the chat is green when done, orange for a problem, grey while working.</summary>
     private enum Tone { Info, Ok, Bad }
     private void Say(string text, Tone tone)
     {
@@ -37,19 +37,22 @@ public sealed class SupportChatWindow : Window
         _status.Foreground = R(tone switch { Tone.Ok => "Ok", Tone.Bad => "CheckSummaryBadText", _ => "Secondary" });
     }
     private readonly TextBlock _attachText;
+    private readonly TextBlock _reportNotice;
+
+    private void ShowReportNotice() => _reportNotice.Visibility = _attach.Any(ReportPreview.IsReport) ? Visibility.Visible : Visibility.Collapsed;
     private readonly Button _send;
     private readonly string _label;
-    // 07.12 (support #473): several files — a log added by the player no longer replaces the error report
+    // (support #473): several files — a log added by the player no longer replaces the error report
     private readonly List<string> _attach = new();
     private const int MaxFiles = 5;
-    // 0.1.18: every 90 s, not 20 (Bots, 21.11): the server counts these checks in the same per-IP limit as sending
+    // 0.1.18: every 90 s, not 20: the server counts these checks in the same per-IP limit as sending
     // (60 an hour) — with the chat open every 20 s (180 an hour) any message got 429. Support answers within 2 hours.
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(90) };
 
     /// <summary>Opens (or brings forward) the chat; <paramref name="draft"/> and <paramref name="attach"/> prefill a new message.</summary>
     public static void Open(Window? owner, Settings s, Modlist m, string draft = "", string? attach = null)
     {
-        if (_open == null) { _open = new SupportChatWindow(SupportChat.Label(s, m)) { Owner = owner }; _open.Show(); }
+        if (_open == null) { _open = new SupportChatWindow(SupportChat.Label(s, m)); LiveWindow.Attach(_open, owner); _open.Show(); } // over the whole launcher (LiveWindow)
         else { _open.Activate(); if (_open.WindowState == WindowState.Minimized) _open.WindowState = WindowState.Normal; }
         if (draft.Length > 0 && _open._box.Text.Length == 0) _open._box.Text = draft;
         if (attach != null) _open.SetAttach(attach);
@@ -72,8 +75,8 @@ public sealed class SupportChatWindow : Window
         var root = new DockPanel { Margin = new Thickness(18) };
         var head = new StackPanel { Margin = new Thickness(0, 0, 0, 10) };
         head.Children.Add(new TextBlock { Text = Loc.T("chat.title"), FontSize = 20, FontWeight = FontWeights.SemiBold });
-        // Funky 13.12 («много воды… убрать вниз и галочкой развернуть»), Advisor + Legal: one short grey line on top with the
-        // privacy link; the full paragraph (Legal's text, unchanged), the installation ID and "Delete my data" below, folded
+        // («много воды… убрать вниз и галочкой развернуть»), we + we: one short grey line on top with the
+        // privacy link; the full paragraph, the installation ID and "Delete my data" below, folded
         var shortLine = new TextBlock { FontSize = 12, FontWeight = FontWeights.Light, LineHeight = 17, Foreground = R("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) };
         shortLine.Inlines.Add(new System.Windows.Documents.Run(Loc.T("chat.notice.short") + " "));
         var privacy = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(Loc.T("chat.privacy") + " ›")) { TextDecorations = null };
@@ -87,7 +90,7 @@ public sealed class SupportChatWindow : Window
         var del = new Button { Content = Loc.T("chat.delete"), Height = 28, Padding = new Thickness(11, 0, 11, 0), Style = (Style)Application.Current.FindResource("QuietButton") };
         del.Click += async (_, _) =>
         {
-            if (Dialog.Show(this, Loc.T("chat.delete.confirm"), Loc.T("chat.delete"), MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+            if (LiveWindow.OwnDialog(this, () => Dialog.Show(this, Loc.T("chat.delete.confirm"), Loc.T("chat.delete"), MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No)) != MessageBoxResult.Yes) return;
             try { await SupportChat.DeleteAsync(CancellationToken.None); _list.Children.Clear(); _empty.Visibility = Visibility.Visible; Say(Loc.T("chat.delete.done"), Tone.Ok); }
             catch (Exception ex) { Say(ex.Message, Tone.Bad); }
         };
@@ -105,7 +108,7 @@ public sealed class SupportChatWindow : Window
             AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = double.NaN, MinHeight = 70, MaxHeight = 160, MaxLength = 4000,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalContentAlignment = VerticalAlignment.Top, Padding = new Thickness(10, 8, 10, 8), FontSize = 13.5,
         };
-        // Advisor + Design 11.12: under the feed the field looked like a second empty black box. A glass field (as the cards)
+        // we +: under the feed the field looked like a second empty black box. A glass field (as the cards)
         // and a grey hint inside that goes away once the player types, as the searches in Authors and Game deals
         _box.SetResourceReference(BackgroundProperty, "GlassFill");
         _box.SetResourceReference(BorderBrushProperty, "GlassBorder");
@@ -127,18 +130,23 @@ public sealed class SupportChatWindow : Window
             try
             {
                 var dlg = new OpenFileDialog { Filter = Loc.T("chat.attach.filter") };
-                if (dlg.ShowDialog(this) == true) SetAttach(dlg.FileName);
+                if (LiveWindow.OwnDialog(this, () => dlg.ShowDialog(this)) == true) SetAttach(dlg.FileName);
             }
-            catch (Exception ex) { AppLog.Write("support chat: file dialog failed: " + ex.Message); Say(Loc.F("chat.err.file", ex.Message), Tone.Bad); }
+            catch (Exception ex) { AppLog.Write("support chat: file dialog failed: " + ex.Message); Say(Loc.F("chat.err.file", FunkyLauncher.Core.PlayerError.Reason(ex)), Tone.Bad); }
         };
         DockPanel.SetDock(attach, Dock.Left);
         row.Children.Add(attach);
         _attachText = new TextBlock { FontSize = 12, FontWeight = FontWeights.Light, Foreground = R("Text2"), VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
         _attachText.Cursor = System.Windows.Input.Cursors.Hand;
         _attachText.ToolTip = Loc.T("chat.attach.clear");
-        _attachText.MouseLeftButtonUp += (_, _) => { _attach.Clear(); _attachText.Text = ""; };
+        _attachText.MouseLeftButtonUp += (_, _) => { _attach.Clear(); _attachText.Text = ""; ShowReportNotice(); };
         row.Children.Add(_attachText);
         bottom.Children.Add(row);
+        // an error report is attached: one line of what goes with it, "View" opens its summary
+        _reportNotice = ReportPreview.Notice(() => _attach.Where(ReportPreview.IsReport).Select(ReportPreview.SummaryOf).FirstOrDefault(x => x != null), this,
+            () => _attach.FirstOrDefault(ReportPreview.IsReport)); // the logs too can be read before "Send"
+        _reportNotice.Visibility = Visibility.Collapsed;
+        bottom.Children.Add(_reportNotice);
         // 0.1.17: a screenshot without a file (Win+Shift+S) is pasted, a file can be dropped
         bottom.Children.Add(new TextBlock { Text = Loc.T("chat.paste") + ". " + Loc.T("chat.drop"), FontSize = 11.5, FontWeight = FontWeights.Light, Foreground = R("Secondary"), Margin = new Thickness(0, 8, 0, 0), TextWrapping = TextWrapping.Wrap });
         _status = new TextBlock { FontSize = 12, Foreground = R("Secondary"), Margin = new Thickness(0, 6, 0, 0), TextWrapping = TextWrapping.Wrap };
@@ -148,7 +156,7 @@ public sealed class SupportChatWindow : Window
         link.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, "Link"); // links #9FE9FF
         link.Click += (_, _) => PlayService.OpenUrl(AppConfig.SupportBotUrl);
         tg.Inlines.Add(link);
-        if (!AppConfig.NexusEdition && Loc.Lang != "en") bottom.Children.Add(tg); // Nexus version: the chat only; English (Funky 11.12): no Telegram
+        if (!AppConfig.NexusEdition && Loc.Lang != "en") bottom.Children.Add(tg); // Nexus version: the chat only; English: no Telegram
         var dataToggle = new TextBlock { Text = Loc.T("chat.data") + " ▾", FontSize = 12, Margin = new Thickness(0, 10, 0, 0), Cursor = System.Windows.Input.Cursors.Hand };
         dataToggle.SetResourceReference(TextBlock.ForegroundProperty, "Link");
         void Fold(bool open)
@@ -198,15 +206,15 @@ public sealed class SupportChatWindow : Window
             }
             if (!Clipboard.ContainsImage() || Clipboard.GetImage() is not { } img) return;
             var dir = Path.Combine(AppConfig.DataDir, "chat-pictures");
-            Directory.CreateDirectory(dir);
+            SafeFile.CreateDir(dir);
             var file = Path.Combine(dir, $"screenshot-{DateTime.Now:yyyyMMdd-HHmmss}.png");
             var enc = new System.Windows.Media.Imaging.PngBitmapEncoder();
             enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(img));
-            using (var fs = File.Create(file)) enc.Save(fs);
+            using (var fs = SafeFile.Create(file)) enc.Save(fs);
             SetAttach(file);
             e.Handled = true;
         }
-        catch (Exception ex) { AppLog.Write("support chat: paste failed: " + ex.Message); Say(Loc.F("chat.err.file", ex.Message), Tone.Bad); }
+        catch (Exception ex) { AppLog.Write("support chat: paste failed: " + ex.Message); Say(Loc.F("chat.err.file", FunkyLauncher.Core.PlayerError.Reason(ex)), Tone.Bad); }
     }
 
     /// <summary>A file dropped onto the window.</summary>
@@ -221,6 +229,7 @@ public sealed class SupportChatWindow : Window
         if (_attach.Count >= MaxFiles) { Say(Loc.F("chat.err.many", MaxFiles), Tone.Bad); return; }
         _attach.Add(path);
         _attachText.Text = "📎 " + string.Join(", ", _attach.Select(Path.GetFileName)) + "  ✕";
+        ShowReportNotice();
     }
 
     private async Task RefreshAsync()
@@ -284,7 +293,7 @@ public sealed class SupportChatWindow : Window
         Say(Loc.T("chat.sending"), Tone.Info);
         try
         {
-            var progress = new Progress<string>(t => Say(t, Tone.Info));
+            var progress = new UiProgress<string>(t => Say(t, Tone.Info));
             if (_attach.Count == 0) await SupportChat.SendAsync(text, _label, null, CancellationToken.None, progress);
             // one message per file (the server takes one file a message): the text goes with the first one;
             // a file is taken off the list once sent, so "Send" again after a failure does not send it twice
@@ -295,7 +304,7 @@ public sealed class SupportChatWindow : Window
                 _attachText.Text = _attach.Count == 0 ? "" : "📎 " + string.Join(", ", _attach.Select(Path.GetFileName)) + "  ✕";
                 if (first) _box.Text = "";
             }
-            _box.Text = ""; _attachText.Text = "";
+            _box.Text = ""; _attachText.Text = ""; ShowReportNotice();
             Say(Loc.T("chat.sent"), Tone.Ok);
             await RefreshAsync();
         }

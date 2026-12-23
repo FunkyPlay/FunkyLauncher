@@ -9,7 +9,7 @@ namespace FunkyLauncher.Services;
 /// The "Run this program as an administrator" flag on the game exe (Properties → Compatibility). Windows keeps it in
 /// AppCompatFlags\Layers as "RUNASADMIN" (some game copies' installers set it). Mod Organizer then can't start the game:
 /// "Error 740 ERROR_ELEVATION_REQUIRED" and the launcher only saw "the game did not start in 3 minutes"
-/// (support #142, Neon Nights, 0.1.17; Fallout 4 F4SE the same, 15.11).
+/// .
 /// </summary>
 public static class AdminFlag
 {

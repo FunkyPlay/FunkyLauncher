@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using System.IO;
 using System.Text;
@@ -10,7 +10,7 @@ using Microsoft.Win32;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №13 (free since 27.11) move an installed modlist to another folder or disk in one click: copy → check (same files, same bytes) →
+/// №13 move an installed modlist to another folder or disk in one click: copy → check (same files, same bytes) →
 /// fix the paths inside ModOrganizer.ini → switch the launcher to the new folder → only then remove the old copy (if asked).
 /// </summary>
 public static class Mover
@@ -60,9 +60,9 @@ public static class Mover
         if (sameDisk)
         {
             progress(Ui.T("Переношу (тот же диск: мгновенно)…", "Moving (same disk: instant)…"));
-            Directory.CreateDirectory(Path.GetDirectoryName(newDir)!);
-            if (Directory.Exists(newDir)) Directory.Delete(newDir); // empty, checked above
-            await Task.Run(() => Directory.Move(oldDir, newDir));
+            SafeFile.CreateDir(Path.GetDirectoryName(newDir)!);
+            if (Directory.Exists(newDir)) SafeFile.DeleteDir(newDir); // empty, checked above
+            await Task.Run(() => SafeFile.MoveDir(oldDir, newDir));
         }
         else
         {
@@ -72,13 +72,13 @@ public static class Mover
                 foreach (var f in Directory.EnumerateFiles(oldDir, "*", SearchOption.AllDirectories))
                 {
                     var to = Path.Combine(newDir, Path.GetRelativePath(oldDir, f));
-                    Directory.CreateDirectory(Path.GetDirectoryName(to)!);
-                    File.Copy(f, to, overwrite: false);
+                    SafeFile.CreateDir(Path.GetDirectoryName(to)!);
+                    SafeFile.Copy(f, to, overwrite: false);
                     done += new FileInfo(f).Length;
                     if (++n % 200 == 0) progress(Ui.T($"Копирую: {Ui.Size(done)} из {Ui.Size(bytes)}", $"Copying: {Ui.Size(done)} of {Ui.Size(bytes)}"));
                 }
                 foreach (var d in Directory.EnumerateDirectories(oldDir, "*", SearchOption.AllDirectories)) // empty folders too
-                    Directory.CreateDirectory(Path.Combine(newDir, Path.GetRelativePath(oldDir, d)));
+                    SafeFile.CreateDir(Path.Combine(newDir, Path.GetRelativePath(oldDir, d)));
             });
             progress(Ui.T("Проверяю копию…", "Checking the copy…"));
             var (f2, b2) = await Task.Run(() => Count(newDir));
@@ -89,7 +89,7 @@ public static class Mover
         FixIni(Path.Combine(newDir, "ModOrganizer.ini"), oldDir, newDir);
         var s = BuildTools.Settings;
         s.InstallDirs[m.Id] = newDir;
-        // every modlist using that archives folder (12.12: the variants of a tile share one)
+        // every modlist using that archives folder
         foreach (var (id, dl) in s.DownloadDirs.ToList())
             if (dl.StartsWith(oldDir + "\\", StringComparison.OrdinalIgnoreCase)) s.DownloadDirs[id] = newDir + dl[oldDir.Length..];
         s.Save();
@@ -100,8 +100,8 @@ public static class Mover
             progress(Ui.T("Убираю старую копию…", "Removing the old copy…"));
             await Task.Run(() =>
             {
-                foreach (var f in Directory.EnumerateFiles(oldDir, "*", SearchOption.AllDirectories)) File.SetAttributes(f, FileAttributes.Normal);
-                Directory.Delete(oldDir, true);
+                foreach (var f in Directory.EnumerateFiles(oldDir, "*", SearchOption.AllDirectories)) SafeFile.SetAttributes(f, FileAttributes.Normal);
+                SafeFile.DeleteDir(oldDir, true);
             });
         }
         BuildTools.RefreshUi();
@@ -123,8 +123,8 @@ public static class Mover
             // only the whole folder name: "C:/Games/X" must not change "C:/Games/X-2"
             text = System.Text.RegularExpressions.Regex.Replace(text, System.Text.RegularExpressions.Regex.Escape(o) + @"(?=[\\/""\r\n)]|$)",
                 n.Replace("$", "$$"), System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Multiline);
-        File.Copy(ini, ini + ".before-move", overwrite: true);
-        File.WriteAllText(ini, text, new UTF8Encoding(bom));
+        SafeFile.Copy(ini, ini + ".before-move");
+        SafeFile.WriteAllText(ini, text, new UTF8Encoding(bom));
     }
 
     private static void Fill(StackPanel root)

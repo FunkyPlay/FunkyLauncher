@@ -1,7 +1,7 @@
 ﻿<UserControl x:Class="FunkyLauncher.Views.ToolsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!-- iOS style 11.12 (Design mockup 7): the tool cards in rows of three, each opens its panel under the cards -->
+    <!-- iOS style 11.12: the tool cards in rows of three, each opens its panel under the cards -->
     <DockPanel Margin="4,14,22,22">
         <StackPanel DockPanel.Dock="Top" Margin="8,4,0,16">
             <TextBlock x:Name="PageTitle" FontFamily="{StaticResource TitleFont}" FontWeight="SemiBold" FontSize="37"/>

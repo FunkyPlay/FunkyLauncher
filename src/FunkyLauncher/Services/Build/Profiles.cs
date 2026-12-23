@@ -10,8 +10,8 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №9 (free since 27.11) own modlist profiles without opening Mod Organizer: "Full", "Light for a laptop", "Without 18+" or any.
-/// A profile is kept as "the modlist's profile minus these mods" and its MO2 folder ("Funky - name") is built again from
+/// №9 own modlist profiles without opening Mod Organizer: "Full", "Light for a laptop", "Without 18+" or any.
+/// A profile is kept as "the modlist's profile minus these mods" and its MO2 folder is built again from
 /// the modlist's own profile every time — so it survives modlist updates and keeps our fixes. PLAY uses the picked one.
 /// </summary>
 public static class Profiles
@@ -19,7 +19,7 @@ public static class Profiles
     public const string Prefix = "Funky - ";
 
     // the ready sets are named in the language the launcher had when they were made; the folder keeps that name,
-    // the screen shows it in the current language (Funky 06.12: "Красота" in the English launcher)
+    // the screen shows it in the current language
     private static readonly (string Ru, string En)[] ReadyNames = { ("Слабый ПК", "Weak PC"), ("Для стрима", "For streaming"), ("Красота", "Beauty") };
 
     /// <summary>A profile's name as shown: a ready set's name in the current language, the player's own name as typed.</summary>
@@ -31,7 +31,7 @@ public static class Profiles
     }
 
     /// <summary>
-    /// 11.12 (Fallout 4 test, checked on a copy of MO2 2.5.2): Mod Organizer crashes at start, before its log, when the
+    /// (Fallout 4 test, checked on a copy of MO2 2.5.2): Mod Organizer crashes at start, before its log, when the
     /// profile in "-p" has Russian letters ("Слабый ПК", "Красота", any name typed in Russian); "+", brackets and " - "
     /// are fine. So the MO2 folder is always Latin: a ready set by its English name, other letters transliterated.
     /// The screen still shows the name as the player typed it.
@@ -65,7 +65,7 @@ public static class Profiles
     private static readonly string[] Lat = { "a", "b", "v", "g", "d", "e", "e", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s", "t", "u", "f", "kh", "ts", "ch", "sh", "shch", "", "y", "", "e", "yu", "ya", "i", "yi", "ye", "g" };
 
     /// <summary>
-    /// 11.12: profiles made before 0.1.30 have their folder in Russian ("Funky - Слабый ПК"); it is renamed to the
+    /// profiles made before 0.1.30 have their folder in Russian; it is renamed to the
     /// Latin one with everything inside (settings, mod order, saves). Nothing is deleted: when the Latin folder is
     /// already there, the old one is left as it is.
     /// </summary>
@@ -80,7 +80,7 @@ public static class Profiles
             try
             {
                 if (Directory.Exists(neu)) { BuildTools.Log($"profile {id}/{p.Name}: both folders exist, the old one kept"); continue; }
-                Directory.Move(old, neu);
+                SafeFile.MoveDir(old, neu);
                 BuildTools.Log($"profile {id}/{p.Name}: folder renamed to {Path.GetFileName(neu)}");
             }
             catch (Exception ex) { BuildTools.Log($"profile {id}/{p.Name}: rename failed: {ex.Message}"); }
@@ -156,14 +156,14 @@ public static class Profiles
         var src = BaseDir(m);
         MoveOld(m.InstallDir, m.Id);
         var dst = Path.Combine(m.InstallDir, "profiles", Folder(p.Name));
-        Directory.CreateDirectory(dst);
+        SafeFile.CreateDir(dst);
         foreach (var f in Directory.GetFiles(src))
             if (!Path.GetFileName(f).Equals("modlist.txt", StringComparison.OrdinalIgnoreCase))
-                File.Copy(f, Path.Combine(dst, Path.GetFileName(f)), overwrite: true);
+                SafeFile.Copy(f, Path.Combine(dst, Path.GetFileName(f)));
         var off = new HashSet<string>(p.Off, StringComparer.OrdinalIgnoreCase);
         var lines = File.ReadAllLines(Path.Combine(src, "modlist.txt"))
             .Select(l => l.Length > 1 && l[0] == '+' && off.Contains(l[1..]) ? "-" + l[1..] : l);
-        File.WriteAllLines(Path.Combine(dst, "modlist.txt"), lines, new UTF8Encoding(false));
+        SafeFile.WriteAllLines(Path.Combine(dst, "modlist.txt"), lines, new UTF8Encoding(false));
         BuildTools.Log($"profile {m.Id}/{p.Name}: {off.Count} mods off");
     }
 
@@ -180,12 +180,12 @@ public static class Profiles
         try { return Addons.OfKind(m.Id, kind); } catch { return null; }
     }
 
-    /// <summary>24.11 "Weak PC": the mods of the modlist's heavy pack (the same as Lightweight graphics, chosen by the game
+    /// <summary>"Weak PC": the mods of the modlist's heavy pack (the same as Lightweight graphics, chosen by the game
     /// chats); a modlist without one — the old guess by section names.</summary>
     public static List<string> WeakPcSet(ModlistInfo m) =>
         Pack(m, "heavy") is { Mods.Count: > 0 } h ? h.Mods.Select(x => x.ModFolder).Where(x => x.Length > 0).ToList() : LightSet(m);
 
-    /// <summary>24.11 "For streaming": no 18+ mods (the game chats will add mods with copyrighted music later).</summary>
+    /// <summary>"For streaming": no 18+ mods (the game chats will add mods with copyrighted music later).</summary>
     public static List<string> StreamSet(ModlistInfo m) => AdultSet(m);
 
     /// <summary>"Beauty" needs the heavy and HD packs installed and on: which of them are off now (for a hint).</summary>
@@ -212,7 +212,7 @@ public static class Profiles
         if (m == null || Own(m.Id).Count == 0) return new Border();
         var row = Ui.Row(new TextBlock { Text = Ui.T("Профиль:", "Profile:"), VerticalAlignment = VerticalAlignment.Center, Foreground = Ui.Secondary, FontSize = 12, Margin = new Thickness(0, 6, 8, 0) });
         var active = BuildData.Current.ActiveProfile.TryGetValue(m.Id, out var a) ? a : "";
-        // iOS style (Design 11.12): the profile as a segment, the picked one glass
+        // iOS style: the profile as a segment, the picked one glass
         row.Children.Add(Ui.Segment(new[] { "" }.Concat(Own(m.Id).Select(p => p.Name)).Select(name =>
             (name.Length == 0 ? Ui.T("Сборка целиком", "Whole modlist") : Shown(name), active == name,
              (Action)(() => { BuildData.Current.ActiveProfile[m.Id] = name; BuildData.Save(); BuildTools.RefreshUi(); })))));
@@ -243,7 +243,7 @@ public static class Profiles
             {
                 BuildData.Current.ActiveProfile[m.Id] = name; BuildData.Save(); BuildTools.RefreshUi(); Fill(root);
             }, height: 30);
-            if (active == name) pick.Background = Views.ThemeColors.Res("ProfilePickedButtonBg"); // Design 01.12: grey with a check, not pink (PLAY above is the pink one)
+            if (active == name) pick.Background = Views.ThemeColors.Res("ProfilePickedButtonBg"); // grey with a check, not pink (PLAY above is the pink one)
             var row = Ui.Row(pick);
             if (p != null)
             {
@@ -255,12 +255,26 @@ public static class Profiles
                 }, height: 30));
                 row.Children.Add(Ui.Button(Ui.T("Убрать профиль", "Remove profile"), () =>
                 {
-                    if (!Ui.Ask(Ui.T($"Убрать профиль «{Shown(p.Name)}»? Сохранения и моды не трогаются.", $"Remove the profile \"{Shown(p.Name)}\"? Saves and mods are not touched."), "Funky Launcher")) return;
+                    if (!Ui.Ask(Core.Loc.F("profile.remove.ask", Shown(p.Name)), Ui.T("Убрать профиль", "Remove profile"), Ui.T("Убрать", "Remove"), Ui.T("Отмена", "Cancel"), danger: true)) return;
+                    var dir = Path.Combine(m.InstallDir, "profiles", Folder(p.Name)); // only our own "Funky - " folder
+                    // the profile keeps its own saves; they are set aside first, and a profile whose
+                    // saves could not be set aside is not removed
+                    try { if (Directory.Exists(dir)) Services.SaveKeeper.SetAsideSaves(m.InstallDir, dir, "profile " + Folder(p.Name)); }
+                    catch (Exception ex)
+                    {
+                        BuildTools.Log($"profile {m.Id}/{p.Name}: saves not set aside, not removed: {ex.Message}");
+                        Ui.Info(Core.Loc.F("profile.remove.savesfail", FunkyLauncher.Core.PlayerError.Reason(ex)));
+                        return;
+                    }
                     own.Remove(p);
                     if (active == p.Name) BuildData.Current.ActiveProfile[m.Id] = "";
                     BuildData.Save();
-                    var dir = Path.Combine(m.InstallDir, "profiles", Folder(p.Name)); // only our own "Funky - " folder
-                    try { if (Directory.Exists(dir)) Directory.Delete(dir, true); } catch { }
+                    try { if (Directory.Exists(dir)) SafeFile.DeleteDir(dir, true); }
+                    catch (Exception ex)
+                    {
+                        BuildTools.Log($"profile {m.Id}/{p.Name}: folder not removed: {ex.Message}");
+                        Ui.Info(Core.Loc.F("profile.remove.dirfail", dir, FunkyLauncher.Core.PlayerError.Reason(ex)));
+                    }
                     BuildTools.RefreshUi(); Fill(root);
                 }, height: 30));
                 box.Children.Add(row);
@@ -270,7 +284,7 @@ public static class Profiles
             var card = Ui.Card(box);
             if (active == name) // the picked profile
             {
-                // iOS style (Design 11.12): the picked one is a brighter glass card, not pink (pink is only PLAY)
+                // iOS style: the picked one is a brighter glass card, not pink (pink is only PLAY)
                 card.Background = Views.ThemeColors.Res("SecondaryBg");
                 card.BorderBrush = Views.ThemeColors.Res("GlassBorder");
             }
@@ -290,14 +304,14 @@ public static class Profiles
             try { Build(m, p); } catch (Exception ex) { status.Text = Ui.T("Не получилось: ", "Failed: ") + ex.Message; return; }
             own.Add(p); BuildData.Save(); BuildTools.RefreshUi(); Fill(root);
         }
-        // Design 11.12: a grey hint in the empty name field
+        // a grey hint in the empty name field
         var nameHint = new TextBlock { Text = Ui.T("Название профиля", "Profile name"), FontSize = 13, IsHitTestVisible = false, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
         nameHint.SetResourceReference(TextBlock.ForegroundProperty, "Secondary");
         nameBox.TextChanged += (_, _) => nameHint.Visibility = nameBox.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         var nameHost = new Grid { Margin = nameBox.Margin }; nameBox.Margin = new Thickness(0);
         nameHost.Children.Add(nameBox); nameHost.Children.Add(nameHint);
         root.Children.Add(Ui.Row(nameHost, Ui.Button(Ui.T("Создать (все моды включены)", "Create (all mods on)"), () => Create(nameBox.Text, new()), height: 30)));
-        // 24.11 ready-made sets: "Weak PC", "For streaming", "Beauty"
+        // ready-made sets: "Weak PC", "For streaming", "Beauty"
         var weak = WeakPcSet(m);
         var stream = StreamSet(m);
         var ready = Ui.Row();
@@ -306,8 +320,8 @@ public static class Profiles
         ready.Children.Add(Ui.Button(Ui.T("Красота", "Beauty"), () =>
         {
             Create(Ui.T("Красота", "Beauty"), new());
-            if (BeautyMissing(m)) status.Text = Ui.T("Для «Красоты» выбери «Полная графика» (и HD, если есть) на странице сборки: сейчас часть красивых модов не стоит.",
-                "For \"Beauty\" pick \"Full graphics\" (and HD, if there is one) on the modlist page: some of the beautiful mods aren't installed now.");
+            if (BeautyMissing(m)) status.Text = Ui.T("Для «Красоты» включи тяжёлые моды на странице сборки, в «Собери сам»: сейчас часть красивых модов не стоит.",
+                "For \"Beauty\" turn the heavy mods on in \"Build it yourself\" on the modlist page: some of the beautiful mods aren't installed now.");
         }, height: 30));
         root.Children.Add(Ui.Text(Ui.T("Или готовый: «Слабый ПК» (без тяжёлых модов), «Для стрима» (без 18+), «Красота» (всё включено).",
             "Or a ready one: \"Weak PC\" (no heavy mods), \"For streaming\" (no 18+), \"Beauty\" (everything on)."), 12.5, top: 8));
@@ -329,7 +343,7 @@ public static class Profiles
         }, primary: true, height: 30);
         ed.Children.Add(Ui.Row(search, save));
         ed.Children.Add(list);
-        // Funky 12.12: mods hidden in the about file are not listed (they stay on in every profile, as in "Mods of the modlist")
+        // mods hidden in the about file are not listed (they stay on in every profile, as in "Mods of the modlist")
         var hiddenMods = Addons.HiddenFolders(m.Id);
         var groups = Groups(m).Select(g => g with { Mods = g.Mods.Where(x => !hiddenMods.Contains(x)).ToList() }).Where(g => g.Mods.Count > 0).ToList();
         void Draw()

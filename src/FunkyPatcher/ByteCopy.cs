@@ -1,5 +1,6 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-only (Mutagen, GameFinder, NexusMods.Paths are GPL-3.0-only).
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-only (Mutagen, GameFinder, NexusMods.Paths are GPL-3.0-only).
 using System.Text;
+using FunkyLauncher.Core;
 
 namespace FunkyPatcher;
 
@@ -7,7 +8,9 @@ namespace FunkyPatcher;
 internal sealed record PluginShape(uint Flags, ushort FormVersion, float HedrVersion, bool MasterData, string Extension);
 
 /// <summary>One record to translate: the record, and which of its text fields get which text.</summary>
-internal sealed record ByteJob(string Owner, uint Id, string Record, List<(string Field, string Text)> Fields, string What);
+/// <param name="Fields">Guard: "count:hash" of the author's sub-record the text was made for, see <see cref="ByteCopy.GuardOf"/>;
+/// empty = none (names).</param>
+internal sealed record ByteJob(string Owner, uint Id, string Record, List<(string Field, string Text, string Guard)> Fields, string What);
 
 /// <summary>
 /// "Byte copy": for records the library would damage. The winning record is taken as raw bytes, only the text
@@ -18,24 +21,36 @@ internal sealed record ByteJob(string Owner, uint Id, string Record, List<(strin
 internal static class ByteCopy
 {
     /// <summary>Index of the sub-record a dictionary field points to (-1 = there is none).
-    /// FULL: the record's own name (before any object template); OBTE-FULL#n: the n-th FULL after the first OBTE;
+    /// FULL: the record's own name (outside the object templates); OBTE-FULL#n: the n-th FULL inside them (OBTE … STOP);
     /// WNAM#n: the n-th WNAM; ATTX: the first ATTX; QOBJ-NNAM#n: the text of quest objective number n (the NNAM after
     /// the QOBJ that holds n, before the next QOBJ).</summary>
     public static int FindSub(List<RawPlugin.Sub> subs, string field)
     {
         var firstObte = subs.FindIndex(s => s.Type == "OBTE");
+        // the object templates end with STOP; an NPC_ keeps its own name after that block (… OBTE OBTS STOP CNAM FULL …)
+        var stop = firstObte < 0 ? -1 : subs.FindIndex(firstObte, s => s.Type == "STOP");
+        var blockEnd = stop < 0 ? subs.Count : stop;
         if (field.Equals("FULL", StringComparison.OrdinalIgnoreCase))
         {
-            var i = subs.FindIndex(s => s.Type == "FULL");
-            return i >= 0 && (firstObte < 0 || i < firstObte) ? i : -1;
+            for (var i = 0; i < subs.Count; i++)
+                if (subs[i].Type == "FULL" && (firstObte < 0 || i < firstObte || i > blockEnd)) return i;
+            return -1;
         }
         if (field.Equals("ATTX", StringComparison.OrdinalIgnoreCase)) return subs.FindIndex(s => s.Type == "ATTX");
+        // the record's own description (before any object template)
+        if (field.Equals("DESC", StringComparison.OrdinalIgnoreCase))
+        {
+            var i = subs.FindIndex(s => s.Type == "DESC");
+            return i >= 0 && (firstObte < 0 || i < firstObte) ? i : -1;
+        }
         var hash = field.IndexOf('#');
         if (hash < 0 || !int.TryParse(field[(hash + 1)..], out var n) || n < 0) return -1;
         var head = field[..hash];
-        if (head.Equals("WNAM", StringComparison.OrdinalIgnoreCase))
+        // WNAM#n; ITXT#n (menu buttons of a message or terminal), BTXT#n (terminal pages), CNAM#n (a quest's log entries)
+        if (head.Equals("WNAM", StringComparison.OrdinalIgnoreCase) || IndexedText.Contains(head))
         {
-            for (var i = 0; i < subs.Count; i++) if (subs[i].Type == "WNAM" && n-- == 0) return i;
+            var t = head.ToUpperInvariant();
+            for (var i = 0; i < subs.Count; i++) if (subs[i].Type == t && n-- == 0) return i;
             return -1;
         }
         if (head.Equals("QOBJ-NNAM", StringComparison.OrdinalIgnoreCase))
@@ -49,7 +64,7 @@ internal static class ByteCopy
         }
         if (head.Equals("OBTE-FULL", StringComparison.OrdinalIgnoreCase) && firstObte >= 0)
         {
-            for (var i = firstObte + 1; i < subs.Count; i++) if (subs[i].Type == "FULL" && n-- == 0) return i;
+            for (var i = firstObte + 1; i < blockEnd; i++) if (subs[i].Type == "FULL" && n-- == 0) return i;
         }
         return -1;
     }
@@ -57,11 +72,51 @@ internal static class ByteCopy
     public static bool IsKnownField(string field)
     {
         var f = field.Trim();
-        if (f.Equals("FULL", StringComparison.OrdinalIgnoreCase) || f.Equals("ATTX", StringComparison.OrdinalIgnoreCase)) return true;
+        if (f.Equals("FULL", StringComparison.OrdinalIgnoreCase) || f.Equals("ATTX", StringComparison.OrdinalIgnoreCase)
+            || f.Equals("DESC", StringComparison.OrdinalIgnoreCase)) return true;
         var hash = f.IndexOf('#');
         return hash > 0 && int.TryParse(f[(hash + 1)..], out var n) && n >= 0
             && (f[..hash].Equals("WNAM", StringComparison.OrdinalIgnoreCase) || f[..hash].Equals("OBTE-FULL", StringComparison.OrdinalIgnoreCase)
-                || f[..hash].Equals("QOBJ-NNAM", StringComparison.OrdinalIgnoreCase));
+                || f[..hash].Equals("QOBJ-NNAM", StringComparison.OrdinalIgnoreCase)
+                || IndexedText.Contains(f[..hash]));
+    }
+
+    /// <summary>texts addressed as TYPE#n (the n-th sub-record of that type): menu buttons (ITXT), terminal pages
+    /// (BTXT) and their item texts (UNAM), quest log entries (CNAM), quest objectives and message titles (NNAM), an NPC's
+    /// short name (SHRT), a description (DESC#n where a record has several). Always with a guard in the dictionary.</summary>
+    private static readonly HashSet<string> IndexedText = new(StringComparer.OrdinalIgnoreCase) { "ITXT", "BTXT", "CNAM", "UNAM", "NNAM", "SHRT", "DESC" };
+
+    /// <summary>fields whose text may hold line breaks and tabs; in the dictionary they are written as \n, \t, \\.</summary>
+    public static bool IsLongText(string field)
+    {
+        var head = field.Split('#')[0];
+        return IndexedText.Contains(head);
+    }
+
+    /// <summary>CNAM is text only in a quest (its description); in other records it is numbers or a reference.</summary>
+    public static bool FieldFitsRecord(string field, string record)
+    {
+        // the same letters are numbers or references in other records: only where they are texts
+        var head = field.Split('#')[0].ToUpperInvariant();
+        return head switch
+        {
+            "CNAM" => record is "QUST" or "BOOK",
+            "UNAM" => record is "TMLM",
+            "NNAM" => record is "QUST" or "MESG",
+            "SHRT" => record is "NPC_",
+            _ => true,
+        };
+    }
+
+    /// <summary>the guard of a longer text: how many sub-records of the field's kind the record has, and the
+    /// first 16 hex digits of SHA-256 of the author's sub-record (its bytes with the final zero). The text is put only when
+    /// both are the same on the player's PC: a button added or moved by the author, or an author's new description (new
+    /// numbers in it), leaves the author's English text instead of ours in the wrong place.</summary>
+    public static string GuardOf(List<RawPlugin.Sub> subs, int at)
+    {
+        var type = subs[at].Type;
+        var hex = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(subs[at].Data)).ToLowerInvariant()[..16];
+        return subs.Count(s => s.Type == type) + ":" + hex;
     }
 
     /// <summary>The plugin's own record in the form the patch needs: the winner is the last master of its kind in the patch's list.</summary>
@@ -268,10 +323,13 @@ internal static class ByteCopy
             if (!rec.Type.Equals(job.Record, StringComparison.OrdinalIgnoreCase)) { report.Skip("record type differs from the dictionary (" + rec.Type + ")", job.What + " in " + winner); continue; }
             if (rec.Type == "CELL" && w.ParentGroupType(job.Owner, job.Id) != 3) { report.Skip("exterior cell left alone (its worldspace record would have to be copied too)", job.What + " in " + winner); continue; }
             var item = new Item { Job = job, Header = w.RecordHeader(job.Owner, job.Id), Flags = rec.Flags, Subs = rec.Subs.ToList() };
-            foreach (var (field, text) in job.Fields)
+            foreach (var (field, text, guard) in job.Fields)
             {
+                if (!FieldFitsRecord(field, rec.Type)) { report.Skip("field is not a text in this record type (" + field + ")", job.What); continue; }
                 var i = FindSub(item.Subs, field);
                 if (i < 0) { report.Skip("sub-record not found in the winning record (" + field.Split('#')[0] + ")", job.What + " " + field + " in " + winner); continue; }
+                if (guard.Length > 0 && !guard.Split('|').Contains(GuardOf(item.Subs, i), StringComparer.OrdinalIgnoreCase))
+                { report.Skip("author's text or the order of texts changed since the dictionary, stays English", job.What + " " + field + " in " + winner); continue; }
                 var data = TextBytes(text);
                 if (data.AsSpan().SequenceEqual(item.Subs[i].Data)) { report.Skip("already has this name", job.What + " " + field); continue; }
                 item.Changed[i] = data;
@@ -300,7 +358,7 @@ internal static class ByteCopy
             list.Add(item);
         }
 
-        Directory.CreateDirectory(outDir);
+        SafeFile.CreateDir(outDir);
         var number = 0;
         foreach (var (winner, items) in byWinner)
         {
@@ -317,7 +375,7 @@ internal static class ByteCopy
                     if (!byType.TryGetValue(t, out var l)) byType[t] = l = new();
                     l.Add(it);
                 }
-                File.WriteAllBytes(file, BuildPlugin(shape, masters, byType));
+                FunkyLauncher.Core.SafeFile.WriteAllBytes(file, BuildPlugin(shape, masters, byType));
                 // proof: read the written plugin back with our own reader; every record = the winner's bytes, apart from the named texts
                 var written = new RawPlugin(file, name + shape.Extension, styleOf, separated);
                 var bad = new List<Item>();
@@ -339,7 +397,7 @@ internal static class ByteCopy
                 foreach (var b in bad) items.Remove(b);
                 if (items.Count == 0) break;
             }
-            if (items.Count == 0) { if (File.Exists(file)) File.Delete(file); number--; continue; }
+            if (items.Count == 0) { if (File.Exists(file)) SafeFile.Delete(file); number--; continue; }
             report.Made += items.Count;
             report.MadeByBytes += items.Count;
             report.RewrittenReferences += items.Sum(i => i.Rewritten);

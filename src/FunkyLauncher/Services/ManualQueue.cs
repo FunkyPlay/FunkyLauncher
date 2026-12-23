@@ -1,6 +1,7 @@
 // Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.IO.Compression;
 using System.Text.Json;
+using FunkyLauncher.Core;
 
 namespace FunkyLauncher.Services;
 
@@ -27,8 +28,8 @@ public static class NameMap
     {
         var all = Load(downloads);
         all[key] = name;
-        Directory.CreateDirectory(downloads);
-        System.IO.File.WriteAllText(File(downloads), JsonSerializer.Serialize(all));
+        SafeFile.CreateDir(downloads);
+        SafeFile.WriteAllText(File(downloads), JsonSerializer.Serialize(all));
     }
 }
 
@@ -44,9 +45,19 @@ public sealed class ManualItem
     public long ModId { get; init; }
     public long FileId { get; init; }
     public bool Done { get; set; }
+    /// <summary>a translator's archive (RU+): marked "Russian translation", skipping it does not stop the
+    /// install (that mod just stays in English).</summary>
+    public bool Optional { get; init; }
 
     /// <summary>A page outside Nexus to download the file from (its author's site); null = the Nexus file page.</summary>
     public string? Url { get; init; }
+    /// <summary>the file's row on that page ("Часть 1") and the page's file that is not needed.</summary>
+    public string? PageRow { get; init; }
+    public string? SkipFile { get; init; }
+    /// <summary>The next button on that page gets our outline (<see cref="AddonMod.PageMark"/>).</summary>
+    public bool PageMark { get; init; }
+    /// <summary>The window shows exact steps: a PlayGround page, where every file has its row and its hidden button.</summary>
+    public bool HasSteps => !string.IsNullOrEmpty(Url) && !string.IsNullOrEmpty(PageRow) && ArchiveName.Length > 0;
 
     public string PageUrl => !string.IsNullOrEmpty(Url) ? Url : $"https://www.nexusmods.com/{GameDomain}/mods/{ModId}?tab=files&file_id={FileId}";
 }

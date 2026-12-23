@@ -8,7 +8,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №15 (free since 27.11) "what changed in my modlist" after an update: added, removed and updated mods (version from each mod's meta.ini),
+/// №15 "what changed in my modlist" after an update: added, removed and updated mods (version from each mod's meta.ini),
 /// counted by comparing the previous install folder (kept for rollback) with the new one.
 /// </summary>
 public static class Changes
@@ -29,7 +29,7 @@ public static class Changes
     public static List<ChangeEntry> Journal(string id)
     {
         if (!BuildData.Current.Changes.TryGetValue(id, out var l)) return BuildData.Current.Changes[id] = new();
-        // 12.12 (Atomic 0.1.2 → 0.1.6, update stopped halfway and resumed): the journal opened in between wrote
+        // (Atomic 0.1.2 → 0.1.6, update stopped halfway and resumed): the journal opened in between wrote
         // "0.1.2 → 0.1.2: +55" (the unfinished update's store against a half-updated folder). Not an update: dropped.
         l.RemoveAll(e => SameVersion(e.From, e.To));
         return l;
@@ -87,7 +87,7 @@ public static class Changes
         };
     }
 
-    /// <summary>Funky 12.12: mods hidden in the about file are not shown in the journal (also in entries saved before).</summary>
+    /// <summary>mods hidden in the about file are not shown in the journal (also in entries saved before).</summary>
     private static ChangeEntry Shown(string modlistId, ChangeEntry e)
     {
         var hidden = Addons.HiddenFolders(modlistId);

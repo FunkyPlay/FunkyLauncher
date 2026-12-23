@@ -20,7 +20,7 @@ public sealed class PcRequirements
     [JsonPropertyName("laptopKeep")] public List<string> LaptopKeep { get; set; } = new();
     /// <summary>The recommended GPUs as text for the player, e.g. "RTX 2060 Super / RX 5700 XT / Arc A770".</summary>
     [JsonPropertyName("gpuText")] public string GpuText { get; set; } = "";
-    /// <summary>06.12: the same in English ("6 GB", not "6 ГБ"); older launchers ignore it.</summary>
+    /// <summary>the same in English ("6 GB", not "6 ГБ"); older launchers ignore it.</summary>
     [JsonPropertyName("gpuTextEn")] public string GpuTextEn { get; set; } = "";
     /// <summary>The recommended GPUs for the launcher's language.</summary>
     [JsonIgnore] public string GpuShown => Loc.Lang != "en" ? GpuText : GpuTextEn.Length > 0 ? GpuTextEn : GpuText.Replace("ГБ", "GB").Replace("МБ", "MB");

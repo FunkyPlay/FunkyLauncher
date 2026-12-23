@@ -9,10 +9,10 @@ it asks the public Nexus API (no key) for the mod's files and checks:
             OLD_VERSION / ARCHIVED. Works today, may disappear later. Warning only.
 
 Usage:
-  python -I tools/check-nexus-data.py                      all addons/*.json
-  python -I tools/check-nexus-data.py --changed            only addons files changed vs origin/data2
+  python -I tools/check-nexus-data.py                      all data/addons/*.json
+  python -I tools/check-nexus-data.py --changed            only data/addons files changed vs origin/data2
   python -I tools/check-nexus-data.py --changed origin/main
-  python -I tools/check-nexus-data.py addons/gta5v2-main.json [more files or folders] [--out report.txt]
+  python -I tools/check-nexus-data.py data/addons/gta5v2-main.json [more files or folders] [--out report.txt]
 
   python -I tools/check-nexus-data.py --offline [files]    only the check without Nexus (below), seconds
 
@@ -92,7 +92,7 @@ def changed_files(spec):
     """spec 'base' compares the working folder with base; 'base..rev' compares commit rev
     (what is being pushed) and reads the files from that commit."""
     base, _, rev = spec.partition('..')
-    names = [l.strip() for l in git('diff', '--name-only', '--diff-filter=AM', base, *([rev] if rev else []), '--', 'addons').splitlines()
+    names = [l.strip() for l in git('diff', '--name-only', '--diff-filter=AM', base, *([rev] if rev else []), '--', 'data/addons').splitlines()
              if l.strip().endswith('.json')]
     if not rev:
         return [os.path.join(ROOT, n) for n in names]
@@ -164,7 +164,7 @@ def main(argv):
             print(f'Файлы addons не менялись ({base}), проверять нечего.')
             return 0
     if not argv and not paths:
-        argv = [os.path.join(ROOT, 'addons')]
+        argv = [os.path.join(ROOT, 'data', 'addons')]
     for p in argv:
         if os.path.isdir(p):
             paths += sorted(os.path.join(p, f) for f in os.listdir(p) if f.endswith('.json'))

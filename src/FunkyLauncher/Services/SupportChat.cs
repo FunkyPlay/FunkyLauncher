@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Security.Cryptography;
@@ -55,8 +55,8 @@ public static class SupportChat
 
     private static void Save(Identity id)
     {
-        Directory.CreateDirectory(AppConfig.DataDir);
-        File.WriteAllText(FilePath, JsonSerializer.Serialize(id));
+        SafeFile.CreateDir(AppConfig.DataDir);
+        SafeFile.WriteAllText(FilePath, JsonSerializer.Serialize(id));
     }
 
     private static HttpClient Http(int seconds = 30)
@@ -77,7 +77,7 @@ public static class SupportChat
             var name = Path.GetFileName(attachPath);
             try
             {
-                // 07.12 (support #473): a log MO2 or the game is still writing — read it anyway (shared read)
+                // (support #473): a log MO2 or the game is still writing — read it anyway (shared read)
                 await using (var fs = new FileStream(attachPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
                 using (var ms = new MemoryStream())
                 {
@@ -93,10 +93,10 @@ public static class SupportChat
                     bytes = await Task.Run(() => SmallerReport(bytes), token);
             }
             catch (IOException ex) when (ex.HResult is unchecked((int)0x80070020) or unchecked((int)0x80070021))
-            { throw new InvalidOperationException(Loc.F("chat.err.locked", name)); } // locked by another program
-            catch (IOException ex) { throw new InvalidOperationException(Loc.F("chat.err.file", ex.Message)); }
-            catch (UnauthorizedAccessException ex) { throw new InvalidOperationException(Loc.F("chat.err.file", ex.Message)); }
-            if (bytes.Length > 10 * 1024 * 1024) throw new InvalidOperationException(Loc.T("chat.err.big"));
+            { throw new PlayerError(Loc.F("chat.err.locked", name)); } // locked by another program
+            catch (IOException ex) { throw new PlayerError(Loc.F("chat.err.file", FunkyLauncher.Core.PlayerError.Reason(ex))); }
+            catch (UnauthorizedAccessException ex) { throw new PlayerError(Loc.F("chat.err.file", FunkyLauncher.Core.PlayerError.Reason(ex))); }
+            if (bytes.Length > 10 * 1024 * 1024) throw new PlayerError(Loc.T("chat.err.big"));
             file = new { name, data = Convert.ToBase64String(bytes) };
         }
         // 0.1.18: the body is built in memory and sent with its length. PostAsJsonAsync streamed it without a length
@@ -118,7 +118,7 @@ public static class SupportChat
                 // 0.1.18: 429 = the server's limit of messages per minute (support #142: "send answered 429").
                 // Wait as long as the server says (Retry-After, else 30 s), show the countdown, send again by itself — twice at most.
                 // Only the per-IP limit ("too many requests") can free up in a minute; the hourly message limit and the
-                // daily file limit don't — those are answered at once, without waiting (Bots, 21.11).
+                // daily file limit don't — those are answered at once, without waiting.
                 // Since 21.11 13:11 the server sends Retry-After (up to 3600 s): only a short one (≤ 60 s) is waited out here.
                 if ((int)resp.StatusCode == 429 && busy < 2 && Limit(await ErrorOf(resp, token)) == null && WaitOf(resp) <= AutoWait)
                 {
@@ -150,12 +150,12 @@ public static class SupportChat
             catch (TaskCanceledException) when (!token.IsCancellationRequested)
             {
                 AppLog.Write($"support chat: sending timed out ({body.Length / 1024} KB" + (file != null ? ", with a file)" : ")"));
-                throw new InvalidOperationException(Loc.T("chat.err.slow"));
+                throw new PlayerError(Loc.T("chat.err.slow"));
             }
             catch (HttpRequestException ex)
             {
                 AppLog.Write($"support chat: send attempt {attempt} broke ({body.Length / 1024} KB): {Reason(ex)}");
-                if (attempt >= 3) throw new InvalidOperationException(Loc.F("chat.err.net", Reason(ex)));
+                if (attempt >= 3) throw new PlayerError(Loc.F("chat.err.net", Reason(ex)));
                 await Task.Delay(attempt * 3000, token);
             }
         }
@@ -252,7 +252,7 @@ public static class SupportChat
     }
 
     /// <summary>The innermost reason of a network failure ("connection was reset…"), not the generic outer text.</summary>
-    private static string Reason(Exception ex)
+    internal static string Reason(Exception ex)
     {
         while (ex.InnerException != null) ex = ex.InnerException;
         return ex.Message.TrimEnd('.');
@@ -299,7 +299,7 @@ public static class SupportChat
             {
                 history.AddRange(fresh.Where(f => history.All(h => h.Id != f.Id)));
                 history = history.OrderBy(m => m.Id).ToList();
-                File.WriteAllText(HistoryPath, JsonSerializer.Serialize(history));
+                SafeFile.WriteAllText(HistoryPath, JsonSerializer.Serialize(history));
             }
         }
         catch (OperationCanceledException) { throw; }
@@ -326,9 +326,9 @@ public static class SupportChat
         var me = Me();
         using var http = Http();
         var resp = await http.PostAsJsonAsync(Api + "/delete", new { install = me.Install, key = me.Key }, token);
-        if (!resp.IsSuccessStatusCode) throw new InvalidOperationException(Loc.F("chat.err.send", (int)resp.StatusCode));
-        try { File.Delete(HistoryPath); } catch { }
-        try { File.Delete(FilePath); } catch { } // a new random id next time
+        if (!resp.IsSuccessStatusCode) throw new PlayerError(Loc.F("chat.err.send", (int)resp.StatusCode));
+        try { SafeFile.Delete(HistoryPath); } catch { }
+        try { SafeFile.Delete(FilePath); } catch { } // a new random id next time
     }
 
     /// <summary>An answer from support the player has not seen yet (for the dot on the button).</summary>
@@ -353,7 +353,6 @@ public static class SupportChat
         var game = m.Game.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault()?.ToLowerInvariant() ?? "game";
         var installed = s.IsInstalled(m) ? s.InstalledVersion(m) ?? m.Version : "-";
         // 0.1.19: before the install the Russian pack is not on yet — the language the player picked for the modlist counts
-        // (21.11: a Russian player got "EN" in the label and the helper answered in English)
         var lang = !s.IsInstalled(m) ? " " + s.LangOf(m.Id).ToUpperInvariant()
             : Addons.Russian(m.Id) != null ? (AddonService.Prefs(s, Addons.Russian(m.Id)!).On ? " RU" : " EN") : "";
         return $"#{game} · {m.Title} {installed}{lang} · Funky Launcher {AppConfig.Version}";

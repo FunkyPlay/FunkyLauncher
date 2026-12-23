@@ -9,7 +9,7 @@ using System.Windows.Media.Imaging;
 
 namespace FunkyLauncher.Services.Build;
 
-/// <summary>What one save says about itself (№5) and whether it looks broken (№7). Free since 28.11 (Funky).</summary>
+/// <summary>What one save says about itself (№5) and whether it looks broken (№7). Free since 28.11.</summary>
 public sealed class SaveCard
 {
     /// <summary>The save itself: a folder (one save = folder) or the main file.</summary>
@@ -223,7 +223,7 @@ public static class SaveReader
 
     // ---------- .sfs ----------
 
-    // Save12_4ACCBA55M526579_001558_20260928195404_34_6_4  |  Save1_B47B0A8F_506C61796572_000007_20261113152541_1_0_4
+    // Save12_4ACCBA55M526579_001558_20260928195404_34_6_4 | Save1_B47B0A8F_506C61796572_000007_20261113152541_1_0_4
     private static readonly Regex SfsName = new(@"^[A-Za-z]+\d+_(?<id>[0-9A-F]{8})[^_]*(?:_(?<hex>[0-9A-F]+))?_(?<t>\d{6})_(?<d>\d{14})_(?<lvl>\d+)_", RegexOptions.Compiled);
 
     private static SaveCard ReadSfs(string path)

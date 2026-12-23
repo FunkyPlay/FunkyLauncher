@@ -7,7 +7,7 @@ using FunkyLauncher.Services.Build;
 
 namespace FunkyLauncher.Views;
 
-/// <summary>27.11 (Funky, Nexus rules): the "Modlist" tools — profiles, own mods, space, moving… — free, as tabs.</summary>
+/// <summary>the "Modlist" tools — profiles, own mods, space, moving… — free, as tabs.</summary>
 public partial class ToolsView
 {
     private static string T(string ru, string en) => Loc.Lang == "en" ? en : ru;
@@ -30,7 +30,7 @@ public partial class ToolsView
         if (top != null) box.Children.Add(top);
         if (tools.Count == 0) return box;
         var panel = tools.FirstOrDefault(p => p.Id == current) ?? tools[0];
-        // iOS style (Design 11.12): the tabs are a segment, as "Background" in Settings: the picked tool is glass, no pink pill
+        // iOS style: the tabs are a segment, as "Background" in Settings: the picked tool is glass, no pink pill
         var tabs = Ui.Segment(tools.Select(p => { var id = p.Id; return (p.Icon + " " + p.Title, p == panel, (Action)(() => pick(id))); }), 30);
         tabs.Margin = new Thickness(0, 0, 0, 14);
         FrameworkElement el;
@@ -44,7 +44,7 @@ public partial class ToolsView
 
     private void RefreshBuild()
     {
-        if (_tool.StartsWith("community")) // 28.11: wishlist and voting — not about one modlist
+        if (_tool.StartsWith("community")) // wishlist and voting — not about one modlist
         {
             BuildTitle.Text = CommunityCardTitle.ToUpperInvariant(); // iOS style: the panel head in small capitals
             BuildInfo.Text = CommunityCardText;

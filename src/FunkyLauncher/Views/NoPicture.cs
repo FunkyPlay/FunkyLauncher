@@ -4,11 +4,11 @@ using System.Windows.Media;
 
 namespace FunkyLauncher.Views;
 
-/// <summary>Design 11.12: a modlist without our own frame (no official game art, Legal) gets the theme's backdrop gradient,
+/// <summary>a modlist without our own frame gets the theme's backdrop gradient,
 /// and a "soon" one the word "Coming soon" in the middle; no game pictures.</summary>
 internal static class NoPicture
 {
-    // Design 11.12: not a black hole: a soft spot of the theme colour on the window colour, like the Home backdrop
+    // not a black hole: a soft spot of the theme colour on the window colour, like the Home backdrop
     public static Brush Fill()
     {
         var bg = Application.Current.TryFindResource("BgColor") is Color c ? c : ThemeColors.ResColor("NoPicture1");

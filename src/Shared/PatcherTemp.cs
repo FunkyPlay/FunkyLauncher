@@ -1,11 +1,12 @@
 // Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
+using FunkyLauncher.Core;
 
 namespace FunkyShared;
 
 /// <summary>
-/// 0.1.27 (main chat 04.12: 48 folders %TEMP%\FunkyPatcher-* left on the author's PC). FunkyPatcher lays the plugins out
+/// 0.1.27. FunkyPatcher lays the plugins out
 /// in a temporary folder as hard links to the game's files (or as copies when the game is on another drive). Game files
 /// are read-only, a link shares that flag, and Directory.Delete stops on read-only files — the folder stayed every run.
 /// Clearing the flag is not an option: on a hard link it would clear it on the game's own file too. So a read-only file
@@ -21,7 +22,7 @@ public static class PatcherTemp
     {
         if (!Directory.Exists(dir)) return true;
         try { foreach (var f in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories)) DeleteFile(f); } catch { }
-        try { Directory.Delete(dir, true); } catch { }
+        try { SafeFile.DeleteDir(dir, true); } catch { }
         return !Directory.Exists(dir);
     }
 
@@ -40,14 +41,14 @@ public static class PatcherTemp
 
     private static void DeleteFile(string f)
     {
-        try { File.Delete(f); return; }
+        try { SafeFile.Delete(f); return; }
         catch (UnauthorizedAccessException) { } // read-only (or no rights): below
         catch { return; }
         if (IgnoreReadOnlyDelete(f)) return;
         // old Windows without "ignore read-only": only a file that is not a hard link may have its flag cleared
         try
         {
-            if (LinkCount(f) == 1) { File.SetAttributes(f, FileAttributes.Normal); File.Delete(f); }
+            if (LinkCount(f) == 1) { SafeFile.SetAttributes(f, FileAttributes.Normal); SafeFile.Delete(f); }
         }
         catch { }
     }

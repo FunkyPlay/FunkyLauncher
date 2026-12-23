@@ -53,7 +53,7 @@ public partial class HomeView : UserControl
         _main = main;
         Loc.Changed += Refresh;
         Refresh();
-        Loc.Changed += () => { if (Loc.Lang != "en" && _news == null) _ = LoadNewsAsync(); }; // switched to Russian: now the feed is shown
+        Loc.Changed += ReloadNews; // the site's feed of that language (the same news in both)
         _ = LoadNewsAsync();
         _ = CheckUpdateAsync();
     }
@@ -71,6 +71,8 @@ public partial class HomeView : UserControl
         if (_release != null && !_offered && !_main.ShotsMode)
         {
             _offered = true;
+            // stage 1: not in the middle of an install — the window comes once it is over
+            while (_main.InstallRunning) await Task.Delay(TimeSpan.FromSeconds(5));
             await Dispatcher.InvokeAsync(ShowUpdateWindow, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
         }
     }
@@ -103,15 +105,15 @@ public partial class HomeView : UserControl
         ApplyThemeColors();
         SetSocialIcons();
         RenderTiles();
-        StartText.Text = Loc.T(AppConfig.NexusEdition ? "start.text" : "home.r2.lead"); // Funky 01.12 (Legal: can); the old Nexus Mods paragraph is off the home
-        LibraryButton.Content = Loc.T("start.choose"); // Advisor 11.12 (accepted): "Choose a game", it opens the library
+        StartText.Text = Loc.T(AppConfig.NexusEdition ? "start.text" : "home.r2.lead"); // the old Nexus Mods paragraph is off the home
+        LibraryButton.Content = Loc.T("start.choose"); // (accepted): "Choose a game", it opens the library
         PremiumLine.Text = Loc.T("home.r2.need");
         RenderSections();
         NewsTitle.Text = Loc.T("home.news");
         AllNews.Text = Loc.T("home.news.all");
         AllNews.FontWeight = FontWeights.SemiBold;
         NewsSubscribe.Content = Loc.T("home.news.subscribe");
-        NewsSubscribe.ToolTip = Loc.T("home.news.subscribe.tip"); // 11.12 (Funky): the news block is Russian only, so is the button
+        NewsSubscribe.ToolTip = Loc.T("home.news.subscribe.tip"); // the news block is Russian only, so is the button
         WhatsNewTitle.Text = Loc.F("start.whatsnew", AppConfig.Version);
         RenderWhatsNew();
         SupportTitle.Text = Loc.T("home.r2.support.title");
@@ -135,21 +137,23 @@ public partial class HomeView : UserControl
     }
 
     /// <summary>
-    /// EN: Instagram/TikTok instead of the Russian Telegram channels, no Russian news feed (decision of Funky and the design team, 13.11).
+    /// EN: Instagram/TikTok instead of the Russian Telegram channels, no Russian news feed.
     /// RU: as before. The support bot stays in both.
     /// </summary>
     private void ApplyAudience()
     {
         var en = Loc.Lang == "en";
         TelegramButton.Visibility = en && Catalog.DiscordOn ? Visibility.Collapsed : Visibility.Visible; // RU → @FunkyPlayTV; EN → @FunkyLauncher until Discord is on
-        // 11.12 (Funky): EN → Discord, a square with the official mark like its neighbours (Design 11.12; no mark → no button, never an empty square)
+        // EN → Discord, a square with the official mark like its neighbours
         DiscordButton.Visibility = en && Catalog.DiscordOn && !AppConfig.NexusEdition && BrandIcons.Has("discord") ? Visibility.Visible : Visibility.Collapsed;
         InstagramButton.Visibility = en && Catalog.Social.Instagram.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         TikTokButton.Visibility = en && Catalog.Social.TikTok.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-        NewsPanel.Visibility = en || AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
+        // the news from our site in both languages, the same block; "Subscribe" leads to the Russian Telegram, RU only
+        NewsPanel.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
+        NewsSubscribe.Visibility = en ? Visibility.Collapsed : Visibility.Visible;
         SocialButtons.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no links to our channels
-        Grid.SetColumn(SidePanel, en ? 0 : 2);
-        Grid.SetColumnSpan(SidePanel, en ? 3 : 1);
+        Grid.SetColumn(SidePanel, AppConfig.NexusEdition ? 0 : 2);
+        Grid.SetColumnSpan(SidePanel, AppConfig.NexusEdition ? 3 : 1);
     }
 
 #if !NEXUS
@@ -169,7 +173,7 @@ public partial class HomeView : UserControl
             PlayService.OpenSupportChat(text, _main.Settings, _main.Selected);
             ReportText.Text = id != null ? Loc.T("help.send.done") : Loc.T("help.send.done.noid");
         }
-        catch (Exception ex) { ReportText.Text = Loc.F("help.error", ex.Message); }
+        catch (Exception ex) { ReportText.Text = Loc.F("help.error", PlayerError.Reason(ex)); }
         HelpSendButton.IsEnabled = true;
     }
 
@@ -190,13 +194,13 @@ public partial class HomeView : UserControl
         HelpButton.IsEnabled = false;
         try
         {
-            await RemoteHelp.StartAsync(new Progress<int>(p => ReportText.Text = Loc.F("help.downloading", p)), CancellationToken.None);
+            await RemoteHelp.StartAsync(new UiProgress<int>(p => ReportText.Text = Loc.F("help.downloading", p)), CancellationToken.None);
             _helpOn = true;
             HelpButton.Content = Loc.T("help.stop");
             HelpSendButton.Visibility = Visibility.Visible;
             ReportText.Text = Loc.T("help.started");
         }
-        catch (Exception ex) { ReportText.Text = Loc.F("help.error", ex.Message); }
+        catch (Exception ex) { ReportText.Text = Loc.F("help.error", PlayerError.Reason(ex)); }
         HelpButton.IsEnabled = true;
     }
 #else
@@ -205,7 +209,7 @@ public partial class HomeView : UserControl
     private void Help_Click(object sender, RoutedEventArgs e) { }
 #endif
 
-    /// <summary>iOS style (Design 11.12): the channels as small square icons, the name in the tooltip.</summary>
+    /// <summary>iOS style: the channels as small square icons, the name in the tooltip.</summary>
     private void SetSocialIcons()
     {
         if (SiteButton.Content == null)
@@ -218,14 +222,14 @@ public partial class HomeView : UserControl
         SiteButton.ToolTip = Loc.T("home.site");
     }
 
-    /// <summary>Funky 12.12 ("I did not see it at once either, make it more visible"): a beta modlist gets a pink "Beta" label
+    /// <summary>("I did not see it at once either, make it more visible"): a beta modlist gets a pink "Beta" label
     /// next to the status badge, on the Home and Library tiles alike (GTA too)</summary>
-    /// <summary>Main 12.12 (Funky did not see 2.51 on the page): the same plates everywhere a modlist is named, "For game 2.51"
+    /// <summary>the same plates everywhere a modlist is named, "For game 2.51"
     /// when the tile has variants (Neon 2.5 / 2.51) and the pink "Beta"; empty for a modlist with neither.</summary>
     internal static StackPanel VariantTags(Modlist m, double size)
     {
         var p = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        // Main 13.12: a variant is named the same everywhere, "Для игры 2.5" / "Для игры 2.51 · бета" (pink), one plate
+        // a variant is named the same everywhere, "Для игры 2.5" / "Для игры 2.51 · бета" (pink), one plate
         if (Services.Variants.Has(m) && m.GameVersion.Length > 0)
         {
             p.Children.Add(VariantPill(m, Services.Variants.Label(m), true, size, new Thickness(0)));
@@ -240,7 +244,7 @@ public partial class HomeView : UserControl
         return p;
     }
 
-    /// <summary>Main 13.12: a variant plate; the beta is pink, the lit one (the variant shown) filled, the other one outlined.</summary>
+    /// <summary>a variant plate; the beta is pink, the lit one (the variant shown) filled, the other one outlined.</summary>
     internal static Border VariantPill(Modlist v, string text, bool on, double size, Thickness margin)
     {
         var pink = (Brush)Application.Current.FindResource("Pink");
@@ -254,7 +258,7 @@ public partial class HomeView : UserControl
         };
     }
 
-    /// <summary>Main/Funky 13.12 («есть 2,50 и есть 2,51 бета»): every variant of the tile as a short plate, the one shown lit.</summary>
+    /// <summary>we/ («есть 2,50 и есть 2,51 бета»): every variant of the tile as a short plate, the one shown lit.</summary>
     internal static void AddVariantPills(Panel to, Modlist current, double size)
     {
         foreach (var v in Services.Variants.All(current))
@@ -265,7 +269,7 @@ public partial class HomeView : UserControl
     internal static (string Text, string Brush) InstalledChip(Settings s, Modlist m)
     {
         if (!m.IsReleased || !Services.Variants.Has(m) || s.IsInstalled(m) || Services.Variants.InstalledOf(s, m) is not { } other) return ("", "");
-        var t = Loc.T("lib.installed") + (s.InstalledVersion(other) is { Length: > 0 } v ? " · " + v : "") + " · " + Services.Variants.Short(other);
+        var t = Loc.T("lib.installed") + (s.InstalledVersion(other) is { Length: > 0 } v ? " · " + Loc.Ver(v) : "") + " · " + Services.Variants.Short(other);
         return (t, "BadgeInstalled");
     }
 
@@ -276,44 +280,45 @@ public partial class HomeView : UserControl
         Child = new TextBlock { Text = Loc.T("lib.beta"), FontSize = size, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White },
     };
 
-    /// <summary>iOS style (Design 11.12, mockup 3): the four games as cover tiles, a badge (Installed / Not installed / Beta),
+    /// <summary>iOS style: the four games as cover tiles, a badge (Installed / Not installed / Beta),
     /// the game name and the modlist name under it; a click opens the modlist's page.</summary>
     private void RenderTiles()
     {
         Tiles.Children.Clear();
         var s = _main.Settings;
-        string[] order = { "starfield", "fallout4", "neon-nights", "gta5" }; // Funky 01.12: not Cyberpunk first
-        foreach (var m in Catalog.Tiles.OrderBy(x => Array.IndexOf(order, x.Id) is var i && i < 0 ? 99 : i).Take(4).Select(x => Services.Variants.Resolve(s, x)).ToList())
+        string[] order = { "starfield", "fallout4", "neon-nights", "neon-nights-251", "gta5" }; // not Cyberpunk first
+        var tiles = Catalog.Tiles.Where(x => order.Contains(x.Id)).OrderBy(x => Array.IndexOf(order, x.Id)).Select(x => Services.Variants.Resolve(s, x)).ToList();
+        Tiles.Columns = Math.Max(4, tiles.Count); // Neon Nights and Runner Nights side by side
+        foreach (var m in tiles)
         {
             var installed = m.IsReleased && s.IsInstalled(m);
             var banner = string.IsNullOrEmpty(m.Banner) && m.Installer == "gta" ? "res:/Assets/banner-gta.jpg" : m.Banner;
-            // Design 11.12 (Legal: own frames only): the Cyberpunk tile is a Neon Nights frame from Funky's recordings, not the banner with the game logo
-            if (banner == "res:/Assets/banner.jpg") banner = "res:/Assets/tile-cyberpunk.jpg";
-            var img = Images.Load(banner);
+            var img = Images.Load(Covers.Home(m, banner));
             var game = GameName(m);
-            var title = m.Title.StartsWith("Grand Theft Auto", StringComparison.OrdinalIgnoreCase) ? Loc.T("home.r2.gta.sub") : TitleOf(m);
-            // Advisor 11.12 (accepted): "Installed", "Not installed" (was "Available"), "Beta"
+            var title = m.Title.StartsWith("Grand Theft Auto", StringComparison.OrdinalIgnoreCase) ? Loc.T("build.funky") : TitleOf(m);
+            // (accepted): "Installed", "Not installed" (was "Available"), "Beta"
             var (chip, fg) = !m.IsReleased ? (Loc.T("lib.soon"), "BadgeNotInstalled") : installed ? (Loc.T("lib.installed"), "BadgeInstalled")
                 : (Loc.T("lib.notinstalled"), "BadgeNotInstalled");
-            // Main 12.12: the same as in the Library, every installed modlist shows its version ("Installed · 0.1.4");
-            // an installed beta says "beta" once, in the line under the game ("Neon Nights 2.51 · beta", Advisor 12.12)
-            if (installed && s.InstalledVersion(m) is { Length: > 0 } iv) chip += " · " + iv;
+            // the same as in the Library, every installed modlist shows its version ("Installed · 0.1.4");
+            // an installed beta says "beta" once, in the line under the game
+            if (installed && s.InstalledVersion(m) is { Length: > 0 } iv) chip += " · " + Loc.Ver(iv); // no "-test" tail, as everywhere
             if (InstalledChip(s, m) is { Text.Length: > 0 } oc) (chip, fg) = oc;
+            if (Services.GtaInstallService.IsSetAside(s, m)) chip = Loc.T("gta.build.waiting"); // after "Restore clean game"
             var grid = new Grid();
             grid.Children.Add(new Border { CornerRadius = new CornerRadius(16),
                 Background = new LinearGradientBrush(Color.FromArgb(0, 7, 7, 13), Color.FromArgb(0xBF, 7, 7, 13), 90) { StartPoint = new Point(0, 0.45), EndPoint = new Point(0, 1) } });
             var badges = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(12, 12, 0, 0) };
             badges.Children.Add(new Border { Style = (Style)FindResource("TileBadge"),
                 Child = new TextBlock { Text = chip, FontSize = 10, Foreground = (Brush)FindResource(fg) } });
-            if (Services.Variants.Has(m)) AddVariantPills(badges, m, 10); // Main 13.12: both variants, always
+            if (Services.Variants.Has(m)) AddVariantPills(badges, m, 10); // both variants, always
             else if (m.Beta && m.IsReleased) badges.Children.Add(BetaTag(10));
             grid.Children.Add(badges);
             var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(15, 0, 15, 12) };
             info.Children.Add(new Viewbox { StretchDirection = StretchDirection.DownOnly, HorizontalAlignment = HorizontalAlignment.Left,
                 Child = new TextBlock { Text = game, FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 17, TextWrapping = TextWrapping.NoWrap } });
-            // Funky 12.12: the game version changed and another variant fits it: said on the tile, in pink
+            // the game version changed and another variant fits it: said on the tile, in pink
             var switchTo = Services.Variants.SwitchTo(s, m);
-            if (Services.Variants.Has(m)) title = Services.Variants.TileSub(m);
+            if (Services.Variants.HasFamily(m)) title = Services.Variants.TileSub(m);
             info.Children.Add(new TextBlock { Text = switchTo != null ? Services.Variants.TileLine(switchTo) : title, FontSize = 11,
                 FontWeight = switchTo != null ? FontWeights.SemiBold : FontWeights.Light,
                 Foreground = switchTo != null ? (Brush)FindResource("Pink") : new SolidColorBrush(Color.FromArgb(0xBF, 0xEB, 0xEB, 0xF5)), Margin = new Thickness(0, 1, 0, 0) });
@@ -322,9 +327,9 @@ public partial class HomeView : UserControl
             var card = new Border
             {
                 Height = 267, Margin = new Thickness(0, 0, 15, 0), CornerRadius = new CornerRadius(17), BorderBrush = (Brush)FindResource("Line"), BorderThickness = new Thickness(1),
-                Background = img != null ? new ImageBrush(img) { Stretch = Stretch.UniformToFill } : NoPicture.Fill(),
                 Cursor = System.Windows.Input.Cursors.Hand, Child = grid,
             };
+            Covers.Paint(card, m, banner, img, header: false);
             var line = card.BorderBrush;
             card.MouseEnter += (_, _) => card.BorderBrush = ThemeColors.Brush(ThemeColors.WithAlpha(ThemeColors.Pink, 0x80));
             card.MouseLeave += (_, _) => card.BorderBrush = line;
@@ -352,12 +357,17 @@ public partial class HomeView : UserControl
         _ = LoadNewsAsync();
     }
 
+    private int _newsRun;
+
     private async Task LoadNewsAsync()
     {
-        if (!_main.Settings.LoadNews) { RenderNews(); return; } // privacy: news turned off
-        if (Loc.Lang == "en") return; // the feed is hidden in English: no request
-        try { _news = await NewsService.LoadAsync(4, CancellationToken.None); }
-        catch { _newsFailed = true; }
+        if (!_main.Settings.LoadNews) { RenderNews(); return; } // privacy: news turned off, nothing is asked
+        var run = ++_newsRun; // a language switch starts a new load: an older one does not draw over it
+        // the news kept from the last time at once (no wait at start, nothing when the site does not answer), then the site's
+        try { var kept = await NewsService.CachedAsync(4, CancellationToken.None); if (run == _newsRun && kept.Count > 0) { _news = kept; RenderNews(); } }
+        catch { }
+        try { var fresh = await NewsService.LoadAsync(4, CancellationToken.None); if (run != _newsRun) return; _news = fresh; }
+        catch { if (run != _newsRun) return; if (_news == null) _newsFailed = true; }
         RenderNews();
     }
 
@@ -367,7 +377,7 @@ public partial class HomeView : UserControl
         if (!_main.Settings.LoadNews) { NewsGrid.Children.Add(NewsCard(null, Loc.T("home.news.off"), null)); return; }
         if (_news == null && !_newsFailed) { NewsGrid.Children.Add(NewsCard(null, Loc.T("home.news.loading"), null)); return; }
         if (_news == null || _news.Count == 0) { NewsGrid.Children.Add(NewsCard(null, Loc.T("home.news.empty"), null)); return; }
-        // two in a row: whole rows only; a second row only when «Что нового» beside them is taller by a row (Advisor 13.12: no empty space under the news)
+        // two in a row: whole rows only; a second row only when «Что нового» beside them is taller by a row
         var take = NewsGrid.Columns == 2 ? Math.Min(_news.Count / 2 * 2, _newsRows * 2) : Math.Min(_news.Count, 3);
         foreach (var p in _news.Take(Math.Max(take, 1))) NewsGrid.Children.Add(NewsCard(p.Date, p.Text, p.Url, p.Picture));
     }
@@ -384,10 +394,10 @@ public partial class HomeView : UserControl
     private Border NewsCard(DateTimeOffset? date, string text, string? url, ImageSource? image = null)
     {
         var panel = new StackPanel();
-        // Design 01.12: the post's picture on top (16:9, radius 16), then the date, the title line and 3 lines of text
+        // the post's picture on top (16:9, radius 16), then the date, the title line and 3 lines of text
         if (image != null && FullHome)
         {
-            // Advisor 13.12: the whole picture fits the card, nothing cut at the edges (post banners are wider than 16:9);
+            // the whole picture fits the card, nothing cut at the edges (post banners are wider than 16:9);
             // the frame takes the picture's own proportions, never taller than 16:9
             var ratio = image.Width > 0 && image.Height > 0 ? Math.Min(image.Height / image.Width, 9.0 / 16) : 9.0 / 16;
             var pic = new Border { CornerRadius = new CornerRadius(16), Margin = new Thickness(0, 0, 0, 12), ClipToBounds = true, Background = new ImageBrush(image) { Stretch = Stretch.Uniform } };
@@ -423,14 +433,14 @@ public partial class HomeView : UserControl
         ReportText.Text = Loc.T("start.report.working");
         try
         {
-            var file = await ReportService.CreateAsync(_main.Settings, _main.Selected, CancellationToken.None);
+            var file = await ReportService.CreateAsync(_main.Settings, _main.Selected, CancellationToken.None, context: Services.Build.Ui.T("карточка «Поддержка», кнопка отчёта", "the “Support” card, report button"));
             ReportText.Text = Loc.F(AppConfig.NexusEdition ? "start.report.done.nexus" : "start.report.done", Path.GetFileName(file));
             Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{file}\"") { UseShellExecute = true });
             PlayService.OpenSupportChat(Loc.F("report.send.text", Path.GetFileName(file)), _main.Settings, _main.Selected, file);
         }
         catch (Exception ex)
         {
-            ReportText.Text = Loc.F("start.report.error", ex.Message);
+            ReportText.Text = Loc.F("start.report.error", PlayerError.Reason(ex));
         }
         ReportButton.IsEnabled = true;
     }
@@ -495,9 +505,9 @@ public partial class HomeView : UserControl
         return b;
     }
 
-    /// <summary>Design r2_home (Funky 01.12): How it works, What the launcher does, Free tools, We are close, We keep in touch, the bottom line.</summary>
-    /// <summary>false until Funky says "yes" to the full home (Design 01.12).</summary>
-    private const bool FullHome = true; // Funky 01.12 via Design: «Ну, включай, я все вместе буду смотреть»
+    /// <summary>Design r2_home: How it works, What the launcher does, Free tools, We are close, We keep in touch, the bottom line.</summary>
+    /// <summary>false until Funky says "yes" to the full home.</summary>
+    private const bool FullHome = true; // the full home page with all its parts
 
     private void RenderSections()
     {
@@ -512,9 +522,9 @@ public partial class HomeView : UserControl
         DoesGrid.Children.Clear();
         for (var i = 1; i <= 6; i++) DoesGrid.Children.Add(SmallCard(Loc.T($"home.r2.does{i}"), Loc.T($"home.r2.does{i}.text"), special: i == 6));
 
-        // Design 01.12: the full home (r2_home_full: what it does, tools, we're here, stay in touch) waits for Funky's "yes";
+        // the full home (r2_home_full: what it does, tools, we're here, stay in touch) waits for Funky's "yes";
         // until then the short r2_home — the support card stays next to "What's new"
-        // the full home (Design 01.12): the support card is in "We're here"; the news — two in a row on the left, "What's new" on the right
+        // the full home: the support card is in "We're here"; the news — two in a row on the left, "What's new" on the right
         if (FullHome) NewsGrid.Columns = 2;
         foreach (var el in new UIElement[] { DoesTitle, DoesGrid, ToolsHead, ToolsGrid, NearTitle, NearGrid, TouchCard, Disclaimer })
             el.Visibility = FullHome ? Visibility.Visible : Visibility.Collapsed;
@@ -566,9 +576,9 @@ public partial class HomeView : UserControl
         TouchText.Text = Loc.T("home.r2.touch.text");
         AboutLink.Content = Loc.T("home.r2.about.link");
         TouchButtons.Children.Clear();
-        // Funky 01.12 (19+26): one "Follow" block — round marks of our channels by language, then "Site · GitHub ⭐"
+        // (19+26): one "Follow" block — round marks of our channels by language, then "Site · GitHub ⭐"
         TouchButtons.Children.Add(BrandIcons.Follow(() => _main.ShowAbout()));
-        // the video part (Copywriter's third edition; on since the bot takes clips, Funky's yes 01.12)
+        // the video part
         if (AboutView.ClipsOn) // English: no clip intake (it goes through the Telegram bot)
         {
             var send = new Button { Content = Loc.T("home.r2.clip"), Style = (Style)FindResource("SecondaryButton"), Height = 40, FontSize = 13.5, Padding = new Thickness(18, 0, 18, 0), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 14, 0, 0) };
@@ -586,12 +596,12 @@ public partial class HomeView : UserControl
             TouchButtons.Children.Add(small);
             TouchText.Text = Loc.T("home.r2.touch.video");
         }
-        AboutLink.Visibility = Visibility.Collapsed; // inside the block now (Design r3)
+        AboutLink.Visibility = Visibility.Collapsed; // inside the block now
         foreach (var b in FullHome ? Enumerable.Empty<Button>() : SocialButtons.Children.OfType<Button>())
         {
             if (b.Visibility != Visibility.Visible && b.Name is "InstagramButton" or "TikTokButton" && Loc.Lang != "en") continue;
             var copy = new Button { Style = (Style)FindResource("SecondaryButton"), Height = b.Height, FontSize = b.FontSize, Padding = b.Padding, Margin = new Thickness(8, 4, 0, 4),
-                Content = b.Content is UIElement ce ? System.Windows.Markup.XamlReader.Parse(System.Windows.Markup.XamlWriter.Save(ce)) : b.Content }; // Design 01.12: pills like in the header
+                Content = b.Content is UIElement ce ? System.Windows.Markup.XamlReader.Parse(System.Windows.Markup.XamlWriter.Save(ce)) : b.Content }; // pills like in the header
             var src = b;
             copy.Click += (_, _) => src.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
             copy.SetBinding(VisibilityProperty, new System.Windows.Data.Binding("Visibility") { Source = src });
@@ -610,12 +620,12 @@ public partial class HomeView : UserControl
     private void Site_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(SiteLinks.Home); // funkylauncher.com, EN → /en/
 
     private void GitHub_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(AppConfig.GitHubUrl + "/tree/" + AppConfig.SourceBranch);
-    private void AllNews_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => PlayService.OpenUrl(Loc.Lang == "en" ? Catalog.Community : Catalog.TelegramRu);
+    private void AllNews_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => PlayService.OpenUrl(NewsService.ListUrl(NewsService.Lang));
     private void NewsSubscribe_Click(object sender, RoutedEventArgs e) => PlayService.OpenUrl(Catalog.TelegramRu);
 
     private static bool? _whatsNewFresh;
 
-    /// <summary>Funky 24.11: "What's new" stands out — a pink frame and a "NEW" badge the first time this launcher version
+    /// <summary>"What's new" stands out — a pink frame and a "NEW" badge the first time this launcher version
     /// is opened; each line's lead-in up to the colon in bold; the modlist line (Neon Nights 0.1.x…) apart with its own mark.</summary>
     private void RenderWhatsNew()
     {
@@ -628,7 +638,7 @@ public partial class HomeView : UserControl
         var fresh = _whatsNewFresh == true;
         WhatsNewBadge.Visibility = fresh ? Visibility.Visible : Visibility.Collapsed;
         WhatsNewBadgeText.Text = Loc.T("start.whatsnew.badge");
-        // Design 01.12 (v5): no bright pink edge any more — the "NEW" badge alone marks a fresh version
+        // (v5): no bright pink edge any more — the "NEW" badge alone marks a fresh version
 
         WhatsNewText.Inlines.Clear();
         var lines = Loc.T("start.whatsnew.items").Split('\n', StringSplitOptions.RemoveEmptyEntries);

@@ -7,7 +7,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №18 (free since 28.11, Funky) play time per modlist: counted from PLAY (game process start → exit), kept only on this PC.
+/// №18 play time per modlist: counted from PLAY (game process start → exit), kept only on this PC.
 /// The 28.11 layout: a line under PLAY on the modlist page and the "Play time" block (this week by day) under its Saves tab.
 /// Not in the Nexus version.
 /// </summary>

@@ -17,6 +17,15 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        // the shots mode writes only inside its test data folder (SafeFile.Guard); without one it does not start
+        // only in our working build (-p:FunkyShots=true), never in the player's
+#if SHOTS
+        if (e.Args.Contains("--shots"))
+        {
+            if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_DATA") is not { Length: > 0 }) { Environment.Exit(2); return; } // Shutdown let the window open first, and it wrote the real settings
+            Environment.SetEnvironmentVariable("FUNKYLAUNCHER_SANDBOX", "1");
+        }
+#endif
         // hidden guard of recording mode: waits for the launcher to exit and puts the desktop back
         if (Services.ModeGuard.RunIfGuard(e.Args)) { Environment.Exit(0); return; }
         // developer test: install a Nexus-list modlist without the window, then exit

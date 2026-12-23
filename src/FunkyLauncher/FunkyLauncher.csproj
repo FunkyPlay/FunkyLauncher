@@ -10,7 +10,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>FunkyLauncher</AssemblyName>
     <RootNamespace>FunkyLauncher</RootNamespace>
-    <Version>0.1.30</Version>
+    <Version>0.2.0</Version>
     <ApplicationIcon>Assets\launcher.ico</ApplicationIcon>
     <Product>Funky Launcher</Product>
     <Company>FunkyPlay</Company>
@@ -18,7 +18,7 @@
     <Copyright>Copyright (C) 2026 Funky. GPL-3.0-or-later.</Copyright>
   </PropertyGroup>
 
-  <!-- The Nexus Mods version (Nexus rules 27.11): dotnet publish -p:NexusEdition=true (same exe name: game mode keeps "FunkyLauncher" running) -->
+  <!-- The Nexus Mods version: dotnet publish -p:NexusEdition=true (same exe name: game mode keeps "FunkyLauncher" running) -->
   <PropertyGroup Condition="'$(NexusEdition)' == 'true'">
     <DefineConstants>$(DefineConstants);NEXUS</DefineConstants>
   </PropertyGroup>
@@ -26,10 +26,34 @@
     <Compile Remove="Services\RemoteHelp.cs" />
   </ItemGroup>
 
+  <!-- the shots mode (pictures for the design team) only in our working build:
+       dotnet build src/FunkyLauncher -c Release -p:FunkyShots=true → bin\Shots\Release\net10.0-windows\FunkyLauncher.exe.
+       Without it (every release, the tests) its code is not built in; the release check stops a release that has it.-->
+  <PropertyGroup Condition="'$(FunkyShots)' == 'true'">
+    <DefineConstants>$(DefineConstants);SHOTS</DefineConstants>
+    <OutputPath>bin\Shots\$(Configuration)\</OutputPath>
+    <IntermediateOutputPath>obj\Shots\$(Configuration)\</IntermediateOutputPath>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(FunkyShots)' != 'true'">
+    <Compile Remove="MainWindow.Shots.cs;MainWindow.ShotsShow.cs;MainWindow.ShotsTodo.cs" />
+  </ItemGroup>
+  <Target Name="NoShotsInPublish" BeforeTargets="PrepareForPublish" Condition="'$(FunkyShots)' == 'true'">
+    <Error Text="The shots mode (-p:FunkyShots=true) is for our working build only: it is never published." />
+  </Target>
+
+  <!-- the automatic tests (tests\FunkyLauncher.Tests) see the launcher's internal parts -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="FunkyLauncher.Tests" />
+  </ItemGroup>
+
   <ItemGroup>
     <Resource Include="Assets\banner.jpg" />
-    <Resource Include="Assets\tile-cyberpunk.jpg" />
-    <Resource Include="Assets\header-cyberpunk.jpg" />
+    <Resource Include="Assets\home-neon-nights.jpg" />
+    <Resource Include="Assets\tile-neon-nights.jpg" />
+    <Resource Include="Assets\header-neon-nights.jpg" />
+    <Resource Include="Assets\home-runner-nights.jpg" />
+    <Resource Include="Assets\tile-runner-nights.jpg" />
+    <Resource Include="Assets\header-runner-nights.jpg" />
     <Resource Include="Assets\banner-starfield.jpg" />
     <Resource Include="Assets\banner-fallout4.jpg" />
     <Resource Include="Assets\banner-gta.jpg" />
@@ -41,12 +65,14 @@
     <Resource Include="Assets\home_bg.jpg" />
     <Resource Include="Assets\wallpaper.jpg" />
     <!-- catalog2.json since 0.1.7 (Neon Nights 0.1.1 needs the language packs); catalog.json stays for older launchers -->
-    <Resource Include="..\..\catalog2.json" Link="catalog.json" />
-    <!-- 0.1.23: full license texts for the "Licenses" window (Legal 25.11) -->
+    <Resource Include="..\..\data\catalog2.json" Link="catalog.json" />
+    <!-- 0.1.23: full license texts for the "Licenses" window -->
     <Resource Include="..\..\licenses\*.txt" Link="licenses\%(Filename)%(Extension)" />
-    <Resource Include="..\..\addons\*.json" Link="addons\%(Filename)%(Extension)" />
+    <Resource Include="..\..\data\addons\*.json" Link="addons\%(Filename)%(Extension)" />
+    <!-- the lists of older versions players still have installed ("Current"), e.g. Starfield 0.1.4 -->
+    <Resource Include="..\..\data\addons\archive\**\*.json" Link="addons\archive\%(RecursiveDir)%(Filename)%(Extension)" />
     <!-- our own small patches (FunkyPlay compatibility plugins), installed from the exe -->
-    <Resource Include="..\..\addons\files\**\*" Link="addons\files\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Resource Include="..\..\data\addons\files\**\*" Link="addons\files\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- 0.1.23: FunkyPatcher (Mutagen, GPL) is no longer a reference: it is its own exe, run as a separate process (PatcherTool) -->

@@ -46,7 +46,7 @@ public static class ShaderCache
                 try
                 {
                     var len = new FileInfo(f).Length;
-                    File.Delete(f);
+                    SafeFile.Delete(f);
                     files++;
                     bytes += len;
                 }

@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using FunkyLauncher.Core;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
@@ -16,7 +16,7 @@ public static class WebProfile
     private static Task<CoreWebView2Environment>? _env;
 
     /// <summary>
-    /// Microsoft's installer of the WebView2 runtime. 06.12 (support #456–#458, a "tweaked" Windows): the full
+    /// Microsoft's installer of the WebView2 runtime. (support #456–#458, a "tweaked" Windows): the full
     /// "Evergreen Standalone" installer x64 — it needs no further download, unlike the small bootstrapper (2124703).
     /// </summary>
     public const string RuntimeUrl = "https://go.microsoft.com/fwlink/?linkid=2124701";
@@ -30,7 +30,7 @@ public static class WebProfile
         {
             _env ??= CoreWebView2Environment.CreateAsync(null, Folder);
             await web.EnsureCoreWebView2Async(await _env);
-            // Legal 12.12: the launcher does not answer Nexus's cookie window for the player (it would act on the page instead of
+            // the launcher does not answer Nexus's cookie window for the player (it would act on the page instead of
             // them); the manual download window says to make that choice first ("manual.hint.cookies")
         }
         catch (Exception ex)
@@ -44,7 +44,7 @@ public static class WebProfile
         {
             // the player logged out of Nexus: forget the browser login too
             await web.CoreWebView2.Profile.ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.Cookies);
-            try { File.Delete(LogoutFlag); } catch { }
+            try { SafeFile.Delete(LogoutFlag); } catch { }
         }
     }
 
@@ -61,11 +61,19 @@ public static class WebProfile
     /// <summary>The exception means "the WebView2 runtime is not installed".</summary>
     public static bool IsNoRuntime(Exception ex) => ex is WebView2RuntimeNotFoundException || RuntimeVersion() == null;
 
+    /// <summary>(support #581): only Wabbajack's saved login, the browser login stays (it already sees Premium);
+    /// the player asked for it with "Log in again" in the manual download window.</summary>
+    public static void ForgetWabbajackLogin()
+    {
+        if (File.Exists(WabbajackService.NexusLoginFile)) SafeFile.Delete(WabbajackService.NexusLoginFile);
+        AppLog.Write("nexus: Wabbajack's login forgotten for a new login (manual window, Premium seen on the site)");
+    }
+
     /// <summary>Logs out of Nexus: removes Wabbajack's saved login and clears the browser login next time it opens.</summary>
     public static void LogOutNexus()
     {
-        if (File.Exists(WabbajackService.NexusLoginFile)) File.Delete(WabbajackService.NexusLoginFile);
-        Directory.CreateDirectory(AppConfig.DataDir);
-        File.WriteAllText(LogoutFlag, DateTime.Now.ToString("O"));
+        if (File.Exists(WabbajackService.NexusLoginFile)) SafeFile.Delete(WabbajackService.NexusLoginFile);
+        SafeFile.CreateDir(AppConfig.DataDir);
+        SafeFile.WriteAllText(LogoutFlag, DateTime.Now.ToString("O"));
     }
 }

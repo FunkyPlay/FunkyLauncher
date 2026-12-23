@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.IO;
 using System.IO.Compression;
 using System.Text.Json;
@@ -12,7 +12,7 @@ namespace FunkyLauncher.Services.Build;
 /// <summary>
 /// №40 a save for a friend in one file (.funkysave = a zip of the save's own files + a small description).
 /// Opening one: the friend's current saves are backed up first, then the save goes into the save folder of the same
-/// modlist (a folder save gets a free number, so nothing of the friend's own is overwritten). Free since 28.11 (Funky);
+/// modlist (a folder save gets a free number, so nothing of the friend's own is overwritten). Free since 28.11;
 /// not in the Nexus version.
 /// </summary>
 public static partial class ShareSave
@@ -32,8 +32,8 @@ public static partial class ShareSave
     /// <summary>Packs one save; returns the file.</summary>
     public static string Export(ModlistInfo m, SaveCard save, string file)
     {
-        if (File.Exists(file)) File.Delete(file); // the player chose to replace it in the save dialog
-        using var z = ZipFile.Open(file, ZipArchiveMode.Create);
+        if (File.Exists(file)) SafeFile.Delete(file); // the player chose to replace it in the save dialog
+        SafeFile.Guard(file); using var z = ZipFile.Open(file, ZipArchiveMode.Create);
         foreach (var part in save.Parts)
         {
             if (Directory.Exists(part))
@@ -89,7 +89,7 @@ public static partial class ShareSave
         await Heroes.SafetyBackupAsync(m); // the friend's own saves first
         return await Task.Run(() =>
         {
-            Directory.CreateDirectory(saves);
+            SafeFile.CreateDir(saves);
             var root = Path.GetFullPath(saves).TrimEnd('\\') + "\\";
             using var z = ZipFile.OpenRead(file);
             var entries = z.Entries.Where(e => e.FullName.StartsWith("save/", StringComparison.Ordinal) && e.Name.Length > 0).ToList();
@@ -103,9 +103,9 @@ public static partial class ShareSave
                 rel[0] = rename[rel[0]];
                 var to = Path.GetFullPath(Path.Combine(saves, Path.Combine(rel)));
                 if (!to.StartsWith(root, StringComparison.OrdinalIgnoreCase)) continue; // never outside the save folder
-                Directory.CreateDirectory(Path.GetDirectoryName(to)!);
-                if (File.Exists(to)) File.SetAttributes(to, FileAttributes.Normal);
-                e.ExtractToFile(to, overwrite: true); // files: the same name means the same save; the backup above has the old one
+                SafeFile.CreateDir(Path.GetDirectoryName(to)!);
+                if (File.Exists(to)) SafeFile.SetAttributes(to, FileAttributes.Normal);
+                e.ExtractSafely(to); // files: the same name means the same save; the backup above has the old one
             }
             BuildTools.Log($"save imported {m.Id}: {string.Join(", ", rename.Values)}");
             return string.Join(", ", rename.Values);

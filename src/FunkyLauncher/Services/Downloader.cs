@@ -7,7 +7,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services;
 
 /// <summary>
-/// 11.12 (a player's 3.6 GB download broke off and started again from zero): one way to download a big file for every
+/// (a player's 3.6 GB download broke off and started again from zero): one way to download a big file for every
 /// place that fetches one itself (.wabbajack, Wabbajack, Mod Organizer 2, GTA files, the launcher update, FunkyPatcher).
 /// The file grows in "&lt;target&gt;.part"; after a break it is continued with a Range request from the bytes already there,
 /// up to <see cref="Tries"/> times with growing pauses. A connection that sends nothing for <see cref="IdleSeconds"/> counts as
@@ -26,7 +26,7 @@ public static class Downloader
     public static async Task GetFileAsync(string url, string target, long expectedSize, Action<long, long>? progress, CancellationToken token,
         string? shown = null, bool canContinue = true)
     {
-        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(target))!);
+        SafeFile.CreateDir(Path.GetDirectoryName(Path.GetFullPath(target))!);
         var part = target + ".part";
         var name = Path.GetFileName(target);
         var total = expectedSize;
@@ -38,7 +38,7 @@ public static class Downloader
         for (var attempt = 1; attempt <= Tries; attempt++)
         {
             have = File.Exists(part) ? new FileInfo(part).Length : 0;
-            if (total > 0 && have > total) { File.Delete(part); have = 0; } // not the same file any more
+            if (total > 0 && have > total) { SafeFile.Delete(part); have = 0; } // not the same file any more
             if (total > 0 && have == total) { last = null; break; }       // a .part that is already whole
             try
             {
@@ -55,7 +55,7 @@ public static class Downloader
                     {
                         // the part may already be the whole file; otherwise the file on the server changed: start again
                         if (resp.Content.Headers.ContentRange?.Length is long whole && whole == have) { total = have; last = null; break; }
-                        File.Delete(part);
+                        SafeFile.Delete(part);
                         last = new IOException("the file on the server changed");
                         continue;
                     }
@@ -68,7 +68,7 @@ public static class Downloader
                     var serverSize = append ? range?.Length ?? 0 : resp.Content.Headers.ContentLength ?? 0;
                     if (total <= 0) total = serverSize;
                     await using var src = await resp.Content.ReadAsStreamAsync(token);
-                    await using var dst = new FileStream(part, append ? FileMode.Append : FileMode.Create, FileAccess.Write, FileShare.None, 1 << 16, true);
+                    await using var dst = SafeFile.Open(part, append ? FileMode.Append : FileMode.Create, FileAccess.Write, FileShare.None, 1 << 16, FileOptions.Asynchronous);
                     var buf = new byte[1 << 16];
                     while (true)
                     {
@@ -101,9 +101,9 @@ public static class Downloader
         if (last != null || (total > 0 && new FileInfo(part).Length != total))
         {
             AppLog.Write($"download {name}: gave up after {Tries} tries, {have} of {total} bytes kept in {part}");
-            throw new IOException(Loc.F(canContinue ? "dl.err.broken" : "dl.err.broken.short", shown ?? name, Tries, Size(have), Size(total)), last);
+            throw new PlayerError(Loc.F(canContinue ? "dl.err.broken" : "dl.err.broken.short", shown ?? name, Tries, Size(have), Size(total)), last);
         }
-        File.Move(part, target, true);
+        SafeFile.Move(part, target, true);
         AppLog.Write($"download {name}: done, {total} bytes");
     }
 

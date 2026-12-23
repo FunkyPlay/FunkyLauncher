@@ -15,17 +15,17 @@ namespace FunkyLauncher.Services;
 /// (addons/gta5v2-main.json = Standard, + gta5v2-high.json = High, + gta5v2-heavy.json = Ultra; High and Ultra need
 /// NaturalVision Enhanced, which the player installs himself). Every file we write is listed in
 /// &lt;game&gt;\_FunkyPlay\installed.txt and every file we overwrite is kept in &lt;game&gt;\_FunkyPlay\backup, so
-/// "Restore clean game" puts the folder back exactly. NVE's own files are never edited or replaced (Legal 25.11):
+/// "Restore clean game" puts the folder back exactly. NVE's own files are never edited or replaced:
 /// add-on packs go through Simple Mods Loader (mods\update\x64\dlcpacks), our overrides into its update.rpf layer.
 /// </summary>
-public static class GtaInstallService
+public static partial class GtaInstallService
 {
     public const string ModlistId = "gta5";
 
     /// <summary>
     /// The packs of 0.1.25 and later. Launchers up to 0.1.24.2 download gta5-*.json from main by themselves and know neither
     /// iniOnce, "{ru?…}" nor retire: they would write these as they are and leave Benny's pack next to SPA II (endless
-    /// "GTA Online" loading, Funky test 02.12). So the new data has its own name and gta5-*.json stays as 0.1.24 left it.
+    /// "GTA Online" loading, found in a test). So the new data has its own name and gta5-*.json stays as 0.1.24 left it.
     /// </summary>
     public static string PackFile(string kind) => $"gta5v2-{kind}.json";
     public const string GameExe = "GTA5_Enhanced.exe";
@@ -59,7 +59,9 @@ public static class GtaInstallService
     {
         [JsonPropertyName("id")] public string Id { get; set; } = "";
         [JsonPropertyName("displayName")] public string DisplayName { get; set; } = "";
-        /// <summary>0.1.24 (Legal 26.11): shown on the page under the versions.</summary>
+        /// <summary>The name the player sees: a variant's mark ("(standard)", "(NVE)", "(as ASI, with NVE)") is never shown.</summary>
+        [JsonIgnore] public string Shown => VariantMark.Replace(DisplayName.Length > 0 ? DisplayName : Id, "");
+        /// <summary>0.1.24: shown on the page under the versions.</summary>
         [JsonPropertyName("author")] public string Author { get; set; } = "";
         [JsonPropertyName("modFolder")] public string ModFolder { get; set; } = "";
         [JsonPropertyName("nexus")] public AddonNexus Nexus { get; set; } = new();
@@ -69,7 +71,7 @@ public static class GtaInstallService
         [JsonPropertyName("nested")] public Dictionary<string, List<List<string>>> Nested { get; set; } = new();
         [JsonPropertyName("iniSet")] public Dictionary<string, Dictionary<string, Dictionary<string, string>>> IniSet { get; set; } = new();
         [JsonPropertyName("jsonSet")] public Dictionary<string, Dictionary<string, JsonElement>> JsonSet { get; set; } = new();
-        // iniSet only into a file this install creates: an update or a repair keeps what the player chose (Legal 27.11, Bare Minimum)
+        // iniSet only into a file this install creates: an update or a repair keeps what the player chose
         [JsonPropertyName("iniOnce")] public bool IniOnce { get; set; }
         [JsonPropertyName("iniIf")] public Dictionary<string, Dictionary<string, Dictionary<string, string>>> IniIf { get; set; } = new();
         [JsonPropertyName("settingsNote")] public LocText SettingsNote { get; set; } = new();
@@ -83,11 +85,13 @@ public static class GtaInstallService
         [JsonPropertyName("provides")] public string? Provides { get; set; }
         // files of ours from an older version that must be gone before this mod is laid down (SPA II: Benny's bennys_sp pack)
         [JsonPropertyName("retire")] public List<string> Retire { get; set; } = new();
-        /// <summary>08.12: "How to play" of the mod (keys, menu, setup), shown by the Library button.</summary>
+        /// <summary>"How to play" of the mod (keys, menu, setup), shown by the Library button.</summary>
         [JsonPropertyName("guide")] public Core.ModGuide? Guide { get; set; }
 
         public bool OnHold => Hold is { ValueKind: JsonValueKind.Object };
         public bool IsManual => Install.Type == "manual";
+        private static readonly System.Text.RegularExpressions.Regex VariantMark =
+            new(@"\s*\((?:standard|NVE|as ASI, with NVE)\)$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
     }
 
     public sealed class Download
@@ -128,12 +132,37 @@ public static class GtaInstallService
                 using var sr = new StreamReader(r.Stream);
                 json = sr.ReadToEnd();
             }
-            return JsonSerializer.Deserialize<Pack>(json, Json);
+            return ParsePack(json);
         }
         catch (Exception ex) { AppLog.Write($"gta pack {kind}: {ex.Message}"); return null; }
     }
 
-    /// <summary>08.12: the mods with a "How to play" guide in the version the player chose (Standard / High / Ultra),
+    internal static Pack? ParsePack(string json) => JsonSerializer.Deserialize<Pack>(json, Json);
+
+    /// <summary>
+    /// before every PLAY. The Rockstar Games Launcher may write args.txt anew after its update and
+    /// drop our "-nobattleye": then BattlEye starts and the script mods do not. Only a game with our journal gets it back
+    /// (on the same journal line, so "Restore clean game" still takes it away). True when the line was missing.
+    /// </summary>
+    public static bool EnsureNoBattlEye(string game)
+    {
+        if (!IsInstalled(game)) return false;
+        var args = Path.Combine(game, "args.txt");
+        if (File.Exists(args) && File.ReadAllLines(args).Any(l => l.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                .Contains(NoBattlEye, StringComparer.OrdinalIgnoreCase))) return false;
+        var log = new InstallLog(game);
+        log.AppendLine(args, NoBattlEye);
+        log.Save();
+        AppLog.Write("gta play: -nobattleye was missing in args.txt, put back");
+        return true;
+    }
+
+    public const string NoBattlEye = "-nobattleye";
+
+    /// <summary>The processes of BattlEye for GTA V Enhanced: the game's own BE start file and BattlEye's service.</summary>
+    public static readonly string[] BattlEyeProcesses = { "GTA5_Enhanced_BE", "BEService", "BEService_x64" };
+
+    /// <summary>the mods with a "How to play" guide in the version the player chose (Standard / High / Ultra),
     /// only what this game folder gets (NVE or not), in the packs' order.</summary>
     public static List<Core.GuideEntry> Guides(Settings s, int level)
     {
@@ -148,7 +177,7 @@ public static class GtaInstallService
                 if (game != null && (x.When == "nve" && !nve || x.When == "std" && nve)) continue;
                 var page = x.Nexus.ModId > 0 && x.Nexus.Game.Length > 0 ? $"https://www.nexusmods.com/{x.Nexus.Game}/mods/{x.Nexus.ModId}"
                     : x.Install.Page.Length > 0 ? x.Install.Page : x.Download?.Url ?? "";
-                list.Add(new Core.GuideEntry(x.DisplayName.Length > 0 ? x.DisplayName : x.Id, x.Author, page, guide));
+                list.Add(new Core.GuideEntry(x.Shown, x.Author, page, guide));
             }
         return list;
     }
@@ -165,7 +194,7 @@ public static class GtaInstallService
 
     /// <summary>
     /// The lines NVE's dlclist.xml still lacks for our add-on packs (mods\update\x64\dlcpacks\&lt;name&gt;\dlc.rpf: cars,
-    /// Benny's, Real LA Peds). The file is only read: Legal 26.11 — NVE's terms forbid us to change its files, so the
+    /// Benny's, Real LA Peds). The file is only read: — NVE's terms forbid us to change its files, so the
     /// player adds the lines himself (the page shows them with "Copy"). Null when there is no such file.
     /// </summary>
     public static List<string>? MissingNveDlcItems(string game)
@@ -186,7 +215,7 @@ public static class GtaInstallService
 
     /// <summary>
     /// The lines of our retired packs (Benny's bennys_sp) the player once pasted into NVE's dlclist.xml: only read, never
-    /// edited (Legal 25/26.11) - the page shows them and he takes them out himself. A line of a pack still there is not ours to name.
+    /// edited - the page shows them and he takes them out himself. A line of a pack still there is not ours to name.
     /// </summary>
     public static List<string> StaleNveDlcItems(string game)
     {
@@ -208,7 +237,12 @@ public static class GtaInstallService
     private static string InstalledList(string game) => Path.Combine(OursDir(game), "installed.txt");
     private static string BackupDir(string game) => Path.Combine(OursDir(game), "backup");
 
-    public static bool IsInstalled(string game) => File.Exists(InstalledList(game));
+    /// <summary>Mods of ours in the game: a journal with files.</summary>
+    public static bool IsInstalled(string game)
+    {
+        try { return File.Exists(InstalledList(game)) && File.ReadLines(InstalledList(game)).Any(l => l.StartsWith("+ ")); }
+        catch { return false; }
+    }
 
     /// <summary>{gameRoot}, {downloads}, {nested} and the NVE / standard table of the main pack.</summary>
     private static string Expand(string path, Pack main, string game, string downloads, bool nve)
@@ -236,7 +270,7 @@ public static class GtaInstallService
     }
 
     /// <summary>What a version (0 Standard, 1 High, 2 Ultra) installs into this game folder.</summary>
-    public static Plan? MakePlan(string game, string downloads, int level)
+    public static Plan? MakePlan(string game, string downloads, int level, Func<Mod, bool>? keep = null)
     {
         if (LoadPack("main") is not { } main) return null;
         var packs = new List<Pack> { main };
@@ -247,6 +281,7 @@ public static class GtaInstallService
         foreach (var x in packs.SelectMany(p => p.Mods))
         {
             if (x.OnHold) continue;                                    // waiting for the author's answer (Drive V, Deformation)
+            if (keep != null && !keep(x)) continue;                    // "Build it yourself" without this mod
             if (x.When == "nve" && !nve || x.When == "std" && nve) continue;
             // a file the player downloads himself (Script Hook V, Dispatch V): installed from his archive when it is found;
             // a required one without its archive (and not in the game yet) blocks INSTALL like any manual step
@@ -264,11 +299,24 @@ public static class GtaInstallService
                 plan.Manual.Add(new ManualStep(x, done, x.Required));
                 continue;
             }
-            if (x.Default == false) continue;                          // optional, shown as a link only
+            if (x.Default == false && keep == null) continue;          // optional, shown as a link only (switched on in "Build it yourself")
             plan.Install.Add(x);
         }
-        plan.Merges.AddRange(main.Merge.Where(mg => !string.IsNullOrEmpty(mg.Copy) && (mg.When == null || (mg.When == "nve") == nve)));
+        // a merge takes a file of one mod's
+        // archive ("Dispatch 3.gameconfigs/..."): it goes only with that mod in this install
+        plan.Merges.AddRange(main.Merge.Where(mg => !string.IsNullOrEmpty(mg.Copy) && (mg.When == null || (mg.When == "nve") == nve)
+            && MergeSource(mg, plan.Install) != null));
         return plan;
+    }
+
+    /// <summary>The mod whose archive a copy merge reads: "Dispatch 3.gameconfigs/High/gameconfig.xml" → the player's own
+    /// archive of the mod named "Dispatch …". Null when that mod is not among <paramref name="mods"/>.</summary>
+    internal static Mod? MergeSource(Merge mg, IEnumerable<Mod> mods)
+    {
+        var from = (mg.Copy ?? "").Split("->", 2)[0].Trim();
+        var word = from.Split(' ', 2)[0];
+        if (word.Length == 0 || !from.Contains(' ')) return null;
+        return mods.FirstOrDefault(x => x.UserArchive != null && x.Id.StartsWith(word + " ", StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>
@@ -298,6 +346,14 @@ public static class GtaInstallService
         return null;
     }
 
+    /// <summary>Every file the mod is known by lies in the set-aside build (archives in the downloads folder say nothing about it).</summary>
+    private static bool InShelved(string game, string id, Mod x, Plan plan)
+    {
+        var files = Path.Combine(BuildDir(game, id), "files");
+        var checks = x.Install.Check.Where(c => !c.Contains("{downloads}")).ToList();
+        return checks.Count > 0 && checks.All(c => CheckOne(c, plan.Main, files, "", plan.Nve));
+    }
+
     private static bool CheckOne(string check, Pack main, string game, string downloads, bool nve)
     {
         var p = Expand(check, main, game, downloads, nve);
@@ -320,21 +376,23 @@ public static class GtaInstallService
     /// </summary>
     public static async Task<Result> InstallAsync(string game, string downloads, Plan plan, IProgress<string> progress, CancellationToken token)
     {
-        Directory.CreateDirectory(downloads);
-        Directory.CreateDirectory(OursDir(game));
+        AddonService.NewRun("install gta"); // the count of failed tries starts again with every install
+        SafeFile.CreateDir(downloads);
+        SafeFile.CreateDir(OursDir(game));
         var log = new InstallLog(game);
         var manual = new List<ManualItem>();
         var errors = new List<string>();
         var skipped = new List<string>();
         var done = 0;
         var work = Path.Combine(Path.GetTempPath(), "fl-gta-unpack");
-        string? dispatchDir = null;
+        // the unpacked archives of the player's own files (Script Hook V, Dispatch V), by mod: a merge reads its own mod's
+        var userDirs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
         for (var i = 0; i < plan.Install.Count; i++)
         {
             token.ThrowIfCancellationRequested();
             var x = plan.Install[i];
-            var name = string.IsNullOrEmpty(x.DisplayName) ? x.Id : x.DisplayName;
+            var name = x.Shown;
             var retired = new List<string>();
             try
             {
@@ -344,7 +402,7 @@ public static class GtaInstallService
                 {
                     // single files from GitHub (ReShade effects pinned to a commit): no archive, kept in downloads\<mod>
                     looseDir = Path.Combine(downloads, Safe(x.ModFolder));
-                    Directory.CreateDirectory(looseDir);
+                    SafeFile.CreateDir(looseDir);
                     progress.Report(Loc.F("addon.downloading", i + 1, plan.Install.Count, name));
                     var failed = false;
                     foreach (var u in loose.Urls)
@@ -352,11 +410,11 @@ public static class GtaInstallService
                         var f = Path.Combine(looseDir, Uri.UnescapeDataString(u[(u.LastIndexOf('/') + 1)..]));
                         if (!File.Exists(f) && !await DownloadUrlAsync(u, f, 0, token)) { failed = true; break; }
                     }
-                    if (failed) { errors.Add(Loc.F("addon.err.unpack", name, "download failed")); continue; }
+                    if (failed) { errors.Add(Loc.F("gta.err.download", name, Loc.T("setup.resume"))); continue; }
                 }
                 else if (x.UserArchive != null)
                 {
-                    // a file the player downloads himself (Dispatch V: its mirror page must not be scraped, Legal 24.11)
+                    // a file the player downloads himself
                     var found = FindUserArchive(x, plan.Main, game, downloads, plan.Nve);
                     if (found == null) { skipped.Add(name); continue; }
                     progress.Report(Loc.F("addon.checking", i + 1, plan.Install.Count, name));
@@ -378,7 +436,7 @@ public static class GtaInstallService
                             if (x.Nexus.ModId > 0)
                                 manual.Add(new ManualItem { ArchiveName = x.Archive.LocalFileName, Size = x.Archive.Size, ModName = name,
                                     GameDomain = x.Nexus.Game, ModId = x.Nexus.ModId, FileId = x.Nexus.FileId });
-                            else errors.Add(Loc.F("addon.err.unpack", name, "download failed"));
+                            else errors.Add(Loc.F("gta.err.download", name, Loc.T("setup.resume")));
                             continue;
                         }
                     }
@@ -392,8 +450,8 @@ public static class GtaInstallService
                 var tmp = looseDir ?? Path.Combine(work, Safe(x.ModFolder));
                 if (looseDir == null)
                 {
-                    if (Directory.Exists(tmp)) Directory.Delete(tmp, true);
-                    Directory.CreateDirectory(tmp);
+                    if (Directory.Exists(tmp)) SafeFile.DeleteDir(tmp, true);
+                    SafeFile.CreateDir(tmp);
                     await Archives.ExtractAsync(archive, tmp, token);
                 }
                 var map = x.UserArchive != null ? x.MapAfterPick : x.Install.Map;
@@ -417,7 +475,7 @@ public static class GtaInstallService
                     {
                         var key = pair[1]["{nested}/".Length..];
                         if (File.Exists(src) && x.Nested.TryGetValue(key, out var inner)) LayNested(src, inner, plan, game, downloads, log, x.NoOverwrite);
-                        else errors.Add(Loc.F("addon.err.unpack", name, "nested " + key));
+                        else errors.Add(Loc.F("gta.err.missing", name, Path.GetFileName(pair[0])));
                         continue;
                     }
                     if (pair[1].StartsWith("{merge}/", StringComparison.Ordinal)) continue; // inputs of a paused merge
@@ -433,16 +491,16 @@ public static class GtaInstallService
                     else if (Directory.Exists(src))
                         foreach (var f in Directory.EnumerateFiles(src, "*", SearchOption.AllDirectories))
                             log.Put(f, Path.Combine(dst, Path.GetRelativePath(src, f)), x.NoOverwrite);
-                    else errors.Add(Loc.F("addon.err.unpack", name, "missing " + pair[0]));
+                    else errors.Add(Loc.F("gta.err.missing", name, Path.GetFileName(pair[0].TrimEnd('/'))));
                 }
                 ApplySettings(x, plan, game, log, keep);
-                if (x.UserArchive != null) dispatchDir = tmp; else if (looseDir == null) TryDeleteDir(tmp);
+                if (x.UserArchive != null) userDirs[x.Id] = tmp; else if (looseDir == null) TryDeleteDir(tmp);
                 done++;
             }
             catch (OperationCanceledException) { log.Save(); throw; }
             catch (Exception ex)
             {
-                errors.Add(Loc.F("addon.err.unpack", name, ex.Message));
+                errors.Add(PlayerError.Mod(name, ex));
                 // not laid down: the retired files come back (a mod whose dll is already in the game needs them gone)
                 var dllIn = x.Install.Map.Where(p => p.Count > 1 && p[1].EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
                     .Any(p => File.Exists(Expand(p[1], plan.Main, game, downloads, plan.Nve)));
@@ -454,29 +512,31 @@ public static class GtaInstallService
             finally { log.Save(); }
         }
 
-        // settings of a file the player installs himself (NaturalVision's ReShade.ini: menu key F3, GTA chat 26.11):
+        // settings of a file the player installs himself:
         // applied when his step is done, the file itself is kept in the backup so "Restore" puts it back
         foreach (var step in plan.Manual.Where(m => m.Done && m.Mod.UserArchive == null && (m.Mod.IniSet.Count > 0 || m.Mod.JsonSet.Count > 0)))
         {
             try { ApplySettings(step.Mod, plan, game, log); }
-            catch (Exception ex) { errors.Add(Loc.F("addon.err.unpack", string.IsNullOrEmpty(step.Mod.DisplayName) ? step.Mod.Id : step.Mod.DisplayName, ex.Message)); }
+            catch (Exception ex) { errors.Add(PlayerError.Mod(step.Mod.Shown, ex)); }
             finally { log.Save(); }
         }
 
-        // simple merges: a file of the player's Dispatch V copy laid down as is ("gameconfig-std")
+        // simple merges: a file of the player's Dispatch V copy laid down as is ("gameconfig-std"). from that mod's
+        // own archive (was: the last archive of the player's files, Script Hook V when Dispatch V was not picked); a mod
+        // that failed to unpack has said so already
         foreach (var mg in plan.Merges)
         {
             var parts = mg.Copy!.Split("->", 2, StringSplitOptions.TrimEntries);
-            if (parts.Length != 2 || dispatchDir == null) continue;
-            var src = Path.Combine(dispatchDir, parts[0].Replace("Dispatch ", "", StringComparison.Ordinal).Replace('/', '\\'));
+            if (parts.Length != 2 || MergeSource(mg, plan.Install) is not { } source || !userDirs.TryGetValue(source.Id, out var dir)) continue;
+            var src = Path.Combine(dir, parts[0][(parts[0].IndexOf(' ') + 1)..].Replace('/', '\\'));
             if (File.Exists(src)) log.Put(src, Expand(parts[1], plan.Main, game, downloads, plan.Nve), false);
-            else errors.Add($"merge {mg.Id}: missing {parts[0]}");
+            else errors.Add(Loc.F("gta.err.missing", source.Shown, Path.GetFileName(src)));
         }
-        if (dispatchDir != null) TryDeleteDir(dispatchDir);
+        foreach (var dir in userDirs.Values) TryDeleteDir(dir);
         TryDeleteDir(work);
 
         // BattlEye blocks script mods in story mode: start without it (args.txt is read by the game itself)
-        log.AppendLine(Path.Combine(game, "args.txt"), "-nobattleye");
+        log.AppendLine(Path.Combine(game, "args.txt"), NoBattlEye);
         log.Save();
         // only a complete install may clean up what the previous version had (a half one would lose files still to come)
         var pruned = errors.Count == 0 && manual.Count == 0 && skipped.Count == 0 ? log.Prune() : 0;
@@ -494,15 +554,15 @@ public static class GtaInstallService
             var e = zip.Entries.FirstOrDefault(z => string.Equals(z.FullName.Replace('\\', '/'), pair[0], StringComparison.OrdinalIgnoreCase));
             if (e == null) throw new FileNotFoundException(pair[0]);
             var tmp = Path.Combine(Path.GetTempPath(), "fl-gta-" + Guid.NewGuid().ToString("N"));
-            e.ExtractToFile(tmp);
+            SafeFile.Guard(tmp); e.ExtractToFile(tmp);
             try { log.Put(tmp, Expand(pair[1], plan.Main, game, downloads, plan.Nve), noOverwrite); }
-            finally { try { File.Delete(tmp); } catch { } }
+            finally { try { SafeFile.Delete(tmp); } catch { } }
         }
     }
 
     private static async Task<bool> DownloadUrlAsync(string url, string file, long size, CancellationToken token)
     {
-        // 11.12: through Downloader: a break continues from the same byte; the .part is kept for the next try
+        // through Downloader: a break continues from the same byte; the .part is kept for the next try
         try { await Downloader.GetFileAsync(url, file, size, null, token); return true; }
         catch (OperationCanceledException) { throw; }
         catch (Exception ex) { AppLog.Write($"gta download {url}: {ex.Message}"); return false; }
@@ -512,8 +572,42 @@ public static class GtaInstallService
 
     private static readonly Regex NveCond = new(@"\{nve\?([^:}]*):([^}]*)\}", RegexOptions.CultureInvariant);
 
-    // "{ru?ru:en-GB}": the launcher's language (Bare Minimum's menu, Legal 27.11: Russian only in the Russian version)
+    // "{ru?ru:en-GB}": the launcher's language
     private static readonly Regex LangCond = new(@"\{ru\?([^:}]*):([^}]*)\}", RegexOptions.CultureInvariant);
+
+    /// <summary>before PLAY the menus of Fumes, STEAVN Vehicle HUD and Bare Minimum take the launcher's language,
+    /// only while the file still has our value of the other language: the player's own choice stays. Returns the files changed.</summary>
+    public static int MenuLanguage(string game)
+    {
+        var changed = 0;
+        if (!IsInstalled(game)) return 0;
+        foreach (var pack in new[] { "main", "high", "heavy" }.Select(LoadPack).Where(p => p != null).Cast<Pack>())
+        {
+            var plan = new Plan { Main = pack };
+            foreach (var x in pack.Mods)
+                foreach (var (rel, sections) in x.IniSet.Where(i => i.Value.Any(v => v.Value.Any(k => LangCond.IsMatch(k.Value)))))
+                {
+                    if (FindModFile(x, plan, game, rel) is not { } file) continue;
+                    var lines = File.ReadAllLines(file).ToList();
+                    var any = false;
+                    foreach (var (section, keys) in sections)
+                        foreach (var (key, raw) in keys)
+                        {
+                            if (LangCond.Match(raw) is not { Success: true } c) continue;
+                            var (want, other) = Loc.Lang == "ru" ? (c.Groups[1].Value, c.Groups[2].Value) : (c.Groups[2].Value, c.Groups[1].Value);
+                            if (!string.Equals(GetIni(lines, section, key), other, StringComparison.OrdinalIgnoreCase)) continue;
+                            SetIni(lines, section, key, want);
+                            any = true;
+                        }
+                    if (!any) continue;
+                    SafeFile.Delete(file); // written anew: never into a hard-linked original
+                    SafeFile.WriteAllLines(file, lines);
+                    changed++;
+                    AppLog.Write($"gta play: {rel}: the menu takes the launcher's language");
+                }
+        }
+        return changed;
+    }
 
     private static void ApplySettings(Mod x, Plan plan, string game, InstallLog log, HashSet<string>? keep = null)
     {
@@ -528,11 +622,11 @@ public static class GtaInstallService
                     SetIni(lines, section, key, LangCond.Replace(NveCond.Replace(raw, m => plan.Nve ? m.Groups[1].Value : m.Groups[2].Value),
                                                                  m => Loc.Lang == "ru" ? m.Groups[1].Value : m.Groups[2].Value));
             log.Edit(file);
-            File.Delete(file);                                        // written anew: never into a hard-linked original
-            File.WriteAllLines(file, lines);
+            SafeFile.Delete(file);                                        // written anew: never into a hard-linked original
+            SafeFile.WriteAllLines(file, lines);
         }
         // iniIf "F11>F6": a key clash moved only while the value is still the author's one - the player's own choice stays
-        // (Legal 01.12, STEAVN Blinkers vs Bare Minimum); applied to a kept file too, so players who have the mod get it
+        // applied to a kept file too, so players who have the mod get it
         foreach (var (rel, sections) in x.IniIf)
         {
             var file = FindModFile(x, plan, game, rel);
@@ -544,14 +638,16 @@ public static class GtaInstallService
                 {
                     var gt = rule.IndexOf('>');
                     if (gt < 0) continue;
-                    if (!string.Equals(GetIni(lines, section, key), rule[..gt].Trim(), StringComparison.OrdinalIgnoreCase)) continue;
+                    // "120|122>79": any of the old values (ours from before, the author's) moves to the new one
+                    var cur = GetIni(lines, section, key);
+                    if (!rule[..gt].Split('|').Any(v => string.Equals(cur, v.Trim(), StringComparison.OrdinalIgnoreCase))) continue;
                     SetIni(lines, section, key, rule[(gt + 1)..].Trim());
                     changed = true;
                 }
             if (!changed) continue;
             log.Edit(file);
-            File.Delete(file);
-            File.WriteAllLines(file, lines);
+            SafeFile.Delete(file);
+            SafeFile.WriteAllLines(file, lines);
         }
         foreach (var (rel, values) in x.JsonSet)
         {
@@ -568,8 +664,8 @@ public static class GtaInstallService
             }
             var text = root.ToJsonString(new JsonSerializerOptions { WriteIndented = true });
             log.Edit(file);
-            File.Delete(file);
-            File.WriteAllText(file, text);
+            SafeFile.Delete(file);
+            SafeFile.WriteAllText(file, text);
         }
     }
 
@@ -657,7 +753,7 @@ public static class GtaInstallService
     /// <summary>Copies the bin folder of a Script Hook V zip into the game folder (on the file journal, so Restore removes it).</summary>
     public static int InstallScriptHook(string game, string zip)
     {
-        Directory.CreateDirectory(OursDir(game));
+        SafeFile.CreateDir(OursDir(game));
         var log = new InstallLog(game);
         var n = 0;
         using (var z = ZipFile.OpenRead(zip))
@@ -669,9 +765,9 @@ public static class GtaInstallService
                 var rel = name[(i + 4)..];
                 if (rel.Length == 0 || rel.Contains('/')) continue;                  // only the files right in bin
                 var tmp = Path.Combine(Path.GetTempPath(), "fl-shv-" + Guid.NewGuid().ToString("N"));
-                e.ExtractToFile(tmp);
+                SafeFile.Guard(tmp); e.ExtractToFile(tmp);
                 try { log.Put(tmp, Path.Combine(game, rel), false); n++; }
-                finally { try { File.Delete(tmp); } catch { } }
+                finally { try { SafeFile.Delete(tmp); } catch { } }
             }
         log.Save();
         AppLog.Write($"gta: Script Hook V from {Path.GetFileName(zip)}, {n} files");
@@ -692,14 +788,14 @@ public static class GtaInstallService
                 var rel = line.StartsWith("+ ") ? line[2..] : line.StartsWith("a ") || line.StartsWith("x ") ? null : line;
                 if (rel == null || rel.Length == 0) continue;
                 var f = Path.Combine(game, rel);
-                try { if (File.Exists(f)) { File.Delete(f); removed++; } } catch (Exception ex) { errors.Add(rel + ": " + ex.Message); }
+                try { if (File.Exists(f)) { SafeFile.Delete(f); removed++; } } catch (Exception ex) { errors.Add(rel + ": " + ex.Message); }
             }
         var backup = BackupDir(game);
         if (Directory.Exists(backup))
             foreach (var f in Directory.EnumerateFiles(backup, "*", SearchOption.AllDirectories))
             {
                 var dst = Path.Combine(game, Path.GetRelativePath(backup, f));
-                try { Directory.CreateDirectory(Path.GetDirectoryName(dst)!); if (File.Exists(dst)) File.Delete(dst); File.Copy(f, dst); restored++; }
+                try { SafeFile.CreateDir(Path.GetDirectoryName(dst)!); if (File.Exists(dst)) SafeFile.Delete(dst); SafeFile.Copy(f, dst, overwrite: false); restored++; }
                 catch (Exception ex) { errors.Add(dst + ": " + ex.Message); }
             }
         // lines we appended to the game's own text files (args.txt)
@@ -713,8 +809,8 @@ public static class GtaInstallService
                 {
                     if (!File.Exists(f)) continue;
                     var keep = File.ReadAllLines(f).Where(l => l.Trim() != parts[1]).ToList();
-                    File.Delete(f);                                   // written anew: never into a hard-linked original
-                    if (keep.Count > 0) File.WriteAllLines(f, keep);
+                    SafeFile.Delete(f);                                   // written anew: never into a hard-linked original
+                    if (keep.Count > 0) SafeFile.WriteAllLines(f, keep);
                 }
                 catch (Exception ex) { errors.Add(parts[0] + ": " + ex.Message); }
             }
@@ -728,19 +824,36 @@ public static class GtaInstallService
         return (removed, restored, errors);
     }
 
-    /// <summary>Folders the mods create while the game runs (GTA chat 26.11): SML's copies in .tmp, saves and ini of scripts.</summary>
+    /// <summary>Folders the mods create while the game runs: SML's copies in .tmp, saves and ini of scripts.</summary>
     private static readonly string[] LeftoverDirs = { ".tmp", "scripts" };
     /// <summary>Files the mods write into the game folder while the game runs (logs, ReShade's second ini).</summary>
     private static readonly string[] LeftoverFiles =
     {
         "DSOUND.log", "ScriptHookV.log", "ScriptHookVDotNet.log", "SHVDN.log", "TweaksV.log", "asiloader.log",
         "iFruitAddon2.log", "SPA II.log", "SPA II.txt", "SimpleTaxiMission.log", "ReShade2.ini",
-        // 0.1.27 (GTA chat 04.12): Simple Mods Loader's one-time cache of the RPF encryption tables (~44 MB); with the
+        // 0.1.27: Simple Mods Loader's one-time cache of the RPF encryption tables (~44 MB); with the
         // mods back it builds it again in ~30 s
         "ng_encrypt_material.bin",
+        // the logs
+        // we saw in the test folders; any "<plugin>.log" of a plugin we installed goes too (LeftoverFilesOf)
+        "CombatTweaksNG.log", "DirectStorageFix.log", "HeapAdjuster.log", "PackfileLimitAdjusterEnhanced.log", "ReShade.log",
     };
 
-    // ---------- commandline.txt (0.1.27, GTA chat 04.12) ----------
+    /// <summary>The files the mods of this install wrote into the game folder: the known ones and "&lt;plugin&gt;.log" of each
+    /// .asi/.dll it put in the game's own folder. A file the game had before our first install (clean.txt) is never one.</summary>
+    internal static List<string> LeftoverFilesOf(string game, IEnumerable<string> journal)
+    {
+        var plugins = journal.Where(l => l.StartsWith("+ ", StringComparison.Ordinal)).Select(l => l[2..].Split('\t')[0])
+            .Where(r => r.IndexOfAny(new[] { '/', '\\' }) < 0 && (r.EndsWith(".asi", StringComparison.OrdinalIgnoreCase) || r.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)))
+            .Select(r => Path.GetFileNameWithoutExtension(r) + ".log");
+        var clean = Path.Combine(OursDir(game), "clean.txt");
+        var had = File.Exists(clean)
+            ? new HashSet<string>(File.ReadAllLines(clean).Select(l => l.Split('\t')[0].Trim()), StringComparer.OrdinalIgnoreCase)
+            : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        return LeftoverFiles.Concat(plugins).Distinct(StringComparer.OrdinalIgnoreCase).Where(n => !had.Contains(n)).ToList();
+    }
+
+    // ---------- commandline.txt ----------
     // Simple Mods Loader (DSOUND.dll without NVE, SimpleModsLoader.asi with it) writes "-forcewin32" into
     // <game>\commandline.txt at every start of the game: without a file it creates one, a file without the line gets it.
     // The line is the same as a player's own, so the first install notes what was there before (journal, "x" lines
@@ -763,7 +876,7 @@ public static class GtaInstallService
     /// Takes our "-forcewin32" out of commandline.txt: a file left with nothing else goes to the leftovers folder (moved,
     /// not deleted), a file with the player's own lines is written anew without it (never into a hard-linked original).
     /// </summary>
-    private static void RestoreCommandLine(string game, string[] journal, string leftovers, List<string> errors, ref int moved)
+    private static void RestoreCommandLine(string game, string[] journal, string leftovers, List<string> errors, ref int moved, Action? leftForPlayer = null)
     {
         var f = Path.Combine(game, CmdFile);
         if (!File.Exists(f)) return;
@@ -778,19 +891,19 @@ public static class GtaInstallService
             var keep = lines.Where(l => !IsForceWin32(l)).ToList();
             var known = set.Contains(CmdNone) || set.Contains(CmdLines);
             // an install before 0.1.27 has no note: the line counts as ours only when the file holds nothing else
-            if (!known && keep.Any(l => l.Trim().Length > 0)) return;
+            if (!known && keep.Any(l => l.Trim().Length > 0)) { leftForPlayer?.Invoke(); return; }
             if (keep.All(l => l.Trim().Length == 0))
             {
                 var dst = Path.Combine(leftovers, CmdFile);
-                Directory.CreateDirectory(leftovers);
-                File.Copy(f, dst, true);
-                File.Delete(f);
+                SafeFile.CreateDir(leftovers);
+                SafeFile.Copy(f, dst);
+                SafeFile.Delete(f);
                 moved++;
             }
             else
             {
-                File.Delete(f);
-                File.WriteAllLines(f, keep);
+                SafeFile.Delete(f);
+                SafeFile.WriteAllLines(f, keep);
             }
             AppLog.Write($"gta restore: {ForceWin32} taken out of {CmdFile} ({(keep.Any(l => l.Trim().Length > 0) ? "the player's lines kept" : "file moved to the leftovers")})");
         }
@@ -817,13 +930,13 @@ public static class GtaInstallService
             try
             {
                 if (dir) MoveDir(src, dst);
-                else { Directory.CreateDirectory(Path.GetDirectoryName(dst)!); File.Copy(src, dst, true); File.Delete(src); }
+                else { SafeFile.CreateDir(Path.GetDirectoryName(dst)!); SafeFile.Copy(src, dst); SafeFile.Delete(src); }
                 moved++;
             }
             catch (Exception ex) { errors.Add(rel + ": " + ex.Message); }
         }
         foreach (var d in LeftoverDirs) if (!before.Contains(d)) Move(d, true);
-        foreach (var f in LeftoverFiles) Move(f, false);
+        foreach (var f in LeftoverFilesOf(game, File.Exists(list) ? File.ReadAllLines(list) : Array.Empty<string>())) Move(f, false);
         RestoreCommandLine(game, File.Exists(list) ? File.ReadAllLines(list) : Array.Empty<string>(), to, errors, ref moved);
         if (moved > 0) AppLog.Write($"gta restore: {moved} leftovers moved to {to}");
         return moved;
@@ -835,11 +948,11 @@ public static class GtaInstallService
         foreach (var f in Directory.EnumerateFiles(src, "*", SearchOption.AllDirectories))
         {
             var t = Path.Combine(dst, Path.GetRelativePath(src, f));
-            Directory.CreateDirectory(Path.GetDirectoryName(t)!);
-            File.Copy(f, t, true);
+            SafeFile.CreateDir(Path.GetDirectoryName(t)!);
+            SafeFile.Copy(f, t);
         }
-        Directory.CreateDirectory(dst);
-        Directory.Delete(src, true);
+        SafeFile.CreateDir(dst);
+        SafeFile.DeleteDir(src, true);
     }
 
     private static void RemoveEmptyDirs(string game)
@@ -850,7 +963,7 @@ public static class GtaInstallService
             var d = Path.Combine(game, top);
             if (!Directory.Exists(d)) continue;
             foreach (var sub in Directory.EnumerateDirectories(d, "*", SearchOption.AllDirectories).OrderByDescending(s => s.Length).Append(d))
-                try { if (!Directory.EnumerateFileSystemEntries(sub).Any()) Directory.Delete(sub); } catch { }
+                try { if (!Directory.EnumerateFileSystemEntries(sub).Any()) SafeFile.DeleteDir(sub); } catch { }
         }
     }
 
@@ -876,7 +989,11 @@ public static class GtaInstallService
                     if (Directory.Exists(Path.Combine(game, d))) { _known.Add("x " + d); _lines.Add("x " + d); }
                 var cmd = CmdBefore(game); // 0.1.27: was commandline.txt there, and with "-forcewin32"?
                 _known.Add(cmd); _lines.Add(cmd);
+                // the game as it was before any mod of ours ("Restore clean game" compares with it) and its version
+                // (a backup of a game file is only good for the same version)
+                WriteCleanList(game);
             }
+            if (!File.Exists(GameVerFile(game)) && !_known.Any(l => l.StartsWith("+ "))) { SafeFile.CreateDir(OursDir(game)); SafeFile.WriteAllText(GameVerFile(game), ExeVersion(game)); }
         }
 
         public void Put(string src, string dst, bool noOverwrite)
@@ -885,23 +1002,24 @@ public static class GtaInstallService
             if (!dst.StartsWith(root, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("outside the game folder: " + dst);
             var rel = dst[root.Length..];
             var line = "+ " + rel;
-            var ours = _known.Contains(line);
+            // a pack left in the game for NVE is ours as well: no "game's original" of it
+            var ours = _known.Contains(line) || _known.Any(l => l.StartsWith("n ") && l.EndsWith("\t" + rel, StringComparison.OrdinalIgnoreCase));
             if (File.Exists(dst))
             {
                 if (noOverwrite && !ours) return;                     // the player's / NVE's own file stays
-                // NaturalVision's own files are never replaced (Legal 25.11): a file of ours that meets one there stops
+                // NaturalVision's own files are never replaced: a file of ours that meets one there stops
                 if (!ours && rel.StartsWith("onigiri\\", StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidOperationException(Loc.F("gta.err.nvefile", rel));
+                    throw new PlayerError(Loc.F("gta.err.nvefile", rel));
                 if (!ours)
                 {
                     var bak = Path.Combine(BackupDir(_game), rel);
-                    if (!File.Exists(bak)) { Directory.CreateDirectory(Path.GetDirectoryName(bak)!); File.Copy(dst, bak); }
+                    if (!File.Exists(bak)) { SafeFile.CreateDir(Path.GetDirectoryName(bak)!); SafeFile.Copy(dst, bak, overwrite: false); }
                 }
             }
-            Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
+            SafeFile.CreateDir(Path.GetDirectoryName(dst)!);
             // delete first, never write into the old file: a hard link (a test copy of the game) must not change its original
-            if (File.Exists(dst)) File.Delete(dst);
-            File.Copy(src, dst);
+            if (File.Exists(dst)) SafeFile.Delete(dst);
+            SafeFile.Copy(src, dst, overwrite: false);
             _written.Add(line);
             if (_known.Add(line)) _lines.Add(line);
         }
@@ -927,10 +1045,10 @@ public static class GtaInstallService
             var line = Line(file);
             if (!_known.Contains(line)) throw new InvalidOperationException("not ours: " + file);
             var to = RetiredCopy(file);
-            Directory.CreateDirectory(Path.GetDirectoryName(to)!);
-            File.Move(file, to, true);
+            SafeFile.CreateDir(Path.GetDirectoryName(to)!);
+            SafeFile.Move(file, to, true);
             Save();
-            File.WriteAllLines(InstalledList(_game), File.ReadAllLines(InstalledList(_game)).Where(l => !l.Equals(line, StringComparison.OrdinalIgnoreCase)));
+            SafeFile.WriteAllLines(InstalledList(_game), File.ReadAllLines(InstalledList(_game)).Where(l => !l.Equals(line, StringComparison.OrdinalIgnoreCase)));
             _known.Remove(line);
             AppLog.Write("gta retired " + line[2..]);
         }
@@ -939,8 +1057,8 @@ public static class GtaInstallService
         public void Unretire(string file)
         {
             var line = Line(file);
-            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-            File.Move(RetiredCopy(file), file);
+            SafeFile.CreateDir(Path.GetDirectoryName(file)!);
+            SafeFile.Move(RetiredCopy(file), file);
             _written.Add(line);
             if (_known.Add(line)) _lines.Add(line);
         }
@@ -966,7 +1084,7 @@ public static class GtaInstallService
             if (!_known.Contains(line) && File.Exists(full))
             {
                 var bak = Path.Combine(BackupDir(_game), rel);
-                if (!File.Exists(bak)) { Directory.CreateDirectory(Path.GetDirectoryName(bak)!); File.Copy(full, bak); }
+                if (!File.Exists(bak)) { SafeFile.CreateDir(Path.GetDirectoryName(bak)!); SafeFile.Copy(full, bak, overwrite: false); }
             }
             _written.Add(line);
             if (_known.Add(line)) _lines.Add(line);
@@ -992,13 +1110,13 @@ public static class GtaInstallService
                 var bak = Path.Combine(BackupDir(_game), rel);
                 try
                 {
-                    if (File.Exists(bak)) { if (File.Exists(f)) File.Delete(f); File.Move(bak, f); }
-                    else if (File.Exists(f)) File.Delete(f);
+                    if (File.Exists(bak)) { if (File.Exists(f)) SafeFile.Delete(f); SafeFile.Move(bak, f); }
+                    else if (File.Exists(f)) SafeFile.Delete(f);
                     removed++;
                 }
                 catch (Exception ex) { AppLog.Write($"gta prune {rel}: {ex.Message}"); keep.Add(line); }
             }
-            File.WriteAllLines(list, keep);
+            SafeFile.WriteAllLines(list, keep);
             _known.Clear();
             foreach (var l in keep) _known.Add(l);
             return removed;
@@ -1013,19 +1131,23 @@ public static class GtaInstallService
                     .Contains(text, StringComparer.OrdinalIgnoreCase))) return;
             var old = File.Exists(file) ? File.ReadAllText(file) : "";
             // written anew, never appended: a hard-linked args.txt must not change its original
-            if (File.Exists(file)) File.Delete(file);
-            File.WriteAllText(file, old + (old.Length > 0 && !old.EndsWith('\n') ? Environment.NewLine : "") + text + Environment.NewLine);
+            if (File.Exists(file)) SafeFile.Delete(file);
+            SafeFile.WriteAllText(file, old + (old.Length > 0 && !old.EndsWith('\n') ? Environment.NewLine : "") + text + Environment.NewLine);
             var line = $"a {rel}\t{text}";
             if (_known.Add(line)) _lines.Add(line);
         }
 
         public void Save()
         {
-            if (_lines.Count == 0) return;
-            Directory.CreateDirectory(OursDir(_game));
-            File.AppendAllLines(InstalledList(_game), _lines);
+            SafeFile.CreateDir(OursDir(_game));
+            if (_lines.Count > 0) SafeFile.AppendAllLines(InstalledList(_game), _lines);
             _lines.Clear();
+            // size and time of every file we wrote: later a different file there means the game's update replaced it
+            var stamps = _written.Where(l => l.StartsWith("+ ") && _stamped.Add(l)).Select(l => Stamp(_game, l[2..])).Where(s => s != null).ToList();
+            if (stamps.Count > 0) SafeFile.AppendAllLines(StampsFile(_game), stamps!);
         }
+
+        private readonly HashSet<string> _stamped = new(StringComparer.OrdinalIgnoreCase);
     }
 
     /// <summary>
@@ -1057,5 +1179,5 @@ public static class GtaInstallService
 
     private static string Safe(string s) => string.Concat(s.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c));
 
-    private static void TryDeleteDir(string d) { try { if (Directory.Exists(d)) Directory.Delete(d, true); } catch { } }
+    private static void TryDeleteDir(string d) { try { if (Directory.Exists(d)) SafeFile.DeleteDir(d, true); } catch { } }
 }

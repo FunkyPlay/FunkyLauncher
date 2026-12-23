@@ -11,17 +11,17 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №35 (free since 28.11, Funky; Design's variant 2) a wishlist: only the games the player added, one price in US dollars
+/// №35 a wishlist: only the games the player added, one price in US dollars
 /// and the discount, taken straight from the Steam and Xbox stores (no IsThereAnyDeal), only when the player presses a
 /// button. Stores and countries are never named; no covers, no "buy", no referral links. One button per game:
-/// "Discounts in Telegram" → our @FunkyDiscountBot. The list stays on this PC (nothing goes to our server). Legal 27.11.
+/// "Discounts in Telegram" → our @FunkyDiscountBot. The list stays on this PC (nothing goes to our server). .
 /// Not in the Nexus version.
 /// </summary>
 public static class Wishlist
 {
     public const string Bot = "https://t.me/FunkyDiscountBot";
 
-    /// <summary>01.12 Funky (14), the Bots' format: ?start=s&lt;Steam appid&gt; opens the game's card in the bot at once;
+    /// <summary>Funky (14), the Bots' format: ?start=s&lt;Steam appid&gt; opens the game's card in the bot at once;
     /// no Steam id — the bot without a parameter. Only the store id goes into the link.</summary>
     public static string BotFor(WishGame g) =>
         g.Steam.Length is > 0 and <= 12 && g.Steam.All(char.IsAsciiDigit) ? Bot + "?start=s" + g.Steam : Bot;
@@ -121,9 +121,9 @@ public static class Wishlist
         var d = BuildData.Current;
         var status = Ui.Text("", 12.5, Ui.Cyan, top: 4);
 
-        // style v5 (Design launcher_wish, Funky "да, берём" 01.12): "My list" with "Update prices ›" on top, the search inside the card
+        // style v5: "My list" with "Update prices ›" on top, the search inside the card
         var head = new DockPanel { Margin = new Thickness(0, 0, 0, 12) };
-        // Design 11.12: the text below names "Discounts in Telegram" and "Update prices", so both are on screen at once as glass
+        // the text below names "Discounts in Telegram" and "Update prices", so both are on screen at once as glass
         // buttons, also with an empty list ("Update prices" is off then: nothing to update). With games on the list each row
         // has its own "Discounts in Telegram", so the general one is only for the empty list. Telegram only in Russian.
         var headButtons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
@@ -141,12 +141,12 @@ public static class Wishlist
         headButtons.Children.Add(upd);
         DockPanel.SetDock(headButtons, Dock.Right);
         head.Children.Add(headButtons);
-        // iOS style (Design 11.12): the group head in small capitals
+        // iOS style: the group head in small capitals
         var listHead = Ui.Title(Ui.T("Мой список", "My list"));
         listHead.Margin = new Thickness(0); listHead.VerticalAlignment = VerticalAlignment.Center;
         head.Children.Add(listHead);
         root.Children.Add(head);
-        // Funky 01.12 (24): what this is and how it works, in two lines
+        // (24): what this is and how it works, in two lines
         root.Children.Add(new TextBlock { Text = Ui.T("Добавь игры, которые хочешь купить, лаунчер покажет цену и скидку. Хочешь узнать, когда подешевеет, жми «Скидки в Telegram», бот напишет сам.",
             "Add the games you want to buy, the launcher shows the price and the discount."),
             FontSize = 12.5, FontWeight = FontWeights.Light, LineHeight = 18, TextWrapping = TextWrapping.Wrap, Foreground = Ui.Text2, Margin = new Thickness(0, 0, 0, 14) });
@@ -207,7 +207,7 @@ public static class Wishlist
             row.Children.Add(del);
             var tg = Ui.Button(Ui.T("Скидки в Telegram", "Discounts in Telegram"), () => { try { Process.Start(new ProcessStartInfo(BotFor(g)) { UseShellExecute = true }); } catch { } }, height: 38); // style v5: a grey second button
             DockPanel.SetDock(tg, Dock.Right);
-            if (Core.Loc.Lang != "en") row.Children.Add(tg); // English (Funky 11.12): no Telegram
+            if (Core.Loc.Lang != "en") row.Children.Add(tg); // English: no Telegram
             var info = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             info.Children.Add(new TextBlock { Text = g.Title, FontSize = 14, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
             var price = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 3, 0, 0) };

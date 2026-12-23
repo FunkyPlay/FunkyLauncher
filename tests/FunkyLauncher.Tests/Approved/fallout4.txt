@@ -1,0 +1,379 @@
+# The approved modlist for Fallout 4 (checked in the game 17.12.2026), one mod folder per line.
+# Our folders that the install makes on the PC (names, translations, BodySlide clothes, fixes) are not listed.
+# "FunkyPlay - 18+ Fixes" and "FunkyPlay - 18+ RU" belong in this list: they are mods of the data packs, not made on the PC.
+# "~ " in front: approved, but held back in the data until the author's rights are clear; the launcher leaves it out.
+# The test 197 fails when the launcher's default set differs from this list. Change it only with a new approval.
+~ 10 Male Presets
+3rd Person Behavior Fixes
+A Little Bit of Green (Realistic Touch of Green Edit)
+Acoustic Occlusion - F4SE
+Addictol - Addictol 1.8.0
+Addictol - Addictol Crash Logger
+Address Library for F4SE Plugins
+AK74M - Assault Rifle
+Al's Stained Glass Vault Windows
+Amazing FollowerTweaks
+America Rising 2 - Legacy of the Enclave
+America Rising 2 - Patches and Resources - America Rising 2 - DLC PreVis Patch
+America Rising 2 - Patches and Resources - America Rising 2 - The Remnants Patch
+Apply Combat Hit Spell Fix
+Armor Penetration Bug Fix - F4SE
+Atomic Radio and Tales from the Commonwealth - Atomic Radio v2.6
+Atomic Radio and Tales from the Commonwealth - Tales from the Commonwealth
+Backpacks of the Commonwealth
+Baka Framework
+Basement Living - Bunker and Basement Player Homes (with standalone Workshops)
+Bastion - A Power Armor Overhaul
+Beards N' Staches - A Facial Hair Expansion
+Better Console
+Better Goodneighbor
+Better Locational Damage and Optional Gameplay Overhauls
+Better Settlers
+Black Landscape Fix - F4SE
+Blood Fixes
+BodySlide and Outfit Studio
+Boon Island - Isles Of New England
+Brawl Bug Fix
+Breathing Room
+Bullet Counted Reload System (BCR)
+Caliente's Beautiful Bodies Enhancer -CBBE-
+Campsite - Simple Wasteland Camping (and HD Sleeping Bags)
+Canary Save File Monitor
+Caves Of The Commonwealth
+Cheat Terminal
+Christmas Encounters
+Classic Fallout Leather Armor
+Classic Holstered Weapons System (CHW)
+Classy Glass
+Clean And Simple Flora Collision Improvements
+Combined Arms - Modern Weapon Pack
+Command Mode Activation Fix
+Commonwealth Cuts - KS Hairdos - ApachiiSkyHair
+Commonwealth Encounter Pack
+Community Fixes Merged
+Companion Shoots At Player Fix - F4SE
+Companion Status HUD
+Corpse Flies
+Crafting Highlight Fix
+Crafting Menu Stuttering Fix - F4SE
+CROSS Crit Gore-verhaul
+CSEP Presents - Detour - New Town and Quest Mod
+CSEP Under The STARS
+Custom Camera
+Dak's Combat Rifle remesh REDUX
+Darker Nights
+Decal Fix
+Delightful Ivy - HD Vine Retexture - a natural and realistic green and brown plant overhaul
+Diamond City Expansion
+Draw Calls Reducer - FPS Boost
+Durable Vertibirds
+Dynamic Grass
+Eli's Armour Compendium - EAC - EAC - 2.1.1 VANILLA BODY
+Eli's Armour Compendium - EAC - Eli Armour Compendium HOTFIX 2.1.1
+Empty Vendor List Bug Fix - F4SE
+Encounter Zone Recalculation
+Energy Weapon Calculation Fix
+Enhanced Blood Textures
+Enhanced Vanilla Armor and Clothing - EVAC
+Equipment and Crafting Overhaul (ECO) - Redux
+Everyone's Best Friend (Dogmeat and Companion At Same Time - No Console - No Hack)
+Extended Dialogue Interface
+Eye Normal Map Fix Fallout 4 Edition
+F4SE Scripts
+Fallout 4 High Heels System - FO4HHS AE 1.11.240
+Fallout 4 High Heels System - FO4HHS Main Fomod
+Fallout 4 Particle Patch - No More Glowing Objects
+Fallout 4 Resound Project - Guns
+Fallout Texture Overhaul PipBoy (Pip-Boy) UHD 4K
+Fallout Texture Overhaul Stars
+FallUI - Confirm Boxes (incl. Yes Im Sure)
+FallUI - HUD
+FallUI - Icon Library
+FallUI - Inventory
+FallUI - Map
+FallUI - Sleep and Wait
+FallUI - Workbench
+Faster Cell Lookup
+FunkyTerminals (FunkyPlay 22.12)
+Faster Workbench Exit
+First-Person Swimming
+Fixed Alpha Maps
+Flutter Flicker Fixer For Foliage
+Follower AI Approach Reaction Fix - F4SE
+Frame Generation
+Full Body First Person - F4SE
+FunkyPlay - 18+ Fixes
+FunkyPlay - 18+ RU
+Fusion City Rising - Quest Mod Plus
+Garden of Eden Papyrus Script Extender
+Godrays Performance Fix Redux
+Head Body Color Match
+Heather Casdin - A Unique Companion Experience by llamaRCA
+Hellcat Power Armor
+Hellcat Power Armor - Fix
+Hellcat Power Armor - Mesh Fix
+High FPS Physics Fix
+High Res DLC Black Face Fix
+HiPoly Faces REDUX (Seamless Kit - CBBE - TWB - FG - AB)
+HoloTime - HUD Clock Widget
+Homemaker - Expanded Settlements
+HUDFramework
+Hunting Shotgun - A New Vegas Classic - Remington 870
+Hydra
+ImGui Fonts
+Immersive Animation Framework
+Immersive Mouth and Teeth
+Improved Map with Visible Roads
+Improved Map with Visible Roads - Far Harbor
+Improved Map with Visible Roads - Nuka World
+In The Flesh - A Horror Quest Mod
+Interiors Enhanced  - PRP 81.x Patch (Previsibines Repair Pack)
+Interiors Enhanced - Darker Ambient Light and Fog
+K-9 Harness -- Tactical Body Armor and Backpack for Dogmeat
+Laser RCW - Fallout New Vegas
+Legendary Modification
+LevelUpMenuEx
+Light Gobo Fix - F4SE
+Lighting Fixes
+Live Dismemberment
+Locksmith - Lock Your Doors 'n' Containers
+Long Loading Times Fix
+FunkyPowerLines (FunkyPlay 22.12)
+Looks Menu Customization Compendium
+LooksMenu
+LooksMenu Search
+Loot Detector
+Lots More Facial Hair
+Lots More Female Hairstyles
+Lots More Male Hairstyles
+Lowered Weapons
+Machineguns Rebirth
+Magic Effect and Spell Engine Fixes - F4SE
+MCM Settings Manager
+Midnight Cult Fix
+Militarized Minutemen
+Miniguns Rebirth
+Misery Island - Isles Of New England
+MK18 CQBR
+Mod Configuration Menu
+Mod Configuration Menu - RD
+Model and Material Fixes
+Modern Combat AI - F4SE
+Modern Military Pack
+Motion Vector Fixes
+Munitions - Ammo Expansion Project
+Mutant Menagerie - Life Finds A Way - Mutant Menagerie Main Files (No Textures)
+Mutant Menagerie - Life Finds A Way - Mutant Menagerie Textures - Performance
+NCR Ranger Veteran Armor
+NPC Drinking Fix
+NPCs Travel
+NPCs Use Items
+Nuanced Eye Reflection
+Nuka World - Skip raiding your own settlements
+OLD WORLD RADIO - BOSTON
+Outcasts and Remnants - Quest Mod Plus
+Ownership Fixes
+P.A.M.S - Power Armor Movement Sounds
+~ Picturesque Presets - 9 Female
+Pip-Boy Flashlight (Pipboy - Power Armor - Lamp Overhaul)
+PipboyTabs
+Place Everywhere
+Ponytail Hairstyles by Azar v3.0
+Power Armor Ownership Fix
+powerofthree's Photo Mode
+Previsibines Repair Pack Stable Branch - PRP
+Project Reality Footsteps FO4
+Project Valkyrie
+Puddle Reflection Flicker Fix
+Quartermaster
+Quieter Settlements
+Rain Bug Fix - F4SE
+Random Encounter Framework
+Random Encounter Framework Patch Hub
+Ranger Power Armor
+Real HD Face Textures 2k - Real HD Faces Textures
+Real HD Face Textures 2k - Real HD Main File
+Realistic Ragdoll Force
+Reinforcements and Retribution
+Reverb and Ambiance Overhaul
+RobCo Patcher
+Rockin' Red Rocket
+RU - AK74M - Assault Rifle -RUS- 3.5
+RU - Amazing Follower Tweaks - Russian Translation
+RU - America Rising 2 - Legacy of the Enclave - Russian Translation
+RU - Backpacks of the Commonwealth - 2.1.3 RU
+RU - Basement Living - Bunker and Basement Player Homes (RU)
+RU - Bastion - A Power Armor Overhaul - Russian Translation
+RU - Better Goodneighbor - Russian (Full and ESP)
+RU - Better Locational Damage- Russian translate
+RU - Better Settlers (RU)
+RU - Blood Fixes RU - 1.02
+RU - Campsite - RUS
+RU - Cheat Terminal RU - 1.79
+RU - Combined Arms - Modern Weapon Pack (Russian Translate) - Translate
+RU - Commonwealth Cuts - KS Hairdos - Russian
+RU - Commonwealth Encounter Pack - 1.02 - RU
+RU - Community Fixes Merged - 4.7.5 RU
+RU - Companion Status HUD - MCM Settings Menu RU
+RU - Crafting Highlight Fix - RU
+RU - CSEP Presents - Detour - RU
+RU - CSEP Under The STARS
+RU - Custom Camera
+RU - Darker Nights RU - 1.12p1
+RU - Diamond City Expansion (RU)
+RU - Draw Calls Reducer
+RU - Dynamic Grass
+RU - ECO Redux
+RU - Everyone's Best Friend - Russian Translation
+RU - Extended Dialogue Interface - RU
+RU - FallUI Confirm Boxes
+RU - FallUI HUD - RU MCM
+RU - FallUI Inventory - RU MCM
+RU - FallUI Sleep and Wait - RU MCM
+RU - Flutter Flicker Fixer For Foliage - RU
+RU - FO4HHS Russian Translation
+RU - Full Body First Person - F4SE RU - 1.2.3
+RU - Fusion City Rising (RUS) cat-boy
+RU - Heather Casdin - A Unique Companion by llamaRCA - RU
+RU - Hellcat Power Armor
+RU - HiPoly Faces REDUX (Seamless Kit - CBBE - TWB - FG - AB) RUS
+RU - Homemaker 1.79.6 NG
+RU - Hunting Shotgun - A New Vegas Classic - Remington 870 - RU
+RU - Immersive Animation Framework - RU
+RU - In The Flesh - Russian translation
+RU - Interiors Enhanced - Darker Ambient Light and Fog -RU- 2.0
+RU - K-9 Harness - Russian
+RU - Laser RCW - Fallout New Vegas - RU
+RU - Legendary Modification RUS
+RU - Locksmith - Russian Translate
+RU - LooksMenu - RU
+RU - Lots More Male Hairstyles - RU
+RU - Machineguns Rebirth
+RU - Militarized Minutemen (Rus)
+RU - MK18 CQBR - Russian Localization
+RU - Mod Configuration Menu - RU (outlndrr)
+RU - Modern Combat AI
+RU - Modern Military Pack - Russian Translate
+RU - Munitions - Ammo Expansion Project - 1.3.4 RU
+RU - Mutant Menagerie - Life Finds A Way (RUS)
+RU - NCR Ranger Veteran Armor - Russian Translation
+RU - NPCs Travel
+RU - NPCs Use Items (Ru)
+RU - Outcasts and Remnants - Quest Mod Plus RUS
+RU - Place Everywhere - RU
+RU - Ponytail Hairstyles by Azar - Russian translation
+RU - Previsibines Repair Pack - PRP RU - 81.11
+RU - Project Valkyrie
+RU - Ranger Power Armor - RU
+RU - Reverb and Ambiance Overhaul RUS
+RU - RU556 - Assault Rifle - Russian Localization
+RU - RUS Beards N Staches v1.2
+RU - Russian Assault Pack (Russian translation)
+RU - Salvage Beacons Russian Translation
+RU - Service Rifle - Russian
+RU - Settlement Menu Manager - RU
+RU - Shaikujin's Better warning for settlements being attacked - RU
+RU - Sidearms of the Wasteland - RU (ESL)
+RU - Simple FOV Slider - RU MCM
+RU - Snap'n Build 2.0 -RUS-
+RU - Sons of Steel - Brotherhood Infantry Armor - RU
+RU - Subway Runner - Revival - RU
+RU - Survival Options - Russian Translation
+RU - TG'z Cambridge Interiors
+RU - The 9mm Pistol (Browning HiPower) Fallout New Vegas - RU
+RU - The Attachment Pack - RU
+RU - The Light Machine Gun - Fallout New Vegas LMG - RU
+RU - The Plasma Defender - Fallout New Vegas Classic - RU
+RU - The Riot Shotgun - Fallout New Vegas - RU
+RU - True Storms - Wasteland Edition (Russian translation)
+RU - Tumbajamba's Gunner Armor Collection - RU
+RU - Unique Uniques
+RU - Unofficial Fallout 4 Patch - RUS (2.2.2a)
+RU - Upscaling
+RU - Visible Companion Affinity RUS
+RU - Vtaw Wardrobe 8
+RU - Wall Pass-Through Power Conduits (RU)
+RU - Wattz 3000 mkII Laser gun - RU
+RU - West Tek Tactical Optics - Russian
+RU - Workshop Rearranged Russian with SMM Patch (Rus)
+RU - You And What Army 2 - 1.08 RU
+RU Voice - Russian voice for Fallout 4 - RusVoiceDLC
+RU Voice - Russian voice for Fallout 4 - RusVoiceVanilla
+RU556 - Assault rifle
+Running with Hands
+Runtime Database
+Russian Assault Pack - SVD Dragunov - Saiga 12 - PP-19 Bizon - Stechkin APS - MP412 REX
+Rusty Face Fix
+Salvage Beacons
+Savrenx Dogmeat HD V2
+Scopes Framework
+See Through Scopes
+Service Rifle
+Settlement Menu Manager
+Settlement Objects Expansion Pack
+Shaikujin's Better warning for settlements being attacked
+Sidearms of the Wasteland (Classic 10mm - Wattz 1000 - Glock 86 - 45 pistol (1911) - 9mm pistol (Hi Power) - Beretta 92)
+Simple FOV Slider
+~ Simply Gorgy Look
+~ Simply Gorgy Look - Piper Curie Cait
+Smooth Cell Loading - F4SE
+Snap'n Build 2.0
+Sons of Steel - Brotherhood Infantry Armor
+Sprint Stuttering Fix
+Stuck LOD Fix - F4SE
+Subway Runner - Revival
+Sun Shadow Sync Fix
+FunkySurvivalConsole (FunkyPlay 22.12)
+Survival Options
+Tactical Reload
+Take Cover RU (FunkyPlay 22.12)
+Take Cover
+Terrain Freckles Be Gone
+TG'z Cambridge Interiors
+The 9mm Pistol (Browning Hi-Power) Fallout New Vegas
+The Attachment Pack
+~ The Eyes Of Beauty - Preset Plugin
+The Eyes of Beauty Fallout Edition - Remastered
+The Light Machine Gun - Fallout New Vegas LMG
+The Plasma Defender - Fallout New Vegas Classic
+The Riot Shotgun - Fallout New Vegas
+This Made My Spline Stiff
+To Your Face FO4
+Transfer Settlements - Shareable Settlement Blueprints
+True Storms - Wasteland Edition (Thunder-Rain-Weather Redone)
+Tumbajamba's Gunner Armor Collection
+Unique Uniques - Unique Weapons Redone
+Unofficial Fallout 4 Patch - UFO4P
+Upscaling
+Valentine REBORN - Nick Face Retexture - HD Synth Eyes and Teeth - Gen1 Metal Skeleton
+Vault 120
+Visible Companion Affinity
+Vivid Fallout - All in One - Textures in HD - ORIGINAL SIZE - LOWER RESOLUTION
+Vivid Fallout - LOD and Distant Detail - Far Harbor
+Vivid Fallout - LOD and Far Distant Detail - Commonwealth LOD
+Vivid Fallout - LOD and Far Distant Detail - Nuka World
+Vtaw Wardrobe 8
+Vtaw Wardrobe 8 - BodySlide
+Vtaw Wardrobe 8 - Materials
+Vtaw Wardrobe 9 - CBBE - BodySlide - Vtaw Wardrobe 9 Main 2K
+Vtaw Wardrobe 9 - CBBE - BodySlide - Vtaw Wardrobe 9 Materials 2K
+Wall Pass-Through Power Conduits
+Wasteland Creatures Redone - Retexture Compilation
+Wasteland Wardrobe
+Water Enhanced
+Water Tower Interiors
+Wattz 3000 mkII Laser gun
+Weapon Debris Crash Fix
+Weapon Subgraph Accelerator - F4SE
+WEEL 2
+West Tek Tactical Optics - Night Vision Thermal Vision Goggles and More
+Wetness Shader Fix
+Workshop and Settlement Fixes
+Workshop Highlight Fix
+Workshop Rearranged
+WX Hair Colors - LMCC Update
+You And What Army 2
+ZP's Brain Fungus
+ZP's Institute Console Mesh
+ZP's Interior Texture Pack
+ZP's Lootable Containers

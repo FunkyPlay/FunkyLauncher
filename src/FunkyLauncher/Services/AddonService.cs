@@ -36,6 +36,29 @@ public static class AddonService
     /// <summary>Mods of the levels the player chose.</summary>
     public static List<AddonMod> Wanted(AddonFile a, bool level2) => a.Mods.Where(x => x.Level == 1 || (level2 && x.Level == 2)).ToList();
 
+    /// <summary>and only the mods the player has on.</summary>
+    public static List<AddonMod> Wanted(Settings s, Modlist m, AddonFile a, bool level2)
+    {
+        var want = ModChoices.Filter(s, m);
+        return Wanted(a, level2).Where(want).ToList();
+    }
+
+    /// <summary>the modlist's Russian voice-over pack, or null (none, or the Nexus edition).</summary>
+    public static AddonFile? VoicePack(Modlist m) => Addons.Extras(m.Id).Where(e => e.Kind == "voice").Select(e => e.Pack).FirstOrDefault();
+
+    public static bool IsVoice(Modlist m, AddonFile a) => VoicePack(m)?.AddonId == a.AddonId;
+
+    /// <summary>Every wanted mod of the pack is unpacked in the mods folder (a voice-over of three RAR parts: all three were there).</summary>
+    public static bool OnDisk(Settings s, Modlist m, AddonFile a) => Wanted(s, m, a, true).All(x => IsCurrent(ModsDir(s, m), x));
+
+    /// <summary>the voice-over is on for the Russian version but not downloaded yet. The modlist counts as installed and
+    /// plays in English voices; the setup screen offers to download it later.</summary>
+    public static bool VoicePending(Settings s, Modlist m) =>
+        VoicePack(m) is { } v && Prefs(s, v).On && s.LangOf(m.Id) == "ru" && !OnDisk(s, m, v);
+
+    /// <summary>writes the pack's mods into modlist.txt again by the player's choices (Wabbajack modlists).</summary>
+    public static void Reapply(Settings s, Modlist m, AddonFile a) => SetEnabled(s, m, a, level2: true, on: Prefs(s, a).On);
+
     public static List<AddonModState> State(Settings s, Modlist m, AddonFile a)
     {
         var lines = File.Exists(ModlistTxt(s, m)) ? File.ReadAllLines(ModlistTxt(s, m)) : Array.Empty<string>();
@@ -49,7 +72,7 @@ public static class AddonService
     {
         var p = Prefs(s, a);
         if (!p.On || !s.IsInstalled(m)) return false;
-        var wanted = Wanted(a, p.Level2).Select(x => x.Id).ToHashSet();
+        var wanted = Wanted(s, m, a, p.Level2).Select(x => x.Id).ToHashSet();
         return State(s, m, a).Any(x => wanted.Contains(x.Mod.Id) && !(x.Installed && x.Enabled));
     }
 
@@ -101,17 +124,20 @@ public static class AddonService
                 if (g < 0) { lines.Insert(0, "[General]"); g = 0; }
                 lines.Insert(g + 1, "funkyLayout=damaged");
             }
-            File.WriteAllLines(meta, lines);
+            SafeFile.WriteAllLines(meta, lines);
         }
         catch (Exception ex) { AppLog.Write($"mark for reinstall {modDir}: {ex.Message}"); }
     }
 
     /// <summary>Installed and of the same Nexus file (a new modlist version may switch a mod to a newer file).</summary>
-    internal static bool IsCurrent(string mods, AddonMod x)
+    internal static bool IsCurrent(string mods, AddonMod x) => IsCurrentAt(Path.Combine(mods, x.ModFolder), x);
+
+    /// <summary>the same check for the mod in a given folder (the other build may name it differently).</summary>
+    internal static bool IsCurrentAt(string dir, AddonMod x)
     {
-        var dir = Path.Combine(mods, x.ModFolder);
         if (!Directory.Exists(dir)) return false;
         var id = InstalledFileId(dir);
+        if (id != 0 && x.KeepInstalled.Contains(id)) return true; // installed by an older list from other archives, same files
         if (!(id == 0 || x.Nexus.FileId == 0 || id == x.Nexus.FileId)) return false;
         // same file, but the list now lays it out differently (a file added or taken out): install it again
         var meta = Path.Combine(dir, "meta.ini");
@@ -125,15 +151,60 @@ public static class AddonService
 
     /// <summary>Short hash of how the mod is laid out (type, folder, map) — written into meta.ini.</summary>
     private static string LayoutHash(AddonMod x) =>
-        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes("2|" + System.Text.Json.JsonSerializer.Serialize(x.Install))))[..16].ToLowerInvariant();
+        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes("2|" + System.Text.Json.JsonSerializer.Serialize(x.Install)
+            + (x.Install.Map.Any(p => p.Count > 2) ? "|names:" + (RussianNames ? "ru" : "latin") : ""))))[..16].ToLowerInvariant();
+
+    /// <summary>a map entry [archive path, Latin name, Russian name] takes the Russian name only
+    /// in the Russian version on a Windows whose ANSI code page is 1251 (LooksMenu reads the names in that code page); else
+    /// the Latin one. Set at each install; a change of language lays such a mod again (its layout hash changes).</summary>
+    internal static bool RussianNames { get; set; }
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")] private static extern uint GetACP();
+    internal static bool Cyrillic1251() { try { return GetACP() == 1251; } catch { return false; } }
+
+    /// <summary>the modlist's language was switched: the files with two names (the nine female presets) take the
+    /// name of the new language; nothing is downloaded or unpacked again.</summary>
+    internal static void RenameForLanguage(Settings s, Modlist m)
+    {
+        RussianNames = s.LangOf(m.Id) == "ru" && Cyrillic1251();
+        RenameTwoNamed(ModsDir(s, m), Addons.All(m.Id).SelectMany(a => a.Mods));
+    }
+
+    internal static void RenameTwoNamed(string mods, IEnumerable<AddonMod> list)
+    {
+        foreach (var x in list.Where(x => x.ModFolder.Length > 0 && x.Install.Map.Any(p => p.Count > 2 && p[2].Length > 0)))
+        {
+            var dir = Path.Combine(mods, x.ModFolder);
+            if (!Directory.Exists(dir) || IsCurrentAt(dir, x)) continue;
+            RussianNames = !RussianNames;
+            bool other;
+            try { other = IsCurrentAt(dir, x); } finally { RussianNames = !RussianNames; }
+            if (!other) continue; // another version of the mod: the next install lays it out anew
+            try
+            {
+                foreach (var p in x.Install.Map.Where(p => p.Count > 2 && p[2].Length > 0))
+                {
+                    var to = Path.Combine(dir, MapTarget(p).Replace('/', '\\'));
+                    var from = Path.Combine(dir, (RussianNames ? p[1] : p[2]).Replace('/', '\\'));
+                    if (File.Exists(from) && !File.Exists(to)) SafeFile.Move(from, to);
+                }
+                var meta = Path.Combine(dir, "meta.ini");
+                SafeFile.WriteAllLines(meta, File.ReadAllLines(meta).Select(l => l.StartsWith("funkyLayout=") ? "funkyLayout=" + LayoutHash(x) : l).ToList());
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { AppLog.Write($"rename for the language {x.ModFolder}: {ex.Message}"); }
+        }
+    }
+
+    internal static string MapTarget(IReadOnlyList<string> pair) => pair.Count > 2 && RussianNames && pair[2].Length > 0 ? pair[2] : pair[1];
 
     /// <param name="counter">Optional: (mods done, mods wanted) for a progress bar.</param>
     public static async Task<AddonResult> InstallAsync(Settings s, Modlist m, AddonFile a, bool level2, IProgress<string> progress, CancellationToken token,
         Action<int, int>? counter = null)
     {
-        if (Mo2Running(s, m)) throw new InvalidOperationException(Loc.T("addon.err.mo2"));
+        if (Mo2Running(s, m)) throw new PlayerError(Loc.T("addon.err.mo2"));
+        RussianNames = s.LangOf(m.Id) == "ru" && Cyrillic1251();
         var mods = ModsDir(s, m);
-        var wanted = Wanted(a, level2);
+        var wanted = Wanted(s, m, a, level2);
         // everything is already unpacked (e.g. switching Russian back on): only switch the mods on — seconds, not minutes
         if (wanted.All(x => IsCurrent(mods, x)))
         {
@@ -143,7 +214,7 @@ public static class AddonService
             return new AddonResult(wanted.Count, new List<ManualItem>(), new List<string>());
         }
         var downloads = s.DownloadsDir(m);
-        Directory.CreateDirectory(downloads);
+        SafeFile.CreateDir(downloads);
         var manual = new List<ManualItem>();
         var errors = new List<string>();
         var done = 0;
@@ -153,7 +224,7 @@ public static class AddonService
             token.ThrowIfCancellationRequested();
             counter?.Invoke(i, wanted.Count);
             var x = wanted[i];
-            var name = ModChoices.CleanName(x.DisplayName.ToString()); // shown in progress and errors: without the Nexus tail (11.12)
+            var name = ModChoices.CleanName(x.DisplayName.ToString(), x.Nexus.ModId); // shown in progress and errors: without the Nexus tail
             var target = Path.Combine(mods, x.ModFolder);
             if (x.Install.Type == "bundled")
             {
@@ -165,6 +236,7 @@ public static class AddonService
                 if (Directory.Exists(target)) Mo2Profile.RememberOurs(s, m, x.ModFolder);
                 continue;
             }
+            if (!string.IsNullOrEmpty(x.Build)) { done++; continue; } // made after all mods are in (NexusInstallService.BuildOwnMods)
             if (IsCurrent(mods, x)) { done++; Mo2Profile.RememberOurs(s, m, x.ModFolder); continue; }
             var oldDir = target + ".old-version";
 
@@ -197,6 +269,7 @@ public static class AddonService
                         manual.Add(new ManualItem
                         {
                             ArchiveName = names[k] ?? "", Size = parts[k].Size, Url = x.Url, Key = NameMap.Key(x.ModFolder, k),
+                            PageRow = parts[k].PageRow, SkipFile = x.SkipFile, PageMark = x.PageMark,
                             ModName = $"{name} ({k + 1}/{parts.Count})",
                             GameDomain = x.Nexus.Game,
                             ModId = parts[k].Nexus?.ModId > 0 ? parts[k].Nexus!.ModId : x.Nexus.ModId,
@@ -224,8 +297,8 @@ public static class AddonService
                 var hadMulti = Directory.Exists(target);
                 if (hadMulti)
                 {
-                    if (Directory.Exists(oldDir)) Directory.Delete(oldDir, true);
-                    Directory.Move(target, oldDir);
+                    if (Directory.Exists(oldDir)) SafeFile.DeleteDir(oldDir, true);
+                    SafeFile.MoveDir(target, oldDir);
                 }
                 try
                 {
@@ -236,7 +309,7 @@ public static class AddonService
                     if (hadMulti) ModlistRollback.KeepMod(mods, x.ModFolder, oldDir); else ModlistRollback.AddedMod(mods, x.ModFolder);
                 }
                 catch (OperationCanceledException) { RestoreOld(target, oldDir); throw; }
-                catch (Exception ex) { RestoreOld(target, oldDir); errors.Add(Loc.F("addon.err.unpack", name, ex.Message)); }
+                catch (Exception ex) { RestoreOld(target, oldDir); errors.Add(PlayerError.Mod(name, ex)); }
                 continue;
             }
 
@@ -245,17 +318,34 @@ public static class AddonService
             if (!string.IsNullOrEmpty(x.Embedded) && !ManualQueue.IsPresent(downloads, x.Archive.LocalFileName, x.Archive.Size))
             {
                 var res = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/addons/" + x.Embedded.Replace('\\', '/')));
-                if (res == null) { errors.Add(Loc.F("addon.err.unpack", name, "embedded file missing")); continue; }
+                if (res == null) { errors.Add(PlayerError.Mod(name, new FileNotFoundException("embedded file missing: " + x.Embedded))); continue; }
                 using (var src = res.Stream)
-                using (var dst = File.Create(archive)) await src.CopyToAsync(dst, token);
+                using (var dst = SafeFile.Create(archive)) await src.CopyToAsync(dst, token);
             }
             if (!ManualQueue.IsPresent(downloads, x.Archive.LocalFileName, x.Archive.Size))
             {
                 progress.Report(Loc.F("addon.downloading", i + 1, wanted.Count, name));
                 // a file outside Nexus (e.g. a Russian voice-over on its author's site): the player presses the site's own
                 // download button in the launcher's browser — the launcher catches the file and installs it
-                var ok = string.IsNullOrEmpty(x.Url) && await DownloadAsync(x, archive, token);
-                if (!ok)
+                var got = string.IsNullOrEmpty(x.Url) ? await DownloadAsync(x, archive, progress, token) : DownloadOutcome.Manual;
+                if (got == DownloadOutcome.NoNetwork)
+                {
+                    // no connection to Nexus' file server — not a manual download (that is the same server)
+                    errors.Add(Loc.F("addon.err.net", name));
+                    continue;
+                }
+                // stage 1: each with its own line, none of them is a manual download
+                if (got is DownloadOutcome.Gone or DownloadOutcome.LoginExpired or DownloadOutcome.RateLimited)
+                {
+                    errors.Add(Loc.F(got switch
+                    {
+                        DownloadOutcome.Gone => "addon.err.gone",
+                        DownloadOutcome.LoginExpired => "addon.err.expired",
+                        _ => "addon.err.limit",
+                    }, name));
+                    continue;
+                }
+                if (got != DownloadOutcome.Ok)
                 {
                     manual.Add(new ManualItem
                     {
@@ -281,8 +371,8 @@ public static class AddonService
             var had = Directory.Exists(target);
             if (had)
             {
-                if (Directory.Exists(oldDir)) Directory.Delete(oldDir, true);
-                Directory.Move(target, oldDir);
+                if (Directory.Exists(oldDir)) SafeFile.DeleteDir(oldDir, true);
+                SafeFile.MoveDir(target, oldDir);
             }
             try
             {
@@ -290,7 +380,7 @@ public static class AddonService
                 catch (Exception) when (!token.IsCancellationRequested)
                 {
                     // a rare one-off unpack failure (seen with two installs at once): one more try before giving up
-                    if (Directory.Exists(target + ".addon-new")) Directory.Delete(target + ".addon-new", true);
+                    if (Directory.Exists(target + ".addon-new")) SafeFile.DeleteDir(target + ".addon-new", true);
                     await UnpackAsync(x, archive, target, token);
                 }
                 done++;
@@ -298,7 +388,7 @@ public static class AddonService
                 if (had) ModlistRollback.KeepMod(mods, x.ModFolder, oldDir); else ModlistRollback.AddedMod(mods, x.ModFolder);
             }
             catch (OperationCanceledException) { RestoreOld(target, oldDir); throw; }
-            catch (Exception ex) { RestoreOld(target, oldDir); errors.Add(Loc.F("addon.err.unpack", name, ex.Message)); }
+            catch (Exception ex) { RestoreOld(target, oldDir); errors.Add(PlayerError.Mod(name, ex)); }
         }
         counter?.Invoke(wanted.Count, wanted.Count);
 
@@ -318,7 +408,7 @@ public static class AddonService
     /// <summary>Switches the add-on's mods off in modlist.txt. The files stay in the mods folder.</summary>
     public static void Disable(Settings s, Modlist m, AddonFile a)
     {
-        if (Mo2Running(s, m)) throw new InvalidOperationException(Loc.T("addon.err.mo2"));
+        if (Mo2Running(s, m)) throw new PlayerError(Loc.T("addon.err.mo2"));
         SetEnabled(s, m, a, level2: false, on: false);
     }
 
@@ -343,10 +433,10 @@ public static class AddonService
             return;
         }
         var path = ModlistTxt(s, m);
-        if (!File.Exists(path)) throw new InvalidOperationException(Loc.F("addon.err.nomodlist", path));
+        if (!File.Exists(path)) throw new PlayerError(Loc.F("addon.err.nomodlist", path));
         var original = File.ReadAllLines(path).ToList();
         var lines = new List<string>(original);
-        var wanted = on ? Wanted(a, level2).Select(x => x.Id).ToHashSet() : new HashSet<string>();
+        var wanted = on ? Wanted(s, m, a, level2).Select(x => x.Id).ToHashSet() : new HashSet<string>();
 
         foreach (var x in a.Mods) lines.RemoveAll(l => l.Length > 1 && (l[0] == '+' || l[0] == '-') && l[1..] == x.ModFolder);
         foreach (var x in a.Mods)
@@ -363,8 +453,8 @@ public static class AddonService
 
         if (!lines.SequenceEqual(original))
         {
-            File.Copy(path, path + ".before-addon", overwrite: true);
-            File.WriteAllLines(path, lines, new UTF8Encoding(false));
+            SafeFile.Copy(path, path + ".before-addon");
+            SafeFile.WriteAllLines(path, lines, new UTF8Encoding(false));
         }
 
         var p = Prefs(s, a);
@@ -384,39 +474,107 @@ public static class AddonService
         return i;
     }
 
-    // 27.11 (#336): with a free Nexus account every "download-url" fails after a few seconds; trying all ~200 files first
-    // kept the manual window away for half an hour. After 3 failures in a row the rest goes straight to the manual window
-    // (a success resets it; a new start of the launcher tries again).
+    // (#336): with a free Nexus account every "download-url" fails after a few seconds; trying all ~200 files first
+    // kept the manual window away for half an hour. After 3 failures in a row the rest goes straight to the manual window.
+    // the count was kept for the whole launcher run and only a success reset it,
+    // so after 3 failures (or one "Premium is required") nothing was tried by itself again until a restart, even after the
+    // player logged in to Nexus with Premium. Now every install starts a new count (NewRun), and so does a Nexus login.
     private static int _cliFailsInARow;
     private const int CliGiveUp = 3;
 
+    /// <summary>why files of this run went to the manual window; the window says the real reason (not "free account"
+    /// when it was not the account). The strongest reason wins: Premium, then failed tries, then another file, then the game.</summary>
+    public enum ManualWhy { None, UnknownGame, WrongFile, Failed, Premium }
+    public static ManualWhy ManualReason { get; private set; }
+    private static void Because(ManualWhy why) { if (why > ManualReason) ManualReason = why; }
+
+    /// <summary>Nexus' file server gave no answer to one file even after the long pauses: the rest of this run tries
+    /// each file once (the connection may be back) and does not wait again; such files are errors, not manual downloads.</summary>
+    public static bool NetworkDown { get; private set; }
+    private static int _netDownFiles;
+    /// <summary>Files of this run that did not come because there is no connection to Nexus' file server.</summary>
+    public static int NetworkDownFiles => _netDownFiles;
+
+    /// <summary>A new install (or a new Nexus login): every file is tried by itself again, the reasons start from nothing.</summary>
+    public static void NewRun(string why)
+    {
+        if (_cliFailsInARow > 0 || PremiumRefused || NetworkDown) AppLog.Write($"download-url: new count ({why})");
+        _cliFailsInARow = 0;
+        PremiumRefused = false;
+        ManualReason = ManualWhy.None;
+        NetworkDown = false;
+        _netDownFiles = 0;
+        LoginExpired = RateLimited = false;
+        _goneFiles = _expiredFiles = _limitFiles = 0;
+    }
+
+    // Stage 1 of the stable launcher plan: a file removed or hidden by its author (404), an
+    // outdated Wabbajack login (401) and the Nexus limit (429) are their own reasons. They are not a broken connection
+    // (no long pauses), not counted towards "free account" and never send the files to the manual window: the window
+    // does not help with any of them (a removed file is gone there too; an outdated login and the limit need waiting or
+    // a new login, not clicking "Slow download").
+    /// <summary>Wabbajack's Nexus login answered 401 in this run: the rest of the run makes no more tries.</summary>
+    public static bool LoginExpired { get; private set; }
+    /// <summary>Nexus answered 429 (the hourly or daily limit) in this run: the rest of the run makes no more tries.</summary>
+    public static bool RateLimited { get; private set; }
+    private static int _goneFiles, _expiredFiles, _limitFiles;
+    /// <summary>Files of this run that Nexus no longer has (removed or hidden by the author).</summary>
+    public static int GoneFiles => _goneFiles;
+    /// <summary>Files of this run left because the Nexus login is outdated.</summary>
+    public static int LoginExpiredFiles => _expiredFiles;
+    /// <summary>Files of this run left because of the Nexus limit.</summary>
+    public static int RateLimitedFiles => _limitFiles;
+
+    internal enum DownloadOutcome { Ok, Manual, NoNetwork, Gone, LoginExpired, RateLimited }
+
+    /// <summary>The old shape for callers that only know "downloaded or not" (GTA V: Wabbajack does not know the game anyway).</summary>
+    internal static async Task<bool> DownloadAsync(AddonMod x, string archive, CancellationToken token) =>
+        await DownloadAsync(x, archive, null, token) == DownloadOutcome.Ok;
+
     /// <summary>
     /// wabbajack-cli download-url: the Nexus file through the player's Wabbajack login (works for Premium).
-    /// 0.1.28 (players 04.12, "downloading from Nexus"): Wabbajack's own answer decides what a failure is.
+    /// 0.1.28: Wabbajack's own answer decides what a failure is.
     /// "Premium is required" — a free account: the manual window takes this file and the rest at once (no more wasted tries).
-    /// A network failure (connection reset, timeout, a cut file) — tried again twice, after 10 and 30 seconds; only then
-    /// it counts as one failure. Before, any failure counted, so three network hiccups sent a Premium player to clicking by hand.
+    /// a network failure (connection reset, timeout, a cut file) never sends a file to the manual window any more —
+    /// the manual window downloads from the same Nexus file server, so it did not help and told a Premium player to click
+    /// "Slow download". The file is tried again after 10 s and 30 s, then after long pauses (1, 2, 5 minutes) with the reason
+    /// and a countdown on the install page; if it still does not come, the file is an error ("no connection") and the
+    /// next "Install" continues from there.
     /// </summary>
-    internal static async Task<bool> DownloadAsync(AddonMod x, string archive, CancellationToken token)
+    internal static async Task<DownloadOutcome> DownloadAsync(AddonMod x, string archive, IProgress<string>? progress, CancellationToken token)
     {
-        if (_cliFailsInARow >= CliGiveUp) return false; // free account: the manual window takes it
+        if (LoginExpired) { _expiredFiles++; return DownloadOutcome.LoginExpired; } // no tries until a new login
+        if (RateLimited) { _limitFiles++; return DownloadOutcome.RateLimited; }   // no tries until the limit is over
+        if (_cliFailsInARow >= CliGiveUp) return DownloadOutcome.Manual; // free account: the manual window takes it
+        if (NexusPremiumCheck.Current == NexusPremium.No)
+        {
+            // (variant "в"): this login was already found without Premium (the check or an earlier run): no tries
+            PremiumRefused = true;
+            Because(ManualWhy.Premium);
+            return DownloadOutcome.Manual;
+        }
         bool unknown; lock (UnknownGames) unknown = UnknownGames.Contains(x.Nexus.Game);
         if (unknown)
         {
             AppLog.Write($"download-url skipped: Wabbajack does not know the game \"{x.Nexus.Game}\", {Path.GetFileName(archive)} goes to the manual window");
-            return false;
+            Because(ManualWhy.UnknownGame);
+            return DownloadOutcome.Manual;
         }
-        if (ForceManual) { AppLog.Write($"download-url skipped (FUNKYLAUNCHER_FORCE_MANUAL test): {Path.GetFileName(archive)}"); return false; }
+        if (ForceManual) { AppLog.Write($"download-url skipped (FUNKYLAUNCHER_FORCE_MANUAL test): {Path.GetFileName(archive)}"); Because(ManualWhy.Failed); return DownloadOutcome.Manual; }
         var name = $"{x.Nexus.ModId}/{x.Nexus.FileId} {Path.GetFileName(archive)}";
+        // after the connection was found down in this run: one try per file, no pauses (it may be back)
+        var pauses = NetworkDown && !WaitForever ? Array.Empty<TimeSpan>() : NetRetryPauses.Concat(NetWaitPauses).ToArray();
         for (var attempt = 1; ; attempt++)
         {
             var (kind, why) = await DownloadOnceAsync(x, archive, token);
             if (kind == CliResult.Ok)
             {
+                NexusPremiumCheck.Remember(NexusPremium.Yes); // a file came by itself, so this login downloads
                 _cliFailsInARow = 0;
-                PremiumRefused = false;
+                if (NetworkDown) AppLog.Write("download-url: the connection to Nexus is back");
+                NetworkDown = false;
                 if (attempt > 1) AppLog.Write($"download-url {name}: done on try {attempt}");
-                return true;
+                return DownloadOutcome.Ok;
             }
             AppLog.Write($"download-url {name}: {kind}, try {attempt}: {why}");
             if (kind == CliResult.UnknownGame)
@@ -424,39 +582,89 @@ public static class AddonService
                 // not the player's account and not the network: no tries, no counting; only this game goes to the manual window
                 lock (UnknownGames) UnknownGames.Add(x.Nexus.Game);
                 AppLog.Write($"download-url: Wabbajack does not know the game \"{x.Nexus.Game}\": its files go to the manual download window");
-                return false;
+                Because(ManualWhy.UnknownGame);
+                return DownloadOutcome.Manual;
             }
             if (kind == CliResult.NeedsPremium)
             {
                 _cliFailsInARow = CliGiveUp;
                 PremiumRefused = true;
+                NexusPremiumCheck.Remember(NexusPremium.No); // remembered for this login, until a new one
+                Because(ManualWhy.Premium);
                 AppLog.Write("download-url: Nexus Premium is required — this file and the rest go to the manual download window");
-                return false;
+                return DownloadOutcome.Manual;
+            }
+            if (kind == CliResult.FileGone)
+            {
+                AppLog.Write($"download-url {name}: Nexus no longer has this file (removed or hidden by the author): not counted, not the manual window");
+                _goneFiles++;
+                return DownloadOutcome.Gone;
+            }
+            if (kind == CliResult.LoginExpired)
+            {
+                AppLog.Write("download-url: the Nexus login of Wabbajack is outdated (401): no more tries in this run, a new login is needed");
+                LoginExpired = true;
+                _expiredFiles++;
+                return DownloadOutcome.LoginExpired;
+            }
+            if (kind == CliResult.RateLimited)
+            {
+                AppLog.Write("download-url: the Nexus limit (429): no more tries in this run, the rest is left for later");
+                RateLimited = true;
+                _limitFiles++;
+                return DownloadOutcome.RateLimited;
             }
             if (kind == CliResult.WrongFile)
             {
-                // 12.12 (Neon 2.51 beta, Funky with Premium sent to clicking 15 files): Nexus gave a whole file, but not the one
+                // Nexus gave a whole file, but not the one
                 // the list expects (the list points at an older file of the mod). Not the account and not the network: no
                 // tries, not counted towards "free account"; only this file goes to the manual window.
                 AppLog.Write($"download-url {name}: Nexus gave another file than the list expects (size), this file goes to the manual window");
-                return false;
+                Because(ManualWhy.WrongFile);
+                return DownloadOutcome.Manual;
             }
-            if (kind == CliResult.Network && attempt <= NetRetryPauses.Length)
+            if (kind == CliResult.Network)
             {
-                var pause = NetRetryPauses[attempt - 1];
-                AppLog.Write($"download-url {name}: network, next try in {pause.TotalSeconds:0} s");
-                await Task.Delay(pause, token);
-                continue;
+                // a broken connection is waited out, the install never stops for it: after the
+                // growing pauses (10 s, 30 s, 1, 2, 5 min) a try every 5 minutes, no more often, until the connection is back.
+                // "Pause" (the token) stops it. Only for the connection: a removed file, an old login, the limit stop at once.
+                if (WaitForever || attempt <= pauses.Length)
+                {
+                    var pause = attempt <= pauses.Length ? pauses[attempt - 1] : NetForeverPause;
+                    if (attempt == pauses.Length + 1) AppLog.Write($"download-url {name}: still no connection after {attempt} tries: waiting for it, a try every {NetForeverPause.TotalMinutes:0} min");
+                    if (attempt <= pauses.Length + 1) AppLog.Write($"download-url {name}: network, next try in {pause.TotalSeconds:0} s");
+                    NetworkDown = attempt > NetRetryPauses.Length; // said on the install page: "No connection to Nexus"
+                    await WaitAsync(pause, attempt > NetRetryPauses.Length, x, progress, token);
+                    continue;
+                }
+                // not the account: not counted towards "free account", not the manual window
+                if (!NetworkDown) AppLog.Write($"download-url {name}: no connection to Nexus' file server after {attempt} tries: this file and the ones that fail the same way are left for the next Install");
+                NetworkDown = true;
+                _netDownFiles++;
+                return DownloadOutcome.NoNetwork;
             }
             if (++_cliFailsInARow == CliGiveUp) AppLog.Write($"download-url failed {CliGiveUp} times in a row: the rest goes to the manual download window");
-            return false;
+            Because(ManualWhy.Failed);
+            return DownloadOutcome.Manual;
         }
     }
 
-    internal enum CliResult { Ok, NeedsPremium, Network, UnknownGame, WrongFile, Other }
+    /// <summary>A pause before the next try; the long ones say why on the install page and count down.</summary>
+    private static async Task WaitAsync(TimeSpan pause, bool tell, AddonMod x, IProgress<string>? progress, CancellationToken token)
+    {
+        if (!tell || progress == null) { await Task.Delay(pause, token); return; }
+        var name = x.Archive.LocalFileName;
+        for (var left = (int)pause.TotalSeconds; left > 0; left--)
+        {
+            progress.Report(Loc.F("addon.net.wait", left >= 60 ? $"{left / 60}:{left % 60:00}" : Loc.F("addon.net.sec", left), name));
+            await Task.Delay(TimeSpan.FromSeconds(1), token);
+        }
+    }
+
+    internal enum CliResult { Ok, NeedsPremium, Network, UnknownGame, WrongFile, Other, FileGone, LoginExpired, RateLimited }
 
     /// <summary>
-    /// 10.12 (GTA chat): Wabbajack downloads a Nexus file through the login only for games it knows. For any other game
+    /// (GTA chat): Wabbajack downloads a Nexus file through the login only for games it knows. For any other game
     /// "download-url" fetches the web page instead and the site answers 403, so every try was wasted (with the network
     /// pauses, about two minutes before the manual window). Wabbajack 4.3.2.2 knows no GTA at all. Games found unknown
     /// during a run are added here as well.
@@ -469,11 +677,26 @@ public static class AddonService
     /// </summary>
     private static bool ForceManual => !AppConfig.NexusEdition && Environment.GetEnvironmentVariable("FUNKYLAUNCHER_FORCE_MANUAL") == "1";
 
-    /// <summary>Nexus really said "Premium is required" in this run: the manual window may say so (Legal 04.12).</summary>
+    /// <summary>Nexus really said "Premium is required" in this run: the manual window may say so.</summary>
     public static bool PremiumRefused { get; internal set; }
 
     /// <summary>Pauses before the 2nd and the 3rd try of a file after a network failure.</summary>
     internal static TimeSpan[] NetRetryPauses = { TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(30) };
+
+    /// <summary>the long pauses after those (said on the install page with a countdown), before the file is left as "no connection".</summary>
+    internal static TimeSpan[] NetWaitPauses = { TimeSpan.FromMinutes(1), TimeSpan.FromMinutes(2), TimeSpan.FromMinutes(5) };
+    /// <summary>after those, a try every 5 minutes until the connection is back.</summary>
+    internal static TimeSpan NetForeverPause = TimeSpan.FromMinutes(5);
+    /// <summary>a broken connection is waited out (the old way, giving up after the pauses, only for the tests that need it).</summary>
+    internal static bool WaitForever = true;
+
+    /// <summary>(the Nexus login check): one try of one file, no pauses, no counters; Wabbajack's answer only.</summary>
+    internal static async Task<CliResult> TryOnceAsync(AddonMod x, string archive, CancellationToken token)
+    {
+        var (kind, why) = await DownloadOnceAsync(x, archive, token);
+        if (kind != CliResult.Ok) AppLog.Write($"download-url (login check) {x.Nexus.ModId}/{x.Nexus.FileId}: {kind}: {why}");
+        return kind;
+    }
 
     private static async Task<(CliResult Kind, string Why)> DownloadOnceAsync(AddonMod x, string archive, CancellationToken token)
     {
@@ -481,9 +704,9 @@ public static class AddonService
         var lines = new List<string>();
         try
         {
-            if (File.Exists(tmp)) File.Delete(tmp);
+            if (File.Exists(tmp)) SafeFile.Delete(tmp);
             // some lists keep Nexus' own path as the archive name ("7c/85/a7/…"): its folders may not exist yet
-            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(archive))!);
+            SafeFile.CreateDir(Path.GetDirectoryName(Path.GetFullPath(archive))!);
             // a list without "filePage" (Starfield Russian pack): the page is built from game / mod id / file id
             var page = !string.IsNullOrEmpty(x.Nexus.FilePage) ? x.Nexus.FilePage
                 : $"https://www.nexusmods.com/{x.Nexus.Game}/mods/{x.Nexus.ModId}?tab=files&file_id={x.Nexus.FileId}";
@@ -491,7 +714,7 @@ public static class AddonService
             var size = File.Exists(tmp) ? new FileInfo(tmp).Length : -1;
             if (code == 0 && size > 0 && (x.Archive.Size <= 0 || size == x.Archive.Size))
             {
-                File.Move(tmp, archive, overwrite: true);
+                SafeFile.Move(tmp, archive, overwrite: true);
                 return (CliResult.Ok, "");
             }
             TryDelete(tmp);
@@ -499,7 +722,7 @@ public static class AddonService
             lock (lines) output = lines.ToArray();
             var kind = ClassifyCli(output);
             // the program said nothing wrong, but the file is missing or cut short: the connection broke off;
-            // 12.12: Wabbajack says the download is complete and the size differs: another file (a stale file id in the list)
+            // Wabbajack says the download is complete and the size differs: another file (a stale file id in the list)
             if (kind == CliResult.Other && code == 0)
                 kind = size > 0 && output.Any(l => l.StartsWith("Download complete", StringComparison.OrdinalIgnoreCase)) ? CliResult.WrongFile : CliResult.Network;
             var why = code == 0 ? $"file {(size < 0 ? "missing" : $"{size} of {x.Archive.Size} bytes")}" : $"exit {code}";
@@ -517,9 +740,15 @@ public static class AddonService
         if (Has("Premium is required") || Has("ManualDownloadRequired")) return CliResult.NeedsPremium;
         // the login path always logs "Downloading Nexus File: <Game>|<mod>|<file>"; without it a 403 is the web page refused
         if (Has("403") && Has("Forbidden") && !Has("Downloading Nexus File")) return CliResult.UnknownGame;
+        // stage 1: Wabbajack writes "Http Error <status> - <reason>" (its HttpException) or HttpClient's
+        // "status code does not indicate success: 404 (Not Found)"; before anything that looks like the network
+        if (Has("Http Error Unauthorized") || Has("401 (Unauthorized)")) return CliResult.LoginExpired;
+        if (Has("Http Error TooManyRequests") || Has("Too Many Requests") || Has("429 (")) return CliResult.RateLimited;
+        if (Has("Http Error NotFound") || Has("404 (Not Found)") || Has("Http Error Gone") || Has("410 (Gone)")) return CliResult.FileGone;
         if (Has("HttpRequestException") || Has("SocketException") || Has("IOException") || Has("timed out") || Has("TaskCanceledException")
             || Has("connection was reset") || Has("forcibly closed") || Has("response ended prematurely") || Has("SSL connection")
-            || Has("No such host") || Has("Too Many Requests") || Has("Bad Gateway") || Has("Service Unavailable") || Has("Gateway Timeout"))
+            || Has("No such host") || Has("Bad Gateway") || Has("Service Unavailable") || Has("Gateway Timeout")
+            || Has("InternalServerError") || Has("Internal Server Error"))
             return CliResult.Network;
         return CliResult.Other;
     }
@@ -527,7 +756,7 @@ public static class AddonService
     /// <summary>The line of the output that names the error, for the journal: no web addresses (signed links), no user name.</summary>
     private static string? WhyLine(IReadOnlyList<string> output)
     {
-        // 12.12: not Wabbajack's own debug noise (its game search logs an EA Desktop decryption error on every run)
+        // not Wabbajack's own debug noise (its game search logs an EA Desktop decryption error on every run)
         var line = output.Where(l => !l.Contains("[DEBUG]", StringComparison.Ordinal) && !l.TrimStart().StartsWith("at ", StringComparison.Ordinal)
                                      && !l.Contains("Padding is invalid", StringComparison.Ordinal))
             .LastOrDefault(l => l.Contains("Exception", StringComparison.Ordinal) || l.Contains("rror", StringComparison.Ordinal)
@@ -537,6 +766,11 @@ public static class AddonService
         return ReportMask.Text(line.Length > 300 ? line[..300] : line);
     }
 
+    /// <summary>during a separate install, where the same mod folder is in the other build (null = no sharing).</summary>
+    public static Func<string, string?>? LinkTwin { get; set; }
+    /// <summary>bytes shared with the other build in this install.</summary>
+    public static long LinkedBytes { get; set; }
+
     private static async Task UnpackAsync(AddonMod x, string archive, string target, CancellationToken token) =>
         await UnpackAsync(x, new List<string> { archive }, target, token);
 
@@ -544,19 +778,19 @@ public static class AddonService
     private static async Task UnpackAsync(AddonMod x, List<string> archives, string target, CancellationToken token)
     {
         var tmp = target + ".addon-tmp";
-        if (Directory.Exists(tmp)) Directory.Delete(tmp, true);
-        Directory.CreateDirectory(tmp);
+        if (Directory.Exists(tmp)) SafeFile.DeleteDir(tmp, true);
+        SafeFile.CreateDir(tmp);
         try
         {
             // a single plugin or other plain file (our own patch): it goes into the mod folder as it is
             if (x.Install.Type == "copyFile")
             {
-                File.Copy(archives[0], Path.Combine(tmp, x.Archive.LocalFileName), overwrite: true);
+                SafeFile.Copy(archives[0], Path.Combine(tmp, x.Archive.LocalFileName));
                 var plain = target + ".addon-new";
-                if (Directory.Exists(plain)) Directory.Delete(plain, true);
-                Directory.Move(tmp, plain);
-                File.WriteAllText(Path.Combine(plain, "meta.ini"), $"[General]\r\nrepository=FunkyPlay\r\nfunkyLayout={LayoutHash(x)}\r\n");
-                Directory.Move(plain, target);
+                if (Directory.Exists(plain)) SafeFile.DeleteDir(plain, true);
+                SafeFile.MoveDir(tmp, plain);
+                SafeFile.WriteAllText(Path.Combine(plain, "meta.ini"), $"[General]\r\nrepository=FunkyPlay\r\nfunkyLayout={LayoutHash(x)}\r\n");
+                SafeFile.MoveDir(plain, target);
                 return;
             }
             if (archives.Count == 1) await Archives.ExtractAsync(archives[0], tmp, token);
@@ -569,21 +803,23 @@ public static class AddonService
                     // each archive into its own folder first (a failed attempt clears only that one), then merged into
                     // one tree by moving — paths in the map stay as they are inside the archives
                     var sub = tmp + ".part";
-                    if (Directory.Exists(sub)) Directory.Delete(sub, true);
+                    if (Directory.Exists(sub)) SafeFile.DeleteDir(sub, true);
                     await Archives.ExtractAsync(a, sub, token);
                     MergeMove(sub, tmp);
-                    Directory.Delete(sub, true);
+                    SafeFile.DeleteDir(sub, true);
                 }
             var built = Layout(x, tmp, target);
+            // a separate build shares the big game files the build the player had holds byte for byte (hard links)
+            if (LinkTwin?.Invoke(Path.GetFileName(target)) is { } twin) LinkedBytes += SeparateBuild.LinkSame(built, twin);
             // MO2 shows the mod as coming from Nexus (and can check it for updates)
-            File.WriteAllText(Path.Combine(built, "meta.ini"),
+            SafeFile.WriteAllText(Path.Combine(built, "meta.ini"),
                 $"[General]\r\ngameName={x.Nexus.Game}\r\nmodid={x.Nexus.ModId}\r\ninstallationFile={x.Archive.LocalFileName}\r\n" +
                 $"repository=Nexus\r\nfunkyLayout={LayoutHash(x)}\r\n\r\n[installedFiles]\r\n1\\modid={x.Nexus.ModId}\r\n1\\fileid={x.Nexus.FileId}\r\nsize=1\r\n");
-            Directory.Move(built, target);
+            SafeFile.MoveDir(built, target);
         }
         finally
         {
-            if (Directory.Exists(tmp)) Directory.Delete(tmp, true);
+            if (Directory.Exists(tmp)) SafeFile.DeleteDir(tmp, true);
         }
     }
 
@@ -598,19 +834,19 @@ public static class AddonService
         if (type is "copyAll" or "copyFrom")
         {
             var root = string.IsNullOrEmpty(x.Install.From) ? BethesdaDataRoot(x, unpacked) : Path.Combine(unpacked, Norm(x.Install.From));
-            if (!Directory.Exists(root)) throw new InvalidOperationException("no " + x.Install.From);
+            if (!Directory.Exists(root)) throw new NotInArchive(x.Install.From!);
             var missing = x.Install.ExpectedTopFolders.Where(f => !Directory.Exists(Path.Combine(root, f)) && !File.Exists(Path.Combine(root, f))).ToList();
-            if (missing.Count > 0) throw new InvalidOperationException("no " + string.Join(", ", missing));
+            if (missing.Count > 0) throw new NotInArchive(string.Join(", ", missing));
             var built = target + ".addon-new";
-            if (Directory.Exists(built)) Directory.Delete(built, true);
-            Directory.Move(root, built); // a move, not a copy: archives here can be 10 GB
+            if (Directory.Exists(built)) SafeFile.DeleteDir(built, true);
+            SafeFile.MoveDir(root, built); // a move, not a copy: archives here can be 10 GB
             return built;
         }
         if (type is "fomod" or "files" or "gameRoot" && x.Install.Map.Count > 0)
         {
             var built = target + ".addon-new";
-            if (Directory.Exists(built)) Directory.Delete(built, true);
-            Directory.CreateDirectory(built);
+            if (Directory.Exists(built)) SafeFile.DeleteDir(built, true);
+            SafeFile.CreateDir(built);
             foreach (var pair in x.Install.Map)
             {
                 if (pair.Count < 2) continue;
@@ -618,19 +854,19 @@ public static class AddonService
                 var src = pair[0].StartsWith("*/")
                     ? Directory.EnumerateFiles(unpacked, pair[0][2..], SearchOption.AllDirectories).FirstOrDefault() ?? Path.Combine(unpacked, Norm(pair[0][2..]))
                     : Path.Combine(unpacked, Norm(pair[0]));
-                var dst = Path.GetFullPath(Path.Combine(built, Norm(pair[1])));
-                if (!dst.StartsWith(Path.GetFullPath(built), StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("bad path " + pair[1]);
+                var dst = Path.GetFullPath(Path.Combine(built, Norm(MapTarget(pair))));
+                if (!dst.StartsWith(Path.GetFullPath(built), StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("bad path " + MapTarget(pair));
                 if (Directory.Exists(src)) CopyDir(src, dst);
                 else if (File.Exists(src))
                 {
-                    Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-                    File.Copy(src, dst, overwrite: true);
+                    SafeFile.CreateDir(Path.GetDirectoryName(dst)!);
+                    SafeFile.Copy(src, dst);
                 }
-                else throw new InvalidOperationException("no " + pair[0]);
+                else throw new NotInArchive(pair[0]);
             }
             return built;
         }
-        throw new InvalidOperationException(Loc.T("addon.err.layout"));
+        throw new PlayerError(Loc.T("addon.err.layout"));
     }
 
     private static readonly HashSet<string> BethesdaGames = new(StringComparer.OrdinalIgnoreCase)
@@ -674,22 +910,22 @@ public static class AddonService
         foreach (var f in Directory.EnumerateFiles(from, "*", SearchOption.AllDirectories).ToList())
         {
             var dst = Path.Combine(to, Path.GetRelativePath(from, f));
-            Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-            File.Move(f, dst, overwrite: true);
+            SafeFile.CreateDir(Path.GetDirectoryName(dst)!);
+            SafeFile.Move(f, dst, overwrite: true);
         }
     }
 
     private static void CopyDir(string from, string to)
     {
-        Directory.CreateDirectory(to);
+        SafeFile.CreateDir(to);
         foreach (var f in Directory.EnumerateFiles(from, "*", SearchOption.AllDirectories))
         {
             var dst = Path.Combine(to, Path.GetRelativePath(from, f));
-            Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-            File.Copy(f, dst, overwrite: true);
+            SafeFile.CreateDir(Path.GetDirectoryName(dst)!);
+            SafeFile.Copy(f, dst);
         }
         foreach (var d in Directory.EnumerateDirectories(from, "*", SearchOption.AllDirectories))
-            Directory.CreateDirectory(Path.Combine(to, Path.GetRelativePath(from, d)));
+            SafeFile.CreateDir(Path.Combine(to, Path.GetRelativePath(from, d)));
     }
 
     /// <summary>FUNKYLAUNCHER_RECORD=&lt;file&gt; (developer runs only): a list without hashes is accepted and its hashes are written there.</summary>
@@ -700,7 +936,7 @@ public static class AddonService
     private static void Record(AddonFile a, AddonMod x, string archive, string hash)
     {
         lock (RecordLock)
-            File.AppendAllText(RecordFile!, $"{a.AddonId}\t{x.Id}\t{x.Nexus.ModId}\t{x.Nexus.FileId}\t{new FileInfo(archive).Length}\t{hash}\t{archive}\r\n");
+            SafeFile.AppendAllText(RecordFile!, $"{a.AddonId}\t{x.Id}\t{x.Nexus.ModId}\t{x.Nexus.FileId}\t{new FileInfo(archive).Length}\t{hash}\t{archive}\r\n");
     }
 
     internal static async Task<string> Sha256Async(string file, CancellationToken token)
@@ -709,11 +945,11 @@ public static class AddonService
         return Convert.ToHexString(await SHA256.HashDataAsync(f, token)).ToLowerInvariant();
     }
 
-    private static void TryDelete(string f) { try { if (File.Exists(f)) File.Delete(f); } catch { } }
+    private static void TryDelete(string f) { try { if (File.Exists(f)) SafeFile.Delete(f); } catch { } }
 
     /// <summary>The new file did not install: the previous version of the mod goes back.</summary>
     private static void RestoreOld(string target, string oldDir)
     {
-        try { if (Directory.Exists(oldDir) && !Directory.Exists(target)) Directory.Move(oldDir, target); } catch { }
+        try { if (Directory.Exists(oldDir) && !Directory.Exists(target)) SafeFile.MoveDir(oldDir, target); } catch { }
     }
 }

@@ -24,9 +24,9 @@ public partial class SoftView : UserControl
         WeeklyText.Text = Loc.T("soft.weekly");
         WeeklyLine.Visibility = Loc.Lang == "en" || AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Russian channel: RU only
         Items.Children.Clear();
-        // 01.12 Funky (7): the FunkyDiscount bot moved to Tools
+        // Funky (7): the FunkyDiscount bot moved to Tools
         var list = Catalog.Software.Where(x => x.Id != "funkydiscount" && x.Url != Services.Build.Wishlist.Bot && !(Loc.Lang == "en" && x.Url.StartsWith("https://t.me/"))).Where(x => (x.Langs.Count == 0 || x.Langs.Contains(Loc.Lang)) && !(AppConfig.NexusEdition && PlayService.IsOwnLink(x.Url))).ToList();
-        // Advisor 11.12 (Design mockup 6): the two the modlists can't run without come first, with "Needed for modlists"
+        // the two the modlists can't run without come first, with "Needed for modlists"
         foreach (var s in list.Where(Needed).Concat(list.Where(x => !Needed(x)))) Items.Children.Add(Card(s));
     }
 
@@ -38,7 +38,7 @@ public partial class SoftView : UserControl
         Color color;
         try { color = (Color)ColorConverter.ConvertFromString(s.Color); } catch { color = ThemeColors.Cyan; }
 
-        // iOS style (Design 11.12, mockup 6): the program's letter on its colour, a square 40 with radius 11 (a soft 145° shade)
+        // iOS style: the program's letter on its colour, a square 40 with radius 11 (a soft 145° shade)
         var tile = new Border
         {
             Width = 40, Height = 40, CornerRadius = new CornerRadius(11), VerticalAlignment = VerticalAlignment.Top,
@@ -54,7 +54,7 @@ public partial class SoftView : UserControl
         DockPanel.SetDock(tile, Dock.Left);
         head.Children.Add(tile);
         var names = new StackPanel { Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-        // a long name goes to a second line instead of being cut (Advisor 11.12: "Display Driver Uninstaller (D…")
+        // a long name goes to a second line instead of being cut ("Display Driver Uninstaller (D…")
         names.Children.Add(new TextBlock { Text = s.Shown, FontFamily = (FontFamily)FindResource("TitleFont"), FontSize = 16, FontWeight = FontWeights.SemiBold, LineHeight = 18.5, TextWrapping = TextWrapping.Wrap });
         names.Children.Add(new TextBlock { Text = s.Category.ToString(), FontSize = 10.7, FontWeight = FontWeights.Light, Foreground = (Brush)FindResource("Secondary") });
         head.Children.Add(names);

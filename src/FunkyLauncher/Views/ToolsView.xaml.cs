@@ -20,7 +20,7 @@ public partial class ToolsView : UserControl
     {
         InitializeComponent();
         _main = main;
-        Services.Build.BuildTools.Init(main.Settings, () => main.Selected, main.RefreshPages); // 27.11: modlist tools, free
+        Services.Build.BuildTools.Init(main.Settings, () => main.Selected, main.RefreshPages); // modlist tools, free
         Loc.Changed += Refresh;
         ToolCards.SizeChanged += (_, e) => { if (e.WidthChanged) UpdateColumns(); };
         Refresh();
@@ -28,7 +28,7 @@ public partial class ToolsView : UserControl
 
     private Settings S => _main.Settings;
 
-    // Neon in one tile (12.12 live test): one entry per tile (the picked or installed variant), the saves are shared anyway
+    // Neon in one tile: one entry per tile (the picked or installed variant), the saves are shared anyway
     private List<Modlist> Supported => Catalog.Tiles.Select(t => Services.Variants.Resolve(_main.Settings, t)).Where(m => m.IsReleased && BackupService.Supported(m)).ToList();
 
     private Modlist? Current
@@ -45,7 +45,7 @@ public partial class ToolsView : UserControl
         PageTitle.Text = Loc.T("tools.title");
         Subtitle.Text = Loc.T("tools.subtitle");
         ToolCards.Children.Clear();
-        // iOS style (Design mockup 7, Advisor 11.12): "Can my PC run it?" first, a new player needs it most
+        // iOS style: "Can my PC run it?" first, a new player needs it most
         ToolCards.Children.Add(ToolCard("IcoToolPc", Loc.T("tools.pc"), Loc.T("tools.pc.text"), "pc", null));
         ToolCards.Children.Add(ToolCard("IcoToolBackup", Loc.T("tools.backup"), Loc.T("tools.backup.text"), "backup", null));
         if (!AppConfig.NexusEdition) // Nexus version: no recording mode and no game mode
@@ -59,19 +59,19 @@ public partial class ToolsView : UserControl
         if (!AppConfig.NexusEdition)
         ToolCards.Children.Add(ToolCard("IcoToolScreen", Loc.T("tools.screen"), Loc.T("tools.screen.text"), "screen",
             FunkyScreen.Recording ? Loc.T("screen.rec.badge") : null));
-        // style v5 (Design 01.12): Tools holds only the general tools — the modlist tools live on the modlist's page (Mods tab),
+        // style v5: Tools holds only the general tools — the modlist tools live on the modlist's page (Mods tab),
         // the wishlist and voting in the side column. The Nexus version has no modlist-page tabs: its "Modlist" card stays here.
         if (AppConfig.NexusEdition)
             ToolCards.Children.Add(ToolCard("IcoToolBuild", BuildCardTitle, BuildCardText, "build", null));
-        // 01.12 Funky (7): the FunkyDiscount bot lives in Tools now, not in Software (a click opens the bot in Telegram); the last card
-        if (!AppConfig.NexusEdition && Loc.Lang != "en") // English (Funky 11.12): no Telegram
+        // Funky (7): the FunkyDiscount bot lives in Tools now, not in Software (a click opens the bot in Telegram); the last card
+        if (!AppConfig.NexusEdition && Loc.Lang != "en") // English: no Telegram
             ToolCards.Children.Add(ToolCard("IcoToolDiscount", Loc.T("tools.discount"), Loc.T("tools.discount.text"), "discount", null));
-        if (false && S.DesktopsBeta && !AppConfig.NexusEdition) // 01.12 Funky: hidden until it is redone
+        if (false && S.DesktopsBeta && !AppConfig.NexusEdition) // hidden until it is redone
             ToolCards.Children.Add(ToolCard("IcoToolDesktops", Loc.T("tools.desktops"), Loc.T("tools.desktops.text"), "desktops",
                 S.DesktopsOn ? Loc.T("tools.on") : null));
         if (_tool == "pro" || _tool.StartsWith("pro:")) _tool = "backup"; // an old saved page
         UpdateColumns();
-        if (_tool == "saves" || _tool.StartsWith("saves:") || (!AppConfig.NexusEdition && (_tool.StartsWith("build") || _tool.StartsWith("community")))) _tool = "backup"; // moved out of Tools (28.11, style v5)
+        if (_tool == "saves" || _tool.StartsWith("saves:") || (!AppConfig.NexusEdition && (_tool.StartsWith("build") || _tool.StartsWith("community")))) _tool = "backup"; // moved out of Tools
         var isBuild = _tool == "build" || _tool.StartsWith("build:") || _tool == "community" || _tool.StartsWith("community:");
         BuildPanel.Visibility = isBuild ? Visibility.Visible : Visibility.Collapsed;
         if (isBuild) RefreshBuild();
@@ -106,11 +106,11 @@ public partial class ToolsView : UserControl
         NowButton.IsEnabled = SavesButton.IsEnabled = DirButton.IsEnabled = AutoCheck.IsEnabled = has && !_busy;
         if (m == null) { SourceText.Text = Loc.T("backup.none"); StoreText.Text = ""; return; }
 
-        // iOS style (Design 11.12): the modlist as a segment like "Background" in Settings, names in normal case, no pink edge
+        // iOS style: the modlist as a segment like "Background" in Settings, names in normal case, no pink edge
         ModlistPicker(ModlistRow, Supported, m.Id, id => { _modlistId = id; Message.Text = ""; RefreshBackup(); });
 
         var source = m.ResolveSaveFolder()!;
-        var shown = Services.Build.Ui.ShownPath(source); // Design 11.12: paths with "\" only
+        var shown = Services.Build.Ui.ShownPath(source); // paths with "\" only
         SourceText.Text = Directory.Exists(source) ? Loc.F("backup.source", shown) : Loc.F("backup.source.missing", shown);
         var list = BackupService.List(S, m);
         StoreText.Text = Loc.F("backup.store", Services.Build.Ui.ShownPath(BackupService.Root(S)), Size(list.Sum(x => x.NewBytes)));
@@ -127,8 +127,8 @@ public partial class ToolsView : UserControl
     private Border ToolCard(string icon, string title, string text, string id, string? badge)
     {
         var active = _tool == id || _tool.StartsWith(id + ":");
-        // iOS style (Design 11.12, mockup 7): a pink-cyan glass tile (40, radius 12) with a white line icon, the title, "›" on the
-        // right — the whole card is the button (Advisor); a running tool says so in the theme colour under the text
+        // iOS style: a pink-cyan glass tile (40, radius 12) with a white line icon, the title, "›" on the
+        // right — the whole card is the button; a running tool says so in the theme colour under the text
         var tile = new Border
         {
             Width = 40, Height = 40, CornerRadius = new CornerRadius(12), VerticalAlignment = VerticalAlignment.Center,
@@ -165,7 +165,7 @@ public partial class ToolsView : UserControl
             body.Children.Add(new TextBlock { Text = badge, FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Pink"), Margin = new Thickness(0, 8, 0, 0) });
         var card = new Border
         {
-            // Advisor 11.12: seven cards pushed the open panel below the window; the cards are lower now (no fixed 150)
+            // seven cards pushed the open panel below the window; the cards are lower now (no fixed 150)
             Style = (Style)FindResource(active ? "SpecialCardBorder" : "GlassCard"), CornerRadius = new CornerRadius(17), Padding = new Thickness(17, 13, 17, 13), Margin = new Thickness(0, 0, 13, 13),
             Cursor = System.Windows.Input.Cursors.Hand, Child = body,
         };
@@ -175,7 +175,7 @@ public partial class ToolsView : UserControl
             if (id == "player") { OpenPlayer(); return; } // the player is its own window
             if (id == "discount") { PlayService.OpenUrl(Services.Build.Wishlist.Bot); return; } // the bot is in Telegram
             _tool = id; Refresh();
-            // the panel is under the cards: scroll to it smoothly (Advisor 11.12: a click seemed to do nothing)
+            // the panel is under the cards: scroll to it smoothly
             Dispatcher.BeginInvoke(new Action(ScrollToPanel), System.Windows.Threading.DispatcherPriority.Loaded);
         };
         return card;
@@ -209,7 +209,7 @@ public partial class ToolsView : UserControl
     }
 
     /// <summary>
-    /// iOS style (Design 11.12): "For: [Neon Nights | Nova Nights]" — the modlist as a segment, the picked one glass, the
+    /// iOS style: "For: [Neon Nights | Nova Nights]" — the modlist as a segment, the picked one glass, the
     /// names in normal case (the catalog keeps them in capitals).
     /// </summary>
     private void ModlistPicker(Panel row, List<Modlist> list, string current, Action<string> pick)
@@ -490,7 +490,7 @@ public partial class ToolsView : UserControl
         PcVerdict.Text = Loc.T(r.Verdict switch { CheckState.Ok => "pc.verdict.ok", CheckState.Warning => "pc.verdict.warn", _ => "pc.verdict.err" });
         PcVerdict.Foreground = r.Verdict switch
         {
-            CheckState.Ok => (Brush)FindResource("Ok"), // Design 11.12: green only for "fine", orange only for a problem
+            CheckState.Ok => (Brush)FindResource("Ok"), // green only for "fine", orange only for a problem
             CheckState.Warning => ThemeColors.Res("PcWarning"),
             _ => ThemeColors.Res("IssueRed"),
         };
@@ -604,7 +604,7 @@ public partial class ToolsView : UserControl
                 if (!PlayerEngine.Ready)
                 {
                     ScreenMessage.Text = Loc.T("screen.engine");
-                    await PlayerEngine.EnsureAsync(new Progress<(string Step, int Percent)>(p => ScreenMessage.Text = $"{p.Step} {p.Percent}%"), CancellationToken.None);
+                    await PlayerEngine.EnsureAsync(new UiProgress<(string Step, int Percent)>(p => ScreenMessage.Text = $"{p.Step} {p.Percent}%"), CancellationToken.None);
                     ScreenMessage.Text = "";
                 }
                 FunkyScreen.InRealPixels(() => { FunkyScreen.StartRecording(FunkyScreen.MonitorUnderMouse()); return 0; });
@@ -629,7 +629,7 @@ public partial class ToolsView : UserControl
         ScreenMessage.Text = Loc.F("screen.saved.where", file);
     }
 
-    private void ScreenError(Exception e) => ScreenMessage.Text = Loc.F("screen.err", e.Message);
+    private void ScreenError(Exception e) => ScreenMessage.Text = Loc.F("screen.err", FunkyLauncher.Core.PlayerError.Reason(e));
 
     private void ScreenArea_Click(object sender, RoutedEventArgs e) => ScreenArea();
     private void ScreenFull_Click(object sender, RoutedEventArgs e) => ScreenFull();
@@ -823,7 +823,7 @@ public partial class ToolsView : UserControl
             var b = await BackupService.CreateAsync(S, m, BackupKind.Manual, CancellationToken.None);
             msg = b == null ? Loc.T("backup.nosaves") : Loc.F("backup.done", Loc.Saves(b.Saves));
         }
-        catch (Exception ex) { msg = Loc.F("backup.error", ex.Message); }
+        catch (Exception ex) { msg = Loc.F("backup.error", PlayerError.Reason(ex)); }
         SetBusy(false, msg);
     }
 
@@ -840,7 +840,7 @@ public partial class ToolsView : UserControl
             await BackupService.RestoreAsync(S, m, b, CancellationToken.None);
             msg = Loc.F("backup.restored", When(b.Date));
         }
-        catch (Exception ex) { msg = Loc.F("backup.restore.error", ex.Message); }
+        catch (Exception ex) { msg = Loc.F("backup.restore.error", PlayerError.Reason(ex)); }
         SetBusy(false, msg);
     }
 

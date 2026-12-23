@@ -4,8 +4,8 @@
              xmlns:v="clr-namespace:FunkyLauncher.Views"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <!-- Palette — iOS glass style (Design 11.12, Funky: "да, стиль подходит"); values for the 1x window 1280×760.
-             Bg is the plain fill of the other windows; the main window draws WindowBackdrop + three soft spots under everything. -->
+        <!-- Palette — iOS glass style; values for the 1x window 1280×760.
+             Bg is the plain fill of the other windows; the main window draws WindowBackdrop + three soft spots under everything.-->
         <Color x:Key="BgColor">#121220</Color>
         <Color x:Key="PanelColor">#1A1A29</Color>
         <Color x:Key="CardColor">#1D1D2C</Color>
@@ -105,8 +105,8 @@
 
         <v:PillConverter x:Key="Pill"/>
         <v:RadiusConverter x:Key="Radius"/>
-        <!-- the window's soft spots (iOS style 11.12): pink-violet top right 30 %, blue-violet bottom left 22 %, faint violet
-             in the middle 16 %. Looks sets them to the theme's accents for the other themes; OLED — none -->
+        <!-- the window's soft spots: pink-violet top right 30 %, blue-violet bottom left 22 %, faint violet
+             in the middle 16 %. Looks sets them to the theme's accents for the other themes; OLED — none-->
         <GradientStopCollection x:Key="SpotA">
             <GradientStop Color="#4DC85ADC" Offset="0"/>
             <GradientStop Color="#00C85ADC" Offset="1"/>
@@ -119,7 +119,7 @@
             <GradientStop Color="#29785AC8" Offset="0"/>
             <GradientStop Color="#00785AC8" Offset="1"/>
         </GradientStopCollection>
-        <!-- 11.12: colours moved out of the screens (values unchanged); the iOS-style restyle edits them here -->
+        <!-- colours moved out of the screens (values unchanged); the iOS-style restyle edits them here -->
         <!-- the logo plate's "LAUNCHER" text (window title, home header) -->
         <SolidColorBrush x:Key="LogoPlateText" Color="#FF12020E"/>
         <!-- home header: the left-to-right darkening over the picture -->
@@ -173,13 +173,17 @@
         <Color x:Key="ToolColorBuild">#FF5FF0D0</Color>
         <Color x:Key="ToolColorDiscount">#FFFF3FD2</Color>
         <Color x:Key="ToolColorDesktops">#FFFFFFFF</Color>
-        <!-- the icon tile (iOS style 11.12, mockup 7): 135° pink 35 % → cyan 25 %, a white 16 % edge; the card's "›" white 45 % -->
+        <!-- the icon tile: 135° pink 35 % → cyan 25 %, a white 16 % edge; the card's "›" white 45 % -->
         <Color x:Key="ToolTile0">#59FF3FD2</Color>
         <Color x:Key="ToolTile1">#407AE8FF</Color>
         <SolidColorBrush x:Key="ToolTileIcon" Color="#FFFFFFFF"/>
         <SolidColorBrush x:Key="ToolTileEdge" Color="#29FFFFFF"/>
         <SolidColorBrush x:Key="Chevron" Color="#73EBEBF5"/>
         <SolidColorBrush x:Key="PcWarning" Color="#FFFFC83C"/>
+        <!-- "still to download, do it yourself" (Views/TodoCard.cs) -->
+        <SolidColorBrush x:Key="TodoBg" Color="#24FFC83C"/>
+        <SolidColorBrush x:Key="TodoEdge" Color="#CCFFC83C"/>
+        <SolidColorBrush x:Key="TodoHover" Color="#FFFFD76B"/>
         <!-- progress bars (install, manual download) before the theme gradient is set -->
         <Color x:Key="ProgressFill0">#FFFF3FD2</Color>
         <Color x:Key="ProgressFill1">#FF7AE8FF</Color>
@@ -188,7 +192,7 @@
         <SolidColorBrush x:Key="InstalledNoteBg" Color="#0F7AE8FF"/>
         <!-- iOS style 11.12 (mockups 8, 8б): "All set" soft green rgba(125,240,180,.12) with a .30 edge, text #BFF7DA; a problem
              soft orange rgba(255,170,90,.12) with a .35 edge, text #FFD9B0, its round "!" #FFB070 on orange 16 %; a hint (2 copies)
-             cyan rgba(122,232,255,.08) with a .22 edge; the green tick on green 16 % -->
+             cyan rgba(122,232,255,.08) with a .22 edge; the green tick on green 16 %-->
         <SolidColorBrush x:Key="CheckSummaryOkBg" Color="#1F7DF0B4"/>
         <SolidColorBrush x:Key="CheckSummaryOkEdge" Color="#4D7DF0B4"/>
         <SolidColorBrush x:Key="CheckSummaryOkText" Color="#BFF7DA"/>
@@ -216,8 +220,8 @@
         <SolidColorBrush x:Key="SoftButtonBg" Color="#1AFFFFFF"/>
         <!-- dialogs (Dialog, Flaw): the card, the veil behind, the round mark -->
         <SolidColorBrush x:Key="DialogCardBg" Color="#FF1E1C2D"/>
-        <!-- the popup sheet (iOS style 11.12): 160° rgba(70,60,95,.50) → rgba(30,28,45,.58) over the blurred launcher;
-             SheetSolid when nothing behind is blurred (no owner window) -->
+        <!-- the popup sheet: 160° rgba(70,60,95,.50) → rgba(30,28,45,.58) over the blurred launcher;
+             SheetSolid when nothing behind is blurred (no owner window)-->
         <LinearGradientBrush x:Key="SheetFill" StartPoint="0.33,0" EndPoint="0.67,1">
             <GradientStop Color="#80463C5F" Offset="0"/>
             <GradientStop Color="#941E1C2D" Offset="1"/>
@@ -238,6 +242,11 @@
         </LinearGradientBrush>
         <SolidColorBrush x:Key="SheetClose" Color="#1FFFFFFF"/>
         <SolidColorBrush x:Key="SheetCloseText" Color="#BFFFFFFF"/>
+        <!-- "Before installing": a step's row, its number and its green tick -->
+        <SolidColorBrush x:Key="BeforeRowBg" Color="#14FFFFFF"/>
+        <SolidColorBrush x:Key="BeforeRowEdge" Color="#1FFFFFFF"/>
+        <SolidColorBrush x:Key="BeforeStepBg" Color="#26FFFFFF"/>
+        <SolidColorBrush x:Key="BeforeDoneBg" Color="#FF2E7D55"/>
         <SolidColorBrush x:Key="SheetDivider" Color="#1FFFFFFF"/>
         <!-- the launcher behind a popup: dimmed 38 % and blurred -->
         <SolidColorBrush x:Key="DialogVeil" Color="#6106060C"/>
@@ -316,7 +325,7 @@
         <!-- iOS style 11.12: Segoe UI Variable Display everywhere (Windows 10 falls back to Segoe UI) -->
         <FontFamily x:Key="UiFont">Segoe UI Variable Display, Segoe UI</FontFamily>
         <FontFamily x:Key="TitleFont">Segoe UI Variable Display, Segoe UI</FontFamily>
-        <!-- line icons of the side menu (24×24, drawn with a 1.6 stroke; iOS style 11.12 mockups) -->
+        <!-- line icons of the side menu -->
         <Geometry x:Key="IcoHome">M 3 11 l 9 -7 l 9 7 v 9 a 1 1 0 0 1 -1 1 h -5 v -6 H 9 v 6 H 4 a 1 1 0 0 1 -1 -1 z</Geometry>
         <Geometry x:Key="IcoLibrary">M 5 3 h 3 a 2 2 0 0 1 2 2 v 3 a 2 2 0 0 1 -2 2 h -3 a 2 2 0 0 1 -2 -2 v -3 a 2 2 0 0 1 2 -2 z M 16 3 h 3 a 2 2 0 0 1 2 2 v 3 a 2 2 0 0 1 -2 2 h -3 a 2 2 0 0 1 -2 -2 v -3 a 2 2 0 0 1 2 -2 z M 5 14 h 3 a 2 2 0 0 1 2 2 v 3 a 2 2 0 0 1 -2 2 h -3 a 2 2 0 0 1 -2 -2 v -3 a 2 2 0 0 1 2 -2 z M 16 14 h 3 a 2 2 0 0 1 2 2 v 3 a 2 2 0 0 1 -2 2 h -3 a 2 2 0 0 1 -2 -2 v -3 a 2 2 0 0 1 2 -2 z</Geometry>
         <Geometry x:Key="IcoSoft">M 6 7 h 12 a 3 3 0 0 1 3 3 v 7 a 3 3 0 0 1 -3 3 h -12 a 3 3 0 0 1 -3 -3 v -7 a 3 3 0 0 1 3 -3 z M 8 7 V 5 a 2 2 0 0 1 2 -2 h 4 a 2 2 0 0 1 2 2 v 2</Geometry>
@@ -346,9 +355,9 @@
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
 
-        <!-- The main action button (iOS style 11.12): height 39, a pill, the theme gradient (Neon: 100° #FF3FD2 → #C77DFF), white text
+        <!-- The main action button: height 39, a pill, the theme gradient (Neon: 100° #FF3FD2 → #C77DFF), white text
              (dark text on the light Sunset / Wasteland accents). The soft 35 % glow of the theme colour only on the one main button
-             of a screen (Tag="glow" — MainButton): a blurred copy of the fill 7 px lower, so it always follows the theme. -->
+             of a screen (Tag="glow" — MainButton): a blurred copy of the fill 7 px lower, so it always follows the theme.-->
         <Style x:Key="PrimaryButton" TargetType="Button">
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="Background" Value="{DynamicResource PrimaryFill}"/>
@@ -414,7 +423,40 @@
             <Setter Property="Tag" Value="glow"/>
         </Style>
 
-        <!-- The second button (iOS style 11.12): the same shape, white 16 % with a white 18 % edge -->
+        <!-- the button of a "still to download" card: the warning yellow, dark letters -->
+        <Style x:Key="TodoButton" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource OnPink}"/>
+            <Setter Property="Background" Value="{StaticResource PcWarning}"/>
+            <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="12">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <ContentPresenter.Resources>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+                                        <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Control}}"/>
+                                    </Style>
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="{StaticResource TodoHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- The second button: the same shape, white 16 % with a white 18 % edge -->
         <Style x:Key="SecondaryButton" TargetType="Button">
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
             <Setter Property="Background" Value="{StaticResource SecondaryBg}"/>
@@ -467,7 +509,7 @@
         </Style>
 
         <!-- The quiet button (Modlist folder, Mod manager, Report a flaw, Change…): height 32, radius 10, white 8 %, edge 12 %;
-             all the same, no coloured edges. Icon glyphs inside take QuietIcon. -->
+             all the same, no coloured edges. Icon glyphs inside take QuietIcon.-->
         <Style x:Key="QuietButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
             <Setter Property="Foreground" Value="{StaticResource QuietText}"/>
             <Setter Property="Background" Value="{StaticResource QuietBg}"/>
@@ -522,8 +564,8 @@
             </Setter>
         </Style>
 
-        <!-- Side menu row (iOS style 11.12): a 17 px line icon (Tag = a Geometry of 24×24), 13.3 text white 82 %, an optional
-             second line (v:Glass.Sub, 9/300 white 50 %); picked — white 14 % row, white text, the icon in the theme colour -->
+        <!-- Side menu row: a 17 px line icon (Tag = a Geometry of 24×24), 13.3 text white 82 %, an optional
+             second line (v:Glass.Sub, 9/300 white 50 %); picked — white 14 % row, white text, the icon in the theme colour-->
         <Style x:Key="NavButton" TargetType="RadioButton">
             <Setter Property="Foreground" Value="{StaticResource NavText}"/>
             <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
@@ -692,7 +734,7 @@
             </Setter>
         </Style>
 
-        <!-- 01.12 Funky (9): menus in the dark v5 style (the "···" menu next to PLAY was a white system menu) -->
+        <!-- Funky (9): menus in the dark v5 style (the "···" menu next to PLAY was a white system menu) -->
         <Style TargetType="ContextMenu">
             <Setter Property="SnapsToDevicePixels" Value="True"/>
             <Setter Property="HasDropShadow" Value="False"/>
@@ -729,7 +771,7 @@
             </Setter>
         </Style>
 
-        <!-- 02.12 (Design, the video recording): tooltips were the white system ones — "a white box over the text" -->
+        <!-- tooltips were the white system ones — "a white box over the text" -->
         <Style TargetType="ToolTip">
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
             <Setter Property="FontSize" Value="12.5"/>
@@ -749,7 +791,7 @@
             </Setter>
         </Style>
 
-        <!-- Segment (iOS style 11.12): the host white 7 %, radius 12; the picked part white 16 %, radius 9 -->
+        <!-- Segment: the host white 7 %, radius 12; the picked part white 16 %, radius 9 -->
         <Style x:Key="SegmentHost" TargetType="Border">
             <Setter Property="Background" Value="#12FFFFFF"/>
             <Setter Property="CornerRadius" Value="12"/>
@@ -769,9 +811,9 @@
             <Setter Property="v:Glass.Radius" Value="9"/>
         </Style>
 
-        <!-- Glass card (iOS style 11.12): fill 160° white 10 % → 4 %, a white 12 % edge with the 14 % top highlight, radius 20.
+        <!-- Glass card: fill 160° white 10 % → 4 %, a white 12 % edge with the 14 % top highlight, radius 20.
              No live blur under cards (WPF cannot); the outer shadow is left out (it is not visible on the dark background and an
-             effect on a card would blur its text). -->
+             effect on a card would blur its text).-->
         <Style x:Key="CardBorder" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource GlassFill}"/>
             <Setter Property="BorderBrush" Value="{StaticResource GlassBorder}"/>
@@ -789,7 +831,7 @@
             <Setter Property="Background" Value="{StaticResource SpecialCard}"/>
         </Style>
         <!-- a badge over a picture ("Installed" / "Not installed" / "Beta"): dark 45 %, a white 18 % edge; text colours BadgeInstalled,
-             BadgeNotInstalled, BadgeBeta -->
+             BadgeNotInstalled, BadgeBeta-->
         <Style x:Key="TileBadge" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource BadgeBg}"/>
             <Setter Property="BorderBrush" Value="{StaticResource BadgeEdge}"/>
@@ -802,7 +844,7 @@
             <Setter Property="TextElement.Foreground" Value="{StaticResource BadgeNotInstalled}"/>
         </Style>
         <!-- texts: body 13/300, secondary white 65 %, a group header 10/600 capitals white 55 % (give it the text in capitals;
-             WPF has no letter spacing) -->
+             WPF has no letter spacing)-->
         <Style x:Key="BodyText" TargetType="TextBlock">
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="FontWeight" Value="Light"/>
@@ -819,7 +861,7 @@
             <Setter Property="Margin" Value="0,0,0,9"/>
         </Style>
 
-        <!-- a field (iOS style 11.12): black 25 %, a white 10 % edge, radius 9, height 32 -->
+        <!-- a field: black 25 %, a white 10 % edge, radius 9, height 32 -->
         <Style TargetType="TextBox">
             <Setter Property="Background" Value="{StaticResource FieldBg}"/>
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
@@ -848,7 +890,7 @@
             </Setter>
         </Style>
 
-        <!-- check boxes are switches 37×21 (iOS style 11.12): off white 16 %, on the theme gradient, a white knob 17 with a soft shadow -->
+        <!-- check boxes are switches 37×21: off white 16 %, on the theme gradient, a white knob 17 with a soft shadow -->
         <Style TargetType="CheckBox">
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
             <Setter Property="FontSize" Value="13"/>

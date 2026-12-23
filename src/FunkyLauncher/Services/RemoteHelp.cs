@@ -22,8 +22,8 @@ public static class RemoteHelp
 
     public static async Task StartAsync(IProgress<int> progress, CancellationToken ct)
     {
-        var s = Catalog.RemoteHelp ?? throw new InvalidOperationException(Loc.T("help.err.nosource"));
-        Directory.CreateDirectory(Dir);
+        var s = Catalog.RemoteHelp ?? throw new PlayerError(Loc.T("help.err.nosource"));
+        SafeFile.CreateDir(Dir);
         var exe = ExeFor(s);
         if (!File.Exists(exe) || Hash(exe) != s.Sha256.ToLowerInvariant())
         {
@@ -32,10 +32,10 @@ public static class RemoteHelp
             await WabbajackService.DownloadFileAsync(s.Url, tmp, progress, ct);
             if (Hash(tmp) != s.Sha256.ToLowerInvariant())
             {
-                File.Delete(tmp);
-                throw new InvalidOperationException(Loc.T("help.err.hash"));
+                SafeFile.Delete(tmp);
+                throw new PlayerError(Loc.T("help.err.hash"));
             }
-            File.Move(tmp, exe, overwrite: true);
+            SafeFile.Move(tmp, exe, overwrite: true);
         }
         Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, WorkingDirectory = Dir });
     }

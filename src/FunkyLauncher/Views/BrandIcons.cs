@@ -1,5 +1,5 @@
 ﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
-// Generated from Design's "значки площадок" (official marks, simple-icons; Funky "да, скачивай" 01.12). Do not redraw or recolour.
+// Generated from our "значки площадок". Do not redraw or recolour.
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -9,13 +9,13 @@ using FunkyLauncher.Services;
 
 namespace FunkyLauncher.Views;
 
-/// <summary>The platforms' marks (24×24 paths in their own colours) and the "Follow" row of round icons (Funky 01.12, 19+26).</summary>
+/// <summary>The platforms' marks (24×24 paths in their own colours) and the "Follow" row of round icons.</summary>
 public static class BrandIcons
 {
     private static readonly Dictionary<string, (string Path, string Fill)[]> Marks = new()
     {
-        // Discord: the official symbol from discord.com/branding ("Symbol", white; Design's discord.svg 11.12), the path as is in its own
-        // 126.644×96 box (fitted into 24×24 by MarkBoxes, the shape unchanged). Legal 11.12: official only, white or #5865F2, never the theme colour.
+        // Discord: the official symbol from discord.com/branding, the path as is in its own
+        // 126.644×96 box (fitted into 24×24 by MarkBoxes, the shape unchanged). official only, white or #5865F2, never the theme colour.
         ["discord"] = new[] { ("M81.15,0c-1.2376,2.1973-2.3489,4.4704-3.3591,6.794-9.5975-1.4396-19.3718-1.4396-28.9945,0-.985-2.3236-2.1216-4.5967-3.3591-6.794-9.0166,1.5407-17.8059,4.2431-26.1405,8.0568C2.779,32.5304-1.6914,56.3725.5312,79.8863c9.6732,7.1476,20.5083,12.603,32.0505,16.0884,2.6014-3.4854,4.8998-7.1981,6.8698-11.0623-3.738-1.3891-7.3497-3.1318-10.8098-5.1523.9092-.6567,1.7932-1.3386,2.6519-1.9953,20.281,9.547,43.7696,9.547,64.0758,0,.8587.7072,1.7427,1.3891,2.6519,1.9953-3.4601,2.0457-7.0718,3.7632-10.835,5.1776,1.97,3.8642,4.2683,7.5769,6.8698,11.0623,11.5419-3.4854,22.3769-8.9156,32.0509-16.0631,2.626-27.2771-4.496-50.9172-18.817-71.8548C98.9811,4.2684,90.1918,1.5659,81.1752.0505l-.0252-.0505ZM42.2802,65.4144c-6.2383,0-11.4159-5.6575-11.4159-12.6535s4.9755-12.6788,11.3907-12.6788,11.5169,5.708,11.4159,12.6788c-.101,6.9708-5.026,12.6535-11.3907,12.6535ZM84.3576,65.4144c-6.2637,0-11.3907-5.6575-11.3907-12.6535s4.9755-12.6788,11.3907-12.6788,11.4917,5.708,11.3906,12.6788c-.101,6.9708-5.026,12.6535-11.3906,12.6535Z", "#FFFFFF") },
         ["facebook"] = new[] { ("M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z", "#0866FF") },
         ["github"] = new[] { ("M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12", "#FFFFFF") },
@@ -31,10 +31,10 @@ public static class BrandIcons
 
     public static bool Has(string id) => Marks.ContainsKey(id) || id == "dzen";
 
-    /// <summary>The mark at a size (null if Design has not given that platform's file yet).</summary>
+    /// <summary>The mark at a size.</summary>
     public static FrameworkElement? Icon(string id, double size = 20)
     {
-        if (id == "dzen") // Dzen is not in the icon set: its own picture from dzen.ru (Design 01.12), radius 6, never recoloured
+        if (id == "dzen") // Dzen is not in the icon set: its own picture from dzen.ru, radius 6, never recoloured
         {
             var img = new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/Assets/brand-dzen.png"));
             return new Border { Width = size + 3, Height = size + 3, CornerRadius = new CornerRadius(6 * (size + 3) / 24), Background = new ImageBrush(img) { Stretch = Stretch.Uniform } };
@@ -55,12 +55,12 @@ public static class BrandIcons
     }
 
     /// <summary>Our channels to follow, by the launcher language: RU — Telegram, YouTube, VK, Dzen; EN — Telegram, YouTube,
-    /// Instagram, TikTok, Facebook (a platform shows once Design has put its official mark).</summary>
+    /// Instagram, TikTok, Facebook.</summary>
     public static IEnumerable<(string Id, string Name, string Url)> Channels()
     {
         if (Loc.Lang == "en")
         {
-            // 11.12 (Funky): no Telegram for the English audience once Discord is on; Discord first, with its official mark (Design 11.12)
+            // no Telegram for the English audience once Discord is on; Discord first, with its official mark
             if (!Catalog.DiscordOn) yield return ("telegram", "Telegram", AppConfig.TelegramEnUrl);
             else yield return ("discord", "Discord", Catalog.Social.DiscordEn);
             yield return ("youtube", "YouTube", Catalog.YouTube);
@@ -77,7 +77,7 @@ public static class BrandIcons
         }
     }
 
-    /// <summary>Design r3 (Funky 01.12, 19+26): round 44 px buttons (white 8 % fill, white 12 % edge) with the 21 px mark,
+    /// <summary>Design r3: round 44 px buttons (white 8 % fill, white 12 % edge) with the 21 px mark,
     /// no captions (the name on hover); under a thin line "Site · GitHub ⭐ give it a star" (+ "About ›" outside the About page).</summary>
     public static StackPanel Follow(Action? about = null)
     {

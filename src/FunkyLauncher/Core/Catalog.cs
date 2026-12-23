@@ -20,6 +20,10 @@ public sealed class RequiredTool
     /// <summary>Paths inside the game folder, ";"-separated; all must exist.</summary>
     [JsonPropertyName("check")] public string Check { get; set; } = "";
     [JsonPropertyName("hint")] public LocText? Hint { get; set; }
+    /// <summary>"dlcs" only: the expansion's id used by the mods' "needsDlc".</summary>
+    [JsonPropertyName("id")] public string Id { get; set; } = "";
+    /// <summary>"dlcs" only: without it the modlist still installs, its mods stay off (a warning, not a stop).</summary>
+    [JsonPropertyName("optional")] public bool Optional { get; set; }
 }
 
 /// <summary>0.1.19: a key file of the game checked before installing — must be there; size / checksums of known copies are optional.</summary>
@@ -34,6 +38,9 @@ public sealed class GameFileRef
 public sealed class Modlist
 {
     [JsonPropertyName("id")] public string Id { get; set; } = "";
+    /// <summary>the 18+ part of this modlist has sexual themes (the age window and the in-build 18+ window say so).
+    /// Every modlist with 18+ mods states it explicitly (a test fails if not); unset reads as true, the fuller warning.</summary>
+    [JsonPropertyName("sexualThemes")] public bool? SexualThemes { get; set; }
     [JsonPropertyName("title")] public string Title { get; set; } = "";
     [JsonPropertyName("author")] public string Author { get; set; } = "Funky";
     [JsonPropertyName("version")] public string Version { get; set; } = "";
@@ -45,6 +52,9 @@ public sealed class Modlist
     [JsonPropertyName("dlcName")] public LocText? DlcName { get; set; }
     /// <summary>Folder inside the game that proves the DLC is installed (relative path).</summary>
     [JsonPropertyName("dlcCheckPath")] public string? DlcCheckPath { get; set; }
+    /// <summary>(Starfield: Shattered Space and Terran Armada): every expansion the modlist needs, each with its own proof file,
+    /// so the check names the one that is missing. Older launchers skip the field and check only <see cref="DlcCheckPath"/>.</summary>
+    [JsonPropertyName("dlcs")] public List<RequiredTool>? Dlcs { get; set; }
     /// <summary>0.1.16: free game add-ons / tools the modlist needs in the game folder (e.g. REDmod). Older launchers skip the field.</summary>
     [JsonPropertyName("requiredTools")] public List<RequiredTool>? RequiredTools { get; set; }
     /// <summary>0.1.19: key game files checked on this PC before installing (missing = a warning and a question). Older launchers skip it.</summary>
@@ -64,6 +74,8 @@ public sealed class Modlist
     [JsonPropertyName("wabbajackUrl")] public string? WabbajackUrl { get; set; }
     [JsonPropertyName("sizeGb")] public int SizeGb { get; set; } = 40;
     [JsonPropertyName("modCount")] public int ModCount { get; set; }
+    /// <summary>"Tested for stability" (with the PC it was tested on) only for a modlist that has test results.</summary>
+    [JsonPropertyName("stableTested")] public bool StableTested { get; set; }
 
     [JsonPropertyName("mo2Profile")] public string Mo2Profile { get; set; } = "Wabbajack";
     [JsonPropertyName("mo2Executable")] public string Mo2Executable { get; set; } = "";
@@ -98,13 +110,13 @@ public sealed class Modlist
     [JsonPropertyName("myGamesFolder")] public string MyGamesFolder { get; set; } = "";
     /// <summary>A Russian voice-over we may only link to (its authors did not allow installing it): shown as a button for the Russian version.</summary>
     [JsonPropertyName("voiceLink")] public string VoiceLink { get; set; } = "";
-    /// <summary>Funky 12.12 (0.1.30): the voice-over file the player downloads on the authors' page in their own browser and
+    /// <summary>(0.1.30): the voice-over file the player downloads on the authors' page in their own browser and
     /// gives the launcher ("I already have it"); the launcher checks it and puts it into the modlist as the player's own mod.</summary>
     [JsonPropertyName("voiceFile")] public VoiceFile? VoiceFile { get; set; }
-    /// <summary>Main 13.12: the last update as the passport counts it ("What's new"), for the "Last update" plate:
+    /// <summary>the last update as the passport counts it ("What's new"), for the "Last update" plate:
     /// the number is shown only for exactly this step, never a folder count.</summary>
     [JsonPropertyName("lastUpdate")] public LastUpdateInfo? LastUpdate { get; set; }
-    /// <summary>Funky 01.12 (27): the sites where this modlist lies (PlayGround, VGTimes, ModDB, later Nexus) — "Rate the modlist
+    /// <summary>(27): the sites where this modlist lies (PlayGround, VGTimes, ModDB, later Nexus) — "Rate the modlist
     /// where you got it" in About lists them; a new site needs no new launcher. lang: "ru" / "en" / "" (both).</summary>
     [JsonPropertyName("sites")] public List<ModlistSite> Sites { get; set; } = new();
     /// <summary>MO2 executables for a fresh instance; binary is relative to the game folder. The first one is PLAY.</summary>
@@ -133,8 +145,23 @@ public sealed class Modlist
     /// <summary>What those mods create in the game folder by themselves — removed by "Restore clean game".</summary>
     [JsonPropertyName("gameCleanup")] public List<GameLoader> GameCleanup { get; set; } = new();
 
-    /// <summary>The real save folder on this PC (Documents may live in OneDrive), or null if unknown.</summary>
+    /// <summary>Where this modlist's saves are: the game's usual folder, or the MO2 profile when the profile keeps its
+    /// own ones (LocalSaves) and has some: backups, "My saves" and restoring then work with what the game really loads.</summary>
     public string? ResolveSaveFolder()
+    {
+        var usual = UsualSaveFolder();
+        if (Mo2LocalSaves || usual == null || SaveFolder!.Contains("{InstallDir}", StringComparison.OrdinalIgnoreCase)) return usual;
+        try
+        {
+            if (InstallDirOf?.Invoke(this) is { Length: > 0 } dir && Services.ProfileSaves.On(dir, Mo2Profile)
+                && Services.ProfileSaves.Dir(dir, Mo2Profile) is var own && Directory.Exists(own) && Directory.EnumerateFileSystemEntries(own).Any()) return own;
+        }
+        catch { }
+        return usual;
+    }
+
+    /// <summary>The game's own save folder on this PC (Documents may live in OneDrive), or null if unknown.</summary>
+    public string? UsualSaveFolder()
     {
         if (string.IsNullOrWhiteSpace(SaveFolder)) return null;
         try
@@ -160,23 +187,35 @@ public sealed class Modlist
 
     /// <summary>0.1.23: a modlist still "soon" for older launchers, released from this launcher version on (GTA V: its own installer).</summary>
     [JsonPropertyName("readyFrom")] public string ReadyFrom { get; set; } = "";
-    /// <summary>0.1.24 (Funky 26.11): a modlist out as a beta (GTA V) — "Beta" next to its chip in the Library.</summary>
+    /// <summary>0.1.24: a modlist out as a beta (GTA V) — "Beta" next to its chip in the Library.</summary>
     [JsonPropertyName("beta")] public bool Beta { get; set; }
-    /// <summary>Funky 12.12 (Neon in one tile): a variant of another modlist for another game version (the 2.51 beta of
+    /// <summary>(Neon in one tile): a variant of another modlist for another game version (the 2.51 beta of
     /// Neon Nights). Variants live in the catalog's "variants" list, which launchers before 0.1.30 never read; the player
     /// sees one tile and the launcher picks the variant (<see cref="Services.Variants"/>).</summary>
     [JsonPropertyName("variantOf")] public string VariantOf { get; set; } = "";
     /// <summary>The tile this modlist shows under: its own id, or the modlist it is a variant of.</summary>
-    /// <summary>12.12 (live test): the title as players see it: "NEON NIGHTS" in the catalog → "Neon Nights" in dialogs and headings.</summary>
+    /// <summary>(live test): the title as players see it: "NEON NIGHTS" in the catalog → "Neon Nights" in dialogs and headings.</summary>
     [JsonIgnore] public string Name => Title.Length > 0 && Title == Title.ToUpperInvariant()
         ? string.Join(' ', Title.ToLowerInvariant().Split(' ').Select(w => w.Length > 0 ? char.ToUpperInvariant(w[0]) + w[1..] : w)) : Title;
-    [JsonIgnore] public string TileId => VariantOf.Length > 0 ? VariantOf : Id;
-    /// <summary>02.12: the size per version — [Standard, High, Ultra] (GTA V: 4 / 36 / 39 GB). Empty = one size, SizeGb.
+    [JsonIgnore] public string TileId => OwnTile ? Id : FamilyId;
+    /// <summary>made for another game version of the same game, but a modlist of its own: its own tile,
+    /// name and page. With <see cref="VariantOf"/> it still shares the game copy and the downloaded archives with the other one,
+    /// and the launcher still offers it when the game's version changes.</summary>
+    [JsonPropertyName("ownTile")] public bool OwnTile { get; set; }
+    /// <summary>The modlists of one game in different game versions: the id of the first one.</summary>
+    [JsonIgnore] public string FamilyId => VariantOf.Length > 0 ? VariantOf : Id;
+    /// <summary>the names it had before (the folder of the saves' cloud copies is named after the modlist).</summary>
+    /// <summary>the default install folders it had before; one that is on disk is still this modlist's folder.</summary>
+    [JsonPropertyName("formerInstallDirs")] public List<string> FormerInstallDirs { get; set; } = new();
+    [JsonPropertyName("formerTitles")] public List<string> FormerTitles { get; set; } = new();
+    /// <summary>the size per version — [Standard, High, Ultra] (GTA V: 4 / 36 / 39 GB). Empty = one size, SizeGb.
     /// Launchers before this field skip it and keep reading sizeGb.</summary>
     [JsonPropertyName("sizesGb")] public List<int> SizesGb { get; set; } = new();
-    public int SizeGbAt(int level) => SizesGb.Count > 0 ? SizesGb[Math.Clamp(level, 0, SizesGb.Count - 1)] : SizeGb;
+    /// <summary>the English modlist has no Russian voices and translations and takes less. 0 = the same size.</summary>
+    [JsonPropertyName("sizeGbEn")] public int SizeGbEn { get; set; }
+    public int SizeGbAt(int level) => SizesGb.Count > 0 ? SizesGb[Math.Clamp(level, 0, SizesGb.Count - 1)] : Loc.Lang == "en" && SizeGbEn > 0 ? SizeGbEn : SizeGb;
     /// <summary>For the Library plate: "40", or "4–39" when the versions differ (nothing is chosen there yet).</summary>
-    public string SizeText => SizesGb.Count > 0 && SizesGb.Min() != SizesGb.Max() ? $"{SizesGb.Min()}–{SizesGb.Max()}" : SizeGbAt(0).ToString();
+    public string SizeText => SizeGbAt(0).ToString(); // no versions to choose any more, one size: that of "Funky's modlist"
     public long RequiredFreeBytesAt(int level) => (SizeGbAt(level) + 5L) * 1024 * 1024 * 1024;
 }
 
@@ -195,6 +234,9 @@ public sealed class Mo2Source
     [JsonPropertyName("version")] public string Version { get; set; } = "";
     [JsonPropertyName("url")] public string Url { get; set; } = "";
     [JsonPropertyName("sha256")] public string Sha256 { get; set; } = "";
+    /// <summary>bytes of the archive, for "To download" (0 = not known, not counted).</summary>
+    [JsonPropertyName("size")] public long Size { get; set; }
+    [JsonIgnore] public string FileName => Url.Length > 0 ? System.IO.Path.GetFileName(new Uri(Url).LocalPath) : "";
 }
 
 /// <summary>A file in the game folder: path relative to the game folder (and to the mod folder), and the mod folder name prefix.</summary>
@@ -209,7 +251,7 @@ public sealed class SoftwareItem
 {
     [JsonPropertyName("id")] public string Id { get; set; } = "";
     [JsonPropertyName("name")] public string Name { get; set; } = "";
-    /// <summary>06.12: the English name when the name has Russian words in it; older launchers ignore it.</summary>
+    /// <summary>the English name when the name has Russian words in it; older launchers ignore it.</summary>
     [JsonPropertyName("nameEn")] public string NameEn { get; set; } = "";
     /// <summary>The name as shown: English launcher — nameEn, or the name without a Russian tail after " — ".</summary>
     [JsonIgnore] public string Shown => Loc.Lang != "en" ? Name
@@ -254,6 +296,8 @@ public sealed class LastUpdateInfo
 {
     [JsonPropertyName("from")] public string From { get; set; } = "";
     [JsonPropertyName("added")] public int Added { get; set; }
+    /// <summary>what changed, in words; shown instead of the number.</summary>
+    [JsonPropertyName("text")] public LocText? Text { get; set; }
 }
 
 public sealed class VoiceFile
@@ -271,8 +315,12 @@ public sealed class VoiceFile
     /// <summary>The player's own mod it becomes ("[Мой] name" in Mod Organizer).</summary>
     [JsonPropertyName("modName")] public string ModName { get; set; } = "";
     /// <summary>A file of the game itself the voice-over needs (Cyberpunk: "archive/pc/content/lang_ru_voice.archive", the game's own
-    /// Russian voice pack): without it the game drops the voice-over language back to English (the Cyberpunk chat, 12.12).</summary>
+    /// Russian voice pack): without it the game drops the voice-over language back to English.</summary>
     [JsonPropertyName("needsGameFile")] public string NeedsGameFile { get; set; } = "";
+    /// <summary>THE switch of the repair of the copy on the player's PC (VoiceRepair) and of its place in the order. On since 19.12.</summary>
+    [JsonPropertyName("repair")] public bool Repair { get; set; }
+    /// <summary>The mod it stands right under in the order, as in Funky's profile; empty = on top, like any own mod.</summary>
+    [JsonPropertyName("under")] public string Under { get; set; } = "";
 }
 
 public sealed class ModlistSite
@@ -288,12 +336,12 @@ public sealed class SocialLinks
     [JsonPropertyName("tiktok")] public string TikTok { get; set; } = "";
     /// <summary>The English YouTube channel (the Russian one stays AppConfig.YouTubeUrl).</summary>
     [JsonPropertyName("youtubeEn")] public string YouTubeEn { get; set; } = "";
-    /// <summary>Funky 01.12: the players' chat groups in Telegram (the bots' chat gives the links); empty = no button.</summary>
+    /// <summary>the players' chat groups in Telegram (the bots' chat gives the links); empty = no button.</summary>
     [JsonPropertyName("playersChatRu")] public string PlayersChatRu { get; set; } = "";
     [JsonPropertyName("playersChatEn")] public string PlayersChatEn { get; set; } = "";
-    /// <summary>11.12 (Funky): the Russian Telegram channel the "Subscribe" buttons open; empty = AppConfig.TelegramUrl.</summary>
+    /// <summary>the Russian Telegram channel the "Subscribe" buttons open; empty = AppConfig.TelegramUrl.</summary>
     [JsonPropertyName("telegramRu")] public string TelegramRu { get; set; } = "";
-    /// <summary>11.12 (Funky: "we don't lead the English audience to Telegram"): the English community link (our Discord,
+    /// <summary>the English community link (our Discord,
     /// funkylauncher.com/discord). Set = every English Telegram link of the launcher opens it instead; empty = Telegram as before.</summary>
     [JsonPropertyName("discordEn")] public string DiscordEn { get; set; } = "";
     public string PlayersChat => Core.Loc.Lang == "en" ? PlayersChatEn : PlayersChatRu;
@@ -414,7 +462,7 @@ public static class Catalog
             Instagram = c.Social?.Instagram is { } ig && ig.StartsWith("https://") ? ig : BuiltInSocial.Instagram,
             TikTok = c.Social?.TikTok is { } tt && tt.StartsWith("https://") ? tt : BuiltInSocial.TikTok,
             YouTubeEn = c.Social?.YouTubeEn is { } ye && ye.StartsWith("https://") ? ye : BuiltInSocial.YouTubeEn.StartsWith("https://") ? BuiltInSocial.YouTubeEn : AppConfig.YouTubeEnUrl,
-            // 11.12: these were dropped here, so "Players' chat" never showed (since 01.12) and "telegramRu" was never read
+            // these were dropped here, so "Players' chat" never showed and "telegramRu" was never read
             PlayersChatRu = c.Social?.PlayersChatRu is { } pr && pr.StartsWith("https://t.me/") ? pr : BuiltInSocial.PlayersChatRu,
             PlayersChatEn = c.Social?.PlayersChatEn is { } pe && pe.StartsWith("https://") && !pe.StartsWith("https://t.me/") ? pe : BuiltInSocial.PlayersChatEn, // EN: Discord since 11.12
             TelegramRu = c.Social?.TelegramRu is { } tr && tr.StartsWith("https://t.me/") ? tr : BuiltInSocial.TelegramRu,
@@ -424,12 +472,13 @@ public static class Catalog
         RemoteHelp = c.RemoteHelp is { Url.Length: > 0, Host.Length: > 0 } ? c.RemoteHelp : BuiltInRemoteHelp;
 #endif
         Mo2 = c.Mo2 is { Url.Length: > 0, Sha256.Length: > 0 } ? c.Mo2 : BuiltInMo2;
+        if (Mo2 is { Size: 0 } mo2 && BuiltInMo2 is { } own && own.Sha256.Equals(mo2.Sha256, StringComparison.OrdinalIgnoreCase)) mo2.Size = own.Size; // an older online list
         SupportApi = c.SupportApi is { } api && api.StartsWith("https://") ? api : null;
     }
 
     public static string? SupportApi { get; private set; }
 
-    public static Mo2Source? Mo2 { get; private set; }
+    public static Mo2Source? Mo2 { get; internal set; }
     private static Mo2Source? BuiltInMo2;
 
     /// <summary>Tries to refresh from the internet. Returns true if the list changed source.</summary>
@@ -447,8 +496,8 @@ public static class Catalog
             OnlineData.Use(got.Branch); // before Apply: the packs must come from the same branch as the catalog
             Apply(items);
             Source = "online";
-            Directory.CreateDirectory(OnlineData.CacheDir);
-            File.WriteAllText(CachePath, json);
+            SafeFile.CreateDir(OnlineData.CacheDir);
+            SafeFile.WriteAllText(CachePath, json);
             return true;
         }
         catch
@@ -457,18 +506,24 @@ public static class Catalog
         }
     }
 
+    internal static void SetForTests(List<Modlist> items) => Items = items;
     public static Modlist? Find(string? id) => Items.FirstOrDefault(m => m.Id == id);
 
     /// <summary>The modlists shown as tiles (Home, Library, the game switch): variants are behind their tile.</summary>
-    public static IEnumerable<Modlist> Tiles => Items.Where(m => m.VariantOf.Length == 0);
+    public static IEnumerable<Modlist> Tiles => Items.Where(m => m.VariantOf.Length == 0)
+        .SelectMany(m => Items.Where(x => x.OwnTile && x.VariantOf == m.Id).Prepend(m)); // Runner Nights right after Neon Nights
 
     /// <summary>A tile and its variants, the tile first (one item for a modlist without variants).</summary>
     public static List<Modlist> VariantsOf(Modlist m) =>
-        Items.Where(x => x.Id == m.TileId || x.VariantOf == m.TileId).OrderBy(x => x.VariantOf.Length).ToList();
+        Items.Where(x => x.TileId == m.TileId).OrderBy(x => x.VariantOf.Length).ToList();
+
+    /// <summary>the modlists of the same game for its different versions, in one tile or each in its own (Neon Nights, Runner Nights).</summary>
+    public static List<Modlist> FamilyOf(Modlist m) =>
+        Items.Where(x => x.FamilyId == m.FamilyId).OrderBy(x => x.VariantOf.Length).ToList();
 
     /// <summary>The YouTube channel for the launcher's language: English → "youtubeEn", Russian → the Russian channel.</summary>
-    /// <summary>11.12: the Russian channel for "Subscribe", from the catalog so it can change without a new launcher.</summary>
-    /// <summary>11.12: English players go to Discord when the catalog has "discordEn"; until then, the English Telegram.</summary>
+    /// <summary>the Russian channel for "Subscribe", from the catalog so it can change without a new launcher.</summary>
+    /// <summary>English players go to Discord when the catalog has "discordEn"; until then, the English Telegram.</summary>
     public static bool DiscordOn => Social.DiscordEn.StartsWith("https://");
     /// <summary>Our community link in the launcher's language: RU — the Telegram channel; EN — Discord (or Telegram while it is off).</summary>
     public static string Community => Loc.Lang == "en" ? (DiscordOn ? Social.DiscordEn : AppConfig.TelegramEnUrl) : AppConfig.TelegramUrl;

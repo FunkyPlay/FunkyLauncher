@@ -1,10 +1,10 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 namespace FunkyLauncher.Core;
 
 /// <summary>
 /// MO2 separators (the sections of a modlist's mod list) are folders named in Russian ("Игровые Функции_separator").
 /// The folders stay as they are (profiles stand on them); only the name shown in the English launcher is translated
-/// (Funky 06.12: "in the English version the sub-groups are in Russian").
+/// .
 /// First the modlist's own "separatorsEn" in its order file (so new sections need no launcher release), then this map;
 /// a name found nowhere is shown as it is.
 /// </summary>
@@ -42,8 +42,15 @@ public static class SeparatorNames
     public static string Show(string? modlistId, string name, ModOrder? order = null)
     {
         var bare = Bare(name);
-        if (Loc.Lang != "en") return bare;
         order ??= modlistId == null ? null : Addons.Order(modlistId);
+        if (Loc.Lang != "en")
+        {
+            // a new install names the folder in Latin letters (latinFolders): the Russian launcher shows the Russian name
+            if (order?.LatinInForce is { Count: > 0 } lat)
+                foreach (var (ru, la) in lat)
+                    if (Bare(la).Equals(bare, StringComparison.OrdinalIgnoreCase)) return Bare(ru);
+            return bare;
+        }
         if (order?.SeparatorsEn is { Count: > 0 } own)
             foreach (var (k, v) in own)
                 if (Bare(k).Trim().Equals(bare.Trim(), StringComparison.OrdinalIgnoreCase) && v.Trim().Length > 0) return v.Trim();

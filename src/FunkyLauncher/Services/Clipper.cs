@@ -1,13 +1,14 @@
 // Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using System.Globalization;
+using FunkyLauncher.Core;
 
 namespace FunkyLauncher.Services;
 
 /// <summary>Cuts a piece out of a video with the downloaded FFmpeg. The source file is only read, never changed.</summary>
 public static class Clipper
 {
-    // 06.12: an English launcher makes "Funky Clips" / "Funky Frames"; a folder already there (Russian or English) stays in use
+    // an English launcher makes "Funky Clips" / "Funky Frames"; a folder already there (Russian or English) stays in use
     public static string ClipsDir => Pick(Environment.SpecialFolder.MyVideos, "Funky Отрывки", "Funky Clips");
     public static string FramesDir => Pick(Environment.SpecialFolder.MyPictures, "Funky Кадры", "Funky Frames");
 
@@ -78,7 +79,7 @@ public static class Clipper
     /// </summary>
     public static async Task<string> CutAsync(string input, double start, double end, bool fast, bool mute, CancellationToken ct)
     {
-        Directory.CreateDirectory(ClipsDir);
+        SafeFile.CreateDir(ClipsDir);
         var ext = fast ? Path.GetExtension(input).ToLowerInvariant() : ".mp4";
         var name = $"{Path.GetFileNameWithoutExtension(input)} {Stamp(start).Replace(':', '.')}-{Stamp(end).Replace(':', '.')}{(fast ? "" : Core.Loc.Lang == "en" ? " exact" : " точно")}";
         var output = Path.Combine(ClipsDir, name + ext);
@@ -96,15 +97,15 @@ public static class Clipper
     }
 
     /// <summary>
-    /// A vertical 1080×1920 Shorts of the piece (Funky 05.12). <paramref name="crop"/> = the 9:16 frame he placed, in the
+    /// A vertical 1080×1920 Shorts of the piece. <paramref name="crop"/> = the 9:16 frame he placed, in the
     /// video's pixels (the sides are cut off); null = the whole picture in the middle over a blurred copy of itself.
     /// </summary>
     /// <summary>Shorts 1080×1920. crop = the frame Funky placed (video pixels). A 9:16 frame fills the screen; a wider one
-    /// goes across the whole width unstretched, with a blurred copy of the same piece above and below (Funky 05.12).
+    /// goes across the whole width unstretched, with a blurred copy of the same piece above and below.
     /// No frame = the whole picture that way.</summary>
     public static async Task<string> ShortsAsync(string input, double start, double end, (int X, int Y, int W, int H)? crop, bool mute, CancellationToken ct)
     {
-        Directory.CreateDirectory(ClipsDir);
+        SafeFile.CreateDir(ClipsDir);
         var name = $"{Path.GetFileNameWithoutExtension(input)} {Stamp(start).Replace(':', '.')}-{Stamp(end).Replace(':', '.')} shorts{(crop == null ? (Core.Loc.Lang == "en" ? " margins" : " поля") : "")}";
         var output = Path.Combine(ClipsDir, name + ".mp4");
         for (var i = 2; File.Exists(output); i++) output = Path.Combine(ClipsDir, $"{name} ({i}).mp4");
@@ -134,7 +135,7 @@ public static class Clipper
         await p.WaitForExitAsync(ct);
         if (p.ExitCode != 0 || !File.Exists(output) || new FileInfo(output).Length == 0)
         {
-            try { if (File.Exists(output)) File.Delete(output); } catch { }
+            try { if (File.Exists(output)) SafeFile.Delete(output); } catch { }
             throw new InvalidOperationException(err.Trim().Split('\n').LastOrDefault() ?? "ffmpeg");
         }
     }

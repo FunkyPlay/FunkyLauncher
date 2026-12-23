@@ -8,7 +8,7 @@ using FunkyLauncher.Services.Build;
 namespace FunkyLauncher.Views;
 
 /// <summary>
-/// Style v5 (Design 01.12): a page of its own for one free tool opened from the side column ("Wishlist", "Voting") —
+/// Style v5: a page of its own for one free tool opened from the side column ("Wishlist", "Voting") —
 /// the title, the tool's line and its panel in a card.
 /// </summary>
 public sealed class ToolPage : UserControl
@@ -25,7 +25,7 @@ public sealed class ToolPage : UserControl
     public void Refresh()
     {
         var t = BuildTools.List.FirstOrDefault(x => x.Id == _id);
-        // Design 11.12: the same as Settings and Tools (SettingsView.xaml): the page margins, the title 37 SemiBold, the line 13 Light,
+        // the same as Settings and Tools (SettingsView.xaml): the page margins, the title 37 SemiBold, the line 13 Light,
         // and the card over the whole width of the page (before, it was as wide as its text, so it changed with the screen and the language)
         var root = new StackPanel { Margin = new Thickness(4, 14, 22, 22), HorizontalAlignment = HorizontalAlignment.Stretch };
         if (t == null) { Content = root; return; }

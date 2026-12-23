@@ -90,7 +90,7 @@ internal sealed class WebGuard
         _panel = Panel(kind, detail, _outsideNote,
             () => Open(WebProfile.RuntimeUrl),
             async () => await RetryAsync(),
-            // 06.12 (#456–#458): no page yet (the browser did not start at all) — the WebView2 page, never "nothing happens"
+            // (#456–#458): no page yet (the browser did not start at all) — the WebView2 page, never "nothing happens"
             () => { Open(_url() is { Length: > 0 } u ? u : WebProfile.RuntimePage); OpenedOutside?.Invoke(); });
         _host.Children.Add(_panel);
     }
@@ -116,7 +116,7 @@ internal sealed class WebGuard
         });
         if (kind == Fail.NoRuntime)
         {
-            // 06.12 (#456–#458): the links as text — to copy into any browser when a button opens nothing
+            // (#456–#458): the links as text — to copy into any browser when a button opens nothing
             box.Children.Add(new TextBlock { Text = Loc.T("web.fail.links"), FontSize = 12.5, Foreground = R("Muted"), TextAlignment = TextAlignment.Center, Margin = new Thickness(0, 14, 0, 4) });
             foreach (var link in new[] { WebProfile.RuntimeUrl, WebProfile.RuntimePage })
                 box.Children.Add(new TextBox

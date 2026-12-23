@@ -12,7 +12,7 @@ public static class Loc
 
     public static void Set(string lang)
     {
-        Lang = lang == "en" || AppConfig.NexusEdition ? "en" : "ru"; // Funky 27.11: the Nexus version is English only
+        Lang = lang == "en" || AppConfig.NexusEdition ? "en" : "ru"; // the Nexus version is English only
         Changed?.Invoke();
     }
 
@@ -22,10 +22,19 @@ public static class Loc
     public static string T(string key) =>
         Texts.TryGetValue(key, out var pair) ? (Lang == "en" ? pair.En : pair.Ru) : key;
 
-    /// <summary>06.12: numbers on the English screen as "4.0", not "4,0" (the PC's own culture is Russian).</summary>
+    /// <summary>numbers on the English screen as "4.0", not "4,0" (the PC's own culture is Russian).</summary>
     public static IFormatProvider Num => Lang == "en" ? System.Globalization.CultureInfo.InvariantCulture : System.Globalization.CultureInfo.CurrentCulture;
 
     public static string F(string key, params object[] args) => string.Format(Num, T(key), args);
+
+    /// <summary>a build's version as players see it: "0.2.0-test" → "0.2.0" (the tail is for us).</summary>
+    public static string Ver(string? v) => v is null ? "" : v.IndexOf("-test", StringComparison.OrdinalIgnoreCase) is var i and >= 0 ? v[..i] : v;
+
+    /// <summary>a version shown next to another one keeps its "-test" tail
+    /// when without it both read the same (0.2.0-test2 next to 0.2.0-test3, 0.2.0-test3 next to 0.2.0). A player of the release
+    /// has clean versions and never sees a tail.</summary>
+    public static string Ver(string? v, string? beside) =>
+        v != null && beside != null && Ver(v) == Ver(beside) && !string.Equals(v.Trim(), beside.Trim(), StringComparison.OrdinalIgnoreCase) ? v.Trim() : Ver(v);
 
     /// <summary>A number with its word in the right form: Count(5, "мод", "мода", "модов", "mod", "mods") = "5 модов".</summary>
     public static string Count(int n, string one, string few, string many, string enOne, string enMany) =>
@@ -38,6 +47,10 @@ public static class Loc
 
     /// <summary>A text written for one modlist ("key.modlistId") when there is one, the common text otherwise.</summary>
     public static string For(string key, string modlistId) => Texts.ContainsKey(key + "." + modlistId) ? key + "." + modlistId : key;
+
+    /// <summary>Tests: every key and its Russian text.</summary>
+    internal static IEnumerable<string> Keys() => Texts.Keys;
+    internal static string Ru(string key) => Texts.TryGetValue(key, out var v) ? v.Ru : "";
 
     private static readonly Dictionary<string, (string Ru, string En)> Texts = new()
     {
@@ -53,7 +66,7 @@ public static class Loc
         ["tools.title"] = ("Инструменты", "Tools"),
         ["tools.subtitle"] = ("Бесплатные инструменты Funky Launcher для игр с модами.", "Free Funky Launcher tools for modded games."),
         ["tools.backup"] = ("Бэкап сохранений", "Save backup"),
-        ["tools.backup.text"] = ("Копия перед запуском игры и возврат из копии.", "A copy before you play, and restore from it."), // Copywriter (Legal: can), 02.12
+        ["tools.backup.text"] = ("Копия перед запуском игры и возврат из копии.", "A copy before you play, and restore from it."), // we, 02.12
         ["tools.shoot"] = ("Режим съёмки", "Recording mode"),
         ["tools.shoot.text"] = ("Чистый рабочий стол для записи и стримов одной кнопкой.", "A clean desktop for recording and streaming in one click."),
         ["tools.soon"] = ("Скоро", "Soon"),
@@ -80,7 +93,7 @@ public static class Loc
         ["help.button"] = ("🛟 Funky Помощь: дать доступ", "🛟 Funky Help: give access"),
         ["help.stop"] = ("Закрыть доступ", "End access"),
         ["help.title"] = ("Funky Помощь", "Funky Help"),
-        ["help.confirm"] = ("Сотрудник FunkyPlay подключится к твоему ПК, увидит экран и сможет управлять, чтобы починить сборку.\n\n• Ты видишь всё, что он делает.\n• Доступ только пока открыто окно RustDesk: закрыл окно, и доступ пропал.\n• Пароль одноразовый, постоянного доступа нет.\n• Сеанс не записывается.\n\nПеред подключением закрой личные окна, переписку и всё, что не хочешь показывать.\n\nОткроется окно RustDesk (официальная программа, при первом запуске скачается ~25 МБ). Отправь из него «ID» и «Одноразовый пароль» в @FunkyLauncherBot.\n\nПродолжить?", "A FunkyPlay helper will connect to your PC, see the screen and be able to control it to fix the modlist.\n\n• You see everything they do.\n• Access works only while the RustDesk window is open: close it and access ends.\n• The password is one-time, there is no permanent access.\n• The session is not recorded.\n\nBefore connecting, close private windows, chats and anything you don't want to show.\n\nThe RustDesk window will open (official app, ~25 MB download the first time). Send its \"ID\" and \"One-time password\" in the launcher's Support chat.\n\nContinue?"),
+        ["help.confirm"] = ("Funky подключится к твоему ПК, увидит экран и сможет управлять, чтобы починить сборку.\n\n• Ты видишь всё, что он делает.\n• Доступ только пока открыто окно RustDesk: закрыл окно, и доступ пропал.\n• Пароль одноразовый, постоянного доступа нет.\n• Сеанс не записывается.\n\nПеред подключением закрой личные окна, переписку и всё, что не хочешь показывать.\n\nОткроется окно RustDesk (официальная программа, при первом запуске скачается ~25 МБ). Отправь из него «ID» и «Одноразовый пароль» в @FunkyLauncherBot.\n\nПродолжить?", "Funky will connect to your PC, see the screen and be able to control it to fix the modlist.\n\n• You see everything that happens.\n• Access works only while the RustDesk window is open: close it and access ends.\n• The password is one-time, there is no permanent access.\n• The session is not recorded.\n\nBefore connecting, close private windows, chats and anything you don't want to show.\n\nThe RustDesk window will open (official app, ~25 MB download the first time). Send its \"ID\" and \"One-time password\" in the launcher's Support chat.\n\nContinue?"),
         ["help.downloading"] = ("Скачиваю RustDesk… {0}%", "Downloading RustDesk… {0}%"),
         ["help.started"] = ("Окно RustDesk открыто. Отправь «ID» и «Одноразовый пароль» в @FunkyLauncherBot. В окне RustDesk ничего не нажимай, особенно «Установить»: иначе он останется на ПК постоянно. Закончим: закрой окно или нажми «Закрыть доступ».", "RustDesk is open. Send its \"ID\" and \"One-time password\" in the launcher's Support chat. Don't press anything in the RustDesk window, especially \"Install\": that would keep it on your PC for good. When done: close the window or press \"End access\"."),
         ["help.stopped"] = ("Доступ закрыт.", "Access ended."),
@@ -90,7 +103,7 @@ public static class Loc
         ["help.send.done"] = ("Открыл чат поддержки, сообщение с твоим ID уже вписано. Допиши, что случилось, и «Одноразовый пароль» из окна RustDesk, и отправь. (Если текста нет, вставь его: Ctrl+V.)", "Opened the support chat with your ID already typed in. Add what happened and the \"One-time password\" from the RustDesk window, then send. (No text? Paste it: Ctrl+V.)"),
         ["help.send.done.noid"] = ("Открыл чат поддержки, сообщение уже вписано. Допиши, что случилось, ID и «Одноразовый пароль» из окна RustDesk, и отправь. (Если текста нет: Ctrl+V.)", "Opened the support chat with the message typed in. Add what happened, the ID and the \"One-time password\" from the RustDesk window, then send. (No text? Ctrl+V.)"),
 #endif
-        ["report.send.text"] = ("Здравствуйте! Отправляю отчёт об ошибке ({0}), файл прикреплю.\nЧто случилось: ", "Hello! Sending an error report ({0}), the file is attached.\nWhat happened: "),
+        ["report.send.text"] = ("Здравствуйте! Отправляю отчёт об ошибке ({0}), файл приложен.\nЧто случилось: ", "Hello! Sending an error report ({0}), the file is attached.\nWhat happened: "),
         ["support.write.text"] = ("Здравствуйте! Вопрос по Funky Launcher.\nЧто случилось: ", "Hello! A question about Funky Launcher.\nWhat happened: "),
         ["update.bar"] = ("Вышла новая версия Funky Launcher: {0} (у тебя {1}).", "A new Funky Launcher is out: {0} (you have {1})."),
         ["update.button"] = ("Обновить", "Update"),
@@ -102,7 +115,8 @@ public static class Loc
         ["update.manual"] = ("Скачать с сайта", "Get from website"),
         ["update.downloading"] = ("Скачиваю новую версию… {0}%", "Downloading the new version… {0}%"),
         ["update.restart"] = ("Готово: перезапускаю лаунчер…", "Done: restarting the launcher…"),
-        ["update.gamerunning"] = ("Сначала закрой игру: обновим после выхода из неё.", "Close the game first: update after you quit it."),
+        ["update.gamerunning"] = ("Сначала закрой игру, потом обнови лаунчер.", "Close the game first, then update the launcher."), // the launcher does not update by itself after the game
+        ["update.installing"] = ("Идёт установка сборки. Дождись конца и обнови лаунчер: при обновлении он перезапускается.", "A modlist is being installed. Wait until it's done, then update the launcher: updating restarts it."), // stage 1, we +
         ["update.error"] = ("Не получилось обновить ({0}). Текущая версия на месте: можно скачать новую с сайта.", "Couldn't update ({0}). The current version is untouched: you can get the new one from the website."),
 #if !NEXUS
         ["help.error"] = ("Не получилось открыть помощь: {0}", "Couldn't start help: {0}"),
@@ -144,7 +158,7 @@ public static class Loc
         ["player.list.empty"] = ("Записей не нашлось: открой файл вручную.", "No recordings found: open a file."),
         ["player.open"] = ("Открыть видео…", "Open video…"),
         ["player.filter"] = ("Видео", "Video"),
-        // draft, to the Copywriter (06.12): arrows are frames now, Shift+arrows 5 s; start / end can be typed in
+        // draft, to us: arrows are frames now, Shift+arrows 5 s; start / end can be typed in
         ["player.pick"] = ("Выбери запись слева или открой файл. ←/→: кадр, Shift+←/→: 5 секунд, пробел: пауза, I/O: начало/конец, S: кадр.", "Pick a recording on the left or open a file. ←/→: one frame, Shift+←/→: 5 seconds, Space: pause, I/O: start/end, S: frame."),
         ["player.in.box"] = ("Начало", "Start"),
         ["player.out.box"] = ("Конец", "End"),
@@ -152,7 +166,7 @@ public static class Loc
         ["player.time.bad"] = ("Не понял время «{0}». Пиши так: 20, 0:20 или 1:05.5", "Could not read the time \"{0}\". Type it like 20, 0:20 or 1:05.5"),
         ["player.time.over"] = ("«{0}»: дальше конца видео ({1})", "\"{0}\" is past the end of the video ({1})"),
         ["player.len.box"] = ("Длина: {0} с", "Length: {0} s"),
-        // draft, to the Copywriter (06.12): Shorts 9:16 with a frame Funky places himself
+        // draft, to us: Shorts 9:16 with a frame Funky places himself
         ["player.shorts"] = ("Shorts 9:16", "Shorts 9:16"),
         ["player.shorts.save"] = ("Сохранить Shorts", "Save Shorts"),
         ["player.shorts.pad"] = ("Shorts с полями", "Shorts with margins"),
@@ -190,7 +204,7 @@ public static class Loc
         ["player.openbutton"] = ("Открыть плеер", "Open player"),
         ["tools.game"] = ("Игровой режим", "Game mode"),
         ["tools.game.text"] = ("Закрыть лишнее на время игры и вернуть всё после.", "Close what's not needed while playing, bring it all back after."),
-        ["game.intro"] = ("Перед игрой закрывает выбранные программы и освобождает память. После игры запускает их снова. Закрывает как крестиком: несохранённое программа спросит сама.", "Closes the programs you pick before playing and frees memory. Starts them again after. Closes like the X button: an app with unsaved work will ask."),
+        ["game.intro"] = ("Перед игрой закрывает выбранные программы и освобождает оперативную память. После игры запускает их снова. Закрывает так же, как крестиком: если что-то не сохранено, программа спросит сама.", "Closes the programs you pick before playing and frees up RAM. Starts them again after. Closes like the X button: an app with unsaved work will ask."),
         ["game.apps"] = ("Что закрыть на время игры:", "What to close while playing:"),
         ["game.apps.empty"] = ("Сейчас нечего закрывать.", "Nothing to close right now."),
         ["game.app"] = ("{0}: {1}", "{0}: {1}"),
@@ -232,7 +246,7 @@ public static class Loc
         ["pc.gpu.low"] = ("слабее минимальной.", "weaker than the minimum."),
         ["pc.gpu.unknown"] = ("этой карты нет в нашей таблице.", "this card isn't in our table."),
         ["pc.guess"] = ("(оценка примерная: по видеопамяти)", "(rough estimate: by video memory)"),
-        ["pc.gpu.rec"] = ("Минимум: {0}.", "Minimum: {0}."), // Advisor 13.12: the page calls it the minimum
+        ["pc.gpu.rec"] = ("Минимум: {0}.", "Minimum: {0}."), // the page calls it the minimum
         ["pc.vram"] = ("Видеопамять: {0} ГБ", "Video memory: {0} GB"),
         ["pc.vram.need"] = ("Для HD-текстур сборки нужно от {0} ГБ. Ставь текстуры пониже.", "The modlist's HD textures need {0} GB+. Lower the texture setting."),
         ["pc.cpu"] = ("ядер: {0}, потоков: {1}", "{0} cores / {1} threads"),
@@ -294,6 +308,26 @@ public static class Loc
         ["backup.restore"] = ("Восстановить", "Restore"),
         ["backup.open"] = ("Открыть", "Open"),
         ["backup.delete"] = ("Удалить", "Delete"),
+        // a profile with saves of its own (Cyberpunk): the usual saves are copied into it before the start.
+        ["saves.own.working"] = ("Сохранения копируются в сборку, твои обычные остаются нетронутыми…", "Your saves are being copied into the modlist. Your usual ones stay untouched…"),
+        ["saves.own.fail"] = ("Игра не запустилась: сохранения не скопировались в сборку ({0}). Твои сохранения на месте.", "The game didn't start: your saves couldn't be copied into the modlist ({0}). Your saves are safe."),
+        ["saves.own.space"] = ("нужно {0} ГБ свободного места", "{0} GB of free space needed"),
+        // the saves of the build the player had, into the one installed beside it
+        ["saves.take"] = ("Взять сохранения из текущей сборки", "Take saves from the current modlist"),
+        ["saves.take.other"] = ("Взять сохранения: {0}", "Take saves: {0}"),
+        ["saves.take.hint"] = ("В сборке «Текущая» есть сохранения, которых здесь нет или которые новее: {0}. Их можно скопировать сюда.", "Your “Current” modlist has saves that are missing here or newer: {0}. You can copy them over."),
+        ["saves.take.hint.other"] = ("В сборке «{1}» есть сохранения, которых здесь нет или которые новее: {0}. Их можно скопировать сюда.", "“{1}” has saves that are missing here or newer: {0}. You can copy them over."),
+        ["saves.take.title"] = ("Сохранения", "Saves"),
+        ["saves.take.ask"] = ("Скопировать все сохранения в эту сборку? Сохранений: {0}, всего {1}.\n\nНабор модов здесь другой: сохранение может не загрузиться или в нём пропадут вещи из модов. Исходные сохранения останутся как были.", "Copy all the saves into this modlist? Saves: {0}, {1} in total.\n\nThe mods here are different: a save may not load, or items from mods may be missing in it. The original saves stay as they are."),
+        ["saves.take.yes"] = ("Скопировать", "Copy"),
+        ["saves.take.no"] = ("Не сейчас", "Not now"),
+        ["saves.take.same"] = ("Здесь уже есть сохранения с такими же именами: {0} ({1}).\n\nОставить те, что здесь, или заменить? При замене прежние лаунчер отложит в папку сборки, они не пропадут. Остальные сохранения скопируются в любом случае.", "Saves with the same names are already here: {0} ({1}).\n\nKeep the ones here or replace them? If you replace them, the launcher sets the old ones aside in the modlist folder, so they aren't lost. The other saves are copied either way."),
+        ["saves.take.same.yes"] = ("Заменить", "Replace"),
+        ["saves.take.same.no"] = ("Оставить", "Keep"),
+        ["saves.take.working"] = ("Сохранения копируются…", "The saves are being copied…"),
+        ["saves.take.done"] = ("Готово, скопировано сохранений: {0}. Исходные на месте.", "Done, saves copied: {0}. The originals are still there."),
+        ["saves.take.part"] = ("Скопировано {0} из {1}. Не получилось: {2}. Причина: {3}. Исходные на месте, нажми кнопку ещё раз.", "Copied {0} of {1}. Not copied: {2}. Reason: {3}. The originals are still there, press the button again."),
+        ["saves.take.fail"] = ("Сохранения не скопированы: {0}. Исходные на месте.", "The saves weren't copied: {0}. The originals are still there."),
         ["backup.working"] = ("Делаю бэкап сохранений…", "Backing up saves…"),
         ["backup.done"] = ("Бэкап готов: {0}.", "Backup done: {0}."),
         ["backup.nochange"] = ("Сохранения не менялись с последнего бэкапа: новый не нужен.", "Saves haven't changed since the last backup: no new one needed."),
@@ -380,12 +414,10 @@ public static class Loc
         ["home.r2.disclaimer"] = ("Неофициальный фанатский проект.", "Unofficial fan project."),
         ["check.download.cf"] = ("Моды этой сборки скачиваются с CurseForge: лаунчер ведёт по шагам.", "The mods of this modlist download from CurseForge: the launcher guides you step by step."),
         ["home.r2.need"] = ("Нужны сама игра и дополнения, указанные у сборки.", "You need the game itself and the DLC listed for the modlist."),
-        // Advisor 11.12: the line sits under the big "Funky Launcher", so it does not start with the name again (used only there)
+        // the line sits under the big "Funky Launcher", so it does not start with the name again (used only there)
         ["home.r2.lead"] = ("Выбери игру, поставь готовую сборку по шагам и играй. Лаунчер и сборки бесплатные.", "Pick a game, install a ready modlist step by step and play. The launcher and the modlists are free."),
         ["home.r2.sup4"] = ("Нет Telegram|пиши на support@funkylauncher.com.", "Chat not working?|Email support@funkylauncher.com."),
         ["home.r2.about.link"] = ("О проекте: всё подробно ›", "About the project: all the details ›"),
-        ["lib.gta.sub"] = ("Сборка в бета-версии", "Modlist in beta"),
-        ["home.r2.gta.sub"] = ("сборка в бета-версии", "modlist in beta"),
         ["home.r2.touch.video"] = ("FunkyPlay делает один человек. Лучшая помощь: отзыв, подписка и твои видео из игры: пришли клип, он может попасть в наш ролик.", "FunkyPlay is made by one person. The best help is feedback, a follow and your gameplay videos: send a clip, it may end up in our video."),
         ["home.r2.clip"] = ("Прислать видео", "Send a video"),
         ["home.r2.clip.small1"] = ("Только своя запись, тебе есть 18 лет. Перед отправкой ты прочитаешь условия и поставишь галочку. Подробно в ", "Your own recording only, and you are 16 or older. Before sending you read the terms and tick the box. Details in the "),
@@ -397,7 +429,7 @@ public static class Loc
         ["start.brand"] = ("FunkyPlay · игры · моды · софт", "FunkyPlay · games · mods · software"),
         ["start.brand.nexus"] = ("FunkyPlay · игры · моды", "FunkyPlay · games · mods"),
         ["tile.mods"] = ("Сборки модов", "Mod packs"),
-        ["tile.mods.text"] = ("Neon Nights, Nova Nights и Atomic Nights: Cyberpunk 2077, Starfield и Fallout 4", "Neon Nights, Nova Nights and Atomic Nights: Cyberpunk 2077, Starfield and Fallout 4"),
+        ["tile.mods.text"] = ("Neon Nights, Runner Nights, Atomic Nights и Nova Nights: Cyberpunk 2077, Fallout 4 и Starfield", "Neon Nights, Runner Nights, Atomic Nights and Nova Nights: Cyberpunk 2077, Fallout 4 and Starfield"),
         ["tile.soft"] = ("Софт", "Software"),
         ["tile.soft.text"] = ("Полезные программы для игр и ПК", "Useful programs for games and PC"),
         ["tile.video"] = ("Видео и обзоры", "Videos and reviews"),
@@ -415,13 +447,55 @@ public static class Loc
         ["mods.count"] = ("Включено {0} из {1}", "{0} of {1} on"),
         ["mods.diff"] = ("изменено {0}", "{0} changed"),
         ["mods.core"] = ("нужен для работы сборки", "needed by the modlist"),
+        // "required" in the about file is the author's condition, not a framework
+        // the "Before installing" window. Texts 1-4 accepted, change only by the owner's word;
+        // the 18+ lines: (before.age.legal word for word)
+        ["before.title"] = ("Перед установкой", "Before installing"),
+        ["build.noadult.line"] = ("Без модов 18+", "Without 18+ mods"),
+        ["before.intro"] = ("Это нужно один раз. Дальше лаунчер проведёт по шагам.", "You only do this once. After that, the launcher guides you step by step."),
+        ["before.age.title"] = ("В сборке есть моды 18+", "This modlist has 18+ mods"),
+        ["before.age.text"] = ("Нагота и откровенная одежда.", "Nudity and revealing clothes."), // Neon Nights, Starfield
+        ["before.age.text.sexual"] = ("Нагота, откровенная одежда и сексуальные темы.", "Nudity, revealing clothes and sexual themes."), // Fallout 4
+        ["before.age.full"] = ("Мне есть 18, поставить целиком", "I’m 18 or older, install it all"),
+        ["before.age.none"] = ("Поставить без 18+", "Install without 18+"),
+        ["before.age.legal"] = ("Нажимая «Мне есть 18», ты подтверждаешь, что тебе исполнилось 18 и такой контент разрешён законом там, где ты живёшь.",
+            "By pressing “I’m 18 or older”, you confirm that you are 18 or older and that such content is legal where you live."),
+        ["before.age.full.title"] = ("Мне есть 18", "I’m 18 or older"),
+        ["before.age.none.title"] = ("Сборка без модов 18+", "The modlist without 18+ mods"),
+        ["before.age.none.hint"] = ("Уберём моды 18+ и те, что без них не работают. Остальные останутся", "We leave out the 18+ mods and the ones that need them. The rest stay"),
+        ["before.change"] = ("Изменить", "Change"),
+        ["before.ok"] = ("Готово", "Done"),
+        ["before.login.title"] = ("Вход в Nexus", "Log in to Nexus"),
+        ["before.login.hint"] = ("Откроется Wabbajack. В нём нажми Settings, потом Log in", "Wabbajack opens. There, click Settings, then Log in"),
+        ["before.login.go"] = ("Войти", "Log in"),
+        ["before.login.wj"] = ("Скачиваю Wabbajack: {0} %", "Downloading Wabbajack: {0}%"),
+        ["before.login.wait"] = ("Войди в окне Wabbajack: открой Settings, потом нажми Log in. Лаунчер заметит вход сам.", "In the Wabbajack window, open Settings, then click Log in. The launcher will notice on its own."),
+        ["before.login.fail"] = ("Wabbajack не открылся. Нажми «Войти» ещё раз. Причина: {0}", "Wabbajack did not open. Press “Log in” again. Reason: {0}"),
+        ["before.login.done"] = ("Вход выполнен", "Logged in"),
+        ["before.n18.title"] = ("Показ 18+ на Nexus", "Show 18+ on Nexus"),
+        ["before.n18.hint"] = ("Нажми «Открыть», включи на сайте показ контента для взрослых, вернись и нажми «Готово»", "Press “Open”, turn on adult content on the site, come back and press “Done”"),
+        ["before.n18.open"] = ("Открыть", "Open"),
+        ["before.path.title"] = ("В пути к папке есть русские буквы или пробелы", "The folder path has non-Latin letters or spaces"),
+        ["before.path.hint"] = ("С таким путём сборка на части компьютеров не запускается. Лучше так: {0}", "With a path like this, the modlist won't start on some PCs. Better: {0}"),
+        ["before.path.use"] = ("Поставить туда", "Use that folder"),
+        ["before.path.keep"] = ("Оставить", "Keep this one"),
+        ["before.files.title"] = ("Не хватает файлов игры", "Some game files are missing"),
+        ["before.files.hint"] = ("Нет: {0}. Сборка сделана под версию {1}, без них игра может не запуститься.", "Missing: {0}. The modlist is made for version {1}; without them the game may not start."),
+        // the second line: the expansions only where the modlist really needs one (a paid one it works without is not named)
+        ["before.files.check.dlc"] = ("Проверь файлы игры в магазине, где она куплена, и что дополнения установлены.", "Verify the game files in the store where you bought the game and check that the DLCs are installed."),
+        ["before.files.check"] = ("Проверь файлы игры в магазине, где она куплена.", "Verify the game files in the store where you bought the game."),
+        ["before.disk.title"] = ("Мало места на диске", "Not enough disk space"),
+        ["before.anyway"] = ("Всё равно ставить", "Install anyway"),
+        ["before.starting"] = ("Всё готово, начинаем установку", "All set, starting the install"),
+        ["setup.blocked"] = ("Пока нельзя: {0}", "Not yet: {0}"),
+        ["mods.required"] = ("обязателен по условию автора", "required by the author's terms"),
         ["mods.offbydefault"] = ("в сборке выключен по умолчанию", "off by default in the modlist"),
         ["mods.changed"] = ("изменено тобой", "changed by you"),
         ["mods.reset"] = ("Как в сборке", "As in the modlist"),
         ["mods.cancel"] = ("Отмена", "Cancel"),
         ["mods.save"] = ("Сохранить", "Save"),
         ["mods.saves.warn"] = ("Ты выключаешь моды с плагинами:\n{0}\n\nСохранения, начатые с ними, могут не загрузиться или работать с ошибками. Продолжить?", "You are turning off mods with plugins:\n{0}\n\nSaves started with them may not load or may break. Continue?"),
-        // 0.1.31 (Main 12.12): mods the launcher installed that are off and no list wants (texts: Copywriter)
+        // 0.1.31: mods the launcher installed that are off and no list wants
         ["mods.unused.line"] = ("Выключенные моды сборки занимают {0} на диске ({1} шт.). Лаунчеру они больше не нужны.", "Switched-off modlist mods take {0} on disk (mods: {1}). The launcher no longer needs them."),
         ["mods.unused.button"] = ("Убрать в корзину", "Move to Recycle Bin"),
         ["mods.unused.ask"] = ("Эти моды выключены, и сборка их больше не включает:\n{0}\n\nОни уйдут в корзину Windows, освободится {1}. Вернуть их можно из корзины. Если позже включишь их снова, лаунчер скачает их заново. Твои моды и профили не трогаем. Убрать?", "These mods are off and the modlist no longer turns them on:\n{0}\n\nThey go to the Windows Recycle Bin and free {1}. You can restore them from the Recycle Bin. If you turn them on again later, the launcher downloads them again. Your own mods and profiles are not touched. Move them?"),
@@ -435,13 +509,80 @@ public static class Loc
         ["mods.open"] = ("Открыть список", "Open the list"),
         ["mods.page"] = ("Страница мода", "Mod page"),
         ["mods.author"] = ("Автор: {0}", "Author: {0}"),
+        // "Funky's modlist" or "Make it yours". Texts of the mockup we approved
+        // the ones with a draft mark are not in the mockup.
+        ["build.title"] = ("Выбери сборку", "Pick a modlist"),
+        ["build.hint"] = ("Можно поставить как есть или собрать самому.", "Install it as it is or build it yourself."),
+        ["build.label"] = ("Состав сборки", "Modlist"),
+        ["build.stable"] = ("Проверено на стабильность", "Tested for stability"),
+        ["build.more"] = ("Подробнее", "Details"),
+        ["build.less"] = ("Свернуть", "Hide"),
+        ["build.current"] = ("Текущая", "Current"),
+        ["build.current.text"] = ("Твои моды и сохранения на месте.", "Your mods and saves are all here."),
+        ["build.installed"] = ("Установлена", "Installed"),
+        ["inst.wj.overinstall"] = ("В этой папке уже стоит сборка. Установка поверх стёрла бы твои моды и профили, поэтому лаунчер её не начал. Выбери пустую папку.", "There's already a modlist in this folder. Installing over it would erase your mods and profiles, so the install didn't start. Pick an empty folder."),
+        ["inst.wj.reinstall.title"] = ("Переустановить сборку?", "Reinstall the modlist?"),
+        ["inst.wj.reinstall.text"] = ("Сотрётся всё, чего нет в сборке: твои моды, созданные тобой профили и изменённые настройки. Сохранения и скачанные архивы останутся.", "Everything that isn't part of the modlist will be erased: your mods, the profiles you made and changed settings. Your saves and downloaded archives stay."),
+        ["inst.wj.reinstall.yes"] = ("Переустановить", "Reinstall"),
+        ["inst.wj.reinstall.no"] = ("Отмена", "Cancel"),
+        ["mods.custom.title"] = ("Собери сам", "Build it yourself"),
+        ["mods.custom.hint"] = ("Моды с замком обязательные, они всегда включены. Остальные добавляй на свой вкус. Пока мод выключен, лаунчер его не скачивает.", "Locked mods are required and always on. Add the rest as you like. A mod that's switched off isn't downloaded."),
+        ["mods.core.custom"] = ("обязательный", "required"),
+        ["mods.alloff"] = ("Только обязательные", "Required only"),
+        ["mods.neededfor"] = ("нужен для «{0}»", "needed for “{0}”"),
+        ["mods.auto"] = ("включается и выключается автоматически", "switches on and off automatically"),
+        ["mods.conflict.title"] = ("Вместе не работают", "They don't work together"),
+        ["mods.conflict"] = ("«{0}» не работает вместе с {1}. Оставить «{0}», а {1} выключить?", "“{0}” doesn't work with {1}. Keep “{0}” and switch off {1}?"),
+        ["mods.conflict.yes"] = ("Оставить", "Keep"),
+        ["mods.offwith.title"] = ("Выключить вместе?", "Switch off together?"),
+        ["mods.offwith"] = ("Без «{0}» не работает:\n{1}\n\nВыключить всё вместе?", "Won't work without “{0}”:\n{1}\n\nSwitch it all off?"),
+        ["mods.offwith.yes"] = ("Выключить", "Switch off"),
+        ["build.side.note"] = ("Поставится в отдельную папку. Текущая сборка останется как есть.", "Installs into its own folder. Your current modlist stays as it is."),
+        ["build.side.title"] = ("Установить отдельно", "Install separately"),
+        ["build.side.space"] = ("Поставится в папку:\n{0}\nЗаймёт на диске около {1} ГБ.\nТекущая сборка останется как есть.", "It will be installed in:\n{0}\nIt will take about {1} GB of disk space.\nYour current modlist stays as it is."),
+        ["build.side.nospace"] = ("На диске {0} не хватает места: нужно около {1} ГБ, свободно {2} ГБ. Установка не началась, текущая сборка осталась как есть.", "Not enough space on {0}: about {1} GB needed, {2} GB free. The installation didn't start, and your current modlist is as it was."),
+        ["build.funky"] = ("Сборка Funky", "Funky's modlist"),
+        ["build.selected"] = ("Выбрано", "Selected"),
+        ["build.tested"] = ("Проверено на", "Tested on"), // not used: no window shows it (kept for later)
+        ["build.cpu"] = ("Процессор", "Processor"),
+        ["build.gpu"] = ("Видеокарта", "Graphics card"),
+        ["build.ram"] = ("Оперативная память", "RAM"),
+        ["mods.h.ram"] = ("Оперативная\nпамять", "RAM"), // two lines, the column stays narrow
+        ["build.cpu.v"] = ("Intel Core i7-13700HX", "Intel Core i7-13700HX"),
+        ["build.gpu.v"] = ("GeForce RTX 4080 Laptop, 12 ГБ видеопамяти", "GeForce RTX 4080 Laptop, 12 GB of video memory"),
+        ["build.ram.v"] = ("32 ГБ", "32 GB"),
+        ["build.custom"] = ("Собери сам", "Build it yourself"),
+        ["build.custom.text"] = ("Включены только обязательные моды. Остальные выбираешь сам.", "Only the required mods are on. You pick the rest."),
+        ["build.custom.open"] = ("Открыть список модов", "Open the mod list"),
+        ["build.get.ask"] = ("Не скачано включённых модов: {0}, это около {1}. Скачать сейчас?", "Mods that are on but not downloaded yet: {0}, about {1}. Download them now?"),
+        ["build.get.yes"] = ("Скачать", "Download"),
+        ["build.get.no"] = ("Позже", "Later"),
+        ["build.get.running"] = ("Скачиваю включённые моды", "Downloading the mods you switched on"),
+        ["build.get.done"] = ("Включённые моды скачаны.", "The mods you switched on are downloaded."),
+        ["build.saved"] = ("Список модов сохранён.", "Mod list saved."),
+        ["mods.hint2"] = ("Включай и выключай моды. Выключенный мод, которого ещё нет на диске, лаунчер не скачивает. Моды с замком нужны остальным: их не выключить и не удалить.", "Switch mods on and off. A switched-off mod that isn't on disk yet is not downloaded. Mods with a lock are needed by the others: they can't be switched off or deleted."),
+        ["mods.count2"] = ("Включено {0} из {1} · не скачано {2}", "{0} of {1} on · {2} not downloaded"),
+        ["mods.h.mod"] = ("Мод", "Mod"),
+        ["mods.h.load"] = ("Нагрузка на ПК", "PC load"),
+        ["mods.h.on"] = ("Вкл.", "On"),
+        ["mods.lvl0"] = ("низкая", "low"),
+        ["mods.lvl1"] = ("средняя", "medium"),
+        ["mods.lvl2"] = ("высокая", "high"),
+        ["mods.infunky"] = ("в сборке Funky", "in Funky's modlist"),
+        ["mods.notfunky"] = ("не входит в сборку Funky", "not in Funky's modlist"),
+        ["mods.off.notdl"] = ("не скачан, {0}", "not downloaded, {0}"), // (sample d)
+        ["mods.off.notdl.nosize"] = ("не скачан", "not downloaded"), // (sample d)
+        ["mods.off.ondisk"] = ("выключен · лежит на диске, {0}", "off · on disk, {0}"), // not used: no window shows it (kept for later)
+        ["mods.delete"] = ("Удалить", "Delete"),
+        ["mods.delete.ask"] = ("Удалить мод «{0}»?", "Delete the mod “{0}”?"),
+        ["mods.delete.text"] = ("Файлы мода ({0}) уйдут в корзину Windows. Если потом снова включишь мод, лаунчер скачает его заново.", "The mod's files ({0}) go to the Windows Recycle Bin. If you switch the mod on again later, the launcher downloads it again."),
         ["about.side"] = ("О проекте", "About"),
         ["about.side.tip"] = ("Кто делает Funky Launcher и сборки, как прислать отзыв или ошибку", "Who makes Funky Launcher and the modlists, how to send feedback or a bug"),
         ["site.tip"] = ("Наш сайт: сборки, инструкции, ответы на вопросы", "Our site: modlists, guides, FAQ"),
         ["site.name"] = ("Сайт", "Website"),
         ["site.modlist"] = ("Страница сборки на сайте", "Modlist page on the site"),
-        // 0.1.30 (Copywriter 10.12, accepted by the Advisor; item 1 worded to what the code does)
-        ["start.whatsnew.items"] = ("• Cyberpunk 2.51: у Neon Nights теперь два варианта, под игру 2.5 и бета под 2.51. Лаунчер сам видит версию игры и подсвечивает твой. Часть модов в бете пока выключена, на 2.5 всё как раньше.\n• Neon Nights 0.1.12: 137 новых модов.\n• Atomic Nights 0.1.6: 52 новых мода, всего теперь 230.\n• Nova Nights 0.1.4: 55 новых модов.\n• Neon Nights: русскую озвучку DreamVoice для Phantom Liberty теперь можно поставить из лаунчера. Архив скачиваешь у авторов, остальное лаунчер делает сам.\n• Меньше лишнего на диске: лаунчер находит выключенные моды, которые сборке больше не нужны, и по кнопке «Убрать в корзину» в «Модах сборки» отправляет их в корзину Windows.\n• Авторы модов: в списке модов сборки видно, кто что сделал.\n• Новый вид: игры сразу на первом экране, список модов и проверка твоего ПК доступны ещё до установки, а новую версию сборки видно прямо на странице игры.\n• И ещё: названия модов вместо имён файлов, «Отчёт об ошибке» берёт журналы всех игр, большие загрузки после обрыва продолжаются с того же места.", "• Cyberpunk 2.51: Neon Nights now comes in two variants, for game 2.5 and a beta for 2.51. The launcher sees your game version and highlights yours. Some mods are off in the beta for now, on 2.5 everything stays as before.\n• Neon Nights 0.1.12: 137 new mods.\n• Atomic Nights 0.1.6: 52 new mods, 230 in total.\n• Nova Nights 0.1.4: 55 new mods.\n• Less clutter on disk: the launcher finds switched-off mods the modlist no longer needs, and \"Move to Recycle Bin\" in the mods window sends them to the Windows Recycle Bin.\n• Mod authors: the mod list now shows the author next to the mod.\n• New look: your games are right on the first screen, you can browse the mod list and check your PC before you install, and a new modlist version shows right on the game page.\n• Also: mod names instead of file names, \"Error report\" collects crash logs for every game, and large downloads resume after a break."),
+        // 0.1.30
+        ["start.whatsnew.items"] = ("• Новый экран установки: три карточки, «Сборка Funky», «Собери сам» и «Текущая». Версий графики больше нет.\n• Cyberpunk 2.51: теперь есть сборка Runner Nights. Neon Nights остаётся для игры 2.5, лаунчер сам предложит нужную.\n• Fallout 4 и Starfield: новая «Сборка Funky». При обновлении можно взять сохранения из текущей сборки.\n• GTA V: сборка больше не в бете.\n• Ручная загрузка без Premium: на странице мода один раз нажимаешь «Slow download», дальше лаунчер ведёт сам.\n• Установку можно приостановить, большие файлы докачиваются с места обрыва.\n• Ошибки написаны простыми словами, а «Собрать отчёт об ошибке» есть на главной.\n• Лаунчер может отправлять статистику без имени и почты, только если ты разрешишь. Выключается в настройках.", "• A new install screen: three cards, \"Funky's modlist\", \"Build it yourself\" and \"Current\". The graphics versions are gone.\n• Cyberpunk 2.51: Runner Nights is here. Neon Nights stays for game version 2.5, and the launcher offers the right one.\n• Fallout 4 and Starfield: a new \"Funky's modlist\". When you update, you can take your saves from the current modlist.\n• GTA V: the modlist is out of beta.\n• Manual download without Premium: press \"Slow download\" once on a mod's page, and the launcher guides you from there.\n• You can pause an install, and big files pick up where they stopped.\n• Errors are written in plain words, and \"Make an error report\" is on the main page.\n• The launcher can send statistics without your name or email, only if you allow it. You can switch it off in Settings."),
         ["start.support"] = ("Поддержка", "Support"),
         ["start.support.text"] = ("Что-то не работает? Собери отчёт и отправь его нам в Telegram, разберёмся.", "Something not working? Make a report and send it to us in the Support chat. We'll take a look."),
         ["start.support.text.nexus"] = ("Что-то не работает? Нажми «Собрать отчёт об ошибке» и напиши в комментариях на странице лаунчера на Nexus Mods, разберёмся.", "Something not working? Press \"Make an error report\" and write in the comments on the launcher's Nexus Mods page, we'll sort it out."),
@@ -475,8 +616,9 @@ public static class Loc
         ["setup.back"] = ("← Библиотека", "← Library"),
         ["setup.update"] = ("Обновить до {0}", "Update to {0}"),
         ["setup.update.note"] = ("Новая версия {0} поставится в отдельную папку {1}. Текущая версия {2} останется: если новая не запустится, в библиотеке можно вернуться к старой. Уже скачанные моды повторно не качаются.", "The new version {0} goes into a separate folder {1}. The current version {2} stays: if the new one does not start, you can go back in the library. Mods you already downloaded are not downloaded again."),
-        // 0.1.27 (Copywriter + Legal 04.12): a Nexus-list modlist updates in place, in the same folder
+        // 0.1.27: a Nexus-list modlist updates in place, in the same folder
         ["setup.update.note.inplace"] = ("Сборка обновится до версии {0} на месте, в той же папке {1}. Заново скачаются только изменённые моды. Прошлая версия {2} сохранится внутри сборки: если новая не запустится, вернись к ней в библиотеке.", "The modlist updates to version {0} in place, in the same folder {1}. Only the changed mods are downloaded again. The previous version {2} is kept inside the modlist: if the new one does not start, go back to it in the library."),
+        ["setup.update.doors"] = ("В новой сборке мод Place Doors Yourself выключен. Если на твоём корабле стоят его люки, лестницы или коридоры, сначала убери их в редакторе корабля в сборке «Текущая» и сохранись. Когда новая сборка установится, нажми «Взять сохранения из текущей сборки». Хочешь оставить эти детали? Включи мод в «Собери сам» до того, как загрузишь сохранение в новой сборке. Если загрузишь старое сохранение, не включив мод, игра напишет, что нет файлов PlaceDoorsYourself.esm и Patch-SPE-PDY.esm. Это не поломка: загрузку можно продолжить, с корабля пропадёт только то, что ты ставил этим модом.", "Place Doors Yourself is off in the new modlist. If your ship uses its doors, ladders or passways, first remove them in the ship builder in your “Current” modlist and save. Once the new one is installed, press “Take saves from the current modlist”. Want to keep these parts? Turn the mod on in “Build it yourself” before you load a save in the new modlist. If you load an old save without turning the mod on, the game will say that PlaceDoorsYourself.esm and Patch-SPE-PDY.esm are missing. Nothing is broken: you can continue loading, and only what you placed with this mod will be gone from your ship."),
         ["setup.verify.small"] = ("Проверить файлы", "Verify files"),
         ["inst.update.done"] = ("Готово! Версия {0} установлена. Прошлая версия сохранена: к ней можно вернуться в библиотеке.", "Done! Version {0} is installed. The previous version is kept: you can go back to it in the library."),
 
@@ -487,7 +629,7 @@ public static class Loc
         ["lib.rollback.title"] = ("Сменить версию", "Switch version"),
         ["lib.rollback.confirm"] = ("Переключиться на версию {0}?\n\nПапка: {1}\n\nТекущая версия {2} останется на диске: на неё можно вернуться так же.", "Switch to version {0}?\n\nFolder: {1}\n\nThe current version {2} stays on disk: you can switch back the same way."),
         ["lib.rollback.done"] = ("Готово: теперь играем на версии {0}.", "Done: now playing version {0}."),
-        // 0.1.19 (draft, for the Copywriter): a modlist updated in place goes back to the kept version
+        // 0.1.19: a modlist updated in place goes back to the kept version
         ["lib.rollback.inplace"] = ("Вернуться к версии {0}?\n\nМоды, которые поменяло обновление, и порядок модов станут как в {0}. Ничего не скачивается.\n\nВерсия {1} останется на диске: на неё можно вернуться той же кнопкой или кнопкой «Обновить».", "Go back to version {0}?\n\nThe mods the update changed and the mod order become as in {0}. Nothing is downloaded.\n\nVersion {1} stays on disk: you can go back to it with the same button or with Update."),
         ["lib.versions.other"] = ("Другие версии…", "Other versions…"),
         ["lib.versions.hide"] = ("Скрыть другие версии", "Hide other versions"),
@@ -495,12 +637,15 @@ public static class Loc
         ["lib.deleteold.copy"] = ("Удалить старую копию", "Delete the old copy"),
         ["lib.deleteold.size"] = ("Удалить старую копию (освободит {0} ГБ)", "Delete the old copy (frees {0} GB)"),
         ["lib.deleteold"] = ("Удалить прошлую версию", "Delete previous version"),
-        ["lib.deleteold.confirm"] = ("Удалить прошлую версию {0}?\n\nПапка: {1}\n\nЭто нельзя отменить. Скачанные архивы модов не удаляются.", "Delete previous version {0}?\n\nFolder: {1}\n\nThis cannot be undone. Downloaded mod archives are kept."),
+        ["lib.deleteold.confirm"] = ("Удалить прошлую версию {0}?\n\nСначала лаунчер переложит твои сохранения и настройки игры из неё в «Отложенные сохранения» на странице «Установка и проверка».\n\nПотом папка {1} удалится вместе с модами, вернуть её будет нельзя. Скачанные архивы модов останутся.", "Delete the previous version {0}?\n\nFirst the launcher moves your saves and game settings from it to “Set-aside saves” on the “Install and verify” page.\n\nThen the folder {1} is deleted along with its mods, and this can't be undone. Downloaded mod archives are kept."),
+        ["inst.verify.nolists"] = ("Проверку не делаю: не загрузился список модов твоей версии {0}, а сверять с новой нельзя. В папке сборки ничего не изменено. Проверь интернет и попробуй ещё раз.", "Check skipped: the mod list for your version {0} didn't load, and comparing with the new one would be wrong. Nothing in the modlist folder was changed. Check your internet connection and try again."),
+        ["lib.deleteold.shared"] = ("Прошлую версию не удаляю: в её папке лежит текущая сборка ({0}).", "Not deleting the previous version: your current modlist is inside its folder ({0})."),
+        ["lib.deleteold.savesfail"] = ("Ничего не удалил: не получилось отложить сохранения прошлой версии ({0}).", "Nothing was deleted: couldn't set aside the saves from the previous version ({0})."),
         ["lib.deleting"] = ("Удаляем прошлую версию…", "Deleting the previous version…"),
         ["lib.deleted"] = ("Прошлая версия удалена.", "Previous version deleted."),
         ["lib.delete.error"] = ("Не удалось удалить: {0}", "Could not delete: {0}"),
 
-        // 18+ add-on (texts from Моддинг\Юридические\Схема 18+.md, 3.2–3.3)
+        // 18+ add-on
         ["addon.line.off"] = ("Дополнение 18+ · выключено", "18+ add-on · off"),
         ["addon.line.on"] = ("Дополнение 18+ · включено", "18+ add-on · on"),
         ["addon.line.reapply"] = ("Дополнение 18+ · нужно применить снова", "18+ add-on · needs to be applied again"),
@@ -536,7 +681,7 @@ public static class Loc
         ["trans.err.mo2"] = ("Закрой Mod Organizer 2 и нажми «Пересобрать русские названия».", "Close Mod Organizer 2 and press \"Rebuild the Russian names\"."),
         ["comp.lang.working"] = ("Ставлю русскую версию…", "Installing the Russian version…"),
         ["comp.lang.done.ru"] = ("Готово: русская версия включена ({0}). Можно играть.", "Done: Russian is on ({0}). You can play."),
-        ["comp.lang.done.en"] = ("Готово: английская версия сборки. Переводы выключены, файлы остались: вернуть русскую можно в любой момент.", "Done: the modlist is in English. Translations are off (files kept): switch back any time."),
+        ["comp.lang.done.en"] = ("Готово: английская версия сборки. Переводы выключены, файлы остались: вернуть русскую можно в любой момент.", "Done: the modlist is in English."),
         ["comp.lang.notdownloaded"] = ("Не удалось скачать переводов: {0}. Эти моды останутся на английском. Нажми «Применить изменения» ещё раз позже.", "Translations not downloaded: {0}. Those mods stay in English. Try \"Apply changes\" again later."),
         ["addon.about"] = ("Контент для взрослых к сборке {0}. Выключено по умолчанию. Только для игроков старше 18 лет.", "Adult content for the {0} modlist. Off by default. For players aged 18 or older only."),
         ["addon.enable"] = ("Включить…", "Enable…"),
@@ -594,9 +739,10 @@ public static class Loc
         ["play.watch"] = ("Игра запускается. Лаунчер следит за запуском: если что-то пойдёт не так, подскажет, что делать.", "The game is starting. The launcher is watching: if something goes wrong, it will tell you what to do."),
 
         ["problem.notstarted.title"] = ("Игра не запустилась", "The game did not start"),
+        ["problem.notstarted.text.gta"] = ("Лаунчер запустил GTA 5, но игра так и не открылась за 5 минут.", "The launcher started GTA 5, but the game did not open within 5 minutes."),
         ["problem.notstarted.text"] = ("Mod Organizer открылся, но игра так и не стартовала за 3 минуты.", "Mod Organizer opened, but the game did not start within 3 minutes."),
         ["problem.early.title"] = ("Игра закрылась сразу после запуска", "The game closed right after starting"),
-        ["problem.early.text"] = ("Игра проработала всего {0} с. Похоже, что-то мешает модам загрузиться.", "The game ran for only {0} s. Something seems to stop the mods from loading."),
+        ["problem.early.text"] = ("Игра проработала всего {0} с. Возможно, что-то мешает модам загрузиться.", "The game ran for only {0} s. Maybe something stops the mods from loading."),
         ["problem.crash.title"] = ("Игра вылетела", "The game crashed"),
         ["problem.crash.text"] = ("Игра закрылась с ошибкой через {0} мин. Если это случилось один раз, просто запусти снова.", "The game closed with an error after {0} min. If it happened once, just start it again."),
         ["problem.help"] = ("Что можно сделать:\n• Починить: лаунчер проверит файлы сборки и подскажет, как вернуть испорченные. Скачанные архивы уже есть, интернет почти не нужен.\n• Вернуться к прошлой версии: если недавно обновлял сборку.\n• Собрать отчёт и отправить его в поддержку (@FunkyLauncherBot в Telegram).", "What you can do:\n• Repair: the launcher checks the modlist files and helps restore damaged ones. The archives are already downloaded, so almost no internet is needed.\n• Go back to the previous version: if you recently updated the modlist.\n• Press \"Make a report\", then send it in the Support chat (left menu) or email it to support@funkylauncher.com."),
@@ -606,7 +752,13 @@ public static class Loc
         ["problem.rollback"] = ("Вернуться к версии {0}", "Back to version {0}"),
         ["problem.report"] = ("Собрать отчёт", "Make a report"),
         ["problem.close"] = ("Закрыть", "Close"),
-        // 0.1.18: "Run as administrator" on the game exe → MO2 error 740 (support #142); texts by the Copywriter 21.11
+        // only a cause the launcher really found, one main button. Accepted 17.12
+        ["problem.why.files"] = ("Не хватает файлов сборки: {0} ({1}). Возможно, их убрал антивирус.", "Some modlist files are missing: {0} ({1}). Your antivirus may have removed them."),
+        ["problem.why.crash"] = ("Игра оставила отчёт о вылете. Отправь его в поддержку, мы разберём причину.", "The game left a crash report. Send it to support and we'll look into the cause."),
+        ["problem.why.none"] = ("Лаунчер не нашёл причину. Отправь отчёт в поддержку, мы посмотрим.", "The launcher found no cause. Send a report to support and we'll take a look."),
+        ["problem.files.button"] = ("Вернуть файлы", "Restore the files"),
+        ["problem.send"] = ("Отправить отчёт в поддержку", "Send a report to support"),
+        // 0.1.18: "Run as administrator" on the game exe → MO2 error 740 (support #142); texts by the
         ["admin.flag.title"] = ("{0}: права администратора", "{0}: administrator rights"),
         ["admin.flag.hint"] = ("Из-за этой галочки Mod Organizer не запускает игру (ошибка 740). Нажми «Снять галочку»: уберём только её.", "This tick stops Mod Organizer from starting the game (error 740). Press “Remove the tick”: we remove only that."),
         ["admin.flag.text"] = ("У файла игры {0} стоит галочка «Запускать эту программу от имени администратора». Из-за неё Mod Organizer не может запустить игру: Windows отвечает ошибкой 740.\n\nСнять галочку? Уберём только её, больше ничего не изменится. Если Windows спросит разрешение, нажми «Да».", "The game file {0} has the “Run this program as an administrator” tick. Because of it Mod Organizer can't start the game: Windows answers with error 740.\n\nRemove the tick? We remove only that, nothing else changes. If Windows asks for permission, press “Yes”."),
@@ -615,7 +767,7 @@ public static class Loc
         ["admin.flag.left"] = ("Галочку снять не получилось.", "Couldn't remove the tick."),
         ["admin.flag.uac"] = ("Windows не дала разрешение: галочка осталась.", "Windows didn't give permission: the tick is still there."),
         ["admin.flag.steps"] = ("Как снять вручную: открой папку {1}, нажми правой кнопкой на {0} → «Свойства» → «Совместимость» и сними галочку «Запускать эту программу от имени администратора». Если она серая, нажми «Изменить параметры для всех пользователей» и сними её там. Потом «ОК».", "To do it by hand: open the folder {1}, right-click {0} → Properties → Compatibility and untick “Run this program as an administrator”. If it is greyed out, press “Change settings for all users” and untick it there. Then OK."),
-        // iOS style (Design 11.12, Advisor's accepted changes)
+        // iOS style
         ["start.choose"] = ("Выбрать игру", "Choose a game"),
         ["lib.notinstalled"] = ("Не установлено", "Not installed"),
         ["lib.notinstalled.size"] = ("Не установлено · {0} ГБ", "Not installed · {0} GB"),
@@ -624,6 +776,8 @@ public static class Loc
         ["lib.pccheck"] = ("Потянет ли мой ПК?", "Can my PC run it?"),
         ["lib.update.plate"] = ("Прошлое обновление: {0} → {1}", "Last update: {0} → {1}"),
         ["lib.chip.available"] = ("есть {0}", "{0} available"),
+        // "Current" has no Update; the new version is Funky's modlist beside it
+        ["lib.chip.funky"] = ("есть «Сборка Funky» {0}", "Funky's modlist {0} is out"),
         ["lib.update.added"] = ("добавлено {0}", "added {0}"),
         ["lib.update.removed"] = ("убрано {0}", "removed {0}"),
         ["lib.update.updated"] = ("обновлено {0}", "updated {0}"),
@@ -658,9 +812,9 @@ public static class Loc
         ["home.folder"] = ("Папка сборки", "Modlist folder"),
         ["home.mo2"] = ("Менеджер модов (MO2)", "Mod manager (MO2)"),
         ["home.news"] = ("Новости FunkyPlay", "FunkyPlay news"),
-        ["home.news.all"] = ("Все новости в Telegram ›", "All news in Telegram ›"),
+        ["home.news.all"] = ("Все новости на сайте ›", "All news on the site ›"), // we OK
         ["home.news.loading"] = ("Загружаем новости…", "Loading news…"),
-        ["home.news.empty"] = ("Новостей пока нет: канал скоро откроется.", "No news yet: the channel opens soon."),
+        ["home.news.empty"] = ("Новости не загрузились. Они появятся, когда сайт ответит.", "The news did not load. It will show up once the site answers."), // EN "It"
         ["home.status"] = ("Статус", "Status"),
         ["home.ready"] = ("Готово к игре", "Ready to play"),
         ["home.notready"] = ("Сборка не установлена", "Modlist not installed"),
@@ -677,9 +831,9 @@ public static class Loc
         ["inst.found.ok"] = ("Сборка проверена: всё совпадает с оригиналом. Можно играть!", "The modlist is checked: everything matches the original. You can play!"),
         ["inst.found.fail"] = ("В найденной сборке есть проблемы ({0}). Лучше нажать «Установить заново».", "The found modlist has problems ({0}). Better press “Install again”."),
         ["lib.found"] = ("Найдена сборка в {0}: открой «Установка и проверка»", "A modlist was found in {0}: open “Install and verify”"),
-        // 0.1.27 (Copywriter + Legal 04.12): an install the launcher started and that stopped
-        ["setup.resume"] = ("Продолжить установку", "Continue install"),
-        ["setup.resume.note"] = ("Установка в папку {0} остановилась, не закончившись. Нажми «Продолжить установку»: уже скачанные моды повторно не качаются, лаунчер докачает остальное и закончит сборку.", "The install into {0} stopped before it finished. Press “Continue install”: mods you already downloaded are not downloaded again, and the launcher gets the rest and finishes the modlist."),
+        // 0.1.27: an install the launcher started and that stopped
+        ["setup.resume"] = ("Продолжить", "Continue"),
+        ["setup.resume.note"] = ("Установка в папку {0} остановилась, не закончившись. Нажми «Продолжить»: уже скачанные моды повторно не качаются, лаунчер докачает остальное и закончит сборку.", "The install into {0} stopped before it finished. Press “Continue”: mods you already downloaded are not downloaded again, and the launcher gets the rest and finishes the modlist."),
         ["lib.resume"] = ("Установка остановилась: продолжи её на странице «Установка и проверка»", "The install stopped: continue it on the “Install and verify” page"),
         ["lib.stopped"] = ("Установка остановлена", "Install stopped"),
         ["lib.continue"] = ("Продолжить", "Continue"),
@@ -691,9 +845,9 @@ public static class Loc
         ["setup.gamefolder"] = ("Папка игры…", "Game folder…"),
         ["setup.gamefolder.title"] = ("Где установлена {0}? Выбери папку, в которой лежит {1}", "Where is {0} installed? Pick the folder with {1}"),
         ["setup.gamefolder.bad"] = ("В этой папке нет {0}. Выбери папку игры, где лежит этот файл.", "There is no {0} in this folder. Pick the game folder that has this file."),
-        // 0.1.19 (draft, for the Copywriter): the red "game not found" row with its own button
+        // 0.1.19: the red "game not found" row with its own button
         ["check.game.pick"] = ("Лаунчер не нашёл {0} сам. Нажми «Указать папку игры» и выбери папку, где лежит {0}.", "The launcher couldn't find {0} by itself. Press “Show the game folder” and pick the folder with {0}."),
-        // 0.1.19: game files check — texts by the Copywriter, approved by the legal chat 21.11
+        // 0.1.19: game files check — texts by us, approved by the legal chat 21.11
         ["check.files.ok"] = ("Файлы игры совпадают с версией {0}", "Game files match version {0}"),
         ["check.files.missing"] = ("Не хватает файлов игры: {0}", "Some game files are missing: {0}"),
         ["check.files.missing.hint"] = ("Не хватает: {0}. Сборка может не запуститься.", "Missing: {0}. The modlist may not start."),
@@ -703,11 +857,11 @@ public static class Loc
         ["files.warn.cancel"] = ("Отмена", "Cancel"),
         ["disk.short.title"] = ("Мало места на диске", "Low disk space"),
         ["disk.short.text"] = ("Может не хватить места:\n{0}\n\nЕсли место закончится посреди установки, сборка останется недоделанной. Освободи место (например, почисти «Загрузки» или корзину) или выбери другую папку.", "There may not be enough space:\n{0}\n\nIf the disk fills up mid-install, the modlist is left half-done. Free some space (e.g. Downloads or the Recycle Bin) or choose another folder."),
-        ["disk.short.line"] = ("• диск {0}: свободно {1} ГБ, нужно около {2} ГБ", "• drive {0}: {1} GB free, about {2} GB needed"),
+        ["disk.short.line"] = ("• на диске {0} свободно {1} ГБ, нужно около {2} ГБ", "• drive {0} has {1} GB free, about {2} GB needed"), // the drive comes as "C:", no second colon
         ["disk.short.go"] = ("Всё равно продолжить", "Continue anyway"),
         ["disk.short.cancel"] = ("Отмена", "Cancel"),
         ["check.game.pickbtn"] = ("Указать папку игры", "Show the game folder"),
-        ["check.game.copies"] = ("Нашли {0} копии: {1}", "Found {0} copies: {1}"),
+        ["check.game.copies"] = ("Найдено несколько копий {1}: {0}", "Found {0} copies of {1}"),
         ["check.game.copies.hint"] = ("Сейчас выбрана {0} (версия {1}). Если играешь в другую: нажми «Выбрать копию».", "Now using {0} (version {1}). If you play another one, press “Pick a copy”."),
         ["check.game.copies.btn"] = ("Выбрать копию", "Pick a copy"),
         ["check.game.copies.pick"] = ("Какую копию {0} использовать для сборки?", "Which copy of {0} should the modlist use?"),
@@ -717,7 +871,7 @@ public static class Loc
         ["setup.gamefolder.empty"] = ("Выбранная папка пустая.", "The picked folder is empty."),
         ["check.list.ok"] = ("Файлов в списке сборки: {0}", "Files in the modlist: {0}"),
         ["check.list.no"] = ("Список модов сборки не найден", "Modlist mod list not found"),
-        // 06.12 (support #435): a Nexus modlist's list is downloaded — when it is missing the server did not answer
+        // (support #435): a Nexus modlist's list is downloaded — when it is missing the server did not answer
         ["check.list.net"] = ("Не удалось скачать список модов сборки: сервер не ответил вовремя. Проверь интернет и нажми ещё раз: лаунчер повторит загрузку.",
             "Could not download the modlist's mod list: the server did not answer in time. Check your internet and press again: the launcher will retry."),
         ["check.list.net.hint"] = ("Лаунчер скачивает список при запуске и перед установкой. Если сеть медленная, просто нажми «Проверить ещё раз».",
@@ -731,45 +885,21 @@ public static class Loc
         ["shader.done"] = ("Кэш шейдеров сброшен: удалено файлов {0} ({1} МБ). Первый запуск будет дольше.", "Shader cache reset: files deleted {0} ({1} MB). The first start will take longer."),
         ["shader.skipped"] = ("Занятых файлов пропущено: {0}.", "Files in use skipped: {0}."),
         ["shader.empty"] = ("Кэш шейдеров уже пустой", "The shader cache is already empty"),
-        // 0.1.19: full graphics / light version — texts by the Copywriter 21.11, the badge from the Design mock-up
-        ["gfx.title"] = ("Выбери версию графики", "Choose the graphics version"),
-        ["gfx3.title"] = ("Выбери версию сборки", "Choose the modlist version"),
-        ["gfx3.load"] = ("Нагрузка на ПК:", "PC load:"),
+        // 0.1.19: full graphics / light version — texts by the, the badge from us mock-up
         ["gfx3.standard"] = ("Стандартная", "Standard"),
         ["gfx3.high"] = ("Высокая", "High"),
         ["gfx3.ultra"] = ("Ультра", "Ultra"),
-        ["gfx3.standard.hint"] = ("стандартная. Без тяжёлой графики и части фоновых модов, меньше просадок на слабых ПК.", "standard. No heavy graphics and fewer background mods, fewer stutters on weaker PCs."),
-        ["gfx3.high.hint"] = ("высокая. Все моды, кроме самой тяжёлой графики.", "high. All mods except the heaviest graphics."),
-        ["gfx3.ultra.hint"] = ("ультра. Все моды сборки, в том числе тяжёлая графика.", "ultra. Every mod of the modlist, heavy graphics included."),
-        ["gfx3.recommend"] = ("Твой ПК: {0}, советуем «{1}»", "Your PC: {0}, we recommend {1}"),
-        ["gfx3.why.vram"] = ("видеопамять {0} ГБ", "{0} GB of video memory"),
-        ["gfx3.why.ram"] = ("оперативная память {0} ГБ", "{0} GB of RAM"),
-        ["gfx3.why.cpu"] = ("процессор на {0} потоков", "a {0}-thread processor"),
-        ["gfx3.why.both"] = ("оперативная память {0} ГБ и видеопамять {1} ГБ", "{0} GB of RAM and {1} GB of video memory"),
-        ["gfx3.why.hdd"] = ("сборка на обычном жёстком диске (не SSD)", "the modlist is on a hard disk (not an SSD)"),
-        ["gfx3.switch"] = ("Перейти на версию «{0}»? Моды, которых в ней нет, выключатся, файлы останутся на диске; недостающие докачаются.", "Switch to the {0} version? Mods it doesn't have will be turned off, their files stay on the disk; missing ones will be downloaded."),
-        ["gfx3.done"] = ("Готово: версия «{0}»", "Done: {0} version"),
-        ["gfx.full"] = ("Полная графика", "Full graphics"),
-        ["gfx.light"] = ("Облегчённая", "Lightweight"),
-        ["gfx.full.hint"] = ("Все моды, в том числе HD-текстуры. Красивее, но нужна мощная видеокарта.", "All mods, including HD textures. Looks best, but needs a strong graphics card."),
-        ["gfx.light.hint"] = ("Без тяжёлых модов и HD-текстур. Игре легче, картинка проще.", "No heavy mods or HD textures. Easier on your PC, simpler picture."),
-        ["gfx.recommend"] = ("У тебя {0} ГБ видеопамяти: советуем облегчённую", "You have {0} GB of video memory: we recommend Lightweight"),
-        ["gfx.badge"] = ("Советуем", "Recommended"),
-        ["gfx.switch.light"] = ("Перейти на облегчённую? Тяжёлые моды выключатся, файлы останутся на диске. Потом можно вернуть полную.", "Switch to Lightweight? Heavy mods will be turned off, their files stay on the disk. You can go back to full later."),
-        ["gfx.switch.full"] = ("Перейти на полную графику? Докачается около {0} ГБ.", "Switch to Full graphics? About {0} GB will be downloaded."),
-        ["gfx.done.light"] = ("Готово: облегчённая графика", "Done: lightweight graphics"),
-        ["gfx.done.full"] = ("Готово: полная графика", "Done: full graphics"),
         ["comp.hd"] = ("Руины и MAST", "Ruins and MAST"),
         ["comp.hd.hint"] = ("Руины городов на Земле и обновлённый MAST в Новом Атлантисе: ещё ~{0} ГБ на диске. Выключено по умолчанию.", "City ruins on Earth and an updated MAST in New Atlantis: ~{0} GB more on disk. Off by default."),
         ["comp.upscaling"] = ("DLSS / FSR и генерация кадров", "DLSS / FSR and frame generation"),
-        ["comp.upscaling.hint"] = ("DLSS на картах RTX, на остальных FSR (~{0} ГБ). Генерацию кадров можно включить в меню модов MCM.", "DLSS on RTX cards, FSR on others (~{0} GB). Frame generation can be turned on in the MCM mod menu."),
+        ["comp.upscaling.hint"] = ("DLSS на картах RTX, на остальных FSR ({0}). Генерацию кадров можно включить в меню модов MCM.", "DLSS on RTX cards, FSR on others ({0}). Frame generation can be turned on in the MCM mod menu."),
         ["check.download.how"] = ("Как скачиваются файлы", "How the files are downloaded"),
         ["check.download.hint"] = ("С Nexus Premium файлы качаются сами. Без Premium бесплатно: файлы (~{0}) ты подтверждаешь сам кнопкой «Slow download», лаунчер ведёт по шагам (несколько часов, зависит от числа модов и скорости Nexus), можно прерваться и продолжить.", "With Nexus Premium, files download automatically. Without it, it's free: you confirm each file (~{0}) yourself with \"Slow download\", the launcher guides you step by step (several hours, depending on the number of mods and Nexus speed), you can stop and continue later."),
         ["chat.id"] = ("Номер установки: {0}", "Installation ID: {0}"),
         ["chat.delete"] = ("Удалить мои данные", "Delete my data"),
         ["chat.delete.confirm"] = ("Удалить всю переписку с поддержкой и приложенные файлы с нашего сервера и с этого компьютера? Это не отменить.", "Delete the whole support conversation and attached files from our server and from this PC? This can't be undone."),
         ["chat.delete.done"] = ("Запрос на удаление отправлен, переписка на этом компьютере стёрта.", "Deletion requested; the conversation on this PC is erased."),
-        // Report a flaw (0.1.15): texts from Copywriter, consent from Legal (20.11)
+        // Report a flaw (0.1.15): texts from us, consent from us
         ["flaw.title"] = ("Сообщить о недочёте", "Report a flaw"),
         ["flaw.send"] = ("Отправить", "Send"),
         ["flaw.what"] = ("Что не так?", "What's wrong?"),
@@ -781,7 +911,7 @@ public static class Loc
         ["flaw.paste.none"] = ("В буфере нет картинки.", "There is no picture in the clipboard."),
         ["flaw.last"] = ("Последний снимок Funky Скрин", "Last Funky Screen shot"),
         ["flaw.last.none"] = ("Снимков Funky Скрин пока нет.", "No Funky Screen shots yet."),
-        ["flaw.sent"] = ("Уйдут твой текст, снимок, название и версия сборки, версия (RU/EN), версия и язык лаунчера и случайный номер установки (для защиты от спама). О ПК: ничего. Не присылай личное на снимке: лица людей, имена, почту, переписки, платёжные данные.", "Sent: your text, the screenshot, the modlist name and version, its edition (RU/EN), the launcher version and language and a random installation ID (to limit spam). Nothing about your PC. Please do not include personal data in the screenshot: people's faces, names, email, chats, payment details."),
+        ["flaw.sent"] = ("Уйдут твой текст, снимок, название и версия сборки, версия (RU/EN), версия и язык лаунчера и случайный номер установки (для защиты от спама). Не присылай личное на снимке: лица людей, имена, почту, переписки, платёжные данные.", "Sent: your text, the screenshot, the modlist name and version, its language (Russian or English), the launcher version and language and a random installation ID (to limit spam). Please do not include personal data in the screenshot: people's faces, names, email, chats, payment details."),
         ["flaw.support"] = ("В поддержку", "Support"),
         ["flaw.support.plate"] = ("Не запускается или вылетает? Это не сюда: напиши в поддержку.", "Won't start or crashes? Not here: write to support."),
         ["flaw.agree"] = ("Нажимая «Отправить», ты соглашаешься, что мы обработаем эти данные (в том числе с помощью ИИ-сервиса), чтобы улучшить сборку: ", "By pressing “Send” you agree that we process this data (including with an AI service) to improve the modlist: "),
@@ -797,11 +927,11 @@ public static class Loc
         ["flaw.err.429"] = ("На сегодня хватит: спасибо! Пришли остальное завтра.", "That's enough for today: thank you! Send the rest tomorrow."),
         ["flaw.err.413"] = ("Снимок слишком большой.", "The screenshot is too big."),
         ["flaw.button"] = ("Сообщить о недочёте", "Report a flaw"),
-        ["flaw.call"] = ("Сломанная текстура, название на английском, странный предмет: пришли снимок. Так мы сможем улучшить сборку.", "A broken texture, an untranslated name, a weird item: send us a screenshot. It helps us improve the modlist."),
+        ["flaw.call"] = ("Сломанная текстура, название на английском, странный предмет: пришли снимок. Так мы сможем улучшить сборку.", "A broken texture, a weird item: send us a screenshot. It helps us improve the modlist."),
         ["flaw.err.big"] = ("Снимок слишком большой: выбери другой.", "The screenshot is too big: pick another one."),
         ["flaw.err.code"] = ("Не отправилось (ошибка {0}). Попробуй позже.", "Not sent (error {0}). Try again later."),
         ["flaw.toast"] = ("Отправить как недочёт сборки", "Send as a modlist flaw"),
-        // 0.1.16: suggest a mod (draft texts until the Copywriter's)
+        // 0.1.16: suggest a mod
         ["flaw.kind.flaw"] = ("Недочёт сборки", "Modlist flaw"),
         ["flaw.kind.mod"] = ("Предложить мод", "Suggest a mod"),
         ["flaw.call.mod"] = ("…или предложи мод для сборки.", "…or suggest a mod for the modlist."),
@@ -824,54 +954,73 @@ public static class Loc
         ["tool.help.ok"] = ("Понятно", "Got it"),
         ["mod.optional"] = ("необязательно", "optional"),
         ["mod.addshot"] = ("＋ Добавить снимок", "＋ Add screenshot"),
-        ["mod.sent"] = ("Уйдут название и ссылка, твой текст (и снимок, если приложил), название и версия сборки, версия (RU/EN), версия лаунчера и случайный номер установки. О ПК: ничего.", "Sent: the mod name and link, your text (and the screenshot, if you add one), the modlist name and version, its edition (RU/EN), the launcher version and a random installation ID. Nothing about your PC."),
+        ["mod.sent"] = ("Уйдут название и ссылка, твой текст (и снимок, если приложил), название и версия сборки, версия (RU/EN), версия лаунчера и случайный номер установки. О ПК: ничего.", "Sent: the mod name and link, your text (and the screenshot, if you add one), the modlist name and version, its language (Russian or English), the launcher version and a random installation ID. Nothing about your PC."),
         ["mod.consider"] = ("Мы рассмотрим предложение. Отвечать не будем; если мод войдёт в сборку, он появится в «Что нового».", "We'll consider your suggestion. We won't reply; if the mod makes it into the modlist, you'll see it in “What's new”."),
         ["mod.agree"] = ("Отправляя, ты соглашаешься, что мы обработаем эти данные (в том числе с помощью ИИ-сервиса), чтобы улучшить сборку. Ответа не будет. Не пиши в тексте личное. Подробнее: ", "By sending, you agree that we process this data (including with an AI service) to improve the modlist. We will not reply. Do not put personal data in the text. See "),
         ["mod.send"] = ("Предложить", "Suggest"),
-        // 0.1.17: Wabbajack's window can't be opened without administrator rights (Copywriter 20.11)
+        // 0.1.17: Wabbajack's window can't be opened without administrator rights
         ["wj.admin.title"] = ("Не открылось окно входа в Nexus", "Nexus login window didn't open"),
         ["wj.admin.text"] = ("Windows даёт программам права администратора, а Wabbajack с ними не работает. Так бывает, если выключен контроль учётных записей или ты вошёл под встроенной учётной записью «Администратор». Включи контроль: Пуск → «Изменение параметров контроля учётных записей», ползунок выше самого низа, затем перезагрузи ПК. Или войди под обычной учётной записью.", "Windows gives programs administrator rights, and Wabbajack doesn't work with them. This happens when User Account Control is turned off or you're signed in to the built-in “Administrator” account. Turn UAC on: Start → “Change User Account Control settings”, move the slider above the bottom, then restart your PC. Or sign in with a regular account."),
         ["chat.title"] = ("Чат с поддержкой", "Chat with support"),
-        // Funky 13.12 (Advisor, Legal): the short line on top; the full notice is under "What data we receive"
+        // the short line on top; the full notice is under "What data we receive"
         ["chat.notice.short"] = ("Не отправляй пароли и личные документы. Всё, что пришлёшь, и номер установки берём только чтобы ответить.", "Don't send passwords or personal documents. We use what you send and your installation ID only to reply."),
         ["chat.privacy"] = ("Политика конфиденциальности", "Privacy policy"),
         ["chat.data"] = ("Какие данные мы получаем", "What data we receive"),
-        ["chat.notice"] = ("Мы получим твой текст, файл (если приложишь), анонимный номер установки, название сборки и версию лаунчера, только чтобы ответить. Данные хранятся на нашем сервере в Германии: скриншоты 90 дней, сообщения и ответы 12 месяцев после последнего обращения. Не отправляй пароли и личные документы. Удалить данные можно в любой момент кнопкой ниже: сделаем за 10 рабочих дней. Подробнее: в политике конфиденциальности.", "We will receive your message, a file (if you attach one), an anonymous installation ID, the modlist name and the launcher version, only to reply to you. Data is stored on our server in Germany: screenshots for 90 days, messages and replies for 12 months after your last contact. Don't send passwords or personal documents. You can delete your data at any time with the button below: we will do it within 10 working days. More in the privacy policy."),
+        ["chat.notice"] = ("Мы получим твой текст, файл (если приложишь), случайный номер установки, название сборки и версию лаунчера, только чтобы ответить. Данные хранятся на нашем сервере в Германии: скриншоты 90 дней, сообщения и ответы 12 месяцев после последнего обращения. Не отправляй пароли и личные документы. Удалить данные можно в любой момент кнопкой ниже: сделаем за 10 рабочих дней. Подробнее: в политике конфиденциальности.", "We will receive your message, a file (if you attach one), a random installation ID, the modlist name and the launcher version, only to reply to you. Data is stored on our server in Germany: screenshots for 90 days, messages and replies for 12 months after your last contact. Don't send passwords or personal documents. You can delete your data at any time with the button below: we will do it within 10 working days. More in the privacy policy."),
         ["chat.send"] = ("Отправить", "Send"),
         ["chat.attach"] = ("Приложить файл", "Attach file"),
         ["chat.attach.clear"] = ("Нажми, чтобы убрать приложенные файлы", "Click to remove the attached files"),
+        // our line before a report is sent ("Отчёт в поддержку — состав и тексты"), "View" opens the summary
+        ["report.notice"] = ("В отчёт войдут игра, версия, включённые моды и данные о твоём компьютере. Имя компьютера и пользователя не отправляем. Уйдёт только после «Отправить».",
+            "The report includes the game, its version, the mods you have on and your PC specs. We do not send your computer or user name. Nothing leaves until you press “Send”."),
+        ["report.open"] = ("Открыть архив", "Open the archive"),
+        ["report.view"] = ("Посмотреть", "View"),
+        ["report.view.title"] = ("Сводка отчёта", "Report summary"),
+        ["report.view.none"] = ("В этом отчёте нет сводки: его сделала старая версия лаунчера.", "This report has no summary: an older launcher made it."),
         ["chat.more.file"] = ("Ещё файл к сообщению выше", "One more file for the message above"),
         ["chat.err.many"] = ("Можно приложить до {0} файлов за раз.", "You can attach up to {0} files at once."),
         ["chat.err.locked"] = ("Файл {0} сейчас занят другой программой (например, Mod Organizer или игрой). Закрой её и приложи файл ещё раз, или просто отправь отчёт об ошибке: в нём уже есть журналы.", "The file {0} is in use by another program (for example Mod Organizer or the game). Close it and attach the file again, or just send the error report: it already has the logs."),
         ["chat.attach.filter"] = ("Скриншот или отчёт|*.png;*.jpg;*.jpeg;*.zip|Все файлы|*.*", "Screenshot or report|*.png;*.jpg;*.jpeg;*.zip|All files|*.*"),
-        ["chat.empty"] = ("Здесь появится переписка.\nОтвечать может ИИ-помощник.", "Your conversation will show up here.\nReplies may come from an AI assistant."), // Funky 01.12: say an AI may answer (no product name)
+        ["chat.empty"] = ("Здесь появится переписка.\nОтвечать может ИИ-помощник.", "Your conversation will show up here.\nReplies may come from an AI assistant."), // say an AI may answer (no product name)
         ["chat.you"] = ("Ты", "You"),
         ["chat.support"] = ("Поддержка FunkyPlay", "FunkyPlay support"),
         ["chat.sending"] = ("Отправляю…", "Sending…"),
         ["chat.sent"] = ("Отправлено. Ответ появится здесь, окно можно закрыть.", "Sent. The answer will show up here; you can close the window."),
         ["chat.err.send"] = ("Не отправилось ({0}). Проверь интернет и попробуй ещё раз или напиши в Telegram.", "Not sent ({0}). Check your internet and try again, or email support@funkylauncher.com."),
         ["chat.err.big"] = ("Файл больше 10 МБ: приложи поменьше.", "The file is over 10 MB: attach a smaller one."),
-        // 0.1.18 (draft, for the Copywriter): an upload that broke three times; a report sent without a word about the problem
+        // 0.1.18: an upload that broke three times; a report sent without a word about the problem
         ["chat.err.net"] = ("Не отправилось: связь оборвалась ({0}). Попробуй ещё раз. Если не выходит: отправь файл боту в Telegram.", "Not sent: the connection broke ({0}). Try again. If it keeps failing, email the file to support@funkylauncher.com."),
         ["chat.err.what"] = ("Напиши в двух словах, что случилось: когда и что ты делал. Без этого по отчёту трудно найти причину.", "Write a few words about what happened: when and what you were doing. Without it the report is hard to read."),
         // 0.1.18 (draft): the server's limit (429) — the launcher waits and sends again by itself
         ["chat.wait"] = ("Сервер просит подождать. Отправлю сам через {0} с, окно не закрывай.", "The server asks to wait. I'll send it by myself in {0} s, keep the window open."),
         ["chat.err.busy"] = ("Сервер сейчас занят. Подожди {0} с и нажми «Отправить» ещё раз.", "The server is busy right now. Wait {0} s and press Send again."),
-        // 0.1.18 (draft, for the Copywriter): the server asks to wait longer than a minute (Retry-After up to an hour)
+        // 0.1.18: the server asks to wait longer than a minute (Retry-After up to an hour)
         ["chat.err.later"] = ("Сервер просит подождать. Попробуй через {0} мин или напиши боту в Telegram.", "The server asks to wait. Try again in {0} min or email support@funkylauncher.com."),
         ["chat.err.hour"] = ("Из этого лаунчера за час ушло много сообщений: сервер пока не принимает новые. Попробуй через час или напиши боту в Telegram.", "Too many messages from this launcher in the last hour, so the server won't take more for now. Try again in an hour or email support@funkylauncher.com."),
         ["chat.err.files"] = ("За сутки уже отправлено 100 МБ файлов: это предел. Напиши текстом, а файл пришли завтра или боту в Telegram.", "You've sent 100 MB of files today, that's the limit. Describe it in text and send the file tomorrow, or email it to support@funkylauncher.com."),
         ["chat.telegram"] = ("Удобнее в Telegram? Написать боту @FunkyLauncherBot", "Prefer Telegram? Message @FunkyLauncherBot"),
         ["comp.voice.link"] = ("Страница автора", "Author's page"),
-        // Funky 12.12 (0.1.30): DreamVoice by button, texts of the Copywriter accepted by the Advisor 12.12 (shown in the Russian launcher only)
+        // (0.1.30): DreamVoice by button, texts of us accepted by the (shown in the Russian launcher only)
         ["voice.dv.sub"] = ("Русская озвучка Phantom Liberty: DreamVoice. Ставится отдельно, по желанию.", "DreamVoice, Phantom Liberty only. Installed separately, if you want it."),
         ["voice.dv.step1"] = ("1. Нажми «Страница автора» и скачай архив со страницы автора.", "1. Press \"Author's page\" and download the archive there."),
         ["voice.dv.step2"] = ("2. Вернись сюда и нажми «У меня уже скачано».", "2. Come back here and press \"I already have it\"."),
         ["voice.dv.step3"] = ("3. Выбери скачанный архив, дальше лаунчер поставит озвучку сам.", "3. Choose the archive you downloaded, the launcher does the rest."),
-        ["voice.dv.after"] = ("Потом в игре открой «Настройки» → «Язык» → «Озвучение» и выбери «Русский».", "Then open Settings → Language → Voice-over in the game and choose Russian."), // Copywriter, Advisor 13.12
-        ["voice.notours"] = ("Озвучку делали не мы. В сборку она не входит и скачивается с сайта автора.", "We didn't make this voice-over. It isn't part of the modlist and is downloaded from the author's site."), // Legal, Copywriter, Advisor 12.12
-        ["voice.dv.base"] = ("Phantom Liberty заговорит по-русски сразу. Чтобы по-русски звучала и основная игра, поставь русский язык озвучки в магазине, где она куплена.", "Phantom Liberty will speak Russian right away. For Russian voices in the base game too, install the Russian voice language in the store where you bought it."), // Copywriter, Advisor 13.12 (Funky heard Russian without the pack)
-        ["voice.retry"] = ("Попробовать снова", "Try again"), // Main 13.12
+        ["voice.dv.after"] = ("Потом в игре открой «Настройки» → «Язык» → «Озвучение» и выбери «Русский».", "Then open Settings → Language → Voice-over in the game and choose Russian."), // we,
+        ["voice.notours"] = ("Озвучку делали не мы. Это отдельный мод, он скачивается со страницы автора.", "We didn't make this voice-over. It's a separate mod, downloaded from the author's page."),
+        ["voice.dv.base"] = ("Phantom Liberty заговорит по-русски сразу. Чтобы по-русски звучала и основная игра, поставь русский язык озвучки в магазине, где она куплена.", "Phantom Liberty will speak Russian right away. For Russian voices in the base game too, install the Russian voice language in the store where you bought it."), // we,
+        // the words by our wording; never "we fixed DreamVoice", "part of the modlist", "with the author's permission"
+        ["voice.dv.fixed"] = ("Лаунчер убирает из твоей копии таблицы, которые на Cyberpunk 2.51 ломают русские надписи и звонки. Скачанный архив не меняется. Это можно выключить здесь или в настройках.", "The launcher removes from your copy the tables that break Russian texts and phone calls on Cyberpunk 2.51. The archive you downloaded is not changed. You can switch this off here or in Settings."),
+        ["voice.dv.original"] = ("Сейчас стоит оригинал автора, без изменений.", "The author's original is in use, unchanged."),
+        ["voice.dv.toorig"] = ("Вернуть оригинал", "Restore the original"),
+        ["voice.dv.tofix"] = ("Убирать таблицы", "Remove the tables"),
+        ["voicefix.head"] = ("Русская озвучка Cyberpunk", "Russian voice-over for Cyberpunk"),
+        ["voicefix.switch"] = ("Убирать лишние таблицы из DreamVoice", "Remove extra tables from DreamVoice"),
+        ["voicefix.hint"] = ("Лаунчер убирает из твоей копии таблицы, которые на Cyberpunk 2.51 ломают русские надписи и звонки. Выключишь, и лаунчер вернёт оригинал автора. Скачанный архив не меняется.", "The launcher removes from your copy the tables that break Russian texts and phone calls on Cyberpunk 2.51. Switch it off and the launcher restores the author's original. The archive you downloaded is not changed."),
+        ["voicefix.credit"] = ("Автор озвучки: DreamVoice. ", "Voice-over by DreamVoice. "),
+        ["voice.nobase"] = ("Нет русской озвучки игры", "The game has no Russian voices"),
+        ["voice.nobase.hint"] = ("Без неё основная игра может говорить по-английски. Поставь русский язык озвучки в магазине, где куплена игра, и вернись сюда.", "Without them the base game may speak English. Install the Russian voice language in the store where you bought the game, then come back here."),
+        ["voice.nobase.play"] = ("Текст останется русским. Запустить игру так?", "The text stays Russian. Start the game like this?"),
+        ["voice.retry"] = ("Попробовать снова", "Try again"),
         ["voice.have"] = ("У меня уже скачано", "I already have it"),
         ["voice.pick.dv"] = ("Выбери скачанный архив озвучки DreamVoice", "Choose the DreamVoice voice-over archive you downloaded"),
         ["voice.pick.filter"] = ("Архив озвучки", "Voice-over archive"),
@@ -879,15 +1028,15 @@ public static class Loc
         ["voice.done"] = ("Озвучка стоит", "Voice-over installed"),
         ["voice.state.on"] = ("Озвучка включена", "Voice-over is on"),
         ["voice.state.off"] = ("Озвучка выключена, файлы остались на диске", "Voice-over is off, the files stay on disk"),
-        ["voice.wrong"] = ("Это не тот файл. Нужен «{0}»: скачай его на странице автора и выбери ещё раз.", "That's not the right file. You need «{0}»: download it from the author's page and choose it again."),
+        ["voice.wrong"] = ("Это не тот файл. Нужен «{0}»: скачай его на странице автора и выбери ещё раз.", "That's not the right file. You need “{0}”: download it from the author's page and choose it again."), // English quotes
         ["voice.updated"] = ("Автор обновил озвучку. Новую версию мы ещё не проверили, поэтому лаунчер её пока не ставит. Старая, если уже стоит, работает как раньше.", "The author updated the voice-over. We haven't checked the new version yet, so the launcher doesn't install it for now."),
         ["comp.voice.link.hint"] = ("Ставится отдельно со страницы авторов, по их инструкции: включить её в сборку без их разрешения мы не можем.", "Installed separately from the authors' page, following their instructions: we can't include it in the modlist without their permission."),
         ["comp.voice"] = ("Русская озвучка", "Russian voice-over"),
-        ["comp.voice.hint"] = ("Для русской версии: ~{0} ГБ, лаунчер скачает и поставит её сам.", "For the Russian version: ~{0} GB, the launcher downloads and installs it."),
+        ["comp.voice.hint"] = ("Для русской версии: {0}, уже входит в «Скачается». Лаунчер скачает и поставит её сам.", "For the Russian version: {0}, already counted in “To download”. The launcher downloads and installs it."),
         // 0.1.25 (Starfield, NGC404): the parts are downloaded by the player on the author's PlayGround page
-        ["comp.voice.hint.starfield"] = ("Нажми «Скачать» у каждой из трёх частей, дальше лаунчер поставит сам. Перед каждой сайт ждёт около минуты.", // Copywriter, Advisor 12.12
-            "Press «Скачать» (Download) for each of the three parts, the launcher does the rest. The site waits about a minute before each one."),
-        ["manual.hint.cookies"] = ("Если страницу закрывает окно про cookies, сначала ответь в нём.", "If a cookie window covers the page, answer it first."), // Copywriter, Advisor 12.12
+        ["comp.voice.hint.starfield"] = ("Лаунчер откроет страницу автора и покажет по шагам, что нажать. Частей три, перед каждой сайт ждёт около минуты.",
+            "The launcher opens the author's page and shows step by step what to click. There are three parts, and the site waits about a minute before each one."),
+        ["manual.hint.cookies"] = ("Если страницу закрывает окно про cookies, сначала ответь в нём.", "If a cookie window covers the page, answer it first."), // we,
         ["manual.hint.site"] = ("Нажми на странице кнопку «Скачать». Лаунчер сам поймает файл и поставит его в сборку.", "Press the Download button on the page. The launcher catches the file and installs it into the modlist."),
         ["comp.extra.working"] = ("Ставим дополнение…", "Installing the add-on…"),
         ["comp.extra.on"] = ("Дополнение включено", "The add-on is on"),
@@ -917,15 +1066,15 @@ public static class Loc
         ["nexus.manual.open"] = ("Открыть вход", "Open login"),
         ["nexus.manual.close"] = ("Закрыть", "Close"),
         ["nexus.manual.copied"] = ("Не удалось открыть браузер. Ссылка на вход скопирована: вставь её в адресную строку любого браузера (Ctrl+V) и войди.", "Couldn't open the browser. The login link is copied: paste it into the address bar of any browser (Ctrl+V) and log in."),
-        ["nexus.login.done"] = ("Вход в Nexus выполнен ✓: Wabbajack можно закрыть и нажать УСТАНОВИТЬ.", "Logged in to Nexus ✓: you can close Wabbajack and press INSTALL."),
-        // 0.1.19 (Copywriter 21.11): the three-step window before Wabbajack opens for the Nexus login
+        ["nexus.login.done"] = ("Вход в Nexus выполнен ✓: Wabbajack можно закрыть и нажать «{0}».", "Logged in to Nexus ✓: you can close Wabbajack and click “{0}”."),
+        // 0.1.19: the three-step window before Wabbajack opens for the Nexus login
         ["nexus.steps.title"] = ("Вход в Nexus: 3 шага", "Nexus login: 3 steps"),
-        ["nexus.steps.intro"] = ("Моды скачиваются через твой аккаунт Nexus. Вход делается в Wabbajack: он откроется по кнопке ниже.", "Mods are downloaded through your Nexus account. You log in inside Wabbajack: it opens with the button below."),
+        ["nexus.steps.intro"] = ("Моды скачиваются через твой аккаунт Nexus. Вход делается в Wabbajack, программе, которая скачивает моды: он откроется по кнопке ниже. Пароль ты вводишь на сайте Nexus, лаунчер его не видит.", "Mods are downloaded through your Nexus account. You log in inside Wabbajack, the app that downloads the mods: it opens with the button below. You type your password on the Nexus site, the launcher never sees it."),
         ["nexus.steps.1"] = ("В Wabbajack нажми Settings, в меню слева, в самом низу.", "In Wabbajack, click Settings, at the very bottom of the left menu."),
         ["nexus.steps.2"] = ("В строке Nexus Mods нажми Log in.", "On the Nexus Mods line, click Log in."),
         ["nexus.steps.3"] = ("Откроется браузер: войди в Nexus и подтверди доступ.", "A browser window opens: log in to Nexus and confirm the access."),
         ["nexus.steps.3.button"] = ("Authorise", "Authorise"),
-        ["nexus.steps.auto"] = ("Лаунчер сам заметит вход. Потом Wabbajack можно закрыть.", "The launcher notices the login by itself. Then you can close Wabbajack."),
+        ["nexus.steps.auto"] = ("Лаунчер сам заметит вход. Потом Wabbajack можно закрыть.", "The launcher notices the login automatically. Then you can close Wabbajack."),
         ["nexus.steps.open"] = ("Открыть Wabbajack", "Open Wabbajack"),
         ["nexus.steps.cancel"] = ("Отмена", "Cancel"),
         ["nexus.toast.done"] = ("Вход в Nexus выполнен ✓", "Logged in to Nexus ✓"),
@@ -935,40 +1084,41 @@ public static class Loc
         ["check.version.no"] = ("Версия игры {0}: нужна {1}", "Game version {0}: {1} is required"),
         ["check.version.newer.hint"] = ("Сборка сделана под версию {0}, а игра уже обновилась. Моды, на которых держится сборка, под новую версию могут ещё не обновиться. Дождись новой версии сборки, она появится в лаунчере.",
             "The modlist is made for version {0}, and the game has already updated. The core mods the modlist relies on may not support the new version yet. Wait for the new modlist version, it will show up in the launcher."),
-        // Funky 12.12, Copywriter's texts: the other tile of the same game for the installed version ({2} = this modlist's game version)
+        // our texts: the other tile of the same game for the installed version ({2} = this modlist's game version)
         ["check.version.other"] = ("У тебя игра {0}, а эта сборка рассчитана на {2}. Под твою версию есть «{1}»: выбери её в Библиотеке.", "Your game is {0}, but this modlist is for {2}. There is \"{1}\" for your version: pick it in the Library."),
-        // Neon in one tile (Funky 12.12). Placeholder texts until the Copywriter's (12.12): the variant switch on the install page
-        ["check.version.variant"] = ("У тебя игра {0}. Под неё есть обычная {name}: выбери её в «Составе сборки».", "Your game is {0}. The regular {name} matches it: pick it under \"Modlist contents\"."),
-        ["check.version.variant.beta"] = ("У тебя игра {0}. Под неё есть бета {name}: выбери её в «Составе сборки».", "Your game is {0}. A {name} beta matches it: pick it under \"Modlist contents\"."),
+        // Neon in one tile. Placeholder texts until the our: the variant switch on the install page
+        ["check.version.variant"] = ("У тебя игра {0}. Под неё есть обычная {name}: выбери её ниже, в строке «Вариант сборки».", "Your game is {0}. The regular {name} matches it: pick it below, in \"Modlist variant\"."),
+        ["check.version.variant.beta"] = ("У тебя игра {0}. Под неё есть бета {name}: выбери её ниже, в строке «Вариант сборки».", "Your game is {0}. A {name} beta matches it: pick it below, in \"Modlist variant\"."),
         ["variant.plate.title"] = ("Версия игры сейчас {0}", "Your game is now {0}"),
-        ["variant.plate.text"] = ("Эта сборка рассчитана на игру {1} и на {0} не запустится. Есть вариант «{2}».", "This modlist needs game {1} and won't start on {0}. There is a “{2}” variant."),
-        ["variant.plate.text.beta"] = ("Эта сборка рассчитана на игру {1} и на {0} не запустится. Есть вариант «{2}».", "This modlist needs game {1} and won't start on {0}. There is a “{2}” variant."),
+        ["variant.plate.text"] = ("Эта сборка рассчитана на игру {1} и на {0} не запустится. Для неё есть сборка «{2}».", "This modlist needs game {1} and won't start on {0}. There is the “{2}” modlist for it."),
+        ["variant.plate.text.beta"] = ("Эта сборка рассчитана на игру {1} и на {0} не запустится. Для неё есть сборка «{2}».", "This modlist needs game {1} and won't start on {0}. There is the “{2}” modlist for it."),
         ["variant.go.beta"] = ("Открыть «{0}»", "Open “{0}”"),
         ["variant.go"] = ("Открыть «{0}»", "Open “{0}”"),
         ["variant.tile.beta"] = ("Игра {0}: есть бета", "Game {0}: beta available"),
         ["variant.tile"] = ("Игра {0}: есть своя сборка", "Game {0}: modlist available"),
-        ["variant.line"] = ("Версия игры сейчас {0}: есть вариант «{1}». Нажми «Играть», лаунчер предложит его.", "Your game is now {0}: there is a “{1}” variant. Press \"Play\" and the launcher will offer it."),
-        ["variant.line.beta"] = ("Версия игры сейчас {0}: есть вариант «{1}». Нажми «Играть», лаунчер предложит его.", "Your game is now {0}: there is a “{1}” variant. Press \"Play\" and the launcher will offer it."),
+        ["variant.line"] = ("Версия игры сейчас {0}: для неё есть сборка «{1}». Нажми «Играть», лаунчер предложит её.", "Your game is now {0}: there is the “{1}” modlist for it. Press \"Play\" and the launcher will offer it."),
+        ["variant.line.beta"] = ("Версия игры сейчас {0}: для неё есть сборка «{1}». Нажми «Играть», лаунчер предложит её.", "Your game is now {0}: there is the “{1}” modlist for it. Press \"Play\" and the launcher will offer it."),
         ["variant.switch.title"] = ("Версия игры сейчас {0}", "Your game is now {0}"),
-        ["variant.switch.text"] = ("Эта сборка рассчитана на игру {2} и на {0} не запустится. Есть вариант «{1}».\n\nПоставить его? Он встанет в свою папку. Нынешняя сборка и твои сохранения останутся: когда игра снова будет {2}, к ней можно вернуться. Сохранения, сделанные в более новой версии игры, в старой могут не открыться.", "This modlist needs game {2} and won't start on {0}. There is a “{1}” variant.\n\nInstall it? It goes into its own folder. Your current modlist and saves stay, and you can go back to it if the game is {2} again. Saves made in a newer version of the game may not open in an older one."),
-        ["variant.switch.text.beta"] = ("Эта сборка рассчитана на игру {2} и на {0} не запустится. Есть вариант «{1}».\n\nПоставить его? Он встанет в свою папку. Нынешняя сборка и твои сохранения останутся: когда игра снова будет {2}, к ней можно вернуться. Сохранения, сделанные в более новой версии игры, в старой могут не открыться.", "This modlist needs game {2} and won't start on {0}. There is a “{1}” variant.\n\nInstall it? It goes into its own folder. Your current modlist and saves stay, and you can go back to it if the game is {2} again. Saves made in a newer version of the game may not open in an older one."),
-        ["variant.switch.installed"] = ("Эта сборка рассчитана на игру {2}. Вариант «{1}» у тебя уже стоит.\n\nИграть в него?", "This modlist needs game {2}. The “{1}” variant is already installed.\n\nPlay it?"),
-        ["variant.switch.installed.beta"] = ("Эта сборка рассчитана на игру {2}. Вариант «{1}» у тебя уже стоит.\n\nИграть в него?", "This modlist needs game {2}. The “{1}” variant is already installed.\n\nPlay it?"),
+        ["variant.switch.text"] = ("Эта сборка рассчитана на игру {2} и на {0} не запустится. Для неё есть сборка «{1}».\n\nПоставить её? Она встанет в свою папку. Нынешняя сборка и твои сохранения останутся: когда игра снова будет {2}, к ней можно вернуться. Сохранения, сделанные в более новой версии игры, в старой могут не открыться.", "This modlist needs game {2} and won't start on {0}. There is the “{1}” modlist for it.\n\nInstall it? It goes into its own folder. Your current modlist and saves stay, and you can go back to it if the game is {2} again. Saves made in a newer version of the game may not open in an older one."),
+        ["variant.switch.text.beta"] = ("Эта сборка рассчитана на игру {2} и на {0} не запустится. Для неё есть сборка «{1}».\n\nПоставить её? Она встанет в свою папку. Нынешняя сборка и твои сохранения останутся: когда игра снова будет {2}, к ней можно вернуться. Сохранения, сделанные в более новой версии игры, в старой могут не открыться.", "This modlist needs game {2} and won't start on {0}. There is the “{1}” modlist for it.\n\nInstall it? It goes into its own folder. Your current modlist and saves stay, and you can go back to it if the game is {2} again. Saves made in a newer version of the game may not open in an older one."),
+        ["variant.switch.installed"] = ("Эта сборка рассчитана на игру {2}. Сборка «{1}» у тебя уже стоит.\n\nИграть в неё?", "This modlist needs game {2}. The “{1}” modlist is already installed.\n\nPlay it?"),
+        ["variant.switch.installed.beta"] = ("Эта сборка рассчитана на игру {2}. Сборка «{1}» у тебя уже стоит.\n\nИграть в неё?", "This modlist needs game {2}. The “{1}” modlist is already installed.\n\nPlay it?"),
         ["variant.switch.go"] = ("Поставить", "Install"),
-        ["variant.switch.play"] = ("Играть в него", "Play it"),
+        ["variant.switch.play"] = ("Играть в неё", "Play it"),
         ["variant.switch.later"] = ("Не сейчас", "Not now"),
         ["variant.title"] = ("Вариант сборки", "Modlist variant"),
         ["variant.label"] = ("Для игры {0}", "For game {0}"),
         ["variant.label.beta"] = ("Для игры {0} · бета", "For game {0} · beta"),
-        ["variant.short.beta"] = ("{0} · бета", "{0} · beta"), // Main 13.12: both variants on the tile
+        ["variant.short.beta"] = ("{0} · бета", "{0} · beta"), // both variants on the tile
         ["variant.tile.sub"] = ("{0} · для игры {1} и {2} (бета)", "{0} · for game {1} and {2} (beta)"),
+        ["variant.tile.own"] = ("Игра {0}: есть {1}", "Game {0}: {1} available"), // two Cyberpunk modlists, each in its own tile
+        ["variant.tile.own.sub"] = ("{0} · {1}", "{0} · {1}"),
         ["variant.yours"] = ("твоя версия игры", "your game version"),
         ["variant.hint.pick"] = ("Выбери вариант под версию своей игры.", "Pick the variant for your game version."),
         ["variant.hint.nogame"] = ("Игру не нашли. Выбери вариант под версию своей игры.", "The game wasn't found. Pick the variant for your game version."),
         ["variant.hint.unknown"] = ("Не получилось подобрать вариант под версию игры {0}. Выбери вариант сам.", "We have no variant for game version {0}. Pick the variant yourself."),
-        ["variant.hint.other"] = ("Нашли игру {0}, а выбран другой вариант. Переключи на «{1}».", "Found game {0}, but another variant is picked. Switch to \"{1}\"."), // Main 13.12: the variant named word for word
-        ["variant.hint.fit"] = ("Нашли игру {0}, выбран вариант для неё.", "Found game {0}, the variant for it is picked."),
-        ["variant.hint.beta"] = ("Нашли игру {0}, выбрана бета для неё. Часть модов в ней пока выключена.", "Found game {0}, the beta for it is picked. Some mods in it are off for now."),
+        ["variant.hint.other"] = ("Нашли игру {0}, а выбран другой вариант. Переключи на «{1}».", "Found game {0}, but another variant is picked. Switch to \"{1}\"."), // the variant named word for word
+        ["variant.hint.fit"] = ("Лаунчер нашёл игру {0} и выбрал сборку для неё.", "The launcher found game {0} and picked the modlist for it."), // text 27, for 2.5 and 2.51 alike
         ["check.version.other.beta"] = ("У тебя игра {0}, а это бета под {2}. Под твою версию есть «{1}»: выбери её в Библиотеке.", "Your game is {0}, but this beta is for {2}. There is \"{1}\" for your version: pick it in the Library."),
         ["check.version.hint"] = ("Обнови игру в лаунчере магазина.", "Update the game in your store launcher."),
         ["check.dlc.ok"] = ("{0} установлено", "{0} installed"),
@@ -978,6 +1128,46 @@ public static class Loc
         ["check.tool.hint"] = ("Это бесплатное дополнение к игре, без него сборка может не запуститься. Поставь его там же, где у тебя игра, и нажми «Проверить ещё раз».", "This is a free add-on for the game; without it the modlist may not start. Install it where you got the game and press “Check again”."),
         ["play.tool.text"] = ("В папке игры нет {0}: без него {1} не запустится.\n\nВсё равно запустить?", "{0} is missing from the game folder: {1} won't start without it.\n\nStart anyway?"),
         ["check.dlc.hint"] = ("Дополнение обязательно для сборки.", "The expansion is required for this modlist."),
+        // texts by us: the voice-over not downloaded does not hold the install
+        ["comp.voice.missing"] = ("Русская озвучка не скачана", "Russian voice-over not downloaded"),
+        ["comp.voice.missing.hint"] = ("Голоса пока английские. Нажми «Скачать», когда будет время.", "Voices are in English for now. Press “Download” when you have time."),
+        ["comp.voice.get"] = ("Скачать", "Download"),
+        // texts by us: several expansions, the missing ones by name
+        ["check.dlcs.no"] = ("Нет дополнения игры: {0}", "Missing game expansion: {0}"),
+        ["check.dlcs.hint"] = ("Без него установка не начнётся. Дополнение платное: установи его в том же магазине, где у тебя игра, и нажми «Проверить ещё раз».", "Installation won't start without it. The expansion is paid: install it where you got the game, then press “Check again”."),
+        ["check.dlcs.no.many"] = ("Нет дополнений игры: {0}", "Missing game expansions: {0}"),
+        ["check.dlcs.hint.many"] = ("Без них установка не начнётся. Дополнения платные: установи их в том же магазине, где у тебя игра, и нажми «Проверить ещё раз».", "Installation won't start without them. The expansions are paid: install them where you got the game, then press “Check again”."),
+        // . Not shown yet: each line has its own mark
+        ["check.dlcs.off"] = ("Сборка поставится и без него. Моды, которым оно нужно, пока будут выключены (всего {0}). Купишь дополнение, и лаунчер предложит их включить.", "The modlist installs without it. Mods that need it stay off for now ({0} in total). Get the expansion and the launcher will offer to switch them on."),
+        ["check.dlcs.off.many"] = ("Сборка поставится и без них. Моды, которым они нужны, пока будут выключены (всего {0}). Купишь дополнения, и лаунчер предложит их включить.", "The modlist installs without them. Mods that need them stay off for now ({0} in total). Get the expansions and the launcher will offer to switch them on."),
+        ["mods.needsdlc"] = ("нужно дополнение {0}", "needs the {0} expansion"),
+        ["mods.notwith"] = ("{0} выключен: в сборке стоит {1}, вместе они не работают. Выключишь {1}, и {0} включится сам.", "{0} is off: your modlist has {1}, and they don't work together. Turn {1} off and {0} comes back on."), // text 28
+        ["dlc.offer"] = ("Нашлось дополнение {0}. Можно включить моды: {1}", "{0} expansion found. Mods you can switch on: {1}"),
+        ["dlc.offer.hint"] = ("Моды для него пока выключены. Сначала лаунчер сохранит копию сохранений и списков модов, потом скачает эти моды и добавит их в сборку.", "Its mods are off for now. First the launcher keeps a copy of your saves and mod lists, then it downloads these mods and adds them to the modlist."),
+        ["dlc.offer.text"] = ("Сначала лаунчер сохранит копию твоих сохранений и списков модов. Сборка поменяется, только когда всё скачается. Если загрузка оборвётся, сборка останется как была.\n\nТвои выключенные и добавленные моды и настройки останутся как есть.", "First the launcher keeps a copy of your saves and mod lists. The modlist changes only once everything is downloaded. If the download fails, the modlist stays as it was.\n\nMods you switched off or added and your settings stay as they are."), // the first line (the title again) gone
+        ["dlc.careful"] = ("Эти моды лучше включать в новой игре или заранее: под каждым написано почему. Нужны сейчас? Отметь их:", "These mods are best switched on in a new game or ahead of time: the reason is under each one. Want them now? Tick them:"),
+        ["dlc.enable"] = ("Включить моды", "Switch mods on"),
+        ["dlc.later"] = ("Не сейчас", "Not now"),
+        ["dlc.enable.back"] = ("Скачалось не всё, поэтому моды для дополнения не включены. Сборка осталась как была.", "Not everything downloaded, so the expansion's mods stayed off. Your modlist is as it was."),
+        ["dlc.undo.title"] = ("Вернуть как было", "Undo the change"),
+        ["dlc.undo.hint"] = ("Вернёт сохранения и списки модов от {0}, какими они были до изменения модов дополнения. Более поздние сохранения не пропадут: лаунчер уберёт их в отдельную папку.", "Brings back the saves and mod lists from {0}, as they were before the expansion's mods changed. Later saves aren't lost: the launcher moves them to a separate folder."),
+        ["play.masters.title"] = ("Не хватает модов", "Some mods are missing"),
+        ["play.masters.text"] = ("Этим модам не хватает других: те выключены или удалены в Mod Organizer.\n\n{0}\n\nИгра может не запуститься. Можно отключить то, что в списке, и играть: ничего не удалится, вернуть можно в Mod Organizer.", "These mods are missing others that are switched off or removed in Mod Organizer.\n\n{0}\n\nThe game may not start. You can switch off what's listed and play: nothing gets deleted, and you can turn it back on in Mod Organizer."),
+        ["play.masters.line"] = ("• {0} ({1}): нужен {2}", "• {0} ({1}): needs {2}"),
+        ["play.masters.more"] = ("и ещё {0}", "and {0} more"),
+        ["play.masters.off"] = ("Отключить и играть", "Switch off and play"),
+        ["dlc.aside.title"] = ("Отложенные сохранения", "Set-aside saves"),
+        ["dlc.aside.hint"] = ("Лаунчер не удаляет эти сохранения, а складывает сюда: после кнопки «Вернуть», удаления профиля или прошлой версии сборки. Чтобы играть с таким сохранением, скопируй его в папку profiles\\имя профиля\\saves внутри папки сборки.", "The launcher doesn't delete these saves, it keeps them here: after the “Restore” button, or when a profile or a previous modlist version is removed. To play one, copy it into profiles\\profile name\\saves inside the modlist folder."),
+        // a modlist whose saves are not in the MO2 profile (mo2LocalSaves off): the game keeps them, nothing to copy back
+        ["dlc.aside.hint.game"] = ("Лаунчер не удаляет эти файлы, а складывает сюда: после удаления профиля или прошлой версии сборки. Сохранения этой игры лежат не в папке сборки, а там, где их хранит сама игра, и лаунчер их не трогает.", "The launcher doesn't delete these files, it keeps them here: when a profile or a previous modlist version is removed. This game keeps its saves outside the modlist folder, where the game itself stores them, and the launcher doesn't touch them."),
+        ["dlc.aside.open"] = ("Открыть папку", "Open folder"),
+        ["dlc.undo"] = ("Вернуть", "Restore"),
+        ["dlc.undo.done"] = ("Готово. Сохранения и списки модов снова как до изменения.", "Done. Your saves and mod lists are as they were before the change."),
+        ["dlc.gone.title"] = ("Дополнение пропало из игры", "Expansion missing from the game"),
+        ["dlc.gone.title.many"] = ("Дополнения пропали из игры", "Expansions missing from the game"),
+        ["dlc.gone.text"] = ("В игре больше нет: {0}. Модов для него в сборке включено: {1}. С ними игра может не запуститься.\n\nМожно выключить эти моды и играть. Сохранения, сделанные с ними, могут не загрузиться. Сначала лаунчер сохранит копию сохранений и списков модов, вернуть её можно на странице «Установка и проверка».", "No longer in your game: {0}. Mods for it that are still on in the modlist: {1}. The game may not start with them.\n\nYou can switch these mods off and play. Saves made with them may not load. First the launcher keeps a copy of your saves and mod lists, and you can restore it on the “Install and verify” page."),
+        ["dlc.gone.text.many"] = ("В игре больше нет: {0}. Модов для них в сборке включено: {1}. С ними игра может не запуститься.\n\nМожно выключить эти моды и играть. Сохранения, сделанные с ними, могут не загрузиться. Сначала лаунчер сохранит копию сохранений и списков модов, вернуть её можно на странице «Установка и проверка».", "No longer in your game: {0}. Mods for them that are still on in the modlist: {1}. The game may not start with them.\n\nYou can switch these mods off and play. Saves made with them may not load. First the launcher keeps a copy of your saves and mod lists, and you can restore it on the “Install and verify” page."), // two or more expansions gone
+        ["dlc.gone.off"] = ("Выключить моды и играть", "Switch mods off and play"),
         ["check.disk.ok"] = ("Свободно {0} ГБ на диске {1}", "{0} GB free on drive {1}"),
         ["check.disk.no"] = ("Мало места: свободно {0} ГБ на диске {1}, нужно около {2} ГБ", "Low space: {0} GB free on drive {1}, about {2} GB needed"),
         ["check.disk.hint"] = ("Освободи место или выбери другую папку ниже.", "Free some space or choose another folder below."),
@@ -1012,12 +1202,12 @@ public static class Loc
         ["inst.verify.ok.ignored"] = ("Файлы в порядке. Изменились только файлы, которые моды сами пишут во время игры ({0} шт.), это нормально.", "Files are OK. Only files that mods write while you play have changed ({0}), that is normal."),
         ["inst.verify.fail"] = ("Найдены повреждённые или изменённые файлы: {0}. Нажми «Переустановить», чтобы исправить.", "Damaged or changed files found: {0}. Click “Reinstall” to fix."),
         ["inst.downloaded"] = ("Скачано модов: {0} из {1}", "Mods downloaded: {0} of {1}"),
-        ["subscribe.title"] = ("Сборка стоит. Приятной игры", "Modlist installed ✓"), // RU: Copywriter 11.12, accepted by the Advisor
+        ["subscribe.title"] = ("Сборка стоит. Приятной игры", "Modlist installed ✓"), // RU: accepted by us
         ["subscribe.text"] = ("В канале FunkyPlayTV выходят новости сборок и голосования за моды. Там же первым узнаёшь о бета-версиях лаунчера.", "News about modlists, mods and the launcher: on our YouTube and Instagram. Follow so you don't miss them."),
         ["subscribe.later"] = ("Не сейчас", "Not now"),
         ["subscribe.telegram"] = ("Подписаться", "News & modlists on Telegram"),
         ["subscribe.once"] = ("Это окно показывается один раз.", "This window is shown only once."),
-        // 11.12 (Funky): Russian only. Texts: Copywriter, accepted by the Advisor; "support is open" line: Legal (condition 6)
+        // Russian only. Texts: we, accepted by us; "support is open" line: we (condition 6)
         ["subscribe.support"] = ("Поддержка открыта всем, подписка не нужна.", "Support is open to everyone, no subscription needed."),
         ["subscribe.close"] = ("Закрыть", "Close"),
         ["subscribe.caption"] = ("TELEGRAM · FUNKYPLAYTV", "TELEGRAM · FUNKYPLAYTV"), // iOS style 11.12: the small line above the title, Russian window only
@@ -1027,29 +1217,63 @@ public static class Loc
         ["inst.done.telegram"] =("Новости обновлений и что делать при поломке: в Telegram", "Update news and what to do if something breaks: on Telegram"),
         ["home.launchernews"] = ("Новости лаунчера", "Launcher news"),
         ["soft.weekly"] = ("Подборка недели со ссылками: в Telegram", "The weekly pick with links: on Telegram"),
-        ["inst.done"] = ("Готово! Сборка установлена. Жми «Играть» в библиотеке.", "Done! The modlist is installed. Press \"Play\" in the Library."),
-        ["inst.manual"] = ("Осталось скачать вручную: {0} шт. Нажми «УСТАНОВИТЬ», чтобы продолжить с того же места.", "Still to download by hand: {0}. Click “INSTALL” to continue where you left off."),
+        ["inst.tr.deltas"] = ("Ставим переводы модов…", "Putting in the mods' translations…"),
+        ["inst.bodyslide"] = ("Подгоняю одежду 18+ под тело…", "Fitting the 18+ clothes to the body…"),
+        ["inst.bodyslide.held"] = ("Одежду 18+ собрать не получилось, поэтому 18+ пока выключено. Остальная сборка работает. Нажми «Повторить», чтобы попробовать ещё раз.", "The 18+ clothes couldn't be built, so 18+ is off for now. The rest of the modlist works. Press “Try again” to give it another go."),
+        ["inst.bodyslide.kept"] = ("Новую одежду 18+ собрать не получилось, в игре осталась прежняя. Всё работает как раньше. Нажми «Повторить», чтобы попробовать ещё раз.", "The new 18+ clothes couldn't be built, so the previous ones stay in the game. Everything works as before. Press “Try again” to give it another go."),
+        ["inst.bodyslide.retry"] = ("Повторить", "Try again"),
+        ["inst.tr.skipped"] = ("Осталось без перевода модов: {0}. Они будут на английском, сборка работает. Подробности в журнале лаунчера.", "Mods left without a translation: {0}. They stay in English, the modlist works. Details are in the launcher's log."),
+        // (sketch 4): PLAY is on the same page now. A line not accepted yet has its own mark
+        ["inst.done"] = ("✓ Сборка установлена", "✓ The modlist is installed"),
+        ["inst.manual"] = ("Осталось скачать вручную: {0} шт. Нажми «{1}», чтобы продолжить.", "Still to download by hand: {0}. Click “{1}” to continue."),
         ["inst.failed"] = ("Установка не удалась (код {0}). Подробности: в журнале ниже.", "Install failed (code {0}). See the log below."),
         ["inst.stopped"] = ("Остановлено. При следующем запуске установка продолжится.", "Stopped. Next time the install continues where it left off."),
-        // 0.1.27 (Copywriter + Legal 04.12): a failed secure connection (SSL) while downloading; the raw text is under "More"
+        // 0.1.27: a failed secure connection (SSL) while downloading; the raw text is under "More"
         ["net.ssl"] = ("Не удалось установить защищённое соединение с сервером, откуда качаются файлы. Что обычно помогает:\n1. Проверь дату, время и часовой пояс в Windows: Параметры → Время и язык → Дата и время. Включи автоматическую установку времени.\n2. Выключи на время VPN или прокси, а в антивирусе проверку защищённых соединений (HTTPS); после установки включи обратно.\n3. Повтори установку: уже скачанные файлы заново не качаются.\nНе помогло? Отправь «Отчёт об ошибке» в поддержку: технические подробности в нём уже есть.", "Could not make a secure connection to the server the files come from. What usually helps:\n1. Check the date, time and time zone in Windows: Settings → Time & language → Date & time. Turn on “Set time automatically”.\n2. Turn off for a while your VPN or proxy, and the secure connection (HTTPS) scanning in your antivirus; turn them back on after the install.\n3. Try the install again: files you already downloaded are not downloaded again.\nIf that does not help, send an “Error report” to support: the technical details are already in it."),
-        // draft, to the Copywriter (06.12, player 047): the network or the server did not answer in time
+        // draft, to us: the network or the server did not answer in time
         ["net.noanswer"] = ("Сеть или сервер не ответили вовремя. Уже скачанное сохранено: нажми «Продолжить» ещё раз чуть позже.",
             "The network or the server did not answer in time. What is downloaded is kept: press Continue again a bit later."),
-        ["inst.continue"] = ("Можно закрыть лаунчер: при следующем запуске установка продолжится с того же места.", "You can close the launcher: next time the install continues where it left off."),
+        // (sketch "Установка идёт сама"): it really goes on by itself now. A line not accepted yet has its own mark
+        ["inst.continue"] = ("Лаунчер можно закрыть. Откроешь снова, и установка продолжится сама.", "You can close the launcher. Open it again and the install continues on its own."),
 
         ["manual.title"] = ("Ручная загрузка модов", "Manual mod download"),
         ["manual.hint"] = ("Бесплатный аккаунт Nexus: нажимай «Slow download» на странице справа. Файл сохранится сам, и откроется следующий мод. Если Nexus попросит войти, войди один раз прямо здесь.", "Free Nexus account: click “Slow download” on the page on the right. The file is saved automatically and the next mod opens. If Nexus asks you to log in, log in once right here."),
+        // the steps for a file on its author's PlayGround page. Accepted by
+        ["manual.pg.title"] = ("Скачай файл {0}, {1}", "Download the file {0}, {1}"),
+        ["manual.pg.ad"] = ("Если страницу закрыла реклама, закрой её крестиком.", "If an ad covers the page, close it with the X."),
+        ["manual.pg.s1"] = ("На странице справа нажми на строку «{0}».", "On the page on the right, click the row “{0}”."),
+        ["manual.pg.s2"] = ("Нажми «Скачать без авторизации» и подожди около минуты: так устроен сайт.", "Click «Скачать без авторизации» (download without logging in) and wait about a minute: that's how the site works."),
+        ["manual.pg.s3"] = ("Кнопку «скачать торрент» не нажимай. Нажми стрелку справа от неё, потом «скачать файл».", "Don't click «скачать торрент» (torrent). Click the arrow to the right of it, then «скачать файл» (download file)."),
+        ["manual.pg.s4"] = ("Дальше лаунчер сохранит файл сам.", "After that the launcher saves the file itself."),
+        ["manual.pg.mark"] = ("Что нажать сейчас, обведено на странице жёлтой рамкой.", "What to click now is outlined in yellow on the page."),
+        ["manual.pg.not"] = ("Входить на сайт, отвечать на опрос и качать {0} не нужно.", "No need to log in, answer the survey or download {0}."),
+        ["manual.pg.not.login"] = ("Входить на сайт и отвечать на опрос не нужно.", "No need to log in or answer the survey."),
+        ["manual.pg.nothing"] = ("Ничего не скачивается? Нажми внизу «{0}» и пройди шаги ещё раз.", "Nothing is downloading? Press “{0}” at the bottom and go through the steps again."),
+        ["manual.pg.again"] = ("Открыть страницу заново", "Reopen the page"),
+        ["manual.pg.saving"] = ("Качается {0}: {1}%", "Downloading {0}: {1}%"),
+        ["manual.pg.saved"] = ("Файл {0} скачан", "{0} is downloaded"),
+        ["manual.pg.saving.hint"] = ("Ничего нажимать не нужно. Окно пока не закрывай, иначе файл придётся качать заново.", "No need to click anything. Keep this window open for now, or the file will have to download again."),
+        ["manual.pg.saved.hint"] = ("Сейчас лаунчер сам перейдёт к следующему файлу.", "The launcher is about to move on to the next file by itself."),
+        ["manual.site.torrent"] = ("Это торрент, он не подойдёт. Нажми стрелку справа от «скачать торрент», потом «скачать файл».", "That's a torrent, it won't work here. Click the arrow to the right of «скачать торрент», then «скачать файл»."),
+        ["manual.site.wrong"] = ("Это другой файл: {0}. Нужен {1}.", "That's a different file: {0}. You need {1}."),
+        ["manual.site.already"] = ("Файл {0} уже скачан. Теперь нужен {1}.", "{0} is already downloaded. Now you need {1}."),
+        ["manual.site.busy"] = ("{0} уже качается, второй раз нажимать не нужно.", "{0} is already downloading, no need to click again."),
+        ["manual.site.size"] = ("Файл {0} скачался не целиком или автор его обновил: размер {1} вместо {2}. Нажми «{3}» и скачай ещё раз. Если повторится, напиши в поддержку.", "{0} didn't download completely, or the author updated it: it is {1} instead of {2}. Press “{3}” and download it again. If it happens again, write to support."),
+        ["manual.site.error"] = ("Сайт сейчас не отвечает (код {0}). Через минуту нажми «{1}» или «Продолжить позже».", "The site isn't responding right now (code {0}). Press “{1}” in a minute, or “Continue later”."),
+        ["manual.outside.status.site"] = ("Скачай файл в своём браузере. Лаунчер увидит его в папке «Загрузки» и сам пойдёт дальше.", "Download the file in your own browser. The launcher will find it in your Downloads folder and move on by itself."),
         ["manual.progress"] = ("Скачано {0} из {1}", "Downloaded {0} of {1}"),
         ["manual.queue"] = ("Очередь", "Queue"),
         ["manual.saving"] = ("Сохраняем: {0}… {1}%", "Saving: {0}… {1}%"),
         ["manual.wrongsize"] = ("Скачался не тот файл ({0}). Нажми «Slow download» у нужного файла ещё раз.", "Wrong file downloaded ({0}). Click “Slow download” for the right file again."),
         ["manual.done"] = ("Все файлы скачаны! Продолжаем установку…", "All files downloaded! Continuing the install…"),
         ["manual.skip"] = ("Пропустить", "Skip"),
+        // a translator's archive in the manual window (RU+), can be skipped: that mod stays in English
+        ["authors.tr"] = ("{0}, русский перевод", "{0}, Russian translation"), // a translator in the authors list
+        ["manual.tr"] = ("Русский перевод: {0}", "Russian translation: {0}"), // the mark first: a long mod name is cut at the end
         ["manual.close"] = ("Продолжить позже", "Continue later"),
-        ["manual.tired"] = ("Устал? Закрой окно: продолжим с этого места. С Nexus Premium всё скачается само.", "Tired? Close the window: we continue from here. With Nexus Premium everything downloads by itself."),
+        ["manual.tired"] = ("Устал? Закрой окно: продолжим с этого места.", "Tired? Close the window: we'll continue from here."),
         ["manual.nowebview"] = ("Не удалось открыть встроенный браузер (WebView2): {0}", "Could not open the built-in browser (WebView2): {0}"),
-        // 0.1.17: the built-in browser can't work — a clear message (Copywriter 20.11)
+        // 0.1.17: the built-in browser can't work — a clear message
         ["web.fail.runtime.title"] = ("Не хватает встроенного браузера", "The built-in browser is missing"),
         ["web.fail.runtime.text"] = ("Для этого окна нужен бесплатный компонент Microsoft: WebView2. Нажми «Установить WebView2», поставь его и нажми «Повторить».", "This window needs WebView2, a free component from Microsoft. Press “Install WebView2”, install it, then press “Try again”."),
         ["web.fail.start.title"] = ("Встроенный браузер не запустился", "The built-in browser didn't start"),
@@ -1068,21 +1292,117 @@ public static class Loc
         ["web.fail.copied"] = ("Windows не открыла браузер. Ссылка скопирована: вставь её в адресную строку любого браузера:\n\n{0}", "Windows did not open a browser. The link is copied: paste it into the address bar of any browser:\n\n{0}"),
         ["manual.outside.note"] = ("Если скачаешь мод в обычном браузере, лаунчер сам заберёт файл из папки «Загрузки».", "If you download the mod in your normal browser, the launcher picks up the file from your Downloads folder by itself."),
         ["manual.outside.status"] = ("Скачай файл в обычном браузере («Slow download»). Лаунчер ждёт его в папке «Загрузки» и сам откроет следующий мод.", "Download the file in your normal browser (“Slow download”). The launcher waits for it in your Downloads folder and opens the next mod by itself."),
-        // 0.1.28 (players 04.12, downloading from Nexus) — Copywriter + Legal 04.12: pauses between mods
+        // 0.1.28 — we +: pauses between mods
         ["manual.pause"] = ("Файл сохранён. Следующий мод откроется через {0} с.", "File saved. The next mod opens in {0} s."),
         ["manual.pause.long"] = ("Скачано файлов подряд: {0}. Небольшая пауза: следующий мод откроется сам через {1}. Окно можно не трогать.", "Files downloaded in a row: {0}. A short pause: the next mod opens by itself in {1}. You can leave the window as it is."),
-        // 0.1.28 — Copywriter + Legal 04.12: a download that broke off or stopped moving
+        // 0.1.28 — we +: a download that broke off or stopped moving
+        ["manual.full.wait"] = ("{0}: файл получен целиком, идёт сохранение. Это может занять несколько минут, окно не закрывай.", "{0}: the whole file is here and is being saved. This can take a few minutes, keep the window open."),
         ["manual.stalled"] = ("Загрузка файла оборвалась ({0}). Страница мода открыта заново: нажми «Slow download» ещё раз.{1}", "The file download broke off ({0}). The mod page is open again: click “Slow download” once more.{1}"),
         ["manual.stalled.again"] = ("Загрузка снова оборвалась ({0}). Это может быть сеть или сервер файлов Nexus{1}. Нажми «Повторить» или «Продолжить позже»: продолжим с этого места.", "The download broke off again ({0}). It may be your network or the Nexus file server{1}. Press “Try again” or “Continue later”: we continue from this place."),
         ["manual.hint.premium"] = ("Для этих файлов Nexus просит Premium. Без него на странице справа нажимай «Slow download»: файл сохранится сам, и откроется следующий мод. Если Nexus попросит войти, войди один раз прямо здесь.", "Nexus asks for Premium for these files. Without it, click “Slow download” on the page on the right: the file is saved automatically and the next mod opens. If Nexus asks you to log in, log in once right here."),
-        // {1} of stalled / limit / nonet: said only while every file downloaded in the window is still in place (Legal 04.12)
+        // {1} of stalled / limit / nonet: said only while every file downloaded in the window is still in place
+        // texts by us, accepted by
+        ["manual.hint.failed"] = ("Эти файлы сами не скачались, добери их здесь. Нажимай на странице справа «Slow download» (с Premium «Fast download»): файл сохранится сам, и откроется следующий мод. Если Nexus попросит войти, войди один раз прямо здесь.", "These files didn't download by themselves, so grab them here. Click “Slow download” on the page on the right (“Fast download” with Premium): the file saves by itself and the next mod opens. If Nexus asks you to log in, do it once right here."),
+        ["manual.hint.haspremium"] = ("Premium у тебя уже есть? Тогда выйди из Nexus в лаунчере и войди заново под тем аккаунтом, где он подключён.", "Already have Premium? Then log out of Nexus in the launcher and log back in with the account that has it."),
+        // (Tech, support's player): texts by. No "pick another folder": with archives already there they stay in the old one
+        ["manual.denied"] = ("Windows или антивирус не дали сохранить файл в {0}. Сеть тут ни при чём. Нажми «Повторить» и скачай этот файл ещё раз: теперь лаунчер сохранит его другим способом.", "Windows or your antivirus didn't let the file be saved to {0}. Your network is fine. Press “Try again” and download this file once more: this time the launcher will save it a different way."),
+        ["manual.denied.again"] = ("Windows или антивирус снова не дали сохранить файл в {0}. Разреши лаунчеру запись в эту папку: в антивирусе и в настройке Windows «Контролируемый доступ к папкам».", "Windows or your antivirus blocked saving the file to {0} again. Allow the launcher to write to this folder: in your antivirus and in the Windows setting “Controlled folder access”."),
+        ["manual.disk.full"] = ("На диске {0} не хватает места для этого файла. Освободи место и нажми «Повторить».", "Drive {0} doesn't have enough space for this file. Free up some space and press “Try again”."),
+        ["manual.stalled.server"] = ("Несколько файлов подряд не идут ({0} шт., {1}). Похоже, нет связи с сервером файлов Nexus.{2} Проверь интернет, VPN и антивирус и нажми «Повторить». Или «Продолжить позже»: начнём с этого же места.", "Several files in a row aren't coming through (files: {0}, {1}). Looks like there's no connection to the Nexus file server.{2} Check your internet, VPN and antivirus, then press “Try again”. Or press “Continue later” and pick up from here."),
+        ["manual.relogin"] = ("Войти заново", "Log in again"),
+        ["inst.relogin"] = ("Сначала войди в Nexus заново. Потом нажми «{0}»: скачанное сохранено.", "First log in to Nexus again. Then click “{0}”: what you downloaded is saved."),
+        // (variant "в", Nexus login check): texts by us, accepted by
+        ["nexus.check.running"] = ("Проверяю вход в Nexus: качаю на пробу один файл сборки…", "Checking your Nexus login: downloading one file of the modlist as a test…"),
+        ["nexus.check.yes"] = ("Nexus: Premium есть, моды будут качаться сами.", "Nexus: you have Premium, mods will download by themselves."),
+        ["nexus.check.no"] = ("Nexus: вход без Premium. Каждый файл подтверждаешь кнопкой «Slow download».", "Nexus: this login has no Premium. You confirm each file with “Slow download”."),
+        ["nexus.check.failed"] = ("Вход в Nexus проверить не вышло. Установка пойдёт как обычно.", "Couldn't check your Nexus login. The install goes on as usual."),
+        ["nexus.check.no.title"] = ("Вход без Premium", "Logged in without Premium"),
+        ["nexus.check.no.login.text"] = ("С этим входом моды сами не скачаются, но поставить их можно: каждый файл подтвердишь кнопкой «Slow download» в окне лаунчера. Для этого нажми «Войти на сайт» и один раз войди на сайт Nexus прямо здесь. Premium у тебя есть? Значит, этот вход под другим аккаунтом или устарел: нажми «Войти заново».\n\nСоветуем Premium: с ним моды качаются сами, и стоит он не дороже твоего времени.", "With this login mods won't download by themselves, but you can still get them: confirm each file with “Slow download” in the launcher's window. For that, click “Log in to the site” and log in to the Nexus site once right here. Do you have Premium? Then this login is another account or out of date: click “Log in again”.\n\nWe recommend Premium: mods download by themselves, and it costs no more than your time."),
+        ["nexus.check.no.install.text"] = ("С этим входом моды сами не скачаются: каждый файл подтвердишь кнопкой «Slow download». Устраивает? Жми «Продолжить». Premium у тебя есть? Значит, этот вход под другим аккаунтом или устарел: нажми «Войти заново».", "With this login mods won't download by themselves: you'll confirm each file with “Slow download”. That works for you? Click “Continue”. Do you have Premium? Then this login is another account or out of date: click “Log in again”."),
+        ["nexus.check.site"] = ("Войти на сайт", "Log in to the site"),
+        ["nexus.check.go"] = ("Продолжить", "Continue"),
+        ["nexus.side.premium"] = ("Premium", "Premium"),
+        ["nexus.side.free"] = ("без Premium", "no Premium"),
+        // (sketch "Если пропал интернет"): the install waits for the connection by itself; a line not accepted yet has its own mark
+        ["addon.net.wait"] = ("Нет связи с Nexus. Скачанное сохранено, продолжим сами, когда связь появится. Следующая проверка через {0}.", "No connection to Nexus. What's downloaded is saved; we'll carry on once the connection is back. Next check in {0}."),
+        ["addon.net.sec"] = ("{0} с", "{0} s"),
+        ["addon.err.net"] = ("{0}: не скачался, нет связи с сервером файлов Nexus", "{0}: didn't download, can't reach the Nexus file server"),
+        ["inst.pause"] = ("Пауза", "Pause"),
+        ["inst.paused"] = ("Пауза. Всё скачанное сохранено. Продолжить можно кнопкой «{0}».", "Paused. Everything downloaded is saved. Press “{0}” to continue."),
+        ["inst.resuming"] = ("Продолжаю установку, которая не закончилась…", "Continuing the install that did not finish…"),
+        ["inst.resume.needs"] = ("Установка не закончилась. Перед продолжением нужно твоё действие: нажми «{0}».", "The install did not finish. It needs you before it can continue: press “{0}”."),
+        ["inst.limit.wait"] = ("Nexus просит подождать. Продолжим сами после {0}, нажимать ничего не нужно.", "Nexus asks us to wait before downloading more. We'll carry on by ourselves after {0}, no need to press anything."),
+        // GTA V in "Простая установка". Accepted by (text 21): changes only by his word
+        ["gta.fetch.done"] = ("Загрузка файлов для GTA 5 закончена. Чтобы поставить сборку, открой в лаунчере страницу GTA 5 и нажми «Установить».", "The download for GTA 5 is finished. To install the modlist, open the GTA 5 page in the launcher and press “Install”."),
+        // GTA 5 "the game did not start", added only when the part is really missing. Rows 25, 26 accepted by:
+        // changes only by his word
+        ["gta.rt.vc"] = ("Не хватает Microsoft Visual C++ (x64). Без него не работают скрипты модов GTA 5. Нажми «Поставить Visual C++», а после установки нажми «Играть».",
+            "Microsoft Visual C++ (x64) is missing. GTA 5 script mods don't work without it. Press “Install Visual C++”, and after it installs press “Play”."),
+        ["gta.rt.vc.button"] = ("Поставить Visual C++", "Install Visual C++"),
+        ["gta.rt.net"] = ("Не хватает .NET Framework 4.8. Без него не работают скрипты модов GTA 5. Нажми «Открыть страницу Microsoft», скачай и установи его, потом нажми «Играть».",
+            ".NET Framework 4.8 is missing. GTA 5 script mods don't work without it. Press “Open the Microsoft page”, download and install it, then press “Play”."),
+        ["gta.rt.page"] = ("Открыть страницу Microsoft", "Open the Microsoft page"),
+        ["gta.problem.none"] = ("Лаунчер не нашёл причину. Возможно, Rockstar Games Launcher или Steam ждут входа или обновления: загляни в их окно. Если игра так и не открылась, отправь отчёт в поддержку.", "The launcher found no cause. Maybe Rockstar Games Launcher or Steam is waiting for a login or an update: check their window. If the game still does not open, send a report to support."),
+        // "without 18+". A line not accepted yet has its own mark; 18+ lines with us
+        ["settings.adult"] = ("18+", "18+"),
+        ["notices.head"] = ("Уведомления модов", "Mod notifications"),
+        ["notices.switch"] = ("Переводить уведомления модов", "Translate mod notifications"),
+        ["notices.hint"] = ("Короткие сообщения модов в игре, например «Добавлено в игру», будут на русском. Файлы авторов не меняются: переведённые копии лежат в отдельной папке сборки. Выключишь, и сообщения снова станут английскими.", "Short in-game messages from mods, such as “Added to the game”, are shown in Russian. The authors' files are not changed: the translated copies sit in a separate folder of the modlist. Turn it off and the messages are in English again."),
+        ["notices.credits"] = ("Строки уведомлений переведены FunkyPlay для модов: ", "Notification lines translated by FunkyPlay for these mods: "),
+        ["notices.author"] = (" (автор {0})", " (by {0})"),
+        ["notices.ai"] = (" Фразы переведены с помощью ИИ.", " The lines were translated with the help of AI."),
+        ["notices.busy"] = ("Закрой игру и Mod Organizer 2, потом переключи ещё раз.", "Close the game and Mod Organizer 2, then switch it again."),
+        ["notices.failed"] = ("Не получилось переключить: {0}", "Couldn't switch it: {0}"),
+        ["settings.adult.full"] = ("Твой ответ: «Мне есть 18, поставить целиком», {0}. Хранится только на этом компьютере.", "Your answer: “I’m 18 or older, install it all”, {0}. Kept on this computer only."),
+        ["settings.adult.none"] = ("Твой ответ: «Поставить без 18+», {0}. Хранится только на этом компьютере.", "Your answer: “Install without 18+”, {0}. Kept on this computer only."),
+        ["settings.adult.asked"] = ("Ответ сброшен. Лаунчер спросит снова перед следующей установкой или обновлением сборки.", "Answer cleared. The launcher will ask again before the next install or update of a modlist."),
+        ["adult.on.saves"] = ("Включить 18+ в уже начатой игре?\n\nМоды 18+ меняют тела и внешность персонажей. У некоторых персонажей могут сломаться лицо и тело. Надёжнее начать новую игру.\n\nВсё равно изменить ответ?", "Turn on 18+ in a game you have already started?\n\n18+ mods change bodies and how characters look. Some characters may end up with a broken face or body. Starting a new game is safer.\n\nChange the answer anyway?"),
+        ["mods.adult.hidden"] = ("Моды 18+ скрыты", "18+ mods are hidden"),
+        ["addon.confirm.text.inbuild"] = ("Здесь есть нагота и откровенная одежда.\n\nНажимая «Мне есть 18, включить», ты подтверждаешь, что:\n• тебе исполнилось 18 лет;\n• просмотр такого контента разрешён законом там, где ты живёшь;\n• ты включаешь это сам и для личного использования.",
+            "This includes nudity and revealing clothes.\n\nBy clicking “I am 18 or older: enable”, you confirm that:\n• you are 18 or older;\n• viewing this content is legal where you live;\n• you are enabling it yourself, for personal use."), // Neon Nights, Starfield
+        ["addon.confirm.text.inbuild.sexual"] = ("Здесь есть нагота, откровенная одежда и сексуальные темы.\n\nНажимая «Мне есть 18, включить», ты подтверждаешь, что:\n• тебе исполнилось 18 лет;\n• просмотр такого контента разрешён законом там, где ты живёшь;\n• ты включаешь это сам и для личного использования.",
+            "This includes nudity, revealing clothes and sexual themes.\n\nBy clicking “I am 18 or older: enable”, you confirm that:\n• you are 18 or older;\n• viewing this content is legal where you live;\n• you are enabling it yourself, for personal use."), // Fallout 4
+        ["inst.net.waiting"] = ("Нет связи с Nexus", "No connection to Nexus"),
+        ["inst.net.down"] = ("Нет связи с сервером файлов Nexus. Не скачалось файлов: {0}. Проверь интернет, VPN и антивирус и нажми «{1}». Всё, что уже скачано, сохранено.", "Can't reach the Nexus file server. Files not downloaded: {0}. Check your internet, VPN and antivirus, then click “{1}”. Everything already downloaded is saved."),
+        // Stage 1 of the stable launcher: texts by us, accepted by
+        ["addon.err.gone"] = ("{0}: этого файла больше нет на Nexus, его убрали или скрыли", "{0}: this file is no longer on Nexus, it was removed or hidden"),
+        ["addon.err.expired"] = ("{0}: не скачался, вход в Nexus устарел", "{0}: didn't download, your Nexus login is out of date"),
+        ["addon.err.limit"] = ("{0}: не скачался, Nexus на время ограничил загрузки", "{0}: didn't download, Nexus has limited downloads for now"),
+        ["inst.login.expired"] = ("Вход в Nexus устарел. Не скачалось файлов: {0}. Войди в Nexus заново и нажми «{1}». Всё, что уже скачано, сохранено.", "Your Nexus login is out of date. Files not downloaded: {0}. Log in to Nexus again and click “{1}”. Everything already downloaded is saved."),
+        ["inst.limit"] = ("Nexus на время ограничил загрузки для твоего входа. Не скачалось файлов: {0}. Подожди хотя бы час и нажми «{1}». Всё, что уже скачано, сохранено.", "Nexus has limited downloads for your login for now. Files not downloaded: {0}. Wait at least an hour, then click “{1}”. Everything already downloaded is saved."), // not used: no window shows it (kept for later)
+        ["nexus.check.expired"] = ("Вход в Nexus устарел, войди заново.", "Your Nexus login is out of date. Log in again."),
+        ["nexus.check.expired.title"] = ("Вход в Nexus устарел", "Nexus login is out of date"),
+        ["nexus.check.expired.text"] = ("Nexus больше не принимает этот вход, и моды не скачаются. Нажми «Войти заново» и войди в Nexus ещё раз. Потом снова нажми кнопку установки.", "Nexus no longer accepts this login, so mods won't download. Click “Log in again” and log in to Nexus once more. Then click the install button again."),
+        ["nexus.reach.running"] = ("Проверяю связь с Nexus…", "Checking the connection to Nexus…"),
+        ["nexus.reach.no"] = ("Nexus не отвечает.", "Nexus isn't answering."), // not used: no window shows it (kept for later)
+        ["nexus.reach.title"] = ("Нет связи с Nexus", "Can't reach Nexus"), // not used: no window shows it (kept for later)
+        ["nexus.reach.text"] = ("Nexus не отвечает, а без него моды не скачаются. Проверь интернет, VPN и антивирус и нажми «Проверить ещё раз».", "Nexus isn't answering, and mods can't download without it. Check your internet, VPN and antivirus, then click “Check again”."), // not used: no window shows it (kept for later)
+        ["nexus.reach.again"] = ("Проверить ещё раз", "Check again"), // not used: no window shows it (kept for later)
+        ["nexus.reach.go"] = ("Всё равно ставить", "Install anyway"), // not used: no window shows it (kept for later)
+        ["check.write.modlist"] = ("папку сборки", "the modlist folder"),
+        ["check.write.downloads"] = ("папку загрузок", "the downloads folder"),
+        ["check.write.game"] = ("папку игры", "the game folder"),
+        ["check.write.no"] = ("Нельзя записать в {0}", "Can't write to {0}"),
+        ["check.write.hint"] = ("Windows не дал записать файл в {0}: {1}. Выбери другую папку или разреши запись: проверь права на папку и защиту папок в Защитнике Windows.", "Windows didn't let the launcher write a file to {0}: {1}. Pick another folder or allow writing there: check the folder permissions and controlled folder access in Windows Security."),
+        ["check.downloads.bad"] = ("Папка загрузок в неудобном месте", "The downloads folder is in an awkward place"),
+        ["check.downloads.bad.hint"] = ("{0}: это OneDrive, Program Files, рабочий стол или слишком длинный путь. Лучше простая папка, например D:\\FunkyPlay\\downloads.", "{0}: this is OneDrive, Program Files, the desktop, or the path is too long. A simple folder like D:\\FunkyPlay\\downloads is better."),
+        ["check.downloads.chars"] = ("Русские буквы или пробелы в пути загрузок", "Non-Latin letters or spaces in the downloads path"),
+        ["check.downloads.chars.hint"] = ("{0}: на таком пути некоторые моды могут не распаковаться. Лучше путь латиницей и без пробелов.", "{0}: some mods may fail to unpack on a path like this. A path with Latin letters and no spaces is better."),
+        ["check.fat32"] = ("Диск {0} в формате FAT32", "Drive {0} is FAT32"),
+        ["check.fat32.hint"] = ("На FAT32 не помещаются файлы больше 4 ГБ, а в сборке такие бывают. Лучше выбери диск с NTFS.", "FAT32 can't hold files over 4 GB, and a modlist can have some. Pick an NTFS drive instead."),
+        ["check.mo2.open"] = ("Mod Organizer этой сборки открыт", "This modlist's Mod Organizer is open"),
+        ["check.mo2.open.hint"] = ("Закрой Mod Organizer и нажми «Проверить ещё раз»: пока он открыт, установка не начнётся.", "Close Mod Organizer and click “Check again”: the install won't start while it's open."),
+        ["check.short.mo2"] = ("открыт Mod Organizer", "Mod Organizer is open"),
+        ["check.short.write"] = ("нет записи в {0}", "no write access to {0}"), // "Not yet: no write access to the downloads folder"
+        ["check.admin"] = ("Лаунчер запущен от администратора", "The launcher is running as administrator"),
+        ["check.admin.hint"] = ("Это не нужно и может мешать загрузке. Закрой лаунчер и открой обычным двойным щелчком, без «Запуск от имени администратора».", "It doesn't need that, and downloads may fail. Close the launcher and open it with a plain double-click, without “Run as administrator”."),
         ["manual.kept"] = (" Уже скачанные файлы сохранены.", " Files already downloaded are kept."),
         ["manual.kept.again"] = ("; скачанные файлы сохранены", "; downloaded files are kept"),
         ["manual.kept.short"] = (" Скачанные файлы сохранены.", " Downloaded files are kept."),
         ["manual.stalled.why.idle"] = ("нет данных {0} с", "no data for {0} s"),
         ["manual.stalled.why.net"] = ("сеть", "network"),
         ["manual.stalled.why.server"] = ("сервер", "server"),
-        // 11.12: a big download that broke off is continued from the same byte (Range / WebView2 Resume)
+        // a big download that broke off is continued from the same byte (Range / WebView2 Resume)
         ["manual.resuming"] = ("Связь прервалась, докачиваем с того же места: попытка {1} из {2}.", "The connection dropped, resuming from where it stopped: attempt {1} of {2}."),
         ["manual.stalled.site"] = ("Загрузка файла оборвалась. Страница файла открыта заново: нажми на ней кнопку скачивания ещё раз.{1}", "The file download broke off. The file page is open again: click its download button once more.{1}"),
         ["manual.stalled.again.site"] = ("Загрузка снова оборвалась. Причина может быть в твоей сети или на сервере сайта{1}. Нажми «Повторить» или «Продолжить позже»: продолжим с этого места.", "The download broke off again. It may be your network or the site's server{1}. Press “Try again” or “Continue later”: we'll pick up from here."),
@@ -1090,7 +1410,7 @@ public static class Loc
         ["dl.err.broken.short"] = ("загрузка {0} обрывалась {1} раз подряд, скачано {2} из {3}", "the download of {0} broke off {1} times in a row, {2} of {3} done"),
         ["dl.size.gb"] = ("{0} ГБ", "{0} GB"),
         ["dl.size.mb"] = ("{0} МБ", "{0} MB"),
-        // 0.1.28 — Copywriter + Legal 04.12: the Nexus page did not open (limit only on a real 429 / "too many requests"). No VPN advice (Support rule)
+        // 0.1.28 — we +: the Nexus page did not open (limit only on a real 429 / "too many requests"). No VPN advice (Support rule)
         ["manual.limit"] = ("Nexus сейчас ограничил число заходов с этого подключения (код {0}).{1} Нажми «Продолжить позже» и вернись немного позже: продолжим с этого места.", "Nexus has limited the number of visits from this connection for now (code {0}).{1} Press “Continue later” and come back a bit later: we continue from this place."),
         ["manual.nonet"] = ("Сайт Nexus ответил ошибкой ({0}).{1} Нажми «Повторить» через минуту или «Продолжить позже».", "The Nexus site answered with an error ({0}).{1} Press “Try again” in a minute or “Continue later”."),
         ["check.webview.ok"] = ("Встроенный браузер готов (WebView2 {0})", "Built-in browser ready (WebView2 {0})"),
@@ -1105,26 +1425,34 @@ public static class Loc
         ["settings.lang"] = ("Язык", "Language"),
         ["settings.modlist"] = ("Файл сборки (.wabbajack)", "Modlist file (.wabbajack)"),
         ["settings.privacy"] = ("Конфиденциальность", "Privacy"),
-        ["settings.news"] = ("Загружать новости из Telegram (@FunkyPlayTV)", "Load news from Telegram (@FunkyPlayTV, Russian version only)"),
+        ["settings.news"] = ("Загружать новости с сайта funkylauncher.com", "Load news from funkylauncher.com"), // we OK
         ["settings.catalog"] = ("Обновлять список сборок с GitHub при запуске", "Update the modlist catalog from GitHub on start"),
-        ["settings.privacy.text"] = ("Лаунчер не отправляет статистику и не заводит своих аккаунтов. Данные приходят к нам, только когда ты пользуешься сетевой функцией: например, пишешь в поддержку или отправляешь отчёт об ошибке. При запуске он проверяет на GitHub, вышла ли новая версия, а если это включено в настройках, загружает новости из Telegram-канала @FunkyPlayTV и обновляет список сборок с GitHub. Остальное происходит, когда ты ставишь или обновляешь сборку либо открываешь функцию или ссылку; полный список в политике.", "The launcher sends no statistics and has no accounts of its own. Data comes to us only when you use an online feature yourself, such as support or an error report. On start it goes to GitHub to check for a newer version and to refresh the modlist catalog (you can switch the catalog update off). Everything else happens when you install or update a modlist, or open a feature or a link yourself; the full list is in the policy."),
-        ["settings.catalog.hint"] = ("Выключишь: новые версии сборок сами не появятся.", "Turn it off and new modlist versions won't show up by themselves."), // Advisor 11.12
+        ["settings.privacy.text"] = ("Лаунчер не заводит своих аккаунтов. Статистику без имени и почты он отправляет только если ты разрешишь, и выключить её можно в этих же настройках. Данные приходят к нам, только когда ты пользуешься сетевой функцией: например, пишешь в поддержку или отправляешь отчёт об ошибке. При запуске он проверяет на GitHub, вышла ли новая версия, а если это включено в настройках, загружает новости с нашего сайта funkylauncher.com и обновляет список сборок с GitHub. Остальное происходит, когда ты ставишь или обновляешь сборку либо открываешь функцию или ссылку; полный список в политике.", "The launcher has no accounts of its own. It sends statistics without your name or email only if you allow it, and you can switch them off in these same settings. Data comes to us only when you use an online feature yourself, such as support or an error report. On start it goes to GitHub to check for a newer version and to refresh the modlist catalog, and to our site funkylauncher.com for the news (you can switch both off). Everything else happens when you install or update a modlist, or open a feature or a link yourself; the full list is in the policy."),
+        ["settings.catalog.hint"] = ("Выключишь: новые версии сборок сами не появятся.", "Turn it off and new modlist versions won't show up by themselves."),
         ["settings.privacy.link"] = ("Политика конфиденциальности →", "Privacy policy →"),
+        ["stats.ask.title"] = ("Помочь чинить ошибки быстрее?", "Help fix errors faster?"), // we, we;
+        ["stats.ask.text"] = ("Лаунчер будет сообщать FunkyPlay, что он открыт, в какую игру играют и на каком шаге сломалась установка. Так ошибки видны сразу, и понятно, каким играм нужно больше внимания. Без имени, почты и аккаунтов: только случайный номер установки.", "The launcher will tell FunkyPlay that it is open, which game is being played and the step where an install broke. This shows errors right away and which games need more attention. No name, email or accounts: only a random installation number."), // we, we;
+        ["stats.ask.small"] = ("Изменить или удалить данные можно в настройках в любой момент.", "You can change this or delete your data in Settings at any time."), // we, we;
+        ["stats.allow"] = ("Разрешить", "Allow"), // we, we;
+        ["stats.notnow"] = ("Не сейчас", "Not now"), // we, we;
+        ["settings.stats"] = ("Отправлять статистику (без имени и почты)", "Send statistics (no name or email)"), // we, we;
+        ["settings.stats.hint"] = ("Отправляется: номер установки, версия лаунчера, язык, какие сборки стоят, какая игра запущена, как прошла установка и раз в минуту сигнал, что лаунчер открыт. Имя, почта, аккаунт Nexus, пути к файлам и имя компьютера не отправляются. Номер случайный и не связан с твоим именем, почтой и компьютером. Выключишь, и лаунчер сразу перестанет отправлять. Номер установки: {0}", "Sent: installation number, launcher version, language, which modlists are installed, which game is running, how an install went and a once-a-minute signal that the launcher is open. Your name, email, Nexus account, file paths and computer name are not sent. The number is random and not linked to your name, email or computer. Switch it off, and the launcher will stop sending at once. Installation number: {0}"), // we, we;
+        ["settings.stats.delete"] = ("Удалить мои данные", "Delete my data"), // we, we;
         ["home.news.off"] = ("Новости выключены в «Настройках».", "News are turned off in Settings."),
-        ["privacy.notice"] = ("Funky Launcher не собирает личные данные и не отправляет статистику.\n\nПри запуске он загружает новости с картинками из публичного Telegram-канала @FunkyPlayTV, каталог и данные сборок с GitHub и проверяет там, вышла ли новая версия лаунчера. При установке скачивает программы и файлы сборки с GitHub, а моды с Nexus Mods и других страниц их авторов. Некоторые разделы обращаются в интернет, когда ты их открываешь.\n\nНовости и обновление каталога можно выключить в «Настройках» → «Конфиденциальность». Подробнее: в политике конфиденциальности на GitHub (PRIVACY.md).", "Funky Launcher collects no personal data and sends no statistics.\n\nOn start it loads the modlist catalog and data from GitHub and checks there for a newer launcher version (the Russian version also loads news with pictures from the public Telegram channel @FunkyPlayTV). When you install, it downloads programs and modlist files from GitHub, and the mods from Nexus Mods and their authors' other pages. Some sections go online when you open them.\n\nNews and catalog updates can be turned off in Settings → Privacy. More in the privacy policy on GitHub (PRIVACY.md)."),
+        ["privacy.notice"] = ("Funky Launcher не собирает имя, почту и аккаунты. Статистику без имени и почты он отправляет только если ты разрешишь: об этом он спросит в следующем окне.\n\nПри запуске он загружает новости с картинками с нашего сайта funkylauncher.com, каталог и данные сборок с GitHub и проверяет там, вышла ли новая версия лаунчера. При установке скачивает программы и файлы сборки с GitHub, а моды с Nexus Mods и других страниц их авторов. Некоторые разделы обращаются в интернет, когда ты их открываешь.\n\nСтатистику, новости и обновление каталога можно выключить в «Настройках» → «Конфиденциальность». Подробнее: в политике конфиденциальности на GitHub (PRIVACY.md).", "Funky Launcher does not collect your name, email or accounts. It sends statistics without your name or email only if you allow it: it asks about this in the next window.\n\nOn start it loads the modlist catalog and data from GitHub and checks there for a newer launcher version. It also loads news with pictures from our site funkylauncher.com. When you install, it downloads programs and modlist files from GitHub, and the mods from Nexus Mods and their authors' other pages. Some sections go online when you open them.\n\nStatistics, news and catalog updates can be turned off in Settings → Privacy. More in the privacy policy on GitHub (PRIVACY.md)."),
         ["settings.privacy.text.nexus"] = ("Лаунчер не собирает личные данные и не отправляет статистику. В интернет он обращается только при установке сборки (Wabbajack и Mod Organizer 2 с GitHub, моды с Nexus Mods) и когда ты нажимаешь ссылку.", "The launcher collects no personal data and sends no statistics. It goes online only to install a modlist (Wabbajack and Mod Organizer 2 from GitHub, mods from Nexus Mods) and when you click a link."),
         ["privacy.notice.nexus"] = ("Funky Launcher не собирает личные данные и не отправляет статистику.\n\nВ интернет он обращается только при установке сборки: Wabbajack и Mod Organizer 2 с GitHub их авторов, моды со страниц авторов на Nexus Mods. Ещё: когда ты сам нажимаешь ссылку. Сам себя он не обновляет: новые версии выходят файлом на странице Nexus Mods.", "Funky Launcher collects no personal data and sends no statistics.\n\nIt goes online only to install a modlist: Wabbajack and Mod Organizer 2 from their authors' GitHub, mods from their authors' pages on Nexus Mods, and when you click a link yourself. It never updates itself: new versions come as a file on its Nexus Mods page."),
         ["settings.about"] = ("О программе", "About"),
         ["settings.about.text"] = ("Funky Launcher {0}: открытый код, лицензия GPL-3.0. Моды скачиваются с Nexus Mods через официальный Wabbajack. Каталог сборок: {1}.", "Funky Launcher {0}: open source, GPL-3.0 license. Mods are downloaded from Nexus Mods through the official Wabbajack. Modlist catalog: {1}."),
-        // 0.1.23 (Legal 25.11): the third-party programs and libraries, with their licenses
-        ["settings.about.thirdparty"] = ("Сторонние программы и библиотеки: Wabbajack и Mod Organizer 2 (GPL-3.0): лаунчер скачивает их с GitHub авторов; SharpCompress (MIT), Microsoft Edge WebView2 SDK (BSD-3-Clause), .NET и System.Management (MIT). Русские названия предметов собирает отдельная программа FunkyPatcher (GPL-3.0, на Mutagen). Полные тексты: «Лицензии».", "Third-party programs and libraries: Wabbajack and Mod Organizer 2 (GPL-3.0): the launcher downloads them from their authors' GitHub; SharpCompress (MIT), Microsoft Edge WebView2 SDK (BSD-3-Clause), .NET and System.Management (MIT). Russian item names are built by a separate program, FunkyPatcher (GPL-3.0, on Mutagen). Full texts: \"Licenses\"."),
+        // 0.1.23: the third-party programs and libraries, with their licenses
+        ["settings.about.thirdparty"] = ("Сторонние программы и библиотеки: Wabbajack и Mod Organizer 2 (GPL-3.0): лаунчер скачивает их с GitHub авторов; SharpCompress (MIT), Microsoft Edge WebView2 SDK (BSD-3-Clause), .NET и System.Management (MIT). Русские названия предметов собирает отдельная программа FunkyPatcher (GPL-3.0, на Mutagen). Полные тексты: «Лицензии».", "Third-party programs and libraries: Wabbajack and Mod Organizer 2 (GPL-3.0): the launcher downloads them from their authors' GitHub; SharpCompress (MIT), Microsoft Edge WebView2 SDK (BSD-3-Clause), .NET and System.Management (MIT). Full texts: \"Licenses\"."),
         ["lic.title"] = ("Лицензии", "Licenses"),
         ["lic.text"] = ("Funky Launcher: свободная программа под GNU GPL v3. Здесь полные тексты лицензий лаунчера, его библиотек и программ, которые он скачивает. Моды принадлежат их авторам: ссылка на страницу каждого мода в окне «Моды сборки».", "Funky Launcher is free software under the GNU GPL v3. Here are the full license texts of the launcher, its libraries and the programs it downloads. Mods belong to their authors: the page of every mod is linked in the \"Mods of the modlist\" window."),
         ["lic.source"] = ("Исходный код этой версии", "Source code of this version"),
         ["lic.folder"] = ("Открыть папку", "Open folder"),
         ["lic.close"] = ("Закрыть", "Close"),
-        // 0.1.23: GTA V Enhanced page (texts: draft for the Copywriter)
-        ["gta.intro"] = ("Сборка ставится прямо в папку игры, лаунчер записывает каждый свой файл. «Вернуть чистую игру» убирает файлы, которые поставил лаунчер. Что мод создал сам, лаунчер не удаляет, а переносит в папку gta-leftovers: так с файлом ng_encrypt_material.bin. Мод Simple Mods Loader дописывает строку -forcewin32 в commandline.txt; лаунчер её уберёт, если до сборки её там не было, а твои строки оставит. Если сборку ставила версия лаунчера до 0.1.27, строка уберётся только когда в файле нет других строк; иначе удали её вручную. Только сюжетный режим: в GTA Online с модами не заходи.", "The modlist goes straight into the game folder, and the launcher records every file it adds. “Restore clean game” removes the files the launcher installed. What a mod created by itself, the launcher does not delete but moves to the gta-leftovers folder: this is what happens to ng_encrypt_material.bin. The Simple Mods Loader mod adds the -forcewin32 line to commandline.txt; the launcher takes it out if it was not there before the modlist, and leaves your own lines. If the modlist was installed by a launcher older than 0.1.27, the line is taken out only when the file holds nothing else; otherwise delete it by hand. Story mode only: don't go into GTA Online with mods."),
+        // 0.1.23: GTA V Enhanced page
+        ["gta.intro"] = ("Лаунчер записывает каждый файл, который добавил. «Вернуть чистую игру» убирает моды и возвращает заменённые файлы игры, а сборка ждёт на этом же диске. Гараж, настройки и другие файлы, которые моды создали сами, уходят и возвращаются вместе со своей сборкой.", "The launcher keeps track of every file it adds. “Restore clean game” takes the mods out and puts back the game files they replaced, while the modlist waits on the same disk. Your garage, settings and other files the mods made leave and come back with their modlist."),
         ["gta.folder.title"] = ("Папка игры", "Game folder"),
         ["gta.folder.pick"] = ("Выбрать папку…", "Choose folder…"),
         ["gta.folder.none"] = ("Игра не найдена. Укажи папку, где лежит GTA5_Enhanced.exe.", "Game not found. Choose the folder with GTA5_Enhanced.exe."),
@@ -1137,9 +1465,8 @@ public static class Loc
         ["gta.version.ours"] = ("Настроено нами:\n{0}\nС вопросами об этих настройках пиши нам, а не авторам модов.",
                                 "Set by us:\n{0}\nQuestions about these settings go to us, not to the mods' authors."),
         ["gta.version.authors"] = ("Авторы: {0}. Всё скачивается со страниц авторов.", "Authors: {0}. Everything is downloaded from the authors' pages."),
-        ["gta.beta.badge"] = ("Бета", "Beta"),
-        ["gta.beta.text"] = ("Сборка GTA V в бета-версии: мы продолжаем над ней работать. Нашёл ошибку? Нажми «Сообщить о недочёте», это очень помогает.",
-                             "The GTA V modlist is in beta: we keep working on it. Found a bug? Click \"Report a flaw\", it helps a lot."),
+        ["gta.flaw.text"] = ("Нашёл ошибку? Нажми «Сообщить о недочёте», это очень помогает.",
+                             "Found a bug? Click \"Report a flaw\", it helps a lot."),
         ["gta.nvedlc.title"] = ("Подключи пакеты в NaturalVision Enhanced", "Add the packs to NaturalVision Enhanced"),
         ["gta.nvedlc.note"] = ("С NVE игра читает только его список пакетов, а лаунчер файлы NVE не меняет. Без этого шага не будет машин Addon, Benny's и новых прохожих. 1) Нажми «Копировать строки» (их {0}). 2) «Открыть файл в папке» → открой dlclist.xml в Блокноте. 3) Вставь строки перед строкой </Paths> и сохрани. 4) Нажми «Проверить».",
                                "With NVE the game reads only its own pack list, and the launcher does not change NVE's files. Without this step there are no Addon cars, no Benny's and no new pedestrians. 1) Click \"Copy lines\" ({0} of them). 2) \"Show file in folder\" → open dlclist.xml in Notepad. 3) Paste the lines before the </Paths> line and save. 4) Click \"Check\"."),
@@ -1148,6 +1475,12 @@ public static class Loc
                                    "The launcher no longer installs this pack, but its line is still in NVE's list. The launcher does not change NVE's files. 1) Click \"Show file in folder\" → open dlclist.xml in Notepad. 2) Delete only the line {0} and save. 3) Click \"Check\"."),
         ["gta.err.retire"] = ("{0}: не установлен. Мешает файл {1}: его поставил не лаунчер, поэтому лаунчер его не трогает.",
                               "{0}: not installed. The file {1} is in the way: the launcher did not put it there, so it leaves it alone."),
+        ["gta.nvedlc.clean.title"] = ("Убери наши строки из списка NaturalVision Enhanced", "Remove our lines from the NaturalVision Enhanced list"),
+        ["gta.nvedlc.clean.note"] = ("NVE всё ещё подключает наши пакеты: {0}. Файлы NVE лаунчер не меняет, это делаешь ты.\n1. Нажми «Копировать строки» и вставь куда-нибудь: это то, что надо найти.\n2. Нажми «Открыть файл в папке», открой dlclist.xml в Блокноте, удали эти строки и сохрани.\n3. Нажми «Проверить», и лаунчер продолжит.\nНе хочешь трогать NVE? Нажми «Оставить вместе с NVE», тогда эти пакеты останутся в игре.", "NVE still loads our packs: {0}. The launcher doesn't change NVE's files, so this part is yours.\n1. Press “Copy lines” and paste them somewhere: these are what to look for.\n2. Press “Show file in folder”, open dlclist.xml in Notepad, delete those lines and save.\n3. Press “Check” and the launcher carries on.\nRather not touch NVE? Press “Keep with NVE”, and these packs stay in the game."),
+        ["gta.nvedlc.clean.status"] = ("Сначала реши, что делать со списком NVE: убери наши строки или нажми «Оставить вместе с NVE». Этот шаг вверху списка.", "First decide about NVE's list: remove our lines or press “Keep with NVE”. The step is at the top of the list."),
+        ["gta.nvedlc.keep"] = ("Оставить вместе с NVE", "Keep with NVE"),
+        ["gta.clean.forcewin32"] = ("В commandline.txt осталась строка -forcewin32. Моды ставила версия лаунчера до 0.1.27, и в этом файле есть твои строки, поэтому лаунчер его не трогал. Если эта строка не нужна, удали только её.", "commandline.txt still has the -forcewin32 line. A launcher version older than 0.1.27 installed the mods, and the file has your own lines too, so the launcher left it alone. If you don't need that line, delete only it."),
+        ["gta.clean.keptnve"] = ("Вместе с NVE в игре остались пакеты: {0}. Их подключает список NVE.", "These packs stay in the game with NVE: {0}. NVE's list loads them."),
         ["gta.nvedlc.copy"] = ("Копировать строки", "Copy lines"),
         ["gta.nvedlc.copied"] = ("Скопировано ✓", "Copied ✓"),
         ["gta.nvedlc.open"] = ("Открыть файл в папке", "Show file in folder"),
@@ -1161,13 +1494,91 @@ public static class Loc
         ["gta.userarchive.found"] = ("Архив найден, лаунчер поставит его вместе со сборкой.", "Archive found, the launcher installs it with the modlist."),
         ["gta.step.optional"] = ("(необязательно)", "(optional)"),
         ["gta.status.installed"] = ("Сборка установлена. Можно играть.", "The modlist is installed. Ready to play."),
-        ["gta.status.blocked"] = ("Сначала поставь то, что отмечено розовым: без этого сборка не заработает.", "First install what is marked pink: the modlist won't work without it."),
+        ["gta.status.blocked"] = ("Сначала поставь то, что отмечено жёлтым: без этого сборка не заработает.", "First install what is marked yellow: the modlist won't work without it."),
         ["gta.status.ready"] = ("Всё готово к установке.", "Ready to install."),
+        ["gta.status.ready.nologin"] = ("Нажми «Установить», лаунчер проверит вход и место на диске.", "Press “Install” and the launcher will check your login and disk space."),
         ["gta.install"] = ("Установить", "Install"),
         ["gta.update"] = ("Обновить", "Update"),
         ["gta.play"] = ("Играть", "Play"),
+        // the GTA install's own words instead of raw English ("missing …", "nested …", "download failed", "merge …").
+        // The archive passed its checksum, so a file missing in it is a mistake of our list, not the player's
+        ["gta.err.missing"] = ("{0}: в архиве мода нет файла {1}. Это ошибка в нашем списке модов, а не у тебя. Напиши нам, мы поправим.",
+            "{0}: the mod's archive has no {1}. This is a mistake in our mod list, not on your side. Let us know and we will fix it."),
+        ["gta.err.download"] = ("{0}: не скачался. Проверь интернет и нажми «{1}».", "{0}: the download failed. Check your internet connection and press “{1}”."),
+        ["gta.err.held"] = ("{0}: файл занят и не убрался из отложенной сборки. Закрой игру и попробуй ещё раз.",
+            "{0}: the file is in use and was not moved out of the build set aside. Close the game and try again."),
+        // the cause in "({0})" instead of raw English; the raw text goes to the error report
+        ["err.reason.held"] = ("файл занят другой программой", "the file is in use by another program"),
+        ["err.reason.disk"] = ("на диске не хватило места", "not enough disk space"),
+        ["err.reason.denied"] = ("Windows не дал записать файл", "Windows didn't let the launcher write the file"),
+        ["err.reason.report"] = ("причина записана в отчёт об ошибке", "the reason is saved in the error report"),
+        ["err.needs.mod"] = ("сначала нужен мод {0}", "the {0} mod is needed first"),
+        ["err.ourfiles"] = ("Архив FunkyPlay", "FunkyPlay archive"),
+        ["err.action"] = ("Не получилось ({0}). Попробуй ещё раз.", "That didn't work ({0}). Try again."),
+        // brought over 18.12: shown when the first start crashed while the mod loader built its cache
+        ["gta.firstrun.title"] = ("Первый запуск GTA V со сборкой", "First start of GTA V with the modlist"),
+        ["gta.firstrun.text"] = ("Игра закрылась, пока загрузчик модов готовил файлы. Так бывает только один раз, запускаем её снова.",
+            "The game closed while the mod loader was preparing its files. This happens only once. Starting it again."),
+        ["gta.sw.err.journal"] = ("Список файлов модов не читается ({0}). Переключать сборку опасно, поэтому в игре ничего не меняли. Проверь файлы игры в Steam или Rockstar Games Launcher.",
+                                  "The list of mod files cannot be read ({0}). Switching would not be safe, so nothing in the game was changed. Verify the game files in Steam or the Rockstar Games Launcher."),
+        ["gta.sw.err.backup"] = ("Сохранённая копия файла игры не читается ({0}). В игре ничего не меняли. Проверь файлы игры в Steam или Rockstar Games Launcher.",
+                                 "A saved copy of a game file cannot be read ({0}). Nothing in the game was changed. Verify the game files in Steam or the Rockstar Games Launcher."),
+        ["gta.sw.err.manual"] = ("Сначала поставь вручную: {0}. В игре пока ничего не меняли.", "Install this yourself first: {0}. Nothing in the game was changed yet."),
+        ["gta.sw.err.archives"] = ("Не скачано файлов: {0}. Сначала скачаем их, игру до этого не трогаем.", "Files not downloaded yet: {0}. They'll be downloaded first, and the game isn't touched until then."),
+        ["gta.before.space"] = ("Не хватает места на диске с игрой: нужно {0}, свободно {1}.", "Not enough space on the game's disk: {0} needed, {1} free."), // before the install nothing was changed yet, so no "nothing changed"
+        ["gta.sw.err.space"] = ("Не хватает места на диске с игрой: нужно {0}, свободно {1}. В игре ничего не меняли.", "Not enough space on the game's disk: {0} needed, {1} free. Nothing in the game was changed."),
+        ["gta.sw.shelving"] = ("Откладываю моды текущей сборки…", "Moving the current modlist's mods aside…"),
+        ["gta.sw.bringing"] = ("Возвращаю моды сборки…", "Bringing the modlist's mods back…"),
+        ["gta.build.funky.text"] = ("Моды Funky и родная графика игры, без NaturalVision.", "Funky's mods with the game's own graphics, no NaturalVision."), // // not used: no window shows it (kept for later)
+        ["gta.build.custom.text"] = ("За основу берёшь сборку Funky: убираешь лишнее или добавляешь моды для NaturalVision.", "Start from Funky's modlist: drop what you don't need or add the NaturalVision mods."), // // not used: no window shows it (kept for later)
+        ["gta.intro.short"] = ("Сборка ставится прямо в папку игры. Только сюжетный режим: с модами в GTA Online не заходи.", "The modlist installs right into the game folder. Story mode only: don't take mods into GTA Online."),
+        ["gta.name.funky"] = ("«Сборка Funky»", "“Funky's modlist”"),
+        ["gta.name.funky.acc"] = ("«Сборку Funky»", "“Funky's modlist”"),
+        ["gta.name.current"] = ("«Текущая»", "“Current”"),
+        ["gta.name.current.acc"] = ("«Текущую»", "“Current”"),
+        ["gta.name.custom"] = ("твоя сборка", "your own modlist"),
+        ["gta.name.custom.acc"] = ("твою сборку", "your own modlist"),
+        ["gta.build.aside.text"] = ("Ждёт на этом диске. «Играть» вернёт её в игру.", "Waiting on this disk. Play puts it back in the game."),
+        ["gta.authors.title"] = ("Авторы модов", "Mod authors"),
+        ["gta.keys.line"] = ("{0}, {1}: {2} (у автора {3})", "{0}, {1}: {2} (author's default: {3})"),
+        ["gta.keys.line.nowas"] = ("{0}, {1}: {2}", "{0}, {1}: {2}"),
+        ["gta.keys.line.where"] = ("{0}, {1}: {2}. Поменять: {3}.", "{0}, {1}: {2}. To change it: {3}."),
+        ["gta.keys.note"] = ("{0}: {1}", "{0}: {1}"),
+        ["gta.authors.list"] = ("{0}. Всё скачивается со страниц авторов.", "{0}. Everything is downloaded from the authors' pages."),
+        ["gta.keys.title"] = ("Клавиши и настройки", "Keys and settings"),
+        ["gta.build.size"] = ("Файлов: {0}, на диске {1}.", "{0} files, {1} on disk."),
+        ["gta.build.back.note"] = ("Сейчас в игре нет модов. «Играть» вернёт {0} с этого же диска, заново ничего не скачивается.", "The game has no mods now. Play brings back {0} from this disk, nothing is downloaded again."),
+        ["gta.build.ingame"] = ("В игре", "In the game"),
+        ["gta.build.waiting"] = ("Отложена", "Set aside"),
+        ["gta.build.clean"] = ("чистая игра", "the clean game"),
+        ["gta.build.switch.note"] = ("Сейчас в игре {0}. «Играть» поставит {1}, а {0} отложится на этом же диске ({2}). Заново ничего не скачивается.", "{3} is in the game now. Play puts in {1} and sets {0} aside on the same disk ({2}). Nothing is downloaded again."),
+        ["gta.build.install.note"] = ("«Установить» поставит {1}. {3} отложится на этом же диске ({2}), вернуть её можно кнопкой «Играть» на карточке.", "Install puts in {1}. {3} is set aside on the same disk ({2}), and Play on its card brings it back."),
+        ["gta.sw.ask"] = ("Сейчас в игре {0}. Поставить вместо неё {1}?\n\n{3} отложится на этом же диске и займёт {2}, вернуть её можно так же.\nСохранения не трогаем, перед переключением сделаем их копию.", "{3} is in the game now. Put {1} in instead?\n\n{3} is set aside on the same disk and takes {2}. You can switch back the same way.\nYour saves aren't touched, and a copy is made before the switch."),
+        ["gta.sw.missing"] = ("Сборка в игре неполная: в папке игры нет файлов модов ({0}).\n{1}\n\nОтложить сборку без них? Она уйдёт из папки игры и будет ждать в стороне, вернуть её можно в этом окне. Сами эти файлы лаунчер вернуть не сможет, сохранения не трогаются.", "The modlist in the game is incomplete: some mod files are missing from the game folder ({0}).\n{1}\n\nSet the modlist aside without them? It leaves the game folder and waits aside, you can bring it back in this window. The launcher can't bring these files back, your saves are not touched."),
+        ["gta.sw.nve"] = ("У тебя стоит NaturalVision. Лаунчер его не тронет, машины и прохожие, которых он подключает, останутся. Скрипты и моды будут из «Сборки Funky», а проверяли её на родной графике. Поставить?", "You have NaturalVision. The launcher won't touch it, so the cars and people it loads stay. Scripts and mods will come from Funky's modlist, which is tested on the game's own graphics. Install it?"),
+        ["gta.sw.done"] = ("Готово, в игре {0}.", "Done, {0} is in the game."),
+        ["gta.sw.reverted"] = ("Всё вернули как было.", "Everything is back as it was."),
+        ["gta.sw.notrestored"] = ("Игра обновилась после установки модов, поэтому старые файлы мы не вернули: {0}. Проверь файлы игры в Steam или Rockstar Games Launcher.", "The game was updated after the mods were installed, so we didn't put the old files back: {0}. Verify the game files in Steam or the Rockstar Games Launcher."),
+        ["gta.sw.updated"] = ("С тех пор как сборку отложили, игра обновилась. Script Hook V и часть модов могут не подойти: скачай новый Script Hook V с его страницы.", "The game has been updated since this modlist was set aside. Script Hook V and some mods may not work: get the new Script Hook V from its page."),
+        ["gta.sw.pending.title"] = ("Переключение прервалось", "Switch interrupted"),
+        ["gta.sw.pending.text"] = ("Переключение не дошло до конца: была {0}, ставилась {1}. Продолжить или вернуть как было? Пока не выберешь, игра не запустится.", "The switch didn't finish: from {0} to {1}. Continue it or put things back? The game won't start until you choose."),
+        ["gta.sw.pending.status"] = ("Сначала закончи переключение или верни как было.", "Finish the switch or put things back first."),
+        ["gta.sw.continue"] = ("Продолжить", "Continue"),
+        ["gta.sw.revert"] = ("Вернуть как было", "Put back"),
+        ["gta.saves.open"] = ("Копии сохранений", "Save backups"),
+        ["gta.clean.done"] = ("Моды убраны из игры и отложены на этом же диске. Вернуть их можно кнопкой «Играть» на карточке сборки.", "The mods are out of the game and set aside on the same disk. Play on the modlist's card brings them back."),
+        ["gta.clean.same"] = ("Игра снова такая, как до модов.", "The game is back to how it was before the mods."),
+        ["gta.clean.foreign"] = ("Остались файлы, которые ставил не лаунчер. Мы их не трогали:\n{0}", "Some files weren't installed by the launcher, so we left them:\n{0}"),
+        ["gta.clean.missing"] = ("Пропали файлы игры, которые были до модов (всего {0}). Проверь файлы игры в Steam или Rockstar Games Launcher.", "Game files that were there before the mods are missing ({0} in total). Verify the game files in Steam or the Rockstar Games Launcher."),
+        ["gta.clean.unknown"] = ("Моды ставила старая версия лаунчера и не записала, какие файлы были в игре до них. Поэтому сравнить не с чем.", "An older version of the launcher installed the mods and didn't record which game files were there before. There's nothing to compare with."),
+        ["gta.mods.needsnve"] = ("нужен NaturalVision Enhanced", "needs NaturalVision Enhanced"),
+        ["gta.mods.manual"] = ("ставится вручную", "installed by hand"),
+        ["gta.mods.nve"] = ("ставишь сам с сайта razedmods, вход через Discord. Лаунчер NVE не ставит и не меняет", "you install it yourself from the razedmods site and sign in with Discord. The launcher doesn't install or change NVE"),
+        ["gta.mods.count"] = ("Включено: {0} из {1}", "On: {0} of {1}"), // // not used: no window shows it (kept for later)
+        ["gta.be.title"] = ("Игра запустилась с BattlEye", "The game started with BattlEye"),
+        ["gta.be.text"] = ("С BattlEye моды не работают. Закрой игру и нажми в лаунчере «Играть» ещё раз.", "Mods don't work with BattlEye. Close the game and press Play in the launcher again."),
         ["gta.restore"] = ("Вернуть чистую игру", "Restore clean game"),
-        ["gta.restore.ask"] = ("Убрать все моды сборки из папки игры и вернуть заменённые файлы? Скачанные архивы останутся, поставить заново можно в любой момент.", "Remove all modlist mods from the game folder and put back the files they replaced? Downloaded archives stay, you can install again any time."),
+        ["gta.restore.ask"] = ("Убрать моды из игры и вернуть заменённые файлы? Сборка отложится на этом же диске, вернуть её можно кнопкой «Играть» на карточке. Сохранения не трогаем.", "Take the mods out of the game and put back the files they replaced? The modlist is set aside on the same disk, and Play on its card brings it back. Your saves aren't touched."),
         ["gta.restore.done"] = ("Готово. Убрано файлов: {0}, возвращено оригиналов: {1}.", "Done. Files removed: {0}, originals put back: {1}."),
         ["gta.restore.errors"] = ("Не всё удалось вернуть:\n{0}", "Not everything could be put back:\n{0}"),
         ["gta.err.running"] = ("Игра запущена. Закрой GTA V и повтори.", "The game is running. Close GTA V and try again."),
@@ -1176,7 +1587,7 @@ public static class Loc
         ["gta.err.nvefile"] = ("файл {0} уже есть у NaturalVision Enhanced, лаунчер его не заменяет. Напиши в поддержку.", "the file {0} already belongs to NaturalVision Enhanced, so the launcher does not replace it. Please contact support."),
         ["settings.about.notice"] = ("Неофициальный фанатский проект.", "Unofficial fan project."),
         ["settings.modlist.for"] = ("Файл сборки {0} (.wabbajack)", "Modlist file for {0} (.wabbajack)"),
-        // iOS style 11.12 (Design mockups 5–9, Advisor's notes): Settings, Software, the install page, the report window
+        // iOS style 11.12: Settings, Software, the install page, the report window
         ["settings.updates"] = ("Обновления", "Updates"),
         ["settings.modlist.later"] = ("появится после установки", "will appear after installation"),
         ["settings.modlist.hint"] = ("Лаунчер сам скачивает файл сборки при установке. Меняй, только если мы сами прислали тебе файл.", "The launcher downloads the modlist file by itself during installation. Change this only if we sent you a file ourselves."),
@@ -1186,6 +1597,13 @@ public static class Loc
         ["setup.tag"] = ("Сборка для {0}", "Modlist for {0}"),
         ["setup.notstarted"] = ("Установка ещё не началась, ничего не скачивается.", "Installation hasn't started yet. Nothing is downloading."),
         ["check.allset"] = ("Всё готово", "All set"),
+        // a file in the modlist folder held by another program (retries did not help); the next start finishes the move
+        ["move.busy.profile"] = ("Не получилось вернуть прежние сохранения и списки модов: файл в папке сборки занят другой программой. Закрой MO2 и игру и нажми «Вернуть» на этой странице. Сохранения на месте.", "Couldn't restore your earlier saves and mod lists: a file in the modlist folder is in use. Close MO2 and the game and press “Restore” on this page. Your saves are safe."),
+        ["move.busy.version"] = ("Не получилось сменить версию сборки до конца: файл в папке сборки занят. Закрой MO2 и игру и нажми «Играть», лаунчер закончит сам. Ничего не потеряно.",
+            "Couldn't finish switching the modlist version: a file in the modlist folder is in use. Close MO2 and the game and press Play, the launcher will finish it. Nothing is lost."),
+        ["move.busy.play"] = ("Лаунчер в прошлый раз не закончил перенос папок сборки, а сейчас файл занят. Закрой MO2 и игру и нажми «Играть» ещё раз.",
+            "Last time the launcher didn't finish moving the modlist folders, and a file is in use now. Close MO2 and the game and press Play again."),
+        ["check.allset.nologin"] = ("Компьютер подходит. Осталось войти в Nexus", "Your PC is ready. Just log in to Nexus"),
         ["check.needfix"] = ("Нужно поправить: {0}", "Needs fixing: {0}"),
         ["check.details"] = ("Подробности: {0}", "Details: {0}"),
         ["check.details.hide"] = ("Скрыть подробности", "Hide details"),
@@ -1197,5 +1615,17 @@ public static class Loc
         ["check.short.folder"] = ("папка сборки", "modlist folder"),
         ["check.short.disk"] = ("место на диске", "disk space"),
         ["report.ready"] = ("Отчёт готов", "Report ready"),
+        // texts that were written in the code, now here so the release check sees them
+        ["gta.sw.missing.title"] = ("Сборка в игре неполная", "The modlist in the game is incomplete"),
+        ["gta.sw.missing.yes"] = ("Отложить", "Set aside"),
+        ["profile.remove.ask"] = ("Убрать профиль «{0}»?\n\nСначала лаунчер переложит его сохранения в «Отложенные сохранения» на странице «Установка и проверка», потом удалит папку профиля. Моды останутся на месте.",
+            "Remove the profile “{0}”?\n\nFirst the launcher moves its saves to “Set-aside saves” on the “Install and verify” page, then deletes the profile folder. Mods stay where they are."),
+        ["profile.remove.savesfail"] = ("Профиль не убран: не получилось отложить его сохранения ({0}).", "The profile wasn't removed: couldn't set aside its saves ({0})."),
+        ["profile.remove.dirfail"] = ("Профиль убран из списка, но его папку удалить не получилось: {0} ({1}).", "The profile is off the list, but its folder could not be deleted: {0} ({1})."),
+        ["graphics.vram"] = ("ГБ видеопамяти", "GB of video memory"), // EN
+        ["graphics.ram"] = ("ГБ оперативной памяти", "GB of RAM"), // EN
+        ["setup.tag.version"] = (" · версия {0}", " · version {0}"),
+        ["dialog.no"] = ("Нет", "No"),
+        ["dialog.yes"] = ("Да", "Yes"),
     };
 }

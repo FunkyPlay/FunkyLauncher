@@ -22,8 +22,8 @@
             </DockPanel>
         </Border>
 
-        <!-- iOS style (Design 11.12, mockup 3): the header is a glass card with a soft theme spot top right, the F mark,
-             "Funky Launcher", the line about the launcher, "Choose a game" and the note; the channels as small square icons -->
+        <!-- iOS style: the header is a glass card with a soft theme spot top right, the F mark,
+             "Funky Launcher", the line about the launcher, "Choose a game" and the note; the channels as small square icons-->
         <Border x:Name="Hero" Style="{StaticResource GlassCard}" Padding="0">
             <Grid x:Name="HeroGrid" SizeChanged="HeroGrid_SizeChanged">
                 <!-- the player's own picture or video (Settings → Looks); empty = glass -->
@@ -56,7 +56,7 @@
                             <TextBlock x:Name="StartText" FontSize="13.5" FontWeight="Light" LineHeight="20" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,4,0,0" MaxWidth="600" HorizontalAlignment="Left"/>
                         </StackPanel>
                     </StackPanel>
-                    <!-- Advisor 11.12 (accepted): "Choose a game" instead of "Open library"; the note next to it -->
+                    <!-- (accepted): "Choose a game" instead of "Open library"; the note next to it -->
                     <StackPanel Orientation="Horizontal" Margin="0,17,0,0">
                         <Button x:Name="LibraryButton" Style="{StaticResource MainButton}" FontSize="14" Click="Library_Click"/>
                         <TextBlock x:Name="PremiumLine" FontSize="11" FontWeight="Light" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="16,0,0,0"/>
@@ -77,7 +77,7 @@
             </Grid>
         </Border>
 
-        <!-- Advisor 11.12 (accepted): the games right under the header, "All games ›" opens the library -->
+        <!-- (accepted): the games right under the header, "All games ›" opens the library -->
         <DockPanel Margin="8,15,8,10">
             <TextBlock x:Name="GamesLink" DockPanel.Dock="Right" FontSize="12" Foreground="{DynamicResource Link}" Cursor="Hand" VerticalAlignment="Bottom" Margin="0,0,0,2" MouseLeftButtonUp="Library_Click"/>
             <TextBlock x:Name="GamesTitle" FontFamily="{StaticResource TitleFont}" FontSize="20" FontWeight="SemiBold"/>
@@ -109,7 +109,7 @@
                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition x:Name="SideCol2" Width="0"/></Grid.ColumnDefinitions>
                 <Border x:Name="WhatsNewCard" Style="{StaticResource CardBorder}" BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="22,18">
-                    <!-- Design 01.12 (v5 rules): pink 16 % → cyan 7 %, no bright edge -->
+                    <!-- (v5 rules): pink 16 % → cyan 7 %, no bright edge -->
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                             <GradientStop Color="{StaticResource WhatsNewCard0}" Offset="0"/>
@@ -167,17 +167,17 @@
                 <StackPanel>
                     <TextBlock x:Name="ModdersTitle" FontFamily="{StaticResource TitleFont}" FontSize="21" FontWeight="SemiBold" Margin="0,0,0,8"/>
                     <TextBlock x:Name="ModdersText" FontSize="13.5" LineHeight="20" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,0,0,10"/>
-                    <!-- Funky 01.12 (30): a like or a thank-you costs nothing and matters a lot to the author -->
+                    <!-- (30): a like or a thank-you costs nothing and matters a lot to the author -->
                     <TextBlock x:Name="ModdersLike" FontSize="13.5" LineHeight="20" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,0,0,14"/>
                     <WrapPanel>
-                        <!-- Funky 01.12 (34): the three in one line, one height, the same gaps; the third — a quiet outlined button -->
+                        <!-- (34): the three in one line, one height, the same gaps; the third — a quiet outlined button -->
                         <Button x:Name="FindModButton" Style="{StaticResource PrimaryButton}" Height="40" FontSize="13.5" Padding="18,0" Margin="0,0,8,8" Click="FindMod_Click"/>
                         <Button x:Name="ModdersButton" Style="{StaticResource SecondaryButton}" Height="40" FontSize="13.5" Padding="18,0" Margin="0,0,8,8" Click="Authors_Click"/>
                         <Button x:Name="ModdersLink" Style="{StaticResource SecondaryButton}" Height="40" FontSize="13.5" Padding="18,0" Margin="0,0,8,8" Background="Transparent" BorderBrush="{StaticResource Line}" Foreground="{DynamicResource Cyan}" Click="Authors_Click"/>
                     </WrapPanel>
                 </StackPanel>
             </Border>
-            <!-- Stay in touch (Copywriter 01.12, third edition): the channels, "About ›"; the video part waits for the bot -->
+            <!-- Stay in touch: the channels, "About ›"; the video part waits for the bot -->
             <Border x:Name="TouchCard" Style="{StaticResource CardBorder}" Padding="24,20" Margin="0,16,0,0">
                 <StackPanel>
                     <TextBlock x:Name="TouchTitle" FontFamily="{StaticResource TitleFont}" FontSize="21" FontWeight="SemiBold"/>
@@ -191,7 +191,7 @@
 
 
 
-        <!-- the fan-project line at the very bottom (Design r2_home) -->
+        <!-- the fan-project line at the very bottom -->
         <TextBlock x:Name="Disclaimer" FontSize="11" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="8,22,8,0"/>
     </StackPanel>
     </ScrollViewer>

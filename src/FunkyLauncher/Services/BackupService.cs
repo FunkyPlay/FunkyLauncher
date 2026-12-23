@@ -40,7 +40,7 @@ public static class BackupService
     /// <summary>Automatic backups kept.</summary>
     public static int KeepAuto => FreeKeepAuto;
 
-    /// <summary>(modlist id, backup folder) → true = never pruned (pinned in Tools → My saves → Backups, 28.11).</summary>
+    /// <summary>(modlist id, backup folder) → true = never pruned.</summary>
     public static Func<string, string, bool>? Keep;
 
     /// <summary>A backup was made: (modlist id, modlist title, backup folder).</summary>
@@ -77,7 +77,7 @@ public static class BackupService
                 var info = JsonSerializer.Deserialize<BackupInfo>(File.ReadAllText(file));
                 if (info == null) continue;
                 info.Dir = d;
-                info.Saves = CountSaves(Path.Combine(d, "files")); // 02.12: older backups of .sfs / .fos saves have 0 written
+                info.Saves = CountSaves(Path.Combine(d, "files")); // older backups of .sfs / .fos saves have 0 written
                 list.Add(info);
             }
             catch { /* a broken backup.json: skip it */ }
@@ -111,7 +111,7 @@ public static class BackupService
 
     private static BackupInfo? Create(Settings s, Modlist m, BackupKind kind, CancellationToken ct)
     {
-        var source = m.ResolveSaveFolder() ?? throw new InvalidOperationException(Loc.T("backup.err.nofolder"));
+        var source = m.ResolveSaveFolder() ?? throw new PlayerError(Loc.T("backup.err.nofolder"));
         if (!Directory.Exists(source)) return null;
         var files = Directory.EnumerateFiles(source, "*", SearchOption.AllDirectories).ToList();
         if (files.Count == 0) return null;
@@ -121,13 +121,13 @@ public static class BackupService
         if (kind == BackupKind.Auto && prev != null && SameContent(source, files, prevFiles!)) return null;
 
         var root = ModlistDir(s, m);
-        Directory.CreateDirectory(root);
+        SafeFile.CreateDir(root);
         var stamp = DateTime.Now;
         var name = stamp.ToString("yyyy-MM-dd_HH-mm-ss") + "_" + kind.ToString().ToLowerInvariant();
         var dir = Path.Combine(root, name);
         for (var i = 2; Directory.Exists(dir); i++) dir = Path.Combine(root, name + "_" + i);
         var tmp = dir + ".part";
-        if (Directory.Exists(tmp)) Directory.Delete(tmp, true); // leftover of an interrupted backup — ours
+        if (Directory.Exists(tmp)) SafeFile.DeleteDir(tmp, true); // leftover of an interrupted backup — ours
         var target = Path.Combine(tmp, "files");
 
         long total = 0, written = 0;
@@ -136,13 +136,13 @@ public static class BackupService
             ct.ThrowIfCancellationRequested();
             var rel = Path.GetRelativePath(source, f);
             var dst = Path.Combine(target, rel);
-            Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
+            SafeFile.CreateDir(Path.GetDirectoryName(dst)!);
             var fi = new FileInfo(f);
             total += fi.Length;
             var old = prevFiles == null ? null : Path.Combine(prevFiles, rel);
-            if (old != null && Unchanged(fi, old) && CreateHardLink(dst, old, IntPtr.Zero)) continue;
-            File.Copy(f, dst, overwrite: true);
-            File.SetLastWriteTimeUtc(dst, fi.LastWriteTimeUtc);
+            if (old != null && Unchanged(fi, old) && HardLink.TryCreate(dst, old)) continue;
+            SafeFile.Copy(f, dst);
+            SafeFile.SetLastWriteTimeUtc(dst, fi.LastWriteTimeUtc);
             written += fi.Length;
         }
 
@@ -156,8 +156,8 @@ public static class BackupService
             NewBytes = written,
             Preview = NewestScreenshot(source),
         };
-        File.WriteAllText(Path.Combine(tmp, InfoName), JsonSerializer.Serialize(info, Json));
-        Directory.Move(tmp, dir); // the backup appears only when it is complete
+        SafeFile.WriteAllText(Path.Combine(tmp, InfoName), JsonSerializer.Serialize(info, Json));
+        SafeFile.MoveDir(tmp, dir); // the backup appears only when it is complete
         info.Dir = dir;
 
         if (kind == BackupKind.Auto) PruneAuto(s, m);
@@ -171,10 +171,10 @@ public static class BackupService
     /// </summary>
     public static async Task RestoreAsync(Settings s, Modlist m, BackupInfo backup, CancellationToken ct)
     {
-        if (GameRunning(m)) throw new InvalidOperationException(Loc.T("backup.err.running"));
-        var source = m.ResolveSaveFolder() ?? throw new InvalidOperationException(Loc.T("backup.err.nofolder"));
+        if (GameRunning(m)) throw new PlayerError(Loc.T("backup.err.running"));
+        var source = m.ResolveSaveFolder() ?? throw new PlayerError(Loc.T("backup.err.nofolder"));
         var from = Path.Combine(backup.Dir, "files");
-        if (!Directory.Exists(from)) throw new InvalidOperationException(Loc.T("backup.err.broken"));
+        if (!Directory.Exists(from)) throw new PlayerError(Loc.T("backup.err.broken"));
 
         await Lock.WaitAsync(ct);
         try
@@ -184,21 +184,21 @@ public static class BackupService
                 if (Directory.Exists(source) && Directory.EnumerateFileSystemEntries(source).Any())
                 {
                     var safety = Create(s, m, BackupKind.BeforeRestore, ct)
-                                 ?? throw new InvalidOperationException(Loc.T("backup.err.safety"));
+                                 ?? throw new PlayerError(Loc.T("backup.err.safety"));
                     var current = Directory.EnumerateFiles(source, "*", SearchOption.AllDirectories).Select(f => new FileInfo(f)).ToList();
                     if (safety.Files != current.Count || safety.TotalBytes != current.Sum(f => f.Length))
-                        throw new InvalidOperationException(Loc.T("backup.err.safety"));
+                        throw new PlayerError(Loc.T("backup.err.safety"));
                     EmptyFolder(source);
                 }
-                Directory.CreateDirectory(source);
+                SafeFile.CreateDir(source);
                 foreach (var f in Directory.EnumerateFiles(from, "*", SearchOption.AllDirectories))
                 {
                     ct.ThrowIfCancellationRequested();
                     var dst = Path.Combine(source, Path.GetRelativePath(from, f));
-                    Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-                    File.Copy(f, dst, overwrite: true); // a copy, never a link: the game must not touch the backup
-                    File.SetAttributes(dst, FileAttributes.Normal);
-                    File.SetLastWriteTimeUtc(dst, File.GetLastWriteTimeUtc(f));
+                    SafeFile.CreateDir(Path.GetDirectoryName(dst)!);
+                    SafeFile.Copy(f, dst); // a copy, never a link: the game must not touch the backup
+                    SafeFile.SetAttributes(dst, FileAttributes.Normal);
+                    SafeFile.SetLastWriteTimeUtc(dst, File.GetLastWriteTimeUtc(f));
                 }
             }, ct);
         }
@@ -211,8 +211,8 @@ public static class BackupService
         var root = Path.GetFullPath(ModlistDir(s, m)).TrimEnd('\\') + "\\";
         var dir = Path.GetFullPath(backup.Dir);
         if (!dir.StartsWith(root, StringComparison.OrdinalIgnoreCase) || !File.Exists(Path.Combine(dir, InfoName))) return;
-        foreach (var f in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories)) File.SetAttributes(f, FileAttributes.Normal);
-        Directory.Delete(dir, true); // removes only these links; other backups keep their copies of shared files
+        foreach (var f in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories)) SafeFile.SetAttributes(f, FileAttributes.Normal);
+        SafeFile.DeleteDir(dir, true); // removes only these links; other backups keep their copies of shared files
     }
 
     /// <summary>Keeps the newest automatic backups only. Manual and "before restore" backups are never pruned.</summary>
@@ -252,11 +252,11 @@ public static class BackupService
 
     private static void EmptyFolder(string dir)
     {
-        foreach (var f in Directory.EnumerateFiles(dir)) { File.SetAttributes(f, FileAttributes.Normal); File.Delete(f); }
+        foreach (var f in Directory.EnumerateFiles(dir)) { SafeFile.SetAttributes(f, FileAttributes.Normal); SafeFile.Delete(f); }
         foreach (var d in Directory.EnumerateDirectories(dir))
         {
-            foreach (var f in Directory.EnumerateFiles(d, "*", SearchOption.AllDirectories)) File.SetAttributes(f, FileAttributes.Normal);
-            Directory.Delete(d, true);
+            foreach (var f in Directory.EnumerateFiles(d, "*", SearchOption.AllDirectories)) SafeFile.SetAttributes(f, FileAttributes.Normal);
+            SafeFile.DeleteDir(d, true);
         }
     }
 

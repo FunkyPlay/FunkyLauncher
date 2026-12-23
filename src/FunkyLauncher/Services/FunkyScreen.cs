@@ -58,7 +58,7 @@ public static class FunkyScreen
     /// <summary>Saves a picture as PNG with a time stamp name; returns the path.</summary>
     public static string SavePng(Bitmap bmp)
     {
-        Directory.CreateDirectory(ShotsDir);
+        SafeFile.CreateDir(ShotsDir);
         var file = Unique(Path.Combine(ShotsDir, $"Funky {DateTime.Now:yyyy-MM-dd HH-mm-ss}.png"));
         bmp.Save(file, ImageFormat.Png);
         try { Saved?.Invoke(file, false); } catch { /* a listener never breaks a screenshot */ }
@@ -86,7 +86,7 @@ public static class FunkyScreen
     public static void StartRecording(Rectangle r)
     {
         if (Recording) return;
-        Directory.CreateDirectory(VideosDir);
+        SafeFile.CreateDir(VideosDir);
         _recFile = Unique(Path.Combine(VideosDir, $"Funky {DateTime.Now:yyyy-MM-dd HH-mm-ss}.mp4"));
         // H.264 needs even sizes.
         var w = r.Width & ~1; var h = r.Height & ~1;
@@ -145,6 +145,6 @@ public static class FunkyScreen
 
     public static void OpenFolder(string dir)
     {
-        try { Directory.CreateDirectory(dir); Process.Start(new ProcessStartInfo(dir) { UseShellExecute = true }); } catch { }
+        try { SafeFile.CreateDir(dir); Process.Start(new ProcessStartInfo(dir) { UseShellExecute = true }); } catch { }
     }
 }

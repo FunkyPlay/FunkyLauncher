@@ -7,7 +7,7 @@ namespace FunkyLauncher.Services;
 /// <summary>Starts the game through Mod Organizer 2 with the modlist profile.</summary>
 public static class PlayService
 {
-    /// <summary>Starts the game through MO2; returns MO2's process (01.12: written to the launch log with its arguments).</summary>
+    /// <summary>Starts the game through MO2; returns MO2's process.</summary>
     public static Process? Play(Settings settings, Modlist ml, string? mo2Profile = null)
     {
         var dir = settings.InstallDir(ml);
@@ -39,7 +39,7 @@ public static class PlayService
     }
 
     /// <summary>
-    /// 06.12 (support #456–#458, a "tweaked" Windows): a button that opens a page must never do nothing. The normal way
+    /// (support #456–#458, a "tweaked" Windows): a button that opens a page must never do nothing. The normal way
     /// first; a Windows without a working default browser for links — through Explorer; if that fails too, the link is
     /// copied and the player is told so (with the link written out).
     /// </summary>
@@ -207,7 +207,7 @@ public static class PlayService
 
     private static void Log(string msg)
     {
-        try { File.AppendAllText(Path.Combine(AppConfig.DataDir, "launcher.log"), $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {msg}\n"); } catch { }
+        try { SafeFile.AppendAllText(Path.Combine(AppConfig.DataDir, "launcher.log"), $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {msg}\n"); } catch { }
     }
 
     /// <summary>The launcher runs with administrator rights ("Run as administrator").</summary>

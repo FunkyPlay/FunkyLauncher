@@ -9,7 +9,7 @@ using FunkyLauncher.Services;
 namespace FunkyLauncher.Views;
 
 /// <summary>
-/// "How to play" (task 16, Main's yes 08.12; the GTA modlist is the sample): the keys, the menu and the setup of every
+/// "How to play": the keys, the menu and the setup of every
 /// mod that has a "guide", with a search over names, keys and texts, the author and the mod's page, and one table of
 /// all keys of the version (a key used by two mods is marked). Only what the data has; empty parts are not shown.
 /// </summary>
@@ -27,7 +27,7 @@ public sealed class GuideWindow : Window
     private static string T(string ru, string en) => Loc.Lang == "en" ? en : ru;
 
     /// <summary>The mods with a guide in the installed version of this modlist: GTA V from its packs, the MO2 modlists
-    /// (Nova Nights, Atomic, Neon; 08.12) from the base pack (the mods the player left on) and the add-on packs switched on.</summary>
+    /// from the base pack (the mods the player left on) and the add-on packs switched on.</summary>
     public static List<GuideEntry> Entries(Settings s, Modlist m)
     {
         if (m.Installer == "gta")
@@ -39,7 +39,7 @@ public sealed class GuideWindow : Window
         var list = new List<GuideEntry>();
         try
         {
-            // the texts come from the newest lists (an install pinned before 08.12 has none), the mods from the installed version
+            // the texts come from the newest lists, the mods from the installed version
             var guides = new Dictionary<string, ModGuide>(StringComparer.OrdinalIgnoreCase);
             foreach (var kind in new[] { "main", "adult" }.Concat(Addons.ExtraKinds))
                 if (Addons.Newest(m.Id, kind) is { } fresh)
@@ -53,16 +53,16 @@ public sealed class GuideWindow : Window
             // the add-on packs the player has switched on (Atomic: high, adult, upscaling); the 18+ pack is on only after the age check
             var packs = Addons.Extras(m.Id).Select(e => e.Pack).ToList();
             if (Addons.Adult(m.Id) is { } adult) packs.Add(adult);
-            // the page and the author like in "Mods of the modlist": the about file first (a pack's modId may be the archive's mod, Neon 08.12)
+            // the page and the author like in "Mods of the modlist": the about file first
             Addons.About(m.Id, out var nexusIds, out _, out var authors);
             var titles = Addons.Titles(m.Id);
-            var hidden = Addons.HiddenFolders(m.Id); // Funky 12.12: hidden mods (and their translations) nowhere
+            var hidden = Addons.HiddenFolders(m.Id); // hidden mods (and their translations) nowhere
             foreach (var a in packs)
             {
                 if (!s.Addons.TryGetValue(a.AddonId, out var pref) || !pref.On) continue;
                 foreach (var x in AddonService.Wanted(a, pref.Level2))
                     if (!x.Blocked && !hidden.Contains(x.ModFolder) && (guides.TryGetValue(x.ModFolder, out var pg) ? pg : x.Guide) is { IsEmpty: false } g && seen.Add(x.ModFolder.Length > 0 ? x.ModFolder : x.Id))
-                        list.Add(WithAbout(new GuideEntry((titles.TryGetValue(x.ModFolder, out var tl) ? tl : Services.ModChoices.CleanName(Addons.ShownName(m.Id, x))) is { Length: > 0 } n ? n : x.Id,
+                        list.Add(WithAbout(new GuideEntry((titles.TryGetValue(x.ModFolder, out var tl) ? tl : Services.ModChoices.CleanName(Addons.ShownName(m.Id, x), x.Nexus.ModId)) is { Length: > 0 } n ? n : x.Id,
                             authors.TryGetValue(x.ModFolder, out var who) && who.Length > 0 ? who : x.Author ?? AuthorOf(m.Id, x.ModFolder),
                             x.Nexus is { ModId: > 0, Game.Length: > 0 } nx
                                 ? $"https://www.nexusmods.com/{nx.Game}/mods/{(nexusIds.TryGetValue(x.ModFolder, out var fixedId) ? fixedId : nx.ModId)}" : x.Url ?? "", g), x.ModFolder, about));
@@ -72,7 +72,7 @@ public sealed class GuideWindow : Window
         return list;
     }
 
-    /// <summary>Funky 08.12: one line "what this mod is" under the name. The guide's own "about" first (GTA has no about
+    /// <summary>one line "what this mod is" under the name. The guide's own "about" first (GTA has no about
     /// file; a game chat may write a shorter line), else the about file's line. English: none when the name says it.</summary>
     internal static GuideEntry WithAbout(GuideEntry e, string folder, Dictionary<string, (string Ru, string En, bool NameSaysItEn)>? about)
     {

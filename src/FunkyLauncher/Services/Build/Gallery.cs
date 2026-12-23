@@ -12,7 +12,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №26 (free since 28.11, Funky) screenshot gallery on the modlist page (the Gallery tab): Funky Screen, saved frames,
+/// №26 screenshot gallery on the modlist page (the Gallery tab): Funky Screen, saved frames,
 /// Windows Screenshots, Xbox Game Bar, NVIDIA — this game's pictures first, by date, with search. Only reads.
 /// Not in the Nexus version.
 /// </summary>
@@ -100,7 +100,7 @@ public static class Gallery
             var mine = all.Where(s => OfGame(s, game)).ToList();
             if (all.Count == 0) { root.Children.Add(Ui.Text(Ui.T("Скриншотов пока нет. Делай их клавишами Funky Скрин или Win+Alt+PrtScn.", "No screenshots yet. Take them with Funky Screen keys or Win+Alt+PrtScn."))); return; }
 
-            // style v5 (Design 01.12, Funky "да, берём"): two segments, the search and "Open folder" on one line
+            // style v5: two segments, the search and "Open folder" on one line
             var top = new DockPanel { Margin = new Thickness(0, 0, 0, 6) };
             Border Segment(params (string Text, bool On, Action Click)[] items)
             {

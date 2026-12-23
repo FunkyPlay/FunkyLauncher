@@ -9,7 +9,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №47 (free since 28.11, Funky) "Game hung": a hotkey pressed twice (Ctrl+Alt+F11 by default) or a button ends the game
+/// №47 "Game hung": a hotkey pressed twice (Ctrl+Alt+F11 by default) or a button ends the game
 /// started with PLAY and starts it again like PLAY (with the check and the backup); a pop-up when the game hasn't answered
 /// for about 30 s. The 28.11 layout: in the "···" menu next to PLAY. Not in the Nexus version.
 /// </summary>

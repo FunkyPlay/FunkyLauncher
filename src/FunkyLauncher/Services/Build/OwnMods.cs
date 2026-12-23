@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.IO;
 using System.Text;
 using System.Windows;
@@ -9,7 +9,7 @@ using Microsoft.Win32;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №10 (free since 27.11) "my mods on top of the modlist": the player's OWN files (an archive or a folder they already have) are kept in
+/// №10 "my mods on top of the modlist": the player's OWN files (an archive or a folder they already have) are kept in
 /// the launcher's folder (ownmods) and put into the modlist as Mod Organizer mods "[Мой] name" at the top of the order (highest priority),
 /// in the modlist's profile and in the player's own profiles. A modlist update makes a new install folder — the mods
 /// are put back by themselves (after the install, and before every PLAY if something removed them).
@@ -45,6 +45,10 @@ public static class OwnMods
     public static List<Entry> List(string modlistId) =>
         BuildData.Current.OwnMods.TryGetValue(modlistId, out var l) ? l : BuildData.Current.OwnMods[modlistId] = new();
 
+    /// <summary>Where an own mod lies: the launcher's store and the modlist.</summary>
+    internal static string[] Folders(ModlistInfo m, string name) =>
+        new[] { Path.Combine(Store(m.Id), name), Path.Combine(m.InstallDir, "mods", Prefix + name) };
+
     private static void SafeApply(ModlistInfo m)
     {
         try { Apply(m); } catch (Exception ex) { BuildTools.Log("own mods: " + ex.Message); }
@@ -61,8 +65,8 @@ public static class OwnMods
         for (var i = 2; List(m.Id).Any(e => e.Name.Equals(name, StringComparison.OrdinalIgnoreCase)); i++) name = $"{baseName} ({i})";
         var dst = Path.Combine(Store(m.Id), name);
         var tmp = dst + ".part";
-        if (Directory.Exists(tmp)) Directory.Delete(tmp, true);
-        Directory.CreateDirectory(tmp);
+        if (Directory.Exists(tmp)) SafeFile.DeleteDir(tmp, true);
+        SafeFile.CreateDir(tmp);
         if (Directory.Exists(source)) await Task.Run(() => CopyDir(source, tmp));
         else await Archives.ExtractAsync(source, tmp, CancellationToken.None);
 
@@ -71,13 +75,13 @@ public static class OwnMods
         while (Directory.GetFiles(root).Length == 0 && Directory.GetDirectories(root) is { Length: 1 } one && !LooksLikeData(Path.GetFileName(one[0]))) root = one[0];
         if (File.Exists(Path.Combine(root, "fomod", "ModuleConfig.xml")))
         {
-            Directory.Delete(tmp, true);
+            SafeFile.DeleteDir(tmp, true);
             throw new InvalidOperationException(Ui.T("В этом моде есть установщик с выбором вариантов (FOMOD): его ставь через Mod Organizer, лаунчер такие не разбирает.",
                                                      "This mod has an installer with options (FOMOD): install it with Mod Organizer, the launcher doesn't handle those."));
         }
-        if (Directory.Exists(dst)) Directory.Delete(dst, true);
-        if (root == tmp) Directory.Move(tmp, dst);
-        else { Directory.Move(root, dst); Directory.Delete(tmp, true); }
+        if (Directory.Exists(dst)) SafeFile.DeleteDir(dst, true);
+        if (root == tmp) SafeFile.MoveDir(tmp, dst);
+        else { SafeFile.MoveDir(root, dst); SafeFile.DeleteDir(tmp, true); }
 
         var e = new Entry { Name = name, Added = DateTime.Now, From = Path.GetFileName(source) };
         List(m.Id).Add(e);
@@ -87,21 +91,21 @@ public static class OwnMods
         return e;
     }
 
-    /// <summary>Funky 12.12 (voice-over by button): a mod folder already made by the launcher (the checked voice-over file in its
+    /// <summary>(voice-over by button): a mod folder already made by the launcher (the checked voice-over file in its
     /// place) is moved into the store as the player's own mod; it comes back after a modlist update like any own mod.</summary>
     public static Entry AddPrepared(ModlistInfo m, string name, string preparedDir)
     {
         var dst = Path.Combine(Store(m.Id), name);
-        if (Directory.Exists(dst)) Directory.Delete(dst, true);
-        Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-        Directory.Move(preparedDir, dst);
+        if (Directory.Exists(dst)) SafeFile.DeleteDir(dst, true);
+        SafeFile.CreateDir(Path.GetDirectoryName(dst)!);
+        SafeFile.MoveDir(preparedDir, dst);
         var old = List(m.Id).FirstOrDefault(e => e.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
         if (old != null) List(m.Id).Remove(old);
         var e = new Entry { Name = name, Added = DateTime.Now, From = "voice" };
         List(m.Id).Add(e);
         BuildData.Save();
         var inMods = Path.Combine(m.InstallDir, "mods", Prefix + name);
-        if (Directory.Exists(inMods)) Directory.Delete(inMods, true); // an older copy: Apply lays the new one
+        if (Directory.Exists(inMods)) SafeFile.DeleteDir(inMods, true); // an older copy: Apply lays the new one
         Apply(m);
         BuildTools.Log($"own mod {m.Id}: {name} (voice-over)");
         return e;
@@ -127,8 +131,8 @@ public static class OwnMods
         foreach (var f in Directory.EnumerateFiles(from, "*", SearchOption.AllDirectories))
         {
             var t = Path.Combine(to, Path.GetRelativePath(from, f));
-            Directory.CreateDirectory(Path.GetDirectoryName(t)!);
-            File.Copy(f, t, true);
+            SafeFile.CreateDir(Path.GetDirectoryName(t)!);
+            SafeFile.Copy(f, t);
         }
     }
 
@@ -167,8 +171,8 @@ public static class OwnMods
             lines.RemoveAll(l => l.Length > 1 && l[1..].StartsWith(Prefix)); // ours, put back in order below
             var at = lines.Count > 0 && lines[0].StartsWith('#') ? 1 : 0;   // the top = highest priority
             foreach (var e in list.Where(x => wanted.Contains(x.Name)).Reverse())
-                lines.Insert(at, (e.On ? "+" : "-") + Prefix + e.Name);
-            if (string.Join("\n", lines) != old) File.WriteAllLines(file, lines, new UTF8Encoding(false));
+                lines.Insert(Under(m.Id, e, lines) ?? at, (e.On ? "+" : "-") + Prefix + e.Name);
+            if (string.Join("\n", lines) != old) SafeFile.WriteAllLines(file, lines, new UTF8Encoding(false));
 
             // plugins of our mods (games with .esp/.esm/.esl): switched on at the end of plugins.txt / loadorder.txt
             var plugins = list.Where(x => wanted.Contains(x.Name))
@@ -185,7 +189,7 @@ public static class OwnMods
                     pl.RemoveAll(l => l.TrimStart('*').Equals(name, StringComparison.OrdinalIgnoreCase));
                     pl.Add(on ? "*" + name : name);
                 }
-                if (string.Join("\n", pl) != before) File.WriteAllLines(pf, pl, new UTF8Encoding(false));
+                if (string.Join("\n", pl) != before) SafeFile.WriteAllLines(pf, pl, new UTF8Encoding(false));
             }
             var lo = Path.Combine(prof, "loadorder.txt");
             if (File.Exists(lo))
@@ -194,9 +198,17 @@ public static class OwnMods
                 var added = false;
                 foreach (var (name, _) in plugins)
                     if (!ll.Any(l => l.Equals(name, StringComparison.OrdinalIgnoreCase))) { ll.Add(name); added = true; }
-                if (added) File.WriteAllLines(lo, ll, new UTF8Encoding(false));
+                if (added) SafeFile.WriteAllLines(lo, ll, new UTF8Encoding(false));
             }
         }
+    }
+
+    /// <summary>the voice-over stands where Funky's profile has it, not on top (only with the repair switched on).</summary>
+    private static int? Under(string modlistId, Entry e, List<string> lines)
+    {
+        if (Core.Catalog.Find(modlistId)?.VoiceFile is not { Repair: true, Under.Length: > 0 } v || !e.Name.Equals(v.ModName, StringComparison.OrdinalIgnoreCase)) return null;
+        var i = lines.FindIndex(l => l.Length > 1 && l[0] is '+' or '-' && l[1..].Equals(v.Under, StringComparison.OrdinalIgnoreCase));
+        return i < 0 ? null : i + 1;
     }
 
     public static void Remove(ModlistInfo m, Entry e)
@@ -207,8 +219,8 @@ public static class OwnMods
         foreach (var dir in new[] { Path.Combine(m.InstallDir, "mods", Prefix + e.Name), Path.Combine(Store(m.Id), e.Name) })
             if (Directory.Exists(dir) && Path.GetFileName(dir).Length > 0)
             {
-                foreach (var f in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories)) File.SetAttributes(f, FileAttributes.Normal);
-                Directory.Delete(dir, true);
+                foreach (var f in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories)) SafeFile.SetAttributes(f, FileAttributes.Normal);
+                SafeFile.DeleteDir(dir, true);
             }
         Apply(m); // takes the line out of every profile
         BuildTools.Log($"own mod removed {m.Id}: {e.Name}");
@@ -225,7 +237,6 @@ public static class OwnMods
         root.Children.Add(Ui.Title(Ui.T("Мои моды: ", "My mods: ") + m.Name));
         root.Children.Add(Ui.Text(Ui.T("Свои файлы модов (архив или папка, которые уже есть у тебя) ставятся поверх сборки, выше всех модов, и возвращаются сами после её обновления. Лаунчер ничего не скачивает. Мод может конфликтовать со сборкой: если игра ведёт себя странно, выключи его здесь.",
             "Your own mod files (an archive or a folder you already have) go on top of the modlist, above all mods, and come back by themselves after an update. The launcher downloads nothing. A mod may conflict with the modlist: if the game acts up, switch it off here."), bottom: 2));
-        // Legal 19.11
         root.Children.Add(Ui.Text(Ui.T("Ты ставишь свои файлы на свою ответственность. Сборка с твоими модами не поддерживается: при проблемах сначала убери их. Соблюдай условия авторов модов. Не используй свои моды в сетевых режимах игры.",
             "You install your own files at your own risk. A modlist with your mods is not supported: if something breaks, remove them first. Follow the mod authors' terms. Don't use your own mods in online game modes."), 12, Ui.Warn, bottom: 8));
         root.Children.Add(Ui.Row(

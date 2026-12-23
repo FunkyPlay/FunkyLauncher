@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using System.Security.Cryptography;
 using FunkyLauncher.Core;
@@ -25,10 +25,10 @@ public static class PlayerEngine
     public static async Task EnsureAsync(IProgress<(string Step, int Percent)> progress, CancellationToken ct)
     {
         if (Ready) return;
-        var src = Catalog.PlayerEngine ?? throw new InvalidOperationException(Loc.T("player.err.nosource"));
-        Directory.CreateDirectory(Dir);
+        var src = Catalog.PlayerEngine ?? throw new PlayerError(Loc.T("player.err.nosource"));
+        SafeFile.CreateDir(Dir);
         var tmp = Path.Combine(Dir, "download");
-        Directory.CreateDirectory(tmp);
+        SafeFile.CreateDir(tmp);
 
         var seven = Path.Combine(tmp, "7zr.exe");
         await GetAsync(src.SevenZip, seven, "7-Zip", progress, ct);
@@ -40,21 +40,21 @@ public static class PlayerEngine
         progress.Report((Loc.T("player.unpacking"), 100));
         await ExtractAsync(seven, mpv7z, src.Mpv.Extract, ct);
         await ExtractAsync(seven, ff7z, src.Ffmpeg.Extract, ct);
-        if (!File.Exists(Mpv) || !File.Exists(Ffmpeg)) throw new InvalidOperationException(Loc.T("player.err.unpack"));
+        if (!File.Exists(Mpv) || !File.Exists(Ffmpeg)) throw new PlayerError(Loc.T("player.err.unpack"));
 
-        File.WriteAllText(Marker, src.Version);
-        try { Directory.Delete(tmp, true); } catch { /* only our own downloads; next time is fine */ }
+        SafeFile.WriteAllText(Marker, src.Version);
+        try { SafeFile.DeleteDir(tmp, true); } catch { /* only our own downloads; next time is fine */ }
     }
 
     private static async Task GetAsync(EngineFile f, string target, string name, IProgress<(string, int)> progress, CancellationToken ct)
     {
         if (File.Exists(target) && Hash(target) == f.Sha256.ToLowerInvariant()) return; // already downloaded earlier
-        var p = new Progress<int>(pct => progress.Report((Loc.F("player.downloading", name), pct)));
+        var p = new UiProgress<int>(pct => progress.Report((Loc.F("player.downloading", name), pct)));
         await WabbajackService.DownloadFileAsync(f.Url, target, p, ct);
         if (Hash(target) != f.Sha256.ToLowerInvariant())
         {
-            File.Delete(target);
-            throw new InvalidOperationException(Loc.F("player.err.hash", name));
+            SafeFile.Delete(target);
+            throw new PlayerError(Loc.F("player.err.hash", name));
         }
     }
 

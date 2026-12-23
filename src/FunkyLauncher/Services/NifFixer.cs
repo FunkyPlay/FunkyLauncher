@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.IO;
 using System.IO.Compression;
 using System.Text;
@@ -50,10 +50,10 @@ public static class NifFixer
                 var nif = ReadFromBa2(ba2, fx.File);
                 if (nif == null) { log?.Invoke($"nif fix: {fx.File} not found in {fx.Archive}"); continue; }
                 var fixedCount = FixNames(nif);
-                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-                File.WriteAllBytes(target, nif);
+                SafeFile.CreateDir(Path.GetDirectoryName(target)!);
+                SafeFile.WriteAllBytes(target, nif);
                 map[fx.File] = source;
-                File.WriteAllLines(Path.Combine(modsDir, fx.Into, StampFile), map.Select(p => $"{p.Key}\t{p.Value}"));
+                SafeFile.WriteAllLines(Path.Combine(modsDir, fx.Into, StampFile), map.Select(p => $"{p.Key}\t{p.Value}"));
                 log?.Invoke($"nif fix: {fx.File} - {fixedCount} name(s) fixed");
                 done.Add(fx.Into);
             }
@@ -62,7 +62,8 @@ public static class NifFixer
         return done;
     }
 
-    /// <summary>One file from a Fallout 4 general BA2 (BTDX / GNRL), unpacked; null if the archive has no such file.</summary>
+    /// <summary>One file from a general BA2 (BTDX / GNRL; Fallout 4 v1, Starfield v2 and v3 with zlib), unpacked; null if the
+    /// archive has no such file (or packs it another way).</summary>
     public static byte[]? ReadFromBa2(string ba2, string path)
     {
         static string Norm(string p) => p.Replace('/', '\\').ToLowerInvariant();
@@ -70,11 +71,13 @@ public static class NifFixer
         using var fs = File.OpenRead(ba2);
         using var r = new BinaryReader(fs);
         var magic = Encoding.ASCII.GetString(r.ReadBytes(4));
-        r.ReadUInt32();
+        var version = r.ReadUInt32();
         var type = Encoding.ASCII.GetString(r.ReadBytes(4));
         if (magic != "BTDX" || type != "GNRL") throw new InvalidDataException("not a general BA2 archive");
         var count = r.ReadUInt32();
         var namesAt = r.ReadInt64();
+        if (version is 2 or 3) r.ReadBytes(8); // (Starfield): two more fields
+        if (version == 3 && r.ReadUInt32() != 0) return null; // LZ4 and others: not read here
         var recs = new (long Off, uint Packed, uint Size)[count];
         for (var i = 0; i < count; i++)
         {

@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace FunkyLauncher.Services;
 
 /// <summary>
-/// 28.11: the player's own global hotkeys (Tools → My saves → Hotkeys). Keys asked for before the main window exists are
+/// the player's own global hotkeys (Tools → My saves → Hotkeys). Keys asked for before the main window exists are
 /// registered when it appears (MainWindow calls Attach and passes WM_HOTKEY to Pressed).
 /// </summary>
 public static class Hotkeys

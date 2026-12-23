@@ -1,7 +1,7 @@
 // Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 namespace FunkyLauncher.Services;
 
-/// <summary>28.11: extra items in the tray icon menu (e.g. "Cancel the shutdown" after the game). While there are any, the icon is shown.</summary>
+/// <summary>extra items in the tray icon menu (e.g. "Cancel the shutdown" after the game). While there are any, the icon is shown.</summary>
 public static class TrayItems
 {
     private static readonly List<(string Id, string Text, Action Click)> Items = new();

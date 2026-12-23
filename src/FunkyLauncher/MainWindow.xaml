@@ -12,8 +12,8 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- iOS style (Design 11.12): the window background — 160° #1B1A2B → #121220 → #0E1220 (Looks: a plain colour for OLED /
-             Violet) and three soft spots: pink-violet top right, blue-violet bottom left, faint violet in the middle; no animation -->
+        <!-- iOS style: the window background — 160° #1B1A2B → #121220 → #0E1220 (Looks: a plain colour for OLED /
+             Violet) and three soft spots: pink-violet top right, blue-violet bottom left, faint violet in the middle; no animation-->
         <Rectangle Grid.ColumnSpan="2" IsHitTestVisible="False" Fill="{DynamicResource WindowBackdrop}"/>
         <Rectangle Grid.ColumnSpan="2" IsHitTestVisible="False">
             <Rectangle.Fill>
@@ -31,7 +31,7 @@
             </Rectangle.Fill>
         </Rectangle>
 
-        <!-- Sidebar (iOS style 11.12): a glass panel 15 from the window edges, width 248, radius 20 -->
+        <!-- Sidebar: a glass panel 15 from the window edges, width 248, radius 20 -->
         <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="15,15,10,15" Padding="13,20,13,14">
             <DockPanel LastChildFill="False">
                 <DockPanel DockPanel.Dock="Top" Margin="7,0,0,17">
@@ -44,7 +44,7 @@
                             </Canvas>
                         </Viewbox>
                     </Button>
-                    <!-- the logo: the F mark 31 px (radius 8) + "Funky" 600 + " Launcher" 300 white 60 % -->
+                    <!-- the logo: the F mark 31 px (radius 8) + " Launcher" 300 white 60 % -->
                     <StackPanel Orientation="Horizontal" Margin="0,0,8,0">
                         <Border Width="31" Height="31" CornerRadius="8" VerticalAlignment="Center">
                             <Border.Background><ImageBrush ImageSource="/Assets/icon.png" RenderOptions.BitmapScalingMode="HighQuality"/></Border.Background>
@@ -75,7 +75,7 @@
                     </Border>
                 </DockPanel>
                 <Border DockPanel.Dock="Bottom" Height="1" Background="#1AFFFFFF" Margin="8,9,8,9"/>
-                <!-- Funky 01.12: the players' chat (by language) next to support; not in the Nexus version -->
+                <!-- the players' chat (by language) next to support; not in the Nexus version -->
                 <Button x:Name="PlayersChatButton" Tag="{StaticResource IcoPlayersChat}" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="PlayersChat_Click"/>
                 <Button x:Name="SupportSideButton" Tag="{StaticResource IcoSupport}" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Click="SupportSide_Click"/>
                 <Button x:Name="AuthorsSideButton" Tag="{StaticResource IcoAuthors}" DockPanel.Dock="Bottom" Style="{StaticResource SideRow}" Visibility="Collapsed" Click="AuthorsSide_Click"/>

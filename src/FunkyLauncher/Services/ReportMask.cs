@@ -1,20 +1,34 @@
 // Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Text;
+using FunkyLauncher.Core;
 using System.Text.RegularExpressions;
 
 namespace FunkyLauncher.Services;
 
 /// <summary>
-/// 0.1.27 (main chat 04.12, personal data): the error report carries no Windows user name and no computer name.
+/// 0.1.27: the error report carries no Windows user name and no computer name.
 /// C:\Users\&lt;name&gt; becomes %USERPROFILE% in every file of the report (the launcher's journal, settings, Wabbajack,
 /// MO2 and mod logs, crash files); the user name and the computer name met on their own become &lt;user&gt; / &lt;pc&gt;.
 /// Binary files (crash dumps) keep their length: the names are overwritten with '*'.
-/// 0.1.29 (main chat 05.12): also paths written for web addresses (C%3A%5CUsers%5Cname), a profile name with a space
+/// 0.1.29: also paths written for web addresses (C%3A%5CUsers%5Cname), a profile name with a space
 /// ("Ivan Petrov"), logs in the Windows codepage (1251) and UTF-16 logs without a BOM.
 /// </summary>
 public static partial class ReportMask
 {
     private static readonly string Home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile).TrimEnd('\\');
+
+    /// <summary>a mod hidden in the about file is named nowhere, the error report included: its folders and
+    /// plugins become "&lt;hidden mod&gt;" in every text of the report. Set by the report for its modlist.</summary>
+    public static IReadOnlyList<string> Hidden { get; set; } = Array.Empty<string>();
+
+    public static List<string> HiddenNames(string modlistId)
+    {
+        var folders = Addons.HiddenFolders(modlistId);
+        var names = new HashSet<string>(folders, StringComparer.OrdinalIgnoreCase);
+        foreach (var x in Addons.All(modlistId).SelectMany(a => a.Mods).Where(x => folders.Contains(x.ModFolder)))
+            foreach (var p in x.Plugins) { names.Add(p); names.Add(Path.GetFileNameWithoutExtension(p)); }
+        return names.Where(n => n.Length >= 4).OrderByDescending(n => n.Length).ToList(); // the longer first: a folder before its plugin's stem
+    }
 
     /// <summary>Names to hide on their own: user name, the profile folder name, computer name (3+ letters).</summary>
     private static readonly (string Name, string Mark)[] Names = new[]
@@ -42,9 +56,12 @@ public static partial class ReportMask
         text = OtherProfile().Replace(text, "%USERPROFILE%");
         // the launcher's own name stays readable even when the user name is one of its words
         text = text.Replace("Funky Launcher", "\u0001FL\u0001", StringComparison.Ordinal);
+        // the name of the build card stays too (the report's summary)
+        text = text.Replace("Сборка Funky", "\u0001SF\u0001", StringComparison.Ordinal);
         foreach (var (name, mark) in Names)
             text = Regex.Replace(text, @"(?<!(?<!%[0-9A-Fa-f])[\p{L}\p{N}_])" + Regex.Escape(name) + @"(?![\p{L}\p{N}_])", mark, RegexOptions.IgnoreCase);
-        return text.Replace("\u0001FL\u0001", "Funky Launcher", StringComparison.Ordinal);
+        foreach (var name in Hidden) text = text.Replace(name, "<hidden mod>", StringComparison.OrdinalIgnoreCase);
+        return text.Replace("\u0001FL\u0001", "Funky Launcher", StringComparison.Ordinal).Replace("\u0001SF\u0001", "Сборка Funky", StringComparison.Ordinal);
     }
 
     /// <summary>A file's bytes for the report: text is masked (UTF-8 or UTF-16 kept), binary gets the names overwritten.</summary>
@@ -66,6 +83,11 @@ public static partial class ReportMask
             return bom ? Encoding.UTF8.GetPreamble().Concat(body).ToArray() : body;
         }
         var copy = (byte[])data.Clone();
+        // the hidden mods' names too (a crash dump may list the plugins), kept to the same length
+        foreach (var hidden in Hidden)
+            foreach (var name in new[] { hidden, hidden.ToUpperInvariant(), hidden.ToLowerInvariant() }.Distinct())
+                foreach (var enc in new[] { Encoding.UTF8, Encoding.Unicode })
+                    Overwrite(copy, enc.GetBytes(name), enc == Encoding.Unicode ? Encoding.Unicode.GetBytes(new string('*', name.Length)) : Encoding.UTF8.GetBytes(new string('*', Encoding.UTF8.GetByteCount(name))));
         foreach (var (name, _) in Names)
             foreach (var v in new[] { name, name.ToUpperInvariant(), name.ToLowerInvariant() }.Distinct())
                 foreach (var enc in new[] { Encoding.UTF8, Encoding.Unicode })

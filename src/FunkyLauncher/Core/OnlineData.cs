@@ -5,7 +5,7 @@ using System.Net.Http;
 namespace FunkyLauncher.Core;
 
 /// <summary>
-/// 0.1.26: where the catalog and the addons files are read from. Launchers up to 0.1.24.2 read the "main" branch, this one
+/// 0.1.26: where the catalog and the addons files are read from. this launcher reads "data3" only (see Data3). Launchers up to 0.1.24.2 read the "main" branch, this one
 /// reads "data2", so new modlist versions do not reach the old launchers. "main" is used only when the whole data2 branch
 /// is gone; a single missing file, a network error or a server error is never replaced with a file from main (the two
 /// branches hold different modlist versions) — then the cached copy or the one built into the launcher is used.
@@ -15,8 +15,12 @@ public static class OnlineData
 {
     public const string Main = "main";
     public const string Data2 = "data2";
+    /// <summary>the launcher with the build cards reads "data3". data2 stays as it is for 0.1.26–0.1.30: they would
+    /// update "Current" in place and put 18+ in without asking.</summary>
+    public const string Data3 = "data3";
+    /// <summary>The branch this launcher reads; never another one instead (its versions are for other launchers).</summary>
+    public const string Current = Data3;
     private const string Raw = "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/";
-    private const string BranchApi = "https://api.github.com/repos/FunkyPlay/FunkyLauncher/branches/";
 
     /// <summary>FUNKYLAUNCHER_ADDONS_BRANCH (developer tests only): exactly this branch, no other one instead.</summary>
     public static readonly string? TestBranch =
@@ -25,42 +29,31 @@ public static class OnlineData
     private static string SourceFile => Path.Combine(AppConfig.DataDir, "data-source.txt");
     private static string? _branch;
 
-    /// <summary>The branch in use: the one the catalog last came from (kept between starts), data2 at first.</summary>
-    public static string Branch => _branch ??= TestBranch ?? (AppConfig.NexusEdition || SavedMain() ? Main : Data2);
+    /// <summary>The branch in use: data3. The branch an older launcher wrote to data-source.txt (main, data2) is not
+    /// taken: its versions are not this launcher's.</summary>
+    public static string Branch => _branch ??= TestBranch ?? Current;
 
-    private static bool SavedMain()
-    {
-        try { return File.Exists(SourceFile) && File.ReadAllText(SourceFile).Trim() == Main; } catch { return false; }
-    }
-
-    public static string CatalogUrl(string branch) => Raw + branch + "/catalog2.json";
-    public static string AddonsUrl => Raw + Branch + "/addons/";
+    /// <summary>The folder of this launcher's data in its branch. The root (catalog2.json, addons) stays as 0.1.30 left it for
+    /// launchers 0.1.24.2 and older (they read main) and is never read here.</summary>
+    public const string DataFolder = "data/";
+    public static string CatalogUrl(string branch) => Raw + branch + "/" + DataFolder + "catalog2.json";
+    public static string AddonsUrl => Raw + Branch + "/" + DataFolder + "addons/";
 
     /// <summary>The cache of the branch in use. data2 has its own folder: the old one holds the files of main
     /// (an older launcher on the same PC keeps writing there).</summary>
-    public static string CacheDir => Branch == Data2 ? Path.Combine(AppConfig.DataDir, Data2) : AppConfig.DataDir;
+    /// data3 has its own folder too: the data2 one stays for 0.1.26–0.1.30 on the same PC, never read here.</summary>
+    public static string CacheDir => Branch == Main ? AppConfig.DataDir : Path.Combine(AppConfig.DataDir, Branch);
     public static string AddonsCache => Path.Combine(CacheDir, "addons");
 
     /// <summary>The catalog text and its branch; null = nothing reliable came, keep what we have.</summary>
     public static async Task<(string Json, string Branch)?> FetchCatalogAsync(HttpClient http, CancellationToken token)
     {
-        var first = TestBranch ?? Data2;
-        using (var r = await http.GetAsync(CatalogUrl(first), token))
-        {
-            if (r.IsSuccessStatusCode) return (await r.Content.ReadAsStringAsync(token), first);
-            Services.AppLog.Write($"data: catalog of {first}: HTTP {(int)r.StatusCode}");
-            if (r.StatusCode != HttpStatusCode.NotFound || TestBranch != null || DevLocal.Root != null) return null;
-        }
-        // raw answers 404 both for a missing file and for a missing branch: ask GitHub about the branch itself
-        using (var r = await http.GetAsync(BranchApi + Data2, token))
-            if (r.StatusCode != HttpStatusCode.NotFound)
-            {
-                Services.AppLog.Write($"data: no catalog in {Data2}, branch check HTTP {(int)r.StatusCode} — not taking {Main}");
-                return null;
-            }
-        Services.AppLog.Write($"data: no branch {Data2}, using {Main}");
-        using (var r = await http.GetAsync(CatalogUrl(Main), token))
-            return r.IsSuccessStatusCode ? (await r.Content.ReadAsStringAsync(token), Main) : null;
+        var first = TestBranch ?? Current;
+        using var r = await http.GetAsync(CatalogUrl(first), token);
+        if (r.IsSuccessStatusCode) return (await r.Content.ReadAsStringAsync(token), first);
+        // no data3 yet (or no network): the cache of data3 or the data built into the launcher, never data2 or main
+        Services.AppLog.Write($"data: catalog of {first}: HTTP {(int)r.StatusCode}, keeping the cached or built-in data");
+        return null;
     }
 
     /// <summary>A good catalog came from this branch: its cache and its addons are used from now on.</summary>
@@ -70,8 +63,8 @@ public static class OnlineData
         if (TestBranch != null) return;
         try
         {
-            Directory.CreateDirectory(AppConfig.DataDir);
-            File.WriteAllText(SourceFile, branch);
+            SafeFile.CreateDir(AppConfig.DataDir);
+            SafeFile.WriteAllText(SourceFile, branch);
         }
         catch { }
     }

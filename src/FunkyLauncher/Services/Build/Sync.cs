@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -11,7 +11,7 @@ using Microsoft.Win32;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №36 (free since 27.11, Funky): launcher settings sync between PCs through a cloud folder — no server, no passwords.
+/// №36: launcher settings sync between PCs through a cloud folder — no server, no passwords.
 /// The settings that mean the same on another PC (as in the move file) and the player's own profiles and presets lie as
 /// one file in "&lt;cloud folder&gt;\FunkyLauncher Sync\settings.json"; the cloud app (OneDrive, Google Drive, Yandex Disk,
 /// Dropbox) uploads it, another PC with the same cloud takes it at start. Paths, saves and modlist folders never travel.
@@ -21,14 +21,14 @@ public static class Sync
 {
     public sealed record CloudFolder(string Name, string Path);
 
-    private static bool Shots => Environment.GetCommandLineArgs().Any(a => a.Equals("--shots", StringComparison.OrdinalIgnoreCase));
+    private static bool Shots => FunkyLauncher.Core.DevShots.On;
 
     public static void Start()
     {
         if (AppConfig.NexusEdition) return;
         BuildTools.Add("sync", "⇄", () => Ui.T("Синхронизация между ПК", "Sync between PCs"),
             () => Ui.T("Настройки лаунчера, твои профили и пресеты: одинаковые на всех твоих ПК через папку облака.", "Launcher settings, your profiles and presets: the same on all your PCs through a cloud folder."),
-            () => { var r = new StackPanel(); Fill(r); return r; }, "settings"); // 28.11: in Settings
+            () => { var r = new StackPanel(); Fill(r); return r; }, "settings"); // in Settings
         if (Shots) return; // --shots only draws the pages
         var t = new DispatcherTimer { Interval = TimeSpan.FromMinutes(15) };
         t.Tick += (_, _) => { try { Out(); } catch (Exception ex) { BuildTools.Log("sync out: " + ex.Message); } };
@@ -77,12 +77,12 @@ public static class Sync
         var body = new JsonObject { ["settings"] = MoveFile.PortableSettings(), ["tools"] = MoveFile.PortableTools() };
         var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(body.ToJsonString())));
         if (hash == d.SyncHash && File.Exists(file)) return;
-        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+        SafeFile.CreateDir(Path.GetDirectoryName(file)!);
         body["kind"] = "funky-sync";
         body["pc"] = Environment.MachineName;
         body["date"] = DateTime.UtcNow.ToString("o");
-        File.WriteAllText(file + ".tmp", body.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
-        File.Move(file + ".tmp", file, overwrite: true);
+        SafeFile.WriteAllText(file + ".tmp", body.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+        SafeFile.Move(file + ".tmp", file, overwrite: true);
         d.SyncHash = hash; d.SyncApplied = DateTime.UtcNow; BuildData.Save();
         BuildTools.Log("sync out");
     }
@@ -113,7 +113,7 @@ public static class Sync
         var d = BuildData.Current;
         root.Children.Add(Ui.Text(Ui.T("Пути, сохранения и папки сборок у каждого ПК свои. Сервера нет: файл загружает само приложение облака.",
             "Paths, saves and modlist folders stay on each PC. There is no server: the cloud app uploads the file."), bottom: 8));
-        // iOS style (Design 11.12): the switch on the right of its row, as the other switches in Settings
+        // iOS style: the switch on the right of its row, as the other switches in Settings
         var on = new CheckBox { Content = new TextBlock { Text = Ui.T("Синхронизировать настройки", "Sync settings"), FontSize = 13, TextWrapping = TextWrapping.Wrap },
             IsChecked = d.SyncOn, Style = Application.Current?.TryFindResource("SwitchRowApp") as Style };
         root.Children.Add(on);
@@ -121,7 +121,7 @@ public static class Sync
         root.Children.Add(folderText);
         var status = Ui.Text(d.SyncApplied is DateTime a ? Ui.T("Последняя синхронизация: ", "Last sync: ") + a.ToLocalTime().ToString("dd.MM.yyyy HH:mm") : "", 12.5, Ui.Cyan, top: 4);
         Button? now = null;
-        // Advisor 11.12: "Sync now" is grey and off until sync is on and a folder is picked
+        // "Sync now" is grey and off until sync is on and a folder is picked
         void CanSync() { if (now != null) now.IsEnabled = d.SyncOn && d.SyncFolder.Length > 0; }
         void Pick(string f) { d.SyncFolder = f; BuildData.Save(); folderText.Text = Ui.T("Папка: ", "Folder: ") + Ui.ShownPath(f); CanSync(); }
         var found = Detect();
@@ -150,7 +150,7 @@ public static class Sync
                 status.Text = (got ? Ui.T("Взяты настройки другого ПК. ", "Took another PC's settings. ") : "") + Ui.T("Настройки этого ПК записаны: ", "This PC's settings written: ") + DateTime.Now.ToString("HH:mm");
             }
             catch (Exception ex) { status.Text = Ui.T("Не получилось: ", "Failed: ") + ex.Message; }
-        }, height: 30)); // Design 11.12: no pink main button in Settings, a glass one
+        }, height: 30)); // no pink main button in Settings, a glass one
         CanSync();
         root.Children.Add(row);
         root.Children.Add(status);

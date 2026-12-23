@@ -9,9 +9,9 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №67 (free since 27.11) a copy of the game's own settings (ini/json, key binds) apart from the saves.
+/// №67 a copy of the game's own settings (ini/json, key binds) apart from the saves.
 /// Made at PLAY when they changed and by a button; kept as zip archives in game-settings\&lt;modlist&gt;, the newest 20.
-/// Only the game's own folders (and files the player added) — never Mod Organizer's profile or the modlist (Legal 27.11). Putting a copy back first
+/// Only the game's own folders (and files the player added) — never Mod Organizer's profile or the modlist. Putting a copy back first
 /// copies the current files. Only small text files are taken (settings, not caches or saves).
 /// </summary>
 public static class GameSettings
@@ -75,11 +75,11 @@ public static class GameSettings
         lock (BuildData.Current)
             if (onlyChanged && BuildData.Current.SettingsStamp.TryGetValue(m.Id, out var old) && old == stamp) return null;
         var dir = Dir(m);
-        Directory.CreateDirectory(dir);
+        SafeFile.CreateDir(dir);
         var zip = Path.Combine(dir, $"{DateTime.Now:yyyy-MM-dd_HH-mm-ss}.zip");
         for (var i = 2; File.Exists(zip); i++) zip = Path.Combine(dir, $"{DateTime.Now:yyyy-MM-dd_HH-mm-ss}-{i}.zip");
         var map = new Dictionary<string, string>();
-        using (var z = ZipFile.Open(zip, ZipArchiveMode.Create))
+        SafeFile.Guard(zip); using (var z = ZipFile.Open(zip, ZipArchiveMode.Create))
         {
             var i = 0;
             foreach (var f in files)
@@ -93,7 +93,7 @@ public static class GameSettings
             w.Write(JsonSerializer.Serialize(new { modlist = m.Id, title = m.Title, date = DateTime.Now, files = map }));
         }
         lock (BuildData.Current) { BuildData.Current.SettingsStamp[m.Id] = stamp; BuildData.Save(); }
-        foreach (var old in Directory.GetFiles(dir, "*.zip").OrderByDescending(x => x).Skip(Keep)) try { File.Delete(old); } catch { } // our own old copies
+        foreach (var old in Directory.GetFiles(dir, "*.zip").OrderByDescending(x => x).Skip(Keep)) try { SafeFile.Delete(old); } catch { } // our own old copies
         BuildTools.Log($"settings copy {m.Id}: {files.Count} files");
         return zip;
     }
@@ -115,9 +115,9 @@ public static class GameSettings
             if (string.IsNullOrEmpty(to) || z.GetEntry(p.Name) is not { } e) continue;
             to = Path.GetFullPath(to);
             if (!Allowed(to)) continue; // only the game's settings folders and the player's own files — e.g. not an old copy's MO2 profile
-            Directory.CreateDirectory(Path.GetDirectoryName(to)!);
-            if (File.Exists(to)) File.SetAttributes(to, FileAttributes.Normal);
-            e.ExtractToFile(to, overwrite: true);
+            SafeFile.CreateDir(Path.GetDirectoryName(to)!);
+            if (File.Exists(to)) SafeFile.SetAttributes(to, FileAttributes.Normal);
+            e.ExtractSafely(to);
             n++;
         }
         BuildTools.Log($"settings restore {m.Id}: {Path.GetFileName(zip)} ({n})");
@@ -157,7 +157,7 @@ public static class GameSettings
             }, height: 30),
             Ui.Button(Ui.T("Открыть папку копий", "Open the copies folder"), () =>
             {
-                Directory.CreateDirectory(Dir(m));
+                SafeFile.CreateDir(Dir(m));
                 System.Diagnostics.Process.Start("explorer.exe", $"\"{Dir(m)}\"");
             }, height: 30)));
         root.Children.Add(status);

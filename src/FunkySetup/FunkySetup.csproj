@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!--
+  <!-- 
     A modlist's small installer (one file per modlist, e.g. for PlayGround "Files"):
     downloads the official Funky Launcher from GitHub releases, checks its SHA-256 and opens the install page of
-    that modlist. Build:  dotnet publish src/FunkySetup -c Release -r win-x64 -p:ModlistId=starfield -p:ModlistTitle="Nova Nights" -p:SetupName=NovaNights-Setup
+    that modlist. Build: dotnet publish src/FunkySetup -c Release -r win-x64 -p:ModlistId=starfield -p:ModlistTitle="Nova Nights" -p:SetupName=NovaNights-Setup
   -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>

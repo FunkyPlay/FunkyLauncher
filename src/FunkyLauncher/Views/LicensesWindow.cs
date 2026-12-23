@@ -9,7 +9,7 @@ using FunkyLauncher.Services;
 namespace FunkyLauncher.Views;
 
 /// <summary>
-/// 0.1.23 (Legal 25.11): "Licenses" — the full texts from the repository's licenses\ folder (built into the exe):
+/// 0.1.23: "Licenses" — the full texts from the repository's licenses\ folder (built into the exe):
 /// GPL-3.0, the third-party notices, FunkyPatcher's components. "Open folder"
 /// writes them to DataDir\licenses; "Source code" opens the tag of this version on GitHub.
 /// </summary>
@@ -28,7 +28,7 @@ public sealed class LicensesWindow : Window
         if (res == null) return "";
         using var r = new StreamReader(res.Stream);
         var t = r.ReadToEnd();
-        // 06.12: the file list's heading is "licenses / Лицензии" — the English launcher shows only the English word
+        // the file list's heading is "licenses / Лицензии" — the English launcher shows only the English word
         return Loc.Lang == "en" ? t.Replace(" / Лицензии", "") : t;
     }
 
@@ -38,8 +38,8 @@ public sealed class LicensesWindow : Window
     public static string Extract()
     {
         var dir = Path.Combine(AppConfig.DataDir, "licenses");
-        Directory.CreateDirectory(dir);
-        foreach (var f in Files) File.WriteAllText(Path.Combine(dir, f), Text(f));
+        SafeFile.CreateDir(dir);
+        foreach (var f in Files) SafeFile.WriteAllText(Path.Combine(dir, f), Text(f));
         return dir;
     }
 

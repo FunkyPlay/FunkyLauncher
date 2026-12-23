@@ -5,8 +5,8 @@
         xmlns:v="clr-namespace:FunkyLauncher.Views"
         Title="Funky Launcher" Width="1280" Height="800" WindowStartupLocation="CenterOwner"
         Background="{DynamicResource Bg}" FontFamily="{StaticResource UiFont}">
-    <!-- iOS style (Design 11.12): glass panels, one pink button, Inter. The Windows frame stays: the site page inside (WebView2)
-         is not drawn in a see-through window -->
+    <!-- iOS style: glass panels, one pink button, Inter. The Windows frame stays: the site page inside (WebView2)
+         is not drawn in a see-through window-->
     <Grid Margin="28,24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -41,11 +41,16 @@
         <!-- Queue + browser -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="300"/>
+                <ColumnDefinition x:Name="LeftColumn" Width="300"/>
                 <ColumnDefinition Width="18"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Border Grid.Column="0" Background="{DynamicResource GlassFill}" BorderBrush="{DynamicResource GlassBorder}" BorderThickness="1" CornerRadius="18" Padding="14">
+            <DockPanel Grid.Column="0">
+            <!-- the steps for the current file of an author's page -->
+            <Border x:Name="StepsCard" DockPanel.Dock="Top" CornerRadius="18" Padding="18,16" Margin="0,0,0,14" Visibility="Collapsed">
+                <StackPanel x:Name="StepsList"/>
+            </Border>
+            <Border Background="{DynamicResource GlassFill}" BorderBrush="{DynamicResource GlassBorder}" BorderThickness="1" CornerRadius="18" Padding="14">
                 <DockPanel>
                     <TextBlock x:Name="QueueTitle" DockPanel.Dock="Top" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Secondary}" Margin="4,0,0,8"/>
                     <TextBlock x:Name="TiredText" DockPanel.Dock="Bottom" FontSize="12" FontWeight="Light" Foreground="{DynamicResource Secondary}" Margin="4,10,0,0" TextWrapping="Wrap"/>
@@ -54,6 +59,7 @@
                     </ScrollViewer>
                 </DockPanel>
             </Border>
+            </DockPanel>
             <Border Grid.Column="2" Background="{DynamicResource GlassFill}" BorderBrush="{DynamicResource GlassBorder}" BorderThickness="1" CornerRadius="18" ClipToBounds="True">
                 <DockPanel>
                     <Border DockPanel.Dock="Top" Background="{DynamicResource QuietBg}" Padding="16,10">
@@ -67,8 +73,10 @@
             </Border>
         </Grid>
 
-        <!-- Footer -->
+        <!-- Footer: "Support" and "Report a flaw" on the left (the window holds the launcher while it is open) -->
+        <ContentControl x:Name="HelpHost" Grid.Row="2" HorizontalAlignment="Left" Margin="0,16,0,0"/>
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button x:Name="ReloginButton" Style="{StaticResource MainButton}" v:Glass.Radius="12" Height="39" Padding="22,0" FontSize="13.5" Margin="0,0,9,0" Visibility="Collapsed" Click="Relogin_Click"/>
             <Button x:Name="RetryButton" Style="{StaticResource MainButton}" v:Glass.Radius="12" Height="39" Padding="22,0" FontSize="13.5" Margin="0,0,9,0" Visibility="Collapsed" Click="Retry_Click"/>
             <Button x:Name="SkipButton" Style="{StaticResource SecondaryButton}" v:Glass.Radius="12" Height="39" Padding="22,0" FontSize="13.5" Margin="0,0,9,0" Click="Skip_Click"/>
             <Button x:Name="CloseButton" Style="{StaticResource SecondaryButton}" v:Glass.Radius="12" Height="39" Padding="22,0" FontSize="13.5" Click="Close_Click"/>

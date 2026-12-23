@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -49,7 +49,7 @@ public sealed class WindowRef
 
 /// <summary>
 /// Recording mode: hides desktop icons, sets a FunkyPlay wallpaper, minimizes windows (not recording apps),
-/// optionally auto-hides the taskbar. Everything is put back by Disable(), also after a restart or a crash.
+/// optionally auto-hides the taskbar. Everything is put back by Disable, also after a restart or a crash.
 /// Only documented Windows APIs are used (IDesktopWallpaper, SHAppBarMessage, ShowWindow).
 /// </summary>
 public static class RecordingMode
@@ -75,10 +75,10 @@ public static class RecordingMode
 
     private static void Save(RecordingState s)
     {
-        Directory.CreateDirectory(Dir);
+        SafeFile.CreateDir(Dir);
         var tmp = StatePath + ".tmp";
-        File.WriteAllText(tmp, JsonSerializer.Serialize(s, Json));
-        File.Move(tmp, StatePath, overwrite: true);
+        SafeFile.WriteAllText(tmp, JsonSerializer.Serialize(s, Json));
+        SafeFile.Move(tmp, StatePath, overwrite: true);
     }
 
     /// <summary>Wallpaper type from Windows: 0 picture, 1 solid colour, 2 slideshow, 3 Windows Spotlight.</summary>
@@ -94,12 +94,12 @@ public static class RecordingMode
     /// <summary>The FunkyPlay wallpaper shipped with the launcher (copied out of the exe once).</summary>
     public static string BrandWallpaper()
     {
-        Directory.CreateDirectory(Dir);
+        SafeFile.CreateDir(Dir);
         var path = Path.Combine(Dir, "funkyplay-wallpaper-v4.jpg");
         if (!File.Exists(path))
         {
             using var src = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/Assets/wallpaper.jpg"))!.Stream;
-            using var dst = File.Create(path);
+            using var dst = SafeFile.Create(path);
             src.CopyTo(dst);
         }
         return path;
@@ -266,7 +266,7 @@ public static class RecordingMode
             }
             catch { w.Slideshow = false; }
         }
-        Directory.CreateDirectory(Dir);
+        SafeFile.CreateDir(Dir);
         var n = dw.GetMonitorDevicePathCount();
         for (uint i = 0; i < n; i++)
         {
@@ -277,7 +277,7 @@ public static class RecordingMode
             if (path.Length > 0 && File.Exists(path))
             {
                 var copy = Path.Combine(Dir, $"old-wallpaper-{i}{ImageExt(path)}");
-                File.Copy(path, copy, overwrite: true);
+                SafeFile.Copy(path, copy);
                 m.Copy = copy;
             }
             w.Monitors.Add(m);

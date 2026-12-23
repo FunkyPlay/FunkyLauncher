@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using Microsoft.Win32;
@@ -110,10 +110,10 @@ public static class Desktops
 
     private static void SaveState(HashSet<string> s)
     {
-        Directory.CreateDirectory(StateDir);
+        SafeFile.CreateDir(StateDir);
         var tmp = StatePath + ".tmp";
-        File.WriteAllText(tmp, JsonSerializer.Serialize(s.ToList()));
-        File.Move(tmp, StatePath, overwrite: true);
+        SafeFile.WriteAllText(tmp, JsonSerializer.Serialize(s.ToList()));
+        SafeFile.Move(tmp, StatePath, overwrite: true);
     }
 
     private static void Refresh()

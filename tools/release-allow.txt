@@ -1,0 +1,22 @@
+# Release check (FL_RELEASE_CHECK): pieces of text reviewed and allowed to go out. One exact piece per line.
+# A third-party program's own licence, in the Software list
+для работы в компании нужна платная лицензия
+# Example paths the player sees on the shots and in the help (no real PC of ours)
+C:\Games\My Modlist
+C:\Users\Player\
+# The report mask explains which paths it hides (no real name)
+C:\Users\&lt;name&gt;
+X:\Users\<name>
+C:\Users\Ivan Petrov\
+the three spellings: C:\\Games\\X (gamePath ByteArray), C:/Games/X (executables), C:\Games\X (older MO2)
+# The player is told that a game expansion is paid (product text)
+Дополнение платное
+Дополнения платные
+# The release workflow makes a GitHub draft release (not our unaccepted text)
+also creates a DRAFT release
+# The scrub's own tests (test 142) check that DRAFT stays
+strings never; DRAFT stays
+"), // DRAFT"),
+# The ArchiveXL patch of Neon Nights 2.5: checked in the game, already out in 0.1.30; inside it only the folders of its own build
+# (no name, no secret). This file with these bytes only: any other binary file is still checked
+file:data/addons/files/neon-nights/patches/a29c1c85-1381-4a39-b9a3-6240e7fe4df1 sha256:91dcdba81d3340a25990c0bddd784f6d129555451472d94ba0460e35a84e2ad0

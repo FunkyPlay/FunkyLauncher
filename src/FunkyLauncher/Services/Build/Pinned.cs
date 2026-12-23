@@ -7,7 +7,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №3 (free since 28.11, Funky) pinned backups with a note like "before the finale" — rotation never removes them;
+/// №3 pinned backups with a note like "before the finale" — rotation never removes them;
 /// №6 put back ONE save from a backup instead of the whole folder (the current saves are backed up first).
 /// Not in the Nexus version.
 /// </summary>
@@ -62,24 +62,24 @@ public static class Pinned
     /// <summary>The copy itself: a save folder or file into the save folder, replacing the one with the same name.</summary>
     public static void CopyOne(FileSystemInfo save, string target)
     {
-        Directory.CreateDirectory(target);
+        SafeFile.CreateDir(target);
         var dst = Path.Combine(target, save.Name);
         if (save is DirectoryInfo dir)
         {
             foreach (var f in dir.EnumerateFiles("*", SearchOption.AllDirectories))
             {
                 var to = Path.Combine(dst, Path.GetRelativePath(dir.FullName, f.FullName));
-                Directory.CreateDirectory(Path.GetDirectoryName(to)!);
-                if (File.Exists(to)) File.SetAttributes(to, FileAttributes.Normal);
-                File.Copy(f.FullName, to, overwrite: true); // a copy, never a link: the game can't change the backup
-                File.SetAttributes(to, FileAttributes.Normal);
+                SafeFile.CreateDir(Path.GetDirectoryName(to)!);
+                if (File.Exists(to)) SafeFile.SetAttributes(to, FileAttributes.Normal);
+                SafeFile.Copy(f.FullName, to); // a copy, never a link: the game can't change the backup
+                SafeFile.SetAttributes(to, FileAttributes.Normal);
             }
         }
         else
         {
-            if (File.Exists(dst)) File.SetAttributes(dst, FileAttributes.Normal);
-            File.Copy(save.FullName, dst, overwrite: true);
-            File.SetAttributes(dst, FileAttributes.Normal);
+            if (File.Exists(dst)) SafeFile.SetAttributes(dst, FileAttributes.Normal);
+            SafeFile.Copy(save.FullName, dst);
+            SafeFile.SetAttributes(dst, FileAttributes.Normal);
         }
     }
 

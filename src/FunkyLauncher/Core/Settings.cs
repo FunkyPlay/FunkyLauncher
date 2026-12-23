@@ -51,18 +51,26 @@ public sealed class Settings
     /// <summary>Also offer beta versions of the launcher (prereleases on GitHub) — the player's choice in Settings.</summary>
     public bool LauncherBeta { get; set; }
     public bool DesktopsOn { get; set; }
-    /// <summary>27.11 (free, Funky): "Play …" items in the tray icon menu; the window closes to the tray.</summary>
+    /// <summary>"Play …" items in the tray icon menu; the window closes to the tray.</summary>
     public bool TrayPlay { get; set; }
-    /// <summary>27.11 (free, Funky): launcher theme — accent ("neon" = ours) and background ("dark" = the theme's own), home wallpaper ("" = ours).</summary>
+    /// <summary>launcher theme — accent ("neon" = ours) and background ("dark" = the theme's own), home wallpaper ("" = ours).</summary>
     public string ThemeAccent { get; set; } = "neon";
     public string ThemeBase { get; set; } = "dark";
     public string HomeBg { get; set; } = "";
-    /// <summary>The voting server (https://…, the bots team, 01.12); empty = voting off.</summary>
+    /// <summary>The voting server; empty = voting off.</summary>
     public string VoteServer { get; set; } = "https://api.funkylauncher.com/support";
+    /// <summary>statistics (Services.Stats): "" not answered, "yes" allowed, "no" not now / switched off.</summary>
+    public string StatsConsent { get; set; } = "";
+    /// <summary>Launcher version and consent text when the window was last answered.</summary>
+    public string StatsAsked { get; set; } = "";
+    /// <summary>The statistics number: made only on "Allow", gone after "Delete my data". Not the support chat's or the vote's number.</summary>
+    public string StatsInstall { get; set; } = "";
     public Dictionary<string, List<string>> DesktopHide { get; set; } = new();
 
     /// <summary>Privacy: load Telegram news on start / refresh the modlist catalog from GitHub on start.</summary>
     public bool LoadNews { get; set; } = true;
+    /// <summary>the Russian text of mods' notifications (Services/ScriptLines); off = English.</summary>
+    public bool TranslateNotices { get; set; } = true;
     public bool UpdateCatalog { get; set; } = true;
     /// <summary>The privacy notice was shown on the first start.</summary>
     public bool PrivacyNoticeShown { get; set; }
@@ -70,13 +78,16 @@ public sealed class Settings
     public Dictionary<string, string> ForeignModsSeen { get; set; } = new();
     /// <summary>0.1.22: the player's own on/off for single mods of a modlist (modlist id → mod folder → on), over the modlist's defaults.</summary>
     public Dictionary<string, Dictionary<string, bool>> ModChoices { get; set; } = new();
+    /// <summary>"Build it yourself" chosen by a player who has another build installed: every mod's on/off by the
+    /// catalog's lists, kept for that build's install (the build in use keeps its own ModChoices).</summary>
+    public Dictionary<string, Dictionary<string, bool>> CustomDraft { get; set; } = new();
     /// <summary>The one-time "follow us" window after the first modlist install was shown.</summary>
     public bool SubscribeShown { get; set; }
-    /// <summary>11.12: the Russian "subscribe" window is shown once per modlist: the ids it was shown for.</summary>
+    /// <summary>the Russian "subscribe" window is shown once per modlist: the ids it was shown for.</summary>
     public List<string> SubscribeShownFor { get; set; } = new();
-    /// <summary>11.12 (Legal): pressed "Subscribe" in the Russian window once = the window never shows again, for any modlist.</summary>
+    /// <summary>pressed "Subscribe" in the Russian window once = the window never shows again, for any modlist.</summary>
     public bool SubscribedRu { get; set; }
-    /// <summary>08.12 (Legal, item 11): the last "Send a video" consent (date, nick, text version); null = never agreed.</summary>
+    /// <summary>the last "Send a video" consent (date, nick, text version); null = never agreed.</summary>
     public Views.ClipConsentRecord? ClipConsent { get; set; }
 
     /// <summary>Last window position and size (null = centered default).</summary>
@@ -88,8 +99,17 @@ public sealed class Settings
 
     /// <summary>Install folder per modlist id.</summary>
     public Dictionary<string, string> InstallDirs { get; set; } = new();
+    /// <summary>a modlist installed a second time in its own folder ("funky" / "custom" next to "current"):
+    /// id -> kind -> folder. InstallDirs keeps the folder of the build in use, so everything else works as before.</summary>
+    public Dictionary<string, Dictionary<string, string>> BuildDirs { get; set; } = new();
+    /// <summary>the build in use per modlist ("current" when absent).</summary>
+    public Dictionary<string, string> ActiveBuild { get; set; } = new();
+    /// <summary>a separate install started and not finished: id -> "kind|kind it was started from".</summary>
+    public Dictionary<string, string> BuildStarted { get; set; } = new();
     /// <summary>0.1.30 (Neon in one tile): the variant the player picked for a tile (tile id → modlist id).</summary>
     public Dictionary<string, string> VariantChoice { get; set; } = new();
+    /// <summary>the modlists that left a shared tile for their own one and were already looked at (Variants.AfterSplit).</summary>
+    public HashSet<string> TilesSplit { get; set; } = new();
 
     /// <summary>A .wabbajack file the user picked by hand, per modlist id.</summary>
     public Dictionary<string, string> ModlistFiles { get; set; } = new();
@@ -103,16 +123,59 @@ public sealed class Settings
     public Dictionary<string, string> ModlistLang { get; set; } = new();
 
     public string LangOf(string modlistId) => AppConfig.NexusEdition ? "en" : // the Nexus version: English only
-        ModlistLang.TryGetValue(modlistId, out var l) && l is "ru" or "en" ? l : (Loc.Lang == "en" ? "en" : "ru");
+        ModlistLang.TryGetValue(modlistId, out var l) && l is "ru" or "en" ? l
+        // an installed modlist keeps its own language when the launcher's
+        // window changes; installs from before 19.12 did not write it down, their Russian pack says it
+        : InstalledVersions.ContainsKey(modlistId) && Addons.TryGetValue(modlistId + "-ru", out var ru) ? (ru.On ? "ru" : "en")
+        : (Loc.Lang == "en" ? "en" : "ru");
+
+    /// <summary>expansions (catalog "dlcs" ids) not found in the game folder at the last look, per modlist.</summary>
+    public Dictionary<string, List<string>> DlcMissing { get; set; } = new();
+    /// <summary>expansions whose mods are on in this install, per modlist (set at the first install, grown when the player
+    /// agrees to switch an expansion's mods on). Not set = an install from before: every expansion found counts as on.</summary>
+    public Dictionary<string, List<string>> DlcOn { get; set; } = new();
 
     /// <summary>The player ticked "18+ add-on" before installing: offer it right after the install.</summary>
     public HashSet<string> AdultWanted { get; set; } = new();
 
+    /// <summary>the answer of the "Before installing" window to "the modlist has 18+ mods":
+    /// "full" (I am 18, install it all), "none" (install without 18+) or "" (not asked yet). Kept on this PC only, with the date;
+    /// the player changes it in Settings, a change to "full" shows the window again.</summary>
+    public string AdultAnswer { get; set; } = "";
+    public DateTime? AdultAnsweredAt { get; set; }
+    /// <summary>the player pressed "Done" for "Show 18+ on Nexus" (the launcher cannot see that setting on Nexus).</summary>
+    public bool NexusAdultShown { get; set; }
+    public bool NoAdult => AdultAnswer == "none";
+    /// <summary>the "Logged in without Premium" window (what "Slow download" is) was shown once; not again.</summary>
+    public bool NoPremiumExplained { get; set; }
+    /// <summary>installs and updates that have not ended, per modlist (see Services.InstallState).</summary>
+    public Dictionary<string, Services.InstallRun> InstallRuns { get; set; } = new();
+    /// <summary>Nexus asked to wait (its limit): no install starts before this time.</summary>
+    public DateTime? NexusWaitUntil { get; set; }
+
+    /// <summary>the last problem the launcher saw and how the last game run ended, for summary.txt.</summary>
+    public Services.ReportEvent? LastProblem { get; set; }
+    public Services.ReportEvent? LastRun { get; set; }
+    /// <summary>modlists installed for the first time whose subscribe window waits for the next start of the launcher.</summary>
+    public HashSet<string> SubscribePending { get; set; } = new();
+    /// <summary>modlists the player pressed PLAY for at least once (the subscribe window comes only after that).</summary>
+    public HashSet<string> PlayedOnce { get; set; } = new();
+    /// <summary>take the old game tables out of the installed copy of DreamVoice; off = the author's original
+    /// (the switch in Settings and "Restore the original" on the modlist's page are the same thing).</summary>
+    public bool VoiceFix { get; set; } = true;
+    /// <summary>"the game has no Russian voices" was said before PLAY for these modlists (said once).</summary>
+    public HashSet<string> NoVoiceSaid { get; set; } = new();
+
     /// <summary>0.1.19: "Install anyway" pressed for missing game files — "modlist|game folder|version", not asked again.</summary>
     public HashSet<string> GameFilesAccepted { get; set; } = new();
 
-    /// <summary>0.1.19: modlists whose graphics version the player picked himself (Lightweight is no longer picked in advance).</summary>
+    /// <summary>0.1.19: modlists whose graphics version the player picked himself. that choice is gone from the page; the saved
+    /// value is still read once, by ModChoices.Convert, so a player of 0.1.30 or older keeps the mods he had.</summary>
     public HashSet<string> GraphicsChosen { get; set; } = new();
+    /// <summary>modlists whose Standard / High / Ultra pick was turned into single-mod choices (once).</summary>
+    public HashSet<string> LevelsConverted { get; set; } = new();
+    /// <summary>modlists whose choices came from the old level (the player has not changed the list himself since).</summary>
+    public HashSet<string> ChoicesFromLevel { get; set; } = new();
 
     private static string FilePath => Path.Combine(AppConfig.DataDir, "settings.json");
 
@@ -121,29 +184,169 @@ public sealed class Settings
         try
         {
             if (File.Exists(FilePath))
-                return JsonSerializer.Deserialize<Settings>(File.ReadAllText(FilePath)) ?? new Settings();
+            {
+                var text = File.ReadAllText(FilePath);
+                var s = JsonSerializer.Deserialize<Settings>(text) ?? new Settings();
+                // (existing players): which per-modlist fields the file has no line for at all (an older launcher saved it
+                // and dropped the fields it doesn't know); only those are taken back from the modlists' own folders
+                using var doc = JsonDocument.Parse(text);
+                s._dropped = FolderFields.Where(f => !doc.RootElement.TryGetProperty(f, out _)).ToHashSet();
+                return s;
+            }
         }
         catch
         {
             // a broken file falls back to defaults
         }
-        return new Settings();
+        // no settings file, or a broken one: everything the folders keep counts as lost and comes back from them;
+        // until then no folder file is written over (an empty choice would replace the player's)
+        return new Settings { _dropped = FolderFields.ToHashSet() };
     }
 
     public void Save()
     {
-        Directory.CreateDirectory(AppConfig.DataDir);
-        File.WriteAllText(FilePath, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
+        SafeFile.CreateDir(AppConfig.DataDir);
+        SafeFile.WriteAllText(FilePath, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
+        try { WriteFolderStates(); } catch (Exception e) { Services.AppLog.Write("folder state: " + e.Message); }
+    }
+
+    // ---- 16.12: the player goes back to an older launcher and then forward again. The older one
+    // drops the settings it doesn't know (the mod choice, the expansions…), so each installed modlist keeps them in its own
+    // folder too, next to funkylauncher.json, and the newer launcher takes them back from there.
+
+    public const string FolderStateName = "funkylauncher-choices.json";
+    private static readonly string[] FolderFields = [nameof(ModChoices), nameof(DlcOn), nameof(DlcMissing), nameof(LevelsConverted), nameof(ChoicesFromLevel)];
+    private HashSet<string> _dropped = new();
+    /// <summary>Folders whose file could not be read: never written over (the player's choice may still be in it).</summary>
+    private readonly HashSet<string> _unreadable = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The modlists and their folders (set at start from the catalog); null = no folder states (tests, tools).</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public Func<IEnumerable<(string Id, string Dir)>>? Folders { get; set; }
+
+    private sealed class FolderState
+    {
+        public string Modlist { get; set; } = "";
+        public Dictionary<string, bool>? ModChoices { get; set; }
+        public List<string>? DlcOn { get; set; }
+        public List<string>? DlcMissing { get; set; }
+        public bool LevelsConverted { get; set; }
+        public bool ChoicesFromLevel { get; set; }
+    }
+
+    private void WriteFolderStates()
+    {
+        if (Folders == null || _dropped.Count > 0) return; // not taken back yet: nothing is written over
+        foreach (var (id, dir) in Folders())
+        {
+            if (string.IsNullOrWhiteSpace(dir) || !File.Exists(Path.Combine(dir, MarkerName))) continue; // installed ones only
+            if (_unreadable.Contains(dir)) continue;
+            var st = new FolderState
+            {
+                Modlist = id,
+                ModChoices = ModChoices.TryGetValue(id, out var c) ? c : null,
+                DlcOn = DlcOn.TryGetValue(id, out var on) ? on : null,
+                DlcMissing = DlcMissing.TryGetValue(id, out var miss) ? miss : null,
+                LevelsConverted = LevelsConverted.Contains(id),
+                ChoicesFromLevel = ChoicesFromLevel.Contains(id),
+            };
+            var f = Path.Combine(dir, FolderStateName);
+            var json = JsonSerializer.Serialize(st, new JsonSerializerOptions { WriteIndented = true });
+            // one folder that can't be written does not stop the others
+            try { if (!File.Exists(f) || File.ReadAllText(f) != json) SafeFile.WriteAllText(f, json); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Services.AppLog.Write("folder state: " + e.Message); }
+        }
+    }
+
+    /// <summary>Takes back what an older launcher dropped, from the modlists' folders. Returns how many modlists got something back.</summary>
+    public int RestoreFromFolders()
+    {
+        if (Folders == null || _dropped.Count == 0) return 0;
+        var n = 0;
+        foreach (var (id, dir) in Folders())
+        {
+            var f = string.IsNullOrWhiteSpace(dir) ? "" : Path.Combine(dir, FolderStateName);
+            if (f.Length == 0 || !File.Exists(f)) continue;
+            FolderState? st;
+            try { st = JsonSerializer.Deserialize<FolderState>(File.ReadAllText(f)); }
+            catch (Exception e) { _unreadable.Add(dir); Services.AppLog.Write($"settings: {f} not read, left as it is: {e.Message}"); continue; }
+            if (st == null || st.Modlist != id) continue;
+            var got = false;
+            if (_dropped.Contains(nameof(ModChoices)) && st.ModChoices != null) { ModChoices[id] = new(st.ModChoices, StringComparer.OrdinalIgnoreCase); got = true; }
+            if (_dropped.Contains(nameof(DlcOn)) && st.DlcOn != null) { DlcOn[id] = st.DlcOn; got = true; }
+            if (_dropped.Contains(nameof(DlcMissing)) && st.DlcMissing != null) { DlcMissing[id] = st.DlcMissing; got = true; }
+            if (_dropped.Contains(nameof(LevelsConverted)) && st.LevelsConverted) { LevelsConverted.Add(id); got = true; }
+            if (_dropped.Contains(nameof(ChoicesFromLevel)) && st.ChoicesFromLevel) { ChoicesFromLevel.Add(id); got = true; }
+            if (got) { n++; Services.AppLog.Write($"settings: {id} taken back from its folder (an older launcher had dropped it)"); }
+        }
+        _dropped.Clear();
+        if (n > 0) Save();
+        return n;
     }
 
     public string InstallDir(Modlist m) =>
-        InstallDirs.TryGetValue(m.Id, out var d) && !string.IsNullOrWhiteSpace(d) ? d : m.DefaultInstallDir;
+        InstallDirs.TryGetValue(m.Id, out var d) && !string.IsNullOrWhiteSpace(d) ? d : m.FormerInstallDirs.FirstOrDefault(Directory.Exists) ?? m.DefaultInstallDir;
 
-    /// <summary>10.12: the folder shown to the player and opened by "Folder": GTA V mods go into the game folder, not InstallDir.</summary>
+    /// <summary>the folder shown to the player and opened by "Folder": GTA V mods go into the game folder, not InstallDir.</summary>
     public string ShownDir(Modlist m) =>
         m.Installer == "gta" && InstallDirs.TryGetValue(Services.GtaInstallService.GameKey, out var g) && !string.IsNullOrWhiteSpace(g) ? g : InstallDir(m);
 
-    public void SetInstallDir(Modlist m, string dir) { InstallDirs[m.Id] = dir.Trim(); Save(); }
+    /// <summary>a path typed by hand may hold %USERPROFILE% or quotes (Explorer's "Copy as path").</summary>
+    public void SetInstallDir(Modlist m, string dir) { InstallDirs[m.Id] = Environment.ExpandEnvironmentVariables(dir.Trim().Trim('"').Trim()); Save(); }
+
+    /// <summary>
+    /// (support, Atomic Nights on 0.1.30): the archives folder is fixed at the first install, so a player whose folder
+    /// could not be written to chose another one and the archives still went to the old place. While nothing is installed,
+    /// an archives folder left behind by another modlist folder is let go when it holds no archives or can't be written to;
+    /// with archives in it, it stays (they are not downloaded twice). Called when the player changes the folder and when he
+    /// presses INSTALL. True = the archives now go with the modlist folder.
+    /// </summary>
+    public bool FreeDownloads(Modlist m)
+    {
+        if (m.Installer == "gta" || InstalledVersions.ContainsKey(m.Id) || IsInstalled(m)) return false;
+        if (!DownloadDirs.TryGetValue(m.Id, out var old) || string.IsNullOrWhiteSpace(old)) return false;
+        if (SameDir(old, Path.Combine(InstallDir(m), "downloads"))) return false;
+        if (HoldsArchives(old) && Services.PreInstall.CannotWrite(old) == null) return false;
+        DownloadDirs.Remove(m.Id);
+        Save();
+        Services.AppLog.Write($"archives {m.Id}: {old} let go (no archives there or no writing), now {DownloadsDir(m)}");
+        TakeMo2(old, DownloadsDir(m));
+        return true;
+    }
+
+    /// <summary>(Cyberpunk 2.51 test: "nothing to download", then 143 MB came): Mod Organizer's whole archive goes to the
+    /// new folder too, as a second name of the file or a copy; the old folder keeps its own. The install checks its SHA-256.</summary>
+    private static void TakeMo2(string from, string to)
+    {
+        if (Catalog.Mo2 is not { Size: > 0 } mo2) return;
+        string src = Path.Combine(from, mo2.FileName), dst = Path.Combine(to, mo2.FileName);
+        var copying = false;
+        try
+        {
+            if (!File.Exists(src) || new FileInfo(src).Length != mo2.Size || File.Exists(dst)) return;
+            SafeFile.CreateDir(to);
+            if (!HardLink.TryCreate(dst, src)) { copying = true; SafeFile.Copy(src, dst); }
+            Services.AppLog.Write($"archives: {mo2.FileName} taken from {from}");
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            Services.AppLog.Write($"archives: {mo2.FileName} not taken from {from}: {e.Message}");
+            if (copying) try { SafeFile.Delete(dst); } catch { } // a half copy, made right here
+        }
+    }
+
+    /// <summary>Mod Organizer's own archive and unfinished parts do not count: they come again by themselves.</summary>
+    private static bool HoldsArchives(string dir)
+    {
+        try
+        {
+            return Directory.Exists(dir) && Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories).Any(f =>
+                !Path.GetFileName(f).StartsWith("Mod.Organizer", StringComparison.OrdinalIgnoreCase)
+                && Path.GetExtension(f).ToLowerInvariant() is not (".addon-part" or ".crdownload" or ".tmp" or ".meta" or ".json")
+                && new FileInfo(f).Length > 0);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
+    }
 
     /// <summary>Modlist version installed in the current folder, per modlist id.</summary>
     public Dictionary<string, string> InstalledVersions { get; set; } = new();
@@ -157,17 +360,17 @@ public sealed class Settings
     public string DownloadsDir(Modlist m)
     {
         if (DownloadDirs.TryGetValue(m.Id, out var d) && !string.IsNullOrWhiteSpace(d)) return d;
-        // Funky 12.12 ("Для чего мы все это качаем, если у меня все это на компьютере есть?"): the variants of one tile
+        // ("Для чего мы все это качаем, если у меня все это на компьютере есть?"): the variants of one tile
         // (Neon 2.5 and the 2.51 beta) share most mods, so a variant starts with the archives folder of the other one
         // and downloads only what is not there yet. The installed variant's folder first.
-        foreach (var v in Catalog.VariantsOf(m).Where(v => v.Id != m.Id).OrderByDescending(IsInstalled))
+        foreach (var v in Catalog.FamilyOf(m).Where(v => v.Id != m.Id).OrderByDescending(IsInstalled))
             if (DownloadDirs.TryGetValue(v.Id, out var o) && !string.IsNullOrWhiteSpace(o) && Directory.Exists(o)) return o;
         return Path.Combine(InstallDir(m), "downloads");
     }
 
     /// <summary>The archives folder is the one of another variant of this tile (shared, see <see cref="DownloadsDir"/>).</summary>
     public bool SharedDownloads(Modlist m) =>
-        Catalog.VariantsOf(m).Any(v => v.Id != m.Id && DownloadDirs.TryGetValue(v.Id, out var o) && SameDir(o, DownloadsDir(m)));
+        Catalog.FamilyOf(m).Any(v => v.Id != m.Id && DownloadDirs.TryGetValue(v.Id, out var o) && SameDir(o, DownloadsDir(m)));
 
     /// <summary>File the launcher writes into a folder after it installed (or checked) the modlist there.</summary>
     public const string MarkerName = "funkylauncher.json";
@@ -197,7 +400,7 @@ public sealed class Settings
     public void MarkStarted(Modlist m) { InstallStarted[m.Id] = InstallDir(m); Save(); }
 
     /// <summary>
-    /// 0.1.27 (PlayGround 01.12): the launcher started installing this modlist into its folder and the install stopped
+    /// 0.1.27: the launcher started installing this modlist into its folder and the install stopped
     /// (Stop, closed launcher, error). Not "someone else's modlist": one CONTINUE button, already downloaded mods are reused.
     /// Installs started by 0.1.26 and older left no note: then the mod archives folder the launcher fixed at that first
     /// install inside this folder, with no version ever installed, says the same.
@@ -222,7 +425,8 @@ public sealed class Settings
     public void MarkInstalled(Modlist m, string dir, string version, bool notify = true)
     {
         var old = InstalledVersions.TryGetValue(m.Id, out var ov) && ov.Length > 0 ? ov : null;
-        File.WriteAllText(Path.Combine(dir, MarkerName), JsonSerializer.Serialize(
+        if (m.Installer != "gta" && !ModlistLang.ContainsKey(m.Id)) ModlistLang[m.Id] = LangOf(m.Id); // before the version is written (see LangOf)
+        SafeFile.WriteAllText(Path.Combine(dir, MarkerName), JsonSerializer.Serialize(
             new { modlist = m.Id, version, date = DateTime.Now.ToString("yyyy-MM-dd HH:mm") },
             new JsonSerializerOptions { WriteIndented = true }));
         InstalledVersions[m.Id] = version;
@@ -234,11 +438,31 @@ public sealed class Settings
     /// <summary>A modlist was installed or updated: (settings, modlist, old version or null, new version).</summary>
     public static event Action<Settings, Modlist, string?, string>? Installed;
 
-    /// <summary>Installed version; installs made before version tracking count as the catalog version.</summary>
+    /// <summary>Installed version; installs made before version tracking count as the catalog version. settings lost
+    /// (Windows reinstalled, the folder picked again): the version written in the folder itself, else an old build would count as
+    /// the newest one and be checked and repaired by the newest lists.</summary>
     public string? InstalledVersion(Modlist m) =>
-        !IsInstalled(m) ? null : InstalledVersions.TryGetValue(m.Id, out var v) && v.Length > 0 ? v : m.Version;
+        !IsInstalled(m) ? null : InstalledVersions.TryGetValue(m.Id, out var v) && v.Length > 0 ? v : FolderVersion(m) ?? m.Version;
 
-    public bool NeedsUpdate(Modlist m) => m.IsReleased && IsInstalled(m) && m.Version.Length > 0 && InstalledVersion(m) != m.Version;
+    private string? FolderVersion(Modlist m)
+    {
+        try
+        {
+            var f = Path.Combine(InstallDir(m), MarkerName);
+            if (m.Installer == "gta" || !File.Exists(f)) return null;
+            using var d = JsonDocument.Parse(File.ReadAllText(f));
+            string? Of(string k) => d.RootElement.TryGetProperty(k, out var x) && x.ValueKind == JsonValueKind.String ? x.GetString() : null;
+            return Of("modlist") == m.Id && Of("version") is { Length: > 0 } v ? v : null;
+        }
+        catch { return null; }
+    }
+
+    /// <summary>The catalog has another version than the one installed (shown in the library as "X available").</summary>
+    public bool NewerVersion(Modlist m) => m.IsReleased && IsInstalled(m) && m.Version.Length > 0 && InstalledVersion(m) != m.Version;
+
+    /// <summary>The installed build is updated in place. never "Current" of a game with the build cards: it
+    /// stays as the player has it, the new version goes in only as "Funky's modlist", in its own folder.</summary>
+    public bool NeedsUpdate(Modlist m) => NewerVersion(m) && !Services.SeparateBuild.KeepsCurrent(this, m);
 
     /// <summary>Folder for a new version: "C:\Games\NeonNights" → "C:\Games\NeonNights-0.2.0".</summary>
     public string UpdateDir(Modlist m)

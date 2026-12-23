@@ -8,7 +8,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №2 (free since 28.11, Funky) a save backup during play every N minutes — only when the saves changed (an automatic
+/// №2 a save backup during play every N minutes — only when the saves changed (an automatic
 /// backup: the launcher skips it when nothing changed and keeps the newest ones). Only for a game started with PLAY.
 /// Not in the Nexus version.
 /// </summary>
@@ -64,7 +64,7 @@ public static class PlayBackup
         var d = BuildData.Current;
         root.Children.Add(Ui.Text(Ui.T("Пока игра, запущенная кнопкой «Играть», открыта, лаунчер сам копирует сохранения, только если они изменились. Вылет или битое сохранение не страшно. Это обычные автобэкапы: лаунчер хранит последние " + BackupService.KeepAuto + ", закреплённые не удаляются никогда.",
             "While a game started with \"Play\" runs, the launcher copies your saves, only when they changed. A crash or a broken save is no longer scary. These are normal automatic backups: the launcher keeps the newest " + BackupService.KeepAuto + ", pinned ones are never removed."), bottom: 8));
-        // iOS style (Design 11.12): how often, as a segment (the picked one glass, not pink)
+        // iOS style: how often, as a segment (the picked one glass, not pink)
         root.Children.Add(Ui.Segment(new[] { 0, 10, 20, 30 }.Select(o => (o == 0 ? Ui.T("Выключено", "Off") : Ui.T($"Каждые {o} мин", $"Every {o} min"), d.PlayBackupMinutes == o,
             (Action)(() => { d.PlayBackupMinutes = o; BuildData.Save(); BuildTools.Log("play backup every " + o); Restart(); Fill(root); })))));
         var notify = new CheckBox { Content = Ui.T("Показывать уведомление после бэкапа", "Show a pop-up after a backup"), IsChecked = d.PlayBackupNotify, Margin = new Thickness(0, 12, 0, 0) };

@@ -1,7 +1,7 @@
 <UserControl x:Class="FunkyLauncher.Views.SoftView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!-- iOS style 11.12 (Design mockup 6): glass tiles in 3 columns, VC++ and .NET first with "Needed for modlists" -->
+    <!-- iOS style 11.12: glass tiles in 3 columns, VC++ and .NET first with "Needed for modlists" -->
     <DockPanel Margin="4,14,22,18">
         <StackPanel DockPanel.Dock="Top" Margin="8,4,0,16">
             <TextBlock x:Name="PageTitle" FontFamily="{StaticResource TitleFont}" FontWeight="SemiBold" FontSize="37"/>

@@ -9,7 +9,7 @@ using Microsoft.Win32;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// Cloud save copy (free since 28.11, Funky) without any cloud API: every save backup is zipped into the local folder of
+/// Cloud save copy without any cloud API: every save backup is zipped into the local folder of
 /// a cloud app (OneDrive, Google Drive, Yandex Disk, Dropbox) — that app uploads it. Only files in our own
 /// "FunkyLauncher Backups" sub-folder are ever created or pruned. Not in the Nexus version.
 /// </summary>
@@ -25,7 +25,7 @@ public static class CloudSaves
             () => Ui.T("Каждый бэкап сохранений архивом в папку облака: переустановил Windows или сменил ПК, сохранения целы.", "Every save backup goes as an archive into a cloud folder: a reinstalled Windows or a new PC, your saves survive."),
             () => { var r = new StackPanel(); Fill(r); return r; }, "saves");
         // the copy is on, but its folder is gone (cloud app removed, disk letter changed): say so once at start
-        if (FolderMissing && !Environment.GetCommandLineArgs().Any(a => a.Equals("--shots", StringComparison.OrdinalIgnoreCase)))
+        if (FolderMissing && !FunkyLauncher.Core.DevShots.On)
             Application.Current?.Dispatcher.BeginInvoke(() => { try { BuildTools.Notify("Funky Launcher", Ui.T($"Папка облака не найдена: {BuildData.Current.CloudFolder}. Копии сохранений в облако не идут. Выбери папку: Библиотека → сборка → «Сохранения» → «Облако».", $"The cloud folder isn't found: {BuildData.Current.CloudFolder}. Save copies don't go to the cloud. Pick a folder: Library → the modlist → \"Saves\" → \"Cloud\".")); } catch { } });
     }
 
@@ -47,14 +47,14 @@ public static class CloudSaves
         try
         {
             var target = Path.Combine(d.CloudFolder, SubFolder, Safe(modlistTitle));
-            Directory.CreateDirectory(target);
+            SafeFile.CreateDir(target);
             var zip = Path.Combine(target, Path.GetFileName(backupDir.TrimEnd('\\')) + ".zip");
             var tmp = zip + ".part";
-            if (File.Exists(tmp)) File.Delete(tmp);
-            ZipFile.CreateFromDirectory(files, tmp, CompressionLevel.Fastest, includeBaseDirectory: false);
-            File.Move(tmp, zip, overwrite: true); // the cloud app sees only a finished archive
+            if (File.Exists(tmp)) SafeFile.Delete(tmp);
+            SafeFile.Guard(tmp); ZipFile.CreateFromDirectory(files, tmp, CompressionLevel.Fastest, includeBaseDirectory: false);
+            SafeFile.Move(tmp, zip, overwrite: true); // the cloud app sees only a finished archive
             foreach (var old in new DirectoryInfo(target).GetFiles("*.zip").OrderByDescending(f => f.LastWriteTimeUtc).Skip(Math.Max(1, d.CloudKeep)))
-                old.Delete(); // our own old archives only
+                SafeFile.Delete(old.FullName); // our own old archives only
             lock (d) { d.CloudLast = DateTime.Now; d.CloudLastFile = zip; d.CloudError = ""; }
             BuildTools.Log("cloud copy " + zip);
         }
@@ -63,12 +63,13 @@ public static class CloudSaves
     }
 
     /// <summary>The cloud copies of a modlist, newest first (on a new PC the cloud app has already downloaded them).</summary>
-    public static List<FileInfo> Copies(string modlistTitle)
+    public static List<FileInfo> Copies(string modlistTitle, IEnumerable<string>? formerTitles = null)
     {
         var d = BuildData.Current;
         if (string.IsNullOrWhiteSpace(d.CloudFolder)) return new();
-        var dir = new DirectoryInfo(Path.Combine(d.CloudFolder, SubFolder, Safe(modlistTitle)));
-        try { return dir.Exists ? dir.GetFiles("*.zip").OrderByDescending(f => f.LastWriteTimeUtc).ToList() : new(); }
+        // a renamed modlist (Neon Nights 2.51 → Runner Nights): the copies under its old name are its own too
+        var dirs = (formerTitles ?? Array.Empty<string>()).Prepend(modlistTitle).Select(t => new DirectoryInfo(Path.Combine(d.CloudFolder, SubFolder, Safe(t))));
+        try { return dirs.Where(x => x.Exists).SelectMany(x => x.GetFiles("*.zip")).OrderByDescending(f => f.LastWriteTimeUtc).ToList(); }
         catch { return new(); }
     }
 
@@ -81,11 +82,11 @@ public static class CloudSaves
         var tmp = Path.Combine(Path.GetTempPath(), "FunkyLauncher-cloud-restore", Path.GetFileNameWithoutExtension(zip));
         try
         {
-            if (Directory.Exists(tmp)) Directory.Delete(tmp, true); // our own temporary folder
-            await Task.Run(() => ZipFile.ExtractToDirectory(zip, Path.Combine(tmp, "files")));
+            if (Directory.Exists(tmp)) SafeFile.DeleteDir(tmp, true); // our own temporary folder
+            await Task.Run(() => { SafeFile.Guard(Path.Combine(tmp, "files", "x")); ZipFile.ExtractToDirectory(zip, Path.Combine(tmp, "files")); });
             await BackupService.RestoreAsync(BuildTools.Settings, m, new BackupInfo { Dir = tmp }, CancellationToken.None);
         }
-        finally { try { if (Directory.Exists(tmp)) Directory.Delete(tmp, true); } catch { } }
+        finally { try { if (Directory.Exists(tmp)) SafeFile.DeleteDir(tmp, true); } catch { } }
     }
 
     private static void Fill(StackPanel root)
@@ -129,7 +130,7 @@ public static class CloudSaves
         var m = BuildTools.Selected;
         root.Children.Add(Ui.Title(Ui.T("Вернуть сохранения из облака", "Put saves back from the cloud")));
         if (m == null || Catalog.Find(m.Id) is not { } ml) { root.Children.Add(Ui.Text(Ui.T("Выбери установленную сборку в Библиотеке.", "Pick an installed modlist in Library."))); return; }
-        var copies = Copies(m.Title);
+        var copies = Copies(m.Title, ml.FormerTitles);
         if (copies.Count == 0) { root.Children.Add(Ui.Text(Ui.T($"В облаке нет копий «{m.Name}».", $"No cloud copies of \"{m.Name}\"."))); return; }
         root.Children.Add(Ui.Text(Ui.T("Текущие сохранения сначала уйдут в обычный бэкап: ничего не потеряется.", "The current saves go to a normal backup first: nothing is lost."), 12.5, bottom: 6));
         var back = Ui.Text("", 12.5, Ui.Cyan, top: 4);

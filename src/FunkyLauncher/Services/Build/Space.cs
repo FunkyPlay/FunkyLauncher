@@ -8,7 +8,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №14 free disk space (free since 27.11): shows what can go and how much it frees, deletes only what the player ticked.
+/// №14 free disk space: shows what can go and how much it frees, deletes only what the player ticked.
 /// Safe by default: the previous version (without the archives folder), duplicate and older archive copies, Mod Organizer's
 /// temporary files, old cached modlist files. "All mod archives" is never ticked by itself (updates would download them again).
 /// </summary>
@@ -38,7 +38,7 @@ public static class Space
 
     private static long DirSize(string d)
     {
-        try { return new DirectoryInfo(d).EnumerateFiles("*", SearchOption.AllDirectories).Sum(f => f.Length); } catch { return 0; }
+        return HardLink.Freed(d); // files shared with another build of the modlist free nothing
     }
 
     private static bool Inside(string path, string dir) =>
@@ -87,7 +87,7 @@ public static class Space
             foreach (var e in Directory.EnumerateFileSystemEntries(prevDir))
             {
                 if (Inside(downloads, e)) continue; // the archives folder (or the folder holding it) is not touched here
-                if (Directory.Exists(e)) { it.Dirs.Add(e); it.Bytes += DirSize(e); } else { it.Files.Add(e); it.Bytes += new FileInfo(e).Length; }
+                if (Directory.Exists(e)) { it.Dirs.Add(e); it.Bytes += DirSize(e); } else { it.Files.Add(e); it.Bytes += HardLink.Freed(e); }
             }
             it.After = () => { s.Previous.Remove(m.Id); s.Save(); };
             items.Add(it);
@@ -130,7 +130,7 @@ public static class Space
         foreach (var d in new[] { "crashDumps", "webcache", "__temp__" }.Select(x => Path.Combine(m.InstallDir, x)).Where(Directory.Exists))
             foreach (var e in Directory.EnumerateFileSystemEntries(d))
             {
-                if (Directory.Exists(e)) { tmp.Dirs.Add(e); tmp.Bytes += DirSize(e); } else { tmp.Files.Add(e); tmp.Bytes += new FileInfo(e).Length; }
+                if (Directory.Exists(e)) { tmp.Dirs.Add(e); tmp.Bytes += DirSize(e); } else { tmp.Files.Add(e); tmp.Bytes += HardLink.Freed(e); }
             }
         var logs = Path.Combine(m.InstallDir, "logs");
         if (Directory.Exists(logs))
@@ -207,14 +207,14 @@ public static class Space
         foreach (var it in items)
         {
             foreach (var f in it.Files)
-                try { if (File.Exists(f)) { var n = new FileInfo(f).Length; File.SetAttributes(f, FileAttributes.Normal); File.Delete(f); freed += n; } } catch { errors++; }
+                try { if (File.Exists(f)) { var n = HardLink.Freed(f); SafeFile.SetAttributes(f, FileAttributes.Normal); SafeFile.Delete(f); freed += n; } } catch { errors++; }
             foreach (var d in it.Dirs)
                 try
                 {
                     if (!Directory.Exists(d)) continue;
                     var n = DirSize(d);
-                    foreach (var f in Directory.EnumerateFiles(d, "*", SearchOption.AllDirectories)) File.SetAttributes(f, FileAttributes.Normal);
-                    Directory.Delete(d, true);
+                    foreach (var f in Directory.EnumerateFiles(d, "*", SearchOption.AllDirectories)) SafeFile.SetAttributes(f, FileAttributes.Normal);
+                    SafeFile.DeleteDir(d, true);
                     freed += n;
                 }
                 catch { errors++; }
@@ -222,7 +222,7 @@ public static class Space
         return (freed, errors);
     }
 
-    // ---------- №46 space before play (free since 27.11) ----------
+    // ---------- №46 space before play ----------
 
     public sealed record DriveState(string Root, string What, long Free, bool Low);
 

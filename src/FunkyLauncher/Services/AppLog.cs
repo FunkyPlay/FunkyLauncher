@@ -12,8 +12,8 @@ public static class AppLog
     {
         try
         {
-            Directory.CreateDirectory(AppConfig.DataDir);
-            System.IO.File.AppendAllText(File, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {msg}\n");
+            SafeFile.CreateDir(AppConfig.DataDir);
+            SafeFile.AppendAllText(File, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {msg}\n");
         }
         catch { }
     }

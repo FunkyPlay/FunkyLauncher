@@ -24,7 +24,7 @@ public sealed class UpdateWindow : Window
         _r = r;
         Owner = main;
         Title = "Funky Launcher";
-        // iOS style (Design 11.12, as the subscribe sheet): a glass sheet 560 wide (+ room for its shadow) over the dimmed, blurred launcher
+        // iOS style: a glass sheet 560 wide (+ room for its shadow) over the dimmed, blurred launcher
         Width = 560 + 48;
         SizeToContent = SizeToContent.Height;
         ResizeMode = ResizeMode.NoResize;
@@ -132,6 +132,9 @@ public sealed class UpdateWindow : Window
         return string.Join("\n", lines).Trim();
     }
 
+    /// <summary>For --shots: the window with a status line (stage 1: "an install is running").</summary>
+    internal void ShotSay(string text) => Say(text);
+
     private void Say(string text)
     {
         _status.Text = text;
@@ -141,6 +144,7 @@ public sealed class UpdateWindow : Window
     private async Task UpdateAsync()
     {
         if (Catalog.Items.Any(m => m.IsReleased && BackupService.GameRunning(m))) { Say(Loc.T("update.gamerunning")); return; }
+        if (_main.InstallRunning) { Say(Loc.T("update.installing")); return; } // stage 1: the update restarts the launcher
         var exe = LauncherUpdate.SelfUpdatableExe();
         if (exe == null || _r.ExeUrl == null || _r.ShaUrl == null)
         {
@@ -153,7 +157,7 @@ public sealed class UpdateWindow : Window
         Say(Loc.F("update.downloading", 0));
         try
         {
-            var progress = new Progress<double>(p => { _bar.Value = p; Say(Loc.F("update.downloading", (int)(p * 100))); });
+            var progress = new UiProgress<double>(p => { _bar.Value = p; Say(Loc.F("update.downloading", (int)(p * 100))); });
             await LauncherUpdate.InstallAsync(_r, exe, progress, CancellationToken.None);
             Say(Loc.T("update.restart"));
             _main.ExitForUpdate();

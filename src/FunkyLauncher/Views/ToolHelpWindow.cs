@@ -7,7 +7,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Views;
 
 /// <summary>"How to install REDmod" (0.1.16, design): a small window like the update window — 3 steps, "Got it" / "Check again".
-/// No store names and no links out (Legal). Returns true when the player pressed "Check again".</summary>
+/// No store names and no links out. Returns true when the player pressed "Check again".</summary>
 public sealed class ToolHelpWindow : Window
 {
     private bool _recheck;

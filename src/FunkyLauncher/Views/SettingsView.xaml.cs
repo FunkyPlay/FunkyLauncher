@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using FunkyLauncher.Core;
+using FunkyLauncher.Services;
 using Microsoft.Win32;
 
 namespace FunkyLauncher.Views;
@@ -19,12 +20,15 @@ public partial class SettingsView : UserControl
         Refresh();
     }
 
+    /// <summary>A build installed without a .wabbajack file: GTA V (its own installer), the Nexus lists (tests 133).</summary>
+    internal static bool NoModlistFile(Modlist m) => m.Installer == "gta" || Services.Mo2Profile.IsNexusList(m);
+
     public void Refresh()
     {
         var m = _main.Selected;
         PageTitle.Text = Loc.T("settings.title");
         PageSub.Text = Loc.Lang == "en" ? "Everything general for the launcher. A modlist's own settings are on its page." : "Всё общее для лаунчера. Настройки одной сборки: на её странице.";
-        // iOS style (Design 11.12, mockup 5): group heads in capitals; the modlist file last, "will appear after installation"
+        // iOS style: group heads in capitals; the modlist file last, "will appear after installation"
         // while there is none, and a line on when to change it
         ModlistLabel.Text = Loc.F("settings.modlist.for", Title(m.Title)).ToUpperInvariant();
         ModlistBrowse.Content = Loc.T("setup.browse");
@@ -32,11 +36,15 @@ public partial class SettingsView : UserControl
         ModlistBox.Text = file ?? Loc.T("settings.modlist.later");
         ModlistBox.Foreground = (System.Windows.Media.Brush)FindResource(file == null ? "Secondary" : "Text");
         ModlistHint.Text = Loc.T("settings.modlist.hint");
-        // Advisor 13.12: GTA V has no modlist file (its own installer), the card said "will appear after installation" on an installed GTA
-        ModlistCard.Visibility = m.Installer == "gta" ? Visibility.Collapsed : Visibility.Visible;
+        // GTA V has no modlist file (its own installer), the card said "will appear after installation" on an installed GTA
+        // neither do the builds installed by our Nexus lists (Fallout 4, Starfield)
+        ModlistCard.Visibility = NoModlistFile(m) ? Visibility.Collapsed : Visibility.Visible;
         PrivacyLabel.Text = Loc.T("settings.privacy").ToUpperInvariant();
+        FillAdult();
+        FillNotices();
+        FillVoiceFix();
         UpdatesLabel.Text = Loc.T("settings.updates").ToUpperInvariant();
-        // 27.11 (free, Funky): themes and the home wallpaper; not in the Nexus version
+        // themes and the home wallpaper; not in the Nexus version
         LooksLabel.Text = (Loc.Lang == "en" ? "Look" : "Оформление").ToUpperInvariant();
         LooksLabel.Visibility = LooksCard.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
         FillTools();
@@ -44,14 +52,15 @@ public partial class SettingsView : UserControl
             Services.Looks.Fill(LooksHost, _main.Settings, f => { try { _main.SetHomeBackground(f); } catch { } }, () => _main.RefreshPages());
         NewsCheck.Content = Loc.T("settings.news");
         CatalogTitle.Text = Loc.T("settings.catalog");
-        CatalogText.Text = Loc.T("settings.catalog.hint"); // Advisor 11.12: what turning it off means
+        CatalogText.Text = Loc.T("settings.catalog.hint"); // what turning it off means
         NewsCheck.IsChecked = _main.Settings.LoadNews;
+        FillStats();
         NewsCheck.Visibility = CatalogCheck.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
-        if (Loc.Lang == "en") NewsCheck.Visibility = Visibility.Collapsed; // 11.12: the English launcher loads nothing from Telegram (the feed is Russian only) // Nexus version: no Telegram news, no online catalog
+        // the news come from our site in both languages, so the switch is there in English too (was: the English launcher loads nothing from Telegram (the feed is Russian only) // Nexus version: no Telegram news, no online catalog)
         CatalogCheck.IsChecked = _main.Settings.UpdateCatalog;
         PrivacyText.Text = Loc.T(AppConfig.NexusEdition ? "settings.privacy.text.nexus" : "settings.privacy.text");
         PrivacyLink.Content = Loc.T("settings.privacy.link");
-        // 27.11 (Funky, Nexus rules): launcher betas are free — the launcher only, never modlists
+        // launcher betas are free — the launcher only, never modlists
         BetaTitle.Text = Loc.Lang == "en" ? "Get launcher beta versions" : "Получать бета-версии лаунчера";
         BetaCheck.IsChecked = _main.Settings.LauncherBeta;
         BetaCheck.Visibility = BetaText.Visibility = BetaLine.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Nexus version: no self-update
@@ -62,26 +71,31 @@ public partial class SettingsView : UserControl
             : "Бета приходит раньше в том же окне «Новая версия» на Главной и может быть с ошибками. Нашёл, напиши в поддержку. Только сам лаунчер: сборки и исправления приходят всем сразу. Выключишь: следующая обычная версия придёт как всегда.";
         AboutLabel.Text = Loc.T("settings.about").ToUpperInvariant();
         var ver = Assembly.GetExecutingAssembly().GetName().Version is { } av ? av.ToString(av.Revision > 0 ? 4 : 3) : "0.1.0";
-        AboutText.Text = Loc.F("settings.about.text", ver, Catalog.Source);
+        AboutText.Text = Loc.F("settings.about.text", ver, Catalog.Source switch // words, not "online"
+        {
+            "online" => Loc.Lang == "en" ? "up to date from the site" : "свежий, с сайта",
+            "cache" => Loc.Lang == "en" ? "the last one downloaded" : "последний скачанный",
+            _ => Loc.Lang == "en" ? "the one built into the launcher" : "встроенный в лаунчер",
+        });
         AboutNotice.Text = Loc.T("settings.about.notice");
         AboutThirdParty.Text = Loc.T("settings.about.thirdparty");
         AboutLinks.Inlines.Clear();
         foreach (var (text, url) in AppConfig.NexusEdition ? Array.Empty<(string, string)>() : new[] { ("🌐 " + Loc.T("site.name"), SiteLinks.Home), (Loc.Lang == "en" && Catalog.DiscordOn ? "💬 Discord" : "✈ Telegram", Loc.Lang == "en" && Catalog.DiscordOn ? Catalog.Social.DiscordEn : SiteLinks.Telegram), ("▶ YouTube", SiteLinks.YouTube) })
         {
-            if (Loc.Lang == "en" && text.Contains("Telegram")) continue; // Funky 11.12: no Telegram in the English launcher
+            if (Loc.Lang == "en" && text.Contains("Telegram")) continue; // no Telegram in the English launcher
             if (AboutLinks.Inlines.Count > 0) AboutLinks.Inlines.Add(new System.Windows.Documents.Run("     "));
             var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(text)) { Foreground = (System.Windows.Media.Brush)FindResource("Link"), TextDecorations = null };
             link.Click += (_, _) => { try { Services.PlayService.OpenUrl(url); } catch { } };
             AboutLinks.Inlines.Add(link);
         }
-        // 0.1.23: full license texts and the source of this version (Legal 25.11)
+        // 0.1.23: full license texts and the source of this version
         AboutLinks.Inlines.Add(new System.Windows.Documents.Run("     "));
         var lic = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run("📄 " + Loc.T("lic.title"))) { Foreground = (System.Windows.Media.Brush)FindResource("Link"), TextDecorations = null };
         lic.Click += (_, _) => LicensesWindow.Open(Window.GetWindow(this));
         AboutLinks.Inlines.Add(lic);
     }
 
-    /// <summary>28.11 layout: the free tools that belong to Settings — each as a heading and a card like the others.</summary>
+    /// <summary>layout: the free tools that belong to Settings — each as a heading and a card like the others.</summary>
     private void FillTools()
     {
         ToolsHost.Children.Clear();
@@ -91,7 +105,7 @@ public partial class SettingsView : UserControl
             box.Children.Add(new TextBlock { Text = t.Title.ToUpperInvariant(), Style = (Style)FindResource("GroupHead") }); // iOS style: the group head in capitals
             // the tray icon (mockup 5): its switch row says it all, no extra line under the head
             if (t.Id != "tray")
-                // Design 11.12: one small grey block with the tool's own explanation under it (Ui.Text: 12, light, grey)
+                // one small grey block with the tool's own explanation under it (Ui.Text: 12, light, grey)
                 box.Children.Add(new TextBlock { Text = t.Text, Style = (Style)FindResource("SecondaryText"), FontSize = 12, LineHeight = 17, Margin = new Thickness(0, 0, 0, 4) });
             FrameworkElement el;
             try { el = t.Create(); } catch (Exception ex) { el = new TextBlock { Text = ex.Message, TextWrapping = TextWrapping.Wrap }; }
@@ -111,6 +125,91 @@ public partial class SettingsView : UserControl
     public void ShowLooks() => LooksCard.BringIntoView();
     /// <summary>For the shots: the page from the top (the second language pass kept the last scroll).</summary>
     public void ScrollTop() => Scroller.ScrollToTop();
+    /// <summary>Shots: the notifications card in view, as with an installed Fallout 4.</summary>
+    internal void ShowNotices() { Refresh(); FillNotices(null, Catalog.Items.Where(m => m.Id == "fallout4").ToList()); NoticesCard.BringIntoView(); }
+    /// <summary>Shots: the 18+ card in view.</summary>
+    internal void ShowAdult() { Refresh(); AdultCard.BringIntoView(); }
+    /// <summary>Shots: the card as after "Change".</summary>
+    internal void ShotAdultAsked() { FillAdult(Loc.T("settings.adult.asked")); AdultCard.BringIntoView(); }
+
+    /// <summary>the switch of the Russian notifications, shown only with an installed Russian modlist that has them.</summary>
+    private void FillNotices(string? status = null, List<Modlist>? shown = null)
+    {
+        var lists = shown ?? (AppConfig.NexusEdition || Loc.Lang != "ru" ? new List<Modlist>() : ScriptLines.Modlists(_main.Settings));
+        NoticesCard.Visibility = lists.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (lists.Count == 0) return;
+        NoticesLabel.Text = Loc.T("notices.head").ToUpperInvariant();
+        NoticesTitle.Text = Loc.T("notices.switch");
+        NoticesText.Text = Loc.T("notices.hint");
+        NoticesCheck.IsChecked = _main.Settings.TranslateNotices;
+        NoticesStatus.Text = status ?? "";
+        NoticesStatus.Visibility = status == null ? Visibility.Collapsed : Visibility.Visible;
+        NoticesCredits.Inlines.Clear();
+        NoticesCredits.Inlines.Add(Loc.T("notices.credits"));
+        var first = true;
+        foreach (var x in lists.SelectMany(m => Addons.RuDeltas(m.Id)!.Scripts).DistinctBy(x => x.Page))
+        {
+            if (!first) NoticesCredits.Inlines.Add(", ");
+            first = false;
+            var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(x.Mod)) { Foreground = (System.Windows.Media.Brush)FindResource("Link"), TextDecorations = null };
+            link.Click += (_, _) => { try { PlayService.OpenUrl(x.Page); } catch { } };
+            NoticesCredits.Inlines.Add(link);
+            NoticesCredits.Inlines.Add(Loc.F("notices.author", x.Author));
+        }
+        NoticesCredits.Inlines.Add(".");
+        NoticesCredits.Inlines.Add(Loc.T("notices.ai"));
+    }
+
+    /// <summary>Shots.</summary>
+    internal void ShowVoiceFix() { Refresh(); FillVoiceFix(null, true); VoiceFixCard.BringIntoView(); }
+
+    /// <summary>"Remove extra tables from DreamVoice", shown only with the voice-over put in and the repair on in the data.</summary>
+    private void FillVoiceFix(string? status = null, bool shown = false)
+    {
+        var lists = Loc.Lang != "ru" ? new List<Modlist>() : VoiceRepair.With().Where(m => m.VoiceFile!.Repair).ToList(); // the Russian window only
+        VoiceFixCard.Visibility = shown || lists.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (VoiceFixCard.Visibility != Visibility.Visible) return;
+        VoiceFixLabel.Text = Loc.T("voicefix.head").ToUpperInvariant();
+        VoiceFixTitle.Text = Loc.T("voicefix.switch");
+        VoiceFixText.Text = Loc.T("voicefix.hint");
+        VoiceFixCheck.IsChecked = _main.Settings.VoiceFix;
+        VoiceFixStatus.Text = status ?? "";
+        VoiceFixStatus.Visibility = status == null ? Visibility.Collapsed : Visibility.Visible;
+        VoiceFixCredits.Inlines.Clear();
+        VoiceFixCredits.Inlines.Add(Loc.T("voicefix.credit"));
+        var page = (lists.FirstOrDefault() ?? Catalog.Items.FirstOrDefault(m => m.VoiceFile != null))?.VoiceLink ?? "";
+        var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(Loc.T("comp.voice.link"))) { Foreground = (System.Windows.Media.Brush)FindResource("Link"), TextDecorations = null };
+        link.Click += (_, _) => { try { PlayService.OpenUrl(page); } catch { } };
+        if (page.Length > 0) VoiceFixCredits.Inlines.Add(link);
+    }
+
+    private async void VoiceFix_Changed(object sender, RoutedEventArgs e)
+    {
+        var s = _main.Settings;
+        if (VoiceRepair.With().Any(m => AddonService.Mo2Running(s, m) || BackupService.GameRunning(m))) { FillVoiceFix(Loc.T("notices.busy")); return; }
+        var on = VoiceFixCheck.IsChecked == true;
+        VoiceFixCheck.IsEnabled = false;
+        string? status = null;
+        try { await Task.Run(() => VoiceRepair.Choose(s, on)); }
+        catch (Exception ex) { AppLog.Write("voice-over switch in settings: " + ex.Message); status = Loc.F("notices.failed", FunkyLauncher.Core.PlayerError.Reason(ex)); }
+        finally { VoiceFixCheck.IsEnabled = true; }
+        FillVoiceFix(status);
+    }
+
+    private async void Notices_Changed(object sender, RoutedEventArgs e)
+    {
+        var s = _main.Settings;
+        var lists = ScriptLines.Modlists(s);
+        if (lists.Any(m => AddonService.Mo2Running(s, m) || BackupService.GameRunning(m))) { FillNotices(Loc.T("notices.busy")); return; }
+        s.TranslateNotices = NoticesCheck.IsChecked == true;
+        s.Save();
+        NoticesCheck.IsEnabled = false;
+        string? status = null;
+        try { await Task.Run(() => { foreach (var m in lists) ScriptLines.Apply(s, m, s.InstallDir(m)); }); }
+        catch (Exception ex) { AppLog.Write("script lines: " + ex.Message); status = Loc.F("notices.failed", FunkyLauncher.Core.PlayerError.Reason(ex)); }
+        finally { NoticesCheck.IsEnabled = true; }
+        FillNotices(status);
+    }
 
     private void Beta_Changed(object sender, RoutedEventArgs e)
     {
@@ -125,6 +224,54 @@ public partial class SettingsView : UserControl
         _main.Settings.UpdateCatalog = CatalogCheck.IsChecked == true;
         _main.Settings.Save();
         _main.OnPrivacyChanged();
+    }
+
+    /// <summary>the 18+ answer and its date, "Change" (shown once the player has answered).</summary>
+    private void FillAdult(string? note = null)
+    {
+        var s = _main.Settings;
+        AdultLabel.Text = Loc.T("settings.adult").ToUpperInvariant();
+        AdultChange.Content = Loc.T("before.change");
+        AdultChange.Visibility = s.AdultAnswer.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        AdultText.Text = note ?? (s.AdultAnswer.Length == 0 ? "" : Loc.F(s.NoAdult ? "settings.adult.none" : "settings.adult.full",
+            s.AdultAnsweredAt?.ToString(Loc.Lang == "en" ? "MMM d, yyyy" : "dd.MM.yyyy", System.Globalization.CultureInfo.GetCultureInfo(Loc.Lang == "en" ? "en-US" : "ru-RU")) ?? ""));
+        AdultCard.Visibility = s.AdultAnswer.Length > 0 || note != null ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    /// <summary>"Change": the answer is forgotten, the next install or check of a modlist asks again. From "without 18+" with a
+    /// modlist already installed: first the word about saves (18+ switched on in a started game).</summary>
+    private void AdultChange_Click(object sender, RoutedEventArgs e)
+    {
+        var s = _main.Settings;
+        if (s.NoAdult && Catalog.Items.Any(m => s.IsInstalled(m) && ModChoices.AdultInBuild(m))
+            && Dialog.Show(_main, Loc.T("adult.on.saves"), Loc.T("settings.adult"), MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+        BeforeInstall.Forget(s);
+        FillAdult(Loc.T("settings.adult.asked"));
+    }
+
+    /// <summary>the statistics switch, its text with the number, "Delete my data" (only when there is a number).</summary>
+    private void FillStats()
+    {
+        var s = _main.Settings;
+        StatsBlock.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
+        StatsTitle.Text = Loc.T("settings.stats");
+        StatsText.Text = Loc.F("settings.stats.hint", s.StatsInstall.Length > 0 ? s.StatsInstall : "-");
+        StatsCheck.IsChecked = Stats.On(s);
+        StatsDelete.Content = Loc.T("settings.stats.delete");
+        StatsDelete.Visibility = s.StatsInstall.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void Stats_Changed(object sender, RoutedEventArgs e)
+    {
+        Stats.SetOn(_main.Settings, StatsCheck.IsChecked == true);
+        FillStats();
+    }
+
+    private async void StatsDelete_Click(object sender, RoutedEventArgs e)
+    {
+        StatsDelete.IsEnabled = false;
+        try { await Stats.ForgetAsync(_main.Settings); } finally { StatsDelete.IsEnabled = true; }
+        FillStats();
     }
 
     private void PrivacyLink_Click(object sender, RoutedEventArgs e) =>

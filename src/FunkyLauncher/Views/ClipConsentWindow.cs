@@ -8,7 +8,7 @@ using FunkyLauncher.Services;
 namespace FunkyLauncher.Views;
 
 /// <summary>
-/// "Send a video" (Legal 08.12, item 11): one button is not enough. Before the bot opens, the player reads the five
+/// "Send a video": one button is not enough. Before the bot opens, the player reads the five
 /// conditions, picks how to be credited (a nick or no nick) and ticks the box himself (never pre-ticked). The launcher
 /// keeps the date, the nick and the version of the text (Settings.ClipConsent) and copies the caption for the bot
 /// ("for the video, nick: …"), so the bot gets the nick the player chose. Nothing is sent from here.
@@ -64,7 +64,7 @@ public sealed class ClipConsentWindow : Window
 
         var points = new[]
         {
-            // 08.12: the words of Legal for 0.1.29, word for word ("Прислать видео и О проекте - тексты согласия для 0.1.29")
+            // the words of us for 0.1.29, word for word ("Прислать видео и О проекте - тексты согласия для 0.1.29")
             T("Это моя запись. В ней нет чужих голосов и ников, переписок, личных данных и 18+.",
               "I recorded it myself. It has no other people's voices or nicknames, no chats, no personal data and no 18+ content."),
             T("Разрешаю FunkyPlay бесплатно показывать, обрезать и монтировать её в своих роликах и постах (YouTube, Telegram и другие наши страницы), даже если ролик приносит доход.",

@@ -11,7 +11,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Views;
 
 /// <summary>
-/// Stage 4 (Funky 28.11 via Design, variant B; Legal 27.11 "«Я автор» и «О проекте»"): "Mod authors" — authors who sent
+/// Stage 4: "Mod authors" — authors who sent
 /// an application themselves, their mods in our modlists and a "Support the author" link to THEIR own donation page
 /// (Boosty, Ko-Fi, Patreon, PayPal only). FunkyPlay takes nothing; Cyberpunk, Starfield and Fallout 4 only (no GTA; Sims —
 /// the author's page only, no donation button). The "I'm the author" form: profile link, support link, e-mail, a code to
@@ -25,7 +25,7 @@ public sealed class AuthorsView : UserControl
     private string _query = "";
     private TextBox? _search;
 
-    /// <summary>"Find a mod" on the home page (Funky 01.12, 30): the cursor in the search box.</summary>
+    /// <summary>"Find a mod" on the home page: the cursor in the search box.</summary>
     public void FocusSearch() => Dispatcher.BeginInvoke(() => { _search?.Focus(); System.Windows.Input.Keyboard.Focus(_search); }, System.Windows.Threading.DispatcherPriority.Input);
     private JsonArray? _authors;
     private string? _listError;
@@ -40,13 +40,13 @@ public sealed class AuthorsView : UserControl
     public AuthorsView(MainWindow main)
     {
         _main = main;
-        Loc.Changed += () => { _authors = null; _all = null; _listError = null; Refresh(); }; // Legal 01.12: no Russian line left on the English screen
+        Loc.Changed += () => { _authors = null; _all = null; _listError = null; Refresh(); }; // no Russian line left on the English screen
     }
 
     private Brush Res(string key) => (Brush)FindResource(key);
     private Style Style(string key) => (Style)FindResource(key);
 
-    /// <summary>iOS style (Design 11.12): a link is #9FE9FF, the theme's link colour (Looks), normal weight.</summary>
+    /// <summary>iOS style: a link is #9FE9FF, the theme's link colour (Looks), normal weight.</summary>
     private static TEl AsLink<TEl>(TEl el) where TEl : FrameworkElement
     {
         el.SetResourceReference(TextBlock.ForegroundProperty, "Link");
@@ -54,7 +54,7 @@ public sealed class AuthorsView : UserControl
         return el;
     }
 
-    /// <summary>One author from the modlists' data: the name as on the mod's page (not split or guessed, Legal 01.12),
+    /// <summary>One author from the modlists' data: the name as on the mod's page,
     /// their mods (game, name, page) and, from the server, the "verified" mark and the support link.</summary>
     private sealed record Entry(string Nick, List<(string Game, string Title, string Url)> Mods) { public long AuthorId { get; set; } }
 
@@ -63,9 +63,9 @@ public sealed class AuthorsView : UserControl
     private bool _formOpen;
     private readonly HashSet<string> _expanded = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>01.12 Funky (18 → all together) + Legal 01.12: every author of the mods in our released modlists (base lists only:
+    /// <summary>Funky (18 → all together) +: every author of the mods in our released modlists (base lists only:
     /// the 18+ pack's mods are not listed), from the about files the launcher already has. No photos, no e-mails.</summary>
-    /// <summary>Legal 02.12: author lines that are not one clear name ("CDPR and Me" reads like CD PROJEKT) are not shown — the
+    /// <summary>author lines that are not one clear name ("CDPR and Me" reads like CD PROJEKT) are not shown — the
     /// same list as on the site's page; names split by hand later come through authors_split.json.</summary>
     private static readonly HashSet<string> Unclear = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -81,7 +81,7 @@ public sealed class AuthorsView : UserControl
         "thuggysmurf recluse and formado721",
     };
 
-    /// <param name="adult">with the mods marked 18+ on Nexus (only for a player who confirmed 18+, Legal 01.12).</param>
+    /// <param name="adult">with the mods marked 18+ on Nexus.</param>
     private static List<Entry> Collect(Settings st, bool adult)
     {
         var map = new Dictionary<string, Entry>(StringComparer.OrdinalIgnoreCase);
@@ -95,7 +95,7 @@ public sealed class AuthorsView : UserControl
             foreach (var i in items)
             {
                 if (!adult && Services.AdultMods.Is(i)) continue;
-                // the names split by hand (Legal: never guessed); one name — maybe the uploader's page
+                // the names split by hand; one name — maybe the uploader's page
                 var (names, authorId) = info.TryGetValue(i.Folder, out var x) ? x : (i.Author.Length > 0 ? new[] { i.Author } : Array.Empty<string>(), 0L);
                 foreach (var nick in names)
                 {
@@ -105,6 +105,18 @@ public sealed class AuthorsView : UserControl
                     if (!e.Mods.Any(y => y.Title == i.Name && y.Game == game)) e.Mods.Add((game, i.Name, i.Url));
                 }
             }
+            // the translators whose Russian text the launcher writes into our plugins on the player's PC
+            if (Loc.Lang == "ru" && Addons.RuDeltas(m.Id) is { } td) // nothing Russian in the English window
+                foreach (var f in td.Files.Where(f => f.Author2.Length > 0 && f.Nexus2 is { ModId: > 0 }))
+                {
+                    if (Unclear.Contains(f.Author2)) continue;
+                    var mod = items.FirstOrDefault(i => i.Folder.Equals(f.ModFolder, StringComparison.OrdinalIgnoreCase));
+                    if (mod == null || (!adult && Services.AdultMods.Is(mod))) continue;
+                    var title = Loc.F("authors.tr", mod.Name);
+                    if (!map.TryGetValue(f.Author2, out var e)) map[f.Author2] = e = new Entry(f.Author2, new());
+                    if (!e.Mods.Any(y => y.Title == title && y.Game == game))
+                        e.Mods.Add((game, title, $"https://www.nexusmods.com/{f.Nexus2!.Game}/mods/{f.Nexus2.ModId}"));
+                }
         }
         return map.Values.OrderByDescending(e => e.Mods.Count).ThenBy(e => e.Nick, StringComparer.CurrentCultureIgnoreCase).ToList();
     }
@@ -129,14 +141,14 @@ public sealed class AuthorsView : UserControl
         // counted from the data: a mod by two authors is one mod; authors removed on request are not counted
         var shownAuthors = _all.Where(e => !_hidden.Contains(e.Nick)).ToList();
         var modsTotal = shownAuthors.SelectMany(e => e.Mods.Select(x => (x.Game, x.Title))).Distinct().Count();
-        var head = new TextBlock { FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 37, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(6, 0, 0, 0) }; // Design 11.12: aligned with Settings
+        var head = new TextBlock { FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 37, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(6, 0, 0, 0) }; // aligned with Settings
         head.Inlines.Add(new System.Windows.Documents.Run(modsTotal.ToString()) { Foreground = Res("BrandGradient") });
         head.Inlines.Add(new System.Windows.Documents.Run(" " + (Loc.Lang == "en" ? $"mod{(modsTotal == 1 ? "" : "s")} by " : Mods(modsTotal)[(modsTotal.ToString().Length + 1)..] + " от ")));
         head.Inlines.Add(new System.Windows.Documents.Run(shownAuthors.Count.ToString()) { Foreground = Res("BrandGradient") });
         head.Inlines.Add(new System.Windows.Documents.Run(" " + AuthorsWord(shownAuthors.Count)));
         root.Children.Add(head);
         root.Children.Add(new TextBlock { Text = T("Авторы модов из наших сборок. Сборки стоят на их работе. Спасибо им.", "Mod authors from our modlists. The modlists stand on their work. Thank you."), FontSize = 13, FontWeight = FontWeights.Light, Foreground = Res("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(6, 2, 0, 2) });
-        // Legal 01.12 (third edition): the support address on this page; removals stay with privacy@ (the line under the list)
+        // (third edition): the support address on this page; removals stay with privacy@ (the line under the list)
         root.Children.Add(new TextBlock { Text = T("Вопрос об авторах или своём моде: support@funkylauncher.com", "A question about the authors or your mod: support@funkylauncher.com"), FontSize = 12, FontWeight = FontWeights.Light, Foreground = Res("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 18) });
 
         // the search (В), the game segment and "I'm a mod author" (Г) in one row
@@ -192,7 +204,7 @@ public sealed class AuthorsView : UserControl
         return o!;
     }
 
-    /// <summary>Authors removed on request (Legal 01.12: within 10 working days, no new launcher) — the bots' server keeps the list.</summary>
+    /// <summary>Authors removed on request — the bots' server keeps the list.</summary>
     private HashSet<string> _hidden = new(StringComparer.OrdinalIgnoreCase);
 
     private async Task LoadHiddenAsync()
@@ -214,7 +226,7 @@ public sealed class AuthorsView : UserControl
         FillList();
     }
 
-    /// <summary>Only the known donation services, https, no short links (Legal 27.11).</summary>
+    /// <summary>Only the known donation services, https, no short links.</summary>
     public static bool SupportLinkOk(string? url) =>
         Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Scheme == "https" && SupportHosts.Any(h => u.Host.Equals(h, StringComparison.OrdinalIgnoreCase) || u.Host.EndsWith("." + h, StringComparison.OrdinalIgnoreCase));
 
@@ -242,7 +254,7 @@ public sealed class AuthorsView : UserControl
         }
         if (cards.Count == 0) _list.Children.Add(new TextBlock { Text = T("Никого не нашли.", "No one found."), Style = Style("SecondaryText"), Margin = new Thickness(0, 0, 0, 12) });
         else _list.Children.Add(grid);
-        // Legal 01.12: the line under the list, word for word
+        // the line under the list, word for word
         _list.Children.Add(new TextBlock { Text = T("Сверху: у кого больше модов в сборках. «Проверенный автор» и «Поддержать» только у тех, кто сам подтвердил свою страницу: деньги получает автор, FunkyPlay в этом не участвует и ничего не получает. Присутствие в списке не означает, что автор сотрудничает с FunkyPlay или одобряет лаунчер и сборки. Исправить или убрать запись: privacy@funkylauncher.com.",
             "Sorted by the number of mods in our modlists. \u201cVerified author\u201d and \u201cSupport\u201d appear only for those who confirmed their own page: the author gets the money; FunkyPlay takes no part and gets nothing. Being listed does not mean the author works with FunkyPlay or endorses the launcher or the modlists. To correct or remove an entry: privacy@funkylauncher.com."),
             FontSize = 11.5, FontWeight = FontWeights.Light, LineHeight = 17, Foreground = Res("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) });
@@ -289,14 +301,14 @@ public sealed class AuthorsView : UserControl
         }
         var foot = new DockPanel { Margin = new Thickness(0, 14, 0, 0) };
         var sims = mods.All(x => x.Game.Contains("Sims", StringComparison.OrdinalIgnoreCase));
-        if (isVerified && !sims && SupportLinkOk(support)) // GTA/Sims: never; others: only verified (Legal 01.12)
+        if (isVerified && !sims && SupportLinkOk(support)) // GTA/Sims: never; others: only verified
         {
             var b = new Button { Content = "♥ " + T("Поддержать", "Support"), Style = Style("QuietButton"), FontWeight = FontWeights.SemiBold, ToolTip = support }; // iOS style: glass, no pink edge
             b.Click += (_, _) => { try { Process.Start(new ProcessStartInfo(support!) { UseShellExecute = true }); } catch { } };
             DockPanel.SetDock(b, Dock.Right);
             foot.Children.Add(b);
         }
-        // "Author's page" only from the uploader's memberId when the author is the uploader (Legal 01.12); otherwise the mod pages
+        // "Author's page" only from the uploader's memberId when the author is the uploader; otherwise the mod pages
         if (authorId > 0)
         {
             var page = AsLink(new TextBlock { Text = T("Страница автора ↗", "Author's page ↗"), FontSize = 13, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 0, 0, 0) });
@@ -353,12 +365,12 @@ public sealed class AuthorsView : UserControl
         // iOS style: the code sits in a field (black 25 %, white 10 % edge, radius 9), no cyan frame
         _form.Children.Add(new Border { Background = Res("FieldBg"), BorderBrush = Res("FieldEdge"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(9), Padding = new Thickness(14, 7, 8, 7), Margin = new Thickness(0, 8, 0, 0), Child = codeRow });
         _form.Children.Add(Text(T("Временно, в описание твоей страницы доната (не на Nexus). Человек сверит: ссылка на донат есть в твоём профиле с модами, а код на странице доната.", "Temporarily, in the description of your donation page (not on Nexus). A person checks that the donation link is in your mods profile and the code is on the donation page."), 11.5, Res("Secondary"), 6));
-        // Legal 01.12: PayPal has no page description for a code — then the check is by a letter
+        // PayPal has no page description for a code — then the check is by a letter
         var paypal = Text(T("У PayPal нет описания страницы для кода. Мы проверим письмом: напиши нам с почты или аккаунта, указанных в твоём профиле с модами, и укажи этот код.", "PayPal has no page description for a code. We check by a letter: write to us from the e-mail or account shown in your mods profile and include this code."), 11.5, Res("Link"), 6);
         paypal.Visibility = Visibility.Collapsed;
         support.TextChanged += (_, _) => paypal.Visibility = support.Text.Contains("paypal", StringComparison.OrdinalIgnoreCase) ? Visibility.Visible : Visibility.Collapsed;
         _form.Children.Add(paypal);
-        // Legal 01.12: the consent text is visible in full (the switch and the text side by side, the text wraps in the card)
+        // the consent text is visible in full (the switch and the text side by side, the text wraps in the card)
         var agree = new CheckBox { VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 2, 12, 0) };
         var agreeText = new TextBlock { Text = T("Я автор этих модов и разрешаю показать у моей записи ссылку на поддержку и отметку «Проверенный автор»; почту не показывают. Могу отозвать в любой момент. Налоги и правила моих площадок на мне; FunkyPlay может убрать запись.",
             "I'm the author of these mods and allow showing my support link and the \u201cVerified author\u201d badge on my entry; my e-mail is not shown. I can withdraw any time. Taxes and my platforms' rules are on me; FunkyPlay may remove the entry."), FontSize = 12, FontWeight = FontWeights.Light, Foreground = Res("Text2"), LineHeight = 17, TextWrapping = TextWrapping.Wrap, Cursor = Cursors.Hand };

@@ -18,7 +18,7 @@ internal static unsafe class Program
     private static nint _wnd, _text, _bar;
     private static string _error = "";
 
-    // 10.12: the language of Windows, as in the launcher (Russian for ru/uk/be/kk, English for everything else).
+    // the language of Windows, as in the launcher (Russian for ru/uk/be/kk, English for everything else).
     // The app has no culture data (InvariantGlobalization), so the UI language comes from Windows itself.
     private static readonly bool Ru = (GetUserDefaultUILanguage() & 0x3FF) is 0x19 or 0x22 or 0x23 or 0x3F;
     private static string T(string ru, string en) => Ru ? ru : en;

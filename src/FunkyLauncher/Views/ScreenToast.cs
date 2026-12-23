@@ -22,6 +22,15 @@ public static class ScreenToast
 
     private static Window? _toast;
 
+    private static Border Card(UIElement content) => new()
+    {
+        Background = (Brush)Application.Current.FindResource("Panel"), BorderBrush = (Brush)Application.Current.FindResource("Pink"),
+        BorderThickness = new Thickness(1.5), CornerRadius = new CornerRadius(14), Padding = new Thickness(16, 14, 16, 14), Child = content,
+    };
+
+    /// <summary>For --shots: the message card as drawn (the toast window itself is hidden from screen capture).</summary>
+    internal static FrameworkElement MessageForShots(string title, string text) => Card(MessageBody(title, text));
+
     private static Window Frame(UIElement content)
     {
         var w = new Window
@@ -29,11 +38,7 @@ public static class ScreenToast
             WindowStyle = WindowStyle.None, AllowsTransparency = true, Background = Brushes.Transparent, ResizeMode = ResizeMode.NoResize,
             Topmost = true, ShowInTaskbar = false, ShowActivated = false, SizeToContent = SizeToContent.WidthAndHeight,
             FontFamily = (FontFamily)Application.Current.FindResource("UiFont"),
-            Content = new Border
-            {
-                Background = (Brush)Application.Current.FindResource("Panel"), BorderBrush = (Brush)Application.Current.FindResource("Pink"),
-                BorderThickness = new Thickness(1.5), CornerRadius = new CornerRadius(14), Padding = new Thickness(16, 14, 16, 14), Child = content,
-            },
+            Content = Card(content),
         };
         HideFromCapture(w);
         return w;
@@ -92,7 +97,7 @@ public static class ScreenToast
                     try { Clipboard.SetFileDropList(new System.Collections.Specialized.StringCollection { gif }); } catch { }
                     status.Text = Loc.F("screen.gif.done", Path.GetFileName(gif));
                 }
-                catch (Exception e) { status.Text = Loc.F("screen.err", e.Message); }
+                catch (Exception e) { status.Text = Loc.F("screen.err", FunkyLauncher.Core.PlayerError.Reason(e)); }
             }));
         body.Children.Add(row);
         body.Children.Add(status);
@@ -115,11 +120,7 @@ public static class ScreenToast
     /// <summary>A short message near the clock (reminders, backup done…), closes by itself.</summary>
     public static void Message(string title, string text)
     {
-        var body = new StackPanel { Width = 340 };
-        body.Children.Add(new TextBlock { Text = title, FontSize = 15, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap, Foreground = (Brush)Application.Current.FindResource("Text") });
-        if (text.Length > 0)
-            body.Children.Add(new TextBlock { Text = text, FontSize = 13, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0), Foreground = (Brush)Application.Current.FindResource("Muted") });
-        var w = Frame(body);
+        var w = Frame(MessageBody(title, text));
         w.MouseLeftButtonUp += (_, _) => w.Close();
         var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(8) };
         timer.Tick += (_, _) => { if (!w.IsMouseOver) { timer.Stop(); w.Close(); } };
@@ -132,6 +133,15 @@ public static class ScreenToast
         };
         w.Closed += (_, _) => timer.Stop();
         w.Show();
+    }
+
+    private static StackPanel MessageBody(string title, string text)
+    {
+        var body = new StackPanel { Width = 340 };
+        body.Children.Add(new TextBlock { Text = title, FontSize = 15, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap, Foreground = (Brush)Application.Current.FindResource("Text") });
+        if (text.Length > 0)
+            body.Children.Add(new TextBlock { Text = text, FontSize = 13, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0), Foreground = (Brush)Application.Current.FindResource("Muted") });
+        return body;
     }
 
     private static Window? _badge;

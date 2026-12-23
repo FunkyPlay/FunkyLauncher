@@ -7,7 +7,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №16 (free since 28.11, Funky) game mode+: an own list of programs to close for each modlist (the launcher's game mode
+/// №16 game mode+: an own list of programs to close for each modlist (the launcher's game mode
 /// closes them at PLAY and starts them again after the game) and a high priority for the game process.
 /// The 28.11 layout: in the "···" menu next to PLAY. Not in the Nexus version.
 /// </summary>
@@ -26,7 +26,7 @@ public static class GamePlus
             () => { var r = new StackPanel(); Fill(r); return r; }, "menu");
     }
 
-    /// <summary>Never offered or closed (Legal 19.11): Windows itself, security and antivirus software, our launcher.</summary>
+    /// <summary>Never offered or closed: Windows itself, security and antivirus software, our launcher.</summary>
     private static readonly HashSet<string> Protected = new(StringComparer.OrdinalIgnoreCase)
     {
         "explorer", "csrss", "winlogon", "dwm", "lsass", "services", "svchost", "smss", "wininit", "sihost", "taskmgr", "ctfmon", "searchhost", "startmenuexperiencehost",

@@ -4,7 +4,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services;
 
 /// <summary>
-/// 0.1.27 (bot #417, 03.12): "The SSL connection could not be established" reached the player as the bare .NET text.
+/// 0.1.27: "The SSL connection could not be established" reached the player as the bare .NET text.
 /// A failed secure connection gets plain steps (date and time, VPN or HTTPS checking in the antivirus, try again);
 /// the technical text goes under "Details" and into the launcher journal, so it is in the error report.
 /// </summary>
@@ -19,11 +19,12 @@ public static class NetErrors
     public static bool IsSsl(string? text) =>
         !string.IsNullOrEmpty(text) && SslWords.Any(w => text.Contains(w, StringComparison.OrdinalIgnoreCase));
 
-    // 0.1.29 (player 047, 04.12): the network or the server did not answer in time — worth one more try
+    // 0.1.29: the network or the server did not answer in time — worth one more try
     private static readonly string[] NoAnswerWords =
     {
         "HttpClient.Timeout", "timed out", "The operation has timed out", "No such host", "connection was reset",
         "forcibly closed", "response ended prematurely", "Unable to read data from the transport connection",
+        "no answer for ", "no data for ", "the connection closed at ", // our own Downloader's words
         "Too Many Requests", "Bad Gateway", "Service Unavailable", "Gateway Timeout",
     };
 

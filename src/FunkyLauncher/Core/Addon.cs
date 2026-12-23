@@ -30,7 +30,7 @@ public sealed class AddonFile
 public sealed class AddonMod
 {
     [JsonPropertyName("id")] public string Id { get; set; } = "";
-    /// <summary>0.1.25 (promised to NGC404, 26.11): the author and his support page, shown on the setup page.</summary>
+    /// <summary>0.1.25: the author and his support page, shown on the setup page.</summary>
     [JsonPropertyName("author")] public string? Author { get; set; }
     [JsonPropertyName("support")] public string? Support { get; set; }
     [JsonPropertyName("level")] public int Level { get; set; } = 1;
@@ -41,11 +41,28 @@ public sealed class AddonMod
     [JsonPropertyName("nexus")] public AddonNexus Nexus { get; set; } = new();
     [JsonPropertyName("archive")] public AddonArchive Archive { get; set; } = new();
     [JsonPropertyName("modFolder")] public string ModFolder { get; set; } = "";
+    /// <summary>The mod's own version as our list has it.</summary>
+    [JsonPropertyName("version")] public string? Version { get; set; }
     [JsonPropertyName("install")] public AddonInstall Install { get; set; } = new();
     [JsonPropertyName("modlist")] public AddonAnchor Modlist { get; set; } = new();
     [JsonPropertyName("dependsOn")] public List<string> DependsOn { get; set; } = new();
+    /// <summary>a patch for a pair of mods: on by itself when all of these folders are on, off when any is off.</summary>
+    [JsonPropertyName("autoWith")] public List<string> AutoWith { get; set; } = new();
+    /// <summary>folders this mod does not work together with (one side is enough).</summary>
+    [JsonPropertyName("conflictsWith")] public List<string> ConflictsWith { get; set; } = new();
     /// <summary>Plugins (.esm/.esp) of the mod — Bethesda games; their order comes from the modlist's order file.</summary>
     [JsonPropertyName("plugins")] public List<string> Plugins { get; set; } = new();
+    /// <summary>a translation's mods by folder.
+    /// Set = the translation is on only while at least one of them is on (translations with no plugin: MCM, FallUI…).
+    /// Not set = it follows the mods that own its plugins.</summary>
+    [JsonPropertyName("forMod")] public List<string> ForMod { get; set; } = new();
+    /// <summary>ids of the catalog's "dlcs" this mod needs. Without one
+    /// of them the mod is not downloaded and stays off; it comes on when the player has the expansion and agrees.</summary>
+    [JsonPropertyName("needsDlc")] public List<string> NeedsDlc { get; set; } = new();
+    /// <summary>set = better switched on in a new game or before a certain place (quests,
+    /// scripts, a furnished home); the short reason. When the expansion is bought later such a mod is offered apart, off by
+    /// default. Not set = fine mid-game (items, skins, recipes, weather, enemies).</summary>
+    [JsonPropertyName("dlcCareful")] public LocText? DlcCareful { get; set; }
     /// <summary>Mod folders this mod stands in for: switched off while it is on (e.g. the 18+ variant of an outfit mod).</summary>
     [JsonPropertyName("replaces")] public List<string> Replaces { get; set; } = new();
     /// <summary>Only together with that pack (e.g. "adult": a translation of an 18+ mod); installed with its own pack, switched on only then.</summary>
@@ -54,12 +71,31 @@ public sealed class AddonMod
     [JsonPropertyName("onlyWithout")] public string? OnlyWithout { get; set; }
     /// <summary>The "adult content" mark of the mod's Nexus page, where the list has it.</summary>
     [JsonPropertyName("adultOnNexus")] public bool? AdultOnNexus { get; set; }
+    /// <summary>not adult itself, but needs a mod that is: left out of "without 18+" too.</summary>
+    [JsonPropertyName("offWithoutAdult")] public OffWithoutAdult? OffWithoutAdult { get; set; }
+    /// <summary>an 18+ mod inside the modlist itself (no separate add-on): the 18+ mark and the age window.</summary>
+    [JsonPropertyName("adult18")] public bool Adult18 { get; set; }
     /// <summary>A file not on Nexus: the page where the player presses the site's download button (the launcher installs the file).</summary>
     [JsonPropertyName("url")] public string? Url { get; set; }
+    /// <summary>a file of that page the modlist does not need (the steps say not to download it).</summary>
+    [JsonPropertyName("skipFile")] public string? SkipFile { get; set; }
+    /// <summary>the yellow outline on that page. Only for an author who said yes (NGC404); taken out of the data it is off
+    /// for every player without a new launcher, the written steps stay.</summary>
+    [JsonPropertyName("pageMark")] public bool PageMark { get; set; }
     /// <summary>Our own small file (a FunkyPlay compatibility patch) built into the launcher: "files/starfield/X.esm".</summary>
     [JsonPropertyName("embedded")] public string? Embedded { get; set; }
-    /// <summary>08.12 (task 16): "How to play" of the mod: keys, menu, setup (shown by the Instructions button).</summary>
+    /// <summary>our changed build of a GPL mod (Seamless Planet Takeoffs): the address of its open
+    /// source. Empty until the source is published; the modlist is not released while it is empty.</summary>
+    [JsonPropertyName("sourceCode")] public string? SourceCode { get; set; }
+    /// <summary>our mod made on the player's PC from an author's file ("mkfix7509"), nothing downloaded.
+    /// The result is checked against archive.sha256 and written as archive.localFileName into the mod's folder.</summary>
+    [JsonPropertyName("build")] public string? Build { get; set; }
+    [JsonPropertyName("buildFrom")] public BuildFrom? BuildFrom { get; set; }
+    /// <summary>(task 16): "How to play" of the mod: keys, menu, setup (shown by the Instructions button).</summary>
     [JsonPropertyName("guide")] public ModGuide? Guide { get; set; }
+    /// <summary>the Nexus files an older list installed this mod from (Kiroshi and Native Settings UI in 2.5
+    /// came from three archives, now from their own). A folder installed from one of them counts as current: nothing is laid again.</summary>
+    [JsonPropertyName("keepInstalled")] public List<long> KeepInstalled { get; set; } = new();
     /// <summary>Several files make one mod (e.g. a multi-part RAR + a DLC archive); empty = the single <see cref="Archive"/>.</summary>
     [JsonPropertyName("archives")] public List<AddonArchive> Archives { get; set; } = new();
     /// <summary>"" / "ready" = offered; anything else (e.g. "waitingAuthorPermission") keeps the mod out of the launcher.</summary>
@@ -93,6 +129,8 @@ public sealed class AddonArchive
     [JsonPropertyName("sha256")] public string? Sha256 { get; set; } = "";
     /// <summary>A part of a several-archive mod that is a Nexus file of its own (another mod or file id).</summary>
     [JsonPropertyName("nexus")] public AddonNexus? Nexus { get; set; }
+    /// <summary>what the file's row is called on its author's page ("Часть 1"): the steps of the manual window name it.</summary>
+    [JsonPropertyName("pageRow")] public string? PageRow { get; set; }
 }
 
 public sealed class AddonInstall
@@ -120,6 +158,105 @@ public sealed class AddonInstall
 /// priority (MO2 modlist.txt), and every plugin in load order. The launcher writes the profile from it, keeping only
 /// what is installed and switched on — so language, 18+ and HD planets need no separate order files.
 /// </summary>
+/// <summary>our translations as deltas to the authors' files ("&lt;modlist&gt;-ru-deltas.json").
+/// "store" is where the delta files are (see TranslationDeltaService.OpenStoreAsync), never this repository. The translated plugins go
+/// into our own mod folder "folder", on only in the Russian version. A plugin taken out of "files" (or its mod out of the
+/// modlist) loses its translation at the next install or update: no new launcher is needed.</summary>
+public sealed class BuildFrom
+{
+    [JsonPropertyName("modFolder")] public string ModFolder { get; set; } = "";
+    [JsonPropertyName("file")] public string File { get; set; } = "";
+    [JsonPropertyName("sha256")] public string Sha256 { get; set; } = "";
+}
+
+public sealed class TranslationDeltas
+{
+    [JsonPropertyName("modlistId")] public string ModlistId { get; set; } = "";
+    [JsonPropertyName("store")] public string Store { get; set; } = "";
+    [JsonPropertyName("folder")] public string Folder { get; set; } = "";
+    [JsonPropertyName("files")] public List<TranslationDelta> Files { get; set; } = new();
+    /// <summary>single lines of text inside the authors' scripts (see Services/ScriptLines).</summary>
+    [JsonPropertyName("scripts")] public List<ScriptLine> Scripts { get; set; } = new();
+    /// <summary>the Russian text of mods' settings menus (see Services/MenuTexts).</summary>
+    [JsonPropertyName("menus")] public List<MenuText> Menus { get; set; } = new();
+}
+
+/// <summary>a settings menu file of a mod and our Russian text for some of its
+/// fields, by their path in the file ("content/3/help"). The author's own text is never here.</summary>
+public sealed class MenuText
+{
+    [JsonPropertyName("modFolder")] public string ModFolder { get; set; } = "";
+    [JsonPropertyName("mod")] public string Mod { get; set; } = "";
+    [JsonPropertyName("author")] public string Author { get; set; } = "";
+    [JsonPropertyName("page")] public string Page { get; set; } = "";
+    /// <summary>The file inside the mod's folder, also its path in our folder.</summary>
+    [JsonPropertyName("file")] public string File { get; set; } = "";
+    [JsonPropertyName("source")] public string Source { get; set; } = "";
+    [JsonPropertyName("result")] public string Result { get; set; } = "";
+    [JsonPropertyName("texts")] public List<MenuTextLine> Texts { get; set; } = new();
+}
+
+public sealed class MenuTextLine
+{
+    [JsonPropertyName("path")] public string Path { get; set; } = "";
+    [JsonPropertyName("text")] public string Text { get; set; } = "";
+}
+
+/// <summary>which line of which script is replaced by our phrase. The author's own text is never here.</summary>
+public sealed class ScriptLine
+{
+    [JsonPropertyName("modFolder")] public string ModFolder { get; set; } = "";
+    /// <summary>The mod's short name, its author and its page: shown next to the switch.</summary>
+    [JsonPropertyName("mod")] public string Mod { get; set; } = "";
+    [JsonPropertyName("author")] public string Author { get; set; } = "";
+    [JsonPropertyName("page")] public string Page { get; set; } = "";
+    [JsonPropertyName("ba2")] public string Ba2 { get; set; } = "";
+    /// <summary>The script inside the BA2, also its path in our folder.</summary>
+    [JsonPropertyName("script")] public string Script { get; set; } = "";
+    [JsonPropertyName("source")] public string Source { get; set; } = "";
+    [JsonPropertyName("result")] public string Result { get; set; } = "";
+    [JsonPropertyName("line")] public int Line { get; set; } = -1;
+    [JsonPropertyName("text")] public string Text { get; set; } = "";
+}
+
+public sealed class TranslationDelta
+{
+    /// <summary>The author's mod folder (from main.json) and its plugin the delta is made to.</summary>
+    [JsonPropertyName("modFolder")] public string ModFolder { get; set; } = "";
+    [JsonPropertyName("plugin")] public string Plugin { get; set; } = "";
+    /// <summary>A second basis (RU+: the translator's file the player downloads), optional.</summary>
+    [JsonPropertyName("modFolder2")] public string ModFolder2 { get; set; } = "";
+    [JsonPropertyName("plugin2")] public string Plugin2 { get; set; } = "";
+    [JsonPropertyName("source")] public string Source { get; set; } = "";
+    [JsonPropertyName("source2")] public string Source2 { get; set; } = "";
+    /// <summary>SHA-256 of the file the launcher makes (checked after the delta is laid on).</summary>
+    [JsonPropertyName("result")] public string Result { get; set; } = "";
+    /// <summary>SHA-256 of the content (records unpacked), the same in the tool and the launcher; see RecordDelta.Content.</summary>
+    [JsonPropertyName("content")] public string Content { get; set; } = "";
+    [JsonPropertyName("delta")] public string Delta { get; set; } = "";
+    [JsonPropertyName("deltaSha256")] public string DeltaSha256 { get; set; } = "";
+    /// <summary>the translator's Nexus file the player downloads; only the file2 inside it is read (never
+    /// put into mods). source2 is that file's SHA-256. "plugin" may be "strings/…" (a strings file, see StringsDelta).</summary>
+    [JsonPropertyName("nexus2")] public AddonNexus? Nexus2 { get; set; }
+    /// <summary>more files the player already has (e.g. the Segnet
+    /// translation's strings, "modFolder" + "file" + "sha256"), added as bases after the others; the op 'Y' takes a string
+    /// out of them by place. Any of them missing or another version: this mod stays English.</summary>
+    [JsonPropertyName("more")] public List<BuildFrom> More { get; set; } = new();
+    [JsonPropertyName("archive2")] public AddonArchive? Archive2 { get; set; }
+    [JsonPropertyName("file2")] public string File2 { get; set; } = "";
+    /// <summary>no delta; the translator's Russian text is written into our plugin on
+    /// the player's PC (<see cref="Services.PluginTextTransfer"/>), checked against <see cref="Result"/>.</summary>
+    [JsonPropertyName("transfer")] public bool Transfer { get; set; }
+    /// <summary>the translator (Nexus name), shown with the other authors; empty = not shown.</summary>
+    [JsonPropertyName("author2")] public string Author2 { get; set; } = "";
+    /// <summary>the author's file the delta is made to when it is not "plugin" itself (a strings file: the author's plugin).</summary>
+    [JsonPropertyName("basis")] public string Basis { get; set; } = "";
+    /// <summary>a third basis, the author's own file inside his BA2 in his mod folder (his English strings), its SHA-256.</summary>
+    [JsonPropertyName("ba2")] public string Ba2 { get; set; } = "";
+    [JsonPropertyName("file3")] public string File3 { get; set; } = "";
+    [JsonPropertyName("source3")] public string Source3 { get; set; } = "";
+}
+
 public sealed class ModOrder
 {
     [JsonPropertyName("modlistId")] public string ModlistId { get; set; } = "";
@@ -127,6 +264,8 @@ public sealed class ModOrder
     [JsonPropertyName("plugins")] public List<string> Plugins { get; set; } = new();
     /// <summary>Plugins that stay listed but switched off (e.g. a duplicate .esp that breaks NPC outfits).</summary>
     [JsonPropertyName("pluginsOff")] public List<string> PluginsOff { get; set; } = new();
+    /// <summary>single plugins that need an expansion inside a mod that does not (Ship Vendor Framework): plugin → dlc ids.</summary>
+    [JsonPropertyName("pluginsNeedDlc")] public Dictionary<string, List<string>> PluginsNeedDlc { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     /// <summary>Lines of the profile's game INI (StarfieldCustom.ini); "{lang}" becomes ru / en.</summary>
     [JsonPropertyName("ini")] public List<string> Ini { get; set; } = new();
     /// <summary>INI values set in mod files after the install (applied every time the profile is written).</summary>
@@ -135,6 +274,9 @@ public sealed class ModOrder
     [JsonPropertyName("nifFixes")] public List<NifFix> NifFixes { get; set; } = new();
     /// <summary>Mod folders that stay switched off in the profile (as in the modlist author's profile).</summary>
     [JsonPropertyName("modlistOff")] public List<string> ModlistOff { get; set; } = new();
+    /// <summary>the 18+ pack is part of the modlist, no switch;
+    /// before the install the age question.</summary>
+    [JsonPropertyName("adultInBuild")] public bool AdultInBuild { get; set; }
     /// <summary>0.1.23: mod folders an earlier version of the modlist had and this one dropped — switched off where they are
     /// still on after an update (Neon 0.1.7: Immersive Third Person next to Cyber Sight). Their files stay.</summary>
     [JsonPropertyName("dropped")] public List<string> Dropped { get; set; } = new();
@@ -144,11 +286,21 @@ public sealed class ModOrder
     [JsonPropertyName("ownFiles")] public string OwnFiles { get; set; } = "";
     /// <summary>Mod folders made only of our own files (switched on like the base mods).</summary>
     [JsonPropertyName("ownFolders")] public List<string> OwnFolders { get; set; } = new();
+    /// <summary>our folder -> files that mark another author's mod it must not run with
+    /// (FunkyVoice and Audioware, FunkyRadio and RadioExt). When the player added that mod to the modlist himself and it is on,
+    /// our folder stays off; his mod is never touched.</summary>
+    [JsonPropertyName("notWith")] public Dictionary<string, List<string>> NotWith { get; set; } = new();
     /// <summary>MO2 separators: empty folders "…_separator" the launcher creates.</summary>
     [JsonPropertyName("separators")] public List<string> Separators { get; set; } = new();
-    /// <summary>06.12: English names of the separators for the English launcher (Russian name -> English); the folders
+    /// <summary>English names of the separators for the English launcher (Russian name -> English); the folders
     /// keep their Russian names. Older launchers ignore this field. See Core/SeparatorNames.</summary>
     [JsonPropertyName("separatorsEn")] public Dictionary<string, string> SeparatorsEn { get; set; } = new();
+    /// <summary>Russian folder name -> Latin one. The lists keep the Russian
+    /// names, so older launchers and players who already have the folder go on as before; this launcher takes the Latin name
+    /// only where the install has no folder under the Russian name (see <see cref="Addons.Order"/>).</summary>
+    [JsonPropertyName("latinFolders")] public Dictionary<string, string> LatinFolders { get; set; } = new();
+    /// <summary>The part of <see cref="LatinFolders"/> in force for this install (filled when the order is read).</summary>
+    [JsonIgnore] public Dictionary<string, string> LatinInForce { get; set; } = new();
     /// <summary>Binary deltas applied to a mod's file on the player's PC (Wabbajack's OCTODELTA), only to the expected original.</summary>
     [JsonPropertyName("patches")] public List<FilePatchDelta> Patches { get; set; } = new();
     /// <summary>Russian names of items from the mods, made on the player's PC (Services/TranslationService); older launchers ignore this field.</summary>
@@ -230,7 +382,7 @@ public static class Addons
     public static AddonFile? Adult(string modlistId) => Load(modlistId, "adult");
 
     /// <summary>The Russian pack (mod translations on top of the English base), or null if the modlist has none.</summary>
-    // the Nexus version is for the English-speaking audience: no Russian pack and no voice-over packs (Legal 27.11)
+    // the Nexus version is for the English-speaking audience: no Russian pack and no voice-over packs
     public static AddonFile? Russian(string modlistId) => AppConfig.NexusEdition ? null : Load(modlistId, "ru");
 
     /// <summary>The base of a modlist installed from a plain Nexus list (Starfield) instead of a .wabbajack file.</summary>
@@ -251,12 +403,48 @@ public static class Addons
     /// <summary>The pack of a kind ("ru", "adult", "hd", …) — for mods that come "onlyWith" another pack.</summary>
     public static AddonFile? OfKind(string modlistId, string kind) => Load(modlistId, kind);
 
-    /// <summary>08.12 (task 16): the newest list of a kind, not the installed version's pinned copy. The "How to play"
+    /// <summary>(task 16): the newest list of a kind, not the installed version's pinned copy. The "How to play"
     /// texts are help, not content: an install made before they existed gets them without updating the modlist.</summary>
     public static AddonFile? Newest(string modlistId, string kind) => Load(modlistId, kind, current: true);
 
     /// <summary>The load order of a Nexus-list modlist (mods and plugins of the base and all packs), or null.</summary>
-    public static ModOrder? Order(string modlistId)
+    public static ModOrder? Order(string modlistId) => Latin(modlistId, RawOrder(modlistId));
+
+    /// <summary>the Latin folder names in force for this install: where the Russian-named folder is not on disk yet,
+    /// or the Latin one already is. Every folder list of the order is rewritten; the mods' ids stay as they are.</summary>
+    /// <summary>a modlist's install folder by its id (tests set their own).</summary>
+    public static Func<string, string?> InstallDirById = id => Catalog.Find(id) is { } ml ? Modlist.InstallDirOf?.Invoke(ml) : null;
+
+    /// <summary>the language of a modlist (the app sets Settings.LangOf). Separators get Latin names only in English.</summary>
+    public static Func<string, string> LangById = _ => Loc.Lang;
+
+    private static ModOrder? Latin(string modlistId, ModOrder? o)
+    {
+        if (o == null || o.LatinFolders.Count == 0) return o;
+        string? mods = null;
+        try { if (InstallDirById(modlistId) is { Length: > 0 } dir) mods = Path.Combine(dir, "mods"); } catch { } // null = taken as a new install
+        var en = LangById(modlistId) == "en";
+        foreach (var (ru, lat) in o.LatinFolders)
+        {
+            // mod folders in Latin at every new install; separators (their names are read as text) only in English
+            var latin = en || !ru.EndsWith("_separator", StringComparison.OrdinalIgnoreCase);
+            bool Has(string f) => mods != null && Directory.Exists(Path.Combine(mods, f));
+            if (latin ? mods == null || !Has(ru) || Has(lat) : Has(lat) && !Has(ru)) o.LatinInForce[ru] = lat;
+        }
+        if (o.LatinInForce.Count == 0) return o;
+        string F(string x)
+        {
+            if (o.LatinInForce.TryGetValue(x, out var v)) return v;
+            if (x.Length > 1 && x[0] is '+' or '-' or '*' && o.LatinInForce.TryGetValue(x[1..], out v)) return x[0] + v;
+            return x;
+        }
+        foreach (var l in new[] { o.Modlist, o.ModlistOff, o.Dropped, o.Core, o.OwnFolders, o.Separators })
+            for (var i = 0; i < l.Count; i++) l[i] = F(l[i]);
+        foreach (var p in o.Patches) p.ModFolder = F(p.ModFolder);
+        return o;
+    }
+
+    private static ModOrder? RawOrder(string modlistId)
     {
         try
         {
@@ -309,7 +497,7 @@ public static class Addons
     }
 
     /// <summary>The installed version's own copy of a list: (true, text or null if that version had no such pack) or (false, _) = not pinned.</summary>
-    /// <summary>01.12 (update check): while the install page offers an update of this modlist, its packs are the catalog's
+    /// <summary>(update check): while the install page offers an update of this modlist, its packs are the catalog's
     /// (the new version's), not the installed version's pinned copies.</summary>
     [ThreadStatic] public static string? CurrentFor;
 
@@ -340,7 +528,7 @@ public static class Addons
         RefreshOnlineAsync(modlistIds, TimeSpan.FromSeconds(15), token);
 
     /// <summary>
-    /// 06.12 (support #435): before an install or update the base list and the order must be there. If they are not
+    /// (support #435): before an install or update the base list and the order must be there. If they are not
     /// (the start-up download timed out on a slow line), they are downloaded again — up to 3 times, waiting longer
     /// each time. False = still not there: the player is told the server did not answer, not "the list was not found".
     /// </summary>
@@ -372,7 +560,7 @@ public static class Addons
                     if (id == Services.GtaInstallService.ModlistId)
                     {
                         // 0.1.24: the GTA packs have their own shape (GtaInstallService.Pack) — the AddonFile check threw
-                        // on them, so the launcher kept the copy built into it and installed old data (GTA 5 chat 26.11)
+                        // on them, so the launcher kept the copy built into it and installed old data
                         if (kind is not ("main" or "high" or "heavy")) continue;
                         using var d = JsonDocument.Parse(json);
                         if (!d.RootElement.TryGetProperty("modlistId", out var mid) || mid.GetString() != id
@@ -390,10 +578,16 @@ public static class Addons
                         if (a == null || a.ModlistId != id || a.Mods.Count == 0) continue;
                     }
                     var file = gta ? Path.Combine(OnlineData.AddonsCache, Services.GtaInstallService.PackFile(kind)) : CacheFile(id, kind);
-                    Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-                    await File.WriteAllTextAsync(file, json, token);
+                    SafeFile.CreateDir(Path.GetDirectoryName(file)!);
+                    await SafeFile.WriteAllTextAsync(file, PublicData.Scrub(json), token); // no working notes on a player's PC
                 }
-                catch { /* offline, 404 (no such pack) — keep what we have, never a file of another branch */ }
+                catch (System.Net.Http.HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound && id != Services.GtaInstallService.ModlistId)
+                {
+                    // the branch has no such pack (any more): a copy downloaded earlier
+                    // belongs to an older version and must not come back into the new one (18+, HD, High / Ultra of 0.1.4)
+                    try { if (File.Exists(CacheFile(id, kind))) SafeFile.Delete(CacheFile(id, kind)); } catch { }
+                }
+                catch { /* offline — keep what we have, never a file of another branch */ }
             }
         // 0.1.22: the descriptions of the mods ("Mods of the modlist" window)
         foreach (var id in modlistIds)
@@ -402,24 +596,47 @@ public static class Addons
                 var json = await http.GetStringAsync(OnlineBase + Uri.EscapeDataString($"{id}-about.json"), token);
                 if (!IsAbout(json, id)) continue;
                 var file = CacheFile(id, "about");
-                Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-                await File.WriteAllTextAsync(file, json, token);
+                SafeFile.CreateDir(Path.GetDirectoryName(file)!);
+                await SafeFile.WriteAllTextAsync(file, PublicData.Scrub(json), token);
+            }
+            catch { }
+        // the translation deltas' list (a mod taken out by its author's request loses its translation by data alone)
+        foreach (var id in modlistIds)
+            try
+            {
+                var json = await http.GetStringAsync(OnlineBase + Uri.EscapeDataString($"{id}-ru-deltas.json"), token);
+                var d = JsonSerializer.Deserialize<TranslationDeltas>(json);
+                if (d == null || d.ModlistId != id || d.Folder.Length == 0) continue;
+                var file = CacheFile(id, "ru-deltas");
+                SafeFile.CreateDir(Path.GetDirectoryName(file)!);
+                await SafeFile.WriteAllTextAsync(file, PublicData.Scrub(json), token);
+            }
+            catch { }
+        // our folders made on the player's PC (a switch in the data turns one off without a new launcher)
+        foreach (var id in modlistIds)
+            try
+            {
+                var json = await http.GetStringAsync(OnlineBase + Uri.EscapeDataString($"{id}-onpc.json"), token);
+                if (Services.OnPcBuild.Parse(json, id) == null) continue;
+                var file = CacheFile(id, "onpc");
+                SafeFile.CreateDir(Path.GetDirectoryName(file)!);
+                await SafeFile.WriteAllTextAsync(file, PublicData.Scrub(json), token);
             }
             catch { }
         // the dictionaries of the Russian item names (a changed one reaches players without a new launcher)
         foreach (var id in modlistIds)
-            try { if (Order(id)?.Translation is { } t) await Services.TranslationService.RefreshDictsAsync(http, OnlineBase, t, token); }
+            try { if (LangById?.Invoke(id) != "en" && Order(id)?.Translation is { } t) await Services.TranslationService.RefreshDictsAsync(http, OnlineBase, t, token); }
             catch { }
     }
 
     /// <summary>
-    /// 0.1.22 (Funky 25.11): our own one-line description of each mod of the base, RU and EN, by mod folder.
+    /// 0.1.22: our own one-line description of each mod of the base, RU and EN, by mod folder.
     /// File addons/{id}-about.json — downloaded with the packs, so a new description needs no new launcher.
     /// </summary>
     /// <summary>"hidden": true in the about file — the mod is not listed in the window (it still stays in the modlist).</summary>
     public const string HiddenMark = "\u0000hidden";
 
-    /// <summary>Mod folders with "hidden": true in the about file (Funky 12.12: never shown to the player anywhere, the
+    /// <summary>Mod folders with "hidden": true in the about file (never shown to the player anywhere, the
     /// update journal included).</summary>
     public static HashSet<string> HiddenFolders(string modlistId) =>
         About(modlistId).Where(p => p.Value == HiddenMark).Select(p => p.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -430,7 +647,7 @@ public static class Addons
         About(modlistId, out nexusIds, out _);
 
     /// <summary>"required": true in the about file — the player cannot switch the mod off (an author's condition:
-    /// sabbath7991 allowed our translation only while his mods are mandatory, Legal 25.11).</summary>
+    /// sabbath7991 allowed our translation only while his mods are mandatory).</summary>
     public static HashSet<string> Required(string modlistId)
     {
         // asked once per mod while the window or the profile is built: read the file once per its version
@@ -448,11 +665,11 @@ public static class Addons
     private static readonly Dictionary<string, (DateTime Stamp, HashSet<string> Set)> _required = new(StringComparer.OrdinalIgnoreCase);
 
     /// <param name="nexusIds">"nexusModId" in the about file: the mod's own Nexus page when the list's top-level id
-    /// is wrong (mods made of several archives — the list took another archive's id, chat Cyberpunk 25.11).</param>
+    /// is wrong.</param>
     public static IReadOnlyDictionary<string, string> About(string modlistId, out Dictionary<string, long> nexusIds, out HashSet<string> required) =>
         About(modlistId, out nexusIds, out required, out _);
 
-    /// <param name="authors">0.1.24 (Legal 26.11): "author" in the about file — the mod's author on Nexus
+    /// <param name="authors">0.1.24: "author" in the about file — the mod's author on Nexus
     /// (src/tools/mod_authors.py), shown in the "Mods of the modlist" window.</param>
     public static IReadOnlyDictionary<string, string> About(string modlistId, out Dictionary<string, long> nexusIds, out HashSet<string> required,
         out Dictionary<string, string> authors)
@@ -485,12 +702,67 @@ public static class Addons
             foreach (var p in mods.EnumerateObject())
                 if (p.Value.TryGetProperty("hidden", out var h) && h.ValueKind == JsonValueKind.True) res[p.Name] = HiddenMark;
                 else if (p.Value.TryGetProperty(lang, out var t) && t.GetString() is { Length: > 0 } s) res[p.Name] = s;
+            if (lang == "ru") MarkOurTranslations(modlistId, res);
         }
         catch { }
         return res;
     }
 
-    /// <summary>08.12 (Funky, "How to play"): per mod folder the about file's short line in both languages, whatever the
+    /// <summary>every mod our own Russian delta translates says so at the end of its description, Russian
+    /// launcher only (the English one has neither these lines nor the deltas). The translation folder's own text (Bounty
+    /// Contracts: author, link, "unofficial, made with AI") when it has one, otherwise the our line.</summary>
+    public const string OurTranslationLine = "Русский перевод: FunkyPlay, неофициальный, сделан с помощью ИИ.";
+
+    /// <summary>a description without its own full
+    /// stop gets one before the translation line.</summary>
+    internal static string Sentence(string s) { s = s.TrimEnd(); return s.Length == 0 || ".!?…»\"".Contains(s[^1]) ? s : s + "."; }
+
+    private static void MarkOurTranslations(string modlistId, Dictionary<string, string> res)
+    {
+        if (RuDeltas(modlistId) is not { Files.Count: > 0 } rd) return;
+        var line = rd.Folder.Length > 0 && res.TryGetValue(rd.Folder, out var own) && own != HiddenMark ? own : OurTranslationLine;
+        foreach (var folder in rd.Files.Where(f => !f.Transfer && f.ModFolder.Length > 0).Select(f => f.ModFolder).Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            if (res.TryGetValue(folder, out var d) && d == HiddenMark) continue;
+            res[folder] = res.TryGetValue(folder, out var cur) && cur.Length > 0 ? (cur.Contains(line) ? cur : Sentence(cur) + " " + line) : line;
+        }
+    }
+
+    /// <summary>"load": {cpu, gpu, ram} in the about file, low / medium / high (the GTA scale) or
+    /// 0..2, written by the game chat per mod. Where it is there it wins over the launcher's own rough estimate (ModChoices.Load).</summary>
+    public static Dictionary<string, (int Cpu, int Gpu, int Ram)> Loads(string modlistId)
+    {
+        var res = new Dictionary<string, (int, int, int)>(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            string? json = null;
+            var cached = CacheFile(modlistId, "about");
+            if (File.Exists(cached)) try { json = File.ReadAllText(cached); } catch { }
+            if (json == null || !IsAbout(json, modlistId))
+            {
+                var r = System.Windows.Application.GetResourceStream(new Uri($"pack://application:,,,/addons/{modlistId}-about.json"));
+                if (r == null) return res;
+                using var sr = new StreamReader(r.Stream);
+                json = sr.ReadToEnd();
+            }
+            using var d = JsonDocument.Parse(json);
+            if (!d.RootElement.TryGetProperty("mods", out var mods)) return res;
+            foreach (var p in mods.EnumerateObject())
+                if (p.Value.ValueKind == JsonValueKind.Object && p.Value.TryGetProperty("load", out var l) && l.ValueKind == JsonValueKind.Object)
+                    res[p.Name] = (LoadLevel(l, "cpu"), LoadLevel(l, "gpu"), LoadLevel(l, "ram"));
+        }
+        catch { }
+        return res;
+    }
+
+    internal static int LoadLevel(JsonElement l, string key)
+    {
+        if (!l.TryGetProperty(key, out var v)) return 0;
+        if (v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out var n)) return Math.Clamp(n, 0, 2);
+        return v.ValueKind == JsonValueKind.String ? v.GetString()?.ToLowerInvariant() switch { "medium" => 1, "high" => 2, _ => 0 } : 0;
+    }
+
+    /// <summary>per mod folder the about file's short line in both languages, whatever the
     /// launcher's language is (the window shows Russian always and English only where the name does not say it:
     /// "nameSaysItEn": true in the about file, set by the game chats).</summary>
     public static Dictionary<string, (string Ru, string En, bool NameSaysItEn)> AboutTexts(string modlistId)
@@ -519,7 +791,7 @@ public static class Addons
         return res;
     }
 
-    /// <summary>11.12 (Cyberpunk chat): "title" in the about file — the mod's name as the player sees it, one string for RU and EN.
+    /// <summary>(Cyberpunk chat): "title" in the about file — the mod's name as the player sees it, one string for RU and EN.
     /// Used where the folder name carries Nexus noise that the general cut (ModChoices.CleanName) cannot remove; folders are not renamed.</summary>
     public static Dictionary<string, string> Titles(string modlistId)
     {
@@ -547,7 +819,7 @@ public static class Addons
         return res;
     }
 
-    /// <summary>01.12 (Legal): per mod folder the authors as split by hand ("authors", src/tools/authors_split.json; else the one
+    /// <summary>per mod folder the authors as split by hand ("authors", src/tools/authors_split.json; else the one
     /// "author" string as written on the mod's page) and the uploader's Nexus memberId ("authorId") — only when the single author
     /// is the uploader, so "Author's page" never leads to someone else.</summary>
     public static Dictionary<string, (string[] Names, long AuthorId)> AuthorInfo(string modlistId)
@@ -583,6 +855,28 @@ public static class Addons
         return res;
     }
 
+    /// <summary>the translation deltas of a modlist (downloaded data, else the copy built into the launcher), null if none.</summary>
+    public static TranslationDeltas? RuDeltas(string modlistId)
+    {
+        if (AppConfig.NexusEdition) return null;
+        try
+        {
+            string? json = null;
+            var cached = CacheFile(modlistId, "ru-deltas");
+            if (File.Exists(cached)) try { json = File.ReadAllText(cached); } catch { }
+            if (json == null)
+            {
+                var r = System.Windows.Application.GetResourceStream(new Uri($"pack://application:,,,/addons/{modlistId}-ru-deltas.json"));
+                if (r == null) return null;
+                using var sr = new StreamReader(r.Stream);
+                json = sr.ReadToEnd();
+            }
+            var d = JsonSerializer.Deserialize<TranslationDeltas>(json);
+            return d != null && d.ModlistId == modlistId && d.Folder.Length > 0 ? d : null;
+        }
+        catch { return null; }
+    }
+
     private static bool IsAbout(string json, string modlistId)
     {
         try
@@ -595,13 +889,37 @@ public static class Addons
     }
 
     /// <summary>
-    /// 06.12 (Funky: Russian words in the English launcher): the name of a mod for the screen. An installed version keeps
+    /// the name of a mod for the screen. An installed version keeps
     /// its own lists, so a name fixed in the data later ("ND_Nikki_hair_AXL прическа" → "… hairstyle") would reach the
     /// English launcher only after an update; a name with Russian letters is taken from the current lists instead.
     /// </summary>
-    public static string ShownName(string modlistId, AddonMod x)
+    public static string ShownName(string modlistId, AddonMod x) => ShownName(modlistId, x.ModFolder, x.DisplayName.ToString());
+
+    /// <summary>the folders that exist only for the Russian version:
+    /// translations, the voice-over, our names and our translations made from deltas.</summary>
+    public static HashSet<string> RussianFolders(string modlistId)
     {
-        var name = x.DisplayName.ToString();
+        var res = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var kind in new[] { "ru", "voice" })
+            if (OfKind(modlistId, kind) is { } pack) res.UnionWith(pack.Mods.Select(x => x.ModFolder));
+        if (Order(modlistId)?.Translation is { } names) res.Add(names.ModFolder);
+        if (RuDeltas(modlistId) is { } rd) res.Add(rd.Folder);
+        res.Remove("");
+        return res;
+    }
+
+    /// <summary>the mods that really are in the modlist (all its packs, our own folders), by folder and by id.</summary>
+    public static HashSet<string> InBuild(string modlistId)
+    {
+        var res = RussianFolders(modlistId);
+        foreach (var x in All(modlistId).SelectMany(a => a.Mods)) { res.Add(x.ModFolder); res.Add(x.Id); }
+        if (Order(modlistId) is { } o) res.UnionWith(o.OwnFolders);
+        res.Remove("");
+        return res;
+    }
+
+    public static string ShownName(string modlistId, string folder, string name)
+    {
         if (Loc.Lang != "en" || !System.Text.RegularExpressions.Regex.IsMatch(name, "[А-Яа-яЁё]")) return name;
         _currentNames ??= new();
         if (!_currentNames.TryGetValue(modlistId, out var map))
@@ -610,15 +928,55 @@ public static class Addons
             foreach (var kind in new[] { "main", "adult", "ru", "hd", "high", "heavy" })
                 if (Load(modlistId, kind, current: true) is { } a)
                     foreach (var m in a.Mods)
-                        if (m.DisplayName.En.Length > 0 && !map.ContainsKey(m.ModFolder)) map[m.ModFolder] = m.DisplayName.En;
+                        if (m.DisplayName.En.Length > 0) { map.TryAdd(m.ModFolder, m.DisplayName.En); map.TryAdd(m.Id, m.DisplayName.En); } // the folder may be the Latin one, the id stays
             _currentNames[modlistId] = map;
         }
-        return map.TryGetValue(x.ModFolder, out var en) && !System.Text.RegularExpressions.Regex.IsMatch(en, "[А-Яа-яЁё]") ? en : name;
+        return map.TryGetValue(folder, out var en) && !System.Text.RegularExpressions.Regex.IsMatch(en, "[А-Яа-яЁё]") ? en : name;
     }
 
     private static Dictionary<string, Dictionary<string, string>>? _currentNames;
 
     private static AddonFile? Load(string modlistId, string kind) => Load(modlistId, kind, current: false);
+
+    /// <summary>an installed build keeps its own list, but a link fixed in the newest list (where the same file is
+    /// downloaded from: Nexus mod, file, page, url) reaches it. Only for a mod with the same folder and the very same files.</summary>
+    private static void FixedLinks(AddonFile pinned, string modlistId, string kind)
+    {
+        AddonFile? cur;
+        try { cur = RawJson(modlistId, kind) is { } j ? JsonSerializer.Deserialize<AddonFile>(j) : null; } catch { cur = null; }
+        if (cur == null || cur.ModlistId != modlistId) return;
+        var byFolder = cur.Mods.Where(x => x.ModFolder.Length > 0).GroupBy(x => x.ModFolder, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+        foreach (var m in pinned.Mods)
+        {
+            PageSteps(m, cur.Mods);
+            if (m.ModFolder.Length == 0 || !byFolder.TryGetValue(m.ModFolder, out var c) || !SameFiles(m, c)) continue;
+            m.Nexus = c.Nexus ?? m.Nexus;
+            m.Url = c.Url;
+            for (var i = 0; i < m.Archives.Count; i++) m.Archives[i].Nexus = c.Archives[i].Nexus;
+        }
+    }
+
+    /// <summary>how to find the same files on the same page (the steps of the manual window) reaches a modlist installed before,
+    /// whatever its mod folder was called then (Starfield 0.1.4: "RU озвучка - NGC404", now a Latin name).</summary>
+    internal static void PageSteps(AddonMod m, List<AddonMod> newest)
+    {
+        if (string.IsNullOrEmpty(m.Url) || m.Archives.Count == 0) return;
+        if (newest.FirstOrDefault(x => x.Url == m.Url && SameFiles(m, x)) is not { } c) return;
+        m.SkipFile = c.SkipFile; m.PageMark = c.PageMark;
+        for (var i = 0; i < m.Archives.Count; i++) m.Archives[i].PageRow = c.Archives[i].PageRow;
+    }
+
+    /// <summary>The same files: every archive with the same name and the same checksum (or size, where a list has no checksum).</summary>
+    internal static bool SameFiles(AddonMod a, AddonMod b)
+    {
+        static bool Same(AddonArchive? x, AddonArchive? y)
+        {
+            x ??= new(); y ??= new();
+            if (!string.Equals(x.LocalFileName, y.LocalFileName, StringComparison.OrdinalIgnoreCase)) return false;
+            return !string.IsNullOrEmpty(x.Sha256) && !string.IsNullOrEmpty(y.Sha256) ? string.Equals(x.Sha256, y.Sha256, StringComparison.OrdinalIgnoreCase) : x.Size == y.Size;
+        }
+        return Same(a.Archive, b.Archive) && a.Archives.Count == b.Archives.Count && a.Archives.Zip(b.Archives).All(p => Same(p.First, p.Second));
+    }
 
     /// <summary>current = the newest lists (cache or built in), not the installed version's own copy.</summary>
     private static AddonFile? Load(string modlistId, string kind, bool current)
@@ -631,6 +989,7 @@ public static class Addons
             {
                 if (pinned == null) return null; // the installed version had no such pack
                 a = JsonSerializer.Deserialize<AddonFile>(pinned);
+                if (a != null) FixedLinks(a, modlistId, kind);
             }
             else if (!AppConfig.NexusEdition && File.Exists(cached)) // Nexus version: only the lists built into this file
                 try { a = JsonSerializer.Deserialize<AddonFile>(File.ReadAllText(cached)); } catch { a = null; }
@@ -645,13 +1004,33 @@ public static class Addons
             if (a == null || a.ModlistId != modlistId) return null;
             foreach (var m in a.Mods) { m.Archive ??= new(); m.Nexus ??= new(); } // "archive": null in a list must not break the whole pack
             // "bundled": our own mod whose folder comes with the base install — the pack downloads nothing, it only switches it on
-            a.Mods = a.Mods.Where(m => !m.Blocked && m.Install.Type != "skip" && m.ModFolder.Length > 0
+            // a mod whose rights are not confirmed is never installed, and neither is any mod that needs it
+            var waiting = a.Mods.Where(m => !string.IsNullOrEmpty(m.Status) && m.Status != "ready").SelectMany(m => new[] { m.ModFolder, m.Id })
+                .Where(x => !string.IsNullOrEmpty(x)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            for (var grew = waiting.Count > 0; grew;)
+            {
+                grew = false;
+                foreach (var m in a.Mods)
+                    if (!waiting.Contains(m.ModFolder) && (m.DependsOn ?? new()).Any(waiting.Contains)) { waiting.Add(m.ModFolder); grew = true; }
+            }
+            a.Mods = a.Mods.Where(m => !waiting.Contains(m.ModFolder) && !m.Blocked && m.Install.Type != "skip" && m.ModFolder.Length > 0
                 && (string.IsNullOrEmpty(m.Status) || m.Status == "ready")
                 && (!string.IsNullOrEmpty(m.Archive.LocalFileName) || m.Archives.Count > 0 || m.Install.Type == "bundled")).ToList();
             foreach (var m in a.Mods)
                 if (m.DisplayName.Ru.Length == 0) { m.DisplayName.Ru = m.Id; m.DisplayName.En = m.Id; }
+            if (Order(modlistId)?.LatinInForce is { Count: > 0 } lat) // Latin folder names at a new install
+                foreach (var m in a.Mods)
+                    if (lat.TryGetValue(m.ModFolder, out var v)) m.ModFolder = v;
             return a.Mods.Count > 0 ? a : null;
         }
         catch { return null; }
     }
+}
+
+/// <summary>why a mod that is not adult itself is left out of "without 18+" (the 18+ mods it needs).</summary>
+public sealed class OffWithoutAdult
+{
+    [JsonPropertyName("needs")] public List<string> Needs { get; set; } = new();
+    [JsonPropertyName("ru")] public string Ru { get; set; } = "";
+    [JsonPropertyName("en")] public string En { get; set; } = "";
 }

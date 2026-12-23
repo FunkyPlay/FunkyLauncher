@@ -9,7 +9,7 @@ using FunkyLauncher.Services;
 namespace FunkyLauncher.Views;
 
 /// <summary>
-/// "Modlist installed ✓ — follow us" after a successful modlist install. Russian (11.12, Funky): once per modlist, one button
+/// "Modlist installed ✓ — follow us" after a successful modlist install. Russian: once per modlist, one button
 /// to the Telegram channel from the catalog ("telegramRu") and a × to close; English: once ever, YouTube and Instagram.
 /// Any button (also "Not now" or ×) closes it for good.
 /// It sends nothing anywhere — the buttons only open a link in the browser.
@@ -20,7 +20,7 @@ public sealed class SubscribeWindow : Window
     {
         Owner = owner;
         Title = "Funky Launcher";
-        // iOS style (Design 11.12, mockup 1): a glass sheet 480 wide (+ room for its shadow) over the dimmed, blurred launcher
+        // iOS style: a glass sheet 480 wide (+ room for its shadow) over the dimmed, blurred launcher
         Width = 480 + 48;
         SizeToContent = SizeToContent.Height;
         ResizeMode = ResizeMode.NoResize;
@@ -75,7 +75,7 @@ public sealed class SubscribeWindow : Window
             buttons.Children.Add(b);
             return b;
         }
-        // Funky 11.12 (mockup 1): "Not now" is the second (grey) button of the same size next to "Subscribe"; no timer, no reward
+        // (mockup 1): "Not now" is the second (grey) button of the same size next to "Subscribe"; no timer, no reward
         Make(Loc.T("subscribe.later"), false, null);
         if (en)
         {
@@ -86,7 +86,7 @@ public sealed class SubscribeWindow : Window
         {
             var sub = Make(Loc.T("subscribe.telegram"), true, Catalog.TelegramRu);
             sub.IsDefault = true;
-            // Legal 11.12: whoever pressed "Subscribe" never sees the window again, for any modlist
+            // whoever pressed "Subscribe" never sees the window again, for any modlist
             sub.Click += (_, _) => { if (owner is MainWindow m) { m.Settings.SubscribedRu = true; m.Settings.Save(); } };
         }
         root.Children.Add(buttons);

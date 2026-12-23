@@ -5,7 +5,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services;
 
 /// <summary>
-/// 0.1.31 (Main 12.12, Starfield HD planets): mod folders the launcher itself installed that are now off and no list wants
+/// 0.1.31: mod folders the launcher itself installed that are now off and no list wants
 /// (a pack the player turned off, a mod a newer list dropped). They only take disk space; the player can send them to the
 /// Recycle Bin with one button. Never the player's own mods, never the base of the modlist, never a folder that is on in
 /// any MO2 profile (the player's own profiles included).
@@ -70,8 +70,7 @@ public static class ModCleanup
 
     private static long Size(string dir)
     {
-        try { return new DirectoryInfo(dir).EnumerateFiles("*", SearchOption.AllDirectories).Sum(f => f.Length); }
-        catch { return 0; }
+        return HardLink.Freed(dir); // files shared with another build of the modlist free nothing
     }
 
     /// <summary>
@@ -107,7 +106,7 @@ public static class ModCleanup
             var file = Path.Combine(s.InstallDir(m), "funkylauncher-mods.txt");
             if (!File.Exists(file)) return;
             var set = new HashSet<string>(gone, StringComparer.OrdinalIgnoreCase);
-            File.WriteAllLines(file, File.ReadAllLines(file).Where(l => !set.Contains(l)));
+            SafeFile.WriteAllLines(file, File.ReadAllLines(file).Where(l => !set.Contains(l)));
         }
         catch (Exception ex) { AppLog.Write("mod cleanup: " + ex.Message); }
     }

@@ -7,7 +7,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №21 + №56 (free since 27.11, Funky): a desktop shortcut "straight into the game" — the launcher starts PLAY of the modlist
+/// №21 + №56: a desktop shortcut "straight into the game" — the launcher starts PLAY of the modlist
 /// (with one of the player's own profiles, if picked) by itself: the same checks and backup as the button.
 /// Also "Play …" in the tray icon menu (MainWindow.RebuildTray). Not in the Nexus version.
 /// </summary>
@@ -16,7 +16,7 @@ public static class Shortcut
     public static void Start()
     {
         if (AppConfig.NexusEdition) return;
-        // 28.11 layout (Design, Funky): the shortcut is in the "···" menu next to PLAY, "Play …" in the tray is in Settings
+        // layout: the shortcut is in the "···" menu next to PLAY, "Play …" in the tray is in Settings
         BuildTools.Add("shortcut", "↗", () => Ui.T("Ярлык «сразу в игру»", "\"Straight into the game\" shortcut"),
             () => Ui.T("Запуск игры ярлыком на рабочем столе, с нужным профилем.", "Start the game from a desktop shortcut, with the profile you want."),
             () => { var r = new StackPanel(); Fill(r); return r; }, "menu");
@@ -30,7 +30,7 @@ public static class Shortcut
     {
         if (string.IsNullOrWhiteSpace(profile) || profile == m.Mo2Profile) return null;
         if (!profile.StartsWith(Profiles.Prefix)) return null;
-        // 11.12: a shortcut made before 0.1.30 asks for the Russian folder ("Funky - Слабый ПК"), now renamed to Latin
+        // a shortcut made before 0.1.30 asks for the Russian folder, now renamed to Latin
         Profiles.MoveOld(s.InstallDir(m), m.Id);
         var folder = Profiles.Folder(profile[Profiles.Prefix.Length..]);
         return Directory.Exists(Path.Combine(s.InstallDir(m), "profiles", folder)) ? folder : null;
@@ -59,7 +59,7 @@ public static class Shortcut
     private static void FillTray(StackPanel root)
     {
         root.Children.Clear();
-        // iOS style (Design 11.12, mockup 5; Advisor: "к часам", not "в трей"): the name and its small line on the left, the switch right
+        // iOS style: the name and its small line on the left, the switch right
         var text = new StackPanel();
         text.Children.Add(new TextBlock { Text = Ui.T("Пункты «Играть в …» в меню значка", "\"Play …\" items in the icon menu"), FontSize = 13, TextWrapping = TextWrapping.Wrap });
         text.Children.Add(new TextBlock

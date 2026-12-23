@@ -8,9 +8,9 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №34 (free since 28.11, Funky; Legal 27.11) voting: what Funky makes next. Free and tied to nothing (no donations, no
-/// extra votes), only our ready answers, advisory ("Funky takes the votes into account and decides himself").
-/// The server address is a setting (Settings.VoteServer; the bots team's server since 01.12, empty = off).
+/// №34 voting: what Funky makes next. Free and tied to nothing (no donations, no
+/// extra votes), only our ready answers, advisory.
+/// The server address is a setting.
 /// Nothing is sent until the player presses a button.
 /// Not in the Nexus version.
 /// </summary>
@@ -40,7 +40,7 @@ public static class Vote
         return new JsonObject { ["install"] = d.VoteInstall, ["key"] = d.VoteKey, ["lang"] = Loc.Lang };
     }
 
-    /// <param name="withMe">false: only the language goes (the list when the page opens — Legal: the launcher's number only on a press).</param>
+    /// <param name="withMe">false: only the language goes.</param>
     private static async Task<JsonNode> PostAsync(string path, JsonObject? extra = null, bool withMe = true)
     {
         if (!On) throw new InvalidOperationException(Ui.T("Голосование ещё не включено.", "Voting isn't switched on yet."));
@@ -59,8 +59,8 @@ public static class Vote
     private static void Fill(StackPanel root)
     {
         root.Children.Clear();
-        // style v5 (Design launcher_vote, Funky "да, берём" 01.12)
-        // iOS style (Design 11.12): the group head in small capitals, the body text 13 light
+        // style v5
+        // iOS style: the group head in small capitals, the body text 13 light
         var top = Ui.Title(Ui.T("Что делаем дальше?", "What do we make next?"));
         top.Margin = new Thickness(0, 0, 0, 8);
         root.Children.Add(top);
@@ -72,7 +72,7 @@ public static class Vote
             root.Children.Add(Ui.Text(Ui.T("Голосование включится в одном из ближайших обновлений: здесь появятся вопрос и готовые варианты ответа.", "Voting is switched on in one of the next updates: a question with ready answers appears here.")));
             return;
         }
-        // Funky 01.12 (31): no "Vote" button — the answers are big cards, a press on one sends the vote at once
+        // (31): no "Vote" button — the answers are big cards, a press on one sends the vote at once
         var status = Ui.Text("", 12.5, Ui.Cyan, top: 6);
         var box = new StackPanel();
         root.Children.Add(box);
@@ -113,7 +113,7 @@ public static class Vote
                 var picked = id == mine;
                 var grid = new Grid();
                 var head = new DockPanel();
-                // Design 11.12: a circle on the right, as a choice, so it is seen that a row can be pressed: empty, filled when picked
+                // a circle on the right, as a choice, so it is seen that a row can be pressed: empty, filled when picked
                 var dot = new System.Windows.Shapes.Ellipse { Width = 20, Height = 20, StrokeThickness = picked ? 0 : 1.5, Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
                     Stroke = (System.Windows.Media.Brush)Application.Current.FindResource("Secondary"),
                     Fill = picked ? (System.Windows.Media.Brush)Application.Current.FindResource("BrandGradient") : System.Windows.Media.Brushes.Transparent };

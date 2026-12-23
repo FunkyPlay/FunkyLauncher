@@ -18,6 +18,12 @@ public partial class MainWindow : Window
     private readonly HomeView _home;
     private readonly LibraryView _library;
     private readonly SetupView _setup;
+    /// <summary>Stage 1: a modlist install, update or file check is running; the launcher must not restart for its update.</summary>
+    public bool InstallRunning => _setup.IsBusy || GtaWindow.Installing || _resuming || Services.GtaBackground.Running
+        // an install that goes on by itself counts as running (no launcher update offered meanwhile); until the start
+        // has looked at them, the unfinished ones count too
+        || !_startLooked && Settings.InstallRuns.Any(r => r.Value.State == Services.InstallState.Run && Catalog.Find(r.Key) != null);
+    private bool _resuming, _startLooked;
     private readonly SoftView _soft;
     private readonly ToolsView _tools;
     private readonly SettingsView _settingsView;
@@ -41,7 +47,7 @@ public partial class MainWindow : Window
         root.LayoutTransform = s > 1.0001 ? new System.Windows.Media.ScaleTransform(s, s) : null;
     }
 
-    /// <summary>Main 13.12: every other window (the Mods window, dialogs, manual download, the update window) is drawn
+    /// <summary>every other window (the Mods window, dialogs, manual download, the update window) is drawn
     /// as much larger as the main one, otherwise a big launcher opens tiny windows on a 4K screen.</summary>
     private static void ScaleOtherWindow(object sender, RoutedEventArgs e)
     {
@@ -70,16 +76,22 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        // Funky 13.12 (4K monitor at 100%: tiny text, the news ate the screen): a big window draws the whole layout larger,
+        // (4K monitor at 100%: tiny text, the news ate the screen): a big window draws the whole layout larger,
         // as on a laptop screen, instead of stretching it thin; the layout keeps at least 1600×1000 of its own room
         SizeChanged += (_, _) => ScaleToWindow();
         EventManager.RegisterClassHandler(typeof(Window), LoadedEvent, new RoutedEventHandler(ScaleOtherWindow));
         if (string.IsNullOrEmpty(Settings.Language)) Settings.Language = Loc.DefaultLang();
         Loc.Set(Settings.Language);
         Catalog.LoadBuiltIn();
+        Services.Variants.AfterSplit(Settings);
         // 0.1.19: a player back on the previous version keeps using that version's own lists
         Addons.InstalledListsDir = id => Catalog.Find(id) is { } ml ? Services.ModlistRollback.InstalledLists(Settings, ml) : null;
         Modlist.InstallDirOf = m => Settings.InstallDir(m);
+        Addons.LangById = id => Settings.LangOf(id); // separators in Latin only for an English modlist
+        Services.SeparateBuild.AfterStart(Settings, Catalog.Items); // a launcher closed during a separate install: the build the player had
+        // (existing players): each installed modlist keeps its choices in its own folder too (an older launcher drops them)
+        Settings.Folders = () => Catalog.Items.Select(m => (m.Id, Settings.InstallDir(m))).ToList();
+        try { Settings.RestoreFromFolders(); } catch (Exception ex) { Services.AppLog.Write("settings from folders: " + ex.Message); }
 
         _home = new HomeView(this);
         _library = new LibraryView(this);
@@ -96,6 +108,7 @@ public partial class MainWindow : Window
         _catalogRefresh = RefreshCatalogAsync(); // kept only so the shots mode can wait for it (links report)
         _variantsFound = DetectVariantsAsync();
         Activated += (_, _) => RefreshNexus(); // e.g. after logging in through Wabbajack
+        Services.NexusPremiumCheck.Changed += () => Dispatcher.BeginInvoke(new Action(RefreshNexus));
         // 0.1.19: the Nexus login (Wabbajack writes its file) is noticed by itself, whatever button started it and
         // even while the launcher window stays in the background — a File.Exists every 2 s costs nothing
         _nexusWatch = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
@@ -120,6 +133,15 @@ public partial class MainWindow : Window
             // Funky Desktops and "Play …" keep working in the tray when the window is closed
             if (TrayOn && !_exiting) { e.Cancel = true; Hide(); ShowTrayHintOnce(); }
         };
+        // the main window really closed (not hidden to the tray) ends
+        // the launcher, whatever other window is still made somewhere (one never shown kept it running with no tray icon)
+        Closed += (_, _) =>
+        {
+            if (_shotsMode) return;
+            AppLog.Write("launcher closed by its window: exiting");
+            _tray?.Dispose(); _tray = null;
+            Application.Current?.Shutdown();
+        };
         ContentRendered += (_, _) =>
         {
             if (_shotsMode) return;
@@ -127,21 +149,27 @@ public partial class MainWindow : Window
             var startArgs = Environment.GetCommandLineArgs();
             if (startArgs.Contains("--from-setup")) EnsureDesktopShortcut();
             if (OpenId(startArgs) is { } open) OpenModlist(open);
-            ShowPrivacyNoticeOnce(); RemindRecordingMode(); RemindGameMode();        };
+            ShowPrivacyNoticeOnce();
+            Views.StatsConsentWindow.AskIfNeeded(this, Settings); // nothing is sent before "Allow"
+            Services.Stats.Opened(Settings);
+            Application.Current.Exit += (_, _) => Services.Stats.Closed();
+            RemindRecordingMode(); RemindGameMode();
+            _ = ResumeUnfinishedAsync().ContinueWith(_ => Dispatcher.InvokeAsync(SubscribeLaterAsync), TaskScheduler.Default);
+        };
         SourceInitialized += (_, _) => RegisterShootHotkey();
 
-        // developer test: FunkyLauncher.exe --test-manual N  → manual download of the N smallest Nexus files into %TEMP%
+        // developer test: FunkyLauncher.exe --test-manual N → manual download of the N smallest Nexus files into %TEMP%
         var args = Environment.GetCommandLineArgs();
         // developer tool: FunkyLauncher.exe --shots [folder] → PNG of the main pages (RU + EN) for the design team, then closes
         SetupShots(args);
         // Funky Desktops is a test only for Funky: turned on once with --enable-desktops
-        // 01.12 Funky: Funky Desktops is out of the launcher until it is redone — off for everyone, every icon we hid comes back
+        // Funky Desktops is out of the launcher until it is redone — off for everyone, every icon we hid comes back
         if (Settings.DesktopsOn) { Settings.DesktopsOn = false; Settings.Save(); }
         StartDesktops(); // with DesktopsOn false this only puts back icons left hidden
-        RebuildTray(); // "Play …" in the tray (free since 27.11)
+        RebuildTray(); // "Play …" in the tray
         if (!AppConfig.NexusEdition && Settings.HomeBg.Length > 0) try { _home.SetHeroBackground(Settings.HomeBg); } catch { } // the player's own home wallpaper
         Settings.Installed += (_, _, _, _) => Dispatcher.BeginInvoke(RebuildTray);
-        TrayItems.Changed += () => Dispatcher.BeginInvoke(RebuildTray); // 28.11: e.g. "Cancel the shutdown" after the game
+        TrayItems.Changed += () => Dispatcher.BeginInvoke(RebuildTray); // e.g. "Cancel the shutdown" after the game
         var i = Array.IndexOf(args, "--test-manual");
         // "--test-manual N big" → N-1 smallest files + one file of about 500 MB (slow download test)
         // developer test: FunkyLauncher.exe --test-problem → shows the "game crashed" window
@@ -199,6 +227,72 @@ public partial class MainWindow : Window
                                                    args.Contains("big"));
     }
 
+    /// <summary>
+    /// an install or update the launcher was closed in the middle of (or the PC
+    /// restarted) goes on by itself when the launcher opens. Not after "Pause", not while the game runs, not before Nexus' limit
+    /// is over; nothing is added to the Windows start-up.
+    /// </summary>
+    private System.Windows.Threading.DispatcherTimer? _limitTimer;
+
+    /// <summary>Nexus asked to wait (its limit) and the player did not pause: once its time is over the install goes on
+    /// by itself while the launcher is open (closed: at its next start, as any unfinished install).</summary>
+    internal void ResumeAfterLimit()
+    {
+        if (_shotsMode || Settings.NexusWaitUntil is not { } until) return;
+        _limitTimer?.Stop();
+        var wait = until - DateTime.Now;
+        if (wait < TimeSpan.Zero) wait = TimeSpan.Zero;
+        _limitTimer = new System.Windows.Threading.DispatcherTimer { Interval = wait + TimeSpan.FromSeconds(5) };
+        _limitTimer.Tick += async (_, _) =>
+        {
+            _limitTimer?.Stop();
+            _limitTimer = null;
+            if (_setup.IsBusy || Views.GtaWindow.Installing) return;
+            AppLog.Write("Nexus limit is over: the unfinished install goes on by itself");
+            await ResumeUnfinishedAsync();
+        };
+        _limitTimer.Start();
+    }
+
+    private async Task ResumeUnfinishedAsync()
+    {
+        if (_shotsMode) { _startLooked = true; return; } // the shots never install nor download
+        // GTA V: only its archives' download goes on by itself; the game folder is written only by the player's button
+        if (Catalog.Items.FirstOrDefault(x => x.Installer == "gta") is { } gta)
+            Services.GtaBackground.Start(Settings, gta, text => Dispatcher.BeginInvoke(() => Views.ScreenToast.Message("Funky Launcher", text)));
+        if (Settings.NexusWaitUntil is { } lim && lim > DateTime.Now && Settings.InstallRuns.Values.Any(r => r.State == Services.InstallState.Run)) ResumeAfterLimit();
+        var next = Services.InstallState.ToResume(Settings, Catalog.Items, Services.BackupService.GameRunning, DateTime.Now);
+        _resuming = next != null;
+        _startLooked = true;
+        if (next is not { } m) return;
+        try
+        {
+            await Task.Delay(TimeSpan.FromSeconds(1.5)); // the window is on screen first
+            Select(m);
+            ShowSetup();
+            if (Page.Content == _setup && Selected.Id == m.Id) await _setup.ResumeAsync();
+        }
+        catch (Exception ex) { AppLog.Write("unfinished install: " + ex.Message); }
+        finally { _resuming = false; }
+    }
+
+    /// <summary>
+    /// after a first install the window waits for the next start of
+    /// the launcher, comes once, never over a running install and never before the first PLAY of that modlist. RU once per modlist,
+    /// EN once ever, as before.
+    /// </summary>
+    private async Task SubscribeLaterAsync()
+    {
+        if (Settings.SubscribePending.Count == 0 || _shotsMode) return;
+        await Task.Delay(TimeSpan.FromSeconds(3)); // after the start's own notes
+        if (InstallRunning || OwnedWindows.Count > 0 || !IsVisible) return;
+        var id = Settings.SubscribePending.FirstOrDefault(Settings.PlayedOnce.Contains);
+        if (id == null) return;
+        Settings.SubscribePending.Remove(id);
+        Settings.Save();
+        Views.SubscribeWindow.ShowOnce(this, id);
+    }
+
     /// <summary>Opens where it was closed last time, if that place is still on a screen.</summary>
     private void RestoreWindow()
     {
@@ -254,7 +348,13 @@ public partial class MainWindow : Window
         Settings.Save();
     }
 
-    /// <summary>Neon in one tile (Funky 12.12): the game version decides which variant the tile shows; looked up once per start.</summary>
+    /// <summary>the install page switches to the variant for the game found only when it shows another variant of
+    /// that tile, no install runs, and the tile now stands for another one (a variant the player picked himself stays: Resolve keeps it).</summary>
+    internal static bool FollowGame(bool busy, string shownId, Modlist now) =>
+        !busy && Services.Variants.Has(now) && shownId.Length > 0 && shownId != now.Id
+        && Core.Catalog.VariantsOf(now).Any(v => v.Id == shownId);
+
+    /// <summary>Neon in one tile: the game version decides which variant the tile shows; looked up once per start.</summary>
     private Task _variantsFound = Task.CompletedTask;
     private async Task DetectVariantsAsync()
     {
@@ -264,6 +364,9 @@ public partial class MainWindow : Window
             if (!await Services.Variants.DetectAsync(CancellationToken.None)) return;
             _home.Refresh();
             if (Page.Content != _setup) _library.Refresh();
+            // the install page opened before the game was found showed the tile's first variant while
+            // Selected now resolves to the one for the game found: the page follows (an install running keeps its page)
+            else if (FollowGame(_setup.IsBusy, _setup.ShownId, Selected)) { Services.AppLog.Write($"variants: the page now shows {Selected.Id} (game found)"); _setup.ResetForModlist(); _setup.OnShown(); }
         }
         catch (Exception ex) { Services.AppLog.Write("variants: " + ex.Message); }
     }
@@ -271,16 +374,22 @@ public partial class MainWindow : Window
     private async Task RefreshCatalogAsync()
     {
         if (!Settings.UpdateCatalog) return; // privacy: use the cached / built-in catalog only
-        if (AppConfig.NexusEdition) return; // Nexus version (Funky 27.11): modlists update only with a new launcher file on Nexus
+        if (AppConfig.NexusEdition) return; // Nexus version: modlists update only with a new launcher file on Nexus
         if (await Catalog.RefreshAsync(CancellationToken.None))
         {
+            Services.Variants.AfterSplit(Settings);
             _home.Refresh();
             _library.Refresh();
             _soft.Refresh();
             _tools.Refresh();
         }
+        // the repair of DreamVoice switched off in the data: the author's original goes back without a new launcher
+        await Task.Run(() => { try { Services.VoiceRepair.AfterCatalog(Settings); } catch (Exception ex) { Services.AppLog.Write("voice-over, after the list: " + ex.Message); } });
         // language packs and 18+ lists: fixes arrive without a new launcher
         await Addons.RefreshOnlineAsync(Catalog.Items.Select(m => m.Id), CancellationToken.None);
+        // (existing players): an older installed version with no copy of its lists gets them now
+        foreach (var m in Catalog.Items.ToList())
+            try { await Services.ModlistRollback.FillMissingListsAsync(Settings, m, CancellationToken.None); } catch { }
     }
 
     public void ApplyTexts()
@@ -331,7 +440,7 @@ public partial class MainWindow : Window
 
     private Views.AboutView? _about;
 
-    /// <summary>01.12 Funky (17): "About" is a page inside the launcher (the site's text), not a link to the site.</summary>
+    /// <summary>Funky (17): "About" is a page inside the launcher (the site's text), not a link to the site.</summary>
     public void ShowAbout()
     {
         _about ??= new Views.AboutView(this);
@@ -362,6 +471,7 @@ public partial class MainWindow : Window
         _nexusSeen = ok;
         if (first) return; // the state at start is drawn by ApplyTexts
         RefreshNexus();
+        if (ok) Services.AddonService.NewRun("Nexus login"); // a new login (maybe with Premium) tries every file by itself again
         if (Page.Content == _library) _library.Refresh();
         _setup.NexusChanged(ok);
         // the player is probably still in Wabbajack or the browser: tell them there, on top of everything
@@ -372,21 +482,25 @@ public partial class MainWindow : Window
     {
         SupportSideButton.Content = Loc.Lang == "en" ? "Support" : "Поддержка"; // Design r3
         PlayersChatButton.Content = Loc.Lang == "en" ? "Players' chat" : "Чат игроков";
-        PlayersChatButton.ToolTip = Loc.Lang == "en" ? null : Loc.T("players.chat.tip"); // 11.12: the Russian chat is the FunkyPlayTV channel's chat
+        PlayersChatButton.ToolTip = Loc.Lang == "en" ? null : Loc.T("players.chat.tip"); // the Russian chat is the FunkyPlayTV channel's chat
         PlayersChatButton.Visibility = !AppConfig.NexusEdition && Catalog.Social.PlayersChat.StartsWith("https://") ? Visibility.Visible : Visibility.Collapsed; // EN: Discord since 11.12
         AboutSideButton.Content = Loc.T("about.side");
         AboutSideButton.ToolTip = Loc.T("about.side.tip");
-        AboutSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Legal 27.11: never in the Nexus version
-        AuthorsSideButton.Content = Loc.Lang == "en" ? "Mod authors" : "Авторы модов"; // Design 01.12 // stage 4 (Design variant B, Funky 28.11)
-        AuthorsSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // Legal 27.11: never in the Nexus version
-        WishSideButton.Content = Loc.Lang == "en" ? "Game deals" : "Скидки на игры"; // Funky 01.12 (15 → A)
+        AboutSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // never in the Nexus version
+        AuthorsSideButton.Content = Loc.Lang == "en" ? "Mod authors" : "Авторы модов"; // // stage 4
+        AuthorsSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible; // never in the Nexus version
+        WishSideButton.Content = Loc.Lang == "en" ? "Game deals" : "Скидки на игры"; // (15 → A)
         VoteSideButton.Content = Loc.Lang == "en" ? "Voting" : "Голосование";
         WishSideButton.Visibility = Services.Build.BuildTools.List.Any(t => t.Id == "wish") ? Visibility.Visible : Visibility.Collapsed; // off in the Nexus version
         VoteSideButton.Visibility = Services.Build.BuildTools.List.Any(t => t.Id == "vote") ? Visibility.Visible : Visibility.Collapsed;
-        // Nexus version (Legal 27.11, Nexus rule on programs that go online): no Software page (winget), no built-in browser
+        // Nexus version: no Software page (winget), no built-in browser
         NavSoft.Visibility = BrowserButton.Visibility = SupportSideButton.Visibility = AppConfig.NexusEdition ? Visibility.Collapsed : Visibility.Visible;
         var ok = WabbajackService.IsNexusLoggedIn;
         NexusStatus.Text = "● " + Loc.T(ok ? "nexus.side.ok" : "nexus.side.no"); // iOS style 11.12: the status in words, green when logged in
+        // (variant "в"): what the login check found, once it ran (one file after the player's click)
+        // (the side column is narrow: "Nexus: Premium" / "Nexus: no Premium" instead of "logged in", which the tooltip still says)
+        if (ok && Services.NexusPremiumCheck.Current is var pc && pc != Services.NexusPremium.Unknown)
+            NexusStatus.Text = "● Nexus: " + Loc.T(pc == Services.NexusPremium.Yes ? "nexus.side.premium" : "nexus.side.free");
         NexusCard.ToolTip = Loc.T(ok ? "check.nexus.ok" : "check.nexus.no") + " · " + Loc.T(ok ? "nexus.logout" : "nexus.login");
         NexusStatus.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, ok ? "Ok" : "Pink");
         NexusAction.Text = Loc.T(ok ? "nexus.logout" : "nexus.login");
@@ -422,6 +536,7 @@ public partial class MainWindow : Window
                 return;
             }
             PlayService.OpenWabbajackGui();
+            _setup.WaitForNexusLogin(); // once the login arrives, the install page checks it (one file)
         }
         RefreshNexus();
         _library.Refresh();
@@ -444,7 +559,7 @@ public partial class MainWindow : Window
     /// <summary>A second start while the launcher runs: leave the modlist id for the running window.</summary>
     public static void WriteOpenRequest(string[] args)
     {
-        try { if (OpenId(args) is { Length: > 0 } id) { Directory.CreateDirectory(AppConfig.DataDir); File.WriteAllText(OpenRequestFile, id); } }
+        try { if (OpenId(args) is { Length: > 0 } id) { SafeFile.CreateDir(AppConfig.DataDir); SafeFile.WriteAllText(OpenRequestFile, id); } }
         catch { }
     }
 
@@ -455,7 +570,7 @@ public partial class MainWindow : Window
         {
             if (!File.Exists(OpenRequestFile)) return;
             var id = File.ReadAllText(OpenRequestFile).Trim();
-            File.Delete(OpenRequestFile);
+            SafeFile.Delete(OpenRequestFile);
             OpenModlist(id);
         }
         catch { }
@@ -530,7 +645,7 @@ public partial class MainWindow : Window
     [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool RegisterHotKey(IntPtr h, int id, uint mods, uint vk);
     [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool UnregisterHotKey(IntPtr h, int id);
 
-    // Funky Screen: Ctrl+Shift+S area, Ctrl+Shift+F screen, Ctrl+Shift+R record (on/off in Tools → Funky Screen).
+    // Funky Screen: Ctrl+Shift+S area, Ctrl+Shift+F screen, Ctrl+Shift+R record.
     private const int ScreenAreaId = 0xF00E, ScreenFullId = 0xF00F, ScreenRecId = 0xF010;
     private IntPtr _hwnd;
 
@@ -555,7 +670,7 @@ public partial class MainWindow : Window
         if (!AppConfig.NexusEdition) RegisterHotKey(src.Handle, ShootHotkeyId, 0x1 | 0x2 | 0x4000, 0x7B); // no recording mode in the Nexus version
         _hwnd = src.Handle;
         ApplyScreenHotkeys();
-        Services.Hotkeys.Attach(_hwnd); // 28.11: the player's own keys (Tools → My saves → Hotkeys)
+        Services.Hotkeys.Attach(_hwnd); // the player's own keys (Tools → My saves → Hotkeys)
         src.AddHook((IntPtr hwnd, int msg, IntPtr wp, IntPtr lp, ref bool handled) =>
         {
             if (msg == 0x0312 && Services.Hotkeys.Pressed(wp.ToInt32())) { handled = true; return IntPtr.Zero; }
@@ -589,6 +704,15 @@ public partial class MainWindow : Window
     private System.Windows.Threading.DispatcherTimer? _deskTimer;
     private Guid? _lastDesk;
     private bool _exiting;
+    /// <summary>The catalog refresh started at launch; the variants check (and the shots mode's links report) wait for it.</summary>
+    private Task? _catalogRefresh;
+
+    /// <summary>The new version is in place and started: close this one for good (not to the tray).</summary>
+    public void ExitForUpdate()
+    {
+        _exiting = true;
+        Application.Current.Shutdown();
+    }
 
     /// <summary>Turns Funky Desktops on/off. Off always puts every icon back.</summary>
     public void SetDesktops(bool on)
@@ -640,7 +764,7 @@ public partial class MainWindow : Window
         catch { /* never break the launcher because of the desktop */ }
     }
 
-    /// <summary>"Play …" in the tray menu (free since 27.11, not in the Nexus version).</summary>
+    /// <summary>"Play …" in the tray menu.</summary>
     private bool TrayPlayOn => Settings.TrayPlay && !AppConfig.NexusEdition;
     private bool TrayOn => Settings.DesktopsOn || TrayPlayOn || TrayItems.List.Count > 0;
 
@@ -771,6 +895,13 @@ public partial class MainWindow : Window
     }
 
     /// <summary>Install / verify page of the selected modlist (opened from the library).</summary>
+    /// <summary>from PLAY — the player chose to switch on the mods of an expansion found in the game.</summary>
+    public void ShowSetupEnableDlc(string dlcId)
+    {
+        ShowSetup();
+        if (Page.Content == _setup) _ = _setup.EnableDlcAsync(dlcId);
+    }
+
     public void ShowSetup(bool startVerify = false)
     {
         if (Selected.Installer == "gta") { Views.GtaWindow.Show(this, Settings, Selected); _library.Refresh(); return; }

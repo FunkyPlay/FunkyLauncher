@@ -38,14 +38,6 @@ public static class PcCheck
 {
     // ---------- reading the PC ----------
 
-    /// <summary>Video memory of the main video card in GB (0 = unknown). For the light version's recommendation.</summary>
-    public static double VramGb()
-    {
-        var h = new HardwareInfo();
-        try { ReadGpu(h); } catch { }
-        return h.VramGb;
-    }
-
     public static HardwareInfo Read(string installDir)
     {
         var h = new HardwareInfo { Windows64 = Environment.Is64BitOperatingSystem, WindowsBuild = Environment.OSVersion.Version.Build };
@@ -118,6 +110,14 @@ public static class PcCheck
                 if (w > h.ScreenWidth) { h.ScreenWidth = w; h.ScreenHeight = Convert.ToInt32(v["CurrentVerticalResolution"] ?? 0); }
             }
         });
+    }
+
+    /// <summary>(the report's summary): the type and free space of the disk a folder is on.</summary>
+    public static (bool? Ssd, long Free) Disk(string path)
+    {
+        var h = new HardwareInfo();
+        ReadDisk(h, path);
+        return (h.Ssd, h.FreeBytes);
     }
 
     private static void ReadDisk(HardwareInfo h, string installDir)

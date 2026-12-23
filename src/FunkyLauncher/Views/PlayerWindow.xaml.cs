@@ -37,7 +37,7 @@ public partial class PlayerWindow : Window
         _timer.Tick += (_, _) => Tick();
         // A click on the bar (not on the thumb) is handled by the Slider itself (IsMoveToPointEnabled), so a handler
         // set in XAML never ran: the bar was not marked as held, the timer put the old time back before the button went
-        // up, and the seek went to the old place (Funky 05.12: "a single click does not always seek").
+        // up, and the seek went to the old place.
         Timeline.AddHandler(PreviewMouseLeftButtonDownEvent, new MouseButtonEventHandler(Timeline_Down), true);
         Loaded += (_, _) => { if (PlayerEngine.Ready) StartEngine(); else ShowSetup(); };
     }
@@ -82,7 +82,7 @@ public partial class PlayerWindow : Window
         SetupProgress.Visibility = Visibility.Visible;
         try
         {
-            await PlayerEngine.EnsureAsync(new Progress<(string Step, int Percent)>(p =>
+            await PlayerEngine.EnsureAsync(new UiProgress<(string Step, int Percent)>(p =>
             {
                 SetupStatus.Text = p.Step + (p.Percent is > 0 and < 100 ? $": {p.Percent}%" : "");
                 SetupProgress.Value = p.Percent;
@@ -92,7 +92,7 @@ public partial class PlayerWindow : Window
         }
         catch (Exception ex)
         {
-            SetupStatus.Text = Loc.F("player.setup.error", ex.Message);
+            SetupStatus.Text = Loc.F("player.setup.error", FunkyLauncher.Core.PlayerError.Reason(ex));
             SetupButton.IsEnabled = true;
         }
     }
@@ -115,10 +115,10 @@ public partial class PlayerWindow : Window
                     if (_startFile != null) OpenFile(_startFile);
                     else if (first != null) Message.Text = Loc.T("player.pick");
                 }
-                catch (Exception ex) { Message.Text = Loc.F("player.setup.error", ex.Message); }
+                catch (Exception ex) { Message.Text = Loc.F("player.setup.error", FunkyLauncher.Core.PlayerError.Reason(ex)); }
             };
         }
-        catch (Exception ex) { Message.Text = Loc.F("player.setup.error", ex.Message); }
+        catch (Exception ex) { Message.Text = Loc.F("player.setup.error", FunkyLauncher.Core.PlayerError.Reason(ex)); }
     }
 
     private void SetControls(bool on)
@@ -234,7 +234,7 @@ public partial class PlayerWindow : Window
         if (e.Key == Key.Escape && _framing) { StopFraming(); e.Handled = true; return; }
         var handled = true;
         var shift = (Keyboard.Modifiers & ModifierKeys.Shift) != 0;
-        // the window sees the keys first, so the bar and the buttons do not take the arrows (Funky 05.12):
+        // the window sees the keys first, so the bar and the buttons do not take the arrows:
         // every press (and every repeat while held) is one frame, playing or not; Shift = 5 s
         switch (e.Key)
         {
@@ -280,7 +280,7 @@ public partial class PlayerWindow : Window
         FastButton.IsEnabled = ExactButton.IsEnabled = ShortsButton.IsEnabled = ShortsPadButton.IsEnabled = _mpv != null && _in.HasValue && _out.HasValue;
     }
 
-    // ---------- start / end typed in (Funky 05.12) ----------
+    // ---------- start / end typed in ----------
 
     private void MarkBox_KeyDown(object sender, KeyEventArgs e)
     {
@@ -329,14 +329,14 @@ public partial class PlayerWindow : Window
             _lastFolder = Clipper.ClipsDir;
             FolderButton.Visibility = Visibility.Visible;
         }
-        catch (Exception ex) { Message.Text = Loc.F("player.cut.error", ex.Message); }
+        catch (Exception ex) { Message.Text = Loc.F("player.cut.error", FunkyLauncher.Core.PlayerError.Reason(ex)); }
         ShowMarks();
     }
 
-    // ---------- Shorts 9:16 (Funky 05.12: he places the frame himself) ----------
+    // ---------- Shorts 9:16 ----------
 
     private bool _framing;
-    // the frame, kept between uses (Funky 05.12: 9:16 often cuts off what matters): its width / height, from 9:16 up to
+    // the frame, kept between uses: its width / height, from 9:16 up to
     // the whole picture, and where its centre stands (a share of the picture's width / height)
     private double _ratio = 9 / 16.0;
     private double _cx = 0.5, _cy = 0.5;
@@ -577,14 +577,14 @@ public partial class PlayerWindow : Window
             _lastFolder = Clipper.ClipsDir;
             FolderButton.Visibility = Visibility.Visible;
         }
-        catch (Exception ex) { Message.Text = Loc.F("player.cut.error", ex.Message); }
+        catch (Exception ex) { Message.Text = Loc.F("player.cut.error", FunkyLauncher.Core.PlayerError.Reason(ex)); }
         ShowMarks();
     }
 
     private void Frame_Click(object sender, RoutedEventArgs e)
     {
         if (_mpv == null || _file == null) return;
-        Directory.CreateDirectory(Clipper.FramesDir);
+        SafeFile.CreateDir(Clipper.FramesDir);
         var name = $"{Path.GetFileNameWithoutExtension(_file)} {Clipper.Stamp(_mpv.Position).Replace(':', '.')}.png";
         var file = Path.Combine(Clipper.FramesDir, name);
         _mpv.Screenshot(file);
@@ -607,8 +607,8 @@ public partial class PlayerWindow : Window
             Clipboard.SetImage(bmp);
             Message.Text = Loc.T("player.copy.done");
         }
-        catch (Exception ex) { Message.Text = Loc.F("player.cut.error", ex.Message); }
-        try { File.Delete(tmp); } catch { }
+        catch (Exception ex) { Message.Text = Loc.F("player.cut.error", FunkyLauncher.Core.PlayerError.Reason(ex)); }
+        try { SafeFile.Delete(tmp); } catch { }
     }
 
     private void Folder_Click(object sender, RoutedEventArgs e) { if (_lastFolder != null) PlayService.OpenFolder(_lastFolder); }

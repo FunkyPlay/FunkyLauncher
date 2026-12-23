@@ -7,7 +7,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №71 (free since 27.11; Legal 19.11): the warning "the game version changed" at PLAY was always free.
+/// №71: the warning "the game version changed" at PLAY was always free.
 /// This checks ahead — at start and every 6 hours — makes a save backup when it notices a change, and explains
 /// how the player can turn off automatic updates in the game client's own settings. It never blocks updates, never edits
 /// client files, never downloads or hands out older game versions and promises nothing about the modlist working.
@@ -22,7 +22,7 @@ public static class GameWatch
         var t = new DispatcherTimer { Interval = TimeSpan.FromHours(6) };
         t.Tick += async (_, _) => await CheckAllAsync(notify: true);
         t.Start();
-        if (Environment.GetCommandLineArgs().Any(a => a.Equals("--shots", StringComparison.OrdinalIgnoreCase))) return; // pictures only
+        if (FunkyLauncher.Core.DevShots.On) return; // pictures only
         _ = Task.Delay(TimeSpan.FromSeconds(90)).ContinueWith(_ => Application.Current?.Dispatcher.BeginInvoke(async () => await CheckAllAsync(notify: true)));
     }
 

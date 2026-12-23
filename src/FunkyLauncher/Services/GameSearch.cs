@@ -10,7 +10,7 @@ namespace FunkyLauncher.Services;
 public sealed record FoundGame(string Dir, string Version);
 
 /// <summary>
-/// 0.1.19 automatic game search (Funky 21.11: "variant 2 is needed too"). The game is recognised by its exe and the
+/// 0.1.19 automatic game search. The game is recognised by its exe and the
 /// exe's version — never by where it came from. Places: the folders other game apps record (uninstall entries, their
 /// install manifests and registry keys), then the usual folders on every fixed drive ("Games", "Игры", Program Files…)
 /// up to three levels deep — with a time limit, never the whole drive. Several copies — the player picks one.

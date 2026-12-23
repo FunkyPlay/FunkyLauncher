@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.IO;
 using System.Text;
 using System.Text.Json.Nodes;
@@ -10,7 +10,7 @@ using FunkyLauncher.Services;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №11 (free since 27.11) graphics presets in one click (Quality / Balance / Performance) — the game's own settings file is changed,
+/// №11 graphics presets in one click (Quality / Balance / Performance) — the game's own settings file is changed,
 /// the player's file is kept once as "*.funky-before" and can be put back. №12 the preset picked by the PC check.
 /// Supported now: the one-folder-per-save game (UserSettings.json) and the .fos game (…Prefs.ini). Others: a message.
 /// </summary>
@@ -131,7 +131,7 @@ public static class Graphics
                 n++;
             }
         }
-        File.WriteAllText(file, root.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
+        SafeFile.WriteAllText(file, root.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
         return n;
     }
 
@@ -167,7 +167,7 @@ public static class Graphics
         if (!File.Exists(file)) throw new InvalidOperationException(Ui.T("Файла настроек игры ещё нет. Запусти игру один раз: ", "The game's settings file isn't there yet. Start the game once: ") + file);
         if (Ui.GameRunning(m)) throw new InvalidOperationException(Ui.T("Сначала закрой игру.", "Close the game first."));
         var before = file + ".funky-before";
-        if (!File.Exists(before)) File.Copy(file, before); // the player's own settings, kept once
+        if (!File.Exists(before)) SafeFile.Copy(file, before, overwrite: false); // the player's own settings, kept once
         var level = Array.IndexOf(Names, preset);
         var n = KindOf(m) == Kind.Json ? ApplyJson(file, level) : ApplyFo4(file, level);
         BuildData.Current.Preset[m.Id] = preset; BuildData.Save();
@@ -181,7 +181,7 @@ public static class Graphics
         var file = SettingsFile(m);
         if (file == null || !File.Exists(file + ".funky-before")) return Ui.T("Возвращать нечего: пресет ещё не включали.", "Nothing to put back: no preset was applied.");
         if (Ui.GameRunning(m)) throw new InvalidOperationException(Ui.T("Сначала закрой игру.", "Close the game first."));
-        File.Copy(file + ".funky-before", file, overwrite: true);
+        SafeFile.Copy(file + ".funky-before", file);
         BuildData.Current.Preset.Remove(m.Id); BuildData.Save();
         return Ui.T("Твои прежние настройки возвращены.", "Your previous settings are back.");
     }
@@ -200,7 +200,7 @@ public static class Graphics
             _ => "performance",
         };
         if (hw.RamGb > 0 && hw.RamGb < 16 && preset == "quality") preset = "balance";
-        var why = $"{hw.Gpu} · {hw.VramGb:0} " + Ui.T("ГБ видеопамяти", "GB VRAM") + $" · {hw.RamGb:0} " + Ui.T("ГБ ОЗУ", "GB RAM") +
+        var why = $"{hw.Gpu} · {hw.VramGb:0} " + Core.Loc.T("graphics.vram") + $" · {hw.RamGb:0} " + Core.Loc.T("graphics.ram") +
                   (hw.ScreenWidth > 0 ? $" · {hw.ScreenWidth}×{hw.ScreenHeight}" : "");
         return (preset, why);
     }
@@ -222,7 +222,7 @@ public static class Graphics
         var cur = BuildData.Current.Preset.TryGetValue(m.Id, out var c) ? c : "";
         root.Children.Add(Ui.Text(Ui.T("Меняются настройки самой игры (тени, туман, отражения, дальность…). Твои прежние настройки сохраняются один раз: их можно вернуть.",
             "The game's own settings change (shadows, fog, reflections, distance…). Your previous settings are kept once and can be put back."), bottom: 6));
-        // iOS style (Design 11.12): the preset as a segment (the picked one glass, not pink), "Put my settings back" a quiet button
+        // iOS style: the preset as a segment (the picked one glass, not pink), "Put my settings back" a quiet button
         var row = Ui.Row(Ui.Segment(Names.Select(p => (Label(p), cur == p, (Action)(() =>
             {
                 try { status.Text = Apply(m, p); Fill(root); }

@@ -7,7 +7,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №57 (free since 28.11, Funky) the player's own hotkeys — for now "back up saves now". Keys work in the whole of
+/// №57 the player's own hotkeys — for now "back up saves now". Keys work in the whole of
 /// Windows while the launcher runs (also in the tray). Not in the Nexus version.
 /// </summary>
 public static class SaveKeys
@@ -24,7 +24,7 @@ public static class SaveKeys
         foreach (var a in Actions) Apply(a);
         BuildTools.Add("keys", "⌨", () => Ui.T("Горячие клавиши", "Hotkeys"),
             () => Ui.T("Бэкап сохранений и перезапуск зависшей игры, одной клавишей, прямо из игры.", "Back up your saves and restart a hung game, with one key, right from the game."),
-            () => { var r = new StackPanel(); Fill(r); return r; }, "settings"); // 28.11: in Settings
+            () => { var r = new StackPanel(); Fill(r); return r; }, "settings"); // in Settings
     }
 
     public static string Get(string id) =>

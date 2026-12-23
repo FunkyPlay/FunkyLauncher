@@ -30,7 +30,10 @@ public sealed class AddonWindow : Window
         ResizeMode = ResizeMode.NoResize;
         Background = (Brush)Application.Current.FindResource("Bg");
         Foreground = (Brush)Application.Current.FindResource("Text");
-        Content = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = new Border { Padding = new Thickness(28, 24, 28, 24), Child = _body } };
+        var help = HelpButtons.Make(this, 36); // "Support" and "Report a flaw" while this window holds the launcher
+        help.Margin = new Thickness(28, 0, 28, 18);
+        DockPanel.SetDock(help, Dock.Bottom);
+        Content = new DockPanel { Children = { help, new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = new Border { Padding = new Thickness(28, 24, 28, 24), Child = _body } } } };
         Closing += (_, e) => { if (_busy) e.Cancel = true; };
         if (AddonService.Prefs(s, a).On) ShowOptions(); else ShowConfirm();
     }
@@ -58,7 +61,9 @@ public sealed class AddonWindow : Window
     {
         _body.Children.Clear();
         _body.Children.Add(Text(Loc.T("addon.confirm.title"), 22, bold: true));
-        _body.Children.Add(Text(Loc.T("addon.confirm.text")));
+        // where 18+ is part of the modlist, no "it is not part of the main modlist"
+        // in the build, the words follow the modlist's data; the separate pack (Neon's scenes) keeps "sexual content"
+        _body.Children.Add(Text(Loc.T(!ModChoices.AdultInBuild(_m) ? "addon.confirm.text" : _m.SexualThemes == false ? "addon.confirm.text.inbuild" : "addon.confirm.text.inbuild.sexual")));
         _body.Children.Add(new Border
         {
             Background = (Brush)FindResource("PinkSoft"), CornerRadius = new CornerRadius(12), Padding = new Thickness(14, 12, 14, 4), Margin = new Thickness(0, 4, 0, 16),
@@ -105,7 +110,7 @@ public sealed class AddonWindow : Window
             var status = st.Installed && st.Enabled ? Loc.T("addon.mod.ok") : st.Installed ? Loc.T("addon.mod.off") : Loc.T("addon.mod.new");
             list.Children.Add(new TextBlock
             {
-                Text = $"{(st.Mod.Level == 2 ? "②" : "①")}  {Services.ModChoices.CleanName(st.Mod.DisplayName.ToString())}: {status}",
+                Text = $"{(st.Mod.Level == 2 ? "②" : "①")}  {Services.ModChoices.CleanName(st.Mod.DisplayName.ToString(), st.Mod.Nexus.ModId)}: {status}",
                 FontSize = 12.5, Margin = new Thickness(0, 0, 0, 4), TextWrapping = TextWrapping.Wrap,
                 Foreground = st.Installed && st.Enabled ? (Brush)FindResource("Cyan") : (Brush)FindResource("Muted"),
             });
@@ -118,7 +123,7 @@ public sealed class AddonWindow : Window
         var off = Btn(Loc.T("addon.disable"), false, (_, _) =>
         {
             try { AddonService.Disable(_s, _m, _a); ShowOptions(); Status(Loc.T("addon.disabled")); }
-            catch (Exception ex) { message.Text = ex.Message; }
+            catch (Exception ex) { message.Text = PlayerError.Say(ex); }
         });
         off.Visibility = prefs.On ? Visibility.Visible : Visibility.Collapsed;
         var close = Btn(Loc.T("addon.close"), false, (_, _) => Close());
@@ -143,7 +148,8 @@ public sealed class AddonWindow : Window
         SetBusy(true);
         try
         {
-            var progress = new Progress<string>(t => message.Text = t);
+            var progress = new UiProgress<string>(t => message.Text = t);
+            AddonService.NewRun("pack " + _a.AddonId);
             var r = await AddonService.InstallAsync(_s, _m, _a, level2, progress, CancellationToken.None);
             var manualLeft = 0;
             if (r.NeedManual.Count > 0)
@@ -156,15 +162,18 @@ public sealed class AddonWindow : Window
             }
             ShowOptions();
             var lines = new List<string>();
-            if (manualLeft > 0) lines.Add(Loc.F("addon.notdownloaded", manualLeft));
             if (r.Errors.Count > 0) lines.Add(Loc.F("addon.errors", string.Join("\n", r.Errors)));
-            Status(lines.Count == 0 ? Loc.F("addon.done", Loc.Mods(r.Installed)) : string.Join("\n\n", lines));
-            if (manualLeft > 0) _body.Children.Add(NexusLink());
+            Status(lines.Count == 0 && manualLeft == 0 ? Loc.F("addon.done", Loc.Mods(r.Installed)) : string.Join("\n\n", lines));
+            if (manualLeft > 0)
+            {
+                _body.Children.Add(TodoCard.Make("", Loc.F("addon.notdownloaded", manualLeft), null, null)); // it must stand out
+                _body.Children.Add(NexusLink());
+            }
         }
         catch (Exception ex)
         {
             ShowOptions();
-            Status(ex.Message);
+            Status(PlayerError.Say(ex));
         }
         finally { SetBusy(false); }
     }

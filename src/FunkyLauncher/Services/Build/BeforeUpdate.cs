@@ -8,7 +8,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №39 (free since 27.11): as soon as a new modlist version appears, a save backup "before the update
+/// №39: as soon as a new modlist version appears, a save backup "before the update
 /// to X" is made (so it is there before the player presses Update); after the update the saves go back to it in one
 /// click. It is a manual backup, so rotation never removes it. The modlist files themselves are not rolled back.
 /// </summary>
@@ -38,8 +38,8 @@ public static class BeforeUpdate
     public static async Task CheckAsync()
     {
         if (_busy) return;
-        // --shots (pictures for the design team) only draws the pages: no backups of the player's saves (21.11)
-        if (Environment.GetCommandLineArgs().Any(a => a.Equals("--shots", StringComparison.OrdinalIgnoreCase))) return;
+        // --shots (pictures for the design team) only draws the pages: no backups of the player's saves
+        if (FunkyLauncher.Core.DevShots.On) return;
         _busy = true;
         try
         {

@@ -9,22 +9,22 @@ using FunkyLauncher.Services;
 namespace FunkyLauncher.Views;
 
 /// <summary>
-/// 01.12 Funky (17): "About" inside the launcher — the same text as the site page (Copywriter 27.11, Legal "can" with edits,
-/// «Страница «О проекте» — RU и EN (27.11).md»), Design's r2_about layout. The donation block stays hidden until Funky's
-/// command. Not in the Nexus version (Legal 27.11).
+/// Funky (17): "About" inside the launcher — the same text as the site page (we "can" with edits,
+/// «Страница «О проекте» — RU и EN.md»), our r2_about layout. The donation block stays hidden until Funky's
+/// command. Not in the Nexus version.
 /// </summary>
 public sealed class AboutView : UserControl
 {
     private readonly MainWindow _main;
     private bool _more, _terms;
 
-    /// <summary>Quest 2 (Funky 01.12, 27): the sites of each modlist from the catalog ("sites"), in the home order; until the
+    /// <summary>Quest 2: the sites of each modlist from the catalog ("sites"), in the home order; until the
     /// online catalog has them — the PlayGround pages (Russian only).</summary>
     internal static (string Name, string Url)[] Rates
     {
         get
         {
-            string[] order = { "starfield", "fallout4", "neon-nights", "gta5" };
+            string[] order = { "starfield", "fallout4", "neon-nights", "neon-nights-251", "gta5" };
             var list = Catalog.Items.OrderBy(m => Array.IndexOf(order, m.Id) is var i && i < 0 ? 99 : i)
                 .SelectMany(m => m.Sites.Where(s => s.Url.StartsWith("https://") && (s.Lang.Length == 0 || s.Lang == Loc.Lang))
                     .Select(s => (GameOf(m) + " · " + s.Name, s.Url))).ToArray();
@@ -54,8 +54,8 @@ public sealed class AboutView : UserControl
 
     /// <summary>Quest 3: the bot in its "for the video" mode — empty until the bots' chat switches the intake on (then the button shows).</summary>
     public const string ClipUrl = "https://t.me/FunkyLauncherBot?start=clip";
-    /// <summary>11.12 (Advisor, Legal): the clip intake goes through the Telegram bot, so the English launcher has none.</summary>
-    public static bool ClipsOn => ClipUrl.Length > 0 && Loc.Lang != "en"; // the bots 01.12: the intake is on (Funky "да, включай")
+    /// <summary>the clip intake goes through the Telegram bot, so the English launcher has none.</summary>
+    public static bool ClipsOn => ClipUrl.Length > 0 && Loc.Lang != "en"; // the bots 01.12: the intake is on
 
     public AboutView(MainWindow main)
     {
@@ -68,7 +68,7 @@ public sealed class AboutView : UserControl
     private Brush Res(string key) => (Brush)FindResource(key);
     private Style St(string key) => (Style)FindResource(key);
 
-    // iOS style (Design 11.12): group heads in small capitals (GroupHead), body text 13/300, plain glass cards, links #9FE9FF
+    // iOS style: group heads in small capitals (GroupHead), body text 13/300, plain glass cards, links #9FE9FF
     private TextBlock Kicker(string text) => new() { Text = text.ToUpperInvariant(), Style = St("GroupHead"), Margin = new Thickness(0, 0, 0, 10) };
     private TextBlock Para(string text, double top = 8) => new() { Text = text, Style = St("BodyText"), LineHeight = 20, Margin = new Thickness(0, top, 0, 0) };
     private Border Card(UIElement child, Thickness? margin = null) =>
@@ -85,7 +85,7 @@ public sealed class AboutView : UserControl
     public void Refresh()
     {
         var root = new StackPanel { Margin = new Thickness(6, 18, 26, 26) };
-        root.Children.Add(new TextBlock { Text = T("Кто за этим стоит", "Who's behind this"), FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 37, Margin = new Thickness(6, 0, 0, 0) }); // Design 11.12: aligned with Settings
+        root.Children.Add(new TextBlock { Text = T("Кто за этим стоит", "Who's behind this"), FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 37, Margin = new Thickness(6, 0, 0, 0) }); // aligned with Settings
         root.Children.Add(new TextBlock { Text = T("Проект делает один человек. Поэтому честно: стабильность это долго.", "One person makes this project. So, honestly: stability takes time."), FontSize = 13, FontWeight = FontWeights.Light, Foreground = Res("Secondary"), Margin = new Thickness(6, 2, 0, 18) });
 
         var grid = new Grid();
@@ -106,7 +106,7 @@ public sealed class AboutView : UserControl
         foreach (var (k, v) in new[]
         {
             (T("Отряд", "Party"), T("соло, в помощниках нейросети и бот поддержки", "solo, with AI tools and a support bot as helpers")),
-            (T("Локации", "Locations"), "Starfield · Fallout\u00A04 · Cyberpunk\u00A02077 · GTA\u00A0V"), // the home order (Funky: not about Cyberpunk)
+            (T("Локации", "Locations"), "Starfield · Fallout\u00A04 · Cyberpunk\u00A02077 · GTA\u00A0V"), // the home order
             (T("Главный квест", "Main quest"), T("чтобы моды ставились без мучений и игра не падала", "mods that install without pain and a game that doesn't crash")),
             (T("Цена", "Price"), T("лаунчер и сборки бесплатные", "the launcher and the modlists are free")),
         })
@@ -115,10 +115,10 @@ public sealed class AboutView : UserControl
             row.Children.Add(new TextBlock { Text = k, FontSize = 13, FontWeight = FontWeights.Light, Foreground = Res("Secondary"), Width = 110 });
             row.Children.Add(new TextBlock { Text = v, FontSize = 13, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Right });
             sheet.Children.Add(new Border { BorderBrush = Res("LineSoft"), BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(0, 11, 0, 11), Child = row });
-            if (k == T("Локации", "Locations")) // Funky 01.12 (28): what comes next, and a way to have a say
+            if (k == T("Локации", "Locations")) // (28): what comes next, and a way to have a say
             {
                 var soon = new StackPanel { Margin = new Thickness(110, -4, 0, 10), HorizontalAlignment = HorizontalAlignment.Right };
-                // 11.12 Funky (via the Advisor): "this game is next" — Witcher 3 is the next one, the vote is about the game after it.
+                // "this game is next" — Witcher 3 is the next one, the vote is about the game after it.
                 // Only "coming", no dates or details.
                 soon.Children.Add(new TextBlock { Text = T("Скоро: The Witcher\u00A03", "Coming: The Witcher\u00A03"), FontSize = 13, Foreground = Res("Text2"), HorizontalAlignment = HorizontalAlignment.Right });
                 var vote = Link(T("Голосуй, какую игру делаем следующей\u00A0→", "Vote for the next game\u00A0→"), () => _main.ShowToolPage("vote"));
@@ -128,7 +128,7 @@ public sealed class AboutView : UserControl
             }
         }
         var left = Card(sheet);
-        left.VerticalAlignment = VerticalAlignment.Stretch; // Design 01.12: both top cards the same height
+        left.VerticalAlignment = VerticalAlignment.Stretch; // both top cards the same height
         grid.Children.Add(left);
 
         var right = new Grid();
@@ -161,7 +161,7 @@ public sealed class AboutView : UserControl
         grid.Children.Add(right);
         root.Children.Add(grid);
 
-        // Side quests (Funky 01.12, round 2; Design r3): three cards in a row, no "Feedback"
+        // Side quests: three cards in a row, no "Feedback"
         root.Children.Add(new TextBlock { Text = T("Побочные квесты: как помочь проекту", "Side quests: how to help the project"), FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 22, Margin = new Thickness(0, 14, 0, 2) });
         root.Children.Add(new TextBlock { Text = T("Платить за это не нужно.", "None of these cost money."), FontSize = 13, FontWeight = FontWeights.Light, Foreground = Res("Secondary"), Margin = new Thickness(0, 0, 0, 14) });
         var qs = new System.Windows.Controls.Primitives.UniformGrid { Columns = ClipsOn ? 3 : 2, Margin = new Thickness(0, 0, -16, 0) };
@@ -213,7 +213,7 @@ public sealed class AboutView : UserControl
             qs.Children.Add(Quest(3, T("Поделись моментом", "Share a moment"), T("Красивый кадр или смешной случай из игры? Пришли клип или снимок: он может попасть в наше видео.", "A beautiful shot or a funny moment from the game? Send a clip or a screenshot: it may end up in our video."), clip));
         }
         root.Children.Add(qs);
-        if (_terms && ClipsOn) // the conditions, word for word (Legal 27.11)
+        if (_terms && ClipsOn) // the conditions, word for word
             root.Children.Add(Card(new StackPanel { Children = {
                 Kicker(T("Квест 3 · Условия", "Quest 3 · Terms")),
                 Para(T("Есть красивый кадр или смешной случай из игры? Пришли клип или снимок в @FunkyLauncherBot с подписью «в ролик». Бот сначала покажет условия: пока ты не нажмёшь «Согласен(на)», файл мы не сохраняем и не используем. Хочешь, чтобы тебя подписали, добавь в подпись «ник: …». Понравившийся клип может попасть в наше видео или пост.",

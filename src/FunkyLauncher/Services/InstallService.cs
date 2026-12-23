@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Text.RegularExpressions;
 using FunkyLauncher.Core;
 
@@ -22,7 +22,7 @@ public static partial class InstallService
 
         if (WabbajackService.FindCli() == null)
         {
-            var dl = new Progress<int>(p => progress.Report(new InstallProgress(Loc.F("inst.wj.download", p), 0, 0, null)));
+            var dl = new UiProgress<int>(p => progress.Report(new InstallProgress(Loc.F("inst.wj.download", p), 0, 0, null)));
             await WabbajackService.DownloadAsync(dl, token);
             progress.Report(new InstallProgress(Loc.T("inst.wj.extract"), 0, 0, null));
         }
@@ -31,20 +31,38 @@ public static partial class InstallService
         if (file == null && !string.IsNullOrEmpty(ml.WabbajackUrl))
         {
             file = Settings.CachedWabbajack(ml);
-            var dl = new Progress<int>(p => progress.Report(new InstallProgress(Loc.F("inst.list.download", p), 0, 0, null)));
+            var dl = new UiProgress<int>(p => progress.Report(new InstallProgress(Loc.F("inst.list.download", p), 0, 0, null)));
             await WabbajackService.DownloadFileAsync(ml.WabbajackUrl, file, dl, token);
         }
-        return file ?? throw new InvalidOperationException(Loc.T("check.modlist.no"));
+        return file ?? throw new PlayerError(Loc.T("check.modlist.no"));
     }
 
     /// <param name="targetDir">Install folder; null = the current one. Updates go into a new folder.</param>
+    /// <summary>the folder already holds a modlist (Mod Organizer or its "mods" folder), with or without our marker.</summary>
+    /// <summary>the modlist's folder holds this modlist installed by the launcher (marker with its id).</summary>
+    public static bool OwnInstall(Settings s, Modlist ml)
+    {
+        var f = Path.Combine(s.InstallDir(ml), Settings.MarkerName);
+        try { return Settings.IsInstalledIn(s.InstallDir(ml)) && System.Text.Json.JsonDocument.Parse(File.ReadAllText(f)).RootElement.GetProperty("modlist").GetString() == ml.Id; }
+        catch { return false; }
+    }
+
+    public static bool HoldsModlist(string dir) =>
+        Directory.Exists(dir) && (File.Exists(Path.Combine(dir, "ModOrganizer.exe")) || Directory.Exists(Path.Combine(dir, "mods")));
+
     /// <summary>0.1.27: the last Wabbajack line about a failed secure connection (SSL) in this install, if any.</summary>
     public static string? LastNetError { get; private set; }
 
     public static async Task<(InstallOutcome Outcome, int ExitCode, int Manual)> RunAsync(
-        Settings settings, Modlist ml, IProgress<InstallProgress> progress, CancellationToken token, string? targetDir = null)
+        Settings settings, Modlist ml, IProgress<InstallProgress> progress, CancellationToken token, string? targetDir = null,
+        bool overOwnInstall = false)
     {
         LastNetError = null;
+        // Wabbajack's install deletes everything in the folder that is not in its list (the player's own mods,
+        // profiles, settings) without asking. Never run it over a modlist that is already there, whatever folder the player chose.
+        // The one exception: CONTINUE of a first install this launcher started in this folder and that stopped (no marker yet).
+        // the player's own install of this modlist (our marker) may be reinstalled after the window "what will be erased".
+        if (HoldsModlist(targetDir ?? settings.InstallDir(ml)) && !(targetDir == null && (settings.Interrupted(ml) || overOwnInstall && OwnInstall(settings, ml)))) throw new PlayerError(Loc.T("inst.wj.overinstall"));
         string file;
         try { file = await PrepareAsync(settings, ml, progress, token); }
         catch (OperationCanceledException) { return (InstallOutcome.Cancelled, -1, 0); }
@@ -56,8 +74,8 @@ public static partial class InstallService
         var total = WabbajackService.CountArchives(file);
         var installDir = targetDir ?? settings.InstallDir(ml);
         var downloads = settings.DownloadsDir(ml);
-        Directory.CreateDirectory(installDir);
-        Directory.CreateDirectory(downloads);
+        SafeFile.CreateDir(installDir);
+        SafeFile.CreateDir(downloads);
         // pin the archives folder so a future update (new install folder) reuses these archives
         if (!settings.DownloadDirs.ContainsKey(ml.Id)) { settings.DownloadDirs[ml.Id] = downloads; settings.Save(); }
 

@@ -13,12 +13,15 @@ namespace FunkyLauncher.Services;
 public static class ReportService
 {
     private const long MaxFile = 5L * 1024 * 1024;
-    /// <summary>10.12: the whole report stays mailable: files past 60 MB in all are left out (the newest go in first).</summary>
+    /// <summary>the whole report stays mailable: files past 60 MB in all are left out (the newest go in first).</summary>
     private const long MaxTotal = 60L * 1024 * 1024;
     private static long _total;
+    /// <summary>the player has adult mods whose names are hidden: packed files (zip, 7z, dumps) stay out, their insides cannot be masked.</summary>
+    private static bool _noPacked;
 
     /// <param name="folder">Where the zip goes: the Desktop; a developer test (--test-install --report) passes its own folder.</param>
-    public static async Task<string> CreateAsync(Settings settings, Modlist ml, CancellationToken token, string? folder = null)
+    /// <param name="context">where the report comes from ("The game did not start: …"), for summary.txt.</param>
+    public static async Task<string> CreateAsync(Settings settings, Modlist ml, CancellationToken token, string? folder = null, string? context = null)
     {
         var name = $"FunkyLauncher-report-{DateTime.Now:yyyyMMdd-HHmm}.zip";
         var target = Path.Combine(folder ?? Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), name);
@@ -39,7 +42,20 @@ public static class ReportService
         await Task.Run(() =>
         {
             _total = 0;
-            using var zip = ZipFile.Open(target, ZipArchiveMode.Create);
+            // the summary and the mod list first, so they always fit under the size cap; the adult
+            // mods the player added are hidden in every file of the report, not only in mods.txt
+            var parts = ReportSummary.Build(settings, ml, game, context);
+            _noPacked = parts.HiddenNames.Count > 0;
+            ReportMask.Hidden = ReportMask.HiddenNames(ml.Id).Concat(parts.HiddenNames).Distinct(StringComparer.OrdinalIgnoreCase)
+                .OrderByDescending(n => n.Length).ToList();
+            SafeFile.Guard(target); using var zip = ZipFile.Open(target, ZipArchiveMode.Create);
+            foreach (var (entry, text) in new[] { ("summary.txt", parts.Summary), ("mods.txt", parts.Mods) })
+            {
+                var bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(ReportMask.Text(text).Replace("\r\n", "\n").Replace("\n", "\r\n"))).ToArray();
+                using var w0 = zip.CreateEntry(entry).Open();
+                w0.Write(bytes, 0, bytes.Length);
+                _total += bytes.Length;
+            }
             var e = zip.CreateEntry("info.txt");
             using (var w = new StreamWriter(e.Open())) w.Write(ReportMask.Text(info.ToString()));
 
@@ -68,7 +84,7 @@ public static class ReportService
                 AddNewest(zip, "game-cet", Path.Combine(game.Path, "bin", "x64", "plugins", "cyber_engine_tweaks"), "*.log", 10, false);
                 AddNewest(zip, "game-red4ext", Path.Combine(game.Path, "red4ext", "logs"), "*.log", 5, false);
                 AddNewest(zip, "game-acr", Path.Combine(game.Path, "bin", "x64", "plugins", "AdvancedCrashReporter", "reports"), "*", 3, true);
-                // 10.12: redscript (why scripts did not compile) and GTA's script loaders, which write next to the game
+                // redscript (why scripts did not compile) and GTA's script loaders, which write next to the game
                 AddNewest(zip, "game-redscript", Path.Combine(game.Path, "r6", "logs"), "*.log", 3, false);
                 if (ml.Installer == "gta")
                 {
@@ -80,7 +96,7 @@ public static class ReportService
         return target;
     }
 
-    /// <summary>10.12 (chat Fallout 4): crash logs outside the modlist folder. F4SE and SFSE write their logs and the crash
+    /// <summary>(chat Fallout 4): crash logs outside the modlist folder. F4SE and SFSE write their logs and the crash
     /// loggers (Buffout 4 / Addictol, Crash Logger SF) their crash-*.log into Documents\My Games\&lt;game&gt;; Cyberpunk's own
     /// crash reporter keeps its reports in %LOCALAPPDATA%\REDEngine\ReportQueue (only their text files: no dump, save or screenshot).
     /// Only the newest files.</summary>
@@ -191,6 +207,7 @@ public static class ReportService
         {
             var fi = new FileInfo(file);
             if (!fi.Exists || fi.Length > MaxFile || _total + fi.Length > MaxTotal) return;
+            if (_noPacked && fi.Extension.ToLowerInvariant() is ".zip" or ".7z" or ".rar" or ".gz" or ".dmp" or ".mdmp") return;
             _total += fi.Length;
             // FileShare.ReadWrite: logs may still be open by the game or MO2
             using var src = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);

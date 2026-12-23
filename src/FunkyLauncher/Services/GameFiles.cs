@@ -5,7 +5,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services;
 
 /// <summary>
-/// 0.1.19 check of the game's key files before installing (Funky 21.11). Everything stays on this PC: nothing about
+/// 0.1.19 check of the game's key files before installing. Everything stays on this PC: nothing about
 /// the files is sent anywhere. A missing file is the only hard case (a row and a question before installing, "Install
 /// anyway" always works); a size or checksum that differs from the one known copy is only written to the launcher log —
 /// the same game version exists in several byte-different builds, a warning there would be a false alarm. The exe's

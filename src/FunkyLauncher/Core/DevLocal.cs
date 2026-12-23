@@ -5,7 +5,7 @@ using System.Net.Http;
 namespace FunkyLauncher.Core;
 
 /// <summary>
-/// Developer tests only (02.12, the Atomic update test): FUNKYLAUNCHER_ADDONS_LOCAL=&lt;a repository folder&gt; makes the
+/// Developer tests only: FUNKYLAUNCHER_ADDONS_LOCAL=&lt;a repository folder&gt; makes the
 /// launcher read the catalog, the packs and the addons files (dictionaries, own.zip) from that local folder instead of
 /// GitHub — a test branch then needs no push. Off in the Nexus version and when the variable is empty or the folder missing.
 /// </summary>
@@ -23,7 +23,7 @@ public static class DevLocal
     public static Stream? OpenAddon(string path)
     {
         if (Root is not { } r) return null;
-        var f = Path.Combine(r, "addons", path.Replace('/', Path.DirectorySeparatorChar));
+        var f = Path.Combine(r, "data", "addons", path.Replace('/', Path.DirectorySeparatorChar));
         return File.Exists(f) ? File.OpenRead(f) : null;
     }
 

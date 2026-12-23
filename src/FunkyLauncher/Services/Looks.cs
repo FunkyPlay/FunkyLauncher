@@ -9,13 +9,13 @@ using Microsoft.Win32;
 namespace FunkyLauncher.Services;
 
 /// <summary>
-/// №30 + №31 (free since 27.11, Funky): launcher themes — accent and background colours, set in the launcher's own
+/// №30 + №31: launcher themes — accent and background colours, set in the launcher's own
 /// brushes (at start before any window, and live) — and the player's own picture or video behind the home header.
-/// The six themes are by Design (24.11). Not in the Nexus version.
+/// The six themes are by us. Not in the Nexus version.
 /// </summary>
 public static class Looks
 {
-    // style v5 (Design 01.12): a theme changes only its pair of accents (and the window's soft spots); the background is the
+    // style v5: a theme changes only its pair of accents (and the window's soft spots); the background is the
     // common v5 one for every theme. OnDark: the text on the main button is white for darker accents (Ocean, Ruby, Cosmos).
     public static readonly Dictionary<string, (string Name, string En, string Pink, string PinkSoft, string Cyan, bool OnDark)> Accents = new()
     {
@@ -27,8 +27,8 @@ public static class Looks
         ["wasteland"] = ("Пустошь", "Wasteland", "#E8C547", "#3A300F", "#7CE38B", false),
     };
 
-    // iOS style (Design 11.12, mockups 5 and 5б): each theme's main-button gradient (also the switches when on), the window's
-    // top-right spot, the faint middle spot and the icon of the picked side menu row. Neon and Ocean are Design's exact values;
+    // iOS style: each theme's main-button gradient (also the switches when on), the window's
+    // top-right spot, the faint middle spot and the icon of the picked side menu row. Neon and Ocean are our exact values;
     // the other themes are worked out the same way from their gradient.
     public static readonly Dictionary<string, (string A, string B)> Fills = new()
     {
@@ -53,7 +53,7 @@ public static class Looks
         ["violet"] = ("Фиолетовый", "Violet", "#0B0712", "#130D1C", "#1A1326", "#261C38", "#2C2240"),
     };
 
-    /// <summary>The text colour on an accent button: white for the darker accents (Design 01.12), null = by brightness.</summary>
+    /// <summary>The text colour on an accent button: white for the darker accents, null = by brightness.</summary>
     public static Color? OnAccentFor(Color accent)
     {
         foreach (var a in Accents.Values)
@@ -126,7 +126,7 @@ public static class Looks
         root.Children.Clear();
         Brush? B(string key) => Application.Current?.TryFindResource(key) as Brush;
         Style? St(string key) => Application.Current?.TryFindResource(key) as Style;
-        // iOS style (Design 11.12, mockup 5): a quiet button (Picture or video…, Back to…), 32 high, radius 10
+        // iOS style: a quiet button (Picture or video…, Back to…), 32 high, radius 10
         Button Btn(string text, Action click)
         {
             var b = new Button { Content = text, FontSize = 12, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6), Style = St("QuietButton") };

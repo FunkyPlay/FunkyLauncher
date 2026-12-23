@@ -17,7 +17,7 @@ You pick a game, the launcher checks your PC, installs the modlist step by step 
 | Cyberpunk 2077 + Phantom Liberty | **Neon Nights** | 2.5 |
 | Starfield + Shattered Space | **Nova Nights** | 1.16.244 |
 | Fallout 4 + all 6 DLC | **Atomic Nights** | 1.11.240 |
-| Grand Theft Auto V Enhanced | beta / бета | 1.0.1158.16 |
+| Grand Theft Auto V Enhanced | Funky's modlist / Сборка Funky | 1.0.1158.16 |
 
 ## Download / Скачать
 
@@ -31,7 +31,7 @@ Support / поддержка: Telegram [@FunkyLauncherBot](https://t.me/FunkyLau
 - Starfield and Fallout 4: the modlist is a list of Nexus Mods files with checksums. The launcher downloads each file from its author's Nexus Mods page under your own Nexus login (with the official `wabbajack-cli` for Premium accounts, through the built-in browser for free accounts), checks it and builds the modlist in a Mod Organizer 2 folder. Nothing is re-uploaded.
 - Cyberpunk 2077: the modlist is installed from a `.wabbajack` file with the official [Wabbajack](https://github.com/wabbajack-tools/wabbajack), downloaded from its GitHub releases; mods also come from their authors' Nexus Mods pages.
 - Free Nexus accounts: a built-in browser opens each mod page, and the launcher saves the file you download.
-- GTA V (beta): mods go straight into the game folder; every file the launcher writes or replaces is listed and backed up, so "Restore clean game" puts the folder back exactly.
+- GTA V: mods go straight into the game folder; every file the launcher writes or replaces is listed and backed up, so "Restore clean game" puts the folder back exactly.
 - You choose: turn single mods of the modlist on or off, pick the graphics level for your PC, see the keys and settings of the mods ("How to play").
 - Starts the game with one **PLAY** button, watches for crashes and offers repair or going back to the previous modlist version.
 - Russian and English.
@@ -39,7 +39,7 @@ Support / поддержка: Telegram [@FunkyLauncherBot](https://t.me/FunkyLau
 ## Privacy / Конфиденциальность
 
 The launcher collects no personal data and has no telemetry. It goes online only for: GitHub (the modlist catalog,
-launcher updates, Mod Organizer 2 and Wabbajack downloads), Telegram (public news of @FunkyPlayTV), and, when you
+launcher updates, Mod Organizer 2 and Wabbajack downloads), our site funkylauncher.com (the news), and, when you
 install or log in, Nexus Mods. News and catalog updates can be turned off in **Settings**. Details: **[PRIVACY.md](PRIVACY.md)**.
 
 Лаунчер не собирает личные данные и не отправляет статистику. Подробности в [PRIVACY.md](PRIVACY.md).

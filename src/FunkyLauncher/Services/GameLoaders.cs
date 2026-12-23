@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Security.Cryptography;
 using System.Text.Json;
 using FunkyLauncher.Core;
@@ -52,8 +52,8 @@ public static class GameLoaders
 
     private static void Save(Modlist ml, Manifest m)
     {
-        Directory.CreateDirectory(Dir);
-        File.WriteAllText(ManifestPath(ml), JsonSerializer.Serialize(m, new JsonSerializerOptions { WriteIndented = true }));
+        SafeFile.CreateDir(Dir);
+        SafeFile.WriteAllText(ManifestPath(ml), JsonSerializer.Serialize(m, new JsonSerializerOptions { WriteIndented = true }));
     }
 
     private static string Hash(string file)
@@ -128,7 +128,7 @@ public static class GameLoaders
             if (src == null)
             {
                 LogMissing(s, ml, l);
-                // 01.12 (player 041: an antivirus removed RED4ext.dll and CET from the modlist folder): take the file
+                // (player 041: an antivirus removed RED4ext.dll and CET from the modlist folder): take the file
                 // back out of the mod's own archive in downloads. Not in the Nexus version.
                 if (!AppConfig.NexusEdition && Repair(s, ml, l, enabled) is { } back) { src = back; restored.Add(l.Path); }
                 else { missing.Add(l.Path); continue; }
@@ -150,8 +150,8 @@ public static class GameLoaders
                     if (!man.PlayerMods.Contains(l.Mod)) man.PlayerMods.Add(l.Mod);
                 if (!replaceOwn) continue;
                     var bak = System.IO.Path.Combine(BackupDir(ml), Norm(l.Path));
-                    Directory.CreateDirectory(System.IO.Path.GetDirectoryName(bak)!);
-                    File.Copy(dst, bak, true);
+                    SafeFile.CreateDir(System.IO.Path.GetDirectoryName(bak)!);
+                    SafeFile.Copy(dst, bak);
                     ours = new Entry { Path = l.Path, Mod = l.Mod, Replaced = true };
                     man.Files.Add(ours);
                 }
@@ -161,8 +161,8 @@ public static class GameLoaders
                 ours = new Entry { Path = l.Path, Mod = l.Mod };
                 man.Files.Add(ours);
             }
-            Directory.CreateDirectory(System.IO.Path.GetDirectoryName(dst)!);
-            File.Copy(src, dst, true);
+            SafeFile.CreateDir(System.IO.Path.GetDirectoryName(dst)!);
+            SafeFile.Copy(src, dst);
             ours.Sha256 = srcHash;
             man.GamePath = gamePath;
             Save(ml, man);
@@ -171,7 +171,7 @@ public static class GameLoaders
         return missing;
     }
 
-    /// <summary>01.12 (Cyberpunk chat, player 041): which file was not found and where it was looked for.</summary>
+    /// <summary>(Cyberpunk chat, player 041): which file was not found and where it was looked for.</summary>
     private static void LogMissing(Settings s, Modlist ml, GameLoader l)
     {
         try
@@ -239,7 +239,7 @@ public static class GameLoaders
     /// <summary>
     /// 0.1.21: mods the player put into the game folder by hand. They load together with the modlist and often
     /// break it (support #176: an old ACU plugin stopped the game at start). Cyberpunk 2077 only, for now; the
-    /// launcher only warns, it never moves or deletes them. Paths from the Cyberpunk chat (24.11).
+    /// launcher only warns, it never moves or deletes them. Paths from we.
     /// </summary>
     public static List<string> ForeignMods(Modlist ml, string gamePath)
     {
@@ -247,7 +247,7 @@ public static class GameLoaders
         if (!ml.Game.Contains("cyberpunk", StringComparison.OrdinalIgnoreCase) && ml.Id != "neon-nights") return found;
         var ours = new HashSet<string>(ml.GameLoaders.Select(l => Norm(l.Path))
             .Concat(ml.GameCleanup.Select(c => Norm(c.Path))), StringComparer.OrdinalIgnoreCase);
-        // the game itself puts an empty mods\.stub (seen on a clean install, support 24.11): not a player's mod
+        // the game itself puts an empty mods\.stub: not a player's mod
         bool Skip(string rel) => ours.Contains(rel) || rel.EndsWith(".log", StringComparison.OrdinalIgnoreCase)
             || System.IO.Path.GetFileName(rel).Equals(".stub", StringComparison.OrdinalIgnoreCase);
         void Scan(string relDir, string pattern, bool folders)
@@ -309,8 +309,8 @@ public static class GameLoaders
             {
                 if (File.Exists(dst) && !Hash(dst).Equals(e.Sha256, StringComparison.OrdinalIgnoreCase)) { kept.Add(e.Path); continue; }
                 var bak = System.IO.Path.Combine(BackupDir(ml), Norm(e.Path));
-                if (e.Replaced && File.Exists(bak)) File.Copy(bak, dst, true);
-                else if (File.Exists(dst)) File.Delete(dst);
+                if (e.Replaced && File.Exists(bak)) SafeFile.Copy(bak, dst);
+                else if (File.Exists(dst)) SafeFile.Delete(dst);
                 if (!man.PlayerMods.Contains(e.Mod)) ourMods.Add(e.Mod);
             }
             catch { kept.Add(e.Path); }
@@ -321,8 +321,8 @@ public static class GameLoaders
             var p = System.IO.Path.Combine(game, Norm(c.Path));
             try
             {
-                if (Directory.Exists(p)) Directory.Delete(p, true);
-                else if (File.Exists(p)) File.Delete(p);
+                if (Directory.Exists(p)) SafeFile.DeleteDir(p, true);
+                else if (File.Exists(p)) SafeFile.Delete(p);
             }
             catch { kept.Add(c.Path); }
         }
@@ -332,14 +332,14 @@ public static class GameLoaders
             var d = System.IO.Path.GetDirectoryName(System.IO.Path.Combine(game, Norm(e)));
             while (d != null && d.Length > game.Length && Directory.Exists(d) && !Directory.EnumerateFileSystemEntries(d).Any())
             {
-                try { Directory.Delete(d); } catch { break; }
+                try { SafeFile.DeleteDir(d); } catch { break; }
                 d = System.IO.Path.GetDirectoryName(d);
             }
         }
         if (kept.Count == 0)
         {
-            try { File.Delete(ManifestPath(ml)); } catch { }
-            try { if (Directory.Exists(BackupDir(ml))) Directory.Delete(BackupDir(ml), true); } catch { }
+            try { SafeFile.Delete(ManifestPath(ml)); } catch { }
+            try { if (Directory.Exists(BackupDir(ml))) SafeFile.DeleteDir(BackupDir(ml), true); } catch { }
         }
         else
         {

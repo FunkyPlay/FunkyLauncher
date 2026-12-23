@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.IO;
 using System.Security.Cryptography;
 using FunkyLauncher.Core;
@@ -7,7 +7,7 @@ using FunkyLauncher.Services.Build;
 namespace FunkyLauncher.Services;
 
 /// <summary>
-/// Funky 12.12 (0.1.30), Legal 12.12: a Russian voice-over its authors did not allow us to include (DreamVoice for Phantom Liberty).
+/// (0.1.30),: a Russian voice-over its authors did not allow us to include (DreamVoice for Phantom Liberty).
 /// The player downloads it on the authors' page in their own browser (no launcher window, nothing downloaded by us) and gives the
 /// launcher the file ("I already have it"): an archive, or the voice-over file itself. The launcher finds the file inside, checks its
 /// size and SHA-256 against the data, and puts it into the modlist as the player's own mod ("[Мой] …", top priority, kept after an
@@ -47,16 +47,25 @@ public static class VoiceImport
 
     /// <summary>The game's own file the voice-over needs is not in the game folder (the game's Russian voice pack not installed in
     /// the store). False when the game folder is not known: then nothing is said.</summary>
+    internal static bool MissingForShots;
     public static bool GameFileMissing(Modlist m)
     {
         if (m.VoiceFile is not { NeedsGameFile.Length: > 0 } v) return false;
+        if (MissingForShots) return true;
         try
         {
-            var dir = GameFolders.Picked(m) ?? GameSearch.All(m).FirstOrDefault()?.Dir;
+            var dir = GameDir(m);
             return dir != null && !File.Exists(Path.Combine(dir, v.NeedsGameFile.Replace('/', '\\')));
         }
         catch { return false; }
     }
+
+    internal static string? GameDir(Modlist m) => GameFolders.Picked(m) ?? GameSearch.All(m).FirstOrDefault()?.Dir;
+
+    /// <summary>the Russian version is played and the game has no Russian voice
+    /// pack of its own, so the base game speaks English: said before PLAY.</summary>
+    public static bool SayNoVoice(Settings s, Modlist m) =>
+        m.VoiceFile != null && Addons.Russian(m.Id) is { } ru && AddonService.Prefs(s, ru).On && GameFileMissing(m);
 
     /// <summary>Checks the file the player picked and puts the voice-over into the modlist.</summary>
     public static async Task<Result> ImportAsync(Settings s, Modlist m, string source, CancellationToken token)
@@ -64,8 +73,8 @@ public static class VoiceImport
         var v = m.VoiceFile ?? throw new InvalidOperationException("no voice-over in the data");
         var info = ModlistInfo.Of(s, m);
         var work = Path.Combine(BuildTools.DataDir, "ownmods", m.Id + ".voice-work");
-        if (Directory.Exists(work)) Directory.Delete(work, true);
-        Directory.CreateDirectory(work);
+        if (Directory.Exists(work)) SafeFile.DeleteDir(work, true);
+        SafeFile.CreateDir(work);
         try
         {
             string? found;
@@ -80,7 +89,7 @@ public static class VoiceImport
                 var ext = Path.GetExtension(source).ToLowerInvariant();
                 if (ext is not (".zip" or ".7z" or ".rar")) return Result.Wrong; // a .torrent and anything else: not the voice-over
                 var unpacked = Path.Combine(work, "unpacked");
-                Directory.CreateDirectory(unpacked);
+                SafeFile.CreateDir(unpacked);
                 try { await Archives.ExtractAsync(source, unpacked, token); }
                 catch (OperationCanceledException) { throw; }
                 catch (Exception ex) { AppLog.Write("voice-over unpack: " + ex.Message); return Result.Wrong; }
@@ -98,17 +107,18 @@ public static class VoiceImport
 
             var prepared = Path.Combine(work, "mod");
             var place = Path.Combine(prepared, v.Folder.Replace('/', '\\'));
-            Directory.CreateDirectory(place);
+            SafeFile.CreateDir(place);
             var target = Path.Combine(place, v.Name);
-            if (fromArchive) File.Move(found, target);
-            else await Task.Run(() => File.Copy(found, target, true), token);
+            if (fromArchive) SafeFile.Move(found, target);
+            else await Task.Run(() => SafeFile.Copy(found, target), token);
+            if (VoiceRepair.Wanted(s, m)) await Task.Run(() => VoiceRepair.Apply(target, v, GameDir(m), VoiceRepair.CapricornOn(info)), token);
             OwnMods.AddPrepared(info, v.ModName, prepared);
             AppLog.Write($"voice-over {m.Id}: {v.Name} put in as an own mod");
             return Result.Ok;
         }
         finally
         {
-            try { if (Directory.Exists(work)) Directory.Delete(work, true); } catch { }
+            try { if (Directory.Exists(work)) SafeFile.DeleteDir(work, true); } catch { }
         }
     }
 

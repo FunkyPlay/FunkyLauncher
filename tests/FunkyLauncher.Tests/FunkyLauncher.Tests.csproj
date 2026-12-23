@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The launcher's automatic tests. Run before every release:
+       dotnet run, project tests\FunkyLauncher.Tests (exit code 0: all passed)
+       Nothing touches this PC's real launcher data, Wabbajack login or the network.-->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\FunkyLauncher\FunkyLauncher.csproj" />
+    <!-- built with the tests; run as a program -->
+    <ProjectReference Include="..\..\src\FunkyPatcher\FunkyPatcher.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+  <!-- the fake wabbajack-cli goes next to the tests, in "fakecli" -->
+  <Target Name="BuildFakeCli" AfterTargets="Build">
+    <MSBuild Projects="..\FakeWabbajackCli\FakeWabbajackCli.csproj" Targets="Restore;Build" Properties="Configuration=$(Configuration);OutDir=$(TargetDir)fakecli\" />
+  </Target>
+</Project>

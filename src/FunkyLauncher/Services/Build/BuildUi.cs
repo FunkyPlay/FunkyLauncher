@@ -17,7 +17,7 @@ internal static class Ui
     public static Brush Muted => Brush("Muted", 0xA3, 0xA3, 0xB5);
     public static Brush Cyan => Brush("Cyan", 0x3C, 0xE6, 0xFF);
     public static Brush Pink => Brush("Pink", 0xFF, 0x3F, 0xD2);
-    /// <summary>iOS style (Design 11.12): pink is only the main button; a warning in a panel is amber, a link or a note #9FE9FF (Link).</summary>
+    /// <summary>iOS style: pink is only the main button; a warning in a panel is amber, a link or a note #9FE9FF (Link).</summary>
     public static Brush Warn => Brush("PcWarning", 0xFF, 0xC8, 0x3C);
     public static Brush TextBrush => Brush("Text", 0xF2, 0xF2, 0xF7);
 
@@ -28,7 +28,7 @@ internal static class Ui
     private static Style? St(string key) => Application.Current?.TryFindResource(key) as Style;
 
     /// <summary>
-    /// iOS style (Design 11.12): a group head inside a tool panel, small capitals (GroupHead), not a 17 bold title.
+    /// iOS style: a group head inside a tool panel, small capitals (GroupHead), not a 17 bold title.
     /// For a heading that is the content itself (a vote's question) use <see cref="Heading"/>.
     /// </summary>
     public static TextBlock Title(string text)
@@ -101,7 +101,7 @@ internal static class Ui
 
     public static WrapPanel Row(params UIElement[] items)
     {
-        // 08.12: wraps instead of cutting the last button off in a narrow card ("Sync now" in Settings)
+        // wraps instead of cutting the last button off in a narrow card ("Sync now" in Settings)
         // a wrapped line gets 6 px of air; the negative bottom keeps a one-line row as tall as before
         var p = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 6, 0, -6) };
         foreach (var i in items) p.Children.Add(i);
@@ -133,8 +133,9 @@ internal static class Ui
         t.TotalHours >= 1 ? T($"{(int)t.TotalHours} ч {t.Minutes} мин", $"{(int)t.TotalHours} h {t.Minutes} min")
         : T($"{Math.Max(0, t.Minutes)} мин", $"{Math.Max(0, t.Minutes)} min");
 
-    public static bool Ask(string text, string title = "Funky Launcher") =>
-        Views.Dialog.Show(Application.Current?.MainWindow, text, title, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+    public static bool Ask(string text, string title = "Funky Launcher", string? yes = null, string? no = null, bool danger = false) =>
+        Views.Dialog.Show(Application.Current?.MainWindow, text, title, MessageBoxButton.YesNo, MessageBoxImage.Question,
+            no != null ? MessageBoxResult.No : MessageBoxResult.None, yes, no, danger) == MessageBoxResult.Yes;
 
     public static void Info(string text, string title = "Funky Launcher") =>
         Views.Dialog.Show(Application.Current?.MainWindow, text, title, MessageBoxButton.OK, MessageBoxImage.Information);

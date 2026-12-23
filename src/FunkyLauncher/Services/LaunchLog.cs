@@ -8,7 +8,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services;
 
 /// <summary>
-/// 01.12 (Cyberpunk chat 29.11, main): the launch in the launcher's log — PLAY pressed, how Mod Organizer was started,
+/// the launch in the launcher's log — PLAY pressed, how Mod Organizer was started,
 /// whether the game appeared, and what MO2 answered (its exit code, its open windows, the warnings in its own log) —
 /// so "MO2 opened, the game didn't start" can be read from a report instead of guessed. Only the local log file.
 /// </summary>

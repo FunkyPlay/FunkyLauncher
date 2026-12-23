@@ -14,14 +14,14 @@ public static class Dialog
 {
     public static MessageBoxResult Show(Window? owner, string text, string title,
         MessageBoxButton buttons = MessageBoxButton.OK, MessageBoxImage icon = MessageBoxImage.None,
-        MessageBoxResult defaultResult = MessageBoxResult.None, string? yesText = null, string? noText = null)
+        MessageBoxResult defaultResult = MessageBoxResult.None, string? yesText = null, string? noText = null, bool danger = false, UIElement? extra = null)
     {
         var app = Application.Current;
         Brush Res(string key, Brush fallback) => app?.TryFindResource(key) as Brush ?? fallback;
         var result = buttons is MessageBoxButton.YesNo or MessageBoxButton.YesNoCancel ? MessageBoxResult.No
                    : buttons == MessageBoxButton.OKCancel ? MessageBoxResult.Cancel : MessageBoxResult.OK;
 
-        // iOS style (Design 11.12, mockup 1): a glass sheet — width 560, radius 23, no Windows frame; the launcher behind it is
+        // iOS style: a glass sheet — width 560, radius 23, no Windows frame; the launcher behind it is
         // dimmed and blurred
         var win = new Window
         {
@@ -33,7 +33,7 @@ public static class Dialog
         };
         if (app?.TryFindResource("UiFont") is FontFamily font) win.FontFamily = font;
         var dim = Dim(win.Owner);
-        win.Content = Card(Body(text, title, buttons, icon, defaultResult, r => { result = r; win.Close(); }, yesText, noText), dim != null, dense: true);
+        win.Content = Card(Body(text, title, buttons, icon, defaultResult, r => { result = r; win.Close(); }, yesText, noText, danger: danger, extra: extra), dim != null, dense: true);
         win.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Escape) win.Close(); };
         win.MouseLeftButtonDown += (_, e) => { try { if (e.ButtonState == System.Windows.Input.MouseButtonState.Pressed) win.DragMove(); } catch { } };
         try { win.ShowDialog(); }
@@ -41,7 +41,7 @@ public static class Dialog
         return result;
     }
 
-    /// <summary>The glass sheet (iOS style 11.12): radius 23, 160° violet glass, a white 16 % edge with a top highlight, a soft shadow.
+    /// <summary>The glass sheet: radius 23, 160° violet glass, a white 16 % edge with a top highlight, a soft shadow.
     /// overBlur: the launcher behind is dimmed and blurred, so the sheet may be see-through; otherwise it is a solid fill.
     /// dense: a notice or a question (mockup 9): the glass is denser than the subscribe sheet's (92 %).</summary>
     public static Border Card(UIElement body, bool overBlur = true, bool dense = false) => new()
@@ -67,13 +67,13 @@ public static class Dialog
 
     /// <summary>For --shots: the dialog's content in a dark frame of the dialog's width, not shown on screen.</summary>
     internal static Border ForShots(string text, string title, MessageBoxButton buttons, MessageBoxImage icon, MessageBoxResult defaultResult = MessageBoxResult.None,
-        string? yesText = null, string? noText = null, string? mark = null)
+        string? yesText = null, string? noText = null, string? mark = null, bool danger = false, UIElement? extra = null)
     {
         var app = Application.Current;
         var b = new Border
         {
             Width = 608, Background = app?.TryFindResource("Bg") as Brush ?? Brushes.Black,
-            Child = Card(Body(text, title, buttons, icon, defaultResult, _ => { }, yesText, noText, mark), dense: true),
+            Child = Card(Body(text, title, buttons, icon, defaultResult, _ => { }, yesText, noText, mark, danger, extra), dense: true),
         };
         if (app?.TryFindResource("UiFont") is FontFamily font) TextElement.SetFontFamily(b, font);
         TextElement.SetForeground(b, app?.TryFindResource("Text") as Brush ?? Brushes.White);
@@ -81,7 +81,7 @@ public static class Dialog
     }
 
     private static StackPanel Body(string text, string title, MessageBoxButton buttons, MessageBoxImage icon,
-        MessageBoxResult defaultResult, Action<MessageBoxResult> done, string? yesText = null, string? noText = null, string? mark = null)
+        MessageBoxResult defaultResult, Action<MessageBoxResult> done, string? yesText = null, string? noText = null, string? mark = null, bool danger = false, UIElement? extra = null)
     {
         var app = Application.Current;
         Brush Res(string key, Brush fallback) => app?.TryFindResource(key) as Brush ?? fallback;
@@ -102,14 +102,14 @@ public static class Dialog
             root.Children.Add(new Border
             {
                 Width = 43, Height = 43, CornerRadius = new CornerRadius(13), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 15),
-                // Design 11.12: an error is red only in its icon and its title; the buttons stay as everywhere
+                // an error is red only in its icon and its title; the buttons stay as everywhere
                 Background = icon == MessageBoxImage.Error
                     ? new LinearGradientBrush(Color.FromRgb(0xFF, 0x5A, 0x6E), Color.FromRgb(0xE0, 0x2F, 0x4A), 45)
                     : icon is MessageBoxImage.Warning
                     ? new LinearGradientBrush(ThemeColors.ResColor("DialogMarkWarn0"), ThemeColors.ResColor("DialogMarkWarn1"), 45)
                     : new LinearGradientBrush(ThemeColors.ResColor("DialogMark0"), ThemeColors.ResColor("DialogMark1"), 45),
                 Child = mark == "✓" && app?.TryFindResource("IcoToolPc") is Geometry tick
-                    // Design 11.12: the font draws "✓" like a root sign; the same line tick as the "Can my PC run it?" tool card
+                    // the font draws "✓" like a root sign; the same line tick as the "Can my PC run it?" tool card
                     ? new Viewbox
                     {
                         Width = 20, Height = 20, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
@@ -130,6 +130,7 @@ public static class Dialog
             });
         root.Children.Add(new TextBlock { Text = title, FontSize = 21, FontWeight = FontWeights.SemiBold, Foreground = icon == MessageBoxImage.Error ? new SolidColorBrush(Color.FromRgb(0xFF, 0x6B, 0x7D)) : Res("Text", Brushes.White), FontFamily = app?.TryFindResource("TitleFont") as FontFamily ?? new FontFamily("Segoe UI"), TextWrapping = TextWrapping.Wrap });
         root.Children.Add(new TextBlock { Text = text, FontSize = 13, FontWeight = FontWeights.Light, LineHeight = 20, TextWrapping = TextWrapping.Wrap, Foreground = Res("Text2", Brushes.White), Margin = new Thickness(0, 8, 0, 0) });
+        if (extra != null) root.Children.Add(extra); // e.g. the expansion's mods to tick
 
         var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 20, 0, 0) };
         var added = new List<(Button B, bool Primary)>();
@@ -143,6 +144,19 @@ public static class Dialog
             added.Add((b, primary));
         }
         var ru = Core.Loc.Lang != "en";
+        if (danger && buttons == MessageBoxButton.YesNo)
+        {
+            // (mockup "Delete the mod"): "Cancel" grey on the left, the red "Delete" on the right; Enter does not delete
+            Add(noText ?? Core.Loc.T("dialog.no"), MessageBoxResult.No, false);
+            Add(yesText ?? Core.Loc.T("dialog.yes"), MessageBoxResult.Yes, false);
+            var del = added[^1].B;
+            del.Background = new SolidColorBrush(Color.FromRgb(0xE0, 0x55, 0x6A));
+            del.BorderBrush = new SolidColorBrush(Color.FromRgb(0xE0, 0x55, 0x6A));
+            del.Foreground = Brushes.White;
+            foreach (var (b, _) in added) row.Children.Add(b);
+            root.Children.Add(row);
+            return root;
+        }
         switch (buttons)
         {
             case MessageBoxButton.YesNo:

@@ -11,7 +11,7 @@ using Microsoft.Win32;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>
-/// №8 (free since 27.11) moving to a new PC: one file with the saves of every installed modlist, the
+/// №8 moving to a new PC: one file with the saves of every installed modlist, the
 /// launcher settings, the player's own profiles and presets, plus the list of modlists to install there. Paths of this
 /// PC (install folders, window place) never travel: they mean nothing on another PC. Settings sync through a cloud
 /// folder is not part of the launcher.
@@ -89,7 +89,7 @@ public static class MoveFile
         var mods = BuildTools.Modlists();
         await Task.Run(() =>
         {
-            using var fs = new FileStream(file + ".part", FileMode.Create);
+            using var fs = SafeFile.Open(file + ".part", FileMode.Create);
             using var z = new ZipArchive(fs, ZipArchiveMode.Create);
             var manifest = new JsonObject
             {
@@ -116,7 +116,7 @@ public static class MoveFile
                 }
             }
         });
-        File.Move(file + ".part", file, overwrite: true);
+        SafeFile.Move(file + ".part", file, overwrite: true);
         BuildTools.Log("move export " + file);
         return file;
     }
@@ -155,9 +155,9 @@ public static class MoveFile
                     var to = Path.GetFullPath(Path.Combine(folder, string.Join('\\', e.FullName.Split('/').Skip(2))));
                     if (!to.StartsWith(root, StringComparison.OrdinalIgnoreCase)) continue; // "..\" in a file name never leaves the save folder
                     if (File.Exists(to)) { kept++; continue; }
-                    Directory.CreateDirectory(Path.GetDirectoryName(to)!);
-                    e.ExtractToFile(to);
-                    File.SetLastWriteTime(to, e.LastWriteTime.LocalDateTime);
+                    SafeFile.CreateDir(Path.GetDirectoryName(to)!);
+                    SafeFile.Guard(to); e.ExtractToFile(to);
+                    SafeFile.SetLastWriteTime(to, e.LastWriteTime.LocalDateTime);
                     added++;
                 }
             }

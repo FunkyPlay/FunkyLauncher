@@ -38,7 +38,8 @@ public static partial class Mo2Profile
             var isMain = a.AddonId == mainId;
             var p = AddonService.Prefs(s, a);
             var on = isMain || PackOn(a);
-            var wanted = on ? AddonService.Wanted(a, p.Level2).Select(x => x.Id).ToHashSet() : new HashSet<string>();
+            // the player's own choices also for the High / Ultra pack mods (not in the public version profiles)
+            var wanted = on ? (tier == null ? AddonService.Wanted(s, m, a, p.Level2) : AddonService.Wanted(a, p.Level2)).Select(x => x.Id).ToHashSet() : new HashSet<string>();
             foreach (var x in a.Mods)
             {
                 var w = isMain || wanted.Contains(x.Id);
@@ -49,7 +50,7 @@ public static partial class Mo2Profile
                 if (w && !string.IsNullOrEmpty(x.OnlyWithout))
                     w = !(Addons.OfKind(m.Id, x.OnlyWithout) is { } other2 && PackOn(other2));
                 map[x.ModFolder] = map.TryGetValue(x.ModFolder, out var prev) ? prev || w : w;
-                // 0.1.25 (Fallout 4 chat 27.11): only a replacement that is really installed switches the other mod off
+                // 0.1.25: only a replacement that is really installed switches the other mod off
                 // (18+ ticked but not installed must not leave the face without Rusty Face Fix)
                 if (w && x.Replaces.Count > 0 && Directory.Exists(Path.Combine(s.InstallDir(m), "mods", x.ModFolder)))
                     foreach (var r in x.Replaces) replaced.Add(r);
@@ -62,6 +63,26 @@ public static partial class Mo2Profile
     private static string OursFile(Settings s, Modlist m) => Path.Combine(s.InstallDir(m), "funkylauncher-mods.txt");
 
     /// <summary>Mod folders the launcher itself installed into this modlist (so they can be told from the player's own).</summary>
+    /// <summary>Our folders of <see cref="ModOrder.NotWith"/> whose other mod the player has on in this profile: a folder that
+    /// is not ours and not the list's, switched on in modlist.txt, holding one of the marking files. Our folder -> his folder.</summary>
+    public static Dictionary<string, string> PlayerModsAgainst(Settings s, Modlist m, ModOrder order, string profile)
+    {
+        var res = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        if (order.NotWith.Count == 0) return res;
+        var listPath = Path.Combine(profile, "modlist.txt");
+        if (!File.Exists(listPath)) return res;
+        var modsDir = Path.Combine(s.InstallDir(m), "mods");
+        var ours = Ours(s, m);
+        var listed = new HashSet<string>(order.Modlist.Concat(order.OwnFolders).Concat(order.Dropped).Concat(order.ModlistOff), StringComparer.OrdinalIgnoreCase);
+        var his = File.ReadAllLines(listPath).Where(l => l.Length > 1 && l[0] == '+').Select(l => l[1..])
+            .Where(f => !ours.Contains(f) && !listed.Contains(f)).ToList();
+        foreach (var (folder, marks) in order.NotWith)
+            foreach (var f in his)
+                if (marks.Any(x => File.Exists(Path.Combine(modsDir, f, x.Replace('/', '\\')))))
+                { res[folder] = f; break; }
+        return res;
+    }
+
     public static HashSet<string> Ours(Settings s, Modlist m)
     {
         try { if (File.Exists(OursFile(s, m))) return new HashSet<string>(File.ReadAllLines(OursFile(s, m)), StringComparer.OrdinalIgnoreCase); }
@@ -71,7 +92,7 @@ public static partial class Mo2Profile
 
     public static void RememberOurs(Settings s, Modlist m, string folder)
     {
-        try { if (!Ours(s, m).Contains(folder)) File.AppendAllText(OursFile(s, m), folder + "\r\n"); } catch { }
+        try { if (!Ours(s, m).Contains(folder)) SafeFile.AppendAllText(OursFile(s, m), folder + "\r\n"); } catch { }
     }
 
     /// <summary>
@@ -132,7 +153,7 @@ public static partial class Mo2Profile
                 }
         }
         catch { }
-        if (made.Count == 0) { if (changed) File.WriteAllLines(listPath, lines); return; }
+        if (made.Count == 0) { if (changed) SafeFile.WriteAllLines(listPath, lines); return; }
         foreach (var f in made)
         {
             if (lines.Any(l => l.Equals("+" + f, StringComparison.OrdinalIgnoreCase))) continue;
@@ -143,7 +164,7 @@ public static partial class Mo2Profile
             RememberOurs(s, m, f);
             changed = true;
         }
-        if (changed) File.WriteAllLines(listPath, lines);
+        if (changed) SafeFile.WriteAllLines(listPath, lines);
     }
 
     private static readonly System.Text.RegularExpressions.Regex VersionTail =
@@ -165,7 +186,7 @@ public static partial class Mo2Profile
                          && keys.Contains(mm.Groups[1].Value.Trim() + "|" + mm.Groups[2].Value));
     }
 
-    /// <summary>MO2 profiles of the three public versions (Funky 25.11: one MO2 per game, switch by profile).</summary>
+    /// <summary>MO2 profiles of the three public versions.</summary>
     public static readonly string[] TierProfileNames = { "Public - Standard", "Public - High", "Public - Ultra" };
 
     /// <summary>The setting, or a file "tier-profiles.on" in the launcher's data folder (survives older launchers saving the settings).</summary>
@@ -178,6 +199,9 @@ public static partial class Mo2Profile
     public static void Write(Settings s, Modlist m, ModOrder order, bool full = false, IEnumerable<string>? changed = null)
     {
         var keep = !full && ModlistRollback.ListsUnknown(s, m) ? new HashSet<string>(changed ?? [], StringComparer.OrdinalIgnoreCase) : null;
+        // names built by a launcher from before the mark: the set as it is NOW is the one they were built
+        // for; marked before the profile changes, so the change itself makes them stale
+        try { TranslationService.MarkIfUnmarked(s, m); } catch (Exception e) { AppLog.Write("names mark: " + e.Message); }
         Write(s, m, order, ProfileDir(s, m), null, keep);
         // 0.1.23: with "TierProfiles" on (the author's own PC) the three public versions are kept as profiles of their own,
         // each exactly as in the modlist (no single-mod choices); the author's personal profile is never touched
@@ -190,9 +214,9 @@ public static partial class Mo2Profile
                 if (!Directory.Exists(dir))
                 {
                     // the profile's INIs and settings from the main profile; saves stay its own
-                    Directory.CreateDirectory(dir);
+                    SafeFile.CreateDir(dir);
                     foreach (var f in Directory.EnumerateFiles(main))
-                        File.Copy(f, Path.Combine(dir, Path.GetFileName(f)), true);
+                        SafeFile.Copy(f, Path.Combine(dir, Path.GetFileName(f)));
                 }
                 Write(s, m, order, dir, t, keep);
             }
@@ -202,7 +226,7 @@ public static partial class Mo2Profile
     /// <param name="keep">not null = the lists are another version's: the order and states of the profile stay, only these folders change.</param>
     private static void Write(Settings s, Modlist m, ModOrder order, string profile, int? tier, HashSet<string>? keep)
     {
-        Directory.CreateDirectory(profile);
+        SafeFile.CreateDir(profile);
         var modsDir = Path.Combine(s.InstallDir(m), "mods");
         var wanted = Wanted(s, m, tier);
         var inOrder = new HashSet<string>(order.Modlist, StringComparer.OrdinalIgnoreCase);
@@ -218,6 +242,14 @@ public static partial class Mo2Profile
         foreach (var folder in order.OwnFolders.Concat(order.Separators))
             if (OnDisk(folder)) { wanted[folder] = true; RememberOurs(s, m, folder); }
         foreach (var folder in order.ModlistOff) wanted[folder] = false;
+        // our folder that must not run with a mod the player added himself: off while his mod is on
+        var against = PlayerModsAgainst(s, m, order, profile);
+        foreach (var (folder, by) in against)
+        {
+            wanted[folder] = false;
+            keep?.Add(folder);
+            AppLog.Write($"profile: {folder} stays off, the player's own {by} is on");
+        }
         // the Russian names (made on this PC from a dictionary): our own mod, on only for the Russian version
         var tr = order.Translation;
         var ruOn = Addons.Russian(m.Id) is { } ruPack && AddonService.Prefs(s, ruPack).On;
@@ -228,10 +260,26 @@ public static partial class Mo2Profile
             RememberOurs(s, m, tr.ModFolder);
         }
 
+        // our translations made from deltas: our own folder, on only for the Russian version
+        if (Addons.RuDeltas(m.Id) is { } rd && OnDisk(rd.Folder))
+        {
+            wanted[rd.Folder] = s.LangOf(m.Id) == "ru";
+            keep?.Add(rd.Folder);
+            RememberOurs(s, m, rd.Folder);
+        }
+
         // ---- 0.1.22: the player's own choices for single mods of the base win over the modlist's defaults
         if (tier == null)
             foreach (var (folder, on) in ModChoices.Of(s, m))
-                if (inOrder.Contains(folder) && !ModChoices.IsCore(order, folder)) wanted[folder] = on;
+                if (inOrder.Contains(folder) && !ModChoices.IsCore(order, folder) && !against.ContainsKey(folder)) wanted[folder] = on; // his clashing mod wins over a switch
+
+        // "Install without 18+" answered after the 18+ mods were installed: they stay on disk, switched off (the base's
+        // mods are "on" by default, so they stayed on). Wins over an old choice of the player: the list does not show them now
+        if (tier == null) foreach (var folder in ModChoices.FoldersGone(s, m)) wanted[folder] = false;
+
+        // our folders made on this PC from the player's files (BodySlide, copies): on while their mods are on and complete
+        foreach (var (folder, on) in OnPcBuild.Folders(s, m, f => wanted.TryGetValue(f, out var w) && w).ToList())
+            if (OnDisk(folder)) { wanted[folder] = on; keep?.Add(folder); RememberOurs(s, m, folder); }
 
         // ---- modlist.txt (top = highest priority)
         var listPath = Path.Combine(profile, "modlist.txt");
@@ -239,7 +287,7 @@ public static partial class Mo2Profile
         var lines = new List<string> { Header };
         var ours = Ours(s, m);
         var olds = OldVersions(order);
-        // 02.12: the state a mod had in the profile — for mods no known list describes (see ModlistRollback.Covers / ListsUnknown)
+        // the state a mod had in the profile — for mods no known list describes (see ModlistRollback.Covers / ListsUnknown)
         var was = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
         foreach (var l in old) if (l.Length > 1 && l[0] is '+' or '-') was[l[1..]] = l[0] == '+';
         var partial = ModlistRollback.InstalledLists(s, m) is { } snap && ModlistRollback.Partial(snap, m.Id);
@@ -271,7 +319,10 @@ public static partial class Mo2Profile
         // pack mods the order file forgot: on top too, so they win (and show up in a report)
         if (keep == null)
         {
-            foreach (var (folder, w) in wanted)
+            // (chat Starfield): our translations above the translators' folders, as in Funky's own modlist: they hold the same
+            // plugins, translated further (14 lines stayed English under them)
+            var ownRu = Addons.RuDeltas(m.Id)?.Folder;
+            foreach (var (folder, w) in wanted.OrderByDescending(x => x.Key.Equals(ownRu, StringComparison.OrdinalIgnoreCase)))
                 if (!inOrder.Contains(folder) && OnDisk(folder)) lines.Add((w ? "+" : "-") + folder);
             foreach (var folder in order.Modlist)
                 if (OnDisk(folder)) lines.Add((On(folder) ? "+" : "-") + folder);
@@ -281,12 +332,13 @@ public static partial class Mo2Profile
         // ---- plugins.txt / loadorder.txt
         var enabledMods = lines.Where(l => l.StartsWith('+')).Select(l => l[1..]).ToList();
         var available = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var winner = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase); // plugin → the file MO2 uses (top mod wins)
         foreach (var folder in enabledMods)
         {
             var dir = Path.Combine(modsDir, folder);
             if (!Directory.Exists(dir)) continue;
             foreach (var f in Directory.EnumerateFiles(dir))
-                if (IsPlugin(f)) available.Add(Path.GetFileName(f));
+                if (IsPlugin(f)) { available.Add(Path.GetFileName(f)); winner.TryAdd(Path.GetFileName(f), f); }
         }
         var gamePath = GamePath(s.InstallDir(m));
         var data = gamePath == null ? null : Path.Combine(gamePath, "Data");
@@ -295,6 +347,13 @@ public static partial class Mo2Profile
         var plugins = new List<string> { Header };
         var order2 = new List<string>();
         var off = new HashSet<string>(order.PluginsOff, StringComparer.OrdinalIgnoreCase);
+        // plugins that need a paid expansion whose mods are not on stay off — the plugins listed alone in the
+        // order file and every plugin of a mod that needs it (also our translated copy of it: the same file name)
+        foreach (var p in DlcOffPlugins(s, m, order, modsDir)) off.Add(p);
+        // a plugin whose every owning mod is off stays off even when a translation carries a copy of it; this wins
+        // over the profile's own earlier state too (the copy would load a mod the player switched off)
+        var mustOff = ModChoices.OffPlugins(s, m);
+        foreach (var p in mustOff) off.Add(p);
         // the installed version's lists are unknown: the profile's own plugin order and states stay, missing ones by the order file
         var sequence = order.Plugins.ToList();
         var pWas = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
@@ -314,7 +373,7 @@ public static partial class Mo2Profile
         foreach (var p in sequence)
         {
             if (!available.Contains(p) && !InGame(p)) continue;
-            plugins.Add((pWas.TryGetValue(p, out var pOn) ? pOn : !off.Contains(p)) ? "*" + p : p);
+            plugins.Add(!mustOff.Contains(p) && (pWas.TryGetValue(p, out var pOn) ? pOn : !off.Contains(p)) ? "*" + p : p);
             order2.Add(p);
         }
         // the patch plugins we generated (Russian names): switched on, at the very end of the load order
@@ -333,6 +392,21 @@ public static partial class Mo2Profile
             plugins.Add(p);
             order2.Add(p);
         }
+        // the safety net — a plugin on whose master (or its master's master) will not be loaded is
+        // switched off and written to the log: the game would stop on it. Our data should have said it; tests fail on it.
+        // the game loads every
+        // master (.esm, .esl, or the master flag) before the plain plugins whatever the list says, and MO2 sorts the list that way
+        // on start. Written in that order right away: MO2 has nothing to move, and the names are built for the real load order.
+        string? FileOf(string p) => winner.TryGetValue(p, out var w) ? w : data != null && File.Exists(Path.Combine(data, p)) ? Path.Combine(data, p) : null;
+        var mastersFirst = MastersFirst(order2, p => IsMaster(p, FileOf(p)));
+        if (!mastersFirst.SequenceEqual(order2))
+        {
+            var line = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var l in plugins.Skip(1)) line.TryAdd(l.TrimStart('*'), l);
+            plugins = new List<string> { Header }.Concat(mastersFirst.Select(p => line[p])).ToList();
+            order2 = mastersFirst;
+        }
+        if (data != null && Directory.Exists(data)) MasterNet(plugins, winner, InGame);
         WriteIfChanged(Path.Combine(profile, "plugins.txt"), plugins);
         WriteIfChanged(Path.Combine(profile, "loadorder.txt"), new[] { Header }.Concat(order2).ToList());
 
@@ -345,21 +419,201 @@ public static partial class Mo2Profile
 
         // ---- INI values in mod files or ("@profile") in the profile's INI (idempotent: set every time)
         var mainId = Addons.Base(m.Id)?.AddonId;
+        // the voice-over's lines (Starfield: NGC404 - Voices01.ba2 in the voice list) only while its files are
+        // in place; not downloaded, switched off or English: our line goes, the player's other INI settings stay
+        var voice = AddonService.VoicePack(m);
+        var voiceReady = voice != null && AddonService.Prefs(s, voice).On && AddonService.OnDisk(s, m, voice);
+        bool With(FilePatch fp) => string.IsNullOrEmpty(fp.OnlyWith) || Addons.OfKind(m.Id, fp.OnlyWith) is { } w && AddonService.Prefs(s, w).On;
+        if (voice != null)
+            foreach (var fp in voice.FilePatches.Where(fp => !voiceReady || !With(fp)))
+            {
+                var dir = fp.ModFolder == "@profile" ? profile : Path.Combine(modsDir, fp.ModFolder);
+                var f = Path.Combine(dir, fp.File.Replace('/', Path.DirectorySeparatorChar));
+                if (File.Exists(f)) RemoveIni(f, fp.Section, fp.Key, fp.Value);
+            }
         var patches = order.FilePatches.Concat(Addons.All(m.Id)
-            .Where(a => a.AddonId == mainId || AddonService.Prefs(s, a).On).SelectMany(a => a.FilePatches));
+            .Where(a => a.AddonId == mainId || AddonService.Prefs(s, a).On && !(a.AddonId == voice?.AddonId && !voiceReady)).SelectMany(a => a.FilePatches));
         foreach (var fp in patches)
         {
-            if (!string.IsNullOrEmpty(fp.OnlyWith) && !(Addons.OfKind(m.Id, fp.OnlyWith) is { } w && AddonService.Prefs(s, w).On)) continue;
+            if (!With(fp)) continue;
             var modDir = fp.ModFolder == "@profile" ? profile : Path.Combine(modsDir, fp.ModFolder);
             if (!Directory.Exists(modDir)) continue;
             var f = Path.Combine(modDir, fp.File.Replace('/', Path.DirectorySeparatorChar));
             // some mods write their INI only on the first game start (Baka Framework): create it with our value now
-            if (!File.Exists(f)) { Directory.CreateDirectory(Path.GetDirectoryName(f)!); File.WriteAllText(f, ""); }
+            if (!File.Exists(f)) { SafeFile.CreateDir(Path.GetDirectoryName(f)!); SafeFile.WriteAllText(f, ""); }
             SetIni(f, fp.Section, fp.Key, fp.Value);
         }
 
         // ---- the other profile INIs MO2 expects (otherwise it warns on every start)
         ProfileInis(m, profile);
+    }
+
+    // ---- 16.12: the player switched mods on or off in Mod Organizer itself (the safety net above runs only when
+    // the launcher writes the profile). Checked before PLAY.
+
+    private static (List<string> Lines, List<string> Enabled) ReadModlist(string profile)
+    {
+        var f = Path.Combine(profile, "modlist.txt");
+        var lines = File.Exists(f) ? File.ReadAllLines(f).ToList() : new List<string>();
+        return (lines, lines.Where(l => l.StartsWith('+')).Select(l => l[1..]).ToList());
+    }
+
+    /// <summary>Our translations follow what is on in modlist.txt now: one whose mods are all off goes off (its folder), one for
+    /// several mods keeps the copies of the plugins of the mods still on and switches the others' off. Silent: they are ours.
+    /// Returns how many lines changed.</summary>
+    public static int FixTranslationsToMo2(Settings s, Modlist m)
+    {
+        if (Addons.Russian(m.Id) is not { } ru) return 0;
+        var profile = ProfileDir(s, m);
+        var (lines, enabledList) = ReadModlist(profile);
+        if (lines.Count == 0) return 0;
+        var enabled = enabledList.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var owners = ModChoices.PluginOwners(m);
+        var folderOff = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var pluginOff = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var x in ru.Mods.Where(x => enabled.Contains(x.ModFolder)))
+        {
+            if (x.ForMod.Count > 0) { if (!x.ForMod.Any(enabled.Contains)) folderOff.Add(x.ModFolder); continue; }
+            var offCopies = x.Plugins.Where(p => owners.TryGetValue(p, out var o) && !o.Any(enabled.Contains)).ToList();
+            if (offCopies.Count == 0) continue;
+            if (offCopies.Count == x.Plugins.Count) folderOff.Add(x.ModFolder);
+            else foreach (var p in offCopies) pluginOff.Add(p);
+        }
+        var n = 0;
+        if (folderOff.Count > 0)
+        {
+            for (var i = 0; i < lines.Count; i++)
+                if (lines[i].StartsWith('+') && folderOff.Contains(lines[i][1..])) { lines[i] = "-" + lines[i][1..]; n++; }
+            SafeFile.WriteAllLines(Path.Combine(profile, "modlist.txt"), lines);
+            AppLog.Write($"profile: translations off, their mods are off in MO2: {string.Join(", ", folderOff)}");
+        }
+        n += SwitchOffPlugins(s, m, pluginOff);
+        return n;
+    }
+
+    /// <summary>Plugins on in plugins.txt whose master is not loaded (not on and not in the game's Data), with the mod folder that
+    /// gives the plugin; follows the chain (a plugin whose master goes off goes too). Our generated names are left out: they are
+    /// built again before PLAY.</summary>
+    public static List<(string Plugin, string Master, string Folder)> MissingMasters(Settings s, Modlist m)
+    {
+        var res = new List<(string, string, string)>();
+        var profile = ProfileDir(s, m);
+        var pf = Path.Combine(profile, "plugins.txt");
+        if (!File.Exists(pf)) return res;
+        var modsDir = Path.Combine(s.InstallDir(m), "mods");
+        var winner = new Dictionary<string, (string File, string Folder)>(StringComparer.OrdinalIgnoreCase);
+        foreach (var folder in ReadModlist(profile).Enabled)
+        {
+            var dir = Path.Combine(modsDir, folder);
+            if (!Directory.Exists(dir)) continue;
+            foreach (var f in Directory.EnumerateFiles(dir).Where(IsPlugin)) winner.TryAdd(Path.GetFileName(f), (f, folder));
+        }
+        var gamePath = GamePath(s.InstallDir(m));
+        var data = gamePath == null ? null : Path.Combine(gamePath, "Data");
+        bool InGame(string p) => data != null && File.Exists(Path.Combine(data, p));
+        var prefix = Addons.Order(m.Id)?.Translation is { ModFolder.Length: > 0 } tr ? tr.Prefix + "_" : null;
+        var on = File.ReadAllLines(pf).Where(l => l.StartsWith('*')).Select(l => l[1..].Trim()).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var masters = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+        for (var changed = true; changed;)
+        {
+            changed = false;
+            foreach (var p in on.ToList())
+            {
+                if (prefix != null && p.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) continue;
+                if (!winner.TryGetValue(p, out var w)) continue; // in the game's Data or nowhere: not ours to judge
+                var ms = masters.TryGetValue(p, out var l) ? l : masters[p] = ReadMasters(w.File);
+                if (ms.FirstOrDefault(mm => !on.Contains(mm) && !InGame(mm)) is not { } miss) continue;
+                on.Remove(p);
+                res.Add((p, miss, w.Folder));
+                changed = true;
+            }
+        }
+        return res;
+    }
+
+    /// <summary>Switches these plugins off in plugins.txt (the mods' folders stay as they are). Returns how many were on.</summary>
+    public static int SwitchOffPlugins(Settings s, Modlist m, IEnumerable<string> plugins)
+    {
+        var set = plugins.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var f = Path.Combine(ProfileDir(s, m), "plugins.txt");
+        if (set.Count == 0 || !File.Exists(f)) return 0;
+        var n = 0;
+        var lines = File.ReadAllLines(f).Select(l => l.StartsWith('*') && set.Contains(l[1..].Trim()) ? (++n > 0 ? l[1..] : l) : l).ToList();
+        if (n > 0) { SafeFile.WriteAllLines(f, lines); AppLog.Write($"profile: {n} plugins off before PLAY: {string.Join(", ", set)}"); }
+        return n;
+    }
+
+    /// <summary>plugins switched off by the safety net at the last profile write ("plugin ← missing master").</summary>
+    public static List<string> LastMasterMisses { get; private set; } = new();
+
+    private static void MasterNet(List<string> plugins, Dictionary<string, string> winner, Func<string, bool> inGame)
+    {
+        LastMasterMisses = new();
+        var masters = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+        List<string> Of(string p) => masters.TryGetValue(p, out var l) ? l : masters[p] = winner.TryGetValue(p, out var f) ? ReadMasters(f) : new();
+        for (var changed = true; changed;)
+        {
+            changed = false;
+            var on = plugins.Where(l => l.StartsWith('*')).Select(l => l[1..]).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            for (var i = 0; i < plugins.Count; i++)
+            {
+                if (!plugins[i].StartsWith('*')) continue;
+                var p = plugins[i][1..];
+                if (Of(p).FirstOrDefault(mm => !on.Contains(mm) && !inGame(mm)) is not { } miss) continue;
+                plugins[i] = p;
+                changed = true;
+                LastMasterMisses.Add($"{p} ← {miss}");
+                AppLog.Write($"profile: {p} switched off, its master {miss} is not loaded (fix the modlist data)");
+            }
+        }
+    }
+
+    /// <summary>The masters in a plugin's header (TES4 → MAST), empty if it can't be read.</summary>
+    public static List<string> ReadMasters(string file)
+    {
+        var res = new List<string>();
+        try
+        {
+            using var f = File.OpenRead(file);
+            var h = new byte[24];
+            if (f.Read(h, 0, 24) != 24 || h[0] != 'T' || h[1] != 'E' || h[2] != 'S' || h[3] != '4') return res;
+            var size = BitConverter.ToInt32(h, 4);
+            if (size <= 0 || size > 1 << 24) return res;
+            var d = new byte[size];
+            if (f.Read(d, 0, size) != size) return res;
+            for (var i = 0; i + 6 <= size;)
+            {
+                var n = BitConverter.ToUInt16(d, i + 4);
+                if (d[i] == 'M' && d[i + 1] == 'A' && d[i + 2] == 'S' && d[i + 3] == 'T' && i + 6 + n <= size)
+                    res.Add(System.Text.Encoding.Latin1.GetString(d, i + 6, n).TrimEnd('\0'));
+                i += 6 + n;
+            }
+        }
+        catch { }
+        return res;
+    }
+
+    /// <summary>plugin names that stay off because the expansion they need is not on.</summary>
+    internal static HashSet<string> DlcOffPlugins(Settings s, Modlist m, ModOrder order, string modsDir)
+    {
+        var res = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (DlcService.All(m).Count == 0) return res;
+        var on = DlcService.On(s, m);
+        foreach (var (p, needs) in order.PluginsNeedDlc)
+            if (!needs.All(on.Contains)) res.Add(p);
+        // an expansion the game does not have: its own plugins too (ShatteredSpace.esm, SFBGS050.esm
+        // stand first in the order file); an expansion the player has keeps its plugins on even with our mods for it off
+        var missing = DlcService.Missing(s, m);
+        foreach (var d in DlcService.All(m).Where(d => missing.Contains(DlcService.IdOf(d))))
+            foreach (var p in DlcService.PluginsOf(d)) res.Add(p);
+        foreach (var x in Addons.All(m.Id).SelectMany(a => a.Mods).Where(x => x.NeedsDlc.Count > 0 && !x.NeedsDlc.All(on.Contains)))
+        {
+            foreach (var p in x.Plugins) res.Add(p);
+            var dir = Path.Combine(modsDir, x.ModFolder);
+            if (Directory.Exists(dir))
+                foreach (var f in Directory.EnumerateFiles(dir).Where(IsPlugin)) res.Add(Path.GetFileName(f));
+        }
+        return res;
     }
 
     /// <summary>The profile INIs MO2 expects: from Documents\My Games when the game wrote them, never over an INI with content.</summary>
@@ -375,8 +629,8 @@ public static partial class Mo2Profile
             // small window, English; once the game has written its own, take it (an INI with content is kept as it is)
             var empty = File.Exists(dst) && new FileInfo(dst).Length == 0;
             if (File.Exists(dst) && !empty) continue;
-            if (mine != null && File.Exists(mine) && new FileInfo(mine).Length > 0) File.Copy(mine, dst, true);
-            else File.WriteAllText(dst, FirstPrefs(ini));
+            if (mine != null && File.Exists(mine) && new FileInfo(mine).Length > 0) SafeFile.Copy(mine, dst);
+            else SafeFile.WriteAllText(dst, FirstPrefs(ini));
         }
     }
 
@@ -388,6 +642,23 @@ public static partial class Mo2Profile
         var b = System.Windows.Forms.Screen.PrimaryScreen?.Bounds;
         if (b is not { Width: > 0, Height: > 0 } r) return "";
         return $"[Display]\r\nbFull Screen=0\r\nbBorderless=1\r\niSize W={r.Width}\r\niSize H={r.Height}\r\n";
+    }
+
+    /// <summary>takes key=value out of [section] only while it is our value (a player's own value of the key stays);
+    /// every other line of the file stays as it is.</summary>
+    public static void RemoveIni(string file, string section, string key, string value)
+    {
+        var lines = File.ReadAllLines(file).ToList();
+        var inSection = false;
+        var removed = lines.RemoveAll(l =>
+        {
+            var t = l.Trim();
+            if (t.StartsWith('[') && t.EndsWith(']')) { inSection = t[1..^1].Trim().Equals(section, StringComparison.OrdinalIgnoreCase); return false; }
+            var eq = t.IndexOf('=');
+            return inSection && eq > 0 && t[..eq].Trim().Equals(key, StringComparison.OrdinalIgnoreCase)
+                && t[(eq + 1)..].Trim().Equals(value.Trim(), StringComparison.OrdinalIgnoreCase);
+        });
+        if (removed > 0) SafeFile.WriteAllLines(file, lines);
     }
 
     /// <summary>Sets key=value in [section] of an INI file (adds the section / key if missing), keeping everything else.</summary>
@@ -422,8 +693,8 @@ public static partial class Mo2Profile
 
         void Save()
         {
-            if (!File.Exists(file + ".orig")) File.Copy(file, file + ".orig");
-            File.WriteAllLines(file, lines, new UTF8Encoding(false));
+            if (!File.Exists(file + ".orig")) SafeFile.Copy(file, file + ".orig", overwrite: false);
+            SafeFile.WriteAllLines(file, lines, new UTF8Encoding(false));
         }
     }
 
@@ -440,6 +711,25 @@ public static partial class Mo2Profile
         seq.Add(item);
     }
 
+    /// <summary>The order the game loads: masters first, each group in the list's own order (tests 134).</summary>
+    internal static List<string> MastersFirst(IReadOnlyList<string> order, Func<string, bool> isMaster) =>
+        order.Where(isMaster).Concat(order.Where(p => !isMaster(p))).ToList();
+
+    /// <summary>A master plugin: .esm / .esl, or a .esp with the master flag in its header (TES4 record flags, bit 0x1).</summary>
+    internal static bool IsMaster(string name, string? file)
+    {
+        var e = Path.GetExtension(name).ToLowerInvariant();
+        if (e is ".esm" or ".esl") return true;
+        if (file == null) return false;
+        try
+        {
+            using var f = File.OpenRead(file);
+            var h = new byte[12];
+            return f.Read(h, 0, 12) == 12 && h[0] == 'T' && h[1] == 'E' && h[2] == 'S' && h[3] == '4' && (BitConverter.ToUInt32(h, 8) & 0x1) != 0;
+        }
+        catch { return false; }
+    }
+
     private static bool IsPlugin(string f)
     {
         var e = Path.GetExtension(f).ToLowerInvariant();
@@ -450,8 +740,8 @@ public static partial class Mo2Profile
     {
         var text = string.Join("\r\n", lines) + "\r\n";
         if (File.Exists(path) && File.ReadAllText(path) == text) return;
-        if (File.Exists(path)) File.Copy(path, path + ".before-launcher", overwrite: true);
-        File.WriteAllText(path, text, new UTF8Encoding(false));
+        if (File.Exists(path)) SafeFile.Copy(path, path + ".before-launcher");
+        SafeFile.WriteAllText(path, text, new UTF8Encoding(false));
     }
 
     [GeneratedRegex(@"^gamePath=@ByteArray\((?<p>.*)\)\s*$", RegexOptions.Multiline)]
@@ -471,7 +761,7 @@ public static partial class Mo2Profile
     }
 
     /// <summary>
-    /// 06.12 (support #452): the game was moved to another drive — MO2 still starts the old path ("Cannot start
+    /// (support #452): the game was moved to another drive — MO2 still starts the old path ("Cannot start
     /// Cyberpunk2077.exe … does not exist"). Before every launch: if the game folder in ModOrganizer.ini has no game exe
     /// any more and the game was found elsewhere, the old folder is replaced by the new one in the whole file (gamePath,
     /// [customExecutables] binary and workingDirectory, in all three spellings MO2 uses). A folder that still holds the
@@ -505,8 +795,8 @@ public static partial class Mo2Profile
                 fixedText = Regex.Replace(fixedText, Regex.Escape(o) + @"(?=[\\/)]|\r|\n|$)", n.Replace("$", "$$"),
                     RegexOptions.IgnoreCase | RegexOptions.Multiline);
             if (fixedText == text) return false;
-            File.Copy(ini, ini + ".before-launcher", overwrite: true);
-            File.WriteAllText(ini, fixedText, new UTF8Encoding(false));
+            SafeFile.Copy(ini, ini + ".before-launcher");
+            SafeFile.WriteAllText(ini, fixedText, new UTF8Encoding(false));
             AppLog.Write($"mo2 game path: {oldDir} → {newDir} (the game was moved; ModOrganizer.ini rewritten, old copy .before-launcher)");
             return true;
         }
@@ -541,10 +831,10 @@ public static partial class Mo2Profile
             sb.Append($"{n}\\title={exes[i].Title}\r\n{n}\\binary={Fwd(Path.Combine(g, exes[i].Binary))}\r\n{n}\\arguments={exes[i].Arguments}\r\n");
             sb.Append($"{n}\\workingDirectory={Fwd(wd)}\r\n{n}\\ownicon=true\r\n{n}\\hide=false\r\n{n}\\toolbar=true\r\n");
         }
-        File.WriteAllText(Path.Combine(installDir, "ModOrganizer.ini"), sb.ToString(), new UTF8Encoding(false));
-        File.WriteAllText(Path.Combine(installDir, "portable.txt"), "");
-        Directory.CreateDirectory(Path.Combine(installDir, "mods"));
-        Directory.CreateDirectory(Path.Combine(installDir, "overwrite"));
-        Directory.CreateDirectory(Path.Combine(installDir, "profiles", m.Mo2Profile, "saves"));
+        SafeFile.WriteAllText(Path.Combine(installDir, "ModOrganizer.ini"), sb.ToString(), new UTF8Encoding(false));
+        SafeFile.WriteAllText(Path.Combine(installDir, "portable.txt"), "");
+        SafeFile.CreateDir(Path.Combine(installDir, "mods"));
+        SafeFile.CreateDir(Path.Combine(installDir, "overwrite"));
+        SafeFile.CreateDir(Path.Combine(installDir, "profiles", m.Mo2Profile, "saves"));
     }
 }

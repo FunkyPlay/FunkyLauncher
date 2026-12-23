@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -76,10 +76,10 @@ public static class GameMode
 
     private static void Save(GameModeState s)
     {
-        Directory.CreateDirectory(Dir);
+        SafeFile.CreateDir(Dir);
         var tmp = StatePath + ".tmp";
-        File.WriteAllText(tmp, JsonSerializer.Serialize(s, Json));
-        File.Move(tmp, StatePath, overwrite: true);
+        SafeFile.WriteAllText(tmp, JsonSerializer.Serialize(s, Json));
+        SafeFile.Move(tmp, StatePath, overwrite: true);
     }
 
     // ---------- what is running ----------

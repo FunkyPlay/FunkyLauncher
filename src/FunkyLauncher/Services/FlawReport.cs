@@ -1,6 +1,5 @@
 // Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.Net.Http;
-using System.Net.Http.Json;
 using System.Text.Json;
 using System.Windows.Media.Imaging;
 using FunkyLauncher.Core;
@@ -62,7 +61,7 @@ public static class FlawReport
             enc.Save(ms);
             if (ms.Length <= MaxBytes) return (Path.GetFileNameWithoutExtension(file) + ".jpg", ms.ToArray());
         }
-        throw new InvalidOperationException(Loc.T("flaw.err.big"));
+        throw new PlayerError(Loc.T("flaw.err.big"));
     }
 
     /// <summary>Sends one report. Throws with a text for the player.</summary>
@@ -75,7 +74,7 @@ public static class FlawReport
         && (u.Host.Equals("nexusmods.com", StringComparison.OrdinalIgnoreCase) || u.Host.EndsWith(".nexusmods.com", StringComparison.OrdinalIgnoreCase));
 
     public static async Task SendAsync(Settings s, Modlist m, string text, string? picture, CancellationToken token,
-        string kind = "flaw", string modName = "", string modUrl = "")
+        string kind = "flaw", string modName = "", string modUrl = "", string? summary = null)
     {
         text = text.Trim();
         if (text.Length > MaxText) text = text[..MaxText];
@@ -86,14 +85,14 @@ public static class FlawReport
             file = new { name, data = Convert.ToBase64String(data) };
         }
         var (install, key) = SupportChat.Ids();
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("FunkyLauncher/" + AppConfig.Version);
-        using var resp = await http.PostAsJsonAsync(SupportChat.Api + "/flaw", new
+        var body = JsonSerializer.SerializeToUtf8Bytes(new
         {
             install, key, game = Game(m), modlist = m.Id, title = m.Title, version = s.InstalledVersion(m) ?? m.Version,
             variant = Variant(s, m), launcher = AppConfig.Version, lang = Loc.Lang, text, file,
             kind, mod_name = kind == "mod" ? modName.Trim() : null, mod_url = kind == "mod" && modUrl.Trim().Length > 0 ? modUrl.Trim() : null,
-        }, token);
+            summary, // the report's summary (game, modlist, mods on, the PC), the same as summary.txt of an error report
+        }, JsonSerializerOptions.Web);
+        using var resp = await PostAsync(SupportChat.Api + "/flaw", body, file != null, token);
         if (resp.IsSuccessStatusCode) return;
         string? error = null;
         try { error = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(token)).RootElement.GetProperty("error").GetString(); } catch { }
@@ -103,6 +102,41 @@ public static class FlawReport
             413 => Loc.T("flaw.err.413"),
             _ => error ?? Loc.F("flaw.err.code", (int)resp.StatusCode),
         });
+    }
+
+    /// <summary>
+    /// (flaws #25, 26, 28: "Error while copying content to a stream", the report came without its screenshot): the
+    /// screenshot was still streamed without a length, in one try of 60 seconds. Sent as the support chat does since 0.1.18:
+    /// the body with its length, a broken or stalled upload goes again, three tries in all.
+    /// </summary>
+    internal static async Task<HttpResponseMessage> PostAsync(string url, byte[] body, bool withFile, CancellationToken token, int pauseMs = 3000)
+    {
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(withFile ? 300 : 60) };
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("FunkyLauncher/" + AppConfig.Version);
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                using var content = new ByteArrayContent(body);
+                content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json") { CharSet = "utf-8" };
+                var resp = await http.PostAsync(url, content, token);
+                if ((int)resp.StatusCode is not (504 or 408)) return resp;
+                AppLog.Write($"flaw: send attempt {attempt} answered {(int)resp.StatusCode} ({body.Length / 1024} KB)");
+                resp.Dispose();
+                if (attempt >= 3) throw new PlayerError(Loc.T("chat.err.slow"));
+            }
+            catch (TaskCanceledException) when (!token.IsCancellationRequested)
+            {
+                AppLog.Write($"flaw: sending timed out ({body.Length / 1024} KB)");
+                throw new PlayerError(Loc.T("chat.err.slow"));
+            }
+            catch (HttpRequestException ex)
+            {
+                AppLog.Write($"flaw: send attempt {attempt} broke ({body.Length / 1024} KB): {SupportChat.Reason(ex)}");
+                if (attempt >= 3) throw new PlayerError(Loc.F("chat.err.net", SupportChat.Reason(ex)));
+            }
+            await Task.Delay(attempt * pauseMs, token);
+        }
     }
 
     /// <summary>The newest Funky Screen screenshot (null = none).</summary>

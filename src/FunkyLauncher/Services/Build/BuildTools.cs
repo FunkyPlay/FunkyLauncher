@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.IO;
 using System.Text.Json;
 using System.Windows;
@@ -7,7 +7,7 @@ using FunkyLauncher.Core;
 namespace FunkyLauncher.Services.Build;
 
 /// <summary>One tool on the free "Modlist" page in Tools (a tab).</summary>
-/// <summary>Group (28.11 layout): "build" = Tools → Modlist (and the modlist page → Mods), "saves" = the modlist page → Saves, "gallery" = → Gallery, "settings" = Settings, "menu" = the "···" menu next to PLAY.</summary>
+/// <summary>Group: "build" = Tools → Modlist (and the modlist page → Mods), "saves" = the modlist page → Saves, "gallery" = → Gallery, "settings" = Settings, "menu" = the "···" menu next to PLAY.</summary>
 public sealed record BuildTool(string Id, string Icon, Func<string> TitleOf, Func<string> TextOf, Func<FrameworkElement> Create, string Group = "build")
 {
     public string Title => TitleOf();
@@ -15,7 +15,7 @@ public sealed record BuildTool(string Id, string Icon, Func<string> TitleOf, Fun
 }
 
 /// <summary>
-/// 27.11 (Funky, Nexus rules): everything that touches mods and modlists is free — these tools are free for everyone.
+/// everything that touches mods and modlists is free — these tools are free for everyone.
 /// The launcher gives them the settings, the selected modlist and a few doors (PLAY, install); they keep their own
 /// data in build-tools.json next to settings.json.
 /// </summary>
@@ -58,6 +58,7 @@ public static class BuildTools
         GameWatch.Start();
         Profiles.Start();
         OwnMods.Start(); // after Profiles: own mods go into the rebuilt profiles
+        VoiceRepair.Start(); // after the own mods are laid out
         Mover.Start();
         Changes.Start();
         Graphics.Start();
@@ -65,7 +66,7 @@ public static class BuildTools
         GameSettings.Start();
         Shortcut.Start();
         Sync.Start();
-        Heroes.Start(); // 28.11: "My saves"
+        Heroes.Start(); // "My saves"
         CloudSaves.Start();
         PlayBackup.Start();
         Pinned.Start();
@@ -161,7 +162,7 @@ public sealed class BuildData
     public string SyncHash { get; set; } = "";
     public DateTime? SyncApplied { get; set; }
 
-    // cloud save copy (28.11): on, the cloud folder, archives kept per modlist, the last copy
+    // cloud save copy: on, the cloud folder, archives kept per modlist, the last copy
     public bool CloudOn { get; set; }
     public string CloudFolder { get; set; } = "";
     public int CloudKeep { get; set; } = 10;
@@ -169,35 +170,35 @@ public sealed class BuildData
     public string CloudLastFile { get; set; } = "";
     public string CloudError { get; set; } = "";
 
-    // backup during play (28.11): every N minutes (0 = off), a pop-up after it
+    // backup during play: every N minutes (0 = off), a pop-up after it
     public int PlayBackupMinutes { get; set; }
     public bool PlayBackupNotify { get; set; }
 
-    // pinned backups (28.11): modlist id → backup folder names with a note; rotation never removes them
+    // pinned backups: modlist id → backup folder names with a note; rotation never removes them
     public Dictionary<string, List<PinnedBackup>> Pinned { get; set; } = new();
 
-    // own hotkeys (28.11): action id → "mods:vk" ("" = none; missing = the default)
+    // own hotkeys: action id → "mods:vk" ("" = none; missing = the default)
     public Dictionary<string, string> Keys { get; set; } = new();
 
-    // after the game (28.11): "none" / "close" / "sleep" / "shutdown", a backup first, only once
+    // after the game: "none" / "close" / "sleep" / "shutdown", a backup first, only once
     public string AfterGame { get; set; } = "none";
     public bool AfterBackup { get; set; } = true;
     public bool AfterOnce { get; set; }
 
-    // play time (28.11): modlist id → sessions started with PLAY
+    // play time: modlist id → sessions started with PLAY
     public Dictionary<string, PlayStats> Play { get; set; } = new();
 
-    // game mode+ (28.11): modlist id → its own programs to close at PLAY; a high priority for the game
+    // game mode+: modlist id → its own programs to close at PLAY; a high priority for the game
     public Dictionary<string, List<string>> GameLists { get; set; } = new();
     public bool GameHighPriority { get; set; }
 
-    // game hung (28.11): a pop-up after ~30 s without an answer
+    // game hung: a pop-up after ~30 s without an answer
     public bool HangNotify { get; set; } = true;
 
-    // wishlist (28.11): the player's own games, kept only on this PC
+    // wishlist: the player's own games, kept only on this PC
     public List<WishGame> Wish { get; set; } = new();
 
-    // voting (28.11): a random number of this launcher and its key, made at the first press
+    // voting: a random number of this launcher and its key, made at the first press
     public string VoteInstall { get; set; } = "";
     public string VoteKey { get; set; } = "";
     /// <summary>The answer this launcher voted for (kept here: the list is asked without the launcher's number).</summary>
@@ -212,8 +213,8 @@ public sealed class BuildData
     {
         try
         {
-            Directory.CreateDirectory(AppConfig.DataDir);
-            File.WriteAllText(FilePath, JsonSerializer.Serialize(Current, new JsonSerializerOptions { WriteIndented = true }));
+            SafeFile.CreateDir(AppConfig.DataDir);
+            SafeFile.WriteAllText(FilePath, JsonSerializer.Serialize(Current, new JsonSerializerOptions { WriteIndented = true }));
         }
         catch (Exception ex) { BuildTools.Log("save: " + ex.Message); }
     }

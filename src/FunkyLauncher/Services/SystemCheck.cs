@@ -26,7 +26,7 @@ public static class SystemCheck
         OtherForVersion(ml, have) is { } other ? OtherHint(ml, have, other)
         : LaunchWatcher.NewerGameVersion(have, ml.GameVersion) ? Loc.F("check.version.newer.hint", ml.GameVersion) : Loc.T("check.version.hint");
 
-    /// <summary>Funky 12.12 (Neon in two tiles, 2.5 and the 2.51 beta): another released modlist of the same game made for
+    /// <summary>(Neon in two tiles, 2.5 and the 2.51 beta): another released modlist of the same game made for
     /// the installed game version, so the hint can point to it instead of "update the game" / "wait".</summary>
     public static Modlist? OtherForVersion(Modlist ml, string have) =>
         string.IsNullOrWhiteSpace(have) ? null
@@ -52,13 +52,24 @@ public static class SystemCheck
         // line: "[X] Cyberpunk 2077 2.5 -> Path: C:\..." (X = installed)
         var rx = new Regex(@"\[X\]\s+" + Regex.Escape(game) + @"\s+(?<ver>\S+)\s+->\s+Path:\s+(?<path>.+)$");
         GameInfo? found = null;
-        await WabbajackService.RunAsync("list-games", line =>
-        {
-            var m = rx.Match(line.Trim());
-            if (m.Success && found == null)
-                found = new GameInfo { Version = m.Groups["ver"].Value, Path = m.Groups["path"].Value.Trim() };
-        }, token);
+        if (!await WithinAsync(t => WabbajackService.RunAsync("list-games", line =>
+            {
+                var m = rx.Match(line.Trim());
+                if (m.Success && found == null)
+                    found = new GameInfo { Version = m.Groups["ver"].Value, Path = m.Groups["path"].Value.Trim() };
+            }, t), TimeSpan.FromSeconds(60), token))
+            AppLog.Write("game search: wabbajack-cli list-games gave no answer in 60 s, stopped; our own search goes on");
         return found;
+    }
+
+    /// <summary>(support: "Checking the game…" for minutes): work that may hang gets a time limit. false = it ran out
+    /// (the work is stopped); the player's own cancel goes through as before.</summary>
+    internal static async Task<bool> WithinAsync(Func<CancellationToken, Task> work, TimeSpan limit, CancellationToken token)
+    {
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(token);
+        cts.CancelAfter(limit);
+        try { await work(cts.Token); return true; }
+        catch (OperationCanceledException) when (!token.IsCancellationRequested && cts.IsCancellationRequested) { return false; }
     }
 
     /// <summary>
@@ -80,8 +91,10 @@ public static class SystemCheck
 
     public static async Task<GameInfo?> FindGameAsync(Modlist ml, CancellationToken token)
     {
-        // shots only (13.12): draw the screens as on a PC without the game
+        // shots only: draw the screens as on a PC without the game
+#if SHOTS
         if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_NOGAME") == "1") return null;
+#endif
         // the folder the player picked comes first (a second copy elsewhere must not win over the player's choice)
         if (!string.IsNullOrEmpty(ml.GameExe) && GameFolders.Picked(ml) is { } picked && File.Exists(System.IO.Path.Combine(picked, ml.GameExePath)))
             return new GameInfo { Version = GameSearch.VersionOf(ml, System.IO.Path.Combine(picked, ml.GameExePath)), Path = System.IO.Path.GetFullPath(picked).TrimEnd('\\') };
@@ -91,6 +104,13 @@ public static class SystemCheck
         // 0.1.19: the known places and the usual folders on every drive (by the exe and its version, the right version first)
         var copies = await Task.Run(() => GameSearch.All(ml), token);
         return copies.FirstOrDefault() is { } g ? new GameInfo { Version = g.Version, Path = g.Dir } : null;
+    }
+
+    /// <summary>The folder is the other one or inside it.</summary>
+    private static bool IsInside(string dir, string parent)
+    {
+        try { return (System.IO.Path.GetFullPath(dir).TrimEnd('\\') + "\\").StartsWith(System.IO.Path.GetFullPath(parent).TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase); }
+        catch { return false; }
     }
 
     /// <summary>Folders where installs often break.</summary>
@@ -149,6 +169,27 @@ public static class SystemCheck
             return Directory.Exists(p) || File.Exists(p);
         });
 
+    /// <summary>"Missing game expansion: X" or, for two and more, "Missing game expansions: X, Y".</summary>
+    public static string DlcsMissingText(List<string> missing) =>
+        Loc.F(missing.Count > 1 ? "check.dlcs.no.many" : "check.dlcs.no", string.Join(", ", missing));
+
+    /// <summary>names of the modlist's expansions whose proof file is not in the game folder.</summary>
+    public static List<string> MissingDlcs(Modlist ml, string gamePath) => MissingDlcs(ml, gamePath, optional: null);
+
+    /// <summary>optional: null = all, true = only the ones the modlist works without, false = only the required ones.</summary>
+    public static List<string> MissingDlcs(Modlist ml, string gamePath, bool? optional) =>
+        (ml.Dlcs ?? new()).Where(d => d.Check.Length > 0 && (optional == null || d.Optional == optional) && !DlcPresent(gamePath, d.Check))
+            .Select(d => d.Name.ToString()).ToList();
+
+    /// <summary>The modlist cannot do without an expansion (a required one in "dlcs", or the old single "dlcCheckPath"); the
+    /// paid ones it works without do not count.</summary>
+    public static bool NeedsDlc(Modlist ml) =>
+        ml.Dlcs is { Count: > 0 } d ? d.Any(x => !x.Optional) : !string.IsNullOrEmpty(ml.DlcCheckPath);
+
+    /// <summary>ids of the optional expansions not in the game folder.</summary>
+    public static List<string> MissingDlcIds(Modlist ml, string gamePath) =>
+        DlcService.All(ml).Where(d => d.Check.Length > 0 && !DlcPresent(gamePath, d.Check)).Select(DlcService.IdOf).ToList();
+
     /// <summary>Required game tools (REDmod…) missing from the game folder.</summary>
     public static List<RequiredTool> MissingTools(Modlist ml, string gamePath) =>
         (ml.RequiredTools ?? new()).Where(t => t.Check.Length > 0 && !DlcPresent(gamePath, t.Check)).ToList();
@@ -178,7 +219,7 @@ public static class SystemCheck
         var nexusList = Mo2Profile.IsNexusList(ml);
         if (nexusList)
         {
-            // 06.12 (support #435): a missing list is downloaded again here (it is not a file the player must find)
+            // (support #435): a missing list is downloaded again here (it is not a file the player must find)
             if (Addons.Base(ml.Id) == null) { try { await Addons.EnsureListsAsync(ml.Id, token); } catch (OperationCanceledException) { throw; } catch { } }
             var main = Addons.Base(ml.Id);
             items.Add(main != null
@@ -214,7 +255,7 @@ public static class SystemCheck
         if (game == null && nexusList)
         {
             // the launcher looks for the game itself; if it can't, the player shows the folder. 0.1.19: a red row with its own
-            // button, first in the list (players didn't see the small "Game folder…" button, 21.11)
+            // button, first in the list
             items.Insert(0, new CheckItem(CheckState.Error, Loc.F("check.game.no", ml.Game), Loc.F("check.game.pick", ml.GameExe), PickGame: true, Short: ml.Game));
         }
         else if (game == null && wjVer == null)
@@ -237,7 +278,22 @@ public static class SystemCheck
                 items.Add(LaunchWatcher.SameGameVersion(game.Version, ml.GameVersion)
                     ? new CheckItem(CheckState.Ok, Loc.F("check.version.ok", game.Version))
                     : new CheckItem(CheckState.Error, Loc.F("check.version.no", game.Version, ml.GameVersion), VersionHint(ml, game.Version), Short: Loc.T("check.short.version")));
-            if (!string.IsNullOrEmpty(ml.DlcCheckPath))
+            if (ml.Dlcs is { Count: > 0 })
+            {
+                // several expansions, the row names the missing ones. the paid ones are not required —
+                // a yellow row says which is missing and how many mods stay off; a required one still stops the install
+                var noDlc = MissingDlcs(ml, game.Path, optional: false);
+                DlcService.Refresh(settings, ml, game.Path);
+                var offDlc = DlcService.MissingNow(settings, ml);
+                if (noDlc.Count > 0)
+                    items.Add(new CheckItem(CheckState.Error, DlcsMissingText(noDlc), Loc.T(noDlc.Count > 1 ? "check.dlcs.hint.many" : "check.dlcs.hint"), Short: string.Join(", ", noDlc)));
+                else if (offDlc.Count > 0)
+                    items.Add(new CheckItem(CheckState.Warning, DlcsMissingText(offDlc.Select(d => d.Name).ToList()),
+                        Loc.F(offDlc.Count > 1 ? "check.dlcs.off.many" : "check.dlcs.off", offDlc.Sum(d => d.Mods))));
+                else
+                    items.Add(new CheckItem(CheckState.Ok, Loc.F("check.dlc.ok", string.Join(", ", ml.Dlcs.Select(d => d.Name.ToString())))));
+            }
+            else if (!string.IsNullOrEmpty(ml.DlcCheckPath))
             {
                 var dlc = ml.DlcName?.ToString() ?? "DLC";
                 items.Add(DlcPresent(game.Path, ml.DlcCheckPath)
@@ -270,30 +326,68 @@ public static class SystemCheck
             : IsBadFolder(installDir, game?.Path)
             ? new CheckItem(CheckState.Error, Loc.T("check.folder.bad"), Loc.T("check.folder.hint"), Short: Loc.T("check.short.folder"))
             : new CheckItem(CheckState.Ok, Loc.T("check.folder.ok"), installDir));
-        // 0.1.23 (support #249, chat Cyberpunk, Funky yes): MO2 and some mod tools trip over non-Latin letters and spaces
+        // 0.1.23: MO2 and some mod tools trip over non-Latin letters and spaces
         // in the modlist path — a warning with a plain path to use instead (install is not blocked)
         if (!IsGameFolder(installDir, ml, game?.Path) && !IsPlainPath(installDir))
             items.Add(new CheckItem(CheckState.Warning, Loc.T("check.folder.chars"),
                 Loc.F("check.folder.chars.hint", PlainSuggestion(installDir, ml))));
 
+        // stage 1: a test file in the modlist folder, the archives folder and (when the launcher puts
+        // its small files there) the game folder — no rights, Defender's protected folders or a read-only drive showed only
+        // as unpack errors per mod, or on "Play" after the whole install
+        var downloads = settings.DownloadsDir(ml);
+        var writeDirs = new List<(string Dir, string Name)> { (installDir, Loc.T("check.write.modlist")) };
+        if (!IsInside(downloads, installDir)) writeDirs.Add((downloads, Loc.T("check.write.downloads")));
+        if (game != null && GameLoaders.Has(ml)) writeDirs.Add((game.Path, Loc.T("check.write.game")));
+        foreach (var (dir, name) in writeDirs)
+            if (!IsGameFolder(installDir, ml, game?.Path) && await Task.Run(() => PreInstall.CannotWrite(dir), token) is { } why)
+                items.Add(new CheckItem(CheckState.Error, Loc.F("check.write.no", name), Loc.F("check.write.hint", dir, why.Trim().TrimEnd('.')), Short: Loc.F("check.short.write", name)));
+        // the archives folder gets the same path checks as the modlist folder (it was not checked at all)
+        if (!IsInside(downloads, installDir))
+        {
+            if (IsBadFolder(downloads, game?.Path))
+                items.Add(new CheckItem(CheckState.Warning, Loc.T("check.downloads.bad"), Loc.F("check.downloads.bad.hint", downloads)));
+            else if (!IsPlainPath(downloads))
+                items.Add(new CheckItem(CheckState.Warning, Loc.T("check.downloads.chars"), Loc.F("check.downloads.chars.hint", downloads)));
+        }
+        foreach (var dir in new[] { installDir, downloads }.Select(d => System.IO.Path.GetPathRoot(System.IO.Path.GetFullPath(d))).Distinct(StringComparer.OrdinalIgnoreCase))
+            if (dir != null && PreInstall.IsFat32(dir))
+                items.Add(new CheckItem(CheckState.Warning, Loc.F("check.fat32", dir.TrimEnd('\\')), Loc.T("check.fat32.hint")));
+        // plan item 5: this modlist's Mod Organizer is open — the install stopped with an error only after the preparation
+        if (AddonService.Mo2Running(settings, ml))
+            items.Add(new CheckItem(CheckState.Error, Loc.T("check.mo2.open"), Loc.T("check.mo2.open.hint"), Short: Loc.T("check.short.mo2")));
+        // plan item 5: the launcher runs with administrator rights (the Wabbajack login then runs without them, the downloads with)
+        if (LowRights.IsAdminToken())
+            items.Add(new CheckItem(CheckState.Warning, Loc.T("check.admin"), Loc.T("check.admin.hint")));
+
         var (free, drive) = FreeSpace(installDir);
         var gb = free / (1024 * 1024 * 1024);
-        var level = settings.VersionLevel(ml); // 02.12: the size of the chosen version
-        items.Add(free >= ml.RequiredFreeBytesAt(level) || installed
+        var level = settings.VersionLevel(ml); // the size of the chosen version
+        // stage 1: an installed modlist is checked too — what its update still needs, with the rollback copy
+        long updateNeed = 0;
+        if (installed) try { updateNeed = DiskSpace.UpdateNeed(settings, ml); } catch (Exception ex) { AppLog.Write("disk check (update): " + ex.Message); }
+        items.Add(installed ? (free >= updateNeed
+                ? new CheckItem(CheckState.Ok, Loc.F("check.disk.ok", gb, drive))
+                : new CheckItem(CheckState.Error, Loc.F("check.disk.no", gb, drive, (updateNeed + (1L << 30) - 1) >> 30), Loc.T("check.disk.hint"), Short: Loc.T("check.short.disk")))
+            : free >= ml.RequiredFreeBytesAt(level)
             ? new CheckItem(CheckState.Ok, Loc.F("check.disk.ok", gb, drive))
             : new CheckItem(CheckState.Error, Loc.F("check.disk.no", gb, drive, ml.SizeGbAt(level) + 5), Loc.T("check.disk.hint"), Short: Loc.T("check.short.disk")));
 
         items.Add(WabbajackService.IsNexusLoggedIn
             ? new CheckItem(CheckState.Ok, Loc.T("check.nexus.ok"))
-            : new CheckItem(CheckState.Error, Loc.T("check.nexus.no"), Loc.T("check.nexus.hint"), Short: Loc.T("check.short.nexus")));
+            // not a stop any more: INSTALL works before the login, the "Before installing" window asks for it
+            : new CheckItem(CheckState.Warning, Loc.T("check.nexus.no"), Loc.T("check.nexus.hint"), Short: Loc.T("check.short.nexus")));
 
         // honest note on how downloading works (wording checked by the legal chat): both ways, same weight, no sales pitch
-        // 01.12 Funky (4): the Nexus Premium / Slow download note only for the modlists whose mods come from Nexus;
+        // Funky (4): the Nexus Premium / Slow download note only for the modlists whose mods come from Nexus;
         // a Sims modlist (CurseForge) gets its own note, GTA none
         if (!installed && ml.Installer != "gta")
         {
-            var files = nexusList ? Addons.Base(ml.Id)?.Mods.Count ?? ml.ModCount : ml.ModCount;
-            if (ml.Game.Contains("Sims", StringComparison.OrdinalIgnoreCase))
+            // the files this player will really confirm (his choice of mods, 18+, language), as "To download" counts
+            var files = nexusList ? DiskSpace.FilesToGet(settings, ml) is > 0 and var f ? f : Addons.Base(ml.Id)?.Mods.Count ?? ml.ModCount : ml.ModCount;
+            if (nexusList && Addons.Base(ml.Id) != null && DiskSpace.FilesToGet(settings, ml) == 0)
+            { } // every archive or mod is already here: no file to confirm, no note about "~229 files"
+            else if (ml.Game.Contains("Sims", StringComparison.OrdinalIgnoreCase))
                 items.Add(new CheckItem(CheckState.Warning, Loc.T("check.download.how"), Loc.T("check.download.cf")));
             else
                 items.Add(new CheckItem(CheckState.Warning, Loc.T("check.download.how"), Loc.F("check.download.hint", files)));
@@ -322,7 +416,12 @@ public static class SystemCheck
             throw new GameCheckException(Loc.F("check.game.no", ml.Game) + ". " + Loc.T("check.game.hint"));
         if (!string.IsNullOrEmpty(ml.GameVersion) && !LaunchWatcher.SameGameVersion(game.Version, ml.GameVersion))
             throw new GameCheckException(Loc.F("check.version.no", game.Version, ml.GameVersion) + ". " + VersionHint(ml, game.Version));
-        if (!string.IsNullOrEmpty(ml.DlcCheckPath) && !DlcPresent(game.Path, ml.DlcCheckPath))
+        if (ml.Dlcs is { Count: > 0 })
+        {
+            if (MissingDlcs(ml, game.Path, optional: false) is { Count: > 0 } noDlc)
+                throw new GameCheckException(DlcsMissingText(noDlc) + ". " + Loc.T(noDlc.Count > 1 ? "check.dlcs.hint.many" : "check.dlcs.hint"));
+        }
+        else if (!string.IsNullOrEmpty(ml.DlcCheckPath) && !DlcPresent(game.Path, ml.DlcCheckPath))
         {
             var dlc = ml.DlcName?.ToString() ?? "DLC";
             throw new GameCheckException(Loc.F("check.dlc.no", dlc) + ". " + Loc.T("check.dlc.hint"));

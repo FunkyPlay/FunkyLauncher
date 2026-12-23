@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-only (Mutagen, GameFinder, NexusMods.Paths are GPL-3.0-only).
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-only (Mutagen, GameFinder, NexusMods.Paths are GPL-3.0-only).
 // FunkyPatcher: builds, on the player's own PC, small override plugins that give Russian names to records of the
 // installed mods. Input: a dictionary "owner plugin + FormID + field -> Russian text" (no text of the mods themselves).
 // The winning record of the player's load order is copied into the patch and only its name is changed.
@@ -16,6 +16,7 @@ using Mutagen.Bethesda.Starfield;
 using Mutagen.Bethesda.Fallout4;
 using Mutagen.Bethesda.Archives;
 using Noggog;
+using FunkyLauncher.Core;
 
 namespace FunkyPatcher;
 
@@ -57,8 +58,8 @@ public static class Program
         try
         {
             var path = o.ReportPath ?? Path.Combine(o.OutDir, "funkypatcher-report.json");
-            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
-            File.WriteAllText(path, json);
+            SafeFile.CreateDir(Path.GetDirectoryName(Path.GetFullPath(path))!);
+            FunkyLauncher.Core.SafeFile.WriteAllText(path, json);
         }
         catch { /* the report is for us; the patch itself is already written */ }
         return new PatcherResult(report.Ok, report.Error, report.Made, report.Skipped.Values.Sum(), report.Patches.Count, json);
@@ -123,7 +124,7 @@ public static class Program
         public int RewrittenReferences { get; set; }
     }
 
-    private sealed record Entry(string Owner, uint Id, string Record, string Field, string Ru);
+    private sealed record Entry(string Owner, uint Id, string Record, string Field, string Ru, string Guard = "");
 
     /// <summary>What differs between the games we patch.</summary>
     private sealed record GameInfo(GameRelease Release, string[] Official, string Ccc, string ForcedPattern, bool SeparatedMasters,
@@ -204,7 +205,7 @@ public static class Program
 
         // ---- a flat folder of links to the real plugin files (Mutagen reads one Data folder)
         var flat = Path.Combine(Path.GetTempPath(), "FunkyPatcher-" + Guid.NewGuid().ToString("N")[..8]);
-        Directory.CreateDirectory(flat);
+        SafeFile.CreateDir(flat);
         try
         {
             var listings = new List<ModKey>();
@@ -220,10 +221,10 @@ public static class Program
                     // Our temporary copy gets only the light flag so the library can read it; the author's file is untouched.
                     var bytes = File.ReadAllBytes(src);
                     bytes[9] &= 0xFB; // header flags are at offset 8, little-endian: 0x400 (medium) is bit 2 of the second byte
-                    File.WriteAllBytes(dst, bytes);
+                    FunkyLauncher.Core.SafeFile.WriteAllBytes(dst, bytes);
                     report.FixedFlagsInCopy.Add(n);
                 }
-                else if (!TryHardLink(dst, src)) File.Copy(src, dst);
+                else if (!TryHardLink(dst, src)) SafeFile.Copy(src, dst, overwrite: false);
                 listings.Add(ModKey.FromFileName(n));
             }
             report.PluginsInLoadOrder = listings.Count;
@@ -253,22 +254,28 @@ public static class Program
                 if (line.Length == 0) continue;
                 var c = line.Split('\t');
                 if (c.Length < 5) { report.Skip("bad dictionary line", line); continue; }
-                entries.Add(new Entry(c[0].Trim(), Convert.ToUInt32(c[1].Trim(), 16), c[2].Trim(), c[3].Trim(), c[4]));
+                // a sixth column is the guard of a longer text (ByteCopy.GuardOf); such texts carry \n, \t, \\ escapes
+                var field = c[3].Trim();
+                entries.Add(new Entry(c[0].Trim(), Convert.ToUInt32(c[1].Trim(), 16), c[2].Trim(), field,
+                    ByteCopy.IsLongText(field) ? Unescape(c[4]) : c[4], c.Length > 5 ? c[5].Trim() : ""));
             }
             report.DictionaryLines = entries.Count;
             var strings = new Dictionary<string, Dictionary<uint, string>?>(StringComparer.OrdinalIgnoreCase);
             string? Text(Entry e)
             {
                 if (!e.Ru.StartsWith(info.OfficialTextPrefix)) return e.Ru;
+                // "@segnet:table:id", 16.12 also "@segnet:table:id:dl" / ":il" (descriptions and the like sit in the DL/IL tables)
                 var parts = e.Ru.Split(':');
-                if (parts.Length != 3 || !uint.TryParse(parts[2], out var id)) return null;
-                if (!strings.TryGetValue(parts[1], out var table))
+                if (parts.Length is < 3 or > 4 || !uint.TryParse(parts[2], out var id)) return null;
+                var ext = parts.Length == 4 ? parts[3].ToLowerInvariant() switch { "dl" => "DLSTRINGS", "il" => "ILSTRINGS", _ => "" } : "STRINGS";
+                if (ext.Length == 0) return null;
+                if (!strings.TryGetValue(parts[1] + "." + ext, out var table))
                 {
-                    var rel = Path.Combine("Strings", parts[1] + "_ru.STRINGS");
+                    var rel = Path.Combine("Strings", parts[1] + "_ru." + ext);
                     var file = Resolve(rel);
                     // the game's own Russian texts may sit inside its archives (Fallout 4: "… - Interface.ba2")
                     var bytes = file != null ? File.ReadAllBytes(file) : FromArchives(info.Release, gameData, rel);
-                    strings[parts[1]] = table = bytes == null ? null : ReadStrings(bytes);
+                    strings[parts[1] + "." + ext] = table = bytes == null ? null : ReadStrings(bytes, ext != "STRINGS");
                 }
                 return table != null && table.TryGetValue(id, out var s) && s.Length > 0 ? s : null;
             }
@@ -285,8 +292,8 @@ public static class Program
             RawPlugin Raw(ModKey k) => raws.TryGetValue(k, out var r) ? r : raws[k] = new RawPlugin(Path.Combine(flat, k.FileName), k.FileName, StyleOf, info.SeparatedMasters);
 
             // ---- patches
-            Directory.CreateDirectory(outDir);
-            foreach (var pat in new[] { prefix + "_*.esm", prefix + "_*.esp" }) foreach (var old in Directory.EnumerateFiles(outDir, pat)) File.Delete(old);
+            SafeFile.CreateDir(outDir);
+            foreach (var pat in new[] { prefix + "_*.esm", prefix + "_*.esp" }) foreach (var old in Directory.EnumerateFiles(outDir, pat)) SafeFile.Delete(old);
             var patches = new List<(TMod Mod, HashSet<ModKey> Masters, int Count)>();
             void NewPatch()
             {
@@ -410,7 +417,7 @@ public static class Program
                         mod.Remove(list[at].Key);
                         list.RemoveAt(at);
                     }
-                    if (list.Count == 0) { File.Delete(file); break; }
+                    if (list.Count == 0) { SafeFile.Delete(file); break; }
                 }
                 if (list.Count == 0) continue;
                 // the written file once more, by our own reader: every record is there, and the real master list
@@ -426,12 +433,12 @@ public static class Program
                          .GroupBy(x => (x.Owner.ToLowerInvariant(), x.Id)))
             {
                 if (!byteOnly.Contains(g.Key) && !fallback.Contains(g.Key)) continue;
-                var fields = new List<(string, string)>();
+                var fields = new List<(string, string, string)>();
                 foreach (var x in g)
                 {
                     var t = Text(x);
                     if (t == null) { report.Skip("no text (official translation not found)", $"{x.Owner}:{x.Id:X6} {x.Record} {x.Field} {x.Ru}"); continue; }
-                    fields.Add((x.Field, t));
+                    fields.Add((x.Field, t, x.Guard));
                 }
                 var first = g.First();
                 if (fields.Count > 0) jobs.Add(new ByteJob(first.Owner, first.Id, first.Record, fields, $"{first.Owner}:{first.Id:X6} {first.Record}"));
@@ -467,7 +474,8 @@ public static class Program
         return null;
     }
 
-    private static Dictionary<uint, string> ReadStrings(byte[] b)
+    /// <param name="lengthFirst">DLSTRINGS / ILSTRINGS: each text starts with its length (4 bytes)</param>
+    private static Dictionary<uint, string> ReadStrings(byte[] b, bool lengthFirst = false)
     {
         var count = BitConverter.ToUInt32(b, 0);
         var dataStart = 8 + (int)count * 8;
@@ -476,6 +484,7 @@ public static class Program
         {
             var id = BitConverter.ToUInt32(b, 8 + i * 8);
             var off = dataStart + (int)BitConverter.ToUInt32(b, 12 + i * 8);
+            if (lengthFirst) off += 4;
             var end = off;
             while (end < b.Length && b[end] != 0) end++;
             res[id] = Encoding.UTF8.GetString(b, off, end - off);
@@ -527,9 +536,22 @@ public static class Program
         return (flags & 0x100) != 0 && (flags & 0x400) != 0;
     }
 
+    private static string Unescape(string s)
+    {
+        if (!s.Contains('\\')) return s;
+        var b = new System.Text.StringBuilder(s.Length);
+        for (var i = 0; i < s.Length; i++)
+        {
+            if (s[i] != '\\' || i + 1 >= s.Length) { b.Append(s[i]); continue; }
+            var n = s[++i];
+            b.Append(n switch { 'n' => '\n', 't' => '\t', 'r' => '\r', _ => n });
+        }
+        return b.ToString();
+    }
+
     private static bool TryHardLink(string link, string target)
     {
-        try { return CreateHardLink(link, target, IntPtr.Zero); } catch { return false; }
+        SafeFile.Guard(link); try { return CreateHardLink(link, target, IntPtr.Zero); } catch { return false; }
     }
 
     [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)]

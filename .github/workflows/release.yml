@@ -28,6 +28,11 @@ jobs:
           -p:EnableCompressionInSingleFile=true -p:ContinuousIntegrationBuild=true
           -o out
 
+      # the shots mode (pictures for the design team) is never in the player's launcher; this stops the release if it is
+      - name: No shots mode in the launcher
+        shell: pwsh
+        run: ./tools/check-no-shots.ps1 -Dll src/FunkyLauncher/obj/Release/net10.0-windows/win-x64/FunkyLauncher.dll
+
       # 0.1.23: FunkyPatcher (Mutagen, GPL-3.0) is its own program; the launcher downloads it from this release
       - name: Build single-file FunkyPatcher (a separate program)
         run: >
@@ -36,7 +41,7 @@ jobs:
           -p:EnableCompressionInSingleFile=true -p:ContinuousIntegrationBuild=true
           -o patcher
 
-      # 27.11 (Nexus rules): the Nexus Mods version — no self-update, no remote help, no links to our site.
+      # (Nexus rules): the Nexus Mods version — no self-update, no remote help, no links to our site.
       # Kept as a separate artifact only: it is uploaded to Nexus Mods by hand, never attached to the GitHub release
       # (the regular launcher's updater must never pick it).
       - name: Build the Nexus Mods version
@@ -45,6 +50,10 @@ jobs:
           -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
           -p:EnableCompressionInSingleFile=true -p:ContinuousIntegrationBuild=true
           -p:NexusEdition=true -o nexus
+
+      - name: No shots mode in the Nexus version
+        shell: pwsh
+        run: ./tools/check-no-shots.ps1 -Dll src/FunkyLauncher/obj/Release/net10.0-windows/win-x64/FunkyLauncher.dll
 
       - name: SHA-256 of the exe
         shell: pwsh
@@ -57,16 +66,22 @@ jobs:
         shell: pwsh
         run: (Get-FileHash nexus/FunkyLauncher.exe -Algorithm SHA256).Hash | Tee-Object nexus/FunkyLauncher.exe.sha256
 
+      # a full Actions storage must not stop the draft release (the exe goes to the release, not only here)
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: FunkyLauncher-Nexus
+          retention-days: 1
           path: |
             nexus/FunkyLauncher.exe
             nexus/FunkyLauncher.exe.sha256
 
+      # a full Actions storage must not stop the draft release (the exe goes to the release, not only here)
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: FunkyLauncher
+          retention-days: 1
           path: |
             out/FunkyLauncher.exe
             out/FunkyLauncher.exe.sha256

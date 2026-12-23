@@ -1,7 +1,7 @@
-# Makes the open source of the Nexus Mods version from this tree (Nexus rules 27.11):
-#   python tools/nexus-edition.py <out folder>
+# Makes the open source of the Nexus Mods version from this tree:
+# python tools/nexus-edition.py <out folder>
 # - drops Funky Help (remote help) and its texts: Services/RemoteHelp.cs, "#if !NEXUS" blocks, NEXUS-CUT blocks in XAML,
-#   "remoteHelp" in the catalogs;
+# "remoteHelp" in the catalogs;
 # - keeps "#if NEXUS" parts, so the result builds the Nexus version by default (NexusEdition=true in the project);
 # - README and PRIVACY: the Nexus variants from tools/nexus/ (no links to our site, channels or the regular version);
 # - no GitHub Actions (the Nexus version is built from the main branch).
@@ -16,8 +16,8 @@ os.makedirs(out, exist_ok=True)
 files = subprocess.run(["git", "-C", src, "ls-files"], capture_output=True, text=True, check=True).stdout.splitlines()
 skip = (".github/", "tools/nexus-edition.py", "tools/nexus/", "src/FunkySetup/")  # FunkySetup: the small installer of the regular version
 drop = {"src/FunkyLauncher/Services/RemoteHelp.cs"}
-# voice-overs that are not on Nexus Mods (Legal 27.11): their lists are not part of the Nexus version
-def dropped(f): return f in drop or (f.startswith("addons/") and f.endswith("-voice.json"))
+# voice-overs that are not on Nexus Mods: their lists are not part of the Nexus version
+def dropped(f): return f in drop or (f.startswith(("addons/", "data/addons/")) and f.endswith("-voice.json"))
 
 def strip_cs(text):
     res, mode = [], None  # None | "cut" (inside #if !NEXUS) | "keep-else" | "nexus" | "drop-else"
@@ -61,7 +61,7 @@ for f in files:
                 x = re.sub(r"\n- Modlist version: Russian or English[^\n]*", "", x)
                 x = re.sub(r" ?Версия сборки — русская или английская\.", "", x)
                 x = re.sub(r"\n- Версия сборки: русская или английская[^\n]*", "", x)
-                # Legal 27.11 (check 5): no Russian voice-overs, no playground.ru links, no Russian-translation counts
+                # (check 5): no Russian voice-overs, no playground.ru links, no Russian-translation counts
                 x = x.replace("400+ in the base (more with the Russian translations)", "400+")
                 x = x.replace("400+ в основе (с русскими переводами ещё больше)", "400+")
                 x = x.replace(", Russian voice-over: ~10 GB", "").replace(", русская озвучка — ~10 ГБ", "")

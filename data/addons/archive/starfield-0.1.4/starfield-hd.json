@@ -1,0 +1,78 @@
+{
+ "schema": 1,
+ "modlistId": "starfield",
+ "addonId": "starfield-hd",
+ "listVersion": "0.1.2",
+ "forMainVersion": "0.1.4",
+ "generated": "2026-12-12",
+ "mods": [
+  {
+   "id": "Ultima Vestigia",
+   "modFolder": "Ultima Vestigia",
+   "order": 460,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18693,
+    "fileId": 73881,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18693?tab=files&file_id=73881"
+   },
+   "version": "3",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "fd/4d/24/fd4d24b5-0025-40f4-8e42-9397c6ecbec1",
+    "size": 289505605,
+    "sha256": "08a74ac5d99202e22ef115764ac8c808b1fb6fe70e314bcbdc0b6b6a5b8762c9",
+    "localFileName": "UltimaVestigia Demo V3 18693 3.zip"
+   },
+   "plugins": [
+    "UltimaVestigia.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "Schniet",
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false,
+    "fileCount": 5095
+   },
+   "displayName": {
+    "ru": "Ultima Vestigia (brings the ruins of cities to Earth)",
+    "en": "Ultima Vestigia (brings the ruins of cities to Earth)"
+   }
+  },
+  {
+   "id": "MAST Elevated",
+   "modFolder": "MAST Elevated",
+   "order": 461,
+   "nexus": {
+    "game": "starfield",
+    "modId": 18876,
+    "fileId": 75292,
+    "filePage": "https://www.nexusmods.com/starfield/mods/18876?tab=files&file_id=75292"
+   },
+   "version": "1.0.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "5d/3f/1f/5d3f1ff9-12e4-4180-af78-273c81a89457",
+    "size": 3043653,
+    "sha256": "824801345cdc21836f892cf9d6bca7fc616639bb79283d879b2759150929543a",
+    "localFileName": "MAST Elevated 18876 1.0.0.7z"
+   },
+   "plugins": [
+    "mast elevated.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "DayDreamer",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "MAST Elevated",
+    "en": "MAST Elevated"
+   }
+  }
+ ]
+}

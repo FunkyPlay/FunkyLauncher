@@ -49,7 +49,7 @@ public static class LinkReport
             s.LoadNews ? "" : "новости выключены в настройках");
         Maybe("Главная, полоса обновления", "Обновить (нет данных о выпуске)", LauncherUpdate.DownloadUrl, "видна, только когда вышла новая версия");
         Dead("Главная, плитки", "Видео (плитка)", Catalog.YouTube, "код после return в RenderTiles, плитка не рисуется");
-        // ---- Home: "We keep in touch" (the Follow block: only platforms with a mark; Discord has its official mark since 11.12)
+        // ---- Home: "We keep in touch"
         foreach (var (id, name, url) in Views.BrandIcons.Channels())
             Add("Главная, «Будь на связи»", name, Empty(url), !nx && Views.BrandIcons.Has(id), Views.BrandIcons.Has(id) ? "" : "нет значка, на Главной не рисуется");
         Add("Главная, «Будь на связи»", en ? "Website" : "Сайт", SiteLinks.Home, !nx);
@@ -163,7 +163,7 @@ public static class LinkReport
         Load("Загрузка", "Пакеты и addons", OnlineData.AddonsUrl);
         Load("Загрузка", "Новый выпуск лаунчера (API)", LauncherUpdate.LatestApi);
         Load("Загрузка", "Чат поддержки (сервер)", Catalog.SupportApi ?? AppConfig.SupportApi);
-        if (!en && !nx && s.LoadNews) Load("Загрузка", "Лента новостей", "https://t.me/s/" + AppConfig.TelegramChannel, "только RU");
+        if (!nx && s.LoadNews) Load("Загрузка", "Лента новостей", NewsService.FeedUrl(en ? "en" : "ru"), "сайт, картинки с него же");
 #if !NEXUS
         if (Catalog.RemoteHelp is { } rh) Load("Загрузка", "Funky Help (RustDesk)", rh.Url, "сервер " + rh.Host);
 #endif

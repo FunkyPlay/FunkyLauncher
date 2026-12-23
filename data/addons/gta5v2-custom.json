@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "game": "gta5v2",
+  "core": [
+    "Script Hook V",
+    "TweaksV",
+    "ScriptHookVDotNet Enhanced",
+    "LemonUI",
+    "Simple Mods Loader",
+    "Simple Mods Loader (as ASI, with NVE)"
+  ],
+  "mods": {
+    "Benny's Motor Works Revamped": {
+      "dependsOn": [
+        "GTA SPA II",
+        "NaturalVision Enhanced"
+      ]
+    },
+    "GTA SPA II": {
+      "dependsOn": [
+        "NaturalVision Enhanced"
+      ]
+    },
+    "Addon Carpack V1 NVE": {
+      "dependsOn": [
+        "NaturalVision Enhanced"
+      ]
+    },
+    "Addon Carpack V2 NVE": {
+      "dependsOn": [
+        "NaturalVision Enhanced"
+      ]
+    },
+    "Malone's Car Add-on Pack": {
+      "dependsOn": [
+        "NaturalVision Enhanced"
+      ]
+    },
+    "Real California Architecture": {
+      "dependsOn": [
+        "NaturalVision Enhanced"
+      ]
+    },
+    "Real Petrol": {
+      "dependsOn": [
+        "NaturalVision Enhanced"
+      ]
+    },
+    "Real LA Peds Overhaul (pack only)": {
+      "dependsOn": [
+        "NaturalVision Enhanced"
+      ]
+    },
+    "Real vehicles (NVE_vehicles)": {
+      "dependsOn": [
+        "NaturalVision Enhanced"
+      ]
+    },
+    "RL ENHANCED preset": {
+      "dependsOn": [
+        "NaturalVision Enhanced",
+        "ReShade Standard effects",
+        "prod80 effects",
+        "qUINT",
+        "Clarity + PPFX Bloom"
+      ]
+    },
+    "ReShade Standard effects": {
+      "dependsOn": [
+        "NaturalVision Enhanced"
+      ]
+    },
+    "SweetFX": {
+      "dependsOn": [
+        "NaturalVision Enhanced"
+      ]
+    },
+    "ReShade Legacy effects": {
+      "dependsOn": [
+        "NaturalVision Enhanced"
+      ]
+    },
+    "prod80 effects": {
+      "dependsOn": [
+        "NaturalVision Enhanced"
+      ]
+    },
+    "qUINT": {
+      "dependsOn": [
+        "NaturalVision Enhanced"
+      ]
+    },
+    "Clarity + PPFX Bloom": {
+      "dependsOn": [
+        "NaturalVision Enhanced"
+      ]
+    },
+    "Swap Main Ride .ini": {
+      "autoWith": [
+        "Swap Main Ride"
+      ]
+    },
+    "Fumes": {
+      "dependsOn": [
+        "Bare Minimum"
+      ]
+    },
+    "Swap Main Ride": {
+      "autoWith": [
+        "Swap Main Ride .ini"
+      ]
+    }
+  },
+  "conflictsWith": {
+    "Dispatch V FEAR Edition": [
+      "Drive V"
+    ],
+    "Drive V": [
+      "Dispatch V FEAR Edition"
+    ]
+  },
+  "offInBuildYourself": [
+    "NaturalVision Enhanced",
+    "Benny's Motor Works Revamped",
+    "GTA SPA II",
+    "Addon Carpack V1 NVE",
+    "Addon Carpack V2 NVE",
+    "Malone's Car Add-on Pack",
+    "Real California Architecture",
+    "Real Petrol",
+    "Real LA Peds Overhaul (pack only)",
+    "Real vehicles (NVE_vehicles)",
+    "RL ENHANCED preset",
+    "ReShade Standard effects",
+    "SweetFX",
+    "ReShade Legacy effects",
+    "prod80 effects",
+    "qUINT",
+    "Clarity + PPFX Bloom",
+    "LSPatrol",
+    "GTA VI Inspired HUD",
+    "Urban Car Pack",
+    "Police Pack",
+    "Drive V",
+    "Better Vehicle Deformation"
+  ],
+  "manualOnly": [
+    "Script Hook V",
+    "NaturalVision Enhanced",
+    "Dispatch V FEAR Edition",
+    "LSPatrol",
+    "GTA VI Inspired HUD",
+    "Urban Car Pack",
+    "Police Pack",
+    "Real vehicles (NVE_vehicles)"
+  ],
+  "hiddenUntilPermission": [
+    "Drive V",
+    "Better Vehicle Deformation"
+  ]
+}
