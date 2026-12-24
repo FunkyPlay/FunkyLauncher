@@ -36629,6 +36629,13 @@
       "displayName": {
         "ru": "CET 1.39.2 - Game version 2.51 107 1.39.2 (upd 22.12)",
         "en": "CET 1.39.2 - Game version 2.51 107 1.39.2 (upd 22.12)"
+      },
+      "guide": {
+        "keys": [],
+        "setup": {
+          "ru": "При первом запуске игра покажет окно CET и попросит назначить клавишу, которой оно открывается. Нажми любую свободную и сохрани. В этом окне на вкладке Bindings назначаются клавиши модов, например фонарика.",
+          "en": "On the first launch the game shows the CET window and asks for a key that opens it. Press any free key and save. The Bindings tab of this window is where mod keys are set, the flashlight for example."
+        }
       }
     },
     {
@@ -37436,6 +37443,13 @@
       "displayName": {
         "ru": "FunkyCallCar 1.1.0",
         "en": "FunkyCallCar 1.1.0"
+      },
+      "guide": {
+        "keys": [],
+        "setup": {
+          "ru": "Работает на обычной клавише вызова машины. Машина далеко (дальше 60 м): вызови ещё раз, она приедет к Ви. Машина рядом: вызови ещё раз, она подъедет и встанет сбоку. «Машина едет за V» сначала выключено, включается в настройках. Настройки: Mods, Funky Call Car.",
+          "en": "Works on the regular call vehicle key. The car is far away (over 60 m): call again and it drives to V. The car is close: call again and it pulls up beside V. \"Car follows V\" is off at first, turn it on in the settings. Settings: Mods, Funky Call Car."
+        }
       }
     },
     {
@@ -38762,6 +38776,13 @@
       "displayName": {
         "ru": "NightShift - A Merc's Life (Infinite Gigs) 39914 0.97 (upd 22.12b)",
         "en": "NightShift - A Merc's Life (Infinite Gigs) 39914 0.97 (upd 22.12b)"
+      },
+      "guide": {
+        "keys": [],
+        "menu": {
+          "ru": "Любой компьютер в Найт-Сити, сайт NIGHT//SHIFT. На вкладке «ЗАКАЗЫ» выбери предложение и прими его. Заказ один за раз. Он попадает в журнал как «Заказ Night//Shift» и ведёт по GPS. Настройки: Mods, NightShift.",
+          "en": "Any computer in Night City, the NIGHT//SHIFT site. Pick an offer on the contracts tab and accept it. One contract at a time. It goes to the journal and is tracked by GPS. Settings: Mods, NightShift."
+        }
       },
       "dependsOn": [
         "AudioXL 33442 0.12.1 (upd 22.12b)",
