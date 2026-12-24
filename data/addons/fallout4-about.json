@@ -3249,94 +3249,174 @@
       "ru": "В оружии, которое выпало у врага, нет лишних патронов",
       "en": "No extra ammo in guns dropped by enemies",
       "author": "ScottyDoesKnow",
-      "authorId": 3485624
+      "authorId": 3485624,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
     },
     "Faster Loose Files": {
       "ru": "Быстрее читает отдельные файлы модов",
       "en": "Faster loading of loose mod files",
       "author": "Asciim0v",
-      "authorId": 86202768
+      "authorId": 86202768,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
     },
     "Keep Actors Animated": {
       "ru": "Персонажи не замирают, пока ты в меню или консоли",
       "en": "Characters keep moving while menus are open",
       "author": "LarannKiar",
-      "authorId": 50285091
+      "authorId": 50285091,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
     },
     "ZK Fluid Movement": {
       "ru": "Герой перелезает через заборы и ящики",
       "en": "Vault over fences and crates",
       "author": "imtherealzk",
-      "authorId": 213033023
+      "authorId": 213033023,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
     },
     "SS2 Ruined Homes and Gardens": {
       "ru": "Разрушенные дома и сады для Sim Settlements 2",
       "en": "Ruined homes and gardens for Sim Settlements 2",
       "author": "Ruinedworld",
-      "authorId": 36996135
+      "authorId": 36996135,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
     },
     "Faster Archives": {
       "ru": "Архивы модов читаются быстрее",
       "en": "Faster loading of mod archives",
       "author": "Asciim0v",
-      "authorId": 86202768
+      "authorId": 86202768,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
     },
     "Dynamic Terrain Deformation": {
       "ru": "Следы на земле",
       "en": "Footprints in the ground",
       "author": "Asciim0v",
-      "authorId": 86202768
+      "authorId": 86202768,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
     },
     "Visible Favorites - F4SE": {
       "ru": "Избранное оружие видно на теле",
       "en": "Favourite weapons visible on the body",
       "author": "Flip777",
-      "authorId": 9524408
+      "authorId": 9524408,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
     },
     "Ultimate Window Overhaul": {
       "ru": "Обновлённые окна и стёкла",
       "en": "Reworked windows and glass",
       "author": "UFRI",
-      "authorId": 38229115
+      "authorId": 38229115,
+      "load": {
+        "cpu": "low",
+        "gpu": "medium",
+        "ram": "low"
+      }
     },
     "Sim Settlements 2 - Chapter 3": {
       "ru": "Sim Settlements 2, глава 3: финал",
       "en": "Sim Settlements 2, chapter 3: the finale",
-      "author": "Sim Settlements Team"
+      "author": "Sim Settlements Team",
+      "load": {
+        "cpu": "medium",
+        "gpu": "medium",
+        "ram": "medium"
+      }
     },
     "Sim Settlements 2 - Chapter 2": {
       "ru": "Sim Settlements 2, глава 2",
       "en": "Sim Settlements 2, chapter 2",
-      "author": "Sim Settlements Team"
+      "author": "Sim Settlements Team",
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "medium"
+      }
     },
     "Sim Settlements 2": {
       "ru": "Sim Settlements 2: город строится сам, большой сюжет",
       "en": "Sim Settlements 2: self-building towns and a story",
-      "author": "Sim Settlements Team"
+      "author": "Sim Settlements Team",
+      "load": {
+        "cpu": "high",
+        "gpu": "medium",
+        "ram": "medium"
+      }
     },
     "Workshop Plus": {
       "ru": "Строительство как в симуляторе: полёт, отмена, копирование",
       "en": "Builder tools: flight, undo, cloning",
       "author": "kinggath",
-      "authorId": 21096919
+      "authorId": 21096919,
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      }
     },
     "Workshop Framework": {
       "ru": "Основа для модов поселений, скрипты стабильнее",
       "en": "Settlement framework, more stable scripts",
       "author": "kinggath",
-      "authorId": 21096919
+      "authorId": 21096919,
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      }
     },
     "Player Comments and Head Tracking": {
       "ru": "Герой сам говорит в бою и при встрече и поворачивает голову",
       "en": "Your character talks in combat and on meeting, and turns their head",
       "author": "Gargorias",
-      "nameSaysItEn": true
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      }
     },
     "Looksmenu Camera": {
       "ru": "Камера вокруг героя в редакторе внешности",
       "en": "An orbit camera in the character editor",
       "author": "Mikey4300",
-      "nameSaysItEn": true
+      "nameSaysItEn": true,
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
     }
   },
   "loadNote": "17.12 Fallout 4: load у каждого мода, шкала как у GTA (low/medium/high). Оценка, в игре не замерял: gpu по весу текстур (>0,4 ГБ medium, >2,5 ГБ high, плюс погода, лучи, трава), ram по весу мода (>1 ГБ medium, >4 ГБ high), cpu по роду мода (ИИ, встречи и спавн, крупные квесты, погода, трава)."

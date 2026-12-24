@@ -836,5 +836,24 @@ public static partial class Mo2Profile
         SafeFile.CreateDir(Path.Combine(installDir, "mods"));
         SafeFile.CreateDir(Path.Combine(installDir, "overwrite"));
         SafeFile.CreateDir(Path.Combine(installDir, "profiles", m.Mo2Profile, "saves"));
+        EnsureCyberpunkCache(installDir, m);
+    }
+
+    /// <summary>
+    /// (Runner Nights players, found by the CyberPunk chat): MO2's Cyberpunk plugin (basic_games, _map_cache_files)
+    /// clears overwrite\r6\cache with shutil.rmtree without checking that the folder is there, and MO2 closes with
+    /// FileNotFoundError. An empty folder keeps it working; called on install and before every MO2 start.
+    /// </summary>
+    public static void EnsureCyberpunkCache(string installDir, Modlist m)
+    {
+        if (!m.Mo2GameName.Equals("Cyberpunk 2077", StringComparison.OrdinalIgnoreCase)) return;
+        try
+        {
+            var cache = Path.Combine(installDir, "overwrite", "r6", "cache");
+            if (Directory.Exists(cache) || !Directory.Exists(installDir)) return;
+            SafeFile.CreateDir(cache);
+            AppLog.Write(@"mo2: overwrite\r6\cache created (the Cyberpunk plugin needs it)");
+        }
+        catch (Exception ex) { AppLog.Write(@"mo2: overwrite\r6\cache not created: " + ex.Message); }
     }
 }

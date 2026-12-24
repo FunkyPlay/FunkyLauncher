@@ -267,7 +267,10 @@ public partial class MainWindow
                     pages.Add(("03h-lib-" + lm.Id, () => { NavLibrary.IsChecked = true; Show(lm); _library.ShowTab("overview"); }, 800));
                 // the "More" block (full modlist text from the catalog) of every modlist that has one
                 foreach (var lm in Core.Catalog.Items.Where(x => (x.Details?.ToString() ?? "").Length > 0).ToList())
+                {
                     pages.Add(("03m-more-" + lm.Id, () => { NavLibrary.IsChecked = true; Show(lm); _library.ShowTab("overview"); _library.ShowDetails(); }, 2600));
+                    if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_ONLY") is { Length: > 0 }) pages.Add(("03m2-more-end-" + lm.Id, () => { NavLibrary.IsChecked = true; Show(lm); _library.ShowTab("overview"); _library.ShowDetails(); Dispatcher.BeginInvoke(new Action(_library.ScrollPageToEnd), System.Windows.Threading.DispatcherPriority.Loaded); }, 2600));
+                }
                 pages.Add(("03n-variant-back", () => { Settings.VariantChoice.Clear(); foreach (var kv in choices) Settings.VariantChoice[kv.Key] = kv.Value; Settings.Save(); NavHome.IsChecked = true; _home.Refresh(); }, 900));
                 // the read-only Mods tab of a modlist that is not installed yet. A modlist that is
                 // really not installed in the test data first; if every one is installed, the first one is drawn as not installed
@@ -276,6 +279,9 @@ public partial class MainWindow
                 if (notInst != null)
                     pages.Add(("03f-library-mods-notinstalled", () => { NavLibrary.IsChecked = true; _library.ShotNotInstalledId = notInst.Id; Select(notInst); _library.ShowTab("mods"); }, 1000));
                 pages.Add(("03d-library-page", () => { NavLibrary.IsChecked = true; _library.ShowTab("overview"); }, 800)); // style v5: the modlist page (Overview); also back to Overview for the pages after
+                // FUNKYLAUNCHER_SHOTS_ONLY=<part of a name>,… draws only those pages, nothing after them
+                var only = Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_ONLY") is { Length: > 0 } on ? on.Split(',') : null;
+                if (only != null) pages = pages.Where(pg => only.Any(o => pg.Name.Contains(o, StringComparison.OrdinalIgnoreCase))).ToList();
                 foreach (var (name, show, height) in pages)
                 {
                     try
@@ -288,6 +294,7 @@ public partial class MainWindow
                     catch (Exception e) { SafeFile.AppendAllText(Path.Combine(dir, "errors.txt"), $"{lang}-{name}: {e}\n"); }
                     _library.ShotNotInstalledId = null; // only the one picture draws a modlist as not installed
                 }
+                if (only != null) continue;
                 Height = _shotBaseHeight + dh;
                 // the whole home page in one picture (taller than the screen, so its content is drawn by itself)
                 try
@@ -1005,7 +1012,23 @@ public partial class MainWindow
         if (keep) { holder.Child = null; w.Content = body; } // the same window is shot again in another state
     }
 
-    private void Save(string file) { SaveVisual(this, file, _shotScale); DumpText(this, file); }
+    private void Save(string file) { PublicDir(this); SaveVisual(this, file, _shotScale); DumpText(this, file); }
+
+    /// <summary>FUNKYLAUNCHER_SHOTS_PUBLICDIR=1 shows the catalog's own install folder
+    /// (as a new player sees it) in place of the test data folder, so no folder of our PC gets into a public picture.</summary>
+    private static void PublicDir(DependencyObject o)
+    {
+        if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_PUBLICDIR") != "1") return;
+        var test = Path.Combine(Core.AppConfig.DataDir, "shot-cards", "fallout4-new");
+        var pub = Core.Catalog.Find("fallout4")?.DefaultInstallDir ?? @"C:\Games\FunkyPlay-Fallout4";
+        for (var k = 0; k < System.Windows.Media.VisualTreeHelper.GetChildrenCount(o); k++)
+        {
+            var c = System.Windows.Media.VisualTreeHelper.GetChild(o, k);
+            if (c is System.Windows.Controls.TextBox tb && tb.Text.Contains(test, StringComparison.OrdinalIgnoreCase)) tb.Text = tb.Text.Replace(test, pub, StringComparison.OrdinalIgnoreCase);
+            else if (c is System.Windows.Controls.TextBlock t && t.Inlines.Count <= 1 && t.Text.Contains(test, StringComparison.OrdinalIgnoreCase)) t.Text = t.Text.Replace(test, pub, StringComparison.OrdinalIgnoreCase);
+            PublicDir(c);
+        }
+    }
 
     /// <summary>next to each picture, every text drawn on it (one line each) — "file.png.txt" — so a check for Russian
     /// letters on the English screens does not depend on eyes alone. Hidden parts (Collapsed / Hidden) are left out.</summary>
@@ -2231,6 +2254,13 @@ public partial class MainWindow
             // 1: right after opening: the required ones first, the rest off
             await List(null, "c1-custom-opened"); // the real full list, as the player opens it
             await List(null, "c1b-custom-scrolled", 12); // ...scrolled: the last required ones, then the first mods that are off
+            // Funky's own set switched on, scrolled past the "18+ hidden" line
+            if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_FUNKYSET") is { Length: > 0 } fs)
+            {
+                Services.ModChoices.Save(Settings, sf, items.Select(i => (i.Folder, i.Core || i.DefaultOn)));
+                foreach (var n in fs.Split(',')) await List(null, $"c1c-custom-funky-set-{n}", int.Parse(n));
+                Services.ModChoices.Save(Settings, sf, core.Select(x => (x.Key, x.Value)));
+            }
             // 2: a mod switched on that needs others that are off: they come along, "needed for X"
             var a = items.Where(i => !i.Core && !i.Locked && !rules.IsAuto(i.Folder) && !i.AdultOnNexus)
                 .Select(i => (i, need: rules.Needs(i.Folder).Where(d => known.Contains(d) && !core.GetValueOrDefault(d)).ToList()))

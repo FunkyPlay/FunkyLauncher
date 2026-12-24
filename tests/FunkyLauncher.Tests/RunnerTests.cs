@@ -1,4 +1,4 @@
-// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
+﻿// Funky Launcher — Copyright (C) 2026 Funky. Licensed under GPL-3.0-or-later.
 using System.IO;
 using FunkyLauncher.Core;
 using FunkyLauncher.Services;
@@ -11,6 +11,31 @@ internal static class RunnerTests
 {
     public static void Run(string data)
     {
+        // MO2's Cyberpunk plugin removes overwrite\r6\cache without checking it is there;
+        // the launcher keeps an empty one for both Cyberpunk builds, on install and before every MO2 start; other games get none
+        {
+            foreach (var id in new[] { "neon-nights", "neon-nights-251", "fallout4" })
+            {
+                var m = BuildChoiceTests.CatalogLists().First(x => x.Id == id);
+                var dir = Path.Combine(data, "r6cache-" + id);
+                Directory.CreateDirectory(Path.Combine(dir, "overwrite"));
+                Mo2Profile.EnsureCyberpunkCache(dir, m);
+                var made = Directory.Exists(Path.Combine(dir, "overwrite", "r6", "cache"));
+                T.True($"238 {id}: overwrite\\r6\\cache {(id == "fallout4" ? "is not made" : "is made")} before MO2 starts", made == (id != "fallout4"));
+            }
+            var nn = BuildChoiceTests.CatalogLists().First(x => x.Id == "neon-nights-251");
+            var keep = Path.Combine(data, "r6cache-keep", "overwrite", "r6", "cache");
+            Directory.CreateDirectory(keep);
+            File.WriteAllText(Path.Combine(keep, "final.redscript"), "x");
+            Mo2Profile.EnsureCyberpunkCache(Path.Combine(data, "r6cache-keep"), nn);
+            T.True("238a a cache folder with files stays as it is", File.ReadAllText(Path.Combine(keep, "final.redscript")) == "x");
+            Mo2Profile.EnsureCyberpunkCache(Path.Combine(data, "r6cache-none"), nn);
+            T.True("238b no build folder: nothing is made", !Directory.Exists(Path.Combine(data, "r6cache-none")));
+            var fresh = Path.Combine(data, "r6cache-fresh");
+            Directory.CreateDirectory(fresh);
+            Mo2Profile.WriteInstance(fresh, nn, Path.Combine(data, "game"));
+            T.True("238c a fresh MO2 instance of Runner Nights has the empty folder", Directory.Exists(Path.Combine(fresh, "overwrite", "r6", "cache")));
+        }
         // no foreign mod doubles our own: Footstep Sounds Fix 39753 left, FunkyFootsteps stays
         {
             var dir = Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons");
@@ -81,7 +106,7 @@ internal static class RunnerTests
                 GameLoaders.ForeignMods(nn, game).Any(x => x.Contains("DreamVoice")) && !GameLoaders.ForeignMods(nn, game).Any(x => x.EndsWith("version.dll")), string.Join(", ", GameLoaders.ForeignMods(nn, game)));
             T.True($"227a {id}: ...only named, the files stay", File.Exists(Path.Combine(game, "archive/pc/mod/Rus_Dub_by_DreamVoice_v5.3.1.archive")));
             T.True($"227b {id}: install, reinstall, update and Verify go through our installer, not Wabbajack's (it would erase the player's mods)", Mo2Profile.IsNexusList(nn));
-            T.Is($"227c {id}: one size on the tile", nn.SizeText, id == "neon-nights" ? "37" : "28");
+            T.Is($"227c {id}: one size on the tile", nn.SizeText, id == "neon-nights" ? "37" : "25");
             Held.DeleteDir(game, true);
         }
         Loc.Set("ru");

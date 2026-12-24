@@ -47,6 +47,7 @@ public partial class LibraryView : UserControl
 
     /// <summary>Shots: the bottom of the grid (the Witcher 3 "soon" tile is the fifth).</summary>
     internal void ScrollGridToEnd() => GridScroll.ScrollToEnd();
+    internal void ScrollPageToEnd() { PageArea.UpdateLayout(); PageArea.ScrollToEnd(); } // shots: the end of a long "More" text
 
     /// <summary>The modlist's picture; GTA V has none in the catalog — our own night-city frame.
     /// The Witcher 3 "soon" tile: the cover is in the launcher, the catalog keeps "" so older launchers show no broken picture.</summary>

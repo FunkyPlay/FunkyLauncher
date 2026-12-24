@@ -21,8 +21,10 @@
     <ModlistId Condition="'$(ModlistId)' == ''">starfield</ModlistId>
     <ModlistTitle Condition="'$(ModlistTitle)' == ''">Nova Nights</ModlistTitle>
     <AssemblyName Condition="'$(SetupName)' != ''">$(SetupName)</AssemblyName>
-    <Product>Funky Launcher — $(ModlistTitle)</Product>
-    <AssemblyTitle>$(ModlistTitle) — установщик (Funky Launcher)</AssemblyTitle>
+    <Product Condition="'$(SetupProduct)' != ''">$(SetupProduct)</Product>
+    <Product Condition="'$(SetupProduct)' == ''">Funky Launcher — $(ModlistTitle)</Product>
+    <AssemblyTitle Condition="'$(SetupDescription)' != ''">$(SetupDescription)</AssemblyTitle>
+    <AssemblyTitle Condition="'$(SetupDescription)' == ''">$(ModlistTitle) — установщик (Funky Launcher)</AssemblyTitle>
     <Company>FunkyPlay</Company>
     <Copyright>Copyright (C) 2026 Funky. GPL-3.0-or-later</Copyright>
     <Version>1.0.0</Version>
@@ -30,5 +32,8 @@
   <ItemGroup>
     <AssemblyMetadata Include="ModlistId" Value="$(ModlistId)" />
     <AssemblyMetadata Include="ModlistTitle" Value="$(ModlistTitle)" />
+    <!-- (Runner Nights): an installer of its own: a picture on top, its own window title (all optional) -->
+    <AssemblyMetadata Include="WindowTitle" Value="$(SetupWindowTitle)" Condition="'$(SetupWindowTitle)' != ''" />
+    <EmbeddedResource Include="$(SetupCover)" LogicalName="cover.bmp" Condition="'$(SetupCover)' != ''" />
   </ItemGroup>
 </Project>

@@ -3,6 +3,7 @@
 # "FunkyPlay - 18+ Fixes" and "FunkyPlay - 18+ RU" belong in this list: they are mods of the data packs, not made on the PC.
 # "~ " in front: approved, but held back in the data until the author's rights are clear; the launcher leaves it out.
 # The test 197 fails when the launcher's default set differs from this list. Change it only with a new approval.
+# Head Body Color Match is out of the default set; it stays in "Build it yourself".
 ~ 10 Male Presets
 3rd Person Behavior Fixes
 A Little Bit of Green (Realistic Touch of Green Edit)
@@ -107,7 +108,6 @@ FunkyPlay - 18+ RU
 Fusion City Rising - Quest Mod Plus
 Garden of Eden Papyrus Script Extender
 Godrays Performance Fix Redux
-Head Body Color Match
 Heather Casdin - A Unique Companion Experience by llamaRCA
 Hellcat Power Armor
 Hellcat Power Armor - Fix

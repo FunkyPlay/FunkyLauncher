@@ -12,6 +12,7 @@ public static class PlayService
     {
         var dir = settings.InstallDir(ml);
         var profile = string.IsNullOrWhiteSpace(mo2Profile) ? ml.Mo2Profile : mo2Profile;
+        Mo2Profile.EnsureCyberpunkCache(dir, ml);
         // MO2: -p <profile> picks the profile, moshortcut://:<title> runs that executable
         var psi = new ProcessStartInfo(Path.Combine(dir, "ModOrganizer.exe"), $"-p \"{profile}\" \"moshortcut://:{ml.Mo2Executable}\"")
         {
@@ -30,6 +31,7 @@ public static class PlayService
     public static void OpenMo2(Settings settings, Modlist ml)
     {
         var dir = settings.InstallDir(ml);
+        Mo2Profile.EnsureCyberpunkCache(dir, ml);
         Process.Start(new ProcessStartInfo(Path.Combine(dir, "ModOrganizer.exe"), $"-p \"{ml.Mo2Profile}\"") { WorkingDirectory = dir, UseShellExecute = false });
     }
 
