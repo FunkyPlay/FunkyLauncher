@@ -15832,8 +15832,8 @@
       "version": "1.0",
       "archive": {
         "localFileName": "FunkyPlay - Shipyard.zip",
-        "size": 91678,
-        "sha256": "870510a021c0b25307f172666e9a3d309c618624c1076e0c3866ad38cf9fc066"
+        "size": 92865,
+        "sha256": "8ed97cf2f62c8d52ae9c17b64037b6428d92d53049e0de6e341c10bc615e5bb2"
       },
       "plugins": [],
       "ru": "noText",
@@ -15841,7 +15841,7 @@
         "type": "copyAll",
         "from": "",
         "fomod": false,
-        "fileCount": 2
+        "fileCount": 4
       },
       "displayName": {
         "ru": "FunkyPlay: Shipyard",
@@ -15863,23 +15863,25 @@
       "modFolder": "FunkyPlay - Comforts",
       "version": "1.1",
       "archive": {
-        "localFileName": "FunkyPlay_Comforts.esm",
-        "size": 10862,
-        "sha256": "871ce19fcfd945b6a11fd4d413fdf7cceb1cfcfa736907ba931eab96282e76b6"
+        "localFileName": "FunkyPlay - Comforts.zip",
+        "size": 4328,
+        "sha256": "6ebb9591154a4e35eb71d9f53851c43be8339489d2ade2ce0efe9ee835714305"
       },
       "plugins": [
         "FunkyPlay_Comforts.esm"
       ],
       "ru": "noTranslation",
       "install": {
-        "type": "copyFile",
-        "fileCount": 1
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 3
       },
       "displayName": {
         "ru": "FunkyPlay: Comforts",
         "en": "FunkyPlay: Comforts"
       },
-      "embedded": "files/starfield/FunkyPlay_Comforts.esm",
+      "embedded": "files/starfield/FunkyPlay - Comforts.zip",
       "nexus": {
         "game": "starfield",
         "modId": 0,
@@ -15891,23 +15893,25 @@
       "modFolder": "FunkyPlay - World",
       "version": "1.1",
       "archive": {
-        "localFileName": "FunkyPlay_World.esm",
-        "size": 1658,
-        "sha256": "d22d9aec4d934b4de52ab1270cf8ad9768c39d7ef20e5884d76aa68b0d8dad9d"
+        "localFileName": "FunkyPlay - World.zip",
+        "size": 2233,
+        "sha256": "850c9e5c8e4f39d546772356538eddd449f4c6bb7dbbedaaacc2f30a6f36684a"
       },
       "plugins": [
         "FunkyPlay_World.esm"
       ],
       "ru": "noText",
       "install": {
-        "type": "copyFile",
-        "fileCount": 1
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 3
       },
       "displayName": {
         "ru": "FunkyPlay: World",
         "en": "FunkyPlay: World"
       },
-      "embedded": "files/starfield/FunkyPlay_World.esm",
+      "embedded": "files/starfield/FunkyPlay - World.zip",
       "nexus": {
         "game": "starfield",
         "modId": 0,
@@ -15920,8 +15924,8 @@
       "version": "1.0",
       "archive": {
         "localFileName": "FunkyPlay - Fast Exit.zip",
-        "size": 90407,
-        "sha256": "ff6b913c19d444dcee13b1804e89fbd559fba73e3ead29cad496eb5a437cd9ef"
+        "size": 91594,
+        "sha256": "0b0751fee79f343aaf2a512b28da37284614724be904c55a4e72084040b9d5a6"
       },
       "plugins": [],
       "ru": "noText",
@@ -15929,7 +15933,7 @@
         "type": "copyAll",
         "from": "",
         "fomod": false,
-        "fileCount": 2
+        "fileCount": 4
       },
       "displayName": {
         "ru": "FunkyPlay: Fast Exit",
@@ -15952,8 +15956,8 @@
       "version": "1.1",
       "archive": {
         "localFileName": "FunkyPlay - High Priority.zip",
-        "size": 90575,
-        "sha256": "754746125fcef4375a1037e4b138ee9c96c6d2c409979d2cdf6674dd4d07b4fd"
+        "size": 91762,
+        "sha256": "6c3fde6b00462884fefe18a54866def51ea6c14885ca175c7e65fec3b38b6fca"
       },
       "plugins": [],
       "ru": "noText",
@@ -15961,7 +15965,7 @@
         "type": "copyAll",
         "from": "",
         "fomod": false,
-        "fileCount": 2
+        "fileCount": 4
       },
       "displayName": {
         "ru": "FunkyPlay: High Priority",
@@ -15983,23 +15987,25 @@
       "modFolder": "FunkyPlay - Economy",
       "version": "1.0",
       "archive": {
-        "localFileName": "FunkyPlay_Economy.esm",
-        "size": 2537,
-        "sha256": "4b44a366de9ae123423bf46adc39a648db5fab1a7a35f5fe5fe44b50700fde7f"
+        "localFileName": "FunkyPlay - Economy.zip",
+        "size": 1999,
+        "sha256": "e00d1cd9b6ed2084b1452ce1a2be1611e91e026f2a52b4c83a42375314733157"
       },
       "plugins": [
         "FunkyPlay_Economy.esm"
       ],
       "ru": "noTranslation",
       "install": {
-        "type": "copyFile",
-        "fileCount": 1
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 3
       },
       "displayName": {
         "ru": "FunkyPlay: Economy",
         "en": "FunkyPlay: Economy"
       },
-      "embedded": "files/starfield/FunkyPlay_Economy.esm",
+      "embedded": "files/starfield/FunkyPlay - Economy.zip",
       "nexus": {
         "game": "starfield",
         "modId": 0,
@@ -16011,23 +16017,25 @@
       "modFolder": "FunkyPlay - Food",
       "version": "1.0",
       "archive": {
-        "localFileName": "FunkyPlay_Food.esm",
-        "size": 233365,
-        "sha256": "cca5643b23bbc494a5138a4fc82f2ef45a7c74b837424d7d55bd4f702d72ae4a"
+        "localFileName": "FunkyPlay - Food.zip",
+        "size": 31386,
+        "sha256": "3f10416931997e3f2e681af3535684d4c3e344ca294e80b310910277ec2cefbf"
       },
       "plugins": [
         "FunkyPlay_Food.esm"
       ],
       "ru": "noTranslation",
       "install": {
-        "type": "copyFile",
-        "fileCount": 1
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 3
       },
       "displayName": {
         "ru": "FunkyPlay: Food",
         "en": "FunkyPlay: Food"
       },
-      "embedded": "files/starfield/FunkyPlay_Food.esm",
+      "embedded": "files/starfield/FunkyPlay - Food.zip",
       "nexus": {
         "game": "starfield",
         "modId": 0,
@@ -16040,8 +16048,8 @@
       "version": "1.0",
       "archive": {
         "localFileName": "FunkyPlay - Combat.zip",
-        "size": 5796,
-        "sha256": "3b1a49e16fa1a5842631babd8e9917eb0844e2f6ee625cf99b38a85a51804e75"
+        "size": 6983,
+        "sha256": "528e738a7a54eec929556efc10edb9cc813cf67197249753283391f33e9b7a63"
       },
       "plugins": [
         "FunkyPlay_Combat.esm",
@@ -16052,7 +16060,7 @@
         "type": "copyAll",
         "from": "",
         "fomod": false,
-        "fileCount": 2
+        "fileCount": 4
       },
       "displayName": {
         "ru": "FunkyPlay: Combat",
@@ -16070,23 +16078,25 @@
       "modFolder": "FunkyPlay - Life",
       "version": "1.0",
       "archive": {
-        "localFileName": "FunkyPlay_Life.esm",
-        "size": 5007,
-        "sha256": "f1c6b4590aa54cedf60fc50fdac16eef7b1fe06f7e087dc6f89f136f73b8a613"
+        "localFileName": "FunkyPlay - Life.zip",
+        "size": 3138,
+        "sha256": "b6825fc9bebf1d6bce60e04e045bd1b73b1719ff37c0192e70f35429a0608de7"
       },
       "plugins": [
         "FunkyPlay_Life.esm"
       ],
       "ru": "noText",
       "install": {
-        "type": "copyFile",
-        "fileCount": 1
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 3
       },
       "displayName": {
         "ru": "FunkyPlay: Life",
         "en": "FunkyPlay: Life"
       },
-      "embedded": "files/starfield/FunkyPlay_Life.esm",
+      "embedded": "files/starfield/FunkyPlay - Life.zip",
       "nexus": {
         "game": "starfield",
         "modId": 0,
@@ -16099,8 +16109,8 @@
       "version": "1.1",
       "archive": {
         "localFileName": "FunkyPlay - Enemies.zip",
-        "size": 63457,
-        "sha256": "2fda9af9eeacb1b1cbb4fd1a9a2f7d737ffbd25b71faca462d4d3c002d22327f"
+        "size": 64644,
+        "sha256": "ff74f3ab81005c5e3eac05352dcafb6b16e4af4b09809f5a4cce743fda482132"
       },
       "plugins": [
         "FunkyPlay_Enemies.esm",
@@ -16112,7 +16122,7 @@
         "type": "copyAll",
         "from": "",
         "fomod": false,
-        "fileCount": 3
+        "fileCount": 5
       },
       "displayName": {
         "ru": "FunkyPlay: Enemies",
@@ -16130,23 +16140,25 @@
       "modFolder": "FunkyPlay - Space Combat",
       "version": "1.0",
       "archive": {
-        "localFileName": "FunkyPlay_SpaceCombat.esm",
-        "size": 53908,
-        "sha256": "7022fda90f6f955f761d61feae2a12cef5d11ef6f3a2d045320401aeb9bfd089"
+        "localFileName": "FunkyPlay - Space Combat.zip",
+        "size": 5403,
+        "sha256": "e0dd7af1c1b78c6ea3e6d1a2e9dd0adc84dbc28256d6f796b69426f6944a3fbb"
       },
       "plugins": [
         "FunkyPlay_SpaceCombat.esm"
       ],
       "ru": "noTranslation",
       "install": {
-        "type": "copyFile",
-        "fileCount": 1
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 3
       },
       "displayName": {
         "ru": "FunkyPlay: Space Combat",
         "en": "FunkyPlay: Space Combat"
       },
-      "embedded": "files/starfield/FunkyPlay_SpaceCombat.esm",
+      "embedded": "files/starfield/FunkyPlay - Space Combat.zip",
       "nexus": {
         "game": "starfield",
         "modId": 0,
