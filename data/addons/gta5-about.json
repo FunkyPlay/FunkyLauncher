@@ -1079,7 +1079,7 @@
       }
     },
     "FunkyTrafficColors": {
-      "ru": "Машины в потоке разных цветов.",
+      "ru": "Машины на дорогах стали разноцветнее.",
       "en": "Traffic comes in many more colors.",
       "author": "FunkyPlay",
       "load": {
@@ -1139,7 +1139,7 @@
       }
     },
     "FunkyNeeds": {
-      "ru": "Еда, вода и сон. Включаются в меню на F11 (сначала выключены). Еду покупаешь у кассы в магазине клавишей U, магазины отмечены на карте. Можно положить в карман, карман на \\.",
+      "ru": "Еда, вода и сон. Включаются в меню на F11 (сначала выключены). Еду покупаешь у кассы в магазине клавишей U, магазины отмечены на карте. Часть еды можно убрать в карман, он открывается на \\.",
       "en": "Food, water and sleep. Turn them on in the F11 menu (they start off). Buy food at a store counter with U; stores are on the map. You can keep some in your pocket, opened with \\.",
       "author": "FunkyPlay",
       "load": {
@@ -1169,7 +1169,7 @@
       }
     },
     "FunkyHomes": {
-      "ru": "Квартиры в сюжете: подходишь к двери (зелёный домик на карте), нажимаешь U, смотришь и покупаешь. Дома U: лечь спать, выйти или продать.",
+      "ru": "Квартиры в сюжетном режиме: подходишь к двери (зелёный домик на карте), нажимаешь U, смотришь и покупаешь. Дома U: лечь спать, выйти или продать.",
       "en": "Apartments in story mode: go to the door (green house on the map), press U to look and buy. At home, U lets you sleep, go out or sell.",
       "author": "FunkyPlay",
       "load": {
@@ -1179,7 +1179,7 @@
       }
     },
     "FunkyDrive": {
-      "ru": "Управление машин и смятие кузова, режимы в меню на Page Down. Файлы игры не меняет.",
+      "ru": "Управление машиной и смятие кузова, режимы в меню на Page Down. Файлы игры не меняет.",
       "en": "Car handling and body damage, with modes in the menu on Page Down. It does not change game files.",
       "author": "FunkyPlay",
       "load": {

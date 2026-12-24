@@ -4731,8 +4731,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -4742,7 +4742,7 @@
             "{gameRoot}/scripts/FunkyTaxi.dll"
           ],
           [
-            "scripts/FunkyTaxi.ini",
+            "{ru?scripts:en}/FunkyTaxi.ini",
             "{gameRoot}/scripts/FunkyTaxi.ini"
           ]
         ]
@@ -4781,8 +4781,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -4792,7 +4792,7 @@
             "{gameRoot}/scripts/FunkyCrew.dll"
           ],
           [
-            "scripts/FunkyCrew.ini",
+            "{ru?scripts:en}/FunkyCrew.ini",
             "{gameRoot}/scripts/FunkyCrew.ini"
           ]
         ]
@@ -4836,8 +4836,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -4947,7 +4947,7 @@
             "{gameRoot}/scripts/FunkyCarjack.dll"
           ],
           [
-            "scripts/FunkyCarjack.ini",
+            "{ru?scripts:en}/FunkyCarjack.ini",
             "{gameRoot}/scripts/FunkyCarjack.ini"
           ]
         ]
@@ -4996,8 +4996,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5007,7 +5007,7 @@
             "{gameRoot}/scripts/FunkyMyRide.dll"
           ],
           [
-            "scripts/FunkyMyRide.ini",
+            "{ru?scripts:en}/FunkyMyRide.ini",
             "{gameRoot}/scripts/FunkyMyRide.ini"
           ]
         ]
@@ -5056,8 +5056,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5067,7 +5067,7 @@
             "{gameRoot}/scripts/FunkyArmy.dll"
           ],
           [
-            "scripts/FunkyArmy.ini",
+            "{ru?scripts:en}/FunkyArmy.ini",
             "{gameRoot}/scripts/FunkyArmy.ini"
           ]
         ]
@@ -5106,8 +5106,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5117,7 +5117,7 @@
             "{gameRoot}/scripts/FunkyHud.dll"
           ],
           [
-            "scripts/FunkyHud.ini",
+            "{ru?scripts:en}/FunkyHud.ini",
             "{gameRoot}/scripts/FunkyHud.ini"
           ]
         ]
@@ -5152,8 +5152,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5163,7 +5163,7 @@
             "{gameRoot}/scripts/FunkySilencer.dll"
           ],
           [
-            "scripts/FunkySilencer.ini",
+            "{ru?scripts:en}/FunkySilencer.ini",
             "{gameRoot}/scripts/FunkySilencer.ini"
           ]
         ]
@@ -5202,8 +5202,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5213,7 +5213,7 @@
             "{gameRoot}/scripts/FunkyBlinkers.dll"
           ],
           [
-            "scripts/FunkyBlinkers.ini",
+            "{ru?scripts:en}/FunkyBlinkers.ini",
             "{gameRoot}/scripts/FunkyBlinkers.ini"
           ]
         ]
@@ -5258,8 +5258,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5269,7 +5269,7 @@
             "{gameRoot}/scripts/FunkyBrakeHold.dll"
           ],
           [
-            "scripts/FunkyBrakeHold.ini",
+            "{ru?scripts:en}/FunkyBrakeHold.ini",
             "{gameRoot}/scripts/FunkyBrakeHold.ini"
           ]
         ]
@@ -5295,8 +5295,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5306,7 +5306,7 @@
             "{gameRoot}/scripts/FunkyKeepEngine.dll"
           ],
           [
-            "scripts/FunkyKeepEngine.ini",
+            "{ru?scripts:en}/FunkyKeepEngine.ini",
             "{gameRoot}/scripts/FunkyKeepEngine.ini"
           ]
         ]
@@ -5341,8 +5341,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5352,7 +5352,7 @@
             "{gameRoot}/scripts/FunkyCamShake.dll"
           ],
           [
-            "scripts/FunkyCamShake.ini",
+            "{ru?scripts:en}/FunkyCamShake.ini",
             "{gameRoot}/scripts/FunkyCamShake.ini"
           ]
         ]
@@ -5378,8 +5378,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5389,7 +5389,7 @@
             "{gameRoot}/scripts/FunkyFists.dll"
           ],
           [
-            "scripts/FunkyFists.ini",
+            "{ru?scripts:en}/FunkyFists.ini",
             "{gameRoot}/scripts/FunkyFists.ini"
           ]
         ]
@@ -5412,8 +5412,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5423,7 +5423,7 @@
             "{gameRoot}/scripts/FunkyRumble.dll"
           ],
           [
-            "scripts/FunkyRumble.ini",
+            "{ru?scripts:en}/FunkyRumble.ini",
             "{gameRoot}/scripts/FunkyRumble.ini"
           ]
         ]
@@ -5449,8 +5449,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5460,7 +5460,7 @@
             "{gameRoot}/scripts/FunkyFuel.dll"
           ],
           [
-            "scripts/FunkyFuel.ini",
+            "{ru?scripts:en}/FunkyFuel.ini",
             "{gameRoot}/scripts/FunkyFuel.ini"
           ]
         ]
@@ -5499,8 +5499,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5510,7 +5510,7 @@
             "{gameRoot}/scripts/FunkyGarage.dll"
           ],
           [
-            "scripts/FunkyGarage.ini",
+            "{ru?scripts:en}/FunkyGarage.ini",
             "{gameRoot}/scripts/FunkyGarage.ini"
           ]
         ]
@@ -5554,8 +5554,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5565,7 +5565,7 @@
             "{gameRoot}/scripts/FunkyTrafficColors.dll"
           ],
           [
-            "scripts/FunkyTrafficColors.ini",
+            "{ru?scripts:en}/FunkyTrafficColors.ini",
             "{gameRoot}/scripts/FunkyTrafficColors.ini"
           ]
         ]
@@ -5591,8 +5591,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5602,7 +5602,7 @@
             "{gameRoot}/scripts/FunkyBusiness.dll"
           ],
           [
-            "scripts/FunkyBusiness.ini",
+            "{ru?scripts:en}/FunkyBusiness.ini",
             "{gameRoot}/scripts/FunkyBusiness.ini"
           ]
         ]
@@ -5646,8 +5646,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5657,7 +5657,7 @@
             "{gameRoot}/scripts/FunkyDispatch.dll"
           ],
           [
-            "scripts/FunkyDispatch.ini",
+            "{ru?scripts:en}/FunkyDispatch.ini",
             "{gameRoot}/scripts/FunkyDispatch.ini"
           ]
         ]
@@ -5684,8 +5684,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5695,7 +5695,7 @@
             "{gameRoot}/scripts/FunkyCombat.dll"
           ],
           [
-            "scripts/FunkyCombat.ini",
+            "{ru?scripts:en}/FunkyCombat.ini",
             "{gameRoot}/scripts/FunkyCombat.ini"
           ]
         ]
@@ -5725,8 +5725,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5736,7 +5736,7 @@
             "{gameRoot}/scripts/FunkyWounds.dll"
           ],
           [
-            "scripts/FunkyWounds.ini",
+            "{ru?scripts:en}/FunkyWounds.ini",
             "{gameRoot}/scripts/FunkyWounds.ini"
           ]
         ]
@@ -5766,8 +5766,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5801,7 +5801,7 @@
             "{gameRoot}/scripts/FunkySpeedo.dll"
           ],
           [
-            "scripts/FunkySpeedo.ini",
+            "{ru?scripts:en}/FunkySpeedo.ini",
             "{gameRoot}/scripts/FunkySpeedo.ini"
           ]
         ]
@@ -5840,8 +5840,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5851,7 +5851,7 @@
             "{gameRoot}/scripts/FunkyNeeds.dll"
           ],
           [
-            "scripts/FunkyNeeds.ini",
+            "{ru?scripts:en}/FunkyNeeds.ini",
             "{gameRoot}/scripts/FunkyNeeds.ini"
           ]
         ]
@@ -5900,8 +5900,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5911,7 +5911,7 @@
             "{gameRoot}/scripts/FunkyTurf.dll"
           ],
           [
-            "scripts/FunkyTurf.ini",
+            "{ru?scripts:en}/FunkyTurf.ini",
             "{gameRoot}/scripts/FunkyTurf.ini"
           ]
         ]
@@ -5950,8 +5950,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -5961,7 +5961,7 @@
             "{gameRoot}/scripts/FunkyCop.dll"
           ],
           [
-            "scripts/FunkyCop.ini",
+            "{ru?scripts:en}/FunkyCop.ini",
             "{gameRoot}/scripts/FunkyCop.ini"
           ]
         ]
@@ -6002,8 +6002,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -6013,7 +6013,7 @@
             "{gameRoot}/scripts/FunkyHomes.dll"
           ],
           [
-            "scripts/FunkyHomes.ini",
+            "{ru?scripts:en}/FunkyHomes.ini",
             "{gameRoot}/scripts/FunkyHomes.ini"
           ]
         ]
@@ -6054,8 +6054,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -6065,7 +6065,7 @@
             "{gameRoot}/scripts/FunkyDrive.dll"
           ],
           [
-            "scripts/FunkyDrive.ini",
+            "{ru?scripts:en}/FunkyDrive.ini",
             "{gameRoot}/scripts/FunkyDrive.ini"
           ]
         ]
@@ -6082,7 +6082,7 @@
         "keys": [
           {
             "key": "Page Down",
-            "ru": "меню управления машин",
+            "ru": "меню управления машиной",
             "en": "driving menu"
           }
         ]
@@ -6101,8 +6101,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -6112,7 +6112,7 @@
             "{gameRoot}/scripts/FunkyCollect.dll"
           ],
           [
-            "scripts/FunkyCollect.ini",
+            "{ru?scripts:en}/FunkyCollect.ini",
             "{gameRoot}/scripts/FunkyCollect.ini"
           ]
         ]
@@ -6151,8 +6151,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439800,
-        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
+        "size": 451703,
+        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
       },
       "install": {
         "type": "files",
@@ -6162,7 +6162,7 @@
             "{gameRoot}/scripts/FunkyTrainer.dll"
           ],
           [
-            "scripts/FunkyTrainer.ini",
+            "{ru?scripts:en}/FunkyTrainer.ini",
             "{gameRoot}/scripts/FunkyTrainer.ini"
           ]
         ]
