@@ -939,8 +939,8 @@
       }
     },
     "FunkyCrew": {
-      "ru": "Зовёшь прохожего в свою команду: подойди и нажми E.",
-      "en": "Recruit a passer-by into your crew: walk up and press E.",
+      "ru": "Зовёшь прохожего в свою команду: подойди и нажми E. Shift+E распускает всех.",
+      "en": "Recruit a passer-by into your crew: walk up and press E. Shift+E dismisses everyone.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "low",
@@ -949,8 +949,8 @@
       }
     },
     "FunkyCarjack": {
-      "ru": "Угон запертой машины: держишь F и вскрываешь замок, может сработать сигнализация.",
-      "en": "Stealing a locked car: hold F to pick the lock, and the alarm may go off.",
+      "ru": "Часть припаркованных машин заперта. Держишь F, и замок вскрывается, круг у двери показывает ход. Коротко нажал F: разбиваешь стекло. Может сработать сигнализация, прохожие могут позвать полицию.",
+      "en": "Some parked cars are locked. Hold F to pick the lock, a ring by the door shows the progress. Tap F to smash the window. The alarm may go off, and witnesses may call the cops.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "low",
@@ -959,8 +959,8 @@
       }
     },
     "FunkyMyRide": {
-      "ru": "Любая машина становится личной машиной героя. Меню на Page Up.",
-      "en": "Any car becomes your character's personal vehicle. The menu is on Page Up.",
+      "ru": "Своя личная машина у Майкла, Франклина и Тревора. За рулём Page Up делает машину личной, цвет и тюнинг запоминаются. Пешком Page Up вызывает её к тебе.",
+      "en": "A personal car for Michael, Franklin and Trevor. In a car, Page Up makes it your ride and remembers the paint and tuning. On foot, Page Up brings it to you.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "low",
@@ -969,8 +969,8 @@
       }
     },
     "FunkyArmy": {
-      "ru": "На шести звёздах за тобой приходит армия. Меню на Pause.",
-      "en": "At six stars the army comes for you. The menu is on Pause.",
+      "ru": "На пяти звёздах за тобой приходит армия: джипы с солдатами, танк, вертолёт. Pause включает и выключает мод.",
+      "en": "At five stars the army comes for you: jeeps with soldiers, a tank, a helicopter. Pause turns the mod on or off.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "medium",
@@ -1019,8 +1019,8 @@
       }
     },
     "FunkyKeepEngine": {
-      "ru": "Нажал F дважды: вышел из машины, а мотор работает.",
-      "en": "Press F twice to get out and leave the engine running.",
+      "ru": "Нажал F дважды: вышел из машины, а мотор, фары и радио работают. Одно нажатие, как обычно в игре.",
+      "en": "Press F twice to get out with the engine, lights and radio still on. A single press works as usual.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "low",
@@ -1029,8 +1029,8 @@
       }
     },
     "FunkyCamShake": {
-      "ru": "Лёгкая тряска камеры.",
-      "en": "A light camera shake.",
+      "ru": "Лёгкая тряска камеры, как съёмка с рук.",
+      "en": "A light camera shake, like a handheld shot.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "low",
@@ -1049,8 +1049,8 @@
       }
     },
     "FunkyRumble": {
-      "ru": "Геймпад дрожит в такт мотору и скорости.",
-      "en": "The gamepad rumbles with the engine and speed.",
+      "ru": "Геймпад дрожит за рулём от мотора, скорости и ударов. Работает, только когда играешь на геймпаде.",
+      "en": "The gamepad rumbles from the engine, speed and crashes while driving. Works only when you play on a gamepad.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "low",
@@ -1059,8 +1059,8 @@
       }
     },
     "FunkyFuel": {
-      "ru": "Бак пустеет на ходу, заправляешься у колонки клавишей E.",
-      "en": "The tank drains as you drive; refuel at the pump with the E key.",
+      "ru": "Бак пустеет на ходу. Все заправки отмечены на карте, у колонки держишь E, деньги списываются за литры.",
+      "en": "The tank drains as you drive. Every gas station is on the map; hold E at the pump and pay per litre.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "low",
@@ -1069,8 +1069,8 @@
       }
     },
     "FunkyGarage": {
-      "ru": "Твои машины стоят там, где ты их оставил. Гараж открывается на F7.",
-      "en": "Your cars stay where you left them. The garage opens on F7.",
+      "ru": "Твои машины стоят там, где ты их оставил, и после перезагрузки тоже. В машине F7 ставит её в гараж, пешком F7 открывает список, и машину подают рядом. У каждого героя свои машины.",
+      "en": "Your cars stay where you left them, even after a reload. In a car, F7 puts it in the garage; on foot, F7 opens the list and the car is brought to you. Each character has their own cars.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "low",
@@ -1089,8 +1089,8 @@
       }
     },
     "FunkyBusiness": {
-      "ru": "Бизнесы по всему штату: покупаешь и получаешь доход. Меню на Y.",
-      "en": "Businesses across the state: buy them and earn. The menu is on Y.",
+      "ru": "Бизнесы по всему штату: магазины одежды, парикмахерские, тату-салоны, оружейные, мастерские, мойки. Подходишь пешком, нажимаешь Y и покупаешь. Доход приходит каждый игровой день в полночь.",
+      "en": "Businesses across the state: clothing stores, barbers, tattoo parlors, gun shops, garages, car washes. Walk up, press Y and buy. Income arrives every in-game day at midnight.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "low",
@@ -1099,8 +1099,8 @@
       }
     },
     "FunkyDispatch": {
-      "ru": "Полиция, скорая и пожарные приезжают иначе: другие отряды и другой ответ на розыск.",
-      "en": "Police, EMS and fire crews respond differently: other units and a different answer to your wanted level.",
+      "ru": "На розыске полиция жёстче: с каждой звездой больше машин, потом вертолёт, спецназ и кордоны с шипами на дороге. В городе приезжает полиция, за городом шерифы.",
+      "en": "A tougher police response: more cars with every star, then a helicopter, SWAT and spike strip roadblocks ahead. City police in town, sheriffs out in the county.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "medium",
@@ -1109,8 +1109,8 @@
       }
     },
     "FunkyCombat": {
-      "ru": "Полиция ищет умнее и стреляет точнее, враги прячутся в укрытия.",
-      "en": "Police search smarter and shoot straighter, and enemies take cover.",
+      "ru": "Враги в бою прячутся в укрытия, перебегают и заходят сбоку. Полиция должна тебя видеть: спрятался, и звёзды становятся серыми, начинаются поиски.",
+      "en": "Enemies take cover, move between cover and flank you. The police have to see you: break line of sight and the stars turn grey while they search.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "low",
@@ -1119,8 +1119,8 @@
       }
     },
     "FunkyWounds": {
-      "ru": "Раненые шатаются, хромают и падают, а не умирают с одного выстрела.",
-      "en": "Wounded people stagger, limp and go down instead of dying from one shot.",
+      "ru": "Люди по-разному реагируют на ранения. Ранен в ногу: падает и потом хромает. В руку: может выронить оружие. Тяжело ранен: лежит и отстреливается. Безоружные прохожие поднимают руки. Крови мод не добавляет.",
+      "en": "People react to wounds in different ways. Shot in the leg: they fall and then limp. In the arm: they may drop the weapon. Badly hurt: they lie on the ground and keep shooting. Unarmed bystanders put their hands up. No extra blood.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "medium",
@@ -1129,8 +1129,8 @@
       }
     },
     "FunkySpeedo": {
-      "ru": "Спидометр на экране, в км/ч или милях. Меню на клавише ].",
-      "en": "An on-screen speedometer in km/h or mph. The menu is on the ] key.",
+      "ru": "Круглый спидометр в правом нижнем углу: скорость, передача, бак, мотор и кузов. В км/ч или милях. Клавиша ] прячет и показывает его.",
+      "en": "A round speedometer in the bottom-right corner: speed, gear, fuel, engine and body. In km/h or mph. The ] key hides and shows it.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "low",
@@ -1139,8 +1139,8 @@
       }
     },
     "FunkyNeeds": {
-      "ru": "Еда, сон и жажда. Меню на F11, покупки у кассы на U.",
-      "en": "Food, sleep and thirst. The menu is on F11, and you buy at the counter with U.",
+      "ru": "Еда, вода и сон. Включаются в меню на F11 (сначала выключены). Еду покупаешь у кассы в магазине клавишей U, магазины отмечены на карте. Можно положить в карман, карман на \\.",
+      "en": "Food, water and sleep. Turn them on in the F11 menu (they start off). Buy food at a store counter with U; stores are on the map. You can keep some in your pocket, opened with \\.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "low",
@@ -1149,8 +1149,8 @@
       }
     },
     "FunkyTurf": {
-      "ru": "Три банды держат районы. Отбиваешь район в бою и получаешь с него доход. Меню на клавише [.",
-      "en": "Three gangs hold the districts. Take a district in a fight and earn from it. The menu is on the [ key.",
+      "ru": "Районы держат Ballas, Vagos и The Lost, они отмечены на карте цветом банды. Отбиваешь район в бою, и он приносит деньги каждую полночь. Банды иногда приходят его вернуть. Меню на клавише [.",
+      "en": "Ballas, Vagos and The Lost hold districts, marked on the map in gang colors. Take a district in a fight and it pays out every midnight. Gangs sometimes come to take it back. The menu is on the [ key.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "low",
@@ -1159,8 +1159,8 @@
       }
     },
     "FunkyCop": {
-      "ru": "Играешь за полицейского: вызовы, погони, аресты. Меню на F9.",
-      "en": "Play as a cop: callouts, chases, arrests. The menu is on F9.",
+      "ru": "Играешь за полицейского: заступаешь на смену, принимаешь вызовы, останавливаешь машины, проверяешь документы, надеваешь наручники. Меню на F9, действия на B.",
+      "en": "Play as a cop: start a shift, take callouts, pull cars over, check IDs, cuff suspects. The menu is on F9, actions on B.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "medium",
@@ -1169,8 +1169,8 @@
       }
     },
     "FunkyHomes": {
-      "ru": "Жильё в сюжетке: покупаешь прямо у двери клавишей U.",
-      "en": "Homes in story mode: buy one right at the door with the U key.",
+      "ru": "Квартиры в сюжете: подходишь к двери (зелёный домик на карте), нажимаешь U, смотришь и покупаешь. Дома U: лечь спать, выйти или продать.",
+      "en": "Apartments in story mode: go to the door (green house on the map), press U to look and buy. At home, U lets you sleep, go out or sell.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "low",

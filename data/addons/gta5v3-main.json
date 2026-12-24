@@ -4731,8 +4731,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -4781,8 +4781,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -4814,6 +4814,11 @@
             "key": "E",
             "ru": "позвать прохожего в команду (подойди к нему)",
             "en": "recruit a pedestrian (walk up to them)"
+          },
+          {
+            "key": "Shift+E",
+            "ru": "распустить команду",
+            "en": "dismiss the crew"
           }
         ]
       },
@@ -4831,8 +4836,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -4958,6 +4963,25 @@
       "retire": [
         "{gameRoot}/scripts/ImmersiveVehicleEntry.dll"
       ],
+      "guide": {
+        "keys": [
+          {
+            "key": "F",
+            "ru": "вскрыть замок",
+            "en": "pick the lock (hold)"
+          },
+          {
+            "key": "F",
+            "ru": "разбить стекло",
+            "en": "smash the window (tap)"
+          },
+          {
+            "key": "F6",
+            "ru": "включить или выключить мод",
+            "en": "turn the mod on or off"
+          }
+        ]
+      },
       "order": 49,
       "modFolder": "FunkyCarjack",
       "when": "std"
@@ -4972,8 +4996,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5003,8 +5027,18 @@
         "keys": [
           {
             "key": "Page Up",
-            "ru": "меню своей машины",
-            "en": "your ride menu"
+            "ru": "сделать машину личной",
+            "en": "make this car your ride (in a car)"
+          },
+          {
+            "key": "Page Up",
+            "ru": "вызвать личную машину",
+            "en": "call your ride (on foot)"
+          },
+          {
+            "key": "Shift+Page Up",
+            "ru": "забыть личную машину",
+            "en": "forget your ride (in a car)"
           }
         ]
       },
@@ -5022,8 +5056,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5053,8 +5087,8 @@
         "keys": [
           {
             "key": "Pause",
-            "ru": "меню армии",
-            "en": "army menu"
+            "ru": "включить или выключить армию",
+            "en": "turn the army on or off"
           }
         ]
       },
@@ -5072,8 +5106,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5118,8 +5152,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5168,8 +5202,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5224,8 +5258,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5261,8 +5295,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5287,7 +5321,7 @@
       "guide": {
         "keys": [
           {
-            "key": "F дважды",
+            "key": "F ×2",
             "ru": "выйти из машины, не глуша мотор",
             "en": "leave the car with the engine running (press F twice)"
           }
@@ -5307,8 +5341,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5344,8 +5378,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5378,8 +5412,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5415,8 +5449,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5446,8 +5480,8 @@
         "keys": [
           {
             "key": "E",
-            "ru": "заправиться у колонки",
-            "en": "refuel at the pump"
+            "ru": "заправиться",
+            "en": "refuel at the pump (hold)"
           }
         ]
       },
@@ -5465,8 +5499,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5496,8 +5530,13 @@
         "keys": [
           {
             "key": "F7",
-            "ru": "меню гаража",
-            "en": "garage menu"
+            "ru": "поставить в гараж",
+            "en": "store the car (in a car)"
+          },
+          {
+            "key": "F7",
+            "ru": "список машин",
+            "en": "your cars (on foot)"
           }
         ]
       },
@@ -5515,8 +5554,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5552,8 +5591,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5583,8 +5622,13 @@
         "keys": [
           {
             "key": "Y",
-            "ru": "меню бизнесов",
-            "en": "business menu"
+            "ru": "купить",
+            "en": "buy (at the business)"
+          },
+          {
+            "key": "Shift+Y",
+            "ru": "продать",
+            "en": "sell (at your business)"
           }
         ]
       },
@@ -5602,8 +5646,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5640,8 +5684,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5681,8 +5725,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5722,8 +5766,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5777,8 +5821,8 @@
         "keys": [
           {
             "key": "]",
-            "ru": "меню спидометра",
-            "en": "speedometer menu"
+            "ru": "показать или спрятать спидометр",
+            "en": "show or hide the speedometer"
           }
         ]
       },
@@ -5796,8 +5840,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5827,8 +5871,18 @@
         "keys": [
           {
             "key": "F11",
-            "ru": "меню потребностей",
+            "ru": "меню нужд",
             "en": "needs menu"
+          },
+          {
+            "key": "U",
+            "ru": "купить еду",
+            "en": "buy food (at the counter)"
+          },
+          {
+            "key": "\\",
+            "ru": "карман",
+            "en": "pocket"
           }
         ]
       },
@@ -5846,8 +5900,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5896,8 +5950,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5926,6 +5980,11 @@
             "key": "F9",
             "ru": "меню полицейского",
             "en": "police menu"
+          },
+          {
+            "key": "B",
+            "ru": "действие (остановить машину, документы, наручники)",
+            "en": "action (pull over, ID, cuff)"
           }
         ]
       },
@@ -5943,8 +6002,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -5971,8 +6030,13 @@
         "keys": [
           {
             "key": "U",
-            "ru": "купить или открыть жильё (у двери)",
-            "en": "buy or open a home (at the door)"
+            "ru": "купить или войти",
+            "en": "buy or enter (at the door)"
+          },
+          {
+            "key": "U",
+            "ru": "спать, выйти, продать",
+            "en": "sleep, go out, sell (at home)"
           }
         ]
       },
@@ -5990,8 +6054,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -6037,8 +6101,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
@@ -6087,8 +6151,8 @@
       },
       "archive": {
         "localFileName": "FunkyGtaMods-1.zip",
-        "size": 439804,
-        "sha256": "e102996524499006919115d9c3aa62b80215b472f9a2f1c3b87112753e063653"
+        "size": 439800,
+        "sha256": "8bc0ef7d7098e22c50ff0c88c8da0cbcda371e0efd0b4769d2f7fa3d47681584"
       },
       "install": {
         "type": "files",
