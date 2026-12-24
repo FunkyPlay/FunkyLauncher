@@ -2724,8 +2724,8 @@
       "author": "FunkyPlay"
     },
     "FunkyPlay - Food": {
-      "ru": "Еда и напитки дают бонус на время, и чем дороже блюдо, тем он больше: еда прибавляет здоровье на 20 минут, безалкогольные напитки кислород на 10 минут, алкоголь убеждение на 10 минут. Лечение и другие эффекты еды не меняются.",
-      "en": "Food and drinks give a timed bonus, and the richer the dish, the bigger it is: food adds health for 20 minutes, non-alcoholic drinks add oxygen for 10 minutes, alcohol adds persuasion for 10 minutes. Healing and other food effects stay the same.",
+      "ru": "Алкоголь на время помогает убеждать собеседников. Лечение и другие эффекты еды и напитков остаются как в игре.",
+      "en": "Alcohol helps you persuade people for a while. Healing and other effects of food and drinks stay as they are in the game.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Combat": {
@@ -2739,8 +2739,8 @@
       "author": "FunkyPlay"
     },
     "FunkyPlay - Enemies": {
-      "ru": "Врагов больше не нужно расстреливать обоймами: у большинства меньше здоровья и брони, они быстрее, агрессивнее и разного роста. Для врагов Shattered Space и Trackers Alliance нужны эти дополнения.",
-      "en": "Enemies stop being bullet sponges: most have less health and armor, and they are faster, bolder and of varied height. For Shattered Space and Trackers Alliance enemies you need those expansions.",
+      "ru": "Врагов больше не нужно расстреливать обоймами: у многих меньше здоровья и слабее броня, они агрессивнее, смелее и разного роста. Для врагов Shattered Space и Terran Armada нужны эти дополнения.",
+      "en": "Enemies stop being bullet sponges: many have less health and weaker armor, and they are more aggressive, bolder and of varied height. For Shattered Space and Terran Armada enemies you need those expansions.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Space Combat": {
