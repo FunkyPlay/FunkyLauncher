@@ -92,6 +92,207 @@
       },
       "hidden": true
     },
+    "Ped Damage Overhaul V": {
+      "ru": "Раненые прохожие и враги шатаются, хромают и падают, а не умирают с одного выстрела.",
+      "en": "Wounded people stagger, limp and go down instead of dying from one shot.",
+      "author": "HJ and fitfondue",
+      "authorId": 1247084,
+      "uploader": "Hundsfott",
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/69",
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Combat Tweaks Evolved": {
+      "ru": "Полиция ищет умнее: серые звёзды, когда тебя не видят, свой радиус поиска на каждом уровне розыска, больше SWAT и заслонов.",
+      "en": "Smarter police: grey stars when they lose sight of you, a search radius for each wanted level, more SWAT and roadblocks.",
+      "author": "iammrmikeman and KingMickeyMe",
+      "authorId": 19482074,
+      "uploader": "iammrmikeman",
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/1339",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "ourKeys": [
+        {
+          "key": "'",
+          "was": "F7",
+          "ru": "меню мода (на русской раскладке клавиша Э)",
+          "en": "mod menu",
+          "where": {
+            "ru": "CombatTweaksNG.ini, раздел [Menu], строка Key (у автора F7)",
+            "en": "CombatTweaksNG.ini, section [Menu], line Key (author: F7)"
+          }
+        }
+      ]
+    },
+    "Toggle Suppressor FX": {
+      "ru": "Глушитель надевается и снимается одной клавишей, с анимацией и звуком.",
+      "en": "Put a silencer on or take it off with one key, with animation and sound.",
+      "author": "Granilz",
+      "authorId": 27439695,
+      "uploader": "xGranilz",
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/274",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Realistic Guns Sounds": {
+      "ru": "Настоящие звуки выстрелов для оружия.",
+      "en": "Realistic gunshot sounds.",
+      "author": "Elegantr",
+      "authorId": 109639863,
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/152",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Sound Pack for GTA V Enhanced": {
+      "ru": "Новые звуки моторов, подвески, сирен, улиц и боли. Звуки оружия берём из Realistic Guns Sounds.",
+      "en": "New sounds for engines, suspension, sirens, streets and pain. Weapon sounds come from Realistic Guns Sounds.",
+      "author": "Compiler",
+      "authorId": 228197262,
+      "uploader": "TomateRouges",
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/63",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "medium"
+      }
+    },
+    "STEAVN Blinkers": {
+      "ru": "Поворотники и аварийка: J, L, K, есть автоповоротники.",
+      "en": "Indicators and hazard lights on J, L, K, with auto indicators.",
+      "author": "STEAVN",
+      "authorId": 66229246,
+      "uploader": "SteveneYoung",
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/1651",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "ourKeys": [
+        {
+          "key": "Delete",
+          "was": "F11",
+          "ru": "чувствительность автоповоротников",
+          "en": "auto indicator sensitivity",
+          "where": {
+            "ru": "scripts\\STEAVNBlinkers.ini, раздел [Keyboard], строка SensitivityToggleKey (у автора F11)",
+            "en": "scripts\\STEAVNBlinkers.ini, section [Keyboard], line SensitivityToggleKey (author: F11)"
+          }
+        }
+      ]
+    },
+    "Stop Reversing While Braking": {
+      "ru": "Когда держишь тормоз, машина останавливается и стоит, а не уезжает сразу назад.",
+      "en": "Holding the brake stops the car instead of sending it straight into reverse.",
+      "author": "IAmJFry",
+      "authorId": 122905028,
+      "uploader": "DimoSerb",
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/232",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Rampage Trainer": {
+      "ru": "Трейнер для сюжетки: машины, погода, время, персонаж, телепорт к метке.",
+      "en": "Story mode trainer: cars, weather, time, your character, teleport to the map marker.",
+      "author": "RampageDev",
+      "authorId": 91375888,
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/90",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "ourKeys": [
+        {
+          "key": "F8",
+          "was": "F9",
+          "ru": "телепорт к метке на карте",
+          "en": "teleport to the map marker",
+          "where": {
+            "ru": "RampageFiles\\Hotkeys.json, строка \"Teleport Key\" (у нас 119, у автора 120, это F9) и \"Teleport Key Info\"",
+            "en": "RampageFiles\\Hotkeys.json, line \"Teleport Key\" (119 here, author 120, that is F9) and \"Teleport Key Info\""
+          }
+        }
+      ]
+    },
+    "GTA 5 HUD Toggle": {
+      "ru": "Прячет и возвращает весь интерфейс на F12, удобно для красивых кадров.",
+      "en": "Hides and brings back the whole HUD on F12, handy for screenshots.",
+      "author": "sebthesynth",
+      "authorId": 236253584,
+      "uploader": "sebsrazer",
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/103",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Army Chaos": {
+      "ru": "На шести звёздах за тобой приходит армия: танки, БТР, пехота и истребители.",
+      "en": "At six stars the army comes for you: tanks, APCs, troops and jets.",
+      "author": "Uum",
+      "authorId": 190989237,
+      "uploader": "Uuuuuum",
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/224",
+      "load": {
+        "cpu": "medium",
+        "gpu": "medium",
+        "ram": "low"
+      },
+      "ourKeys": [
+        {
+          "key": "Pause",
+          "was": "F10",
+          "ru": "сразу вызвать армию (шестая звезда)",
+          "en": "call the army right away (sixth star)",
+          "where": {
+            "ru": "ArmyChaosASI.ini, раздел [General], строка Hotkey (у нас 19, это Pause; у автора 121, это F10)",
+            "en": "ArmyChaosASI.ini, section [General], line Hotkey (19 here, the Pause key; author: 121, F10)"
+          }
+        }
+      ]
+    },
+    "Persistence Pro": {
+      "ru": "Твои машины стоят там, где ты их оставил, и хранятся в гараже на F7.",
+      "en": "Your cars stay where you left them and wait in the garage on F7.",
+      "author": "Dynamic",
+      "authorId": 56709137,
+      "uploader": "dynamicair",
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/913",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "RumblePlus": {
+      "ru": "Геймпад дрожит в такт мотору, скорости и поворотам.",
+      "en": "The gamepad rumbles with the engine, speed and turns.",
+      "author": "xowny",
+      "authorId": 64684181,
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/235",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
     "Dispatch V FEAR Edition": {
       "ru": "Перестраивает полицию, скорую и пожарных: новые отряды и машины, другой ответ на розыск. Архив скачиваешь сам по ссылке.",
       "en": "Reworks police, EMS and fire response: new units and vehicles, a different answer to your wanted level. You download the archive yourself from the link.",
@@ -154,6 +355,46 @@
         "ram": "medium"
       }
     },
+    "Fumes": {
+      "ru": "Бак пустеет на ходу, заправляешься пистолетом у колонки, шкала топлива у мини-карты.",
+      "en": "The tank drains as you drive; refuel with the nozzle at the pump; a fuel gauge by the minimap.",
+      "author": "spitmux",
+      "authorId": 294428121,
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/1355",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "ourKeys": [
+        {
+          "key": "Ctrl + F",
+          "was": "Shift + F",
+          "ru": "меню топлива",
+          "en": "fuel menu",
+          "where": {
+            "ru": "scripts\\Fumes.ini, раздел [General], строка MenuModifier (у нас Control, у автора Shift)",
+            "en": "scripts\\Fumes.ini, section [General], line MenuModifier (Control here, author: Shift)"
+          }
+        }
+      ],
+      "ourNote": {
+        "ru": "Язык меню топлива русский. Поменять: scripts\\Fumes.ini, раздел [General], строка Language.",
+        "en": "The fuel menu is in English. To change it: scripts\\Fumes.ini, section [General], line Language."
+      }
+    },
+    "BusinessV Enhanced": {
+      "ru": "50 бизнесов по всему штату: покупаешь магазины и гаражи и каждый день получаешь доход.",
+      "en": "50 businesses across the state: buy shops and garages and earn every day.",
+      "author": "Wilsondll",
+      "authorId": 159570678,
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/1314",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
     "GTA SPA II": {
       "ru": "Квартиры, гаражи, особняки и клубы из Online в сюжетке, покупаются прямо у входа. По умолчанию выключен. С набором модов, где стояли NVE, SPA II и Benny's, игра дважды вылетала, причина не найдена.",
       "en": "Apartments, garages, mansions and clubs from Online in story mode, bought right at the door. Off by default. With a mod set that included NVE, SPA II and Benny's, the game crashed twice, and the cause was not found.",
@@ -165,6 +406,127 @@
         "cpu": "low",
         "gpu": "low",
         "ram": "medium"
+      }
+    },
+    "Simple Taxi Missions": {
+      "ru": "Подработка таксистом в любой машине: забираешь от одного до четырёх пассажиров и везёшь по адресу. Включается клавишей O.",
+      "en": "Taxi jobs in any car: pick up one to four passengers and drive them across town. Started with the O key.",
+      "author": "Knochey",
+      "authorId": 6705917,
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/29",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Recruit Pedestrians": {
+      "ru": "Зовёшь прохожего в свою банду, как в San Andreas.",
+      "en": "Recruit any passer-by into your crew, like in San Andreas.",
+      "author": "NativeCoder",
+      "authorId": 252823282,
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/39",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Collectibles on Map and Radar": {
+      "ru": "Все коллекционные предметы на карте и радаре, собранные отмечаются.",
+      "en": "Every collectible on the map and radar, with the ones you found ticked off.",
+      "author": "rootBrz",
+      "authorId": 47400343,
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/1099",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "ourKeys": [
+        {
+          "key": "O",
+          "was": "F11",
+          "ru": "метки на карте",
+          "en": "map markers",
+          "where": {
+            "ru": "CollectiblesOnMap.ini, раздел [Keybinds], строка ToggleKey (у нас 79, это O; у автора 122, это F11)",
+            "en": "CollectiblesOnMap.ini, section [Keybinds], line ToggleKey (79 here, the O key; author: 122, F11)"
+          }
+        }
+      ]
+    },
+    "Swap Main Ride": {
+      "ru": "Любая машина становится личной машиной героя вместо стандартной, с цветом и тюнингом.",
+      "en": "Any car becomes your character's personal vehicle, paint and tuning included.",
+      "author": "5kYliN3",
+      "authorId": 1301979,
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/157",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Swap Main Ride .ini": {
+      "ru": "Настройки Swap Main Ride: меню на Page Up.",
+      "en": "Swap Main Ride settings: menu on Page Up.",
+      "author": "5kYliN3",
+      "authorId": 1301979,
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/157",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "ourKeys": [
+        {
+          "key": "Page Up",
+          "was": "F7",
+          "ru": "меню замены личной машины",
+          "en": "personal vehicle swap menu",
+          "where": {
+            "ru": "SwapMainRide.ini: раздел [MENU], строка MenuKey (у нас PAGEUP) и раздел [Settings], строка OPEN_MENU_KEY (у нас 33); у автора F7 и 118",
+            "en": "SwapMainRide.ini: [MENU] MenuKey (PAGEUP here) and [Settings] OPEN_MENU_KEY (33 here); author: F7 and 118"
+          }
+        }
+      ],
+      "hidden": true
+    },
+    "Fronts and Rivals": {
+      "ru": "Отбиваешь бизнесы Лос-Сантоса у трёх банд и держишь их своей командой.",
+      "en": "Take Los Santos businesses from three rival crews and hold them with your own.",
+      "author": "RetchERezzed",
+      "authorId": 51717866,
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/2085",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "ourKeys": [
+        {
+          "key": "[",
+          "was": "O",
+          "ru": "офис банды",
+          "en": "crew Office",
+          "where": {
+            "ru": "scripts\\FrontsAndRivals.ini, раздел [General], строка OfficeHotkey (у нас OemOpenBrackets, у автора O), или в игре: Офис, Настройки",
+            "en": "scripts\\FrontsAndRivals.ini, section [General], line OfficeHotkey (OemOpenBrackets here, author: O), or in game: Office, Settings"
+          }
+        }
+      ]
+    },
+    "Keep It Running": {
+      "ru": "Нажал F дважды: вышел из машины, а мотор, фары и радио работают.",
+      "en": "Tap F twice to get out and leave the engine, lights and radio running.",
+      "author": "mustser",
+      "authorId": 231042681,
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/2119",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
       }
     },
     "Satellite Map": {
@@ -179,6 +541,59 @@
         "ram": "medium"
       }
     },
+    "Immersive Vehicle Entry": {
+      "ru": "Угон по-честному: вскрываешь замок или бьёшь стекло, воет сигнализация, свидетели зовут полицию.",
+      "en": "Real car theft: pick the lock or smash the window, the alarm goes off, witnesses call the cops.",
+      "author": "TimeWarpStudios",
+      "authorId": 298282296,
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/1483",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "ourKeys": [
+        {
+          "key": "F6",
+          "was": "F7",
+          "ru": "меню мода",
+          "en": "mod menu",
+          "where": {
+            "ru": "scripts\\ImmersiveVehicleEntry.ini, раздел [Interface], строка MenuKey (у автора F7)",
+            "en": "scripts\\ImmersiveVehicleEntry.ini, section [Interface], line MenuKey (author: F7)"
+          }
+        }
+      ]
+    },
+    "STEAVN Vehicle HUD": {
+      "ru": "Приборы под мини-картой: скорость, передача, обороты, повреждения и бак.",
+      "en": "Gauges under the minimap: speed, gear, rpm, damage and fuel.",
+      "author": "STEAVN",
+      "authorId": 66229246,
+      "uploader": "SteveneYoung",
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/1599",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "ourKeys": [
+        {
+          "key": "]",
+          "was": "F10",
+          "ru": "меню приборов",
+          "en": "gauges menu",
+          "where": {
+            "ru": "scripts\\STEAVNVehicleHUD.ini, раздел [Controls], строка MenuKey (у нас OemCloseBrackets, у автора F10)",
+            "en": "scripts\\STEAVNVehicleHUD.ini, section [Controls], line MenuKey (OemCloseBrackets here, author: F10)"
+          }
+        }
+      ],
+      "ourNote": {
+        "ru": "Язык приборов русский. Поменять: scripts\\STEAVNVehicleHUD.ini, раздел [General], строка Language.",
+        "en": "The gauges are in English. To change it: scripts\\STEAVNVehicleHUD.ini, section [General], line Language."
+      }
+    },
     "Premium Deluxe Motorsport Revamped": {
       "ru": "В салоне Симеона можно купить машину, как в Online.",
       "en": "Buy cars at Simeon's showroom, like in Online.",
@@ -189,6 +604,58 @@
         "cpu": "low",
         "gpu": "low",
         "ram": "low"
+      }
+    },
+    "Dynamic Traffic Colors": {
+      "ru": "Машины в потоке разных цветов, с наклейками и ливреями.",
+      "en": "Traffic in many more colors, liveries and decals.",
+      "author": "Nochala",
+      "authorId": 113633653,
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/514",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Camera Shake (DrunkShake)": {
+      "ru": "Лёгкая тряска камеры, как в роликах с модами.",
+      "en": "A light camera shake, like in mod showcase videos.",
+      "author": "Naretic",
+      "authorId": 252328431,
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/527",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Bare Minimum": {
+      "ru": "Еда, сон и жажда и сотня настоящих магазинов. У нас нужды выключены, включаются в меню F11. Мод нужен и для Fumes: через него шкала топлива встаёт у мини-карты.",
+      "en": "Food, sleep and thirst with a hundred real shops. We switched the needs off; switch them on in the F11 menu. Fumes uses it to place its gauge by the minimap.",
+      "author": "spitmux",
+      "authorId": 294428121,
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/1445",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      },
+      "ourKeys": [
+        {
+          "key": "\\",
+          "was": "F12",
+          "ru": "карман с купленной едой",
+          "en": "food pocket",
+          "where": {
+            "ru": "scripts\\BareMinimum.ini, раздел [Keys], строка Bag (у нас OemPipe, у автора F12)",
+            "en": "scripts\\BareMinimum.ini, section [Keys], line Bag (OemPipe here, author: F12)"
+          }
+        }
+      ],
+      "ourNote": {
+        "ru": "Голод, сон и жажду мы выключили, язык меню русский. Включить нужды можно в меню мода на F11 или в scripts\\BareMinimum.ini, строка Enabled в разделах [Hunger], [Sleep], [Thirst].",
+        "en": "We switched hunger, sleep and thirst off; the menu is in English. Switch them back on in the mod menu on F11 or in scripts\\BareMinimum.ini, line Enabled under [Hunger], [Sleep], [Thirst]."
       }
     },
     "LSPatrol": {
