@@ -1019,7 +1019,7 @@
       }
     },
     "FunkyKeepEngine": {
-      "ru": "Нажал F дважды: вышел из машины, а мотор, фары и радио работают. Одно нажатие, как обычно в игре.",
+      "ru": "Нажал F дважды: вышел из машины, а мотор, фары и радио работают. Одно нажатие работает как обычно.",
       "en": "Press F twice to get out with the engine, lights and radio still on. A single press works as usual.",
       "author": "FunkyPlay",
       "load": {
