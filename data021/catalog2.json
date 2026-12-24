@@ -260,6 +260,7 @@
     },
     {
       "id": "fallout4",
+      "ownModsFrom": "0.1.8",
       "sexualThemes": true,
       "title": "ATOMIC NIGHTS",
       "author": "Funky",
@@ -673,6 +674,7 @@
     },
     {
       "id": "gta5",
+      "ownModsFrom": "0.2.0",
       "stableTested": true,
       "title": "GRAND THEFT AUTO V",
       "author": "Funky",
