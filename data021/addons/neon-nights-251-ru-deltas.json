@@ -1,0 +1,47 @@
+{
+ "modlistId": "neon-nights-251",
+ "folder": "Bounty Contracts XP RU 2.6.3 (FunkyPlay 19.12)",
+ "store": "https://raw.githubusercontent.com/funkyplaytv/ru-deltas/main/bounty-contracts",
+ "files": [
+  {
+   "modFolder": "Bounty Contracts XP 37879 2.6.3 (beta251 18.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/BountyContracts/init.lua",
+   "source": "5caea0d657dc533c2206e22e062ea16400158cca0d5eb43df8bba06cbf441876",
+   "result": "469956dffc0a7bc8ba57e3afdf31bf730e5d21dae0a152beabc45265a31a0516",
+   "delta": "init.lua.fpsd",
+   "deltaSha256": "7af65bb08887e754a24eb0b86125b24a5a8de014e0a77c498593cf78565c79c8"
+  },
+  {
+   "modFolder": "Bounty Contracts XP 37879 2.6.3 (beta251 18.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/BountyContracts/bountypack.json",
+   "source": "0870d540f3bafcb848620af55f1c83a3c934dc25a7b8b4b7347402764fc29cce",
+   "result": "095f789e5c848a9826c041b43698c70c06bc1cc5cb66b2b21efa46d41eecef88",
+   "delta": "bountypack.json.fpsd",
+   "deltaSha256": "e85787a03b043edb4dce4334bad5acdb0d29714a6e5f6faf1bb3068ac2e838ee"
+  },
+  {
+   "modFolder": "Bounty Contracts XP 37879 2.6.3 (beta251 18.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/BountyContracts/casefiles.json",
+   "source": "bc6c4a4b16c4dc0aee3797a26cdf02870ffca3bc63e32609da72f575a487f8e9",
+   "result": "302ecd9843364872a876e5e10a656502789f3a36bd08d8d5db8ad97a44bf36e4",
+   "delta": "casefiles.json.fpsd",
+   "deltaSha256": "de5003c13d8ac5ecf2959f25c48e8cee34432cd637df441473c70253b1c77463"
+  },
+  {
+   "modFolder": "Bounty Contracts XP 37879 2.6.3 (beta251 18.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/BountyContracts/contracts.json",
+   "source": "eff6a85ebd01d159df535586c43339444982a40cc14de2946dfbe560b36f2da6",
+   "result": "88ef220dbdc9dc4320a6e34742177887e0b71aee6f003a36a561e1e5e31cd35e",
+   "delta": "contracts.json.fpsd",
+   "deltaSha256": "c3ef80632a38dfcd6d6e3442ca241d89881341ce2f7d90fbcfa59269c231da05"
+  },
+  {
+   "modFolder": "Bounty Contracts XP 37879 2.6.3 (beta251 18.12)",
+   "plugin": "r6/scripts/BountyContracts/BCBoard.reds",
+   "source": "3fa95798ac1061b0cb336a3826577548425e1364bce4bb619b44152e8004ee9e",
+   "result": "d52cf00e265dcfbb10f6000aec4d1b657c37d40f7d483a773a4162f610a4457e",
+   "delta": "BCBoard.reds.fpsd",
+   "deltaSha256": "d3e9869fa3df82f2bab54a03c4157aa43dc0b8e06e87f1f64f8603a3efc70248"
+  }
+ ]
+}

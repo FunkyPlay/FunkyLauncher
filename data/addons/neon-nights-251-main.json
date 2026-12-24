@@ -1805,8 +1805,8 @@
           }
         ],
         "setup": {
-          "ru": "Пассажиром можно сесть через заднюю дверь и даже стрелять из окна. Клавиши и ограничения автопилота: MCM, Улучшенный автопилот.",
-          "en": "You can get in through the back door as a passenger and even shoot from the window. Keys and autopilot limits: MCM, Auto Drive Enhanced."
+          "ru": "Пассажиром можно сесть через заднюю дверь и даже стрелять из окна. Клавиши и ограничения автопилота: Mods, Auto Drive Enhanced.",
+          "en": "You can get in through the back door as a passenger and even shoot from the window. Keys and autopilot limits: Mods, Auto Drive Enhanced."
         }
       },
       "dependsOn": [
@@ -2325,8 +2325,8 @@
       "guide": {
         "keys": [],
         "setup": {
-          "ru": "Своей клавиши нет. Открой окно CET, вкладка Bindings, и назначь любую свободную. Строка Toggle Flashlight. На геймпаде фонарик включается удержанием крестовины влево. Яркость и цвет: MCM, Flashlight.",
-          "en": "No key out of the box. Open the CET window, the Bindings tab, and pick any free key. The row is Toggle Flashlight. On a controller, hold D-pad left. Brightness and color: MCM, Flashlight."
+          "ru": "Своей клавиши нет. Открой окно CET, вкладка Bindings, и назначь любую свободную. Строка Toggle Flashlight. На геймпаде фонарик включается удержанием крестовины влево. Яркость и цвет: Настройки, Mods, Flashlight.",
+          "en": "No key out of the box. Open the CET window, the Bindings tab, and pick any free key. The row is Toggle Flashlight. On a controller, hold D-pad left. Brightness and color: Settings, Mods, Flashlight."
         }
       },
       "dependsOn": [
@@ -2490,8 +2490,8 @@
       "guide": {
         "keys": [],
         "setup": {
-          "ru": "Собирает добычу сам. Что брать, а что оставлять: MCM, Автолут. Сбор по клавише можно включить в CET на вкладке Bindings.",
-          "en": "Picks up loot on its own. What to take and what to leave: MCM, AutoLoot. Looting on a key can be set on the CET Bindings tab."
+          "ru": "Собирает добычу сам. Что брать, а что оставлять: Настройки, Mods, AutoLoot. Сбор по клавише можно включить в CET на вкладке Bindings.",
+          "en": "Picks up loot on its own. What to take and what to leave: Settings, Mods, AutoLoot. Looting on a key can be set on the CET Bindings tab."
         }
       },
       "dependsOn": [
@@ -9437,8 +9437,8 @@
           }
         ],
         "setup": {
-          "ru": "Подсказка появляется, когда смотришь на свою машину снаружи. Клавиша меняется в MCM, Vehicle Dismiss.",
-          "en": "The prompt shows up when you look at your car from outside. The key is changed in MCM, Vehicle Dismiss."
+          "ru": "Подсказка появляется, когда смотришь на свою машину снаружи. Клавиша меняется в Mods.",
+          "en": "The prompt shows up when you look at your car from outside. The key is changed in Mods."
         }
       },
       "dependsOn": [
@@ -12285,8 +12285,8 @@
           }
         ],
         "setup": {
-          "ru": "Это буква O, не ноль. Клавиша меняется в MCM, Immersive Timeskip.",
-          "en": "It is the letter O, not zero. The key is changed in MCM, Immersive Timeskip."
+          "ru": "Это буква O, не ноль. Клавиша меняется в Mods.",
+          "en": "It is the letter O, not zero. The key is changed in Mods."
         }
       },
       "dependsOn": [
@@ -13442,8 +13442,8 @@
           }
         ],
         "setup": {
-          "ru": "Сначала включи сканер, потом жми цифру. Клавиши меняются в MCM, Quickhack Hotkeys.",
-          "en": "Turn the scanner on first, then press the number. The keys are changed in MCM, Quickhack Hotkeys."
+          "ru": "Сначала включи сканер, потом жми цифру. Клавиши меняются в Mods, Quickhack Hotkeys.",
+          "en": "Turn the scanner on first, then press the number. The keys are changed in Mods, Quickhack Hotkeys."
         }
       },
       "dependsOn": [
@@ -20900,8 +20900,8 @@
           }
         ],
         "setup": {
-          "ru": "У автора клавиша вызова пустая, F10 ставим мы, пока ты не выберешь свою. Сменить: MCM, Project Capricorn.",
-          "en": "The author leaves the call key empty; we set F10 until you pick your own. To change it: MCM, Project Capricorn."
+          "ru": "У автора клавиша вызова пустая, F10 ставим мы, пока ты не выберешь свою. Сменить: Mods, Project Capricorn.",
+          "en": "The author leaves the call key empty; we set F10 until you pick your own. To change it: Mods, Project Capricorn."
         }
       },
       "dependsOn": [
@@ -22064,8 +22064,8 @@
           }
         ],
         "setup": {
-          "ru": "Раньше эта клавиша была F3 вместе с ночным зрением Kiroshi, теперь F7. Поменять можно в MCM, First Equip.",
-          "en": "This key used to be F3, shared with Kiroshi night vision; now it is F7. Change it in MCM, First Equip."
+          "ru": "Раньше эта клавиша была F3 вместе с ночным зрением Kiroshi, теперь F7. Поменять можно в Mods, First Equip.",
+          "en": "This key used to be F3, shared with Kiroshi night vision; now it is F7. Change it in Mods, First Equip."
         }
       },
       "dependsOn": [
@@ -30581,8 +30581,8 @@
           }
         ],
         "setup": {
-          "ru": "Работает только с глазами Kiroshi, которые умеют ночное зрение, например «Оракул». Их ставят у рипердока. Цвет и яркость картинки: MCM, Night Vision CW.",
-          "en": "Works only with Kiroshi eyes that support night vision, the Oracle for one. A ripperdoc installs them. Color and brightness of the picture: MCM, Night Vision CW."
+          "ru": "Работает только с глазами Kiroshi, которые умеют ночное зрение, например «Оракул». Их ставят у рипердока. Цвет и яркость картинки: Настройки, Mods, Night Vision CW.",
+          "en": "Works only with Kiroshi eyes that support night vision, the Oracle for one. A ripperdoc installs them. Color and brightness of the picture: Settings, Mods, Night Vision CW."
         }
       },
       "dependsOn": [
@@ -36057,8 +36057,8 @@
       "guide": {
         "keys": [],
         "menu": {
-          "ru": "Пункт MCM в главном меню и в меню паузы. Тут живут настройки модов: ночное зрение Kiroshi, фонарик, Autoloot и другие.",
-          "en": "The MCM item in the main menu and the pause menu. Settings of the mods live here: Kiroshi night vision, the flashlight, Autoloot and others."
+          "ru": "Настройки игры, вкладка Mods. Тут живут настройки модов на CET: ночное зрение Kiroshi, фонарик, Autoloot и другие.",
+          "en": "The game's Settings, the Mods tab. Settings of the CET mods live here: Kiroshi night vision, the flashlight, Autoloot and others."
         }
       }
     },
@@ -36629,13 +36629,6 @@
       "displayName": {
         "ru": "CET 1.39.2 - Game version 2.51 107 1.39.2 (upd 22.12)",
         "en": "CET 1.39.2 - Game version 2.51 107 1.39.2 (upd 22.12)"
-      },
-      "guide": {
-        "keys": [],
-        "setup": {
-          "ru": "При первом запуске игра покажет окно CET и попросит назначить клавишу, которой оно открывается. Нажми любую свободную и сохрани. В этом окне на вкладке Bindings назначаются клавиши модов, например фонарика.",
-          "en": "On the first launch the game shows the CET window and asks for a key that opens it. Press any free key and save. The Bindings tab of this window is where mod keys are set, the flashlight for example."
-        }
       }
     },
     {
@@ -37443,13 +37436,6 @@
       "displayName": {
         "ru": "FunkyCallCar 1.1.0",
         "en": "FunkyCallCar 1.1.0"
-      },
-      "guide": {
-        "keys": [],
-        "setup": {
-          "ru": "Работает на обычной клавише вызова машины. Машина далеко (дальше 60 м): вызови ещё раз, она приедет к Ви. Машина рядом: вызови ещё раз, она подъедет и встанет сбоку. «Машина едет за V» сначала выключено, включается в настройках. Настройки: MCM, Funky Call Car.",
-          "en": "Works on the regular call vehicle key. The car is far away (over 60 m): call again and it drives to V. The car is close: call again and it pulls up beside V. \"Car follows V\" is off at first, turn it on in the settings. Settings: MCM, Funky Call Car."
-        }
       }
     },
     {
@@ -38776,13 +38762,6 @@
       "displayName": {
         "ru": "NightShift - A Merc's Life (Infinite Gigs) 39914 0.97 (upd 22.12b)",
         "en": "NightShift - A Merc's Life (Infinite Gigs) 39914 0.97 (upd 22.12b)"
-      },
-      "guide": {
-        "keys": [],
-        "menu": {
-          "ru": "Любой компьютер в Найт-Сити, сайт NIGHT//SHIFT. На вкладке «ЗАКАЗЫ» выбери предложение и прими его. Заказ один за раз. Он попадает в журнал как «Заказ Night//Shift» и ведёт по GPS. Настройки: MCM, NightShift.",
-          "en": "Any computer in Night City, the NIGHT//SHIFT site. Pick an offer on the contracts tab and accept it. One contract at a time. It goes to the journal and is tracked by GPS. Settings: MCM, NightShift."
-        }
       },
       "dependsOn": [
         "AudioXL 33442 0.12.1 (upd 22.12b)",

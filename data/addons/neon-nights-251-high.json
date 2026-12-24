@@ -278,8 +278,8 @@
      "en": "The character screen, the additional perk trees button above skill progression. The perks you earn for merc work are there."
     },
     "setup": {
-     "ru": "Клавиша меняется в MCM, Кодекс Наёмника.",
-     "en": "The key is changed in MCM, Merc Protocol."
+     "ru": "Клавиша меняется в Настройки, Mods, Merc Protocol.",
+     "en": "The key is changed in Settings, Mods, Merc Protocol."
     }
    },
    "author": "0nlyQ",

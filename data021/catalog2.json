@@ -1,0 +1,1256 @@
+{
+  "social": {
+    "instagram": "https://www.instagram.com/funkyneonnights/",
+    "tiktok": "https://www.tiktok.com/@fynkyplaytv",
+    "youtubeEn": "https://www.youtube.com/@FunkyNeonNights",
+    "playersChatRu": "https://t.me/+l16Jf3etLCJkNWNi",
+    "playersChatEn": "https://funkylauncher.com/discord",
+    "telegramRu": "https://t.me/+j4ndGHA3K5szYzNi",
+    "discordEn": "https://funkylauncher.com/discord"
+  },
+  "version": 1,
+  "remoteHelp": {
+    "url": "https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.exe",
+    "sha256": "523ba0efbf62a21739961b62c7daaffb44d3da86139c546b364fd4e1333ed249",
+    "version": "1.5.3",
+    "host": "2.31.81.143",
+    "key": "agFbQRKKLcXZP3VoO6G5gr1NI+dwZ6k9QDxc6MewBfs="
+  },
+  "playerEngine": {
+    "version": "mpv-20261111+ffmpeg-9.0.2",
+    "sevenZip": {
+      "url": "https://www.7-zip.org/a/7zr.exe",
+      "sha256": "256feca8e274e5da655e2a284fabafd9f554365eb164862089dacd4e8276d282",
+      "extract": ""
+    },
+    "mpv": {
+      "url": "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261111/mpv-dev-x86_64-20261111-git-bcde6b93cc.7z",
+      "sha256": "273c079b11ea5575822f972756f4c9a71149a5c10130353abeb8586738938452",
+      "extract": "libmpv-2.dll"
+    },
+    "ffmpeg": {
+      "url": "https://github.com/GyanD/codexffmpeg/releases/download/9.0.2/ffmpeg-9.0.2-essentials_build.7z",
+      "sha256": "4705843ccaaf54257c16ad90f3e952ece33c17df964ecf7bfdbb0f49c7171077",
+      "extract": "*/bin/ffmpeg.exe"
+    }
+  },
+  "modlists": [
+    {
+      "id": "neon-nights",
+      "sexualThemes": false,
+      "title": "NEON NIGHTS",
+      "author": "Funky",
+      "version": "0.1.13",
+      "status": "released",
+      "game": "Cyberpunk 2077",
+      "gameVersion": "2.5",
+      "dlcName": {
+        "ru": "Phantom Liberty",
+        "en": "Phantom Liberty"
+      },
+      "dlcCheckPath": "archive/pc/ep1",
+      "requiredTools": [
+        {
+          "name": {
+            "ru": "REDmod",
+            "en": "REDmod"
+          },
+          "check": "tools/redmod/bin/redMod.exe;tools/redmod/metadata.json"
+        }
+      ],
+      "tag": {
+        "ru": "Cyberpunk 2077 · 2.5 + Phantom Liberty",
+        "en": "Cyberpunk 2077 · 2.5 + Phantom Liberty"
+      },
+      "description": {
+        "ru": "Большая сборка для Cyberpunk 2077 2.5 + Phantom Liberty: 500+ модов, новая графика и погода, живой Найт-Сити, квартиры, сотни вещей, романы и машины.",
+        "en": "A large Cyberpunk 2077 2.5 + Phantom Liberty modlist: 500+ mods, new visuals and weather, a livelier Night City, apartments, hundreds of outfits, romances and cars."
+      },
+      "lastUpdate": { "from": "0.1.12", "text": { "ru": "В русской версии переведены биржа и новости N54 из мода Stock Market and News System (перевод сделан с помощью ИИ).", "en": "The Russian version now has the stock market and the N54 news from Stock Market and News System translated into Russian (translated with the help of AI)." } },
+      "details": {
+        "ru": "Neon Nights это сборка модов для Cyberpunk 2077. Я собирал и тестировал её сам. Цель: сделать Найт-Сити красивее, живее и интереснее, но без перекоса в «другую игру». Всё настроено и подобрано так, чтобы работать вместе.\n\nКоротко\n- Игра: Cyberpunk 2077 версии 2.5 + Phantom Liberty.\n- Для игры 2.5. Для игры 2.51 есть Runner Nights.\n- Модов: 500+.\n- Нужно: установленная игра нужной версии и аккаунт Nexus Mods (подойдёт бесплатный).\n\nЧто меняется в игре\n🌆 Графика, свет и погода. Новая погода и небо, дождь и вода, цветокоррекция Nova LUT. В «Собери сам» можно включить новое освещение, HD-текстуры и дальние тени.\n🏙 Живой город и геймплей. События на улицах, умнее полиция, такси, новые квесты и контракты, наёмники-союзники, тренеры навыков, рэгдолл-физика, ближний бой.\n👗 Магазины и одежда. Виртуальные магазины в компьютере V: сотни вещей, обувь, аксессуары, украшения.\n💇 Причёски. Больше 50 новых, многие с физикой волос.\n🧑 Тело и лицо. Детальные лица и кожа, глаза, макияж, тату, тело от первого лица, Appearance Menu Mod.\n❤️ Романы и NPC. Джуди, Панам, Ривер и Керри: свидания и новые разговоры.\n🍸 Персонажи. С фиксерами, барменами, торговцами и риперами можно говорить.\n🏠 Квартиры. Улучшенные стандартные и новые дома: вилла, особняк, пентхаус с гаражом.\n🚗 Машины. Реальные суперкары и классика, автосалон, вид из кабины, вызов машины.\n📸 Фоторежим, 📻 радио на русском, 🖥 настраиваемый HUD и удобные меню.\n🔧 Все нужные фреймворки (CET, RED4ext, redscript, ArchiveXL, TweakXL, Codeware), исправления и защита от вылетов.\n\nКак ставится\nЛаунчер сам проверяет игру, скачивает моды с Nexus и собирает сборку в отдельную папку. С аккаунтом Nexus Premium всё скачивается само; без Premium лаунчер ведёт по шагам: у каждого мода нужно один раз нажать «Slow download», это дольше, но сборка получается та же. В папку игры лаунчер кладёт только 6 небольших служебных файлов-загрузчиков (CET, RED4ext, redscript), без них моды не запустятся. Кнопка «Вернуть чистую игру» их убирает. Запускай игру кнопкой «Играть» в лаунчере.\n\nЧто нужно\n- Игра Cyberpunk 2077 версии 2.5 с Phantom Liberty и бесплатное дополнение REDmod (без него сборка может не запуститься; лаунчер проверит).\n- Аккаунт Nexus Mods (бесплатный подойдёт).\n- Место на диске: около 37 ГБ свободного, плюс сама игра. Скачается около 14 ГБ.\n- Windows 10 или 11 (64-бит).\n\nЧто не входит\nРусская озвучка Phantom Liberty DreamVoice в сборку не входит. Её можно поставить отдельно, по желанию: на экране установки есть кнопки «Страница автора» и «У меня уже скачано».\n\nВсе моды скачиваются со страниц авторов на Nexus Mods. Поддержи их Endorse. Неофициальный фанатский проект.",
+        "en": "Neon Nights is a Cyberpunk 2077 modlist I built and tested myself. The goal: a more beautiful, alive and interesting Night City without turning it into a different game. The mods are picked and configured to work together.\n\nIn short\n- Game: Cyberpunk 2077 version 2.5 + Phantom Liberty.\n- For game version 2.5. For game version 2.51, there is Runner Nights.\n- Mods: 500+.\n- You need: the installed game in the right version and a Nexus Mods account (a free one works).\n\nWhat changes in the game\n🌆 Visuals, lighting & weather. New weather and skies, rain and water, Nova LUT colour grading. In \"Build it yourself\" you can switch on new lighting, HD textures and distant shadows.\n🏙 Living city & gameplay. Street events, smarter police, taxi work, new quests and contracts, merc allies, skill trainers, ragdoll physics, melee.\n👗 Shops & clothing. Virtual shops on V's computer: hundreds of items, shoes, accessories, jewelry.\n💇 Hair. 50+ new hairstyles, many with physics.\n🧑 Body & face. Detailed faces and skin, eyes, makeup, tattoos, first-person body, Appearance Menu Mod.\n❤️ Romance & NPCs. Judy, Panam, River and Kerry: dates and new conversations.\n🍸 Characters. Talk to fixers, bartenders, vendors and ripperdocs.\n🏠 Apartments. Upgraded vanilla ones and new homes: villa, mansion, penthouse with garage.\n🚗 Cars. Real supercars and classics, car dealer, cockpit view, vehicle summoning.\n📸 Photo mode, 📻 radio, 🖥 customizable HUD and handy menus.\n🔧 All the frameworks needed (CET, RED4ext, redscript, ArchiveXL, TweakXL, Codeware), fixes and crash protection.\n\nHow it installs\nThe launcher checks your game, downloads the mods from Nexus and builds the modlist in its own folder. With a Nexus Premium account everything downloads by itself; without Premium the launcher walks you through it: for each mod you press \"Slow download\" once. It takes longer, but the modlist is the same. The launcher puts only 6 small loader files (CET, RED4ext, redscript) into the game folder, because the mods need them to run. \"Restore clean game\" removes them. Start the game with the \"Play\" button in the launcher.\n\nWhat you need\n- Cyberpunk 2077 version 2.5 with Phantom Liberty and the free REDmod add-on (the modlist may not start without it; the launcher checks).\n- A Nexus Mods account (a free one works).\n- Disk space: about 37 GB free, plus the game itself. The download is about 14 GB.\n- Windows 10 or 11 (64-bit).\n\nAll mods are downloaded from their authors' Nexus Mods pages. Please endorse them. Unofficial fan project."
+      },
+      "requirements": {
+        "ru": "Игра: Cyberpunk 2077 версии 2.5 + Phantom Liberty и бесплатное дополнение REDmod\n\nМинимальные:\n• Windows 10/11 64-bit\n• Core i7-12700 или Ryzen 7 7800X3D\n• RTX 2060 Super / RX 5700 XT / Arc A770, 8 ГБ видеопамяти\n• 16 ГБ ОЗУ\n• SSD: 70 ГБ игра + около 37 ГБ сборка и архивы модов. Скачается около 14 ГБ.\n\nРекомендуемые:\n• Windows 10/11 64-bit\n• Core i7-13700HX\n• RTX 4080\n• 32 ГБ ОЗУ",
+        "en": "Game: Cyberpunk 2077 version 2.5 + Phantom Liberty and the free REDmod add-on\n\nMinimum:\n• Windows 10/11 64-bit\n• Core i7-12700 or Ryzen 7 7800X3D\n• RTX 2060 Super / RX 5700 XT / Arc A770, 8 GB VRAM\n• 16 GB RAM\n• SSD: 70 GB game + about 37 GB modlist and mod archives. The download is about 14 GB.\n\nRecommended:\n• Windows 10/11 64-bit\n• Core i7-13700HX\n• RTX 4080\n• 32 GB RAM"
+      },
+      "voiceLink": "https://www.playground.ru/cyberpunk_2077/file/cyberpunk_2077_gibridnyj_dublyazh_dlya_dlc_phantom_liberty_v1_0_5_3_dreamvoice-1691775",
+      "voiceFile": { "name": "Rus_Dub_by_DreamVoice_v5.3.1.archive", "size": 1247997952, "sha256": "d86a58398f14aff731b4e518eb8091dc327862bb9994b3334174a860c0eb47d8", "archiveName": "Rus_Dub_by_DreamVoice_v5.3.1.zip", "folder": "archive/pc/mod", "namePrefix": "Rus_Dub_by_DreamVoice_v", "modName": "Русская озвучка DreamVoice", "needsGameFile": "archive/pc/content/lang_ru_voice.archive", "repair": true, "under": "Neon Nights - Defaults" },
+      "banner": "res:/Assets/banner.jpg",
+      "wabbajackFile": "Neon Nights.wabbajack",
+      "wabbajackUrl": "https://github.com/FunkyPlay/FunkyLauncher/releases/download/v0.1.14/NeonNights-0.1.4.wabbajack",
+      "sizeGb": 37,
+      "modCount": 546,
+      "mo2Profile": "Wabbajack",
+      "ownInstaller": "nexus",
+      "mo2GameName": "Cyberpunk 2077",
+      "gameExeDir": "bin\\x64",
+      "steamAppId": "1091500",
+      "mo2LocalSaves": false,
+      "mo2LocalInis": false,
+      "mo2Executables": [
+        {
+          "title": "Cyberpunk 2077",
+          "binary": "bin\\x64\\Cyberpunk2077.exe",
+          "arguments": "--launcher-skip -modded",
+          "workingDirectory": "bin\\x64"
+        }
+      ],
+      "mo2Executable": "Cyberpunk 2077",
+      "gameExe": "Cyberpunk2077.exe",
+      "saveFolder": "{SavedGames}\\CD Projekt Red\\Cyberpunk 2077",
+      "gameLoaders": [
+        {
+          "path": "bin/x64/version.dll",
+          "mod": "Cyber Engine Tweaks 107"
+        },
+        {
+          "path": "bin/x64/global.ini",
+          "mod": "Cyber Engine Tweaks 107"
+        },
+        {
+          "path": "bin/x64/plugins/cyber_engine_tweaks.asi",
+          "mod": "Cyber Engine Tweaks 107"
+        },
+        {
+          "path": "bin/x64/winmm.dll",
+          "mod": "RED4ext 2380"
+        },
+        {
+          "path": "red4ext/RED4ext.dll",
+          "mod": "RED4ext 2380"
+        },
+        {
+          "path": "engine/config/base/scripts.ini",
+          "mod": "redscript 1511"
+        }
+      ],
+      "gameCleanup": [
+        {
+          "path": "red4ext/config.ini",
+          "mod": "RED4ext 2380"
+        },
+        {
+          "path": "red4ext/logs",
+          "mod": "RED4ext 2380"
+        },
+        {
+          "path": "bin/x64/plugins/address_library",
+          "mod": "Cyber Engine Tweaks 107"
+        },
+        {
+          "path": "bin/x64/plugins/cyber_engine_tweaks",
+          "mod": "Cyber Engine Tweaks 107"
+        }
+      ],
+      "pcCheck": {
+        "ramGb": [
+          16,
+          16
+        ],
+        "vramGb": [
+          6,
+          8
+        ],
+        "threads": [
+          6,
+          8
+        ],
+        "gpuText": "RTX 2060 Super / RX 5700 XT / Arc A770",
+        "gpuHigh": [
+          "RTX 2080 Ti",
+          "RTX 3060 Ti",
+          "RTX 3070",
+          "RTX 3080",
+          "RTX 3090",
+          "RTX 4060 Ti",
+          "RTX 4070",
+          "RTX 4080",
+          "RTX 4090",
+          "RTX 5060 Ti",
+          "RTX 5070",
+          "RTX 5080",
+          "RTX 5090",
+          "RX 6700",
+          "RX 6750",
+          "RX 6800",
+          "RX 6900",
+          "RX 6950",
+          "RX 7700",
+          "RX 7800",
+          "RX 7900",
+          "RX 9060 XT",
+          "RX 9070",
+          "Arc B580"
+        ],
+        "gpuMid": [
+          "RTX 2060 SUPER",
+          "RTX 2070",
+          "RTX 2080",
+          "RTX 3060",
+          "RTX 4060",
+          "RTX 5050",
+          "RTX 5060",
+          "RX 5700",
+          "RX 6600",
+          "RX 6650",
+          "RX 7600",
+          "RX 9060",
+          "Arc A750",
+          "Arc A770",
+          "Arc B570"
+        ],
+        "gpuLow": [
+          "GTX 9",
+          "GTX 10",
+          "GTX 16",
+          "RTX 2060",
+          "RTX 3050",
+          "RX 4",
+          "RX 5",
+          "RX 6400",
+          "RX 6500",
+          "Arc A3",
+          "Arc A5",
+          "Radeon Graphics",
+          "UHD Graphics",
+          "Iris"
+        ],
+        "laptopKeep": [
+          "RTX 3080",
+          "RTX 4080",
+          "RTX 4090",
+          "RTX 5070 Ti",
+          "RTX 5080",
+          "RTX 5090"
+        ]
+      },
+      "defaultInstallDir": "C:\\Games\\NeonNights",
+      "gameFiles": [
+        {
+          "path": "bin/x64/Cyberpunk2077.exe",
+          "size": 66704848,
+          "sha256": [
+            "D36E74C47592E9C656AE250078CB40B2BE63C782AF5BFBEFF2280D43E653FAB4"
+          ]
+        },
+        {
+          "path": "archive/pc/ep1/ep1.addcont_keystone",
+          "size": 16
+        }
+      ],
+      "sites": [
+        {
+          "name": "PlayGround",
+          "url": "https://www.playground.ru/cyberpunk_2077/file/cyberpunk_2077_bolshaya_sborka_iz_400_modov_neon_nights_0_1_3-1891778",
+          "lang": "ru"
+        },
+        {
+          "name": "VGTimes",
+          "url": "https://vgtimes.ru/games/cyberpunk-2077/files/100664-neon-nights-sborka-modov-dlja-cyberpunk.html",
+          "lang": "ru"
+        },
+        {
+          "name": "ModDB",
+          "url": "https://www.moddb.com/mods/neon-nights",
+          "lang": ""
+        }
+      ]
+    },
+    {
+      "id": "fallout4",
+      "sexualThemes": true,
+      "title": "ATOMIC NIGHTS",
+      "author": "Funky",
+      "version": "0.1.7",
+      "status": "released",
+      "game": "Fallout 4",
+      "gameVersion": "1.11.240",
+      "dlcName": {
+        "ru": "Все 6 дополнений игры",
+        "en": "All 6 DLC"
+      },
+      "dlcCheckPath": "Data/DLCRobot.esm;Data/DLCworkshop01.esm;Data/DLCCoast.esm;Data/DLCworkshop02.esm;Data/DLCworkshop03.esm;Data/DLCNukaWorld.esm",
+      "tag": {
+        "ru": "Fallout 4 · 1.11.240 + все дополнения",
+        "en": "Fallout 4 · 1.11.240 + all DLC"
+      },
+      "description": {
+        "ru": "Сборка «ванилла+» для Fallout 4 1.11.240 + все 6 дополнений: 230+ модов: красивее и удобнее, с исправлениями ошибок, без перекоса в другую игру. Новый интерфейс, поселения, квесты и локации. Версия сборки русская или английская.",
+        "en": "A \"vanilla+\" modlist for Fallout 4 1.11.240 + all 6 DLC: 230+ mods: better looking and handier, with bug fixes, without turning it into a different game. A new interface, settlements, quests and locations."
+      },
+      "requirements": {
+        "ru": "Игра: Fallout 4 версии 1.11.240 + все 6 дополнений\n\nМинимальные:\n• Windows 10/11 64-bit\n• GTX 1060 6 ГБ или RX 470, от 4 ГБ видеопамяти\n• 8 ГБ ОЗУ\n• процессор от 4 потоков\n• SSD: игра + около 150 ГБ сборка и архивы модов. Скачается около 40 ГБ.\n\nРекомендуемые:\n• Windows 10/11 64-bit\n• Core i7-13700HX\n• RTX 4080\n• 32 ГБ ОЗУ\n\nЗагрузчик модов F4SE лаунчер кладёт в папку игры сам (2 файла). Кнопка «Вернуть чистую игру» убирает то, что поставил лаунчер.",
+        "en": "Game: Fallout 4 version 1.11.240 + all 6 DLC\n\nMinimum:\n• Windows 10/11 64-bit\n• GTX 1060 6 GB or RX 470, 4 GB VRAM or more\n• 8 GB RAM\n• CPU with 4 threads or more\n• SSD: the game + about 135 GB modlist and mod archives. The download is about 40 GB.\n\nRecommended:\n• Windows 10/11 64-bit\n• Core i7-13700HX\n• RTX 4080\n• 32 GB RAM\n\nThe launcher puts the F4SE mod loader into the game folder itself (2 files). The \"Restore clean game\" button removes what the launcher added."
+      },
+      "banner": "res:/Assets/banner-fallout4.jpg",
+      "installer": "nexus",
+      "wabbajackFile": "",
+      "sizeGb": 150,
+      "sizeGbEn": 135,
+      "modCount": 241,
+      "mo2Profile": "FunkyPlay",
+      "mo2Executable": "F4SE",
+      "mo2GameName": "Fallout 4",
+      "mo2IniName": "Fallout4Custom.ini",
+      "mo2ProfileInis": [
+        "Fallout4.ini",
+        "Fallout4Prefs.ini",
+        "Fallout4Custom.ini"
+      ],
+      "myGamesFolder": "Fallout4",
+      "mo2Executables": [
+        {
+          "title": "F4SE",
+          "binary": "f4se_loader.exe"
+        },
+        {
+          "title": "Fallout 4",
+          "binary": "Fallout4.exe"
+        }
+      ],
+      "gameExe": "Fallout4.exe",
+      "steamAppId": "377160",
+      "gameFolderHints": [
+        "Games\\Fallout 4",
+        "Fallout 4",
+        "SteamLibrary\\steamapps\\common\\Fallout 4"
+      ],
+      "defaultInstallDir": "C:\\Games\\FunkyPlay-Fallout4",
+      "saveFolder": "{InstallDir}\\profiles\\FunkyPlay\\saves",
+      "gameLoaders": [
+        {
+          "path": "f4se_loader.exe",
+          "mod": "F4SE Scripts"
+        },
+        {
+          "path": "f4se_1_11_240.dll",
+          "mod": "F4SE Scripts"
+        }
+      ],
+      "pcCheck": {
+        "ramGb": [
+          8,
+          8
+        ],
+        "vramGb": [
+          4,
+          6
+        ],
+        "threads": [
+          4,
+          8
+        ],
+        "gpuText": "GTX 1060 6 ГБ / RX 470",
+        "gpuTextEn": "GTX 1060 6 GB / RX 470",
+        "gpuHigh": [
+          "RTX 20",
+          "RTX 30",
+          "RTX 40",
+          "RTX 50",
+          "RX 6600",
+          "RX 6650",
+          "RX 67",
+          "RX 68",
+          "RX 69",
+          "RX 7",
+          "RX 9",
+          "Arc A770",
+          "Arc A750",
+          "Arc B5"
+        ],
+        "gpuMid": [
+          "GTX 1060",
+          "GTX 1070",
+          "GTX 1080",
+          "GTX 16",
+          "RTX 3050",
+          "RX 470",
+          "RX 480",
+          "RX 570",
+          "RX 580",
+          "RX 590",
+          "RX 5500",
+          "RX 5600",
+          "RX 5700",
+          "RX 6500",
+          "Arc A5"
+        ],
+        "gpuLow": [
+          "GTX 7",
+          "GTX 9",
+          "GTX 1050",
+          "GTX 1030",
+          "RX 460",
+          "RX 550",
+          "RX 560",
+          "RX 6400",
+          "Arc A3",
+          "Radeon Graphics",
+          "UHD Graphics",
+          "Iris"
+        ],
+        "laptopKeep": [
+          "RTX 3080",
+          "RTX 4080",
+          "RTX 4090",
+          "RTX 5070 Ti",
+          "RTX 5080",
+          "RTX 5090",
+          "RTX 3070",
+          "RTX 4070"
+        ]
+      },
+      "gameCleanup": [],
+      "lastUpdate": { "from": "0.1.6", "text": { "ru": "• Из «Сборки Funky» убраны Sim Settlements 2, Workshop Framework и Workshop Plus: они сильнее всего нагружали игру. Их можно включить в «Собери сам». В «Сборке Funky» поселения строятся обычной мастерской игры.\n• Из «Сборки Funky» убраны ещё несколько модов: деформация земли под ногами, ускорители загрузки и другие.\n• Из «Сборки Funky» убраны моды с репликами героя и поворотом головы.\n• Часть убранных модов остаётся в «Собери сам» выключенными: их можно включить.\n• Добавлено 13 русских переводов модов, в том числе меню камеры.\n• Три мода заменены моими модами FunkyPlay, работают так же: Faster Terminal Displays (быстрые терминалы), Longer Power Lines (длинные провода), Survival Mode Console Enabler (консоль в режиме выживания).\n• Обновлены Energy Weapon Calculation Fix до 1.5.2 и Christmas Encounters до 1.02.\n• Русский перевод мода Take Cover (сделан с помощью ИИ).\n• Русский текст в меню настроек (MCM) модов Quartermaster, Breathing Room, HoloTime и Sun Shadow Sync Fix.", "en": "• Sim Settlements 2, Workshop Framework and Workshop Plus are no longer part of \"Funky's modlist\": they put the heaviest load on the game. You can switch them on in \"Build it yourself\". In \"Funky's modlist\", settlements are built with the game's regular workshop.\n• A few more mods are no longer part of \"Funky's modlist\": ground deformation underfoot, loading speed-up mods and others.\n• The mods that add the player character's comments and head tracking are no longer part of \"Funky's modlist\".\n• Some of the removed mods stay in \"Build it yourself\", switched off: you can switch them on.\n• Three mods are replaced with my own FunkyPlay mods and work the same way: Faster Terminal Displays, Longer Power Lines, Survival Mode Console Enabler.\n• Energy Weapon Calculation Fix is updated to 1.5.2 and Christmas Encounters to 1.02." } },
+      "details": {
+        "ru": "Atomic Nights это сборка модов для Fallout 4 в стиле «ванилла+»: та же игра, но красивее и удобнее, с исправлениями вылетов и ошибок, без перекоса в другую. Я собрал её сам; моды подобраны так, чтобы работать вместе.\n\nКоротко\n- Игра: Fallout 4 версии 1.11.240 + все 6 дополнений.\n- Модов: 230+.\n- Версия сборки: «Русская» или «Английская», выбирается в лаунчере. Часть модов остаётся английской там, где нет перевода.\n- DLSS 4 / FSR 3.1: галочка, включена сразу; генерация кадров по умолчанию выключена (результат зависит от видеокарты).\n- Русская нейроозвучка всей игры и дополнений (стороннее дополнение автора): включается галочкой, файл берётся со страницы автора на Nexus.\n- Нужно: установленная игра нужной версии со всеми дополнениями и аккаунт Nexus Mods (подойдёт бесплатный).\n\nЧто меняется в игре\n🛠 Основа и исправления. F4SE, исправления вылетов и ошибок, меню настроек модов (MCM).\n🖥 Интерфейс. FallUI: инвентарь, верстак, карта, HUD; полные реплики в диалогах.\n🌆 Графика. Новые текстуры, погода, звёзды, свет, чёткая картинка.\n🧑 Персонажи. HD-лица, причёски, глаза, зубы, редактор внешности LooksMenu, тело и ноги от первого лица.\n⚙️ Геймплей. Быстрая перезарядка, оружие на теле, фонарик Пип-Боя, напарники.\n🗺 Квесты и локации. Новые истории, острова и пещеры Содружества, встречи в пути.\n🏘 Поселения. Homemaker, Settlement Objects Expansion Pack, больше возможностей постройки и жителей.\n🧥 Броня и одежда. Улучшенная броня, рюкзаки.\n🔫 Оружие. Новое оружие в духе игры.\n🔊 Звук. Реалистичное эхо, шаги, звук силовой брони и оружия.\n\nКак ставится\nЛаунчер сам проверяет игру (версия 1.11.240 и все дополнения), скачивает моды с Nexus и собирает сборку в отдельную папку. С аккаунтом Nexus Premium всё скачивается само; без Premium лаунчер ведёт по шагам: у каждого мода один раз нажимаешь «Slow download». Это дольше, но сборка та же. Загрузчик F4SE лаунчер кладёт в папку игры сам (2 файла), кнопка «Вернуть чистую игру» его убирает. Запускай игру кнопкой «Играть» в лаунчере.\n\nЧто нужно\n- Игра Fallout 4 версии 1.11.240 + все 6 дополнений.\n- Аккаунт Nexus Mods (бесплатный подойдёт).\n- Место на диске: игра + около 150 ГБ под сборку и архивы модов. Скачается около 40 ГБ.\n- Windows 10 или 11 (64-бит).\n\nРусская озвучка\nНейроозвучка «Russian voice for Fallout 4» 2.4 от 87taiti, это стороннее дополнение. Включается галочкой, лаунчер ставит её вместе со сборкой. Радио и квесты из модов остаются на английском.\n\nРусские названия предметов переведены с помощью ИИ, возможны ошибки.\n\nВсе моды скачиваются со страниц авторов на Nexus Mods. Поддержи их Endorse. Неофициальный фанатский проект.",
+        "en": "Atomic Nights is a \"vanilla+\" modlist for Fallout 4: the same game, only better looking and handier, with fixes for crashes and bugs, without turning it into a different one. I built it myself; the mods are picked to work together.\n\nIn short\n- Game: Fallout 4 version 1.11.240 + all 6 DLC.\n- Mods: 230+.\n- DLSS 4 / FSR 3.1: a checkbox, on by default; frame generation is off by default (results depend on your graphics card).\n- You need: the installed game in the right version with all DLC and a Nexus Mods account (a free one works).\n\nWhat changes in the game\n🛠 Base & fixes. F4SE, crash and bug fixes, the mod settings menu (MCM).\n🖥 Interface. FallUI: inventory, workbench, map, HUD; full lines in dialogues.\n🌆 Visuals. New textures, weather, stars, lighting, a crisp picture.\n🧑 Characters. HD faces, hairstyles, eyes, teeth, the LooksMenu appearance editor, full body in first person.\n⚙️ Gameplay. Faster reloads, weapons on the body, a Pip-Boy flashlight, companions.\n🗺 Quests & locations. New stories, Commonwealth islands and caves, encounters on the road.\n🏘 Settlements. Homemaker, Settlement Objects Expansion Pack, more building options and settlers.\n🧥 Armor & clothing. Upgraded armor, backpacks.\n🔫 Weapons. New weapons that fit the game.\n🔊 Sound. Realistic reverb, footsteps, power armor and weapon sounds.\n\nHow it installs\nThe launcher checks your game (version 1.11.240 and all DLC), downloads the mods from Nexus and builds the modlist in its own folder. With a Nexus Premium account everything downloads by itself; without Premium the launcher walks you through it: for each mod you press \"Slow download\" once. It takes longer, but the modlist is the same. The launcher puts the F4SE loader into the game folder itself (2 files), and \"Restore clean game\" removes it. Start the game with the \"Play\" button in the launcher.\n\nWhat you need\n- Fallout 4 version 1.11.240 + all 6 DLC.\n- A Nexus Mods account (a free one works).\n- Disk space: the game + about 135 GB for the modlist and mod archives. The download is about 40 GB.\n- Windows 10 or 11 (64-bit).\n\nAll mods are downloaded from their authors' Nexus Mods pages. Please endorse them. Unofficial fan project."
+      },
+      "gameFiles": [
+        {
+          "path": "Fallout4.exe",
+          "size": 55108960,
+          "sha256": [
+            "c7742a2e3c98d5d489666f0bf1888455177afc0bbd3973671d265ab2c424f2b5"
+          ]
+        },
+        {
+          "path": "Data/Fallout4.esm",
+          "size": 330776576
+        },
+        {
+          "path": "Data/DLCRobot.esm",
+          "size": 8011568,
+          "sha256": [
+            "465b904603caf18cdde9f721f82cd82b6414f2d33b4f5275f19e7ea455bf641e"
+          ]
+        },
+        {
+          "path": "Data/DLCworkshop01.esm",
+          "size": 633612,
+          "sha256": [
+            "9e645faa8620b5e2dd642ef9a3d9415c8e441e0dc4387af5ba597c8a85aa99b0"
+          ]
+        },
+        {
+          "path": "Data/DLCCoast.esm",
+          "size": 74565260,
+          "sha256": [
+            "b8817779595f3576f6268e46b8295c85bc682d1c60c199191b5600cf5941680a"
+          ]
+        },
+        {
+          "path": "Data/DLCworkshop02.esm",
+          "size": 677786,
+          "sha256": [
+            "9e907c7429da3d7c04403cf2d48bb920526d072b1e135ab2e8a4cdddde42e518"
+          ]
+        },
+        {
+          "path": "Data/DLCworkshop03.esm",
+          "size": 2971385,
+          "sha256": [
+            "08ece321cc224a48164342d258edf14e4640444efe56de900f4f932282368b06"
+          ]
+        },
+        {
+          "path": "Data/DLCNukaWorld.esm",
+          "size": 64313805,
+          "sha256": [
+            "8adb27458d10b1f09c5cd5c564af995a9d5a2e45b664418445b8063d3c8f7fb9"
+          ]
+        }
+      ],
+      "sites": [
+        {
+          "name": "PlayGround",
+          "url": "https://www.playground.ru/fallout_4/file/fallout_4_sborka_modov_atomic_nights_v_stile_vanilla-1891780",
+          "lang": "ru"
+        },
+        {
+          "name": "VGTimes",
+          "url": "https://vgtimes.ru/games/fallout-4/files/100739-atomic-nights-sborka-modov-vanilla-dlja.html",
+          "lang": "ru"
+        },
+        {
+          "name": "ModDB",
+          "url": "https://www.moddb.com/mods/atomic-nights",
+          "lang": ""
+        }
+      ]
+    },
+    {
+      "id": "starfield",
+      "sexualThemes": false,
+      "title": "NOVA NIGHTS",
+      "author": "Funky",
+      "version": "0.2.0",
+      "status": "released",
+      "game": "Starfield",
+      "gameVersion": "1.16.244",
+      "dlcName": {
+        "ru": "Shattered Space",
+        "en": "Shattered Space"
+      },
+      "dlcCheckPath": "Data/ShatteredSpace.esm",
+      "dlcs": [
+        { "name": { "ru": "Shattered Space", "en": "Shattered Space" }, "check": "Data/ShatteredSpace.esm", "id": "SS", "optional": true },
+        { "name": { "ru": "Terran Armada", "en": "Terran Armada" }, "check": "Data/SFBGS050.esm;Data/BlueprintShips-SFBGS050.esm", "id": "TA", "optional": true }
+      ],
+      "tag": {
+        "ru": "Starfield · 1.16.244",
+        "en": "Starfield · 1.16.244"
+      },
+      "description": {
+        "ru": "Сборка для Starfield 1.16.244: 400+ модов: удобный интерфейс, кораблестроение, аванпосты, живые города, умнее враги, новая картинка. Версия сборки: русская или английская.",
+        "en": "A Starfield 1.16.244 modlist with 400+ mods: a handier interface, ship building, outposts, livelier cities, smarter enemies, a fresh look."
+      },
+      "requirements": {
+        "ru": "Игра: Starfield версии 1.16.244\n\nМинимальные:\n• Windows 10/11 64-bit\n• Ryzen 5 3600X или Core i5-10600K\n• RX 6800 XT или RTX 2080\n• 16 ГБ ОЗУ\n• SSD: игра + около 100 ГБ сборка и архивы модов. Скачается около 38 ГБ.\n\nРекомендуемые:\n• Windows 10/11 64-bit\n• Core i7-13700HX\n• RTX 4080\n• 32 ГБ ОЗУ\n\nЗагрузчик модов SFSE лаунчер кладёт в папку игры сам (2 файла). Вернуть чистую игру можно одной кнопкой.",
+        "en": "Game: Starfield version 1.16.244\n\nMinimum:\n• Windows 10/11 64-bit\n• Ryzen 5 3600X or Core i5-10600K\n• RX 6800 XT or RTX 2080\n• 16 GB RAM\n• SSD: the game + about 100 GB modlist and mod archives. The download is about 38 GB.\n\nRecommended:\n• Windows 10/11 64-bit\n• Core i7-13700HX\n• RTX 4080\n• 32 GB RAM\n\nThe launcher puts the SFSE mod loader into the game folder itself (2 files). \"Restore clean game\" brings the clean game back in one click."
+      },
+      "banner": "res:/Assets/banner-starfield.jpg",
+      "installer": "nexus",
+      "wabbajackFile": "",
+      "sizeGb": 100,
+      "sizeGbEn": 85,
+      "modCount": 468,
+      "mo2Profile": "FunkyPlay",
+      "mo2Executable": "SFSE",
+      "mo2GameName": "Starfield",
+      "mo2IniName": "StarfieldCustom.ini",
+      "mo2ProfileInis": [
+        "StarfieldPrefs.ini",
+        "StarfieldCustom.ini"
+      ],
+      "myGamesFolder": "Starfield",
+      "mo2Executables": [
+        {
+          "title": "SFSE",
+          "binary": "sfse_loader.exe"
+        },
+        {
+          "title": "Starfield",
+          "binary": "Starfield.exe"
+        }
+      ],
+      "gameExe": "Starfield.exe",
+      "steamAppId": "1716740",
+      "gameFolderHints": [
+        "Games\\Starfield",
+        "Starfield",
+        "SteamLibrary\\steamapps\\common\\Starfield"
+      ],
+      "defaultInstallDir": "C:\\Games\\FunkyPlay-Starfield",
+      "saveFolder": "{InstallDir}\\profiles\\FunkyPlay\\saves",
+      "gameLoaders": [
+        {
+          "path": "sfse_loader.exe",
+          "mod": "Starfield Script Extender"
+        },
+        {
+          "path": "sfse_1_16_244.dll",
+          "mod": "Starfield Script Extender"
+        }
+      ],
+      "pcCheck": {
+        "ramGb": [
+          16,
+          16
+        ],
+        "vramGb": [
+          8,
+          10
+        ],
+        "threads": [
+          8,
+          12
+        ],
+        "gpuText": "RTX 2080 / RX 6800 XT",
+        "gpuHigh": [
+          "RTX 3080",
+          "RTX 3090",
+          "RTX 4070",
+          "RTX 4080",
+          "RTX 4090",
+          "RTX 5070",
+          "RTX 5080",
+          "RTX 5090",
+          "RX 6800",
+          "RX 6900",
+          "RX 6950",
+          "RX 7800",
+          "RX 7900",
+          "RX 9070"
+        ],
+        "gpuMid": [
+          "RTX 2080",
+          "RTX 3060 Ti",
+          "RTX 3070",
+          "RTX 4060 Ti",
+          "RTX 5060 Ti",
+          "RX 6700",
+          "RX 6750",
+          "RX 7700",
+          "RX 9060 XT",
+          "Arc B580",
+          "Arc A770"
+        ],
+        "gpuLow": [
+          "GTX 10",
+          "GTX 16",
+          "RTX 2060",
+          "RTX 2070",
+          "RTX 3050",
+          "RTX 3060",
+          "RTX 4060",
+          "RTX 5050",
+          "RTX 5060",
+          "RX 5",
+          "RX 6600",
+          "RX 6650",
+          "RX 7600",
+          "RX 9060",
+          "Arc A7",
+          "Arc A5",
+          "Arc B570",
+          "Radeon Graphics",
+          "UHD Graphics",
+          "Iris"
+        ],
+        "laptopKeep": [
+          "RTX 3080",
+          "RTX 4080",
+          "RTX 4090",
+          "RTX 5070 Ti",
+          "RTX 5080",
+          "RTX 5090"
+        ]
+      },
+      "gameCleanup": [],
+      "shaderCache": [
+        "{LocalAppData}\\Starfield\\Pipeline.cache",
+        "{LocalAppData}\\NVIDIA\\DXCache",
+        "{LocalAppData}\\AMD\\DxCache"
+      ],
+      "lastUpdate": { "from": "0.1.4", "text": { "ru": "Одна полная сборка вместо трёх версий. В «Собери сам» можно выключить любой мод, кроме 8 обязательных, ещё 55 модов можно включить по желанию. Из «Сборки Funky» убрано 6 модов, обновлено 17. Часть убранных модов остаётся в «Собери сам» выключенными: их можно включить. Двери между отсеками корабля снова ставятся сами: мод Place Doors Yourself выключен, включить его можно в «Собери сам». Русский текст теперь у 239 модов, раньше было 29. Строки самой игры лаунчер берёт из русификатора Segnet, он ставится вместе с русской версией. 31 мод пока остаётся на английском. Ещё убран вылет при загрузке после гибели персонажа: в Starfield Engine Fixes выключена настройка, которая его вызывала. 6 исправлений теперь делают мои моды FunkyPlay: урановые патроны больше не мерцают, у ополченцев в задании «Мясорубка» правильная форма, «Странный сигнал бедствия» теперь завершается, игра больше не вылетает на больших кораблях со скрытным двигателем, опыт за врага дают, даже если ты снял ему всего 2% здоровья, а добил спутник или граната (раньше нужно было снять 25%), предметы в инвентаре крутятся при любой частоте кадров. Если русский текст мода не собрался, вместо надписи LOOKUP FAILED будет английский текст мода. Русские названия получили «Красный урожай» (Lived In Outposts) и Dogs N Cats (перевод сделан с помощью ИИ). Dogs N Cats включается в «Собери сам».", "en": "One full modlist instead of three versions. In \"Build it yourself\" you can switch off any mod except 8 required ones, and 55 more can be switched on if you like. 6 mods were removed from \"Funky's modlist\" and 17 updated. Some of the removed mods stay in \"Build it yourself\", switched off: you can switch them on. Doors between ship compartments are placed automatically again: the Place Doors Yourself mod is off, and you can turn it on in \"Build it yourself\". Also fixed a crash when loading after your character's death: the Starfield Engine Fixes setting that caused it is now off. 6 fixes are now done by my own FunkyPlay mods: depleted uranium rounds no longer flicker, the militia in the Groundpounder quest wear the right uniform, the Unusual SOS quest can now be completed, the game no longer crashes on large ships with the Evasive Stealth Drive, you get XP for an enemy even if you took off only 2% of their health and a companion or a grenade finished them off (it used to take 25%), and inventory items rotate at any frame rate." } },
+      "details": {
+        "ru": "Nova Nights это сборка модов для Starfield, которую я собрал сам. Цель: сделать игру удобнее, красивее и живее, но без перекоса в «другую игру». Моды подобраны так, чтобы работать вместе.\n\nКоротко\n- Игра: Starfield версии 1.16.244. Дополнения Shattered Space и Terran Armada не обязательны: без них сборка ставится, но часть модов не включится.\n- Модов: 400+.\n- HD-планеты входят в сборку. Выключить их можно в «Собери сам».\n- Нужно: установленная игра нужной версии и аккаунт Nexus Mods (подойдёт бесплатный).\n\nЧто меняется в игре\n🛠 Основа и исправления. Расширитель SFSE, исправления движка, большой неофициальный патч, защита от вылетов и лог ошибок.\n🖥 Интерфейс. StarUI: инвентарь, верстак, кораблестроение, аванпосты; удобная сортировка предметов, понятный HUD корабля.\n⚔️ Геймплей и бой. Навыки, бой и баланс без лишней сложности; проще взлом замков и убеждение; торговцы с большим запасом кредитов; мгновенное сканирование.\n🤖 Враги. Умный ИИ: укрытия и тактика у спейсеров, пиратов, Эклиптика, Варууна и Звёздорождённых; абордаж твоего корабля в бою.\n📜 Квесты и мир. Новые квесты, точки интереса, процедурный контент.\n🏙 Города и локации. Живые города, новые и улучшенные места; больше разнообразия среди NPC: горожане по городам, «Парадизо», Звёздорождённые, Первые, ополченцы Фристара.\n🌌 Графика и погода. Насыщенная картинка без дымки, погода и свет.\n👥 Спутники и экипаж. Новые напарники, команда на постах корабля.\n🧑 Внешность. Детальные лица и кожа, причёски, макияж.\n🧥 Одежда и скафандры. Сотни вещей и скафандров, свои скафандры у фракций (Эклиптик, Варуун, Infiltrator, спейсеры).\n🔫 Оружие. Новые виды в духе игры.\n🚀 Корабли. Новые корабли и детали, кораблестроение без лишних ограничений; грав-прыжки и взлёт без загрузочных экранов; без вступительных роликов.\n🏠 Аванпосты и дома. Больше возможностей в постройке, новые дома.\n🚙 Транспорт. Наземные машины.\n\nКак ставится\nЛаунчер сам проверяет игру, скачивает моды с Nexus и собирает сборку в отдельную папку. С аккаунтом Nexus Premium всё скачивается само; без Premium лаунчер ведёт по шагам: у каждого мода один раз нажимаешь «Slow download». Так дольше, но сборка та же. Загрузчик SFSE лаунчер кладёт в папку игры сам (2 файла), кнопка «Вернуть чистую игру» его убирает. Запускай игру кнопкой «Играть» в лаунчере.\n\nЧто нужно\n- Игра Starfield версии 1.16.244.\n- Аккаунт Nexus Mods (бесплатный подойдёт).\n- Место на диске: игра + около 100 ГБ под сборку и архивы модов. Скачается около 38 ГБ.\n- Windows 10 или 11 (64-бит).\n\nЧто не входит\nРусская озвучка игры NGC404 v6.0 в сборку не входит. В русской версии лаунчер поставит её отдельно: нажми «Скачать» у трёх частей на странице автора.\n\nВсе моды скачиваются со страниц авторов на Nexus Mods, поддержи их Endorse. Неофициальный фанатский проект.",
+        "en": "Nova Nights is a Starfield modlist I built myself. The goal: a handier, more beautiful and livelier game without turning it into a different one. The mods are picked to work together.\n\nIn short\n- Game: Starfield version 1.16.244. The Shattered Space and Terran Armada expansions are optional: the modlist installs without them, but some mods stay off.\n- Mods: 400+.\n- HD planets are part of the modlist. You can turn them off in \"Build it yourself\".\n- You need: the installed game in the right version and a Nexus Mods account (a free one works).\n\nWhat changes in the game\n🛠 Base & fixes. The SFSE script extender, engine fixes, a big unofficial patch, crash protection and an error log.\n🖥 Interface. StarUI: inventory, workbench, ship builder, outposts; handy item sorting, a clear ship HUD.\n⚔️ Gameplay & combat. Skills, combat and balance without needless difficulty; easier lockpicking and persuasion; vendors with more credits; instant scanning.\n🤖 Enemies. Smarter AI: cover and tactics for Spacers, Pirates, Ecliptic, Va'ruun and Starborn; enemies boarding your ship in combat.\n📜 Quests & world. New quests, points of interest, procedural content.\n🏙 Cities & locations. Livelier cities, new and improved places; more variety among NPCs: citizens per city, Paradiso, Starborn, the First, Freestar militia.\n🌌 Visuals & weather. A rich, haze-free picture, weather and lighting.\n👥 Companions & crew. New companions, crew at ship stations.\n🧑 Looks. Detailed faces and skin, hairstyles, makeup.\n🧥 Clothing & spacesuits. Hundreds of items and spacesuits, faction suits of their own (Ecliptic, Va'ruun, Infiltrator, Spacers).\n🔫 Weapons. New weapons that fit the game.\n🚀 Ships. New ships and parts, ship building without needless limits; grav jumps and takeoffs without loading screens; no intro videos.\n🏠 Outposts & homes. More building options, new homes.\n🚙 Vehicles. Ground vehicles.\n\nHow it installs\nThe launcher checks your game, downloads the mods from Nexus and builds the modlist in its own folder. With a Nexus Premium account everything downloads by itself; without Premium the launcher walks you through it: for each mod you press \"Slow download\" once. It takes longer, but the modlist is the same. The launcher puts the SFSE loader into the game folder itself (2 files), and \"Restore clean game\" removes it. Start the game with the \"Play\" button in the launcher.\n\nWhat you need\n- Starfield version 1.16.244.\n- A Nexus Mods account (a free one works).\n- Disk space: the game + about 100 GB for the modlist and mod archives. The download is about 38 GB.\n- Windows 10 or 11 (64-bit).\n\nAll mods are downloaded from their authors' Nexus Mods pages, so please endorse them. Unofficial fan project."
+      },
+      "gameFiles": [
+        {
+          "path": "Starfield.exe",
+          "size": 102476200,
+          "sha256": [
+            "0a6ffdbf2d8bc8bca010dfcc0a5f953ee2fd8f2036edbb8bd6dd781bdca21dfc"
+          ]
+        },
+        {
+          "path": "Data/Starfield.esm",
+          "size": 1457098709
+        }
+      ],
+      "sites": [
+        {
+          "name": "PlayGround",
+          "url": "https://www.playground.ru/starfield/file/starfield_nova_nights_sborka_iz_380_modov-1891781",
+          "lang": "ru"
+        },
+        {
+          "name": "VGTimes",
+          "url": "https://vgtimes.ru/games/starfield/files/100738-nova-nights-sborka-modov-dlja-starfield.html",
+          "lang": "ru"
+        },
+        {
+          "name": "ModDB",
+          "url": "https://www.moddb.com/mods/nova-nights",
+          "lang": ""
+        }
+      ]
+    },
+    {
+      "id": "gta5",
+      "stableTested": true,
+      "title": "GRAND THEFT AUTO V",
+      "author": "Funky",
+      "version": "",
+      "status": "soon",
+      "readyFrom": "0.1.24",
+      "installer": "gta",
+      "sizesGb": [
+        4
+      ],
+      "details": {
+        "ru": "GTA V Funky это сборка модов для Grand Theft Auto V Enhanced, я собрал её сам. Цель: больше дел в сюжетном режиме, живее полиция и машины, свой заработок, но та же GTA. В версии «Стандарт» графика игры остаётся родной. В «Высокой» и «Ультре» есть NaturalVision Enhanced, его ты ставишь сам со страницы автора.\n\nКоротко\n- Игра: Grand Theft Auto V Enhanced версии 1.0.1158.16.\n- Нужно: установленная игра нужной версии и аккаунт Nexus Mods (подойдёт бесплатный).\n\nЧто меняется в игре\n🚓 Полиция и розыск. Полиция ищет умнее: серые звёзды, когда тебя не видят, больше машин, спецназа и кордонов. На высоком розыске за тобой приходит армия.\n💼 Бизнесы и банды. Бизнесы по штату с доходом каждый день. Можно отбивать территорию у банд и звать прохожих в свою команду.\n🚗 Машины и гараж. Гараж на F7, машины стоят там, где ты их оставил. Любая машина становится личной вместе с цветом и тюнингом.\n🔑 Угон и вождение. Вскрываешь замок или бьёшь стекло, может завыть сигнализация. Бак пустеет на ходу, заправка у колонки. Поворотники, спидометр, мотор можно оставить работать.\n🚕 Подработка. Такси в любой машине.\n🥊 Бой. Враги прячутся в укрытия, раненые шатаются и падают, драки на кулаках дольше, глушитель на одну клавишу.\n🎮 Геймпад дрожит за рулём от мотора и ударов.\n🍔 Еда и сон. Голод, жажда и сон. По умолчанию выключены, включаются в меню F11.\n🗺 Карта и интерфейс. Коллекционные предметы на карте, интерфейс прячется на F12, лёгкая тряска камеры.\n🔧 Трейнер для сюжетного режима: машины, погода, время, телепорт к метке.\n\nКак ставится\nЛаунчер сам проверяет игру и ставит моды в папку игры. Твои сохранения он не трогает. Часть модов лаунчер скачивает со страниц их авторов, в основном на Nexus Mods, остальные скачивает сам. С аккаунтом Nexus Premium всё скачивается само; без Premium лаунчер ведёт по шагам: у каждого мода один раз нажимаешь «Slow download». Это дольше, но сборка та же. Если для какого-то мода нужен файл с сайта автора, лаунчер подскажет, что скачать и куда указать. Кнопка «Вернуть чистую игру» убирает моды. Запускай игру кнопкой «Играть» в лаунчере.\n\nЧто нужно\n- Игра Grand Theft Auto V Enhanced версии 1.0.1158.16.\n- Аккаунт Nexus Mods (бесплатный подойдёт).\n- Место на диске: игра + около 9 ГБ свободного.\n- Windows 10 или 11 (64-бит).\n\nМоды принадлежат их авторам. Неофициальный фанатский проект.",
+        "en": "GTA V Funky is a Grand Theft Auto V Enhanced modlist I built myself. The goal: more to do in story mode, livelier police and cars, ways to earn, and still the same GTA. The Standard version keeps the game's own graphics. High and Ultra use NaturalVision Enhanced, which you install yourself from the author's page.\n\nIn short\n- Game: Grand Theft Auto V Enhanced version 1.0.1158.16.\n- You need: the installed game in the right version and a Nexus Mods account (a free one works).\n\nWhat changes in the game\n🚓 Police & wanted level. Smarter police: grey stars when they lose sight of you, more cars, SWAT and roadblocks. At a high wanted level the army comes for you.\n💼 Businesses & gangs. Businesses across the state that earn every day. Take territory from gangs and recruit passers-by into your crew.\n🚗 Cars & garage. A garage on F7, and your cars stay where you left them. Any car can become your personal ride, paint and tuning included.\n🔑 Theft & driving. Pick the lock or smash the window, and the alarm may go off. The tank drains as you drive, refuel at the pump. Blinkers, a speedometer, and you can leave the engine running.\n🚕 Side job. Taxi work in any car.\n🥊 Combat. Enemies take cover, wounded people stagger and fall, fist fights last longer, and the suppressor is one key.\n🎮 The gamepad rumbles from the engine and crashes while driving.\n🍔 Food & sleep. Hunger, thirst and sleep. Off by default, turn them on in the F11 menu.\n🗺 Map & HUD. Collectibles on the map, the HUD hides on F12, a light camera shake.\n🔧 A story mode trainer: cars, weather, time, teleport to the map marker.\n\nHow it installs\nThe launcher checks the game itself and puts the mods into the game folder. It does not touch your saves. Some mods the launcher downloads from their authors' pages, mainly on Nexus Mods, and downloads the rest on its own. With a Nexus Premium account everything downloads on its own; without Premium the launcher walks you through it: for each mod you press “Slow download” once. It takes longer, but the modlist is the same. If a mod needs a file from its author's site, the launcher tells you what to download and where to point it. The “Restore clean game” button removes the mods. Start the game with the Play button in the launcher.\n\nWhat you need\n- Grand Theft Auto V Enhanced version 1.0.1158.16.\n- A Nexus Mods account (a free one works).\n- Disk space: the game + about 9 GB free.\n- Windows 10 or 11 (64-bit).\n\nMods belong to their authors. Unofficial fan project."
+      },
+      "modCount": 35,
+      "pcCheck": {
+        "ramGb": [
+          8,
+          16
+        ],
+        "vramGb": [
+          4,
+          8
+        ],
+        "threads": [
+          6,
+          8
+        ],
+        "gpuText": "GTX 1630 / RX 6400 (4 ГБ)",
+        "gpuTextEn": "GTX 1630 / RX 6400 (4 GB)",
+        "gpuHigh": [
+          "RTX 30",
+          "RTX 40",
+          "RTX 50",
+          "RX 6700",
+          "RX 6750",
+          "RX 68",
+          "RX 69",
+          "RX 7",
+          "RX 9",
+          "Arc A770",
+          "Arc B5"
+        ],
+        "gpuMid": [
+          "GTX 1660",
+          "RTX 20",
+          "RTX 3050",
+          "RX 5600",
+          "RX 5700",
+          "RX 6600",
+          "RX 6650",
+          "Arc A750",
+          "Arc A5"
+        ],
+        "gpuLow": [
+          "GTX 1630",
+          "GTX 1650",
+          "GTX 10",
+          "RX 6400",
+          "RX 6500",
+          "RX 5500",
+          "Arc A3",
+          "Radeon Graphics",
+          "UHD Graphics",
+          "Iris"
+        ],
+        "laptopKeep": [
+          "RTX 3070",
+          "RTX 3080",
+          "RTX 4070",
+          "RTX 4080",
+          "RTX 4090",
+          "RTX 5070 Ti",
+          "RTX 5080",
+          "RTX 5090"
+        ]
+      },
+      "gameExe": "GTA5_Enhanced.exe",
+      "gameVersion": "1.0.1158.16",
+      "steamAppId": "3240220",
+      "gameFolderHints": [
+        "C:\\Program Files\\Rockstar Games\\Grand Theft Auto V Enhanced",
+        "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Grand Theft Auto V Enhanced",
+        "C:\\Games\\Grand Theft Auto V Enhanced"
+      ],
+      "defaultInstallDir": "C:\\Games\\FunkyPlay-GTA5",
+      "game": "Grand Theft Auto V Enhanced",
+      "tag": {
+        "ru": "Grand Theft Auto V Enhanced",
+        "en": "Grand Theft Auto V Enhanced"
+      },
+      "description": {
+        "ru": "Моды Funky. В «Стандарте» родная графика игры.",
+        "en": "Funky's mods. Standard keeps the game's own graphics."
+      },
+      "requirements": {
+        "ru": "Игра: Grand Theft Auto V Enhanced\nМесто: игра + около 9 ГБ свободного (сама сборка около 4 ГБ). Скачается около 2 ГБ.\n\nРекомендуемые:\n• Windows 10/11 64-bit\n• Core i7-13700HX\n• RTX 4080\n• 32 ГБ ОЗУ",
+        "en": "Game: Grand Theft Auto V Enhanced\nSpace: the game + about 9 GB free (the modlist itself is about 4 GB). The download is about 2 GB.\n\nRecommended:\n• Windows 10/11 64-bit\n• Core i7-13700HX\n• RTX 4080\n• 32 GB RAM"
+      },
+      "banner": "",
+      "wabbajackFile": "",
+      "sizeGb": 4
+    },
+    {
+      "id": "witcher3",
+      "title": "THE WITCHER 3",
+      "author": "Funky",
+      "version": "",
+      "status": "soon",
+      "game": "The Witcher 3: Wild Hunt",
+      "tag": {
+        "ru": "The Witcher 3 · скоро",
+        "en": "The Witcher 3 · coming soon"
+      },
+      "description": {
+        "ru": "Сборка для The Witcher 3: Wild Hunt. Скоро.",
+        "en": "A modlist for The Witcher 3: Wild Hunt. Coming soon."
+      },
+      "banner": "",
+      "wabbajackFile": "",
+      "sizeGb": 0
+    }
+  ],
+  "mo2": {
+    "version": "2.5.2",
+    "url": "https://github.com/ModOrganizer2/modorganizer/releases/download/v2.5.2/Mod.Organizer-2.5.2.7z",
+    "sha256": "e6376efd87fd5ddd95aee959405e8f067afa526ea6c2c0c5aa03c5108bf4a815",
+    "size": 149660212
+  },
+  "variants": [
+    {
+      "id": "neon-nights-251",
+      "sexualThemes": false,
+      "variantOf": "neon-nights",
+      "ownTile": true,
+      "formerTitles": [
+        "NEON NIGHTS 2.51"
+      ],
+      "title": "RUNNER NIGHTS",
+      "author": "Funky",
+      "version": "0.1.16",
+      "status": "soon",
+      "readyFrom": "0.1.30",
+      "game": "Cyberpunk 2077",
+      "gameVersion": "2.51",
+      "dlcName": {
+        "ru": "Phantom Liberty",
+        "en": "Phantom Liberty"
+      },
+      "dlcCheckPath": "archive/pc/ep1",
+      "requiredTools": [
+        {
+          "name": {
+            "ru": "REDmod",
+            "en": "REDmod"
+          },
+          "check": "tools/redmod/bin/redMod.exe;tools/redmod/metadata.json"
+        }
+      ],
+      "tag": {
+        "ru": "Cyberpunk 2077 · 2.51 + Phantom Liberty",
+        "en": "Cyberpunk 2077 · 2.51 + Phantom Liberty"
+      },
+      "description": {
+        "ru": "Runner Nights, большая сборка для Cyberpunk 2077 2.51 + Phantom Liberty: 490+ модов, новая графика и погода, живой Найт-Сити, квартиры, сотни вещей, романы и машины, плюс свои моды FunkyPlay. Язык сборки: русский или английский.",
+        "en": "Runner Nights, a large Cyberpunk 2077 2.51 + Phantom Liberty modlist: 490+ mods, new visuals and weather, a livelier Night City, apartments, hundreds of outfits, romances and cars, plus FunkyPlay's own mods."
+      },
+      "details": {
+        "ru": "Runner Nights это сборка модов для Cyberpunk 2077. Я собирал и тестировал её сам. Цель: сделать Найт-Сити красивее, живее и интереснее, но без перекоса в «другую игру». Всё настроено и подобрано так, чтобы работать вместе.\n\nКоротко\n- Игра: Cyberpunk 2077 версии 2.51 + Phantom Liberty.\n- Сделана под игру 2.51: больше 40 своих модов FunkyPlay, новые магазины одежды и новые задания. Neon Nights остаётся для 2.5.\n- Модов: 490+ (с русскими переводами ещё больше).\n- Язык сборки: русский или английский, выбирается в лаунчере.\n- Нужно: установленная игра нужной версии и аккаунт Nexus Mods (подойдёт бесплатный).\n\nЧто меняется в игре\n🌆 Графика, свет и погода. Новое освещение Найт-Сити, погода, дождь и вода, LUT-фильтры на выбор.\n🏙 Живой город и геймплей. События на улицах, умнее полиция, такси, новые квесты и контракты, наёмники-союзники, тренеры навыков, рэгдолл-физика, ближний бой.\n👗 Магазины и одежда. Виртуальные магазины в компьютере V: сотни вещей, обувь, аксессуары, украшения.\n💇 Причёски. Больше 50 новых, многие с физикой волос.\n🧑 Тело и лицо. Детальные лица и кожа, глаза, макияж, тату, тело от первого лица, Appearance Menu Mod.\n❤️ Романы и NPC. Джуди, Панам, Ривер и Керри: свидания и новые разговоры.\n🏠 Квартиры. Улучшенные стандартные и новые дома: вилла, особняк, пентхаус с гаражом.\n🚗 Машины. Реальные суперкары и классика, автосалон, вид из кабины, вызов машины.\n📸 Фоторежим, 📻 радио со станциями сборки, 🖥 настраиваемый HUD и удобные меню.\n🛠 Свои моды FunkyPlay. Исправления и мелочи, которых не хватало игре: поиск по предметам, расход выносливости без привязки к кадрам, подсказки и таймеры, карта, добивания, радио, фары и вызов машины.\n🌐 Русские переводы чужих модов. Bounty Contracts XP: мод Nickfinite1998 (nexusmods.com/cyberpunk2077/mods/37879), русский перевод мой, неофициальный, сделан с помощью ИИ. Time Dilation Overhaul: мод в сборке 4931, русский перевод сделал 8LOMU8 (nexusmods.com/cyberpunk2077/mods/34801).\n🔧 Все нужные фреймворки (CET, RED4ext, redscript, ArchiveXL, TweakXL, Codeware) и исправления.\n\nКак ставится\nЛаунчер сам проверяет игру, скачивает моды с Nexus и собирает сборку в отдельную папку. С аккаунтом Nexus Premium всё скачивается само; без Premium лаунчер ведёт по шагам: у каждого мода один раз нажимаешь «Slow download». Так дольше, но сборка та же. В папку игры лаунчер кладёт только небольшие служебные файлы-загрузчики (CET, RED4ext, redscript), без них моды не запустятся. Кнопка «Вернуть чистую игру» их убирает. Запускай игру кнопкой «Играть» в лаунчере.\n\nЧто нужно\n- Игра Cyberpunk 2077 версии 2.51 с Phantom Liberty и бесплатное дополнение REDmod. Лаунчер проверит.\n- Аккаунт Nexus Mods (бесплатный подойдёт).\n- Место на диске: около 25 ГБ свободного, плюс сама игра. Скачается около 12 ГБ.\n- Windows 10 или 11 (64-бит).\n\nРусская озвучка\nРусская озвучка Phantom Liberty (DreamVoice) ставится отдельно, по желанию: файл скачиваешь сам со страницы автора. Для русской речи в основной игре нужен ещё русский голос самой игры, он скачивается в том же магазине, где у тебя игра.\n\nВсе моды скачиваются со страниц авторов на Nexus Mods. Поддержи их Endorse. Моды принадлежат их авторам.\n\nНеофициальный фанатский проект.",
+        "en": "Runner Nights is a Cyberpunk 2077 modlist I built and tested myself. The goal: a more beautiful, alive and interesting Night City without turning it into a different game. The mods are picked and configured to work together.\n\nIn short\n- Game: Cyberpunk 2077 version 2.51 + Phantom Liberty.\n- Made for game version 2.51: 40+ of FunkyPlay's own mods, new clothing shops and new quests. Neon Nights stays for 2.5.\n- Mods: 490+.\n- You need: the installed game in the right version and a Nexus Mods account (a free one works).\n\nWhat changes in the game\n🌆 Visuals, lighting & weather. New Night City lighting, weather, rain and water, switchable LUTs.\n🏙 Living city & gameplay. Street events, smarter police, taxis, new quests and contracts, mercenary allies, skill trainers, ragdoll physics, melee combat.\n👗 Shops & clothing. Virtual shops on V's computer: hundreds of items, shoes, accessories, jewelry.\n💇 Hairstyles. 50+ new ones, many with hair physics.\n🧑 Body & face. Detailed faces and skin, eyes, makeup, tattoos, first-person body, Appearance Menu Mod.\n❤️ Romances & NPCs. Judy, Panam, River and Kerry: dates and new conversations.\n🏠 Apartments. Improved stock apartments and new homes: a villa, a mansion, a penthouse with a garage.\n🚗 Cars. Real supercars and classics, a car dealership, cockpit view, calling your car.\n📸 Photo mode, 📻 radio with the modlist's own stations, 🖥 a configurable HUD and handy menus.\n🛠 FunkyPlay's own mods. Fixes and small things the game was missing: item search, stamina use that no longer depends on frame rate, hints and timers, the map, finishers, radio, headlights and calling a car.\n🔧 All the needed frameworks (CET, RED4ext, redscript, ArchiveXL, TweakXL, Codeware) and fixes.\n\nHow it installs\nThe launcher checks your game, downloads the mods from Nexus and builds the modlist in a separate folder. With a Nexus Premium account everything downloads by itself; without Premium the launcher guides you step by step: you press \"Slow download\" once for each mod. It takes longer, but the modlist is the same. The launcher puts only a few small loader files (CET, RED4ext, redscript) into the game folder, the mods won't start without them. The \"Restore clean game\" button removes them. Start the game with the \"Play\" button in the launcher.\n\nWhat you need\n- Cyberpunk 2077 version 2.51 with Phantom Liberty and the free REDmod add-on. The launcher checks.\n- A Nexus Mods account (a free one works).\n- Disk space: about 25 GB free, plus the game itself. The download is about 12 GB.\n- Windows 10 or 11 (64-bit).\n\nAll mods are downloaded from the authors' pages on Nexus Mods. Please endorse them. The mods belong to their authors.\n\nUnofficial fan project."
+      },
+      "requirements": {
+        "ru": "Игра: Cyberpunk 2077 версии 2.51 + Phantom Liberty и бесплатное дополнение REDmod\n\nМинимальные:\n• Windows 10/11 64-bit\n• Core i7-12700 или Ryzen 7 7800X3D\n• RTX 2060 Super / RX 5700 XT / Arc A770, 8 ГБ видеопамяти\n• 16 ГБ ОЗУ\n• SSD: 70 ГБ игра + около 25 ГБ сборка и архивы модов\n\nРекомендуемые:\n• Windows 10/11 64-bit\n• Core i7-13700HX\n• RTX 4080\n• 32 ГБ ОЗУ",
+        "en": "Game: Cyberpunk 2077 version 2.51 + Phantom Liberty and the free REDmod add-on\n\nMinimum:\n• Windows 10/11 64-bit\n• Core i7-12700 or Ryzen 7 7800X3D\n• RTX 2060 Super / RX 5700 XT / Arc A770, 8 GB video memory\n• 16 GB RAM\n• SSD: 70 GB game + about 25 GB modlist and mod archives\n\nRecommended:\n• Windows 10/11 64-bit\n• Core i7-13700HX\n• RTX 4080\n• 32 GB RAM"
+      },
+      "voiceLink": "https://www.playground.ru/cyberpunk_2077/file/cyberpunk_2077_gibridnyj_dublyazh_dlya_dlc_phantom_liberty_v1_0_5_3_dreamvoice-1691775",
+      "voiceFile": { "name": "Rus_Dub_by_DreamVoice_v5.3.1.archive", "size": 1247997952, "sha256": "d86a58398f14aff731b4e518eb8091dc327862bb9994b3334174a860c0eb47d8", "archiveName": "Rus_Dub_by_DreamVoice_v5.3.1.zip", "folder": "archive/pc/mod", "namePrefix": "Rus_Dub_by_DreamVoice_v", "modName": "Русская озвучка DreamVoice", "needsGameFile": "archive/pc/content/lang_ru_voice.archive", "repair": true, "under": "Neon Nights - Defaults" },
+      "banner": "res:/Assets/banner.jpg",
+      "sizeGb": 25,
+      "modCount": 504,
+      "mo2Profile": "Wabbajack",
+      "ownInstaller": "nexus",
+      "mo2GameName": "Cyberpunk 2077",
+      "gameExeDir": "bin\\x64",
+      "steamAppId": "1091500",
+      "mo2LocalSaves": false,
+      "mo2LocalInis": false,
+      "mo2Executables": [
+        {
+          "title": "Cyberpunk 2077",
+          "binary": "bin\\x64\\Cyberpunk2077.exe",
+          "arguments": "--launcher-skip -modded",
+          "workingDirectory": "bin\\x64"
+        }
+      ],
+      "mo2Executable": "Cyberpunk 2077",
+      "gameExe": "Cyberpunk2077.exe",
+      "saveFolder": "{SavedGames}\\CD Projekt Red\\Cyberpunk 2077",
+      "gameLoaders": [
+        {
+          "path": "bin/x64/version.dll",
+          "mod": "CET 1.39"
+        },
+        {
+          "path": "bin/x64/global.ini",
+          "mod": "CET 1.39"
+        },
+        {
+          "path": "bin/x64/plugins/cyber_engine_tweaks.asi",
+          "mod": "CET 1.39"
+        },
+        {
+          "path": "bin/x64/winmm.dll",
+          "mod": "RED4ext 2380 1.32"
+        },
+        {
+          "path": "red4ext/RED4ext.dll",
+          "mod": "RED4ext 2380 1.32"
+        },
+        {
+          "path": "engine/config/base/scripts.ini",
+          "mod": "redscript 1511"
+        }
+      ],
+      "gameCleanup": [
+        {
+          "path": "red4ext/config.ini",
+          "mod": "RED4ext 2380 1.32"
+        },
+        {
+          "path": "red4ext/logs",
+          "mod": "RED4ext 2380 1.32"
+        },
+        {
+          "path": "bin/x64/plugins/address_library",
+          "mod": "CET 1.39"
+        },
+        {
+          "path": "bin/x64/plugins/cyber_engine_tweaks",
+          "mod": "CET 1.39"
+        }
+      ],
+      "pcCheck": {
+        "ramGb": [
+          16,
+          16
+        ],
+        "vramGb": [
+          6,
+          8
+        ],
+        "threads": [
+          6,
+          8
+        ],
+        "gpuText": "RTX 2060 Super / RX 5700 XT / Arc A770",
+        "gpuHigh": [
+          "RTX 2080 Ti",
+          "RTX 3060 Ti",
+          "RTX 3070",
+          "RTX 3080",
+          "RTX 3090",
+          "RTX 4060 Ti",
+          "RTX 4070",
+          "RTX 4080",
+          "RTX 4090",
+          "RTX 5060 Ti",
+          "RTX 5070",
+          "RTX 5080",
+          "RTX 5090",
+          "RX 6700",
+          "RX 6750",
+          "RX 6800",
+          "RX 6900",
+          "RX 6950",
+          "RX 7700",
+          "RX 7800",
+          "RX 7900",
+          "RX 9060 XT",
+          "RX 9070",
+          "Arc B580"
+        ],
+        "gpuMid": [
+          "RTX 2060 SUPER",
+          "RTX 2070",
+          "RTX 2080",
+          "RTX 3060",
+          "RTX 4060",
+          "RTX 5050",
+          "RTX 5060",
+          "RX 5700",
+          "RX 6600",
+          "RX 6650",
+          "RX 7600",
+          "RX 9060",
+          "Arc A750",
+          "Arc A770",
+          "Arc B570"
+        ],
+        "gpuLow": [
+          "GTX 9",
+          "GTX 10",
+          "GTX 16",
+          "RTX 2060",
+          "RTX 3050",
+          "RX 4",
+          "RX 5",
+          "RX 6400",
+          "RX 6500",
+          "Arc A3",
+          "Arc A5",
+          "Radeon Graphics",
+          "UHD Graphics",
+          "Iris"
+        ],
+        "laptopKeep": [
+          "RTX 3080",
+          "RTX 4080",
+          "RTX 4090",
+          "RTX 5070 Ti",
+          "RTX 5080",
+          "RTX 5090"
+        ]
+      },
+      "defaultInstallDir": "C:\\Games\\RunnerNights",
+      "formerInstallDirs": [
+        "C:\\Games\\NeonNights251"
+      ],
+      "gameFiles": [
+        {
+          "path": "bin/x64/Cyberpunk2077.exe",
+          "size": 87607760,
+          "sha256": [
+            "D9E567071CF23B4D7BA2CC6C2E9C2333DA43292ABA3A5A5405C4752B90D299B2"
+          ]
+        },
+        {
+          "path": "archive/pc/ep1/ep1.addcont_keystone",
+          "size": 16
+        }
+      ],
+      "beta": false
+    }
+  ],
+  "software": [
+    {
+      "id": "funkydiscount",
+      "langs": [
+        "ru"
+      ],
+      "name": "FunkyDiscount: бот скидок",
+      "nameEn": "FunkyDiscount: deals bot",
+      "category": {
+        "ru": "Наше",
+        "en": "Ours"
+      },
+      "description": {
+        "ru": "Цены на игру во всех магазинах и уведомление, когда она подешевеет. Бесплатно, в Telegram.",
+        "en": "Game prices across stores and a ping when it goes on sale. Free, in Telegram."
+      },
+      "url": "https://t.me/FunkyDiscountBot",
+      "color": "#FF3FD2"
+    },
+    {
+      "id": "7zip",
+      "winget": "7zip.7zip",
+      "wingetSource": "winget",
+      "name": "7-Zip",
+      "category": {
+        "ru": "Архиватор",
+        "en": "Archiver"
+      },
+      "description": {
+        "ru": "Бесплатно открывает архивы модов .7z, .zip и .rar.",
+        "en": "Free tool that opens mod archives: .7z, .zip and .rar."
+      },
+      "url": "https://www.7-zip.org/",
+      "color": "#7AE8FF"
+    },
+    {
+      "id": "nvidia-app",
+      "name": "NVIDIA App",
+      "category": {
+        "ru": "Драйверы и запись",
+        "en": "Drivers and recording"
+      },
+      "description": {
+        "ru": "Свежие драйверы видеокарты, запись игры и мгновенный повтор.",
+        "en": "Latest GPU drivers, game recording and instant replay."
+      },
+      "url": "https://www.nvidia.com/en-us/software/nvidia-app/",
+      "color": "#76B900"
+    },
+    {
+      "id": "afterburner",
+      "winget": "Guru3D.Afterburner",
+      "wingetSource": "winget",
+      "name": "MSI Afterburner",
+      "category": {
+        "ru": "Мониторинг",
+        "en": "Monitoring"
+      },
+      "description": {
+        "ru": "FPS, загрузка и температура прямо в игре.",
+        "en": "FPS, load and temperatures right in the game."
+      },
+      "url": "https://www.msi.com/Landing/afterburner/graphics-cards",
+      "color": "#FF3C3C"
+    },
+    {
+      "id": "vcredist",
+      "winget": "Microsoft.VCRedist.2015+.x64",
+      "wingetSource": "winget",
+      "name": "Visual C++ Redistributable",
+      "category": {
+        "ru": "Системное",
+        "en": "System"
+      },
+      "description": {
+        "ru": "Нужен многим модам (CET, RED4ext). Если игра с модами не стартует, поставь x64.",
+        "en": "Required by many mods (CET, RED4ext). If the modded game won't start, install the x64 version."
+      },
+      "url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "color": "#A07CFF"
+    },
+    {
+      "id": "dotnet",
+      "winget": "Microsoft.DotNet.DesktopRuntime.10",
+      "wingetSource": "winget",
+      "name": ".NET Desktop Runtime",
+      "category": {
+        "ru": "Системное",
+        "en": "System"
+      },
+      "description": {
+        "ru": "Нужен Funky Launcher и некоторым программам для модов.",
+        "en": "Required by Funky Launcher and some modding tools."
+      },
+      "url": "https://dotnet.microsoft.com/en-us/download/dotnet",
+      "color": "#512BD4"
+    },
+    {
+      "id": "dlss-swapper",
+      "warning": {
+        "ru": "Меняет файлы DLSS в играх. В онлайн-играх с античитом не используй, можно получить бан.",
+        "en": "Replaces DLSS files in games. Do not use it in online games with anti-cheat: you may get banned."
+      },
+      "winget": "beeradmoore.dlss-swapper",
+      "wingetSource": "winget",
+      "name": "DLSS Swapper",
+      "category": {
+        "ru": "Графика",
+        "en": "Graphics"
+      },
+      "description": {
+        "ru": "Меняет версию DLSS в играх на более новую, картинка станет чётче.",
+        "en": "Swaps DLSS in your games for a newer version, so the image gets sharper."
+      },
+      "url": "https://github.com/beeradmoore/dlss-swapper",
+      "color": "#FF3FD2"
+    },
+    {
+      "id": "amd-adrenalin",
+      "name": "AMD Software: Adrenalin",
+      "category": {
+        "ru": "Драйверы и запись",
+        "en": "Drivers and recording"
+      },
+      "description": {
+        "ru": "Драйверы и настройки для видеокарт AMD, запись игры.",
+        "en": "Drivers and settings for AMD graphics cards, game recording."
+      },
+      "url": "https://www.amd.com/en/products/software/adrenalin.html",
+      "color": "#ED1C24"
+    },
+    {
+      "id": "ddu",
+      "warning": {
+        "ru": "Удаляет драйвер видеокарты: после запуска ты останешься без драйвера, пока не поставишь новый. Сначала сделай точку восстановления Windows.",
+        "en": "Removes the graphics driver: you stay without a driver until you install a new one. Create a Windows restore point first."
+      },
+      "winget": "Wagnardsoft.DisplayDriverUninstaller",
+      "wingetSource": "winget",
+      "name": "Display Driver Uninstaller (DDU)",
+      "category": {
+        "ru": "Драйверы",
+        "en": "Drivers"
+      },
+      "description": {
+        "ru": "Начисто удаляет драйвер видеокарты. Помогает при вылетах и чёрном экране после обновления.",
+        "en": "Fully removes the graphics driver. Helps with crashes and black screens after an update."
+      },
+      "url": "https://www.wagnardsoft.com/display-driver-uninstaller-DDU-",
+      "color": "#FF8A3C"
+    },
+    {
+      "id": "obs",
+      "winget": "OBSProject.OBSStudio",
+      "wingetSource": "winget",
+      "name": "OBS Studio",
+      "category": {
+        "ru": "Запись и стримы",
+        "en": "Recording and streaming"
+      },
+      "description": {
+        "ru": "Бесплатная запись игры и стримы на любой видеокарте.",
+        "en": "Free game recording and streaming on any graphics card."
+      },
+      "url": "https://obsproject.com/",
+      "color": "#9AA4B8"
+    },
+    {
+      "id": "hwinfo",
+      "warning": {
+        "ru": "Бесплатна для личного использования; для работы в компании нужна платная лицензия.",
+        "en": "Free for personal use; business use needs a paid license."
+      },
+      "winget": "REALiX.HWiNFO",
+      "wingetSource": "winget",
+      "name": "HWiNFO",
+      "category": {
+        "ru": "Мониторинг",
+        "en": "Monitoring"
+      },
+      "description": {
+        "ru": "Все датчики ПК: видно, что перегревается перед вылетом.",
+        "en": "Every PC sensor: see what overheats before a crash."
+      },
+      "url": "https://www.hwinfo.com/",
+      "color": "#3CA0FF"
+    },
+    {
+      "id": "tmog",
+      "name": "TMOG",
+      "category": {
+        "ru": "Мониторинг",
+        "en": "Monitoring"
+      },
+      "description": {
+        "ru": "Диспетчер задач от автора стандартного: показывает, что тормозит ПК.",
+        "en": "Task manager from the author of the original one: shows what slows your PC down."
+      },
+      "url": "https://tmog.org/",
+      "color": "#7AE8FF"
+    },
+    {
+      "id": "wiztree",
+      "warning": {
+        "ru": "Бесплатна для личного использования; для работы в компании нужна платная лицензия.",
+        "en": "Free for personal use; business use needs a paid license."
+      },
+      "winget": "AntibodySoftware.WizTree",
+      "wingetSource": "winget",
+      "name": "WizTree",
+      "category": {
+        "ru": "Диск",
+        "en": "Disk"
+      },
+      "description": {
+        "ru": "За секунды показывает, что занимает место. Сборкам нужно 40+ ГБ.",
+        "en": "Shows in seconds what fills your disk. Modlists need 40+ GB."
+      },
+      "url": "https://diskanalyzer.com/",
+      "color": "#46D46E"
+    },
+    {
+      "id": "soundlock",
+      "name": "Sound Lock",
+      "category": {
+        "ru": "Звук",
+        "en": "Sound"
+      },
+      "description": {
+        "ru": "Ограничивает громкость ПК: взрывы в игре ночью не разбудят соседей.",
+        "en": "Caps your PC volume so loud scenes at night don't wake anyone."
+      },
+      "url": "https://www.3appes.com/en/sound-lock",
+      "color": "#FFC83C"
+    }
+  ]
+}

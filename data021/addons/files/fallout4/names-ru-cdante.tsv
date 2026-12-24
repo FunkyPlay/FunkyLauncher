@@ -1,0 +1,417 @@
+owner_plugin	formid	record	field	ru
+TransferSettlements.esp	000819	QUST	FULL	Квест инициализации
+TransferSettlements.esp	000835	NOTE	FULL	[Настройки] Transfer Settlements
+TransferSettlements.esp	000836	TERM	FULL	Терминал Transfer Settlements
+TransferSettlements.esp	000837	QUST	FULL	Квест управления голозаписью
+TransferSettlements.esp	000838	TERM	FULL	Голозапись TS: экспорт чертежей
+TransferSettlements.esp	000839	TERM	FULL	Голозапись TS: импорт чертежей
+TransferSettlements.esp	00083A	TERM	FULL	Голозапись TS: параметры экспорта
+TransferSettlements.esp	000842	MESG	FULL	Сообщение инициализации
+TransferSettlements.esp	000870	MESG	FULL	Сообщение об отсутствии F4SE
+TransferSettlements.esp	000878	MESG	FULL	Сообщение об отсутствии плагина
+TransferSettlements.esp	000879	ALCH	FULL	Закрыть Пип-бой
+TransferSettlements.esp	00087A	MESG	FULL	Сообщение экспорта (1 цифра)
+TransferSettlements.esp	00087B	MESG	FULL	Сообщение экспорта (2 цифры)
+TransferSettlements.esp	00087C	MESG	FULL	Сообщение экспорта (3 цифры)
+TransferSettlements.esp	00087F	TERM	FULL	Терминал Transfer Settlements
+TransferSettlements.esp	000881	MESG	FULL	Сообщение импорта (1 цифра)
+TransferSettlements.esp	000882	MESG	FULL	Сообщение импорта (2 цифры)
+TransferSettlements.esp	000883	MESG	FULL	Сообщение импорта (3 цифры)
+TransferSettlements.esp	0008A0	MESG	FULL	Меню подтверждения ядерного удара по поселению
+TransferSettlements.esp	0008CE	MESG	FULL	Сообщение об отсутствии HUDFramework
+TransferSettlements.esp	0008D8	TERM	FULL	Голозапись TS: общие настройки
+TransferSettlements.esp	0008DA	QUST	FULL	Квест управления индикатором прогресса
+TransferSettlements.esp	0008DE	MESG	FULL	Сообщение об отсутствии Terminal Extensions
+TransferSettlements.esp	0008E0	ALCH	FULL	Закрыть Пип-бой и нажать кнопку
+TransferSettlements.esp	000910	BOOK	FULL	Чертёж
+TransferSettlements.esp	000913	BOOK	FULL	Чертёж: ферма Абернати
+TransferSettlements.esp	000916	BOOK	FULL	Чертёж: Бостонский аэропорт
+TransferSettlements.esp	000919	BOOK	FULL	Чертёж: Банкер-Хилл
+TransferSettlements.esp	000960	BOOK	FULL	Чертёж: Касл
+TransferSettlements.esp	000961	BOOK	FULL	Чертёж: прибрежный коттедж
+TransferSettlements.esp	000962	BOOK	FULL	Чертёж: Каунти-Кроссинг
+TransferSettlements.esp	000963	BOOK	FULL	Чертёж: Ковенант
+TransferSettlements.esp	000964	BOOK	FULL	Чертёж: поместье Круп
+TransferSettlements.esp	000965	BOOK	FULL	Чертёж: пристань Egret Tours
+TransferSettlements.esp	000966	BOOK	FULL	Чертёж: ферма Финч
+TransferSettlements.esp	000967	BOOK	FULL	Чертёж: Грейгарден
+TransferSettlements.esp	000968	BOOK	FULL	Чертёж: питомник Гринтоп
+TransferSettlements.esp	000969	BOOK	FULL	Чертёж: переулок Висельника
+TransferSettlements.esp	00096A	BOOK	FULL	Чертёж: Хоум-Плейт
+TransferSettlements.esp	00096B	BOOK	FULL	Чертёж: Джамейка-Плейн
+TransferSettlements.esp	00096C	BOOK	FULL	Чертёж: маяк Кингспорта
+TransferSettlements.esp	00096D	BOOK	FULL	Чертёж: стройплощадка Мёркуотер
+TransferSettlements.esp	00096E	BOOK	FULL	Чертёж: пляж Нордхаген
+TransferSettlements.esp	00096F	BOOK	FULL	Чертёж: станция Оберланд
+TransferSettlements.esp	000970	BOOK	FULL	Чертёж: застава Зимоня
+TransferSettlements.esp	000971	BOOK	FULL	Чертёж: стоянка «Красная ракета»
+TransferSettlements.esp	000972	BOOK	FULL	Чертёж: Сэнкчуари-Хиллз
+TransferSettlements.esp	000973	BOOK	FULL	Чертёж: Слог
+TransferSettlements.esp	000974	BOOK	FULL	Чертёж: Сомервилл-Плейс
+TransferSettlements.esp	000975	BOOK	FULL	Чертёж: остров Спектакль
+TransferSettlements.esp	000976	BOOK	FULL	Чертёж: автокинотеатр «Старлайт»
+TransferSettlements.esp	000977	BOOK	FULL	Чертёж: кооператив Sunshine Tidings
+TransferSettlements.esp	000978	BOOK	FULL	Чертёж: лодочный сарай Таффингтон
+TransferSettlements.esp	000979	BOOK	FULL	Чертёж: утёс Тенпайнс
+TransferSettlements.esp	00097A	BOOK	FULL	Чертёж: усадьба Уорик
+TransferSettlements.esp	00097B	BOOK	FULL	Чертёж: логово Механиста
+TransferSettlements.esp	00097C	BOOK	FULL	Чертёж: хижина Лонгфелло
+TransferSettlements.esp	00097D	BOOK	FULL	Чертёж: ферма Далтон
+TransferSettlements.esp	00097E	BOOK	FULL	Чертёж: центр для посетителей национального парка
+TransferSettlements.esp	00097F	BOOK	FULL	Чертёж: лесопилка Эхо-Лейк
+TransferSettlements.esp	000980	BOOK	FULL	Чертёж: Убежище 88
+TransferSettlements.esp	000981	BOOK	FULL	Чертёж: «Красная ракета» в «Ядер-Мире»
+TransferSettlements.esp	000A27	BOOK	FULL	Чертёж
+TransferSettlements.esp	000A28	BOOK	FULL	Чертёж: ферма Абернати
+TransferSettlements.esp	000A29	BOOK	FULL	Чертёж: Бостонский аэропорт
+TransferSettlements.esp	000A2A	BOOK	FULL	Чертёж: Банкер-Хилл
+TransferSettlements.esp	000A2B	BOOK	FULL	Чертёж: прибрежный коттедж
+TransferSettlements.esp	000A2C	BOOK	FULL	Чертёж: Каунти-Кроссинг
+TransferSettlements.esp	000A2D	BOOK	FULL	Чертёж: Ковенант
+TransferSettlements.esp	000A2E	BOOK	FULL	Чертёж: поместье Круп
+TransferSettlements.esp	000A2F	BOOK	FULL	Чертёж: ферма Далтон
+TransferSettlements.esp	000A30	BOOK	FULL	Чертёж: лесопилка Эхо-Лейк
+TransferSettlements.esp	000A31	BOOK	FULL	Чертёж: пристань Egret Tours
+TransferSettlements.esp	000A32	BOOK	FULL	Чертёж: ферма Финч
+TransferSettlements.esp	000A33	BOOK	FULL	Чертёж: Грейгарден
+TransferSettlements.esp	000A34	BOOK	FULL	Чертёж: питомник Гринтоп
+TransferSettlements.esp	000A35	BOOK	FULL	Чертёж: переулок Висельника
+TransferSettlements.esp	000A36	BOOK	FULL	Чертёж: Хоум-Плейт
+TransferSettlements.esp	000A37	BOOK	FULL	Чертёж: Джамейка-Плейн
+TransferSettlements.esp	000A38	BOOK	FULL	Чертёж: маяк Кингспорта
+TransferSettlements.esp	000A39	BOOK	FULL	Чертёж: хижина Лонгфелло
+TransferSettlements.esp	000A3A	BOOK	FULL	Чертёж: стройплощадка Мёркуотер
+TransferSettlements.esp	000A3B	BOOK	FULL	Чертёж: центр для посетителей национального парка
+TransferSettlements.esp	000A3C	BOOK	FULL	Чертёж: пляж Нордхаген
+TransferSettlements.esp	000A3D	BOOK	FULL	Чертёж: «Красная ракета» в «Ядер-Мире»
+TransferSettlements.esp	000A3E	BOOK	FULL	Чертёж: станция Оберланд
+TransferSettlements.esp	000A3F	BOOK	FULL	Чертёж: застава Зимоня
+TransferSettlements.esp	000A40	BOOK	FULL	Чертёж: стоянка «Красная ракета»
+TransferSettlements.esp	000A41	BOOK	FULL	Чертёж: Сэнкчуари-Хиллз
+TransferSettlements.esp	000A42	BOOK	FULL	Чертёж: Сомервилл-Плейс
+TransferSettlements.esp	000A43	BOOK	FULL	Чертёж: остров Спектакль
+TransferSettlements.esp	000A44	BOOK	FULL	Чертёж: автокинотеатр «Старлайт»
+TransferSettlements.esp	000A45	BOOK	FULL	Чертёж: кооператив Sunshine Tidings
+TransferSettlements.esp	000A46	BOOK	FULL	Чертёж: лодочный сарай Таффингтон
+TransferSettlements.esp	000A47	BOOK	FULL	Чертёж: утёс Тенпайнс
+TransferSettlements.esp	000A48	BOOK	FULL	Чертёж: Касл
+TransferSettlements.esp	000A49	BOOK	FULL	Чертёж: логово Механиста
+TransferSettlements.esp	000A4A	BOOK	FULL	Чертёж: Слог
+TransferSettlements.esp	000A4B	BOOK	FULL	Чертёж: Убежище 88
+TransferSettlements.esp	000A4C	BOOK	FULL	Чертёж: усадьба Уорик
+TransferSettlements.esp	000A4D	BOOK	FULL	Чертёж: ферма Абернати
+TransferSettlements.esp	000A4E	BOOK	FULL	Чертёж: Бостонский аэропорт
+TransferSettlements.esp	000A4F	BOOK	FULL	Чертёж: Банкер-Хилл
+TransferSettlements.esp	000A50	BOOK	FULL	Чертёж: прибрежный коттедж
+TransferSettlements.esp	000A51	BOOK	FULL	Чертёж: Каунти-Кроссинг
+TransferSettlements.esp	000A52	BOOK	FULL	Чертёж: Ковенант
+TransferSettlements.esp	000A53	BOOK	FULL	Чертёж: поместье Круп
+TransferSettlements.esp	000A54	BOOK	FULL	Чертёж: ферма Далтон
+TransferSettlements.esp	000A55	BOOK	FULL	Чертёж: лесопилка Эхо-Лейк
+TransferSettlements.esp	000A56	BOOK	FULL	Чертёж: пристань Egret Tours
+TransferSettlements.esp	000A57	BOOK	FULL	Чертёж: ферма Финч
+TransferSettlements.esp	000A58	BOOK	FULL	Чертёж: Грейгарден
+TransferSettlements.esp	000A59	BOOK	FULL	Чертёж: питомник Гринтоп
+TransferSettlements.esp	000A5A	BOOK	FULL	Чертёж: переулок Висельника
+TransferSettlements.esp	000A5B	BOOK	FULL	Чертёж: Хоум-Плейт
+TransferSettlements.esp	000A5C	BOOK	FULL	Чертёж: Джамейка-Плейн
+TransferSettlements.esp	000A5D	BOOK	FULL	Чертёж: маяк Кингспорта
+TransferSettlements.esp	000A5E	BOOK	FULL	Чертёж: хижина Лонгфелло
+TransferSettlements.esp	000A5F	BOOK	FULL	Чертёж: стройплощадка Мёркуотер
+TransferSettlements.esp	000A60	BOOK	FULL	Чертёж: центр для посетителей национального парка
+TransferSettlements.esp	000A61	BOOK	FULL	Чертёж: пляж Нордхаген
+TransferSettlements.esp	000A62	BOOK	FULL	Чертёж: «Красная ракета» в «Ядер-Мире»
+TransferSettlements.esp	000A63	BOOK	FULL	Чертёж: станция Оберланд
+TransferSettlements.esp	000A64	BOOK	FULL	Чертёж: застава Зимоня
+TransferSettlements.esp	000A65	BOOK	FULL	Чертёж: стоянка «Красная ракета»
+TransferSettlements.esp	000A66	BOOK	FULL	Чертёж: Сэнкчуари-Хиллз
+TransferSettlements.esp	000A67	BOOK	FULL	Чертёж: Сомервилл-Плейс
+TransferSettlements.esp	000A68	BOOK	FULL	Чертёж: остров Спектакль
+TransferSettlements.esp	000A69	BOOK	FULL	Чертёж: автокинотеатр «Старлайт»
+TransferSettlements.esp	000A6A	BOOK	FULL	Чертёж: кооператив Sunshine Tidings
+TransferSettlements.esp	000A6B	BOOK	FULL	Чертёж: лодочный сарай Таффингтон
+TransferSettlements.esp	000A6C	BOOK	FULL	Чертёж: утёс Тенпайнс
+TransferSettlements.esp	000A6D	BOOK	FULL	Чертёж: Касл
+TransferSettlements.esp	000A6E	BOOK	FULL	Чертёж: логово Механиста
+TransferSettlements.esp	000A6F	BOOK	FULL	Чертёж: Слог
+TransferSettlements.esp	000A70	BOOK	FULL	Чертёж: Убежище 88
+TransferSettlements.esp	000A71	BOOK	FULL	Чертёж: усадьба Уорик
+TransferSettlements.esp	000A76	BOOK	FULL	Чертёж
+TransferSettlements.esp	000A77	BOOK	FULL	Чертёж
+TransferSettlements.esp	000A7D	MESG	FULL	Сообщение об отсутствии скрипта ObjectReference
+TransferSettlements.esp	000A7E	MESG	FULL	Сообщение об устаревшем скрипте ObjectReference
+TransferSettlements.esp	000A82	MESG	FULL	Сообщение об отсутствии скрипта F4SE
+TransferSettlements.esp	000A8C	QUST	FULL	Квест псевдонимов чертежей
+TransferSettlements.esp	000A98	MESG	FULL	Меню подтверждения экспорта маркеров
+TransferSettlements.esp	000A99	MESG	FULL	Меню подтверждения импорта маркеров
+TransferSettlements.esp	000A9B	MESG	FULL	Меню подтверждения ядерного удара по поселению - отдельное
+TransferSettlements.esp	000A9C	TERM	FULL	Голозапись TS: параметры ядерного удара
+TransferSettlements.esp	000A9E	MESG	FULL	Меню подтверждения ядерного удара по маркерам
+TransferSettlements.esp	000AA7	ALCH	FULL	TS: винт
+TransferSettlements.esp	000AA8	MGEF	FULL	Винт: рассеивание замедления времени
+TransferSettlements.esp	000AA9	ALCH	FULL	TS: рассеивание винта
+TransferSettlements.esp	000ACB	ACTI	FULL	Лазерный луч
+TransferSettlements.esp	000AD2	MESG	FULL	Меню подтверждения импорта в чужую мастерскую
+TransferSettlements.esp	000AD5	MESG	FULL	Меню подтверждения исправления электросети
+TransferSettlements.esp	000AD6	MESG	FULL	Сообщение об исправлении электросети
+TransferSettlements.esp	000AD7	MESG	FULL	Сообщение о неудаче исправления электросети
+TransferSettlements.esp	000B75	TERM	FULL	Голозапись TS: профили разборки
+TransferSettlements.esp	000B79	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B7A	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B7B	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B7C	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B7D	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B7E	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B7F	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B80	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B81	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B82	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B83	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B84	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B85	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B86	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B87	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B88	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B89	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B8A	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B8B	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B8C	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B8D	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B8E	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B8F	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B90	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B91	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B92	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B93	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B94	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B95	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B96	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B97	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B98	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B99	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B9A	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B9B	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B9C	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B9D	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B9E	MESG	FULL	ПУСТО
+TransferSettlements.esp	000B9F	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BA0	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BA1	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BA2	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BA3	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BA4	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BA5	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BA6	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BA7	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BA8	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BA9	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BAA	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BAB	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BAC	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BAD	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BAE	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BAF	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BB0	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BB1	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BB2	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BB3	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BB4	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BB5	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BB6	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BB7	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BB8	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BB9	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BBA	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BBB	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BBC	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BBD	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BBE	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BBF	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BC0	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BC1	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BC2	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BC3	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BC4	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BC5	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BC6	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BC7	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BC8	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BC9	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BCA	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BCB	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BCC	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BCD	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BCE	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BCF	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BD0	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BD1	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BD2	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BD3	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BD4	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BD5	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BD6	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BD7	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BD8	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BD9	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BDA	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BDB	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BDC	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BDE	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BDF	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BE0	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BE1	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BE2	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BE3	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BE4	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BE5	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BE6	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BE7	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BE8	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BE9	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BEA	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BEB	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BEC	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BED	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BEE	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BEF	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BF0	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BF1	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BF2	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BF3	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BF4	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BF5	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BF6	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BF7	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BF8	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BF9	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BFA	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BFB	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BFC	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BFD	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BFE	MESG	FULL	ПУСТО
+TransferSettlements.esp	000BFF	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C00	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C01	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C02	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C03	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C04	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C05	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C06	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C07	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C08	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C09	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C0A	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C0B	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C0C	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C0D	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C0E	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C0F	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C10	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C11	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C12	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C13	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C14	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C15	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C16	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C17	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C18	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C19	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C1A	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C1B	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C1C	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C1D	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C1E	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C1F	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C20	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C21	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C22	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C23	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C24	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C25	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C26	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C27	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C28	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C29	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C2A	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C2B	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C2C	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C2D	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C2E	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C2F	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C30	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C31	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C32	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C33	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C34	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C35	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C36	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C37	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C38	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C39	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C3A	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C3B	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C3C	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C3D	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C3E	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C3F	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C40	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C41	MESG	FULL	ПУСТО
+TransferSettlements.esp	000C54	MESG	FULL	Сообщение о подготовке терминала
+TransferSettlements.esp	000C56	ACTI	FULL	Терминал Transfer Settlements
+TransferSettlements.esp	000C5B	MESG	FULL	Сообщение об отсутствии поселений поблизости
+TransferSettlements.esp	000C5C	MESG	FULL	Меню подтверждения перехода к ближайшему поселению
+TransferSettlements.esp	000C5F	MESG	FULL	Меню списка чертежей
+TransferSettlements.esp	000C63	QUST	FULL	Квест псевдонимов имён файлов чертежей
+TransferSettlements.esp	000C64	MESG	FULL	Подменю списка чертежей №001 - №010
+TransferSettlements.esp	000C65	MESG	FULL	Подменю списка чертежей №011 - №020
+TransferSettlements.esp	000C66	MESG	FULL	Подменю списка чертежей №021 - №030
+TransferSettlements.esp	000C67	MESG	FULL	Подменю списка чертежей #031 - #040
+TransferSettlements.esp	000C68	MESG	FULL	Подменю списка чертежей #041 - #050
+TransferSettlements.esp	000C69	MESG	FULL	Подменю списка чертежей #051 - #060
+TransferSettlements.esp	000C6A	MESG	FULL	Подменю списка чертежей #061 - #070
+TransferSettlements.esp	000C6B	MESG	FULL	Подменю списка чертежей #071 - #080
+TransferSettlements.esp	000C6C	MESG	FULL	Подменю списка чертежей #081 - #090
+TransferSettlements.esp	000C6D	MESG	FULL	Подменю списка чертежей #091 - #100
+TransferSettlements.esp	000C8B	BOOK	FULL	Чертёж: аэропорт Биггин-Хилл
+TransferSettlements.esp	000C8C	BOOK	FULL	Чертёж: Музей тенниса в Вандсворте
+TransferSettlements.esp	000C8D	BOOK	FULL	Чертёж: Ковент-Гарден
+TransferSettlements.esp	000C8E	BOOK	FULL	Чертёж: рынок Темзхейвен
+TransferSettlements.esp	000C8F	BOOK	FULL	Чертёж: Лондонский мост
+TransferSettlements.esp	000C90	BOOK	FULL	Чертёж: Ламбет-Уок
+TransferSettlements.esp	000C91	BOOK	FULL	Чертёж: стройка в Ламбете
+TransferSettlements.esp	000CAE	BOOK	FULL	Чертёж: аэропорт Биггин-Хилл
+TransferSettlements.esp	000CAF	BOOK	FULL	Чертёж: Музей тенниса в Вандсворте
+TransferSettlements.esp	000CB0	BOOK	FULL	Чертёж: Ковент-Гарден
+TransferSettlements.esp	000CB1	BOOK	FULL	Чертёж: рынок Темзхейвен
+TransferSettlements.esp	000CB2	BOOK	FULL	Чертёж: Лондонский мост
+TransferSettlements.esp	000CB3	BOOK	FULL	Чертёж: Ламбет-Уок
+TransferSettlements.esp	000CB4	BOOK	FULL	Чертёж: стройка в Ламбете
+TransferSettlements.esp	000CB5	BOOK	FULL	Чертёж: аэропорт Биггин-Хилл
+TransferSettlements.esp	000CB6	BOOK	FULL	Чертёж: Музей тенниса в Вандсворте
+TransferSettlements.esp	000CB7	BOOK	FULL	Чертёж: Ковент-Гарден
+TransferSettlements.esp	000CB8	BOOK	FULL	Чертёж: рынок Темзхейвен
+TransferSettlements.esp	000CB9	BOOK	FULL	Чертёж: Лондонский мост
+TransferSettlements.esp	000CBA	BOOK	FULL	Чертёж: Ламбет-Уок
+TransferSettlements.esp	000CBB	BOOK	FULL	Чертёж: стройка в Ламбете
+TransferSettlements.esp	000CC6	MESG	FULL	ПУСТО
+TransferSettlements.esp	000CC7	MESG	FULL	ПУСТО
+TransferSettlements.esp	000CC8	MESG	FULL	ПУСТО
+TransferSettlements.esp	000CC9	MESG	FULL	ПУСТО
+TransferSettlements.esp	000CCA	MESG	FULL	ПУСТО
+TransferSettlements.esp	000CCB	MESG	FULL	ПУСТО
+TransferSettlements.esp	000CCC	MESG	FULL	ПУСТО
+TransferSettlements.esp	000CCD	MESG	FULL	ПУСТО
+TransferSettlements.esp	000CCE	MESG	FULL	ПУСТО
+TransferSettlements.esp	000CCF	MESG	FULL	ПУСТО
+TransferSettlements.esp	000CD1	MESG	FULL	Меню подтверждения: построить терминал в чужой мастерской
+TransferSettlements.esp	000CD4	ACTI	FULL	Чашка кофе
+TransferSettlements.esp	000CD8	MESG	FULL	Меню подтверждения: присвоить чужую мастерскую
+TransferSettlements.esp	000CDC	MESG	FULL	Меню информации о сбое при разборе
+TransferSettlements.esp	000CDD	ACTI	FULL	Беспроводная опора ЛЭП
+TransferSettlements.esp	000CDE	MESG	FULL	Меню подтверждения: отменить разбор поселения
+TransferSettlements.esp	000CDF	MESG	FULL	Сообщение: нет поселения для отмены разбора
+TransferSettlements.esp	000CE1	MESG	FULL	Сообщение: отмена разбора завершена
+TransferSettlements.esp	000CE3	MESG	FULL	Эта функция отключена, пока выполняется другая операция с поселением.
+TransferSettlements.esp	000CE4	MESG	FULL	Меню подтверждения исправления электросети
+TransferSettlements.esp	000CEE	TERM	FULL	Терминал Transfer Settlements
+TransferSettlements.esp	000C56	ACTI	ATTX	Загрузка данных чертежа, подождите...
