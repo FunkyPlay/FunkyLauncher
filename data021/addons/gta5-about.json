@@ -56,8 +56,8 @@
       ]
     },
     "LemonUI": {
-      "ru": "Библиотека меню: через неё свои окна рисуют Benny's, Premium Deluxe Motorsport и Fronts and Rivals. Сама по себе на экране ничего не меняет.",
-      "en": "A menu library used by Benny's, Premium Deluxe Motorsport and Fronts and Rivals. On its own it changes nothing on screen.",
+      "ru": "Библиотека меню: через неё другие моды рисуют свои окна. Сама по себе на экране ничего не меняет.",
+      "en": "A menu library: other mods use it to draw their own windows. On its own it changes nothing on screen.",
       "author": "justalemon",
       "page": "https://github.com/LemonUIbyLemon/LemonUI",
       "load": {
@@ -68,8 +68,8 @@
       "authorChecked": "github.com/LemonUIbyLemon/LemonUI 17.12: justalemon, 769 of ~800 commits"
     },
     "Simple Mods Loader": {
-      "ru": "Подгружает файлы модов из отдельной папки и не трогает файлы игры. Через него встают звуки, машины и пакеты.",
-      "en": "Loads mod files from a separate folder without touching game files. Sounds, cars and packs go in through it.",
+      "ru": "Подгружает файлы модов из отдельной папки и не трогает файлы игры.",
+      "en": "Loads mod files from a separate folder and does not touch the game files.",
       "author": "NativeCoder",
       "authorId": 252823282,
       "page": "https://www.nexusmods.com/gta5enhanced/mods/1115",
