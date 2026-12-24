@@ -4,7 +4,7 @@
   "addonId": "fallout4-ru",
   "aiTranslated": true,
   "listVersion": "0.1.0",
-  "forMainVersion": "0.1.7",
+  "forMainVersion": "0.1.8",
   "forGameVersion": "1.11.240",
   "draft": true,
   "generated": "2026-11-17",
@@ -391,61 +391,6 @@
           "Dangerous Far Harbor: No change (default)",
           "Sunset Time: Earlier Sunset (default)",
           "Heavy Fogs: New Heavy Fogs (default)"
-        ]
-      }
-    },
-    {
-      "id": "RU - Darker Nights RU - 1.12p1",
-      "modFolder": "RU - Darker Nights RU - 1.12p1",
-      "forMod": [
-        "Darker Nights"
-      ],
-      "displayName": {
-        "ru": "Darker Nights RU - 1.12p1",
-        "en": "Darker Nights RU - 1.12p1"
-      },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 99708,
-        "fileId": 379641,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/99708?tab=files&file_id=379641"
-      },
-      "version": "1.12p1",
-      "archive": {
-        "nexusFileName": "Darker Nights RU-99708-1-12p1-1767429877.zip",
-        "localFileName": "Darker Nights RU-99708-1-12p1-1767429877.zip",
-        "size": 3731721,
-        "sha256": "c8143f8fec0b0dc42fa3e41b152e9e9430640c7aca31c7f19cb01e574bb022af"
-      },
-      "plugins": [
-        "DarkerNights-TrueStorms.esp",
-        "DarkerNights.esp",
-        "DarkerNightsDetection.esp"
-      ],
-      "install": {
-        "type": "files",
-        "map": [
-          [
-            "0000-0003-FarHarbor-NukaWorld/Level0-DarkSky",
-            ""
-          ],
-          [
-            "0001-0003-FarHarbor-NukaWorld-TrueStorms201/Level0-DarkSky",
-            ""
-          ],
-          [
-            "ZZZZ-0001-Detection/Level0",
-            ""
-          ]
-        ],
-        "fomod": true,
-        "choices": [
-          "Уровень темноты: Средняя (уровень 3)",
-          "Разное: -",
-          "Объединённые патчи DLC: DLC Far Harbor, DLC Nuka World",
-          "Отдельные патчи: Патч для True Storms 2.01",
-          "Обнаружение: Автоматически (рекомендуется)",
-          "Night Vision: Оригинал"
         ]
       }
     },
@@ -866,41 +811,6 @@
       }
     },
     {
-      "id": "RU - Visible Companion Affinity RUS",
-      "modFolder": "RU - Visible Companion Affinity RUS",
-      "forMod": [
-        "Visible Companion Affinity"
-      ],
-      "displayName": {
-        "ru": "Visible Companion Affinity RUS",
-        "en": "Visible Companion Affinity RUS"
-      },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 89500,
-        "fileId": 345579,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/89500?tab=files&file_id=345579"
-      },
-      "version": "4.15",
-      "archive": {
-        "nexusFileName": "Visible Companion Affinity 4.15 - RUS-89500-4-15-1737214454.zip",
-        "localFileName": "Visible Companion Affinity 4.15 - RUS-89500-4-15-1737214454.zip",
-        "size": 1786912,
-        "sha256": "5da4d26778ea5240335488a118a67b10591af943ae4d7217c6f7761a4876c376"
-      },
-      "plugins": [
-        "VisibleCompanionAffinity.esp"
-      ],
-      "install": {
-        "type": "copyAll",
-        "from": "main/AllDLCs",
-        "fomod": true,
-        "choices": [
-          "DLC Support: Все дополнения"
-        ]
-      }
-    },
-    {
       "id": "RU - The Riot Shotgun - Fallout New Vegas - RU",
       "modFolder": "RU - The Riot Shotgun - Fallout New Vegas - RU",
       "forMod": [
@@ -990,36 +900,6 @@
       "plugins": [
         "CW9mmPistol.esp"
       ],
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false
-      }
-    },
-    {
-      "id": "RU - Simple FOV Slider - RU MCM",
-      "modFolder": "RU - Simple FOV Slider - RU MCM",
-      "forMod": [
-        "Simple FOV Slider"
-      ],
-      "displayName": {
-        "ru": "Simple FOV Slider - RU MCM",
-        "en": "Simple FOV Slider - RU MCM"
-      },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 95253,
-        "fileId": 362046,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/95253?tab=files&file_id=362046"
-      },
-      "version": "1.1.1",
-      "archive": {
-        "nexusFileName": "Simple FOV Slider - RU MCM-95253-1-1-1-1753192714.rar",
-        "localFileName": "Simple FOV Slider - RU MCM-95253-1-1-1-1753192714.rar",
-        "size": 951,
-        "sha256": "0eea00b461758da793f6fefadd9434e874a5027e6c0d6ab943dd88facd11370a"
-      },
-      "plugins": [],
       "install": {
         "type": "copyAll",
         "from": "",
@@ -1690,47 +1570,6 @@
       }
     },
     {
-      "id": "RU - Legendary Modification RUS",
-      "modFolder": "RU - Legendary Modification RUS",
-      "forMod": [
-        "Legendary Modification"
-      ],
-      "displayName": {
-        "ru": "Legendary Modification RUS",
-        "en": "Legendary Modification RUS"
-      },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 40034,
-        "fileId": 162012,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/40034?tab=files&file_id=162012"
-      },
-      "version": "1.75",
-      "archive": {
-        "nexusFileName": "Legendary Modification 1.75 RUS-40034-1-75-1563116934.7z",
-        "localFileName": "Legendary Modification 1.75 RUS-40034-1-75-1563116934.7z",
-        "size": 1776575,
-        "sha256": "56219620a3d1f0a514c12b66f1f48563ed64418b3b0f3b549454326cc1eeb52b"
-      },
-      "plugins": [
-        "LegendaryModification.esp"
-      ],
-      "install": {
-        "type": "files",
-        "map": [
-          [
-            "English/LegendaryModification Normal/LegendaryModification.esp",
-            "LegendaryModification.esp"
-          ]
-        ],
-        "fomod": true,
-        "choices": [
-          "Select Difficulty: LegendaryModification - Normal",
-          "Optional: -"
-        ]
-      }
-    },
-    {
       "id": "RU - Diamond City Expansion (RU)",
       "modFolder": "RU - Diamond City Expansion (RU)",
       "forMod": [
@@ -2099,70 +1938,6 @@
       },
       "plugins": [
         "BasementLiving.esp"
-      ],
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false
-      }
-    },
-    {
-      "id": "RU - Locksmith - Russian Translate",
-      "modFolder": "RU - Locksmith - Russian Translate",
-      "forMod": [
-        "Locksmith - Lock Your Doors 'n' Containers"
-      ],
-      "displayName": {
-        "ru": "Locksmith - Russian Translate",
-        "en": "Locksmith - Russian Translate"
-      },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 76232,
-        "fileId": 294821,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/76232?tab=files&file_id=294821"
-      },
-      "version": "1.02",
-      "archive": {
-        "nexusFileName": "Locksmith v1.02  - RU Translate-76232-1-02-1700671890.zip",
-        "localFileName": "Locksmith v1.02  - RU Translate-76232-1-02-1700671890.zip",
-        "size": 2653,
-        "sha256": "706b4ea1c86625a14ab86fac81c0ca5f585be43b9c4e3e747aa585f3bbfee09e"
-      },
-      "plugins": [
-        "Locksmith.esp"
-      ],
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false
-      }
-    },
-    {
-      "id": "RU - Shaikujin's Better warning for settlements being attacked - RU",
-      "modFolder": "RU - Shaikujin's Better warning for settlements being attacked - RU",
-      "forMod": [
-        "Shaikujin's Better warning for settlements being attacked"
-      ],
-      "displayName": {
-        "ru": "Shaikujin's Better warning for settlements being attacked - RU",
-        "en": "Shaikujin's Better warning for settlements being attacked - RU"
-      },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 71271,
-        "fileId": 277045,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/71271?tab=files&file_id=277045"
-      },
-      "version": "5.1",
-      "archive": {
-        "nexusFileName": "Shaikujin's Better warning for settlements being a-71271-5-1-1683914228.zip",
-        "localFileName": "Shaikujin's Better warning for settlements being a-71271-5-1-1683914228.zip",
-        "size": 1236,
-        "sha256": "ff636a04bf82ea99dda571e0395d3bf32cf7ebc5fb81ac983e29586e89dc0c3f"
-      },
-      "plugins": [
-        "SkjAlert_All_DLC.esp"
       ],
       "install": {
         "type": "copyAll",
@@ -3812,6 +3587,170 @@
         "fomod": false
       },
       "onlyWith": "high"
+    },
+    {
+      "id": "FunkyPuddles RU (FunkyPlay 25.12)",
+      "modFolder": "FunkyPuddles RU (FunkyPlay 25.12)",
+      "nexus": {},
+      "version": "1.0",
+      "translates": [],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "plugins": [
+        "FunkyPuddles.esp"
+      ],
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "FunkyPuddles: русский текст",
+        "en": "FunkyPuddles: Russian text"
+      },
+      "forMod": [
+        "FunkyPuddles (FunkyPlay 25.12)"
+      ]
+    },
+    {
+      "id": "FunkyVertibirds RU (FunkyPlay 25.12)",
+      "modFolder": "FunkyVertibirds RU (FunkyPlay 25.12)",
+      "nexus": {},
+      "version": "1.0",
+      "translates": [],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "plugins": [
+        "FunkyVertibirds.esp"
+      ],
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "FunkyVertibirds: русский текст",
+        "en": "FunkyVertibirds: Russian text"
+      },
+      "forMod": [
+        "FunkyVertibirds (FunkyPlay 25.12)"
+      ]
+    },
+    {
+      "id": "FunkyAffinity RU (FunkyPlay 25.12)",
+      "modFolder": "FunkyAffinity RU (FunkyPlay 25.12)",
+      "nexus": {},
+      "version": "1.0",
+      "translates": [],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "plugins": [],
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "FunkyAffinity: русский текст",
+        "en": "FunkyAffinity: Russian text"
+      },
+      "forMod": [
+        "FunkyAffinity (FunkyPlay 25.12)"
+      ]
+    },
+    {
+      "id": "FunkyFOV RU (FunkyPlay 25.12)",
+      "modFolder": "FunkyFOV RU (FunkyPlay 25.12)",
+      "nexus": {},
+      "version": "1.0",
+      "translates": [],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "plugins": [],
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "FunkyFOV: русский текст",
+        "en": "FunkyFOV: Russian text"
+      },
+      "forMod": [
+        "FunkyFOV (FunkyPlay 25.12)"
+      ]
+    },
+    {
+      "id": "FunkyLocksmith RU (FunkyPlay 25.12)",
+      "modFolder": "FunkyLocksmith RU (FunkyPlay 25.12)",
+      "nexus": {},
+      "version": "1.0",
+      "translates": [],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "plugins": [
+        "FunkyLocksmith.esp"
+      ],
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "FunkyLocksmith: русский текст",
+        "en": "FunkyLocksmith: Russian text"
+      },
+      "forMod": [
+        "FunkyLocksmith (FunkyPlay 25.12)"
+      ]
+    },
+    {
+      "id": "FunkyLegendary RU (FunkyPlay 25.12)",
+      "modFolder": "FunkyLegendary RU (FunkyPlay 25.12)",
+      "nexus": {},
+      "version": "1.0",
+      "translates": [],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "plugins": [
+        "FunkyLegendary.esp"
+      ],
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "FunkyLegendary: русский текст",
+        "en": "FunkyLegendary: Russian text"
+      },
+      "forMod": [
+        "FunkyLegendary (FunkyPlay 25.12)"
+      ]
+    },
+    {
+      "id": "FunkyRaidAlert RU (FunkyPlay 25.12)",
+      "modFolder": "FunkyRaidAlert RU (FunkyPlay 25.12)",
+      "nexus": {},
+      "version": "1.0",
+      "translates": [],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "plugins": [
+        "FunkyRaidAlert.esp"
+      ],
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "FunkyRaidAlert: русский текст",
+        "en": "FunkyRaidAlert: Russian text"
+      },
+      "forMod": [
+        "FunkyRaidAlert (FunkyPlay 25.12)"
+      ]
     }
   ]
 }

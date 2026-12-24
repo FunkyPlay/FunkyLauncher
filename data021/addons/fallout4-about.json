@@ -3417,6 +3417,101 @@
         "gpu": "low",
         "ram": "low"
       }
+    },
+    "FunkyPuddles (FunkyPlay 25.12)": {
+      "ru": "Заплатка FunkyPlay для Previsibines Repair Pack (PRP, автор BenRierimanu, Nexus 46403): лужи и мокрая земля не мерцают. Нужен сам PRP, он в сборке есть.",
+      "en": "A FunkyPlay patch for Previsibines Repair Pack (PRP, by BenRierimanu, Nexus 46403): puddles and wet ground don't flicker. PRP itself is required and is part of the modlist.",
+      "author": "FunkyPlay"
+    },
+    "FunkyBrutality (FunkyPlay 25.12)": {
+      "ru": "Настройка FunkyPlay для Better Locational Damage: включает в нём отстрел рук и ног любым оружием. Выключить можно в меню Better Locational Damage (MCM). Нужен сам Better Locational Damage, он в сборке есть.",
+      "en": "A FunkyPlay settings patch for Better Locational Damage: turns on dismemberment with any weapon. You can turn it off in Better Locational Damage's MCM page. Better Locational Damage itself is required and is part of the modlist.",
+      "author": "FunkyPlay"
+    },
+    "FunkyDarkNights (FunkyPlay 25.12)": {
+      "ru": "Ночи темнее, а час до рассвета и после заката мягче ночи. Солнце, луна и звёзды как в игре. Работает в основной игре, Far Harbor и Nuka-World. Мой мод FunkyPlay вместо Darker Nights.",
+      "en": "Darker nights, with a softer hour before dawn and after dusk. Sun, moon and stars as in the game. Works in the base game, Far Harbor and Nuka-World. My own FunkyPlay mod in place of Darker Nights.",
+      "author": "FunkyPlay"
+    },
+    "FunkyStillWires (FunkyPlay 25.12)": {
+      "ru": "Провода, кабели и верёвки не качаются на ветру. Мой мод FunkyPlay вместо This Made My Spline Stiff.",
+      "en": "Wires, cables and ropes don't sway in the wind. My own FunkyPlay mod in place of This Made My Spline Stiff.",
+      "author": "FunkyPlay"
+    },
+    "FunkyVertibirds (FunkyPlay 25.12)": {
+      "ru": "У винтокрылов вдвое больше здоровья, чем в игре, и они не падают от пары попаданий. Вертолёт из вступления оставлен как в игре.",
+      "en": "Vertibirds have twice the game's health, so they don't go down from a few hits. The intro vertibird is left as in the game.",
+      "author": "FunkyPlay"
+    },
+    "FunkyAffinity (FunkyPlay 25.12)": {
+      "ru": "Клавиша открывает окно: каждый спутник рядом с тобой, как он к тебе относится и число из 1000. Клавишу назначаешь сам в меню настроек модов (MCM). Псины в списке нет: у неё в игре нет отношения. Мой мод FunkyPlay вместо Visible Companion Affinity.",
+      "en": "A hotkey opens a window: each companion with you, how they feel about you and the number out of 1000. You set the key yourself in the mod settings menu (MCM). Dogmeat isn't listed: the game gives him no affinity. My own FunkyPlay mod in place of Visible Companion Affinity.",
+      "author": "FunkyPlay"
+    },
+    "FunkyFOV (FunkyPlay 25.12)": {
+      "ru": "В меню настроек модов (MCM) два ползунка: угол обзора и руки с оружием от первого лица, от 50 до 130. Меняется сразу и держится после загрузки сохранения. Мой мод FunkyPlay вместо Simple FOV Slider.",
+      "en": "Two sliders in the mod settings menu (MCM): field of view and first person hands and weapon, 50 to 130. Changes apply right away and stay after loading a save. My own FunkyPlay mod in place of Simple FOV Slider.",
+      "author": "FunkyPlay"
+    },
+    "FunkyLocksmith (FunkyPlay 25.12)": {
+      "ru": "У двери и ящика появляется кнопка «Запереть». Запертое открывается кнопкой «Отпереть», остальные люди пройти и забрать не смогут. Замки игры и заданий не трогаются, верстаки не запираются. Мой мод FunkyPlay вместо Locksmith.",
+      "en": "Doors and containers get a \"Lock\" button. What you lock opens with \"Unlock\", and other people can't get through or take things. The game's and quests' locks stay as they are, and workbenches can't be locked. My own FunkyPlay mod in place of Locksmith.",
+      "author": "FunkyPlay"
+    },
+    "FunkyLegendary (FunkyPlay 25.12)": {
+      "ru": "Легендарное свойство можно снять на верстаке и поставить на другое оружие или другую броню. Снять стоит 2 ядерных материала и 2 микросхемы (оружие) или 2 ядерных материала и 2 баллистического волокна (броня). Поставить снятое бесплатно. Мой мод FunkyPlay вместо Legendary Modification.",
+      "en": "Take a legendary effect off at the workbench and put it on another weapon or armor piece. Removing costs 2 nuclear material and 2 circuitry (weapons) or 2 nuclear material and 2 ballistic fiber (armor). Putting it back on is free. My own FunkyPlay mod in place of Legendary Modification.",
+      "author": "FunkyPlay"
+    },
+    "FunkyRaidAlert (FunkyPlay 25.12)": {
+      "ru": "При нападении на поселение появляется окно с его названием. Задания минитменов на время тоже называют место. Мой мод FunkyPlay вместо Shaikujin's Better warning for settlements being attacked.",
+      "en": "When a settlement is attacked, a window shows its name. Timed Minutemen tasks name the place too. My own FunkyPlay mod in place of Shaikujin's Better warning for settlements being attacked.",
+      "author": "FunkyPlay"
+    },
+    "FunkyQuietSettlements (FunkyPlay 25.12)": {
+      "ru": "В поселениях тише генераторы, очистители воды, стук молотков и машины из Contraptions. Мой мод FunkyPlay вместо Quieter Settlements.",
+      "en": "Generators, water purifiers, hammering and Contraptions machines in settlements are quieter. My own FunkyPlay mod in place of Quieter Settlements.",
+      "author": "FunkyPlay"
+    },
+    "FunkyRagdoll (FunkyPlay 25.12)": {
+      "ru": "Тела падают от выстрела естественно и больше не улетают через всю комнату. Мой мод FunkyPlay вместо Realistic Ragdoll Force.",
+      "en": "Bodies drop naturally when shot and no longer fly across the room. My own FunkyPlay mod in place of Realistic Ragdoll Force.",
+      "author": "FunkyPlay"
+    },
+    "FunkyPuddles RU (FunkyPlay 25.12)": {
+      "ru": "Русский текст мода FunkyPuddles.",
+      "en": "Russian text of FunkyPuddles.",
+      "author": "FunkyPlay"
+    },
+    "FunkyVertibirds RU (FunkyPlay 25.12)": {
+      "ru": "Русский текст мода FunkyVertibirds.",
+      "en": "Russian text of FunkyVertibirds.",
+      "author": "FunkyPlay"
+    },
+    "FunkyAffinity RU (FunkyPlay 25.12)": {
+      "ru": "Русский текст мода FunkyAffinity.",
+      "en": "Russian text of FunkyAffinity.",
+      "author": "FunkyPlay"
+    },
+    "FunkyFOV RU (FunkyPlay 25.12)": {
+      "ru": "Русский текст мода FunkyFOV.",
+      "en": "Russian text of FunkyFOV.",
+      "author": "FunkyPlay"
+    },
+    "FunkyLocksmith RU (FunkyPlay 25.12)": {
+      "ru": "Русский текст мода FunkyLocksmith.",
+      "en": "Russian text of FunkyLocksmith.",
+      "author": "FunkyPlay"
+    },
+    "FunkyLegendary RU (FunkyPlay 25.12)": {
+      "ru": "Русский текст мода FunkyLegendary.",
+      "en": "Russian text of FunkyLegendary.",
+      "author": "FunkyPlay"
+    },
+    "FunkyRaidAlert RU (FunkyPlay 25.12)": {
+      "ru": "Русский текст мода FunkyRaidAlert.",
+      "en": "Russian text of FunkyRaidAlert.",
+      "author": "FunkyPlay"
     }
   }
 }
