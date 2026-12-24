@@ -2704,28 +2704,28 @@
       "author": "FunkyPlay"
     },
     "FunkyPlay - World": {
-      "ru": "На живых планетах больше растений и зверей, на бедных меньше. Шагом идёшь с той же скоростью, что и NPC, спутника ждать не нужно. Сквозь тела убитых больше не пройти. В круизе корабль подлетает к планете ближе. Прицеливание из оружия транспорта не тратит кислород.",
-      "en": "Lively planets get more plants and creatures, barren ones get fewer. You walk as fast as NPCs fast-walking, so you don't wait for a companion. Dead bodies are no longer walk-through. In cruise mode your ship gets closer to planets. Aiming a vehicle weapon doesn't drain oxygen.",
+      "ru": "На живых планетах больше растений и зверей, на бедных меньше. Шагом идёшь с той же скоростью, что и NPC, спутника ждать не нужно. Сквозь тела убитых больше не пройти. В круизе корабль подлетает к планете ближе.",
+      "en": "Lively planets get more plants and creatures, barren ones get fewer. You walk as fast as NPCs fast-walking, so you don't wait for a companion. Dead bodies are no longer walk-through. In cruise mode your ship gets closer to planets.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Fast Exit": {
-      "ru": "Игра закрывается сразу, когда выходишь, без долгой уборки в памяти, на которой Starfield часто зависает. Выключить можно в файле настроек мода. Нужен SFSE.",
-      "en": "The game closes at once when you quit, skipping the long memory cleanup where Starfield often hangs. You can turn it off in the mod's settings file. Requires SFSE.",
+      "ru": "Игра закрывается сразу, когда выходишь, без долгой уборки в памяти, на которой Starfield может зависнуть. Выключить можно в файле настроек мода. Нужен SFSE.",
+      "en": "The game closes at once when you quit, skipping the long memory cleanup where Starfield can hang. You can turn it off in the mod's settings file. Requires SFSE.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - High Priority": {
-      "ru": "При запуске просит Windows давать Starfield больше времени процессора, как если поставить «Высокий» приоритет в диспетчере задач. Выключить можно в файле настроек мода. Нужен SFSE.",
-      "en": "On game start, asks Windows to give Starfield more CPU time, as if you set High priority in Task Manager by hand. You can turn it off in the mod's settings file. Requires SFSE.",
+      "ru": "При запуске просит Windows давать Starfield больше времени процессора, как если поставить «Высокий» приоритет в диспетчере задач. Если вернуть «Обычный» вручную, мод через 5 секунд снова ставит «Высокий». Выключить можно в файле настроек мода. Нужен SFSE.",
+      "en": "On game start, asks Windows to give Starfield more CPU time, as if you set High priority in Task Manager by hand. If you set it back to Normal, the mod sets High again after 5 seconds. You can turn it off in the mod's settings file. Requires SFSE.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Economy": {
-      "ru": "В трюмах торговых кораблей GalBank больше добычи. За космический контракт на охоту за головами с доски заданий платят 8500 кредитов вместо 2650.",
-      "en": "GalBank trade ships carry more loot. Space bounty contracts from the mission board pay 8,500 credits instead of 2,650.",
+      "ru": "В трюмах торговых кораблей GalBank больше добычи. За космический контракт на охоту за головами с доски заданий платят больше.",
+      "en": "GalBank trade ships carry more loot. Space bounty contracts from the mission board pay more.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Food": {
-      "ru": "Алкоголь на время помогает убеждать собеседников. Лечение и другие эффекты еды и напитков остаются как в игре.",
-      "en": "Alcohol helps you persuade people for a while. Healing and other effects of food and drinks stay as they are in the game.",
+      "ru": "Алкоголь на время помогает убеждать собеседников. Лечение от еды остаётся как в игре.",
+      "en": "Alcohol helps you persuade people for a while. Healing from food stays as it is in the game.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Combat": {
@@ -2734,18 +2734,18 @@
       "author": "FunkyPlay"
     },
     "FunkyPlay - Life": {
-      "ru": "Прохожие в городах меньше пристают: здороваются раз в 4 минуты вместо 15 секунд, реже перебивают, чаще разговаривают друг с другом, дольше сидят, гуляют и обедают.",
-      "en": "Townsfolk bother you less: they greet you once every 4 minutes instead of every 15 seconds, interrupt less, talk to each other more, and sit, wander and have lunch longer.",
+      "ru": "Прохожие в городах меньше пристают: здороваются раз в 4 минуты вместо 15 секунд, реже перебивают, чаще разыгрывают сценки между собой, дольше сидят и гуляют.",
+      "en": "Townsfolk bother you less: they greet you once every 4 minutes instead of every 15 seconds, interrupt less, act out scenes with each other more often, and sit and wander longer.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Enemies": {
-      "ru": "Врагов больше не нужно расстреливать обоймами: у многих меньше здоровья и слабее броня, они агрессивнее, смелее и разного роста. Для врагов Shattered Space и Terran Armada нужны эти дополнения.",
-      "en": "Enemies stop being bullet sponges: many have less health and weaker armor, and they are more aggressive, bolder and of varied height. For Shattered Space and Terran Armada enemies you need those expansions.",
+      "ru": "Врагов больше не нужно расстреливать обоймами: у многих меньше здоровья и слабее броня, а часть врагов агрессивнее и смелее. Для врагов Shattered Space и Terran Armada нужны эти дополнения.",
+      "en": "Enemies stop being bullet sponges: many have less health and weaker armor, and some are more aggressive and bolder. For Shattered Space and Terran Armada enemies you need those expansions.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Space Combat": {
-      "ru": "Вражеские пилоты умнее и метче, делают бочки и финты, турели наводятся быстрее, ракеты бьют сильнее, редких кораблей и охотников за головами встречается больше. Игра меньше ослабляет урон по твоему кораблю.",
-      "en": "Enemy pilots are smarter and more accurate and use barrel rolls and evasive moves, turrets track faster, missiles hit harder, and rare ships and bounty hunters show up more often. The game cuts damage to your ship less.",
+      "ru": "Вражеские пилоты иногда делают бочки и финты, у части стилей стреляют метче, турели наводятся быстрее, ракеты бьют сильнее, редких кораблей и охотников за головами встречается больше. Игра меньше ослабляет урон по твоему кораблю.",
+      "en": "Enemy pilots sometimes use barrel rolls and evasive moves, some pilot styles shoot more accurately, turrets track faster, missiles hit harder, and rare ships and bounty hunters show up more often. The game cuts damage to your ship less.",
       "author": "FunkyPlay"
     }
   }
