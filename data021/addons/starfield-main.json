@@ -15832,8 +15832,8 @@
       "version": "1.0",
       "archive": {
         "localFileName": "FunkyPlay - Shipyard.zip",
-        "size": 92865,
-        "sha256": "8ed97cf2f62c8d52ae9c17b64037b6428d92d53049e0de6e341c10bc615e5bb2"
+        "size": 92860,
+        "sha256": "88c21a1346e392a1519c7b1845c64dd7749a76ab2c0ddbd355a55c2ba0d0bb50"
       },
       "plugins": [],
       "ru": "noText",
@@ -15864,8 +15864,8 @@
       "version": "1.1",
       "archive": {
         "localFileName": "FunkyPlay - Comforts.zip",
-        "size": 4328,
-        "sha256": "6ebb9591154a4e35eb71d9f53851c43be8339489d2ade2ce0efe9ee835714305"
+        "size": 4323,
+        "sha256": "1e88fd2efc921894c1ba485e38b881b80aa9681ce0a8171d779092216845701f"
       },
       "plugins": [
         "FunkyPlay_Comforts.esm"
@@ -15894,8 +15894,8 @@
       "version": "1.1",
       "archive": {
         "localFileName": "FunkyPlay - World.zip",
-        "size": 2233,
-        "sha256": "850c9e5c8e4f39d546772356538eddd449f4c6bb7dbbedaaacc2f30a6f36684a"
+        "size": 2228,
+        "sha256": "7d38ce0e7ef40c5eeee026c49b6ff782f2da6eab6bf5dd318ebc9b94f95d607c"
       },
       "plugins": [
         "FunkyPlay_World.esm"
@@ -15924,8 +15924,8 @@
       "version": "1.0",
       "archive": {
         "localFileName": "FunkyPlay - Fast Exit.zip",
-        "size": 91594,
-        "sha256": "0b0751fee79f343aaf2a512b28da37284614724be904c55a4e72084040b9d5a6"
+        "size": 91589,
+        "sha256": "10a4f1613d9daf73c342f83f6def7eac7a25cde541b3a8c41157bba7f40943c6"
       },
       "plugins": [],
       "ru": "noText",
@@ -15956,8 +15956,8 @@
       "version": "1.1",
       "archive": {
         "localFileName": "FunkyPlay - High Priority.zip",
-        "size": 91762,
-        "sha256": "6c3fde6b00462884fefe18a54866def51ea6c14885ca175c7e65fec3b38b6fca"
+        "size": 91757,
+        "sha256": "eb88bdbd1ff4995720d446f20cdaa10fde0de4a7a069635f1bff40a40e0d6954"
       },
       "plugins": [],
       "ru": "noText",
@@ -15988,8 +15988,8 @@
       "version": "1.0",
       "archive": {
         "localFileName": "FunkyPlay - Economy.zip",
-        "size": 1999,
-        "sha256": "e00d1cd9b6ed2084b1452ce1a2be1611e91e026f2a52b4c83a42375314733157"
+        "size": 1994,
+        "sha256": "75ddc3a7cf56087cd61bdbec9a57be53767c164dd61ada554dd1526aee336d7a"
       },
       "plugins": [
         "FunkyPlay_Economy.esm"
@@ -16018,8 +16018,8 @@
       "version": "1.0",
       "archive": {
         "localFileName": "FunkyPlay - Food.zip",
-        "size": 31386,
-        "sha256": "3f10416931997e3f2e681af3535684d4c3e344ca294e80b310910277ec2cefbf"
+        "size": 31381,
+        "sha256": "aa3821b68e04374325cdbf40c077db08f6033ea85f47be964e5c6c2122a90170"
       },
       "plugins": [
         "FunkyPlay_Food.esm"
@@ -16048,8 +16048,8 @@
       "version": "1.0",
       "archive": {
         "localFileName": "FunkyPlay - Combat.zip",
-        "size": 6983,
-        "sha256": "528e738a7a54eec929556efc10edb9cc813cf67197249753283391f33e9b7a63"
+        "size": 6978,
+        "sha256": "61851e1b0417b1b203087df6dad8bcf4a0627b8bdd6c17a9a5535a9284c0f69f"
       },
       "plugins": [
         "FunkyPlay_Combat.esm",
@@ -16079,8 +16079,8 @@
       "version": "1.0",
       "archive": {
         "localFileName": "FunkyPlay - Life.zip",
-        "size": 3138,
-        "sha256": "b6825fc9bebf1d6bce60e04e045bd1b73b1719ff37c0192e70f35429a0608de7"
+        "size": 3133,
+        "sha256": "7d2164df790939bb9a3db415825eb6dab3528df91ab76c25844f70293f9c6b55"
       },
       "plugins": [
         "FunkyPlay_Life.esm"
@@ -16109,8 +16109,8 @@
       "version": "1.1",
       "archive": {
         "localFileName": "FunkyPlay - Enemies.zip",
-        "size": 64644,
-        "sha256": "ff74f3ab81005c5e3eac05352dcafb6b16e4af4b09809f5a4cce743fda482132"
+        "size": 64639,
+        "sha256": "4c8222c0ba2c88598c85f45df66e49e4fb4382d15dc72fb328234807d4f195c1"
       },
       "plugins": [
         "FunkyPlay_Enemies.esm",
@@ -16141,8 +16141,8 @@
       "version": "1.0",
       "archive": {
         "localFileName": "FunkyPlay - Space Combat.zip",
-        "size": 5403,
-        "sha256": "e0dd7af1c1b78c6ea3e6d1a2e9dd0adc84dbc28256d6f796b69426f6944a3fbb"
+        "size": 5398,
+        "sha256": "5113803b69f6ac089a73c8ba7ce821fc681501adeae6077def6f112839d92637"
       },
       "plugins": [
         "FunkyPlay_SpaceCombat.esm"
