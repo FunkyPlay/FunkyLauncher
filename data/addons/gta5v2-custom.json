@@ -94,21 +94,6 @@
       "dependsOn": [
         "NaturalVision Enhanced"
       ]
-    },
-    "Swap Main Ride .ini": {
-      "autoWith": [
-        "Swap Main Ride"
-      ]
-    },
-    "Fumes": {
-      "dependsOn": [
-        "Bare Minimum"
-      ]
-    },
-    "Swap Main Ride": {
-      "autoWith": [
-        "Swap Main Ride .ini"
-      ]
     }
   },
   "conflictsWith": {
@@ -157,5 +142,6 @@
   "hiddenUntilPermission": [
     "Drive V",
     "Better Vehicle Deformation"
-  ]
+  ],
+  "note": "24.12: GTA V Funky with our own mods (0.2.1)"
 }
