@@ -2694,58 +2694,58 @@
       "authorId": 51893746
     },
     "FunkyPlay - Shipyard": {
-      "ru": "Свой мод FunkyPlay.",
-      "en": "My own FunkyPlay mod.",
+      "ru": "Конструктор кораблей без лишних ограничений: можно ставить больше одной кабины, реактора и генератора щита, меньше шасси, оружие и двигатели мощнее 12, модули, не прикреплённые к кораблю. Любое ограничение можно вернуть в файле настроек мода. Нужен SFSE.",
+      "en": "A ship builder with fewer limits: more than one cockpit, reactor and shield generator, fewer landing gear, weapon and engine power above 12, modules not attached to the ship. Any limit can be brought back in the mod's settings file. Requires SFSE.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Comforts": {
-      "ru": "Свой мод FunkyPlay.",
-      "en": "My own FunkyPlay mod.",
+      "ru": "Меньше упираешься в мини-игры и цены: убеждение удаётся чаще (80 / 65 / 50% вместо 60 / 45 / 30%), в замках меньше ключей для отмычки, регистрация чужого корабля стоит 40% цены вместо 84%, на верфи аванпоста продаются детали всех производителей, дышать можно без рюкзака.",
+      "en": "The minigames and prices get in the way less: persuasion succeeds more often (80 / 65 / 50% instead of 60 / 45 / 30%), locks have fewer digipick keys, registering a stolen ship costs 40% of its value instead of 84%, the outpost shipyard sells parts from all makers, and you can breathe without a backpack.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - World": {
-      "ru": "Свой мод FunkyPlay.",
-      "en": "My own FunkyPlay mod.",
+      "ru": "На живых планетах больше растений и зверей, на бедных меньше. Шагом идёшь с той же скоростью, что и NPC, спутника ждать не нужно. Сквозь тела убитых больше не пройти. В круизе корабль подлетает к планете ближе. Прицеливание из оружия транспорта не тратит кислород.",
+      "en": "Lively planets get more plants and creatures, barren ones get fewer. You walk as fast as NPCs fast-walking, so you don't wait for a companion. Dead bodies are no longer walk-through. In cruise mode your ship gets closer to planets. Aiming a vehicle weapon doesn't drain oxygen.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Fast Exit": {
-      "ru": "Свой мод FunkyPlay.",
-      "en": "My own FunkyPlay mod.",
+      "ru": "Игра закрывается сразу, когда выходишь, без долгой уборки в памяти, на которой Starfield часто зависает. Выключить можно в файле настроек мода. Нужен SFSE.",
+      "en": "The game closes at once when you quit, skipping the long memory cleanup where Starfield often hangs. You can turn it off in the mod's settings file. Requires SFSE.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - High Priority": {
-      "ru": "Свой мод FunkyPlay.",
-      "en": "My own FunkyPlay mod.",
+      "ru": "При запуске просит Windows давать Starfield больше времени процессора, как если поставить «Высокий» приоритет в диспетчере задач. Выключить можно в файле настроек мода. Нужен SFSE.",
+      "en": "On game start, asks Windows to give Starfield more CPU time, as if you set High priority in Task Manager by hand. You can turn it off in the mod's settings file. Requires SFSE.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Economy": {
-      "ru": "Свой мод FunkyPlay.",
-      "en": "My own FunkyPlay mod.",
+      "ru": "В трюмах торговых кораблей GalBank больше добычи. За космический контракт на охоту за головами с доски заданий платят 8500 кредитов вместо 2650.",
+      "en": "GalBank trade ships carry more loot. Space bounty contracts from the mission board pay 8,500 credits instead of 2,650.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Food": {
-      "ru": "Свой мод FunkyPlay.",
-      "en": "My own FunkyPlay mod.",
+      "ru": "Еда и напитки дают бонус на время, и чем дороже блюдо, тем он больше: еда прибавляет здоровье на 20 минут, безалкогольные напитки кислород на 10 минут, алкоголь убеждение на 10 минут. Лечение и другие эффекты еды не меняются.",
+      "en": "Food and drinks give a timed bonus, and the richer the dish, the bigger it is: food adds health for 20 minutes, non-alcoholic drinks add oxygen for 10 minutes, alcohol adds persuasion for 10 minutes. Healing and other food effects stay the same.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Combat": {
-      "ru": "Свой мод FunkyPlay.",
-      "en": "My own FunkyPlay mod.",
+      "ru": "Враги хуже слышат тебя из-за угла, тяжёлое снаряжение немного шумит. В бою они отвечают быстрее, стреляют чаще и метче, чаще меняют укрытие и бросают гранаты. Взрывчатка бьёт сильнее, и вражеские гранаты по тебе тоже. Для Ва'руун из Shattered Space нужно это дополнение.",
+      "en": "Enemies hear you worse around corners, and heavy gear makes a little noise. In a fight they answer faster, shoot more often and more accurately, and swap cover and throw grenades more. Explosives hit harder, and enemy grenades hit you harder too. For the Va'ruun from Shattered Space you need that expansion.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Life": {
-      "ru": "Свой мод FunkyPlay.",
-      "en": "My own FunkyPlay mod.",
+      "ru": "Прохожие в городах меньше пристают: здороваются раз в 4 минуты вместо 15 секунд, реже перебивают, чаще разговаривают друг с другом, дольше сидят, гуляют и обедают.",
+      "en": "Townsfolk bother you less: they greet you once every 4 minutes instead of every 15 seconds, interrupt less, talk to each other more, and sit, wander and have lunch longer.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Enemies": {
-      "ru": "Свой мод FunkyPlay.",
-      "en": "My own FunkyPlay mod.",
+      "ru": "Врагов больше не нужно расстреливать обоймами: у большинства меньше здоровья и брони, они быстрее, агрессивнее и разного роста. Для врагов Shattered Space и Trackers Alliance нужны эти дополнения.",
+      "en": "Enemies stop being bullet sponges: most have less health and armor, and they are faster, bolder and of varied height. For Shattered Space and Trackers Alliance enemies you need those expansions.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Space Combat": {
-      "ru": "Свой мод FunkyPlay.",
-      "en": "My own FunkyPlay mod.",
+      "ru": "Вражеские пилоты умнее и метче, делают бочки и финты, турели наводятся быстрее, ракеты бьют сильнее, редких кораблей и охотников за головами встречается больше. Игра меньше ослабляет урон по твоему кораблю.",
+      "en": "Enemy pilots are smarter and more accurate and use barrel rolls and evasive moves, turrets track faster, missiles hit harder, and rare ships and bounty hunters show up more often. The game cuts damage to your ship less.",
       "author": "FunkyPlay"
     }
   }
