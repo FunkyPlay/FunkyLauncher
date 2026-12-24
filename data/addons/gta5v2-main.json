@@ -43,8 +43,7 @@
       ],
       "enabled": false,
       "hold": {
-        "status": "linkOnly",
-        "reason": "author letter sent 24.11, waiting for reply; reminder not before 2026-12-08"
+        "status": "linkOnly"
       }
     },
     {
@@ -60,8 +59,7 @@
       ],
       "enabled": false,
       "hold": {
-        "status": "needsTest",
-        "reason": "priority Simple Mods Loader overlay vs onigiri not tested"
+        "status": "needsTest"
       }
     },
     {
@@ -1472,8 +1470,7 @@
         ]
       },
       "hold": {
-        "status": "linkOnly",
-        "reason": "author letter sent 24.11, waiting for reply; reminder not before 2026-12-08"
+        "status": "linkOnly"
       },
       "order": 20,
       "modFolder": "Drive V"
@@ -1502,8 +1499,7 @@
         ]
       },
       "hold": {
-        "status": "linkOnly",
-        "reason": "author letter sent 24.11, waiting for reply; reminder not before 2026-12-08"
+        "status": "linkOnly"
       },
       "order": 21,
       "modFolder": "Better Vehicle Deformation"

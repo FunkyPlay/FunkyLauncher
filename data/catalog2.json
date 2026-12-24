@@ -900,19 +900,19 @@
       "gameCleanup": [
         {
           "path": "red4ext/config.ini",
-          "mod": "RED4ext 1.32"
+          "mod": "RED4ext 2380 1.32"
         },
         {
           "path": "red4ext/logs",
-          "mod": "RED4ext 1.32"
+          "mod": "RED4ext 2380 1.32"
         },
         {
           "path": "bin/x64/plugins/address_library",
-          "mod": "Cyber Engine Tweaks 1.39"
+          "mod": "CET 1.39"
         },
         {
           "path": "bin/x64/plugins/cyber_engine_tweaks",
-          "mod": "Cyber Engine Tweaks 1.39"
+          "mod": "CET 1.39"
         }
       ],
       "pcCheck": {
