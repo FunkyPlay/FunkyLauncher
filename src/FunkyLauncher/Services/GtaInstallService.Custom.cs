@@ -151,7 +151,13 @@ public static partial class GtaInstallService
     /// not use (with or without NVE: Simple Mods Loader, E.R.O), or a part of another mod.
     /// </summary>
     private static bool HiddenRow(CustomData d, IReadOnlyDictionary<string, AboutEntry> about, Mod x, bool nve, IReadOnlyList<Mod> mods) =>
-        x.OnHold || In(d.Hidden, x) || (IsVariant(x, mods) ? (x.When == "nve" ? !nve : nve) : AboutOf(about, x)?.Hidden == true);
+        x.OnHold || In(d.Hidden, x) || (IsVariant(x, mods) ? (x.When == "nve" ? !nve : nve) : OtherGame(d, x, nve) || AboutOf(about, x)?.Hidden == true);
+
+    /// <summary>0.2.1: a mod of the other kind of game is no row. Without NVE the build has our own mods ("std"), with NVE the
+    /// authors' ones stay ("nve"); a mod that itself needs NVE (Benny's, GTA SPA II) still shows with its lock.</summary>
+    private static bool OtherGame(CustomData d, Mod x, bool nve) =>
+        x.When == "std" ? nve : x.When == "nve" && !nve
+            && d.Mods.FirstOrDefault(r => Named(x, r.Key)).Value?.DependsOn.Any(n => string.Equals(n, NveName, StringComparison.OrdinalIgnoreCase)) != true;
 
     /// <summary>One of two variants of the same mod (Simple Mods Loader, E.R.O): the other one has the opposite "when".
     /// A mod for NVE only (Benny's, GTA SPA II) is no variant: without NVE it shows with a lock "needs NVE".</summary>
@@ -244,6 +250,42 @@ public static partial class GtaInstallService
         if (BuildVersion(s, id) is { } v) s.InstalledVersions[VersionKey(id)] = v;
     }
 
+    public const string OldScheme = "gta5v2";
+    private static string CurrentListsFile(string game) => Path.Combine(OursDir(game), "current-lists.txt");
+    public static bool CurrentByOldLists(string game) =>
+        File.Exists(CurrentListsFile(game)) && File.ReadAllText(CurrentListsFile(game)).Trim() == OldScheme;
+
+    /// <summary>(variant "в"; we: «установленная сборка остаётся «Текущей» со своими списками и без
+    /// «Обновить» на новый состав, новая ставится рядом как «Сборка Funky» (GTA через переключение сборок)»). Funky's build
+    /// installed before our own mods came (catalog "ownModsFrom", the version of the main list) becomes "Current": nothing in
+    /// the game is touched, only its name in our notes. With NVE the set of mods is the old one, so there it is an ordinary
+    /// update. Not done when the player already has a "Current" (one slot), or in the middle of a switch. True when renamed.</summary>
+    public static bool KeepOldAsCurrent(Settings s, Modlist m, string game)
+    {
+        try
+        {
+            if (m.OwnModsFrom.Length == 0 || HasNve(game) || PendingSwitch(game) != null) return false;
+            if (!s.InstalledVersions.TryGetValue(VersionKey(BuildFunky), out var was) || was.Length == 0 || !SeparateBuild.Older(was, m.OwnModsFrom)) return false;
+            if (Directory.Exists(BuildDir(game, BuildCurrent))) return false;
+            var active = ActiveBuild(game);
+            if (active == BuildFunky && IsInstalled(game)) SetActive(game, BuildCurrent, ActiveLevel(game) ?? 0);
+            else if (active != BuildCurrent && IsShelved(game, BuildFunky) && !IsIncomplete(game, BuildFunky)) SafeFile.MoveDir(BuildDir(game, BuildFunky), BuildDir(game, BuildCurrent));
+            else return false;
+            SafeFile.WriteAllText(CurrentListsFile(game), OldScheme);
+            s.InstalledVersions.Remove(VersionKey(BuildFunky));
+            s.Save();
+            AppLog.Write($"gta: Funky's build of list {was} stays as \"Current\" (our own mods come from {m.OwnModsFrom})");
+            return true;
+        }
+        catch (Exception ex) { AppLog.Write("gta: the old build not kept as Current: " + ex.Message); return false; }
+    }
+
+    /// <summary>Funky's build in the game is from before our own mods and could not be kept as "Current" (the
+    /// player already has one): "Update" changes its set of mods, so the window asks first.</summary>
+    public static bool CrossesOwnMods(Settings s, Modlist m, string game, string id) =>
+        id == BuildFunky && m.OwnModsFrom.Length > 0 && !HasNve(game)
+        && s.InstalledVersions.TryGetValue(VersionKey(BuildFunky), out var was) && was.Length > 0 && SeparateBuild.Older(was, m.OwnModsFrom);
+
     public static Dictionary<string, bool> CustomChoices(Settings s) =>
         s.ModChoices.TryGetValue(CustomKey, out var c) ? c : s.ModChoices[CustomKey] = new(StringComparer.OrdinalIgnoreCase);
 
@@ -253,9 +295,11 @@ public static partial class GtaInstallService
         var plan = PlanOf(s, game, downloads, id, currentLevel);
         // (chat GTA 5): a whole build that waits on the disk brings back what the player once put in himself (Script Hook V):
         // it is checked in the build's own files, so he is not sent to download it again
-        if (plan != null && id != ActiveBuild(game) && IsShelved(game, id) && !IsIncomplete(game, id))
+        // what lies in the game only because of the build there now goes aside with it: it is not "done" for another build
+        if (plan != null) MarkLeaving(plan, game, downloads, id);
+        if (plan != null && id != ActiveBuild(game) && IsShelved(game, id))
             for (var i = 0; i < plan.Manual.Count; i++)
-                if (!plan.Manual[i].Done && InShelved(game, id, plan.Manual[i].Mod, plan)) plan.Manual[i] = plan.Manual[i] with { Done = true };
+                if (!plan.Manual[i].Done && InShelved(game, id, plan.Manual[i].Mod, plan)) plan.Manual[i] = plan.Manual[i] with { Done = true, Leaves = false };
         return plan;
     }
 
@@ -269,7 +313,13 @@ public static partial class GtaInstallService
             plan?.Manual.RemoveAll(m => !m.Required && m.Mod.Default == false);
             return plan;
         }
-        if (id != BuildCustom) return MakePlan(game, downloads, currentLevel);
+        if (id != BuildCustom)
+        {
+            // "Current" that was Funky's build before our own mods is shown by the lists it was installed from
+            if (!CurrentByOldLists(game)) return MakePlan(game, downloads, currentLevel);
+            try { _scheme = OldScheme; return MakePlan(game, downloads, currentLevel); }
+            finally { _scheme = null; }
+        }
         if (LoadCustom() is not { } d) return null;
         var packs = new[] { "main", "high", "heavy" }.Select(LoadPack).Where(p => p != null).Cast<Pack>().ToList();
         return MakePlan(game, downloads, 2, CustomFilter(d, CustomChoices(s), HasNve(game), packs));

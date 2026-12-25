@@ -62,7 +62,6 @@ CSEP Presents - Detour - New Town and Quest Mod
 CSEP Under The STARS
 Custom Camera
 Dak's Combat Rifle remesh REDUX
-Darker Nights
 Decal Fix
 Delightful Ivy - HD Vine Retexture - a natural and realistic green and brown plant overhaul
 Diamond City Expansion
@@ -131,12 +130,9 @@ Interiors Enhanced  - PRP 81.x Patch (Previsibines Repair Pack)
 Interiors Enhanced - Darker Ambient Light and Fog
 K-9 Harness -- Tactical Body Armor and Backpack for Dogmeat
 Laser RCW - Fallout New Vegas
-Legendary Modification
 LevelUpMenuEx
 Light Gobo Fix - F4SE
 Lighting Fixes
-Live Dismemberment
-Locksmith - Lock Your Doors 'n' Containers
 Long Loading Times Fix
 FunkyPowerLines (FunkyPlay 22.12)
 Looks Menu Customization Compendium
@@ -184,16 +180,13 @@ powerofthree's Photo Mode
 Previsibines Repair Pack Stable Branch - PRP
 Project Reality Footsteps FO4
 Project Valkyrie
-Puddle Reflection Flicker Fix
 Quartermaster
-Quieter Settlements
 Rain Bug Fix - F4SE
 Random Encounter Framework
 Random Encounter Framework Patch Hub
 Ranger Power Armor
 Real HD Face Textures 2k - Real HD Faces Textures
 Real HD Face Textures 2k - Real HD Main File
-Realistic Ragdoll Force
 Reinforcements and Retribution
 Reverb and Ambiance Overhaul
 RobCo Patcher
@@ -219,7 +212,6 @@ RU - Crafting Highlight Fix - RU
 RU - CSEP Presents - Detour - RU
 RU - CSEP Under The STARS
 RU - Custom Camera
-RU - Darker Nights RU - 1.12p1
 RU - Diamond City Expansion (RU)
 RU - Draw Calls Reducer
 RU - Dynamic Grass
@@ -244,8 +236,6 @@ RU - In The Flesh - Russian translation
 RU - Interiors Enhanced - Darker Ambient Light and Fog -RU- 2.0
 RU - K-9 Harness - Russian
 RU - Laser RCW - Fallout New Vegas - RU
-RU - Legendary Modification RUS
-RU - Locksmith - Russian Translate
 RU - LooksMenu - RU
 RU - Lots More Male Hairstyles - RU
 RU - Machineguns Rebirth
@@ -272,9 +262,7 @@ RU - Russian Assault Pack (Russian translation)
 RU - Salvage Beacons Russian Translation
 RU - Service Rifle - Russian
 RU - Settlement Menu Manager - RU
-RU - Shaikujin's Better warning for settlements being attacked - RU
 RU - Sidearms of the Wasteland - RU (ESL)
-RU - Simple FOV Slider - RU MCM
 RU - Snap'n Build 2.0 -RUS-
 RU - Sons of Steel - Brotherhood Infantry Armor - RU
 RU - Subway Runner - Revival - RU
@@ -290,7 +278,6 @@ RU - Tumbajamba's Gunner Armor Collection - RU
 RU - Unique Uniques
 RU - Unofficial Fallout 4 Patch - RUS (2.2.2a)
 RU - Upscaling
-RU - Visible Companion Affinity RUS
 RU - Vtaw Wardrobe 8
 RU - Wall Pass-Through Power Conduits (RU)
 RU - Wattz 3000 mkII Laser gun - RU
@@ -311,9 +298,7 @@ See Through Scopes
 Service Rifle
 Settlement Menu Manager
 Settlement Objects Expansion Pack
-Shaikujin's Better warning for settlements being attacked
 Sidearms of the Wasteland (Classic 10mm - Wattz 1000 - Glock 86 - 45 pistol (1911) - 9mm pistol (Hi Power) - Beretta 92)
-Simple FOV Slider
 ~ Simply Gorgy Look
 ~ Simply Gorgy Look - Piper Curie Cait
 Smooth Cell Loading - F4SE
@@ -337,7 +322,6 @@ The Eyes of Beauty Fallout Edition - Remastered
 The Light Machine Gun - Fallout New Vegas LMG
 The Plasma Defender - Fallout New Vegas Classic
 The Riot Shotgun - Fallout New Vegas
-This Made My Spline Stiff
 To Your Face FO4
 Transfer Settlements - Shareable Settlement Blueprints
 True Storms - Wasteland Edition (Thunder-Rain-Weather Redone)
@@ -347,7 +331,6 @@ Unofficial Fallout 4 Patch - UFO4P
 Upscaling
 Valentine REBORN - Nick Face Retexture - HD Synth Eyes and Teeth - Gen1 Metal Skeleton
 Vault 120
-Visible Companion Affinity
 Vivid Fallout - All in One - Textures in HD - ORIGINAL SIZE - LOWER RESOLUTION
 Vivid Fallout - LOD and Distant Detail - Far Harbor
 Vivid Fallout - LOD and Far Distant Detail - Commonwealth LOD
@@ -377,3 +360,22 @@ ZP's Brain Fungus
 ZP's Institute Console Mesh
 ZP's Interior Texture Pack
 ZP's Lootable Containers
+FunkyPuddles (FunkyPlay 25.12)
+FunkyBrutality (FunkyPlay 25.12)
+FunkyDarkNights (FunkyPlay 25.12)
+FunkyStillWires (FunkyPlay 25.12)
+FunkyVertibirds (FunkyPlay 25.12)
+FunkyAffinity (FunkyPlay 25.12)
+FunkyFOV (FunkyPlay 25.12)
+FunkyLocksmith (FunkyPlay 25.12)
+FunkyLegendary (FunkyPlay 25.12)
+FunkyRaidAlert (FunkyPlay 25.12)
+FunkyQuietSettlements (FunkyPlay 25.12)
+FunkyRagdoll (FunkyPlay 25.12)
+FunkyPuddles RU (FunkyPlay 25.12)
+FunkyVertibirds RU (FunkyPlay 25.12)
+FunkyAffinity RU (FunkyPlay 25.12)
+FunkyFOV RU (FunkyPlay 25.12)
+FunkyLocksmith RU (FunkyPlay 25.12)
+FunkyLegendary RU (FunkyPlay 25.12)
+FunkyRaidAlert RU (FunkyPlay 25.12)

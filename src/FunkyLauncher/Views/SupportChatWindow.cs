@@ -58,6 +58,9 @@ public sealed class SupportChatWindow : Window
         if (attach != null) _open.SetAttach(attach);
     }
 
+    /// <summary>the chat is open and an error report is attached to the message, not sent yet.</summary>
+    internal static bool HasReport => _open != null && _open._attach.Any(ReportPreview.IsReport);
+
     /// <summary>--shots: the open chat window.</summary>
     internal static Window? Current => _open;
 
@@ -223,9 +226,15 @@ public sealed class SupportChatWindow : Window
         if (e.Data.GetData(DataFormats.FileDrop) is string[] { Length: > 0 } f && File.Exists(f[0])) SetAttach(f[0]);
     }
 
+    /// <summary>What the support server takes (the file dialog's filter): a screenshot or a report.</summary>
+    internal static bool Accepted(string path) =>
+        Path.GetExtension(path).ToLowerInvariant() is ".png" or ".jpg" or ".jpeg" or ".zip";
+
     private void SetAttach(string path)
     {
         if (_attach.Any(x => x.Equals(path, StringComparison.OrdinalIgnoreCase))) return;
+        // a dropped or pasted file passes no file dialog: the same kinds as its filter, said at once and not as "check your internet"
+        if (!Accepted(path)) { Say(Loc.T("chat.err.kind"), Tone.Bad); return; }
         if (_attach.Count >= MaxFiles) { Say(Loc.F("chat.err.many", MaxFiles), Tone.Bad); return; }
         _attach.Add(path);
         _attachText.Text = "📎 " + string.Join(", ", _attach.Select(Path.GetFileName)) + "  ✕";

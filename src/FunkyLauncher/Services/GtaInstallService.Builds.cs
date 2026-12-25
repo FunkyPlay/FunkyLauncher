@@ -382,6 +382,39 @@ public static partial class GtaInstallService
         SafeFile.Move(src, dst);
     }
 
+    /// <summary>Does the saved original of a file go back into the game when the build is set aside (see <see cref="Shelve"/>).</summary>
+    private static bool ComesBack(string rel, string ours, Dictionary<string, string> stamps, bool updated) =>
+        IsPlayersFile(rel) || (stamps.TryGetValue(rel, out var st) && File.Exists(ours) ? StampOf(rel, ours) == st : !updated);
+
+    /// <summary>
+    /// Script Hook V in the game may belong to the build that is there now: it goes aside with that
+    /// build, and the next one was put in without it while the launcher said "Done". Such a step of another build is not done:
+    /// the player gives the archive first. A file he put in himself (not in our journal, or saved by us and going back) stays.
+    /// </summary>
+    internal static void MarkLeaving(Plan plan, string game, string downloads, string id, Func<string?>? packVersion = null)
+    {
+        var active = ActiveBuild(game);
+        // in the middle of a switch the old build has already gone: what is in the game belongs to the new one
+        if (active == null || active == id || PendingSwitch(game) is { Step: not "shelve" } || !File.Exists(InstalledList(game))) return;
+        var ours = PlusLines(File.ReadAllLines(InstalledList(game))).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var stamps = ReadStamps(StampsFile(game));
+        var was = BackupGameVersion(OursDir(game), packVersion);
+        var updated = was.Length == 0 || was != ExeVersion(game);
+        bool Stays(string file)
+        {
+            var rel = Path.GetRelativePath(game, file);
+            return !ours.Contains(rel) || File.Exists(Path.Combine(BackupDir(game), rel)) && ComesBack(rel, file, stamps, updated);
+        }
+        bool StaysAll(Mod x) => x.Install.Check.Where(c => !c.Contains("{downloads}")).All(c =>
+        {
+            var p = Expand(c, plan.Main, game, downloads, plan.Nve);
+            if (p.Contains('*')) return Directory.EnumerateFiles(Path.GetDirectoryName(p)!, Path.GetFileName(p)).Any(Stays);
+            return Directory.Exists(p) ? Directory.EnumerateFiles(p, "*", SearchOption.AllDirectories).Any(Stays) || !Directory.EnumerateFileSystemEntries(p).Any() : Stays(p);
+        });
+        for (var i = 0; i < plan.Manual.Count; i++)
+            if (plan.Manual[i].Done && !StaysAll(plan.Manual[i].Mod)) plan.Manual[i] = plan.Manual[i] with { Done = false, Leaves = true };
+    }
+
     /// <summary>
     /// The build in the game goes to builds\&lt;id&gt;: our files, the files the mods made while the game ran (scripts: the
     /// Persistence garage, the settings of script mods), the journal; the game's files come back from the backup. A saved
@@ -424,12 +457,7 @@ public static partial class GtaInstallService
             foreach (var f in Directory.EnumerateFiles(backup, "*", SearchOption.AllDirectories))
             {
                 var rel = Path.GetRelativePath(backup, f);
-                var ours = File.Exists(Path.Combine(game, rel)) ? Path.Combine(game, rel) : Path.Combine(files, rel);
-                bool good;
-                if (IsPlayersFile(rel)) good = true;
-                else if (stamps.TryGetValue(rel, out var st)) good = File.Exists(ours) ? StampOf(rel, ours) == st : !updated;
-                else good = !updated;
-                if (good) putBack.Add(rel);
+                if (ComesBack(rel, File.Exists(Path.Combine(game, rel)) ? Path.Combine(game, rel) : Path.Combine(files, rel), stamps, updated)) putBack.Add(rel);
             }
 
         // 3. our files aside; a pack NVE's list names stays where it is
@@ -609,6 +637,9 @@ public static partial class GtaInstallService
         IProgress<string> progress, CancellationToken token, Func<string?>? packVersion = null)
     {
         var s = PendingSwitch(game) ?? new Pending(ActiveBuild(game), to, "shelve", level);
+        // a new build is not begun while something the player puts in himself is missing (nothing is moved yet)
+        if (PendingSwitch(game) == null && (!IsShelved(game, to) || IsIncomplete(game, to)) && plan() is { } first && first.Blocking.Any())
+            return new(false, new() { Loc.T("gta.status.blocked") }, new(), false, null);
         if (s.Step == "shelve") ReleaseNveKept(game);
         var errors = new List<string>();
         var notRestored = new List<string>();
@@ -639,7 +670,7 @@ public static partial class GtaInstallService
         if (s.Step == "install")
         {
             var p = plan();
-            if (p == null) return new(false, new() { Loc.T("gta.status.blocked") }, notRestored, updated, null);
+            if (p == null || p.Blocking.Any()) return new(false, new() { Loc.T("gta.status.blocked") }, notRestored, updated, null); // never "Done" without Script Hook V
             inst = await InstallAsync(game, downloads, p, progress, token);
             DropClaimed(game);
             SetActive(game, s.To, s.Level);

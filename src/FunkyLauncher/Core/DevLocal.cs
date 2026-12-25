@@ -36,6 +36,9 @@ public static class DevLocal
             var rest = url[RawPrefix.Length..];
             var slash = rest.IndexOf('/'); // skip the branch or commit
             var rel = Uri.UnescapeDataString(slash >= 0 ? rest[(slash + 1)..] : rest).Replace('/', Path.DirectorySeparatorChar);
+            // the repository keeps this launcher's data in data\, whatever its folder in the branch is called
+            if (rel.StartsWith(OnlineData.DataFolder.Replace('/', Path.DirectorySeparatorChar), StringComparison.OrdinalIgnoreCase))
+                rel = Path.Combine("data", rel[OnlineData.DataFolder.Length..]);
             var file = Path.GetFullPath(Path.Combine(root, rel));
             if (!file.StartsWith(Path.GetFullPath(root), StringComparison.OrdinalIgnoreCase) || !File.Exists(file))
                 return new HttpResponseMessage(HttpStatusCode.NotFound) { RequestMessage = request };

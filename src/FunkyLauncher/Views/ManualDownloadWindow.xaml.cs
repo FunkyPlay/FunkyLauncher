@@ -87,7 +87,7 @@ public partial class ManualDownloadWindow : Window
         QueueTitle.Text = Loc.T("manual.queue");
         TiredText.Text = Loc.T("manual.tired");
         SkipButton.Content = Loc.T("manual.skip");
-        HelpHost.Content = HelpButtons.Make(this);
+        HelpHost.Content = HelpButtons.Make(this, report: true);
         CloseButton.Content = Loc.T("manual.close");
         RetryButton.Content = Loc.Lang == "en" ? "Try again" : "Повторить";
         _nexusWatch.Tick += async (_, _) => { CheckStall(); await CheckNexusRefusalAsync(); };

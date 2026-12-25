@@ -15,6 +15,7 @@ You pick a game, the launcher checks your PC, installs the modlist step by step 
 | Game / Игра | Modlist / Сборка | Game version / Версия игры |
 |---|---|---|
 | Cyberpunk 2077 + Phantom Liberty | **Neon Nights** | 2.5 |
+| Cyberpunk 2077 + Phantom Liberty | **Runner Nights** | 2.51 |
 | Starfield + Shattered Space | **Nova Nights** | 1.16.244 |
 | Fallout 4 + all 6 DLC | **Atomic Nights** | 1.11.240 |
 | Grand Theft Auto V Enhanced | Funky's modlist / Сборка Funky | 1.0.1158.16 |
@@ -28,21 +29,19 @@ Support / поддержка: Telegram [@FunkyLauncherBot](https://t.me/FunkyLau
 ## What it does
 
 - Checks the PC: the game (Steam / GOG / Epic), its version and expansions, free space, the Nexus Mods login.
-- Starfield and Fallout 4: the modlist is a list of Nexus Mods files with checksums. The launcher downloads each file from its author's Nexus Mods page under your own Nexus login (with the official `wabbajack-cli` for Premium accounts, through the built-in browser for free accounts), checks it and builds the modlist in a Mod Organizer 2 folder. Nothing is re-uploaded.
-- Cyberpunk 2077: the modlist is installed from a `.wabbajack` file with the official [Wabbajack](https://github.com/wabbajack-tools/wabbajack), downloaded from its GitHub releases; mods also come from their authors' Nexus Mods pages.
+- Starfield, Fallout 4 and Runner Nights: the modlist is a list of Nexus Mods files with checksums. The launcher downloads each file from its author's Nexus Mods page under your own Nexus login (with the official `wabbajack-cli` for Premium accounts, through the built-in browser for free accounts), checks it and builds the modlist in a Mod Organizer 2 folder. Mods are downloaded from their authors; inside the launcher there are only FunkyPlay's own files and translations and builds of a few open-source mods.
+- Cyberpunk 2077 (Neon Nights): the modlist is installed from a `.wabbajack` file with the official [Wabbajack](https://github.com/wabbajack-tools/wabbajack), downloaded from its GitHub releases; mods also come from their authors' Nexus Mods pages.
 - Free Nexus accounts: a built-in browser opens each mod page, and the launcher saves the file you download.
 - GTA V: mods go straight into the game folder; every file the launcher writes or replaces is listed and backed up, so "Restore clean game" puts the folder back exactly.
-- You choose: turn single mods of the modlist on or off, pick the graphics level for your PC, see the keys and settings of the mods ("How to play").
+- You choose: turn single mods of the modlist on or off, see the keys and settings of the mods ("How to play").
 - Starts the game with one **PLAY** button, watches for crashes and offers repair or going back to the previous modlist version.
 - Russian and English.
 
 ## Privacy / Конфиденциальность
 
-The launcher collects no personal data and has no telemetry. It goes online only for: GitHub (the modlist catalog,
-launcher updates, Mod Organizer 2 and Wabbajack downloads), our site funkylauncher.com (the news), and, when you
-install or log in, Nexus Mods. News and catalog updates can be turned off in **Settings**. Details: **[PRIVACY.md](PRIVACY.md)**.
+The launcher collects no name, email or accounts. Statistics are not sent until you allow it: it sends them without your name or email, and you can switch them off in **Settings**. On start it goes online for GitHub (the modlist catalog, a new launcher version) and our site funkylauncher.com (the news). When you install or log in, it uses GitHub and Nexus Mods. Our server is contacted when you use an online feature (support, “Report a flaw”, voting, “Mod authors”) and, if you allowed it, for statistics. News and catalog updates can be turned off in **Settings**. Details: **[PRIVACY.md](PRIVACY.md)**.
 
-Лаунчер не собирает личные данные и не отправляет статистику. Подробности в [PRIVACY.md](PRIVACY.md).
+Лаунчер не собирает имя, почту и аккаунты. Пока не разрешишь, статистика не отправляется; выключить её можно в «Настройках». Подробности в [PRIVACY.md](PRIVACY.md).
 
 ## Uninstall / Удаление
 
@@ -50,24 +49,19 @@ The launcher has no installer and does not change Windows settings.
 
 1. In the launcher: Library → **Restore clean game** for each game (takes the mod loaders out of the game folder).
 2. Delete `FunkyLauncher.exe`.
-3. Delete the modlist folders (by default `C:\Games\NeonNights`, `C:\Games\FunkyPlay-Starfield`, `C:\Games\FunkyPlay-Fallout4`).
+3. Delete the modlist folders (by default `C:\Games\NeonNights`, `C:\Games\RunnerNights`, `C:\Games\FunkyPlay-Starfield`, `C:\Games\FunkyPlay-Fallout4`, `C:\Games\FunkyPlay-GTA5`).
 4. Delete the launcher data: `%LOCALAPPDATA%\FunkyLauncher` (settings, built-in browser profile, Wabbajack copy).
 5. Optional: Wabbajack's own data `%LOCALAPPDATA%\Wabbajack` (its Nexus login).
 
 Удаление: в лаунчере «Библиотека» → «Вернуть чистую игру» для каждой игры (убирает загрузчики из папки игры),
-затем удалите `FunkyLauncher.exe`, папки сборок (по умолчанию `C:\Games\NeonNights`, `C:\Games\FunkyPlay-Starfield`,
-`C:\Games\FunkyPlay-Fallout4`) и папку `%LOCALAPPDATA%\FunkyLauncher`.
+затем удалите `FunkyLauncher.exe`, папки сборок (по умолчанию `C:\Games\NeonNights`, `C:\Games\RunnerNights`, `C:\Games\FunkyPlay-Starfield`,
+`C:\Games\FunkyPlay-Fallout4`, `C:\Games\FunkyPlay-GTA5`) и папку `%LOCALAPPDATA%\FunkyLauncher`.
 
-## Code signing policy
+## Code signing
 
-We have applied for free code signing by SignPath Foundation. Once approved, Windows releases are signed:
-*Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).*
+Windows releases are not code signed yet, so Windows may show a warning before the first start. The releases are built from this repository by GitHub Actions ([workflow](.github/workflows/release.yml)), and each exe on the release page has a `.sha256` file to check the download.
 
-- Only `FunkyLauncher.exe` built from this repository by GitHub Actions ([workflow](.github/workflows/release.yml)) is signed. Wabbajack, Mod Organizer 2 and mods are not signed by us: they come from their own authors.
-- **Team roles** (members of the [FunkyPlay](https://github.com/FunkyPlay) organization):
-  - Committers and reviewers: [Funky (@funkyzayka-maker)](https://github.com/funkyzayka-maker)
-  - Approvers (approve every signing request by hand): [Funky (@funkyzayka-maker)](https://github.com/funkyzayka-maker)
-- Privacy: see [PRIVACY.md](PRIVACY.md).
+Выпуски для Windows пока без подписи, поэтому перед первым запуском Windows может показать предупреждение. Они собираются из этого репозитория через GitHub Actions, рядом с каждым exe лежит файл `.sha256` для проверки.
 
 ## Build
 
@@ -89,6 +83,18 @@ Outside code contributions (pull requests) are not accepted for now. Found a bug
 
 ## License
 
-GPL-3.0-or-later, see [LICENSE](LICENSE). Third-party components: [licenses/THIRD-PARTY-NOTICES.txt](licenses/THIRD-PARTY-NOTICES.txt). FunkyPatcher (src/FunkyPatcher, uses Mutagen) is a separate GPL-3.0 program run as its own process. The names “Funky Launcher”, “FunkyPlay”, “Neon Nights”, “Nova Nights” and “Atomic Nights” are not covered by the license.
+GPL-3.0-or-later, see [LICENSE](LICENSE). Third-party components: [licenses/THIRD-PARTY-NOTICES.txt](licenses/THIRD-PARTY-NOTICES.txt). FunkyPatcher (src/FunkyPatcher, uses Mutagen) is a separate GPL-3.0 program run as its own process.
+
+## Names and logo / Названия и логотип
+
+The code of Funky Launcher is free software under GPL-3.0-or-later. The license does not give you rights to the names FunkyPlay, Funky Launcher, Neon Nights, Runner Nights, Nova Nights and Atomic Nights, or to the Funky Launcher logo.
+You can write that your program is based on Funky Launcher and link to funkylauncher.com.
+If you publish a changed version, give it its own name and icon and say that FunkyPlay does not make or support it. Do not present it as Funky Launcher or as a release of FunkyPlay.
+Questions: support@funkylauncher.com
+
+Код Funky Launcher свободный, лицензия GPL-3.0-or-later. Лицензия не даёт прав на названия FunkyPlay, Funky Launcher, Neon Nights, Runner Nights, Nova Nights, Atomic Nights и на логотип Funky Launcher.
+Можно писать, что ваша программа основана на Funky Launcher, и ссылаться на funkylauncher.com.
+Если вы выпускаете изменённую версию, дайте ей своё название и значок и напишите, что FunkyPlay её не делает и не поддерживает. Не выдавайте её за Funky Launcher или за выпуск FunkyPlay.
+Вопросы: support@funkylauncher.com
 
 An independent, unofficial project. Независимый неофициальный проект.

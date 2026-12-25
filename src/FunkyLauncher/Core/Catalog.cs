@@ -116,6 +116,10 @@ public sealed class Modlist
     /// <summary>the last update as the passport counts it ("What's new"), for the "Last update" plate:
     /// the number is shown only for exactly this step, never a folder count.</summary>
     [JsonPropertyName("lastUpdate")] public LastUpdateInfo? LastUpdate { get; set; }
+    /// <summary>from this version on the build has our own mods in place of authors' mods.
+    /// A build installed before it stays as "Current" with its own mods; the new one goes in beside it as "Funky's modlist"
+    /// (GTA: by switching builds). Empty = every new version updates in place. For GTA it is the version of the main list.</summary>
+    [JsonPropertyName("ownModsFrom")] public string OwnModsFrom { get; set; } = "";
     /// <summary>(27): the sites where this modlist lies (PlayGround, VGTimes, ModDB, later Nexus) — "Rate the modlist
     /// where you got it" in About lists them; a new site needs no new launcher. lang: "ru" / "en" / "" (both).</summary>
     [JsonPropertyName("sites")] public List<ModlistSite> Sites { get; set; } = new();

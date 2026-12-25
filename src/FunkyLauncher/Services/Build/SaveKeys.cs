@@ -81,7 +81,7 @@ public static class SaveKeys
         root.Children.Add(Ui.Text(Ui.T("Клавиши работают во всей Windows, пока лаунчер открыт (и свёрнут в трей). Нажми «Задать» и затем нужное сочетание; Esc: отмена, Backspace: убрать клавишу. Лучше с Ctrl или Alt, чтобы не мешать игре. Бэкап по клавише: «вручную»: такие сами не удаляются.",
             "Keys work in all of Windows while the launcher runs (also in the tray). Press \"Set\" and then the keys; Esc cancels, Backspace removes the key. Use Ctrl or Alt so it doesn't clash with the game. A backup by key is a manual one: those are never removed by themselves."), bottom: 8));
         foreach (var a in Actions) root.Children.Add(Row(root, a));
-        root.Children.Add(Ui.Text(Ui.T("Скриншот с окном выбора области: Ctrl+Alt+F12 (Funky Скрин).", "A screenshot with an area picker: Ctrl+Alt+F12 (Funky Screen)."), 12, top: 4));
+        root.Children.Add(Ui.Text(Ui.T("Скриншот с окном выбора области: Ctrl+Shift+S (Funky Скрин).", "A screenshot with an area picker: Ctrl+Shift+S (Funky Screen)."), 12, top: 4));
     }
 
     private static UIElement Row(StackPanel root, KeyAction a)

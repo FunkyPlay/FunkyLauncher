@@ -18,7 +18,7 @@ public static class PublicData
     public static readonly HashSet<string> NoteKeys = new(StringComparer.Ordinal)
     {
         "notes", "changes", "checkNote", "coreNote", "officialNote", "ruPlusNote", "iniNote", "adultNote", "mapNote",
-        "legal", "ruSource", "blockedReason", "why", "rules", "nveFiles",
+        "legal", "ruSource", "blockedReason", "why", "rules", "nveFiles", "hiddenWhy", "loadNote",
     };
 
     private static readonly Regex Sha = new("^[0-9a-fA-F]{64}$");
@@ -44,6 +44,8 @@ public static class PublicData
                 var drop = NoteKeys.Contains(k)
                     // "note": only the GTA install step's is read (Install.Note, a {ru, en} text)
                     || (k == "note" && !(parentKey == "install" && v is JsonObject))
+                    // "hold": the launcher reads only that it is there; why a mod waits is our note
+                    || (k == "reason" && parentKey == "hold")
                     // "source": only a translation delta's SHA-256 is read
                     || (k == "source" && !(v is JsonValue sv && sv.TryGetValue<string>(out var s) && Sha.IsMatch(s)));
                 if (drop) { o.Remove(k); changed = true; continue; }

@@ -115,7 +115,7 @@ public static class DiskSpace
     private static IEnumerable<(AddonArchive Archive, bool Mo2)> Besides(Settings s, Modlist m, IEnumerable<AddonMod> wanted)
     {
         if (!Mo2Profile.IsNexusList(m)) yield break;
-        if (Catalog.Mo2 is { Size: > 0 } mo2 && !File.Exists(Path.Combine(s.InstallDir(m), "ModOrganizer.exe")))
+        if (Catalog.Mo2 is { Size: > 0 } mo2 && Mo2Files.Missing(s.InstallDir(m)).Count > 0)
             yield return (new AddonArchive { LocalFileName = mo2.FileName, Size = mo2.Size, Sha256 = mo2.Sha256 }, true);
         var folders = wanted.Select(x => x.ModFolder).ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (var a in TranslationDeltaService.TranslatorArchives(s, m, folders.Contains)) yield return (a, false);

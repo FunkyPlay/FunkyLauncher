@@ -2035,44 +2035,33 @@
       ]
     },
     {
-      "id": "Simple FOV Slider",
-      "modFolder": "Simple FOV Slider",
+      "id": "FunkyFOV (FunkyPlay 25.12)",
+      "modFolder": "FunkyFOV (FunkyPlay 25.12)",
       "displayName": {
-        "ru": "Simple FOV Slider",
-        "en": "Simple FOV Slider"
+        "ru": "FunkyFOV",
+        "en": "FunkyFOV"
       },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 90072,
-        "fileId": 344312,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/90072?tab=files&file_id=344312"
-      },
-      "version": "1.1.1",
+      "nexus": {},
+      "own": true,
       "archive": {
-        "nexusFileName": "Simple FOV Slider-90072-1-1-1-1736024816.7z",
-        "localFileName": "Simple FOV Slider-90072-1-1-1-1736024816.7z",
-        "size": 6849,
-        "sha256": "e6730aad86ea02e172a24deaf59a4b8d8b514ec30c34e736949ada4e0e00c5f3"
+        "localFileName": ""
       },
       "plugins": [
-        "Simple FOV Slider.esp"
+        "FunkyFOV.esp"
       ],
       "install": {
-        "type": "copyAll",
-        "from": "Simple FOV Slider",
-        "fomod": false
-      },
-      "author": "SoleVaultBoy",
-      "guide": {
-        "menu": {
-          "ru": "Esc, затем «Настройки модов», Simple FOV Slider: угол обзора от первого и третьего лица, у Пип-Боя и терминалов, отдаление камеры.",
-          "en": "Esc, then MOD CONFIG, Simple FOV Slider: field of view in first and third person, for the Pip-Boy and terminals, camera distance."
-        }
+        "type": "bundled"
       },
       "dependsOn": [
         "Mod Configuration Menu",
         "Garden of Eden Papyrus Script Extender"
-      ]
+      ],
+      "guide": {
+        "menu": {
+          "ru": "Esc, затем «Настройки модов», FunkyFOV: угол обзора и руки с оружием от первого лица.",
+          "en": "Esc, then MOD CONFIG, FunkyFOV: field of view and first person hands and weapon."
+        }
+      }
     },
     {
       "id": "FunkyTerminals (FunkyPlay 22.12)",
@@ -2094,44 +2083,31 @@
       }
     },
     {
-      "id": "Visible Companion Affinity",
-      "modFolder": "Visible Companion Affinity",
+      "id": "FunkyAffinity (FunkyPlay 25.12)",
+      "modFolder": "FunkyAffinity (FunkyPlay 25.12)",
       "displayName": {
-        "ru": "Visible Companion Affinity",
-        "en": "Visible Companion Affinity"
+        "ru": "FunkyAffinity",
+        "en": "FunkyAffinity"
       },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 10660,
-        "fileId": 303552,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/10660?tab=files&file_id=303552"
-      },
-      "version": "4.15",
+      "nexus": {},
+      "own": true,
       "archive": {
-        "nexusFileName": "Visible Companion Affinity v4.15 EN-10660-4-15-1707914809.rar",
-        "localFileName": "Visible Companion Affinity v4.15 EN-10660-4-15-1707914809.rar",
-        "size": 10222394,
-        "sha256": "86b0d622358bf6acd6e1454663ac60dee990d650fc847b970da9a6d33b3dcca6"
+        "localFileName": ""
       },
       "plugins": [
-        "VisibleCompanionAffinity.esp"
+        "FunkyAffinity.esp"
       ],
       "install": {
-        "type": "files",
-        "map": [
-          [
-            "main/AllDLCs",
-            ""
-          ],
-          [
-            "main/data",
-            ""
-          ]
-        ],
-        "fomod": true,
-        "choices": [
-          "DLC Support: Support for all DLCs"
-        ]
+        "type": "bundled"
+      },
+      "dependsOn": [
+        "Mod Configuration Menu"
+      ],
+      "guide": {
+        "menu": {
+          "ru": "Esc, затем «Настройки модов», FunkyAffinity: назначь клавишу окна спутников.",
+          "en": "Esc, then MOD CONFIG, FunkyAffinity: set the key for the companions window."
+        }
       }
     },
     {
@@ -2226,55 +2202,22 @@
       }
     },
     {
-      "id": "Darker Nights",
-      "modFolder": "Darker Nights",
+      "id": "FunkyDarkNights (FunkyPlay 25.12)",
+      "modFolder": "FunkyDarkNights (FunkyPlay 25.12)",
       "displayName": {
-        "ru": "Darker Nights",
-        "en": "Darker Nights"
+        "ru": "FunkyDarkNights",
+        "en": "FunkyDarkNights"
       },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 191,
-        "fileId": 373121,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/191?tab=files&file_id=373121"
-      },
-      "version": "1.12p1",
+      "nexus": {},
+      "own": true,
       "archive": {
-        "nexusFileName": "Darker Nights-191-1-12p1-1762793393.7z",
-        "localFileName": "Darker Nights-191-1-12p1-1762793393.7z",
-        "size": 1204268,
-        "sha256": "c02bceab6cb32348eb8f62dba08ae35e97d5e51cbf97bd473b7dd1d9395e4691"
+        "localFileName": ""
       },
       "plugins": [
-        "DarkerNights-TrueStorms.esp",
-        "DarkerNights.esp",
-        "DarkerNightsDetection.esp"
+        "FunkyDarkNights.esp"
       ],
       "install": {
-        "type": "files",
-        "map": [
-          [
-            "0000-0003-FarHarbor-NukaWorld/Level0-DarkSky",
-            ""
-          ],
-          [
-            "0001-0003-FarHarbor-NukaWorld-TrueStorms201/Level0-DarkSky",
-            ""
-          ],
-          [
-            "ZZZZ-0001-Detection/Level0",
-            ""
-          ]
-        ],
-        "fomod": true,
-        "choices": [
-          "Darkness Level: Medium (level 3)",
-          "Misc: -",
-          "Merged DLC Patches: Far Harbor DLC, Nuka World DLC",
-          "Standalone Patches: True Storms 2.01",
-          "Detection: Automatic (Recommended)",
-          "Night Vision: Vanilla"
-        ]
+        "type": "bundled"
       }
     },
     {
@@ -3833,54 +3776,22 @@
       }
     },
     {
-      "id": "Quieter Settlements",
-      "modFolder": "Quieter Settlements",
+      "id": "FunkyQuietSettlements (FunkyPlay 25.12)",
+      "modFolder": "FunkyQuietSettlements (FunkyPlay 25.12)",
       "displayName": {
-        "ru": "Quieter Settlements",
-        "en": "Quieter Settlements"
+        "ru": "FunkyQuietSettlements",
+        "en": "FunkyQuietSettlements"
       },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 2819,
-        "fileId": 62241,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/2819?tab=files&file_id=62241"
-      },
-      "version": "",
+      "nexus": {},
+      "own": true,
       "archive": {
-        "nexusFileName": "Quieter Settlements v0.31-2819-.7z",
-        "localFileName": "Quieter Settlements v0.31-2819-.7z",
-        "size": 964486,
-        "sha256": "eab3d93f9c82b186fb1a7d5cad7e7073440de4a7cd5b3f057e3c288fbbe60ab0"
+        "localFileName": ""
       },
       "plugins": [
-        "Quieter Settlements - Contraptions.esp",
-        "Quieter Settlements - Vanilla.esp",
-        "Quieter Settlements - Wasteland Workshop.esp"
+        "FunkyQuietSettlements.esp"
       ],
       "install": {
-        "type": "files",
-        "map": [
-          [
-            "1 Vanilla/10",
-            ""
-          ],
-          [
-            "2 Wasteland Workshop DLC/10",
-            ""
-          ],
-          [
-            "3 Contraptions DLC/10",
-            ""
-          ]
-        ],
-        "fomod": true,
-        "choices": [
-          "Vanilla Game: 10% Vanilla Volume(Recommended)",
-          "Wasteland Workshop: 25% Wasteland Workshop Volume (Recommended)",
-          "Contraptions: 25% Contraptions Volume (Reccomended)",
-          "Please Endorse: -",
-          "Credit: -"
-        ]
+        "type": "bundled"
       }
     },
     {
@@ -5112,41 +5023,22 @@
       }
     },
     {
-      "id": "Legendary Modification",
-      "modFolder": "Legendary Modification",
+      "id": "FunkyLegendary (FunkyPlay 25.12)",
+      "modFolder": "FunkyLegendary (FunkyPlay 25.12)",
       "displayName": {
-        "ru": "Legendary Modification",
-        "en": "Legendary Modification"
+        "ru": "FunkyLegendary",
+        "en": "FunkyLegendary"
       },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 4042,
-        "fileId": 26290,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/4042?tab=files&file_id=26290"
-      },
-      "version": "1.75",
+      "nexus": {},
+      "own": true,
       "archive": {
-        "nexusFileName": "Legendary Modification-4042-1-75.rar",
-        "localFileName": "Legendary Modification-4042-1-75.rar",
-        "size": 1924296,
-        "sha256": "d096f3b2df1fde970ce6271251304ac366a480f7f204ae0599cfe1c8d1aed9d5"
+        "localFileName": ""
       },
       "plugins": [
-        "LegendaryModification.esp"
+        "FunkyLegendary.esp"
       ],
       "install": {
-        "type": "files",
-        "map": [
-          [
-            "English/LegendaryModification Normal/LegendaryModification.esp",
-            "LegendaryModification.esp"
-          ]
-        ],
-        "fomod": true,
-        "choices": [
-          "Select Difficulty: LegendaryModification - Normal",
-          "Optional: -"
-        ]
+        "type": "bundled"
       }
     },
     {
@@ -6049,61 +5941,41 @@
       ]
     },
     {
-      "id": "Locksmith - Lock Your Doors 'n' Containers",
-      "modFolder": "Locksmith - Lock Your Doors 'n' Containers",
+      "id": "FunkyLocksmith (FunkyPlay 25.12)",
+      "modFolder": "FunkyLocksmith (FunkyPlay 25.12)",
       "displayName": {
-        "ru": "Locksmith - Lock Your Doors 'n' Containers",
-        "en": "Locksmith - Lock Your Doors 'n' Containers"
+        "ru": "FunkyLocksmith",
+        "en": "FunkyLocksmith"
       },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 12454,
-        "fileId": 52615,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/12454?tab=files&file_id=52615"
-      },
-      "version": "1.02",
+      "nexus": {},
+      "own": true,
       "archive": {
-        "nexusFileName": "Locksmith v1.02-12454-1-02.zip",
-        "localFileName": "Locksmith v1.02-12454-1-02.zip",
-        "size": 3464,
-        "sha256": "9fbacb93ee26b5b7e65fea93328a253a17295a694b61a95f16e09ec49ad7bf4d"
+        "localFileName": ""
       },
       "plugins": [
-        "Locksmith.esp"
+        "FunkyLocksmith.esp"
       ],
       "install": {
-        "type": "copyAll",
-        "from": "Data",
-        "fomod": false
+        "type": "bundled"
       }
     },
     {
-      "id": "Shaikujin's Better warning for settlements being attacked",
-      "modFolder": "Shaikujin's Better warning for settlements being attacked",
+      "id": "FunkyRaidAlert (FunkyPlay 25.12)",
+      "modFolder": "FunkyRaidAlert (FunkyPlay 25.12)",
       "displayName": {
-        "ru": "Shaikujin's Better warning for settlements being attacked",
-        "en": "Shaikujin's Better warning for settlements being attacked"
+        "ru": "FunkyRaidAlert",
+        "en": "FunkyRaidAlert"
       },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 4106,
-        "fileId": 54946,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/4106?tab=files&file_id=54946"
-      },
-      "version": "5.1",
+      "nexus": {},
+      "own": true,
       "archive": {
-        "nexusFileName": "SkjAlert V5.1-4106-5-1.7z",
-        "localFileName": "SkjAlert V5.1-4106-5-1.7z",
-        "size": 953,
-        "sha256": "a6bbf3c2cb208e7fdc4569ebb53efd3f6819c19e7a5d3fc83b328c18b54ed2ea"
+        "localFileName": ""
       },
       "plugins": [
-        "SkjAlert_All_DLC.esp"
+        "FunkyRaidAlert.esp"
       ],
       "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false
+        "type": "bundled"
       }
     },
     {
@@ -7083,34 +6955,26 @@
       ]
     },
     {
-      "id": "Puddle Reflection Flicker Fix",
-      "modFolder": "Puddle Reflection Flicker Fix",
+      "id": "FunkyPuddles (FunkyPlay 25.12)",
+      "modFolder": "FunkyPuddles (FunkyPlay 25.12)",
       "displayName": {
-        "ru": "Puddle Reflection Flicker Fix",
-        "en": "Puddle Reflection Flicker Fix"
+        "ru": "FunkyPuddles",
+        "en": "FunkyPuddles"
       },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 62207,
-        "fileId": 243490,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/62207?tab=files&file_id=243490"
-      },
-      "version": "1.1",
+      "nexus": {},
+      "own": true,
       "archive": {
-        "nexusFileName": "Simple Puddle Reflection Flicker Fix-62207-1-1-1657941209.rar",
-        "localFileName": "Simple Puddle Reflection Flicker Fix-62207-1-1-1657941209.rar",
-        "size": 16151,
-        "sha256": "5e39d9161b46758deef38dfecb23489bf15532b9015467f3d1c59f09e6da2d1c"
+        "localFileName": ""
       },
       "plugins": [
-        "PuddleReflectionFix.esp"
+        "FunkyPuddles.esp"
       ],
       "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false
+        "type": "bundled"
       },
-      "author": ""
+      "dependsOn": [
+        "Previsibines Repair Pack Stable Branch - PRP"
+      ]
     },
     {
       "id": "Fixed Alpha Maps",
@@ -9169,6 +9033,25 @@
           "ru": "ПКМ и СКМ это правая и средняя кнопки мыши. Клавиши меняются в F4SE\\Plugins\\LooksMenuOrbitCamera.ini.",
           "en": "Keys are changed in F4SE\\Plugins\\LooksMenuOrbitCamera.ini."
         }
+      }
+    },
+    {
+      "id": "FunkyVertibirds (FunkyPlay 25.12)",
+      "modFolder": "FunkyVertibirds (FunkyPlay 25.12)",
+      "displayName": {
+        "ru": "FunkyVertibirds",
+        "en": "FunkyVertibirds"
+      },
+      "nexus": {},
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "plugins": [
+        "FunkyVertibirds.esp"
+      ],
+      "install": {
+        "type": "bundled"
       }
     }
   ]

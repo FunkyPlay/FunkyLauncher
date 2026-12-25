@@ -11,6 +11,68 @@ internal static class RunnerTests
 {
     public static void Run(string data)
     {
+        // Support, a player's report: Neon Nights 0.1.12 stood in a folder that Runner Nights pointed to as well. The launcher took
+        // it for Runner Nights installed (PLAY on game 2.51 with the 2.50 mods) and found none of its lists there
+        {
+            var wasCat = Catalog.Items.ToList();
+            var wasLists = Addons.InstalledListsDir;
+            try
+            {
+                Catalog.SetForTests(BuildChoiceTests.CatalogLists());
+                var neon = Catalog.Find("neon-nights")!; var runner = Catalog.Find("neon-nights-251")!; var fo = Catalog.Find("fallout4")!;
+                Directory.CreateDirectory(OnlineData.AddonsCache);
+                foreach (var f in Directory.GetFiles(Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons"), "neon-nights-251-*.json"))
+                    File.Copy(f, Path.Combine(OnlineData.AddonsCache, Path.GetFileName(f)), true);
+                var dir = Path.Combine(data, "shared-neon");
+                Directory.CreateDirectory(Path.Combine(dir, ModlistRollback.ListsName));
+                File.WriteAllText(Path.Combine(dir, "ModOrganizer.exe"), "");
+                foreach (var k in new[] { "main", "order" }) File.WriteAllText(Path.Combine(dir, ModlistRollback.ListsName, $"neon-nights-{k}.json"), "{}");
+                var s = new Settings();
+                s.InstallDirs["neon-nights"] = dir; s.InstallDirs["neon-nights-251"] = dir; s.InstallDirs["fallout4"] = dir;
+                s.MarkInstalled(neon, dir, "0.1.12", notify: false);
+                Addons.InstalledListsDir = id => Catalog.Find(id) is { } il ? ModlistRollback.InstalledLists(s, il) : null;
+                T.True("239 Neon Nights in the folder: Neon Nights is installed there", s.IsInstalled(neon) && s.InstalledVersion(neon) == "0.1.12");
+                T.True("239a ...and Runner Nights pointed to the same folder is not (no PLAY, no version, no update)",
+                    !s.IsInstalled(runner) && s.InstalledVersion(runner) == null && !s.NewerVersion(runner));
+                T.True("239b ...nor a found folder to check and use, nor an install to continue", !s.FoundUnknown(runner) && !s.Interrupted(runner));
+                T.True("239c the same for a modlist of another game pointed there", !s.IsInstalled(fo) && !s.FoundUnknown(fo));
+                T.True("239d Runner Nights reads its own lists, not \"no list\" by Neon's folder", ModlistRollback.InstalledLists(s, runner) == null
+                    && Addons.Base("neon-nights-251") != null && Addons.Order("neon-nights-251") != null);
+                T.True("239e the folder is named as another modlist's: for Runner Nights and Fallout 4, not for Neon Nights",
+                    Settings.OtherModlistIn(dir, runner.Id) && Settings.OtherModlistIn(dir, fo.Id) && !Settings.OtherModlistIn(dir, neon.Id));
+                var rows = SystemCheck.RunAllAsync(s, runner, CancellationToken.None).GetAwaiter().GetResult();
+                T.True("239i the install page says the folder does not fit and why (an error row: INSTALL does not start)",
+                    rows.Any(r => r.State == FunkyLauncher.Services.CheckState.Error && r.Title == Loc.T("check.folder.bad") && r.Hint == Loc.T("inst.wj.overinstall")));
+                var wasOf = Modlist.InstallDirOf;
+                Modlist.InstallDirOf = x => s.InstallDir(x);
+                try
+                {
+                    string said;
+                    try { SystemCheck.EnsureGameReadyAndGetAsync(runner, CancellationToken.None).GetAwaiter().GetResult(); said = ""; }
+                    catch (Exception e) { said = e.Message; }
+                    T.Is("239j ...and an install started anyway stops before anything is written", said, Loc.T("inst.wj.overinstall"));
+                }
+                finally { Modlist.InstallDirOf = wasOf; }
+                // a marker of an old launcher (no id in it) and one with an id the catalog does not know stay "installed", as before
+                File.WriteAllText(Path.Combine(dir, Settings.MarkerName), "{}");
+                T.True("239f a marker without an id counts for the modlist pointed there, as before", s.IsInstalled(runner) && s.IsInstalled(neon));
+                File.WriteAllText(Path.Combine(dir, Settings.MarkerName), "{\"modlist\":\"some-old-name\",\"version\":\"1\"}");
+                File.SetLastWriteTimeUtc(Path.Combine(dir, Settings.MarkerName), DateTime.UtcNow.AddSeconds(5));
+                T.True("239g a marker with an id the catalog does not know too", s.IsInstalled(runner));
+                // an install whose own lists folder lost this modlist's lists: the current lists, never "the server did not answer"
+                var own = Path.Combine(data, "runner-own");
+                Directory.CreateDirectory(Path.Combine(own, ModlistRollback.ListsName));
+                File.WriteAllText(Path.Combine(own, "ModOrganizer.exe"), "");
+                s.InstallDirs["neon-nights-251"] = own;
+                s.MarkInstalled(runner, own, runner.Version, notify: false);
+                T.True("239h an installed build whose lists folder has no lists of it reads the current ones",
+                    s.IsInstalled(runner) && ModlistRollback.InstalledLists(s, runner) == null && Addons.Base("neon-nights-251") != null);
+            }
+            finally { Addons.InstalledListsDir = wasLists; Catalog.SetForTests(wasCat); }
+        }
+        // what a loader mod leaves in the game folder is cleaned only under the very name its loader files are listed by
+        T.Is("240 every game-folder cleanup entry names a mod of the same modlist's loaders (else it is never cleaned)",
+            string.Join(", ", BuildChoiceTests.CatalogLists().SelectMany(m => m.GameCleanup.Where(c => m.GameLoaders.All(l => l.Mod != c.Mod)).Select(c => m.Id + ": " + c.Mod)).Distinct()), "");
         // MO2's Cyberpunk plugin removes overwrite\r6\cache without checking it is there;
         // the launcher keeps an empty one for both Cyberpunk builds, on install and before every MO2 start; other games get none
         {
@@ -144,6 +206,20 @@ internal static class RunnerTests
             T.True("217h the text of the question names it too", Variants.Say("variant.switch.text", runner, "2.51", Variants.Label(runner), "2.5").Contains("есть сборка «Runner Nights»"));
             Variants.Pick(has, runner);
             T.True("217i \"yes\": Runner Nights is opened, Neon Nights stays installed", has.SelectedId == "neon-nights-251" && has.IsInstalled(neon));
+            // "The game was updated" gives one piece of advice: the other modlist when there is one, "wait" when there is none
+            foreach (var lg in new[] { "ru", "en" })
+            {
+                var lgWas = Loc.Lang; Loc.Set(lg);
+                try
+                {
+                    var withOther = SystemCheck.UpdatedText(neon, "2.51"); var none = SystemCheck.UpdatedText(neon, "9.99");
+                    T.True($"217j1 {lg}: game updated, a modlist for it exists: it is named, no \"wait\"", withOther.Contains(Loc.F("play.version.other", "Runner Nights")) && !withOther.Contains(Loc.T("play.version.wait")));
+                    T.True($"217j2 {lg}: game updated, no modlist for it: only \"wait\"", none.Contains(Loc.T("play.version.wait")) && !none.Contains("Runner Nights"));
+                    T.True($"217j3 {lg}: the tip about auto-update and the question stay in both", new[] { withOther, none }.All(x => x.Contains(lg == "ru" ? "выключи автообновление" : "turn off automatic updates") && x.Contains(lg == "ru" ? "Всё равно запустить?" : "Launch anyway?") && x.Contains("2.5")));
+                    T.True($"217j4 {lg}: the \"wait\" sentence is inside the text it is cut from", Loc.T("play.version.text").Contains(Loc.T("play.version.wait")));
+                }
+                finally { Loc.Set(lgWas); }
+            }
             T.True("217j the wrong game version: the hint sends to the Library", SystemCheck.OtherHint(neon, "2.51", runner).Contains("Runner Nights") && SystemCheck.OtherHint(neon, "2.51", runner).Contains("Библиотек"));
 
             // a player of the 2.51 beta: the shared tile stood for it

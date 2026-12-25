@@ -278,22 +278,6 @@
    ]
   },
   {
-   "modFolder": "Breathe Without Backpacks",
-   "plugin": "BreatheWithoutBackpack.esm",
-   "source": "f906cdd75dade6a4d8625b658c2dd39d692b1d7b0d5cb45ac5c1c58cfda3d235",
-   "result": "a7329a967eeb283f148f0c11f0d7fef313137c509ec5c28b3c0c96c395169cbd",
-   "delta": "BreatheWithoutBackpack.esm.fprd",
-   "deltaSha256": "c8761fe3cfa5da27becb472782de3d66c9fc5aa652cb66578950e2d3a6282714",
-   "content": "1f7f0439b70034f12338096c4a5e530789594c28c75bfdea899653a66ef05e22",
-   "more": [
-    {
-     "modFolder": "Segnet - Russian translation",
-     "file": "Strings/starfield_ru.STRINGS",
-     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
-    }
-   ]
-  },
-  {
    "modFolder": "Chameleon Improved - CI - Chameleon Improved",
    "plugin": "ChameleonImproved.esm",
    "source": "ec9ae25c09b7357326f97e450e0e38c808cebd3be2cc2e5589dc18f405f23e56",
@@ -550,22 +534,6 @@
    "delta": "Eit_Clothiers_Z_legendaryPatch.esm.fprd",
    "deltaSha256": "e707e24659af574b405b4f7aff1d1cc126e67d7f8ea09ffcc0222b63a39bdfcb",
    "content": "984a621cd19a5f04e47a2e0cf2b7f77feeba60e9be4eec640f447be2ccdf1142",
-   "more": [
-    {
-     "modFolder": "Segnet - Russian translation",
-     "file": "Strings/starfield_ru.STRINGS",
-     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
-    }
-   ]
-  },
-  {
-   "modFolder": "El Jefe Space Combat AI",
-   "plugin": "El Jefe Space Combat AI.esm",
-   "source": "cd398461ed1821d85aa20c7e20a1e1f0f78b20a33dd9599fbef9f0b345e5507d",
-   "result": "a7cc491096188c7e452bb4c6ea084e00400c2a2c1ccc872e343fdfea8d1f49f1",
-   "delta": "El Jefe Space Combat AI.esm.fprd",
-   "deltaSha256": "41dad3fde695db39cc310e31c386b99f40bbd23d4d2a2bb4ffe33e7ffc539721",
-   "content": "d981cca9f53f477cf8cea9c80a14161dda029f899a8602a26526ba2eba0cd625",
    "more": [
     {
      "modFolder": "Segnet - Russian translation",
@@ -840,32 +808,6 @@
    ]
   },
   {
-   "modFolder": "Gluttony - Food and Drink Overhaul - Gluttony",
-   "plugin": "Gluttony.esm",
-   "source": "d7a99fec56f0e3dd1d54e332df3b330ec2679ede2bbc3d2b983f3e893a450828",
-   "result": "b959a217fd5651f8a0921d5f02eea0ea696ffabb5d580873915eb2ed8a4e2bf7",
-   "delta": "Gluttony.esm.fprd",
-   "deltaSha256": "1f4465eb85f2d443c096f2638ce9e14aea9b4e20f54d2a6cb5de85305c9cabab",
-   "content": "f5be90bcb9b4308f22d83067ba2078365e58bc76def106867f661c628a2949c9",
-   "more": [
-    {
-     "modFolder": "Segnet - Russian translation",
-     "file": "Strings/starfield_ru.STRINGS",
-     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
-    },
-    {
-     "modFolder": "Segnet - Russian translation",
-     "file": "Strings/starfield_ru.DLSTRINGS",
-     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
-    },
-    {
-     "modFolder": "Segnet - Russian translation",
-     "file": "Strings/blueprintships-starfield_ru.STRINGS",
-     "sha256": "6fbba4f203bd3df4893c678f53031a284de226ff66170210eac91122b6f75639"
-    }
-   ]
-  },
-  {
    "modFolder": "Graf's Habs - Nova Galactic 1x1s",
    "plugin": "GrafsHabs-Nova1x1.esm",
    "source": "0941d2212eaface501dbc62c5a4461c8ba19ad905ea2b1f3b7545da6088f50a3",
@@ -911,64 +853,6 @@
    "deltaSha256": "ec958625e8cbba0faef5b073dd0982e2eaa05af852874c8a0011bf6506d6fb2c",
    "content": "04ecc6c0c3a0350e7ddb52148949c0e30de465ae974dcf36c419a763f984c433",
    "more": [
-    {
-     "modFolder": "Segnet - Russian translation",
-     "file": "Strings/starfield_ru.STRINGS",
-     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
-    }
-   ]
-  },
-  {
-   "modFolder": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies",
-   "plugin": "GroundedEnemies.esm",
-   "source": "895b48badc7b5079d0e6b850ef46191b50fc70b5476e8cdb0dc0be7d7983b08f",
-   "result": "1693c4ca0c3fba0b45f4fe1fdd30646b7fe96486fc0e964d93e1e7ecd9def5ef",
-   "delta": "GroundedEnemies.esm.fprd",
-   "deltaSha256": "bd0a2bd3fb089d2a6530fb8eada6461c41bff418284f72bc71de69b4b8b59ed1",
-   "content": "4ea99a92b818e52d5348af5eb0cec87277cc602f70747e474f069f006a3106e2",
-   "more": [
-    {
-     "modFolder": "Segnet - Russian translation",
-     "file": "Strings/starfield_ru.STRINGS",
-     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
-    }
-   ]
-  },
-  {
-   "modFolder": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies SS DLC",
-   "plugin": "GroundedEnemiesSS.esm",
-   "source": "da124409db58b4c450aa0b306ba52bd4046a56a55c66fd73e35cf45059cbb2a4",
-   "result": "8f36a08cece53e2c1cc89ee52d7127a3d8fc4b688ca36010adaeec97d9f0aeab",
-   "delta": "GroundedEnemiesSS.esm.fprd",
-   "deltaSha256": "5757bba7f5930ddf01345e4a7cb42ba08f3fe4ed995e4b69b63cde5b6a2f9481",
-   "content": "484e5eda784976c2852e3e5ea0b62932a19ab5e144a9bd8a6f05f1245234e73a",
-   "more": [
-    {
-     "modFolder": "Segnet - Russian translation",
-     "file": "Strings/starfield_ru.STRINGS",
-     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
-    },
-    {
-     "modFolder": "Segnet - Russian translation",
-     "file": "Strings/shatteredspace_ru.STRINGS",
-     "sha256": "bced02faa675c24b015a940ae672b0071b4a089bcb3cf19c20e0b32a39b7cd49"
-    }
-   ]
-  },
-  {
-   "modFolder": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies TA DLC",
-   "plugin": "GroundedEnemiesTA.esm",
-   "source": "7463b6d2f4f8d195c41954330c57331472f69e6ab8770caded795b298629e84b",
-   "result": "3636ae7d0e0a1631b12774647e654cbb9552836e63adcbcc602b650844c5a95b",
-   "delta": "GroundedEnemiesTA.esm.fprd",
-   "deltaSha256": "6ce8513bc01a295353a3a734ecfaa67158935745245ca05e774043c99bd0cd36",
-   "content": "8bce9c8203918d9e54d697f8b7aff9f387276413fc0a22b4a3504442cecc1f55",
-   "more": [
-    {
-     "modFolder": "Segnet - Russian translation",
-     "file": "Strings/sfbgs050_ru.STRINGS",
-     "sha256": "7eb7e64bdb2650d7a7cb796fda3bb43de97655de6e5807576e84ffe9a4edb40d"
-    },
     {
      "modFolder": "Segnet - Russian translation",
      "file": "Strings/starfield_ru.STRINGS",
@@ -1684,22 +1568,6 @@
    ]
   },
   {
-   "modFolder": "Outpost Shipbuilder Unlocked",
-   "plugin": "OutpostShipbuilderUnlocked.esm",
-   "source": "d241d23ba6aa936a1bb1f1be59a8f7740a65ad817813f676ce37d8eaf62cee7f",
-   "result": "82cb8137e8758a85120bb91f6e5c5d59a7750fa20fa0a29fb556ed45caea4793",
-   "delta": "OutpostShipbuilderUnlocked.esm.fprd",
-   "deltaSha256": "4b1a6e652ffe63b69fca9a38ebc85a0389e7747f890eb53b0b9d93d89b05a1e0",
-   "content": "cbb780765bd9a8495390d41321cf1752f5f3d18abeab6c4bfe0770e2d6b84d6d",
-   "more": [
-    {
-     "modFolder": "Segnet - Russian translation",
-     "file": "Strings/starfield_ru.STRINGS",
-     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
-    }
-   ]
-  },
-  {
    "modFolder": "Owl Tech Ship Living - OwlTech_Ship_Living",
    "plugin": "OwlTech_Habs_Ship_Living.esm",
    "source": "3c4c4d7782a36670e6c23c639a49b96ab707c748a1918d18bd3a5bd3a875b5e5",
@@ -2332,22 +2200,6 @@
    "delta": "Scared of Shooting.esm.fprd",
    "deltaSha256": "6dd4c6c559c62e16f0fe93d645f8a8a218a4e35649fd6851235c1dca2541ed0f",
    "content": "7033a90bd64b739cada7fae64bd72cde8ece24de80b2c63ac8b6b4de2789eceb"
-  },
-  {
-   "modFolder": "Better Piracy - GalBank Ships Have More Loot",
-   "plugin": "ScientificGorillaBetterGalbankShipLoot.esm",
-   "source": "6b6834ec649f719ff4a61e7028005cc49e0fb0e920367d69b931f1f126e9626a",
-   "result": "bd123cdabcfe2da91e6ca1cc08be31d9b50ec15fde36bf7444f0dfb786030e47",
-   "delta": "ScientificGorillaBetterGalbankShipLoot.esm.fprd",
-   "deltaSha256": "368505e8a96d0e3d6dde8c2120dedd532aafb457cb8c75e6fdc971f1ff644db7",
-   "content": "2c74de310adfc72aa21ace719599a925a8fc7cbe951d209b115bf5136db74d59",
-   "more": [
-    {
-     "modFolder": "Segnet - Russian translation",
-     "file": "Strings/starfield_ru.STRINGS",
-     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
-    }
-   ]
   },
   {
    "modFolder": "Arasaka Shingen (Homing bullets) - Shingen",

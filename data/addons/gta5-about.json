@@ -2,7 +2,7 @@
   "schema": 1,
   "modlistId": "gta5v2",
   "kind": "about",
-  "generated": "2026-12-17",
+  "generated": "2026-12-24",
   "mods": {
     "Script Hook V": {
       "ru": "Основа для модов-скриптов, без неё они не запускаются. Скачиваешь сам по ссылке, в комплекте простой трейнер на F4.",
@@ -28,8 +28,8 @@
         "ram": "low"
       },
       "ourNote": {
-        "ru": "Без NVE мы включаем в TweaksV загрузку открытых архивов RPF (как OpenRPF) и сразу сюжетный режим при запуске, свою папку mods у него выключаем: моды из папки подгружает Simple Mods Loader. С NVE это делает сам NVE, и эти части выключены. Где: TweaksV.ini, разделы [RAGEOPENV] и [STRAIGHTTOSTORYMODE].",
-        "en": "Without NVE we switch on TweaksV's loading of open RPF archives (like OpenRPF) and the straight-to-story start, and switch off its own mods folder: Simple Mods Loader loads that folder. With NVE, NVE does this and these parts are off. Where: TweaksV.ini, sections [RAGEOPENV] and [STRAIGHTTOSTORYMODE]."
+        "ru": "Без NVE лаунчер включает в TweaksV загрузку открытых архивов RPF (как OpenRPF) и сразу сюжетный режим при запуске, свою папку mods у него выключает: моды из папки подгружает Simple Mods Loader. С NVE это делает сам NVE, и эти части выключены. Где: TweaksV.ini, разделы [RAGEOPENV] и [STRAIGHTTOSTORYMODE].",
+        "en": "Without NVE the launcher switches on TweaksV's loading of open RPF archives (like OpenRPF) and the straight-to-story start, and switches off its own mods folder: Simple Mods Loader loads that folder. With NVE, NVE does this and these parts are off. Where: TweaksV.ini, sections [RAGEOPENV] and [STRAIGHTTOSTORYMODE]."
       }
     },
     "ScriptHookVDotNet Enhanced": {
@@ -56,8 +56,8 @@
       ]
     },
     "LemonUI": {
-      "ru": "Библиотека меню: через неё свои окна рисуют Benny's, Premium Deluxe Motorsport и Fronts and Rivals. Сама по себе на экране ничего не меняет.",
-      "en": "A menu library used by Benny's, Premium Deluxe Motorsport and Fronts and Rivals. On its own it changes nothing on screen.",
+      "ru": "Библиотека меню: через неё другие моды рисуют свои окна. Сама по себе на экране ничего не меняет.",
+      "en": "A menu library: other mods use it to draw their own windows. On its own it changes nothing on screen.",
       "author": "justalemon",
       "page": "https://github.com/LemonUIbyLemon/LemonUI",
       "load": {
@@ -68,8 +68,8 @@
       "authorChecked": "github.com/LemonUIbyLemon/LemonUI 17.12: justalemon, 769 of ~800 commits"
     },
     "Simple Mods Loader": {
-      "ru": "Подгружает файлы модов из отдельной папки и не трогает файлы игры. Через него встают звуки, машины и пакеты.",
-      "en": "Loads mod files from a separate folder without touching game files. Sounds, cars and packs go in through it.",
+      "ru": "Подгружает файлы модов из отдельной папки и не трогает файлы игры.",
+      "en": "Loads mod files from a separate folder and does not touch the game files.",
       "author": "NativeCoder",
       "authorId": 252823282,
       "page": "https://www.nexusmods.com/gta5enhanced/mods/1115",
@@ -719,8 +719,7 @@
         "gpu": "low",
         "ram": "low"
       },
-      "hidden": true,
-      "hiddenWhy": "нет письменного разрешения DarkenHunter47 (письмо 24.11, ответа нет); без сведения с Dispatch V затирает его файлы"
+      "hidden": true
     },
     "Better Vehicle Deformation": {
       "ru": "Машины мнутся и разваливаются от ударов сильнее.",
@@ -733,8 +732,7 @@
         "gpu": "low",
         "ram": "low"
       },
-      "hidden": true,
-      "hiddenWhy": "ставится только через сведение с Drive V (выключено), сам по себе ничего не кладёт; автор требует NVE"
+      "hidden": true
     },
     "NaturalVision Enhanced": {
       "ru": "Новая графика: свет, погода, небо, дороги. Ставишь сам с сайта автора, после этого открываются машины и пакеты для NVE. По умолчанию выключен. С набором модов, где стояли NVE, SPA II и Benny's, игра дважды вылетала, причина не найдена.",
@@ -927,6 +925,286 @@
       "load": {
         "cpu": "low",
         "gpu": "medium",
+        "ram": "low"
+      }
+    },
+    "FunkyTaxi": {
+      "ru": "Подработка таксистом в любой машине: забираешь пассажиров и везёшь по адресу. Смена начинается клавишей O.",
+      "en": "Taxi jobs in any car: pick up passengers and drive them to the address. Start a shift with the O key.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyCrew": {
+      "ru": "Зовёшь прохожего в свою команду: подойди и нажми E. Shift+E распускает всех.",
+      "en": "Recruit a passer-by into your crew: walk up and press E. Shift+E dismisses everyone.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyCarjack": {
+      "ru": "Часть припаркованных машин заперта. Держишь F, и замок вскрывается, круг у двери показывает ход. Коротко нажал F: разбиваешь стекло. Может сработать сигнализация, прохожие могут позвать полицию.",
+      "en": "Some parked cars are locked. Hold F to pick the lock, a ring by the door shows the progress. Tap F to smash the window. The alarm may go off, and witnesses may call the cops.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyMyRide": {
+      "ru": "Своя личная машина у Майкла, Франклина и Тревора. За рулём Page Up делает машину личной, цвет и тюнинг запоминаются. Пешком Page Up вызывает её к тебе.",
+      "en": "A personal car for Michael, Franklin and Trevor. In a car, Page Up makes it your ride and remembers the paint and tuning. On foot, Page Up brings it to you.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyArmy": {
+      "ru": "На пяти звёздах за тобой приходит армия: джипы с солдатами, танк, вертолёт. Pause включает и выключает мод.",
+      "en": "At five stars the army comes for you: jeeps with soldiers, a tank, a helicopter. Pause turns the mod on or off.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyHud": {
+      "ru": "Прячет и возвращает весь интерфейс на F12, удобно для кадров.",
+      "en": "Hides and brings back the whole HUD on F12, handy for screenshots.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkySilencer": {
+      "ru": "Глушитель надевается и снимается клавишей K, когда ты пешком.",
+      "en": "Put the suppressor on or take it off with the K key while on foot.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyBlinkers": {
+      "ru": "Поворотники и аварийка за рулём: J, L и K.",
+      "en": "Blinkers and hazard lights while driving: J, L and K.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyBrakeHold": {
+      "ru": "Держишь тормоз, и машина останавливается и стоит, а не едет сразу назад.",
+      "en": "Hold the brake and the car stops and stays put instead of going straight into reverse.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyKeepEngine": {
+      "ru": "Нажал F дважды: вышел из машины, а мотор, фары и радио работают. Одно нажатие работает как обычно.",
+      "en": "Press F twice to get out with the engine, lights and radio still on. A single press works as usual.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyCamShake": {
+      "ru": "Лёгкая тряска камеры, как съёмка с рук.",
+      "en": "A light camera shake, like a handheld shot.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyFists": {
+      "ru": "Драка на кулаках длится дольше: противник не падает с одного удара.",
+      "en": "Fist fights last longer: nobody drops from one punch.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyRumble": {
+      "ru": "Геймпад дрожит за рулём от мотора, скорости и ударов. Работает, только когда играешь на геймпаде.",
+      "en": "The gamepad rumbles from the engine, speed and crashes while driving. Works only when you play on a gamepad.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyFuel": {
+      "ru": "Бак пустеет на ходу. Все заправки отмечены на карте, у колонки держишь E, деньги списываются за литры.",
+      "en": "The tank drains as you drive. Every gas station is on the map; hold E at the pump and pay per litre.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyGarage": {
+      "ru": "Твои машины стоят там, где ты их оставил, и после перезагрузки тоже. В машине F7 ставит её в гараж, пешком F7 открывает список, и машину подают рядом. У каждого героя свои машины.",
+      "en": "Your cars stay where you left them, even after a reload. In a car, F7 puts it in the garage; on foot, F7 opens the list and the car is brought to you. Each character has their own cars.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyTrafficColors": {
+      "ru": "Машины на дорогах стали разноцветнее.",
+      "en": "Traffic comes in many more colors.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyBusiness": {
+      "ru": "Бизнесы по всему штату: магазины одежды, парикмахерские, тату-салоны, оружейные, мастерские, мойки. Подходишь пешком, нажимаешь Y и покупаешь. Доход приходит каждый игровой день в полночь.",
+      "en": "Businesses across the state: clothing stores, barbers, tattoo parlors, gun shops, garages, car washes. Walk up, press Y and buy. Income arrives every in-game day at midnight.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyDispatch": {
+      "ru": "На розыске полиция жёстче: с каждой звездой больше машин, потом вертолёт, спецназ и кордоны с шипами на дороге. В городе приезжает полиция, за городом шерифы.",
+      "en": "A tougher police response: more cars with every star, then a helicopter, SWAT and spike strip roadblocks ahead. City police in town, sheriffs out in the county.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyCombat": {
+      "ru": "Враги в бою прячутся в укрытия, перебегают и заходят сбоку. Полиция должна тебя видеть: спрятался, и звёзды становятся серыми, начинаются поиски.",
+      "en": "Enemies take cover, move between cover and flank you. The police have to see you: break line of sight and the stars turn grey while they search.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyWounds": {
+      "ru": "Люди по-разному реагируют на ранения. Ранен в ногу: падает и потом хромает. В руку: может выронить оружие. Тяжело ранен: лежит и отстреливается. Безоружные прохожие поднимают руки. Крови мод не добавляет.",
+      "en": "People react to wounds in different ways. Shot in the leg: they fall and then limp. In the arm: they may drop the weapon. Badly hurt: they lie on the ground and keep shooting. Unarmed bystanders put their hands up. No extra blood.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkySpeedo": {
+      "ru": "Круглый спидометр в правом нижнем углу: скорость, передача, бак, мотор и кузов. В км/ч или милях. Клавиша ] прячет и показывает его.",
+      "en": "A round speedometer in the bottom-right corner: speed, gear, fuel, engine and body. In km/h or mph. The ] key hides and shows it.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyNeeds": {
+      "ru": "Еда, вода и сон. Включаются в меню на F11 (сначала выключены). Еду покупаешь у кассы в магазине клавишей U, магазины отмечены на карте. Часть еды можно убрать в карман, он открывается на \\.",
+      "en": "Food, water and sleep. Turn them on in the F11 menu (they start off). Buy food at a store counter with U; stores are on the map. You can keep some in your pocket, opened with \\.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyTurf": {
+      "ru": "Районы держат Ballas, Vagos и The Lost, они отмечены на карте цветом банды. Отбиваешь район в бою, и он приносит деньги каждую полночь. Банды иногда приходят его вернуть. Меню на клавише [.",
+      "en": "Ballas, Vagos and The Lost hold districts, marked on the map in gang colors. Take a district in a fight and it pays out every midnight. Gangs sometimes come to take it back. The menu is on the [ key.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyCop": {
+      "ru": "Играешь за полицейского: заступаешь на смену, принимаешь вызовы, останавливаешь машины, проверяешь документы, надеваешь наручники. Меню на F9, действия на B.",
+      "en": "Play as a cop: start a shift, take callouts, pull cars over, check IDs, cuff suspects. The menu is on F9, actions on B.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "medium",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyHomes": {
+      "ru": "Квартиры в сюжетном режиме: подходишь к двери (зелёный домик на карте), нажимаешь U, смотришь и покупаешь. Дома U: лечь спать, выйти или продать.",
+      "en": "Apartments in story mode: go to the door (green house on the map), press U to look and buy. At home, U lets you sleep, go out or sell.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyDrive": {
+      "ru": "Управление машиной и смятие кузова, режимы в меню на Page Down. Файлы игры не меняет.",
+      "en": "Car handling and body damage, with modes in the menu on Page Down. It does not change game files.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyCollect": {
+      "ru": "Коллекционные предметы на карте, собранные отмечаются. Меню на Delete.",
+      "en": "Collectibles on the map, with the ones you found ticked off. The menu is on Delete.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "FunkyTrainer": {
+      "ru": "Трейнер для сюжетного режима: машины, погода, время, персонаж, телепорт к метке. Меню на F5.",
+      "en": "A story mode trainer: cars, weather, time, your character, teleport to the map marker. The menu is on F5.",
+      "author": "FunkyPlay",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
         "ram": "low"
       }
     }

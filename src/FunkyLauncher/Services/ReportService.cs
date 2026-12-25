@@ -25,6 +25,8 @@ public static class ReportService
     {
         var name = $"FunkyLauncher-report-{DateTime.Now:yyyyMMdd-HHmm}.zip";
         var target = Path.Combine(folder ?? Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), name);
+        // a second report in the same minute: its own file, never "could not make the report" because the first one is there
+        if (File.Exists(target)) target = Path.Combine(Path.GetDirectoryName(target)!, $"FunkyLauncher-report-{DateTime.Now:yyyyMMdd-HHmmss}.zip");
         var game = await SystemCheck.FindGameAsync(ml, token);
 
         var info = new StringBuilder()

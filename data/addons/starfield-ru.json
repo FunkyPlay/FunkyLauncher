@@ -817,49 +817,6 @@
       ]
     },
     {
-      "id": "Better Explosives - An Explosive Overhaul - RU",
-      "modFolder": "Better Explosives - An Explosive Overhaul - RU",
-      "nexus": {
-        "game": "starfield",
-        "modId": 15471,
-        "fileId": 68434
-      },
-      "version": "1.0.3",
-      "versionMatch": true,
-      "archive": {
-        "nexusFileName": "f0/f0/71/f0f07115-f452-4746-84d9-9d17fe937213",
-        "size": 5064,
-        "sha256": "954b0daa9674f12f7cccaec50f404c362dd1950900bf2fa47fbe9fcbda2da4ee",
-        "localFileName": "Better Explosives - An Explosive Overhaul - RU 15471 1.0.3 2026-06-23T12-21Z AHEeGDDGd.zip"
-      },
-      "translates": [
-        {
-          "modId": 9650,
-          "name": "Better Explosives - An Explosive Overhaul"
-        }
-      ],
-      "author": "MrDmitrij",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "plugins": [
-        "Better Explosives.esm"
-      ],
-      "displayName": {
-        "ru": "Better Explosives - An Explosive Overhaul - RU",
-        "en": "Better Explosives - An Explosive Overhaul - RU"
-      },
-      "needsDlc": [
-        "SS"
-      ],
-      "forMod": [
-        "Better Explosives - An Explosive Overhaul - Better Explosives"
-      ]
-    },
-    {
       "id": "Better Living II - Outpost Stuff - RU v1.0",
       "modFolder": "Better Living II - Outpost Stuff - RU v1.0",
       "nexus": {

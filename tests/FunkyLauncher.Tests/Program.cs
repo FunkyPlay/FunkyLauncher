@@ -36,7 +36,7 @@ try
     var groups = new (string Name, Action<string> Run)[]
     {
         ("download", DownloadTests.Run), ("check", CheckTests.Run), ("buildchoice", BuildChoiceTests.Run),
-        ("delta", DeltaTests.Run), ("stats", StatsTests.Run), ("deltamore", DeltaMoreTests.Run), ("help", HelpButtonsTests.Run), ("live", LiveWindowTests.Run), ("gta", GtaTests.Run), ("onpc", OnPcTests.Run), ("easy", EasyInstallTests.Run), ("sizes", SizesReport.Run), ("starfield", StarfieldTests.Run), ("realfolders", RealFolderTests.Run), ("ready251", ReadyFolderTests.Run), ("voice", VoiceTests.Run), ("runner", RunnerTests.Run), ("english", EnglishOnlyTests.Run), ("saves", d => { ProfileSavesTests.Run(d); TakeSavesTests.Run(d); }),
+        ("delta", DeltaTests.Run), ("stats", StatsTests.Run), ("deltamore", DeltaMoreTests.Run), ("help", HelpButtonsTests.Run), ("alive", GameAliveTests.Run), ("live", LiveWindowTests.Run), ("gta", GtaTests.Run), ("onpc", OnPcTests.Run), ("easy", EasyInstallTests.Run), ("sizes", SizesReport.Run), ("starfield", StarfieldTests.Run), ("realfolders", RealFolderTests.Run), ("ready251", ReadyFolderTests.Run), ("voice", VoiceTests.Run), ("runner", RunnerTests.Run), ("english", EnglishOnlyTests.Run), ("saves", d => { ProfileSavesTests.Run(d); TakeSavesTests.Run(d); }),
         // the launcher built as for players has no shots mode (only -p:FunkyShots=true builds it in)
         ("noshots", _ => T.Is("noshots: the player's build has no shots code",
             typeof(FunkyLauncher.MainWindow).GetMethod("ShotGtaBuildsAsync", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance) == null, true)),
@@ -60,6 +60,7 @@ try
             T.Is("gtafirstrun: a crash while playing does not restart", FunkyLauncher.Services.GtaFirstRun.CrashedInInit(since, note), false);
             T.Is("gtafirstrun: no crash note: no restart", FunkyLauncher.Services.GtaFirstRun.CrashedInInit(since, Path.Combine(dir, "none.log")), false);
         }),
+        ("startfail", StartFailTests.Run), ("mo2", Mo2FilesTests.Run),
         ("exit", _ =>
         {
             string Src(params string[] p) => File.ReadAllText(Path.Combine(new[] { BuildChoiceTests.RepoRoot(), "src", "FunkyLauncher" }.Concat(p).ToArray()));

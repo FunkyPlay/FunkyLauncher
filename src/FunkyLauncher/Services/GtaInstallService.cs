@@ -12,7 +12,7 @@ namespace FunkyLauncher.Services;
 
 /// <summary>
 /// 0.1.23: GTA V Enhanced — no MO2 here: the mods go straight into the game folder. Three versions from three packs
-/// (addons/gta5v2-main.json = Standard, + gta5v2-high.json = High, + gta5v2-heavy.json = Ultra; High and Ultra need
+/// (addons/gta5v3-main.json = Standard, + gta5v3-high.json = High, + gta5v3-heavy.json = Ultra; High and Ultra need
 /// NaturalVision Enhanced, which the player installs himself). Every file we write is listed in
 /// &lt;game&gt;\_FunkyPlay\installed.txt and every file we overwrite is kept in &lt;game&gt;\_FunkyPlay\backup, so
 /// "Restore clean game" puts the folder back exactly. NVE's own files are never edited or replaced:
@@ -27,7 +27,12 @@ public static partial class GtaInstallService
     /// iniOnce, "{ru?…}" nor retire: they would write these as they are and leave Benny's pack next to SPA II (endless
     /// "GTA Online" loading, found in a test). So the new data has its own name and gta5-*.json stays as 0.1.24 left it.
     /// </summary>
-    public static string PackFile(string kind) => $"gta5v2-{kind}.json";
+    // 0.2.1: "gta5v3" (our own mods for the game without NVE). Launcher 0.2.0 goes on reading "gta5v2", which stays as it was,
+    // so nothing changes for its players until they update the launcher
+    public static string PackFile(string kind) => $"{_scheme ?? "gta5v3"}-{kind}.json";
+    /// <summary>set while the plan of a "Current" that was Funky's build of 0.2.0 is made: it is read by the lists it was
+    /// installed from (gta5v2), never by the new ones. Per thread: a plan is made in one go.</summary>
+    [ThreadStatic] private static string? _scheme;
     public const string GameExe = "GTA5_Enhanced.exe";
     /// <summary>Settings.InstallDirs key of the game folder (the modlist's own install folder keeps the downloads).</summary>
     public const string GameKey = "gta5-game";
@@ -256,7 +261,8 @@ public static partial class GtaInstallService
 
     // ---------------------------------------------------------------- plan
 
-    public sealed record ManualStep(Mod Mod, bool Done, bool Required);
+    /// <summary><paramref name="Leaves"/>: it is in the game now, but goes aside together with the build it came with.</summary>
+    public sealed record ManualStep(Mod Mod, bool Done, bool Required, bool Leaves = false);
 
     public sealed class Plan
     {
@@ -319,6 +325,10 @@ public static partial class GtaInstallService
         return mods.FirstOrDefault(x => x.UserArchive != null && x.Id.StartsWith(word + " ", StringComparison.OrdinalIgnoreCase));
     }
 
+    /// <summary>Tests only: another place of the player's Downloads (the real one may hold a Script Hook V).</summary>
+    internal static string? DownloadsForTests;
+    private static string PlayerDownloads => DownloadsForTests ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
+
     /// <summary>
     /// The player's own archive of a mod: a "{downloads}/…" pattern from its check list (Dispatch V), or a file named as
     /// "userArchive.expect" in the modlist's downloads or the player's Downloads folder (Script Hook V).
@@ -336,7 +346,7 @@ public static partial class GtaInstallService
             }
             var expect = x.UserArchive.Expect;
             if (expect.Length > 0 && expect.IndexOfAny(Path.GetInvalidFileNameChars()) < 0)
-                foreach (var dir in new[] { downloads, Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads") })
+                foreach (var dir in new[] { downloads, PlayerDownloads })
                 {
                     var f = Path.Combine(dir, expect);
                     if (File.Exists(f)) return f;
@@ -470,7 +480,8 @@ public static partial class GtaInstallService
                 foreach (var pair in map)
                 {
                     if (pair.Count < 2) continue;
-                    var src = Resolve(tmp, pair[0]);
+                    // 0.2.1: "{ru?scripts:en}/FunkyTaxi.ini": our own mods bring their settings file in the window's language (comments too)
+                    var src = Resolve(tmp, LangCond.Replace(pair[0], m => Loc.Lang == "ru" ? m.Groups[1].Value : m.Groups[2].Value));
                     if (pair[1].StartsWith("{nested}/", StringComparison.Ordinal))
                     {
                         var key = pair[1]["{nested}/".Length..];
@@ -538,11 +549,26 @@ public static partial class GtaInstallService
         // BattlEye blocks script mods in story mode: start without it (args.txt is read by the game itself)
         log.AppendLine(Path.Combine(game, "args.txt"), NoBattlEye);
         log.Save();
+        // the player's own archive (Script Hook V, Dispatch V) may be deleted after the install: "Verify
+        // files" and "Update" took its files for leftovers of the previous version and removed them, and still said "Done"
+        foreach (var step in plan.Manual.Where(m => m.Mod.UserArchive != null)) KeepLaid(step.Mod, plan, game, downloads, log);
         // only a complete install may clean up what the previous version had (a half one would lose files still to come)
         var pruned = errors.Count == 0 && manual.Count == 0 && skipped.Count == 0 ? log.Prune() : 0;
         if (pruned > 0) RemoveEmptyDirs(game);
         AppLog.Write($"gta install: {done}/{plan.Install.Count}, manual {manual.Count}, errors {errors.Count}, skipped {skipped.Count}, old files removed {pruned}");
         return new Result(done, manual, errors, skipped);
+    }
+
+    /// <summary>What an earlier install laid down from the player's own archive stays (the archive is not there now).</summary>
+    private static void KeepLaid(Mod x, Plan plan, string game, string downloads, InstallLog log)
+    {
+        void Keep(string to) => log.KeepUnder(Expand(to, plan.Main, game, downloads, plan.Nve));
+        foreach (var pair in x.MapAfterPick.Where(p => p.Count > 1 && !p[1].StartsWith("{merge}/", StringComparison.Ordinal)))
+            if (!pair[1].StartsWith("{nested}/", StringComparison.Ordinal)) Keep(pair[1]);
+            else if (x.Nested.TryGetValue(pair[1]["{nested}/".Length..], out var inner))
+                foreach (var p in inner.Where(p => p.Count > 1)) Keep(p[1]);
+        foreach (var mg in plan.Main.Merge.Where(mg => !string.IsNullOrEmpty(mg.Copy) && (mg.When == null || (mg.When == "nve") == plan.Nve)))
+            if (MergeSource(mg, new[] { x }) != null && mg.Copy!.Split("->", 2, StringSplitOptions.TrimEntries) is { Length: 2 } parts) Keep(parts[1]);
     }
 
     private static void LayNested(string oiv, List<List<string>> map, Plan plan, string game, string downloads, InstallLog log, bool noOverwrite)
@@ -739,7 +765,7 @@ public static partial class GtaInstallService
     /// </summary>
     public static string? FindScriptHookArchive(string downloads)
     {
-        foreach (var dir in new[] { downloads, Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads") })
+        foreach (var dir in new[] { downloads, PlayerDownloads })
             try
             {
                 if (!Directory.Exists(dir)) continue;
@@ -1071,6 +1097,14 @@ public static partial class GtaInstallService
             if (!full.StartsWith(root, StringComparison.OrdinalIgnoreCase)) return;
             var line = "+ " + full[root.Length..];
             if (_known.Contains(line)) _written.Add(line);            // not on our list = the player's own file, Prune never sees it
+        }
+
+        /// <summary>The same for a file or a whole folder of ours.</summary>
+        public void KeepUnder(string path)
+        {
+            var line = Line(path).TrimEnd('\\');
+            foreach (var l in _known.Where(l => l.Equals(line, StringComparison.OrdinalIgnoreCase) || l.StartsWith(line + "\\", StringComparison.OrdinalIgnoreCase)).ToList())
+                _written.Add(l);
         }
 
         /// <summary>Before we change a file in place: one that is not ours (the player's / NVE's) goes to the backup first.</summary>

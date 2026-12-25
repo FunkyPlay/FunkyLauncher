@@ -128,6 +128,13 @@ public partial class MainWindow
             finally { Core.Loc.Set(startLang); _exiting = true; Application.Current.Shutdown(); }
             return;
         }
+        // PLAY while the game is still there: the two questions, the refusal, the corner messages
+        if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_ALIVE") == "1")
+        {
+            try { foreach (var lang in ShotLangs()) { Core.Loc.Set(lang); await ShotAliveAsync(dir, lang); } }
+            finally { Core.Loc.Set(startLang); _exiting = true; Application.Current.Shutdown(); }
+            return;
+        }
         if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_NEWTEXTS") == "1")
         {
             try { foreach (var lang in ShotLangs()) { Core.Loc.Set(lang); (lang == "en" ? LangEn : LangRu).IsChecked = true; await ShotNewTextsAsync(dir, lang, dh); } }
@@ -145,6 +152,14 @@ public partial class MainWindow
         if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_BUSY") == "1")
         {
             try { foreach (var lang in ShotLangs()) { Core.Loc.Set(lang); (lang == "en" ? LangEn : LangRu).IsChecked = true; await ShotBusyAsync(dir, lang, dh); } }
+            finally { Core.Loc.Set(startLang); _exiting = true; Application.Current.Shutdown(); }
+            return;
+        }
+        // (support #1242): Mod Organizer unpacked only in part, on test copies made beforehand in the data folder (mo2\<modlist>)
+        if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_MO2") == "1")
+        {
+            try { foreach (var lang in ShotLangs()) { Core.Loc.Set(lang); (lang == "en" ? LangEn : LangRu).IsChecked = true; await ShotMo2Async(dir, lang, dh); } }
+            catch (Exception e) { SafeFile.AppendAllText(Path.Combine(dir, "errors.txt"), "mo2: " + e + "\n"); }
             finally { Core.Loc.Set(startLang); _exiting = true; Application.Current.Shutdown(); }
             return;
         }
@@ -503,10 +518,7 @@ public partial class MainWindow
                     // "The game was updated" before PLAY (the game version differs from the modlist's)
                     if (Core.Catalog.Find("neon-nights") is { } gu)
                     {
-                        var upText = Core.Loc.F("play.version.text", gu.Game, "2.51", gu.Name, gu.GameVersion);
-                        // as at PLAY, the hint about the modlist made for 2.51 (Runner Nights) above the question
-                        if (Services.SystemCheck.OtherForVersion(gu, "2.51") is { } other && upText.LastIndexOf("\n\n", StringComparison.Ordinal) is var cut and > 0)
-                            upText = upText[..cut] + "\n\n" + Services.SystemCheck.OtherHint(gu, "2.51", other) + upText[cut..];
+                        var upText = Services.SystemCheck.UpdatedText(gu, "2.51"); // the same text as at PLAY
                         var up = Views.Dialog.ForShots(upText, Core.Loc.T("play.version.title"),
                             MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
                         up.Measure(new Size(up.Width, double.PositiveInfinity));
@@ -1419,6 +1431,13 @@ public partial class MainWindow
             await Task.Delay(300);
             SaveElement(holder, Path.Combine(dir, $"{lang}-{name}.png"));
         }
+        // Script Hook V goes aside with the build in the game; a build in the game without it
+        var shv = new[] { "ScriptHookV.dll", "xinput1_4.dll", "args.txt" };
+        var leaving = Game("leaving", mods.Concat(shv.Select(f => (f, "x"))).Append(("_FunkyPlay/active.txt", "current\t0"))
+            .Append(("_FunkyPlay/installed.txt", journal + string.Join("\n", shv.Select(f => "+ " + f)))).ToArray());
+        await Window(leaving, "funky", "shv-leaves");
+        await Window(leaving, "current", "shv-in-current");
+        await Window(switched, "funky", "shv-missing");
         await Window(fresh, null, "gta-1-new-player");
         await Window(legacy, null, "gta-2-player-030-current");
         await Window(legacy, Services.GtaInstallService.BuildFunky, "gta-3-player-030-picks-funky", details: true);
@@ -1487,8 +1506,18 @@ public partial class MainWindow
         // "Support" pressed during the manual download: the chat opens over this window, the queue stays
         try
         {
-            Views.SupportChatWindow.Open(w, Settings, Selected);
-            await Task.Delay(2500);
+            // the real "Support" button of the window, pressed twice: one report, attached to the message, nothing sent
+            Views.HelpButtons.ReportFolder = Path.Combine(dir, "_report-" + lang);
+            SafeFile.CreateDir(Views.HelpButtons.ReportFolder);
+            var help = ((System.Windows.Controls.Panel)w.HelpHost.Content).Children.OfType<System.Windows.Controls.Button>().ToList();
+            for (var press = 0; press < 2; press++)
+            {
+                help[0].RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                for (var i = 0; i < 100 && (i < 4 || !help[0].IsEnabled); i++) await Task.Delay(250);
+            }
+            SafeFile.AppendAllText(Path.Combine(dir, "support-button.txt"), $"{lang}: buttons {help.Count} ({string.Join(", ", help.Select(b => b.Content))}), report attached {Views.SupportChatWindow.HasReport}, "
+                + $"files {Directory.GetFiles(Views.HelpButtons.ReportFolder).Length}, manual window open {w.IsVisible}\n");
+            await Task.Delay(1500);
             if (Views.SupportChatWindow.Current is { } cw && w.Content is FrameworkElement mb && cw.Content is FrameworkElement cb)
             {
                 double W = double.IsNaN(w.Width) ? Math.Max(w.ActualWidth, 1400) : w.Width, H = double.IsNaN(w.Height) ? Math.Max(w.ActualHeight, 900) : w.Height;
@@ -1528,6 +1557,35 @@ public partial class MainWindow
     /// <summary>("Простая установка"): every new screen for the report to us, RU and EN, numbered in the player's order.</summary>
     /// <summary>the card as the catalog has it ("Tested for stability" only where it is real).</summary>
     private static bool ShotRealStable;
+
+    private async Task ShotAliveAsync(string dir, string lang)
+    {
+        FrameworkElement Ask(string running, string wanted)
+        {
+            var (text, yes) = Services.GameAlive.Words(running, wanted);
+            return Views.Dialog.ForShots(text, Core.Loc.T("play.alive.title"), MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No, yes, Core.Loc.T("addon.cancel"));
+        }
+        FrameworkElement Row(CheckItem c) => new System.Windows.Controls.Border { Background = (Brush)FindResource("Bg"), Padding = new Thickness(20), Width = 820, Child = _setup.ShotRow(c) };
+        foreach (var (name, el) in new (string, FrameworkElement)[]
+        {
+            ("7-nowrite-warn", Row(new CheckItem(CheckState.Warning, Core.Loc.T("check.write.game.warn"), Core.Loc.F("check.write.game.warn.hint", @"D:\Games\Fallout 4")))),
+            ("8-nowrite-stop", Row(new CheckItem(CheckState.Error, Core.Loc.F("check.write.no", Core.Loc.T("check.write.game")), Core.Loc.F("check.write.game.hint", @"D:\Games\Fallout 4")))),
+            ("1-ask", Ask("Fallout 4", "Fallout 4")),
+            ("2-ask-other", Ask("Cyberpunk 2077", "Starfield")),
+            ("2b-ask-same-game", Ask("Neon Nights", "Runner Nights")),
+            ("3-not-closed", Views.Dialog.ForShots(Core.Loc.T("play.alive.fail"), Core.Loc.T("play.alive.title"), MessageBoxButton.OK, MessageBoxImage.Warning)),
+            ("4-starting", Views.ScreenToast.MessageForShots("Funky Launcher", Core.Loc.T("play.alive.starting"))),
+            ("5-window-gone", Views.ScreenToast.MessageForShots(Core.Loc.T("hang.window.title"), Core.Loc.F("hang.window.text", "Fallout 4"))),
+            ("6-mo2", Views.ScreenToast.MessageForShots("Funky Launcher", Core.Loc.T("play.alive.mo2"))),
+        })
+        {
+            el.Measure(new Size(double.IsNaN(el.Width) ? double.PositiveInfinity : el.Width, double.PositiveInfinity));
+            el.Arrange(new Rect(el.DesiredSize));
+            el.UpdateLayout();
+            await Task.Delay(300);
+            SaveElement(el, Path.Combine(dir, $"{lang}-alive-{name}.png"));
+        }
+    }
 
     private async Task ShotNewTextsAsync(string dir, string lang, double dh)
     {
@@ -1771,6 +1829,53 @@ public partial class MainWindow
         foreach (var (n, key) in new[] { ("b02-version-busy", "move.busy.version"), ("b03-play-busy", "move.busy.play") })
             await Page(n, () => { ShotChoicePage("fallout4", true, "funky", false, false); NavLibrary.IsChecked = true; Select(fo); _library.ShowTab("overview"); }, 1100, () => _library.ShotMessage(Core.Loc.T(key)));
         Settings.ActiveBuild.Remove("fallout4");
+    }
+
+    /// <summary>The real page and the real repair on copies of the modlists' Mod Organizer folders; the game is never started.</summary>
+    private async Task ShotMo2Async(string dir, string lang, double dh)
+    {
+        var log = new System.Text.StringBuilder();
+        var broken = new[] { "uibase.dll", "usvfs_x64.dll", "usvfs_x86.dll", "usvfs_proxy_x64.exe", "usvfs_proxy_x86.exe" };
+        foreach (var id in new[] { "neon-nights-251", "neon-nights", "fallout4", "starfield" })
+        {
+            var folder = Path.Combine(Core.AppConfig.DataDir, "mo2", id);
+            if (Core.Catalog.Find(id) is not { } m || !Directory.Exists(folder)) { log.AppendLine($"{id}: no test copy"); continue; }
+            Settings.InstallDirs[id] = folder;
+            Settings.DownloadDirs[id] = Path.Combine(Core.AppConfig.DataDir, "mo2", "downloads");
+            Settings.MarkInstalled(m, folder, m.Version, notify: false);
+            void Break() { foreach (var f in broken) if (File.Exists(Path.Combine(folder, f))) SafeFile.Delete(Path.Combine(folder, f)); }
+            string Say() => string.Join(", ", Services.Mo2Files.Missing(folder));
+            Height = 900 + dh;
+            NavHome.IsChecked = true; NavLibrary.IsChecked = true; Select(m); _library.ShowTab("overview");
+            await Task.Delay(2500);
+            log.AppendLine($"{id}: before: [{Say()}]");
+            Break();
+            var verify = Services.NexusInstallService.Verify(Settings, m).Missing.FirstOrDefault();
+            log.AppendLine($"{id}: libraries taken away: [{Say()}]; Verify files, first line: {verify}");
+            var work = _library.Mo2WholeAsync(Settings, m);
+            await Task.Delay(700);
+            Save(Path.Combine(dir, $"{lang}-{id}-1-чиним.png"));
+            log.AppendLine($"{id}: before PLAY: {await work}; now [{Say()}]; Verify files, first line: {Services.NexusInstallService.Verify(Settings, m).Missing.FirstOrDefault()}");
+            if (id != "neon-nights-251") continue;
+            // the archive is not there and there is no internet; then the antivirus words
+            Break();
+            var was = Core.Catalog.Mo2; var dl = Settings.DownloadDirs[id];
+            Core.Catalog.Mo2 = new Core.Mo2Source { Version = "2.5.2", Url = "https://127.0.0.1:1/x.7z", Sha256 = "00" };
+            Settings.DownloadDirs[id] = Path.Combine(Core.AppConfig.DataDir, "mo2", "empty");
+            log.AppendLine($"{id}: no archive, no internet: {await _library.Mo2WholeAsync(Settings, m)}");
+            await Task.Delay(500);
+            Save(Path.Combine(dir, $"{lang}-{id}-2-нет-интернета.png"));
+            Core.Catalog.Mo2 = was; Settings.DownloadDirs[id] = dl;
+            _library.ShotMessage(Core.Loc.T("mo2.fail") + "\n" + Core.Loc.F("mo2.gone", "uibase.dll, usvfs_x64.dll"));
+            await Task.Delay(500);
+            Save(Path.Combine(dir, $"{lang}-{id}-3-антивирус.png"));
+            // "Verify files" on the install page
+            Height = 1500 + dh;
+            ShowSetup(startVerify: true);
+            await Task.Delay(9000);
+            Save(Path.Combine(dir, $"{lang}-{id}-4-проверить-файлы.png"));
+        }
+        SafeFile.WriteAllText(Path.Combine(dir, $"{lang}-mo2.txt"), log.ToString());
     }
 
     private async Task ShotEasyAsync(string dir, string lang, double dh)

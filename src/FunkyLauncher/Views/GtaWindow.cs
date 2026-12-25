@@ -124,7 +124,15 @@ public sealed class GtaWindow : Window
         _play.Click += (_, _) => Play();
         _install = new Button { Content = Loc.T("gta.install"), Style = St("MainButton"), Height = 39, FontSize = 13.5, Padding = new Thickness(26, 0, 26, 0) };
         Glass.SetRadius(_install, 12);
-        _install.Click += async (_, _) => { if (_fetch != null) _fetch.Cancel(); else await InstallAsync(); };
+        _install.Click += async (_, _) =>
+        {
+            if (_fetch != null) { _fetch.Cancel(); return; }
+            // "Update" that changes the set of mods to our own: the player is told first and can cancel
+            if (_game != null && Pick == GtaInstallService.ActiveBuild(_game) && GtaInstallService.HasUpdate(_s, Pick) && GtaInstallService.CrossesOwnMods(_s, _m, _game, Pick)
+                && Dialog.Show(this, Loc.T("update.ownmods.ask.gta"), Loc.T("update.ownmods.title"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No,
+                    Loc.T("gta.update"), Loc.T("inst.wj.reinstall.no")) != MessageBoxResult.Yes) return;
+            await InstallAsync();
+        };
         right.Children.Add(_play);
         right.Children.Add(_install);
         buttons.Children.Add(right);
@@ -193,6 +201,7 @@ public sealed class GtaWindow : Window
         _body.Children.Add(Wrap(folder));
 
         if (_game == null) { Buttons(false, false); return; }
+        if (!_busy) GtaInstallService.KeepOldAsCurrent(_s, _m, _game); // variant "в": the build of 0.2.0 stays as "Current"
         var nve = GtaInstallService.HasNve(_game);
         var installed = GtaInstallService.IsInstalled(_game);
 
@@ -264,7 +273,7 @@ public sealed class GtaWindow : Window
                 // not found yet: the author's page and "Choose file…" (the launcher keeps a copy in the downloads folder)
                 var mod = st.Mod;
                 Action? pickArchive = !st.Done && mod.UserArchive != null ? () => PickUserArchive(mod, downloads) : null;
-                steps.Children.Add(Step(mod.Shown, mod.Install.Note.ToString(),
+                steps.Children.Add(Step(mod.Shown, st.Leaves && mod.UserArchive != null ? Loc.F("gta.step.leaves", mod.Shown) : mod.Install.Note.ToString(),
                     st.Done, st.Required, mod.Install.Page, pickArchive));
             }
         }
@@ -291,14 +300,14 @@ public sealed class GtaWindow : Window
         var active = GtaInstallService.ActiveBuild(_game);
         var waiting = Pick != active && GtaInstallService.IsShelved(_game, Pick) && !GtaInstallService.IsIncomplete(_game, Pick);
         _status.Text = pending != null ? Loc.T("gta.sw.pending.status")
-            : Pick == active ? Loc.T("gta.status.installed")
+            : Pick == active ? Loc.T(blocked ? "gta.status.blocked" : "gta.status.installed") // no "Ready to play" without Script Hook V
             // after "Restore clean game" no build is in the game (the line below named "Current", 0 GB, as the one in it)
             : waiting && active == null ? Loc.F("gta.build.back.note", Acc(Pick))
             : waiting ? Cap(Loc.F("gta.build.switch.note", Nom(active!), Acc(Pick), GtaInstallService.Gb(GtaInstallService.BuildSize(_game, active!).Bytes), Cap(Nom(active!))))
             : blocked ? Loc.T("gta.status.blocked")
             : active != null ? Cap(Loc.F("gta.build.install.note", Nom(active), Acc(Pick), GtaInstallService.Gb(GtaInstallService.BuildSize(_game, active).Bytes), Cap(Nom(active))))
             : Loc.T(ReadyKey(WabbajackService.IsNexusLoggedIn));
-        _status.Foreground = blocked && Pick != active && !waiting ? R("PcWarning") : R("Secondary");
+        _status.Foreground = pending == null && blocked && !waiting ? R("PcWarning") : R("Secondary");
         _canInstall = pending == null && !blocked && !waiting;
         _canPlay = pending == null && (Pick == active || waiting);
         _installed = installed;
@@ -929,9 +938,25 @@ public sealed class GtaWindow : Window
         });
     }
 
-    private void Play()
+    private bool _closingGame;
+
+    private async void Play()
     {
-        if (_game == null) return;
+        if (_game == null || _closingGame) return; // PLAY is grey while the old game is being closed
+        // the game still in memory (often after a crash): the start file did nothing and said nothing
+        if (!_busy && GameAlive.Find(GtaInstallService.GameExe) is { Count: > 0 } found)
+        {
+            AppLog.Write($"gta play: pressed while {GtaInstallService.GameExe} is still there ({string.Join("; ", found)})");
+            if (!GameAlive.Ask(this, _m.Game, _m.Game)) return;
+            _closingGame = true; _play.IsEnabled = false;
+            _status.Text = Loc.T("play.alive.closing");
+            var gone = await GameAlive.CloseAsync(GtaInstallService.GameExe);
+            if (gone) await GtaFirstRun.RockstarClosedAsync(); // a start while it is closing down is ignored
+            _closingGame = false; _play.IsEnabled = true;
+            _status.Text = gone ? "" : Loc.T("play.alive.fail");
+            if (!gone) { Dialog.Show(this, Loc.T("play.alive.fail"), Loc.T("play.alive.title"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+            if (!IsLoaded) return; // the window was closed meanwhile
+        }
         // the picked build is set aside: PLAY switches to it first (asked), then starts the game
         if (!_busy && Pick != GtaInstallService.ActiveBuild(_game) && GtaInstallService.IsShelved(_game, Pick)) { _ = SwitchAsync(Pick, play: true); return; }
         try
@@ -951,6 +976,7 @@ public sealed class GtaWindow : Window
             // loader builds its cache: the launcher starts the game once more by itself
             var first = mods && GtaFirstRun.IsFirstStart(game);
             void Start() => Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = game, UseShellExecute = true, Arguments = mods ? GtaInstallService.NoBattlEye : "" });
+            GtaFirstRun.NewPlay();
             Start();
             AppLog.Write("gta play: " + exe + (first ? " (first start with the loader: watching it)" : ""));
             if (first) GtaFirstRun.Watch(game, Start);

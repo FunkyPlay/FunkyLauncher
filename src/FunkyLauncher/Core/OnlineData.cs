@@ -34,15 +34,20 @@ public static class OnlineData
     public static string Branch => _branch ??= TestBranch ?? Current;
 
     /// <summary>The folder of this launcher's data in its branch. The root (catalog2.json, addons) stays as 0.1.30 left it for
-    /// launchers 0.1.24.2 and older (they read main) and is never read here.</summary>
-    public const string DataFolder = "data/";
+    /// launchers 0.1.24.2 and older (they read main) and is never read here.
+    /// 0.2.1 has a folder of its own. Our own mods of a build come inside the launcher (own.zip), so lists that
+    /// switch them on must never reach 0.2.0; "data/" stays byte for byte as 0.2.0 reads it.</summary>
+    public const string DataFolder = "data021/";
+    /// <summary>The folder launcher 0.2.0 reads (the older versions of the builds are in its history).</summary>
+    public const string DataFolder020 = "data/";
     public static string CatalogUrl(string branch) => Raw + branch + "/" + DataFolder + "catalog2.json";
     public static string AddonsUrl => Raw + Branch + "/" + DataFolder + "addons/";
 
     /// <summary>The cache of the branch in use. data2 has its own folder: the old one holds the files of main
     /// (an older launcher on the same PC keeps writing there).</summary>
     /// data3 has its own folder too: the data2 one stays for 0.1.26–0.1.30 on the same PC, never read here.</summary>
-    public static string CacheDir => Branch == Main ? AppConfig.DataDir : Path.Combine(AppConfig.DataDir, Branch);
+    /// and the folder of 0.2.1 has its own cache: a 0.2.0 on the same PC keeps "data3" for itself.</summary>
+    public static string CacheDir => Branch == Main ? AppConfig.DataDir : Path.Combine(AppConfig.DataDir, Branch == Data3 ? Data3 + "-021" : Branch);
     public static string AddonsCache => Path.Combine(CacheDir, "addons");
 
     /// <summary>The catalog text and its branch; null = nothing reliable came, keep what we have.</summary>

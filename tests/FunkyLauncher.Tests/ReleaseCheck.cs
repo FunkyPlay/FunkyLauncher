@@ -25,7 +25,7 @@ internal static class ReleaseCheck
     /// <summary>What must never reach a player in the scrubbed lists (test 131b): a path on our PCs, our chats, Funky's own
     /// words or profile. The brand (FunkyPlay, Funky Launcher, "-funkyfix") is fine.</summary>
     internal static readonly Regex PrivateInLists = new(
-        @"[A-Za-z]:\\|\bLichnaya\b|решени[еяю] главного|\bГлавн(ый|ому) чат|Техник|Советник|Юридическ|Копирайтер|\bчат(а|у|ом|ы|ов)?\b|(?-i:\bFunky\b)(?![ _-]?(Play|Launcher|Patcher))",
+        @"[A-Za-z]:\\|\bLichnaya\b|решени[еяю] главного|\bГлавн(ый|ому) чат|Техник|Советник|Юридическ|Копирайтер|\bчат(а|у|ом|ы|ов)?\b|(?-i:\bFunky\b)(?![ _-]?(Play|Launcher|Patcher|Call Car))",
         RegexOptions.IgnoreCase);
 
     private static readonly HashSet<string> Binary = new(StringComparer.OrdinalIgnoreCase)

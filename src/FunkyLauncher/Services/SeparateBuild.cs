@@ -22,7 +22,59 @@ public static class SeparateBuild
 
     /// <summary>"Current" of a game with the build cards keeps its version and its mods: no update in place,
     /// "Verify files" and "Reinstall" use the lists it was installed from; a new version goes in as "Funky's modlist" beside it.</summary>
-    public static bool KeepsCurrent(Settings s, Modlist m) => m.Installer != "gta" && ModChoices.HasChoice(m) && Active(s, m) == Current;
+    /// («на следующее обновление чтоб все сделал как должно быть», first task: the build updates in place
+    /// as before 0.2.0, also for players who came with an old build): no build keeps its version any more.
+    /// kept only across the step where the set of mods changes to our own
+    /// (catalog "ownModsFrom"); every other new version updates in place.
+    public static bool KeepsCurrent(Settings s, Modlist m) =>
+        m.Installer != "gta" && m.OwnModsFrom.Length > 0 && ModChoices.HasChoice(m) && Active(s, m) == Current
+        && s.InstalledVersion(m) is { Length: > 0 } v && Older(v, m.OwnModsFrom);
+
+    /// <summary>The installed build is from before our own mods came and the catalog's version has them: taking the new version
+    /// changes the set of mods (authors' mods out, ours in).</summary>
+    public static bool CrossesOwnMods(Settings s, Modlist m) =>
+        m.Installer != "gta" && m.OwnModsFrom.Length > 0 && s.InstalledVersion(m) is { Length: > 0 } v && Older(v, m.OwnModsFrom) && !Older(m.Version, m.OwnModsFrom);
+
+    /// <summary>players of 0.2.0 keep the build they play; most players of 0.2.0 installed by the card "Funky's modlist". Such a build from
+    /// before our own mods becomes "Current" when that place is free: only the name in the launcher's settings changes, no file of
+    /// the build is touched; the new "Funky's modlist" then goes in beside it. "Build it yourself" stays as it is. Not in the
+    /// middle of a separate install. True when renamed.</summary>
+    public static bool KeepOldAsCurrent(Settings s, Modlist m)
+    {
+        try
+        {
+            if (!ModChoices.HasChoice(m) || !CrossesOwnMods(s, m) || Active(s, m) != Funky || s.BuildStarted.ContainsKey(m.Id) || !s.IsInstalled(m)) return false;
+            var here = s.InstallDir(m).TrimEnd('\\', '/');
+            s.BuildDirs.TryGetValue(m.Id, out var d);
+            static bool Same(string a, string b) => string.Equals(a.TrimEnd('\\', '/'), b, StringComparison.OrdinalIgnoreCase);
+            if (d != null && d.TryGetValue(Current, out var cur) && cur.Length > 0 && !Same(cur, here) && Directory.Exists(cur)) return false; // the place of "Current" is taken
+            if (d != null && d.TryGetValue(Funky, out var fun) && fun.Length > 0 && !Same(fun, here) && Directory.Exists(fun)) return false; // not the build we think it is
+            s.ActiveBuild.Remove(m.Id); // no record = "Current"
+            if (d != null) { d.Remove(Current); d.Remove(Funky); if (d.Count == 0) s.BuildDirs.Remove(m.Id); }
+            s.Save();
+            AppLog.Write($"build: {m.Id} \"Funky's modlist\" {s.InstalledVersion(m)} stays as \"Current\" (our own mods come from {m.OwnModsFrom})");
+            return true;
+        }
+        catch (Exception e) { AppLog.Write($"build: {m.Id} not kept as Current: {e.Message}"); return false; }
+    }
+
+    public static void KeepOld(Settings s, IEnumerable<Modlist> lists)
+    {
+        foreach (var m in lists.ToList()) KeepOldAsCurrent(s, m);
+    }
+
+    /// <summary>"0.1.7" is older than "0.1.8" (numbers part by part; anything that is no number counts as 0).</summary>
+    public static bool Older(string a, string b)
+    {
+        static int[] P(string v) => v.Trim().TrimStart('v', 'V').Split('.').Select(x => int.TryParse(x, out var n) ? n : 0).ToArray();
+        var x = P(a); var y = P(b);
+        for (var i = 0; i < Math.Max(x.Length, y.Length); i++)
+        {
+            var d = (i < x.Length ? x[i] : 0) - (i < y.Length ? y[i] : 0);
+            if (d != 0) return d < 0;
+        }
+        return false;
+    }
 
     /// <summary>what the player picks under a card whose build is not installed yet (language, packs, 18+). Kept apart
     /// from the build in use, so nothing of "Current" changes; it becomes that build's own when its install starts (Begin).</summary>

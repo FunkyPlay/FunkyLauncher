@@ -27,11 +27,27 @@ public static class WabbajackService
         {
             if (root.Length == 0 || !Directory.Exists(root)) continue;
             var found = Directory.EnumerateFiles(root, "wabbajack-cli.exe", SearchOption.AllDirectories)
+                .Where(f => root != ManagedRoot || Unpacked(f))
                 .OrderByDescending(File.GetLastWriteTimeUtc)
                 .FirstOrDefault();
             if (found != null) return found;
         }
         return null;
+    }
+
+    private const string DoneMark = "funkylauncher-unpacked.txt";
+
+    /// <summary>(the same slip as Mod Organizer's, players 097 and #711 "Access to the path 'Wabbajack.exe' is denied"): a version
+    /// folder whose unpacking was broken off had wabbajack-cli.exe and was taken as ready. An older launcher deleted the zip only
+    /// after all of it was unpacked: a zip still beside the folder means it is not whole. Now a mark is written when it is.</summary>
+    private static bool Unpacked(string cli)
+    {
+        try
+        {
+            var dir = Directory.GetParent(Path.GetDirectoryName(cli)!)!.FullName;
+            return File.Exists(Path.Combine(dir, DoneMark)) || !File.Exists(dir + ".zip");
+        }
+        catch { return true; }
     }
 
     /// <summary>The Wabbajack GUI that sits next to the cli folder (used for Nexus login).</summary>
@@ -77,8 +93,18 @@ public static class WabbajackService
         }
     }
 
-    /// <summary>Downloads the latest official Wabbajack release zip from GitHub and unpacks it.</summary>
+    private static readonly SemaphoreSlim _one = new(1, 1);
+
+    /// <summary>Downloads the latest official Wabbajack release zip from GitHub and unpacks it. one at a time (the login and
+    /// the install asked for it together and broke each other's file); the second one takes what the first has put in.</summary>
     public static async Task<string> DownloadAsync(IProgress<int> progress, CancellationToken token)
+    {
+        await _one.WaitAsync(token);
+        try { return FindGui() != null && FindCli() is { } there ? there : await DownloadCoreAsync(progress, token); }
+        finally { _one.Release(); }
+    }
+
+    private static async Task<string> DownloadCoreAsync(IProgress<int> progress, CancellationToken token)
     {
         using var http = new HttpClient();
         http.DefaultRequestHeaders.UserAgent.ParseAdd("FunkyLauncher");
@@ -90,11 +116,20 @@ public static class WabbajackService
         var zipPath = Path.Combine(ManagedRoot, tag + ".zip");
         await Downloader.GetFileAsync(url, zipPath, size, (done, all) => { if (all > 0) progress.Report((int)(done * 100 / all)); }, token); // continues after a break
 
-        var target = Path.Combine(ManagedRoot, tag);
-        if (Directory.Exists(target)) SafeFile.DeleteDir(target, true);
-        SafeFile.Guard(Path.Combine(target, "x")); ZipFile.ExtractToDirectory(zipPath, target);
-        SafeFile.Delete(zipPath);
+        await Task.Run(() => PutIn(zipPath, Path.Combine(ManagedRoot, tag)), token);
         return FindCli() ?? throw new InvalidOperationException("wabbajack-cli.exe not found after unpacking");
+    }
+
+    /// <summary>Unpacked beside first, then moved into place whole: broken off in the middle, nothing looks ready.</summary>
+    internal static void PutIn(string zipPath, string target)
+    {
+        var tmp = Path.Combine(AppConfig.DataDir, "Wabbajack-unpack");
+        if (Directory.Exists(tmp)) SafeFile.DeleteDir(tmp, true);
+        SafeFile.Guard(Path.Combine(tmp, "x")); ZipFile.ExtractToDirectory(zipPath, tmp);
+        SafeFile.WriteAllText(Path.Combine(tmp, DoneMark), "ok");
+        if (Directory.Exists(target)) SafeFile.DeleteDir(target, true);
+        SafeFile.MoveDir(tmp, target);
+        try { SafeFile.Delete(zipPath); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { AppLog.Write("wabbajack: its zip stays: " + ex.Message); }
     }
 
     /// <summary>Downloads any file (used for .wabbajack files from GitHub Releases). through <see cref="Downloader"/>,

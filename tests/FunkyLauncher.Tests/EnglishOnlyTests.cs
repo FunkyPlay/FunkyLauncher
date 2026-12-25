@@ -82,12 +82,12 @@ internal static class EnglishOnlyTests
     private static void GtaMenus(string data)
     {
         var game = Path.Combine(data, "gta-menus");
-        var packs = new[] { "gta5v2-main.json", "gta5v2-high.json", "gta5v2-heavy.json" }.Where(n => !File.Exists(Path.Combine(OnlineData.AddonsCache, n))).ToList();
+        var packs = new[] { "gta5v3-main.json", "gta5v3-high.json", "gta5v3-heavy.json" }.Where(n => !File.Exists(Path.Combine(OnlineData.AddonsCache, n))).ToList();
         Directory.CreateDirectory(OnlineData.AddonsCache);
         foreach (var f in packs) File.Copy(Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons", f), Path.Combine(OnlineData.AddonsCache, f));
         var main = GtaInstallService.LoadPack("main")!;
         var with = main.Mods.Where(x => x.IniSet.Any(i => i.Value.Any(v => v.Value.Any(k => k.Value.StartsWith("{ru?"))))).ToList();
-        T.Is("230 GTA's mods with a menu language set by the launcher", with.Count, 3);
+        T.Is("230 GTA's mods with a menu language set by the launcher (0.2.1: our own 20 and the three authors' ones of the game with NVE)", with.Count, 23);
         var ours = Path.Combine(game, "_FunkyPlay"); Directory.CreateDirectory(ours);
         File.WriteAllText(Path.Combine(ours, "installed.txt"), "+ x\n");
         var files = new List<(string File, string Section, string Key, string Ru, string En)>();
@@ -102,12 +102,12 @@ internal static class EnglishOnlyTests
                 }
         string At(int i) => GtaInstallService.GetIni(File.ReadAllLines(files[i].File).ToList(), files[i].Section, files[i].Key) ?? "";
         Loc.Set("en"); var n = GtaInstallService.MenuLanguage(game);
-        T.True("230a installed from the Russian window, played from the English one: the three menus turn English", n == 3 && files.Select((f, i) => At(i) == f.En).All(v => v), n.ToString());
+        T.True("230a installed from the Russian window, played from the English one: the menus turn English", n == files.Count && files.Select((f, i) => At(i) == f.En).All(v => v), n.ToString());
         T.True("230b ...nothing else in the files changes", files.All(f => File.ReadAllText(f.File).Contains("Other=1") && File.ReadAllText(f.File).Contains("; note")));
         T.Is("230c ...a second start changes nothing", GtaInstallService.MenuLanguage(game), 0);
         File.WriteAllText(files[0].File, $"[{files[0].Section}]\r\n{files[0].Key}=German\r\n");
         Loc.Set("ru"); n = GtaInstallService.MenuLanguage(game);
-        T.True("230d the player's own language is left alone, the other two follow the window", n == 2 && At(0) == "German" && At(1) == files[1].Ru && At(2) == files[2].Ru, n.ToString());
+        T.True("230d the player's own language is left alone, the others follow the window", n == files.Count - 1 && At(0) == "German" && files.Select((f, i) => i == 0 || At(i) == f.Ru).All(v => v), n.ToString());
         FunkyLauncher.Tests.Held.DeleteDir(game, true);
         foreach (var f in packs) File.Delete(Path.Combine(OnlineData.AddonsCache, f));
     }

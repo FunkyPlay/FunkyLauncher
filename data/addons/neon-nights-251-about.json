@@ -2474,7 +2474,7 @@
   },
   "FunkySecondHeart 1.0.0 (FunkyPlay 13.12)": {
    "ru": "«Второе сердце» спасает V от смерти, но защита пропадает, пока V ещё поднимается с 1% здоровья, и любая пуля добивает. С модом V не получает урона 15 секунд после воскрешения (время меняется в настройках). «Второе сердце» срабатывает и после смертельного падения, это можно выключить. Меню и телефон после подъёма снова открываются.",
-   "en": "Second Heart saves V, but the protection ends while V is still getting up at 1% health, so one stray bullet kills V again. With this mod V takes no damage for 15 seconds after the revive (adjustable in Mod Settings). Second Heart also works after a deadly fall, which can be turned off. The menus and the phone open again after the revive.",
+   "en": "Second Heart saves V, but the protection ends while V is still getting up at 1% health, so one stray bullet kills V again. With this mod V takes no damage for 15 seconds after the revive (adjustable in MCM). Second Heart also works after a deadly fall, which can be turned off. The menus and the phone open again after the revive.",
    "author": "FunkyPlay"
   },
   "FunkySearch 1.0.0 (FunkyPlay 13.12)": {
@@ -2483,8 +2483,8 @@
    "author": "FunkyPlay"
   },
   "FunkySandyRate 1.0.0 (FunkyPlay 13.12)": {
-   "ru": "В Сандевистане игра режет скорость стрельбы почти всего огнестрельного оружия вдвое. С модом оружие V в замедлении стреляет с обычной скоростью. В Mod Settings можно выбрать от 50% (как в игре) до 100%.",
-   "en": "In Sandevistan the game cuts the fire rate of almost every gun in half. With this mod V's guns fire at normal speed in slow time. In Mod Settings you can pick from 50% (vanilla) to 100%.",
+   "ru": "В Сандевистане игра режет скорость стрельбы почти всего огнестрельного оружия вдвое. С модом оружие V в замедлении стреляет с обычной скоростью. В MCM можно выбрать от 50% (как в игре) до 100%.",
+   "en": "In Sandevistan the game cuts the fire rate of almost every gun in half. With this mod V's guns fire at normal speed in slow time. In MCM you can pick from 50% (vanilla) to 100%.",
    "author": "FunkyPlay"
   },
   "FunkyRespec 1.0.0 (FunkyPlay 13.12)": {
@@ -2508,8 +2508,8 @@
    "author": "FunkyPlay"
   },
   "FunkyObliterate 1.0.0 (FunkyPlay 13.12)": {
-   "ru": "Перк Spontaneous Obliteration (ветка «Тело») отрывает часть тела, куда попала пуля, а потом случайно ещё голову, туловище, руки и ноги. Выстрел в руку может разнести всё тело. С модом отрывается только то, куда попал. В Mod Settings можно вернуть как было.",
-   "en": "Spontaneous Obliteration (Body tree) tears off the part you hit and then rolls for the head, torso, arms and legs on top of it. A shot in the arm can blow the whole body apart. With this mod it takes only the part you hit. Can be switched back in Mod Settings.",
+   "ru": "Перк Spontaneous Obliteration (ветка «Тело») отрывает часть тела, куда попала пуля, а потом случайно ещё голову, туловище, руки и ноги. Выстрел в руку может разнести всё тело. С модом отрывается только то, куда попал. В MCM можно вернуть как было.",
+   "en": "Spontaneous Obliteration (Body tree) tears off the part you hit and then rolls for the head, torso, arms and legs on top of it. A shot in the arm can blow the whole body apart. With this mod it takes only the part you hit. Can be switched back in MCM.",
    "author": "FunkyPlay"
   },
   "FunkyMapTravel 1.0.0 (FunkyPlay 13.12)": {
@@ -2553,8 +2553,8 @@
    "author": "FunkyPlay"
   },
   "FunkyFinisherGrace 1.0.0 (FunkyPlay 13.12)": {
-   "ru": "Когда готово добивание, удар клинком или метательным оружием, который должен убить, может оставить врагу 1 HP. По задумке игры это прекращается, когда здоровья у врага меньше 5%, но игра сравнивает проценты с долей и до этого порога не доходит. Мод исправляет сравнение. В Mod Settings это правило «1 HP» можно отключить совсем.",
-   "en": "When a finisher is available, a blade or throwable hit that should kill may spare the enemy at 1 HP. The game intends this to end below 5% health, but it compares a percentage with a fraction, so the limit is never reached. The mod corrects that comparison. In Mod Settings you can switch the 1 HP rule off entirely.",
+   "ru": "Когда готово добивание, удар клинком или метательным оружием, который должен убить, может оставить врагу 1 HP. По задумке игры это прекращается, когда здоровья у врага меньше 5%, но игра сравнивает проценты с долей и до этого порога не доходит. Мод исправляет сравнение. В MCM это правило «1 HP» можно отключить совсем.",
+   "en": "When a finisher is available, a blade or throwable hit that should kill may spare the enemy at 1 HP. The game intends this to end below 5% health, but it compares a percentage with a fraction, so the limit is never reached. The mod corrects that comparison. In MCM you can switch the 1 HP rule off entirely.",
    "author": "FunkyPlay"
   },
   "FunkyFinisherCamera 1.0.0 (FunkyPlay 13.12)": {
@@ -2588,8 +2588,8 @@
    "author": "FunkyPlay"
   },
   "FunkyClearGlass 1.0.0 (FunkyPlay 13.12)": {
-   "ru": "Чистое стекло без размытия. Когда игра загружает материалы стекла, мод меняет в них размытие, искажение, грязь и неровности: стекло зданий и витрин, матовое стекло, стекло машин, тёмные окна домов. Отдельно можно убрать эффект зума киберглаз (и размытие у оружия, если его включает другой мод: в 2.51 игра его не показывает). Всё настраивается в Mod Settings, 100 = как в игре. Изменения видны на стекле, загруженном после них (загрузи сохранение). Файлов игры в моде нет, только скрипты.",
-   "en": "Clear glass without blur. When the game loads glass materials, the mod changes their blur, distortion, dirt and roughness: building and shop windows, frosted glass, car glass, dark house windows. The cyberoptics zoom effect can be turned off too (and weapon blur, if another mod turns it on: in 2.51 the game does not show it). Everything is set in Mod Settings, 100 = vanilla. Changes apply to glass loaded afterwards (load a save). No game files inside, scripts only.",
+   "ru": "Чистое стекло без размытия. Когда игра загружает материалы стекла, мод меняет в них размытие, искажение, грязь и неровности: стекло зданий и витрин, матовое стекло, стекло машин, тёмные окна домов. Отдельно можно убрать эффект зума киберглаз (и размытие у оружия, если его включает другой мод: в 2.51 игра его не показывает). Всё настраивается в MCM, 100 = как в игре. Изменения видны на стекле, загруженном после них (загрузи сохранение). Файлов игры в моде нет, только скрипты.",
+   "en": "Clear glass without blur. When the game loads glass materials, the mod changes their blur, distortion, dirt and roughness: building and shop windows, frosted glass, car glass, dark house windows. The cyberoptics zoom effect can be turned off too (and weapon blur, if another mod turns it on: in 2.51 the game does not show it). Everything is set in MCM, 100 = vanilla. Changes apply to glass loaded afterwards (load a save). No game files inside, scripts only.",
    "author": "FunkyPlay"
   },
   "FunkyChopDocs 1.0.0 (FunkyPlay 13.12)": {
@@ -2643,8 +2643,8 @@
    "author": "FunkyPlay"
   },
   "FunkyBlinkers 1.0.0 (FunkyPlay 13.12)": {
-   "ru": "Машины прохожих включают поворотник, когда поворачивают. Мод раз в 0,35 с смотрит на машины рядом (по умолчанию до 80 м) и мигает поворотником нужной стороны, через 1,4 с без поворота выключает. Машина V тоже мигает на поворотах. В Mod Settings: включить или выключить, дальность, чувствительность и «И у машины V» (по умолчанию включено).",
-   "en": "Traffic cars use their turn signals while turning. Every 0.35 s the mod checks nearby cars (up to 80 m by default) and blinks the signal on the side they turn to, then switches it off after 1.4 s without turning. V's car blinks on turns too. Mod Settings: on/off, range, sensitivity, and \"V's car too\" (on by default).",
+   "ru": "Машины прохожих включают поворотник, когда поворачивают. Мод раз в 0,35 с смотрит на машины рядом (по умолчанию до 80 м) и мигает поворотником нужной стороны, через 1,4 с без поворота выключает. Машина V тоже мигает на поворотах. В MCM: включить или выключить, дальность, чувствительность и «И у машины V» (по умолчанию включено).",
+   "en": "Traffic cars use their turn signals while turning. Every 0.35 s the mod checks nearby cars (up to 80 m by default) and blinks the signal on the side they turn to, then switches it off after 1.4 s without turning. V's car blinks on turns too. MCM: on/off, range, sensitivity, and \"V's car too\" (on by default).",
    "author": "FunkyPlay"
   },
   "Footstep Sounds Fix (2.51) 1.0.0 (2.51 15.12)": {
@@ -3180,8 +3180,8 @@
    "authorId": 113705328
   },
   "FunkyCallCar 1.1.0 (FunkyPlay 22.12)": {
-   "ru": "Вызов машины удобнее. Если машина стоит далеко (по умолчанию дальше 60 м), повторный вызов отправляет её обратно и вызывает заново, и она едет к V, а не только сигналит. Если стоит недалеко, повторный вызов подгоняет её к V и ставит в нескольких метрах сбоку. Вызванная машина тормозит рядом с V и не проезжает мимо. Если в машину не сесть, она едет следом около двух минут. Всё выключается в настройках мода.",
-   "en": "Calling your car works better. If the car is far away (by default farther than 60 m), calling it again sends it back and calls it anew, so it comes to V instead of just honking. If it is close, calling it again brings it to a spot a few metres beside V. A called car brakes near V instead of driving past. If you don't get in, the car follows for about two minutes. Each part can be turned off in the mod's settings.",
+   "ru": "Вызов машины удобнее. Если машина стоит далеко (по умолчанию дальше 60 м), повторный вызов отправляет её обратно и вызывает заново, и она едет к V, а не только сигналит. Если стоит недалеко, повторный вызов подгоняет её к V и ставит в нескольких метрах сбоку. Вызванная машина тормозит рядом с V и не проезжает мимо. Если включить в настройках «Машина едет за V», машина едет за тобой следом около двух минут, пока в неё не сядешь. Всё выключается в настройках мода.",
+   "en": "Calling your car works better. If the car is far away (by default farther than 60 m), calling it again sends it back and calls it anew, so it comes to V instead of just honking. If it is close, calling it again brings it to a spot a few metres beside V. A called car brakes near V instead of driving past. With \"Car follows V\" turned on in the settings, the car follows you for about two minutes until you get in. Each part can be turned off in the mod's settings.",
    "author": "FunkyPlay"
   },
   "Stock Market RU (FunkyPlay 22.12)": {

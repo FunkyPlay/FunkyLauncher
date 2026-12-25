@@ -40,10 +40,31 @@ public static class SystemCheck
         return m.Beta ? t + " " + Loc.T("lib.beta").ToLower() : t;
     }
 
+    /// <summary>The text of "The game was updated" before Play. One piece of advice: a modlist made for the installed
+    /// game version is named instead of "better wait for a new version"; without one the "wait" line stays.</summary>
+    public static string UpdatedText(Modlist ml, string have)
+    {
+        var text = Loc.F("play.version.text", ml.Game, have, ml.Name, ml.GameVersion);
+        return OtherForVersion(ml, have) is { } other ? text.Replace(Loc.T("play.version.wait"), Loc.F("play.version.other", ShownTitle(other))) : text;
+    }
+
     /// <summary>"Your game is 2.51, but this modlist is for 2.5. There is "…" for your version: pick it in the Library."</summary>
     public static string OtherHint(Modlist ml, string have, Modlist other) =>
         other.TileId == ml.TileId ? Variants.Say("check.version.variant", other, have, Variants.Label(other)) // Neon in one tile: the switch is on the page
         : Loc.F(ml.Beta ? "check.version.other.beta" : "check.version.other", have, ShownTitle(other), ml.GameVersion);
+
+    /// <summary>A folder that takes no files. The game folder stops nothing when the files the modlist wants there are already right:
+    /// a warning; else, and for the other folders, an error with what to do.</summary>
+    internal static CheckItem NoWrite(Settings s, Modlist ml, string dir, string name, string why, bool isGame)
+    {
+        if (isGame && GameLoaders.AllInPlace(s, ml, dir))
+        {
+            AppLog.Write($"write test: {ml.Id}: the game folder takes no files, but all {ml.GameLoaders.Count} are there and right: not stopped");
+            return new CheckItem(CheckState.Warning, Loc.T("check.write.game.warn"), Loc.F("check.write.game.warn.hint", dir));
+        }
+        return new CheckItem(CheckState.Error, Loc.F("check.write.no", name),
+            isGame ? Loc.F("check.write.game.hint", dir) : Loc.F("check.write.hint", dir, why.Trim().TrimEnd('.')), Short: Loc.F("check.short.write", name));
+    }
 
     /// <summary>Asks wabbajack-cli which games are installed (Steam, GOG, Epic).</summary>
     public static async Task<GameInfo?> FindGameAsync(string game, CancellationToken token)
@@ -325,6 +346,9 @@ public static class SystemCheck
             ? new CheckItem(CheckState.Error, Loc.T("check.folder.game"), Loc.F("check.folder.game.hint", ml.Game, ml.DefaultInstallDir), Short: Loc.T("check.short.folder"))
             : IsBadFolder(installDir, game?.Path)
             ? new CheckItem(CheckState.Error, Loc.T("check.folder.bad"), Loc.T("check.folder.hint"), Short: Loc.T("check.short.folder"))
+            // support 24.12: another modlist of the launcher stands in this folder (Neon Nights where Runner Nights was pointed to)
+            : Settings.OtherModlistIn(installDir, ml.Id)
+            ? new CheckItem(CheckState.Error, Loc.T("check.folder.bad"), Loc.T("inst.wj.overinstall"), Short: Loc.T("check.short.folder"))
             : new CheckItem(CheckState.Ok, Loc.T("check.folder.ok"), installDir));
         // 0.1.23: MO2 and some mod tools trip over non-Latin letters and spaces
         // in the modlist path — a warning with a plain path to use instead (install is not blocked)
@@ -341,7 +365,7 @@ public static class SystemCheck
         if (game != null && GameLoaders.Has(ml)) writeDirs.Add((game.Path, Loc.T("check.write.game")));
         foreach (var (dir, name) in writeDirs)
             if (!IsGameFolder(installDir, ml, game?.Path) && await Task.Run(() => PreInstall.CannotWrite(dir), token) is { } why)
-                items.Add(new CheckItem(CheckState.Error, Loc.F("check.write.no", name), Loc.F("check.write.hint", dir, why.Trim().TrimEnd('.')), Short: Loc.F("check.short.write", name)));
+                items.Add(await Task.Run(() => NoWrite(settings, ml, dir, name, why, isGame: game != null && dir == game.Path), token));
         // the archives folder gets the same path checks as the modlist folder (it was not checked at all)
         if (!IsInside(downloads, installDir))
         {
@@ -412,6 +436,9 @@ public static class SystemCheck
         // never install into the game itself (or a folder that holds it): it can overwrite or delete the game's files
         if (Modlist.InstallDirOf?.Invoke(ml) is { Length: > 0 } dir && IsGameFolder(dir, ml, game?.Path))
             throw new GameCheckException(Loc.T("check.folder.game") + ". " + Loc.F("check.folder.game.hint", ml.Game, ml.DefaultInstallDir));
+        // support 24.12: nor over another modlist the launcher installed there
+        if (Modlist.InstallDirOf?.Invoke(ml) is { Length: > 0 } own && Settings.OtherModlistIn(own, ml.Id))
+            throw new GameCheckException(Loc.T("inst.wj.overinstall"));
         if (game == null)
             throw new GameCheckException(Loc.F("check.game.no", ml.Game) + ". " + Loc.T("check.game.hint"));
         if (!string.IsNullOrEmpty(ml.GameVersion) && !LaunchWatcher.SameGameVersion(game.Version, ml.GameVersion))

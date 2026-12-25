@@ -222,7 +222,9 @@ public partial class SetupView : UserControl
         TakeSavesHost.Content = take;
         TakeSavesHost.Visibility = take != null ? Visibility.Visible : Visibility.Collapsed;
         // next to a new version only: an update in place, or a new build beside the one he has
-        var before = (updating || blocked) && !_busy ? UpdateWarning.For(_main.Settings, Ml) : null;
+        var before = (updating || blocked) && !_busy ? UpdateWarning.For(_main.Settings, Ml, inPlace: !blocked) : null;
+        // variant "в": the new build brings our own mods: what changed is read here, before it is installed
+        if ((updating || blocked) && !_busy && UpdateWarning.Changes(_main.Settings, Ml) is { } changes) before = before == null ? changes : changes + "\n\n" + before;
         BeforeUpdate.Visibility = before != null ? Visibility.Visible : Visibility.Collapsed;
         BeforeUpdate.Content = before == null ? null : TodoCard.Frame(new Border
         {
@@ -1307,6 +1309,8 @@ public partial class SetupView : UserControl
         if (!_busy) ApplyMode(); // INSTALL as it is while checking, no "Log in" button under it
         try
         {
+            // (support #1137): an archives folder left from a deleted build is let go before the check warns about it
+            if (!_busy && _main.Settings.FreeDownloads(Ml)) ShowDownloads();
             _checks = await SystemCheck.RunAllAsync(_main.Settings, Ml, CancellationToken.None);
             if (DlcService.All(Ml).Count > 0 && checkedId == Ml.Id) RenderComposition(); // an expansion found or gone
         }
@@ -1556,6 +1560,7 @@ public partial class SetupView : UserControl
     }
 
     /// <summary>For --shots: the red "game not found" row (the PC itself may have the game).</summary>
+    internal Border ShotRow(CheckItem c) => CheckRow(c);
     internal Border ShotGameMissingRow(Modlist ml) =>
         ToolRow(new CheckItem(CheckState.Error, Loc.F("check.game.no", ml.Game), Loc.F("check.game.pick", ml.GameExe), PickGame: true));
 
@@ -1699,7 +1704,14 @@ public partial class SetupView : UserControl
             if (!InstallButton.IsEnabled) return;
         }
         if (SideBlocked) _ = InstallSeparateAsync();
-        else if (Updating) _ = InstallAsync(_main.Settings.UpdateDir(Ml));
+        else if (Updating)
+        {
+            // an update in place that changes the set of mods to our own (the place of "Current" was taken, or it is
+            // "Build it yourself"): the player is told first and can cancel
+            if (SeparateBuild.CrossesOwnMods(_main.Settings, Ml) && Dialog.Show(_main, Loc.T("update.ownmods.ask"), Loc.T("update.ownmods.title"), MessageBoxButton.YesNo,
+                    MessageBoxImage.Question, MessageBoxResult.No, Loc.T("gta.update"), Loc.T("inst.wj.reinstall.no")) != MessageBoxResult.Yes) return;
+            _ = InstallAsync(_main.Settings.UpdateDir(Ml));
+        }
         else if (Installed || Found) _ = VerifyAsync();
         else _ = InstallAsync();
     }

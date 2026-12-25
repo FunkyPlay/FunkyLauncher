@@ -3,7 +3,7 @@
   "modlistId": "fallout4",
   "addonId": "fallout4-high",
   "listVersion": "0.1.2",
-  "forMainVersion": "0.1.7",
+  "forMainVersion": "0.1.8",
   "generated": "2026-11-24",
   "default": true,
   "mods": [
@@ -47,32 +47,22 @@
       ]
     },
     {
-      "id": "Realistic Ragdoll Force",
-      "modFolder": "Realistic Ragdoll Force",
+      "id": "FunkyRagdoll (FunkyPlay 25.12)",
+      "modFolder": "FunkyRagdoll (FunkyPlay 25.12)",
       "displayName": {
-        "ru": "Realistic Ragdoll Force",
-        "en": "Realistic Ragdoll Force"
+        "ru": "FunkyRagdoll",
+        "en": "FunkyRagdoll"
       },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 5149,
-        "fileId": 16801,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/5149?tab=files&file_id=16801"
-      },
-      "version": "1.1",
+      "nexus": {},
+      "own": true,
       "archive": {
-        "nexusFileName": "Realistic-5149-1-0.zip",
-        "localFileName": "Realistic-5149-1-0.zip",
-        "size": 1130,
-        "sha256": "bbf24bf72728d4b005c58be99baf17a5201f05c2cd66f98e042e00788569ac97"
+        "localFileName": ""
       },
       "plugins": [
-        "dD-Realistic Ragdoll Force.esp"
+        "FunkyRagdoll.esp"
       ],
       "install": {
-        "type": "copyAll",
-        "from": "real",
-        "fomod": false
+        "type": "bundled"
       }
     },
     {

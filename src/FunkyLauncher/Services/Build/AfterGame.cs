@@ -41,6 +41,7 @@ public static class AfterGame
         var d = BuildData.Current;
         var action = d.AfterGame;
         if (action == "none") return; // nothing picked: the launcher does nothing extra after a game
+        if (BuildTools.ExpectedExit) { BuildTools.Log("after game: skipped, the launcher closed a frozen game to start it again"); return; }
         if (d.AfterBackup && Catalog.Find(m.Id) is { } ml)
             try { await BackupService.CreateAsync(BuildTools.Settings, ml, BackupKind.Auto, CancellationToken.None); } catch (Exception ex) { BuildTools.Log("after backup: " + ex.Message); }
         if (report.Result == LaunchResult.Crashed && action != "close")

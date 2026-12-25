@@ -452,16 +452,6 @@
       "author": "adamisdrunk",
       "authorId": 99573438
     },
-    "Easy Speech - Easy Speech": {
-      "ru": "Убеждение проще",
-      "en": "A rebalanced persuasion minigame",
-      "author": "Ixion XVII"
-    },
-    "Easy Digipick - Easy Digipick": {
-      "ru": "Взлом замков проще",
-      "en": "An easier digipick minigame",
-      "author": "Ixion XVII"
-    },
     "Enemies Boarding My Ship": {
       "ru": "Враги идут на абордаж твоего корабля",
       "en": "Enemies try to board your ship",
@@ -481,11 +471,6 @@
       "author": "Gametism",
       "authorId": 1173467
     },
-    "Starfield High Priority Launcher - SF High Priority Launcher": {
-      "author": "checker90",
-      "ru": "Игра сама получает высокий приоритет в Windows.",
-      "en": "The game gets high priority in Windows automatically."
-    },
     "Seamless Planet Takeoffs SFSE - FunkyPlay fix": {
       "ru": "Заплатка FunkyPlay: взлёт без вылетов при посадке сразу после старта.",
       "en": "FunkyPlay fix: no crashes when you land right after takeoff.",
@@ -501,36 +486,6 @@
       "ru": "Гравиперелёт без экрана загрузки",
       "en": "Grav jumps without a loading screen",
       "author": "Bobby"
-    },
-    "Red Dog's Starborn AI Upgrade - RD_Starborn_AI_Overhaul": {
-      "ru": "Звёздные враги опаснее",
-      "en": "Tougher Starborn enemies",
-      "author": "Red Dog"
-    },
-    "Red Dog's Va'ruun Zealot AI Upgrade - RD_Varuun_SS_AI_Overhaul": {
-      "ru": "Фанатики Ва'руун в Shattered Space",
-      "en": "Va'ruun zealots in Shattered Space",
-      "author": "Red Dog"
-    },
-    "Red Dog's Va'ruun Zealot AI Upgrade - RD_Varuun_AI_Overhaul": {
-      "ru": "Фанатики Ва'руун воюют по-своему",
-      "en": "Va'ruun zealots get their own tactics",
-      "author": "Red Dog"
-    },
-    "Red Dog's Ecliptic AI Upgrade - RD_Ecliptic_AI_Overhaul": {
-      "ru": "Наёмники Эклиптики воюют как профи",
-      "en": "Ecliptic mercs fight like professionals",
-      "author": "Red Dog"
-    },
-    "Red Dog's Crimson Fleet AI Upgrade - RD_Pirate_AI_Overhaul": {
-      "ru": "Багровый флот воюет умнее",
-      "en": "Smarter Crimson Fleet in combat",
-      "author": "Red Dog"
-    },
-    "Red Dog's Spacer AI Upgrade - RD_Spacer_AI_Overhaul": {
-      "ru": "Спейсеры воюют как неопытные колонисты",
-      "en": "Spacers fight like untrained colonists",
-      "author": "Red Dog"
     },
     "Ecliptic Mercenary (Replacer or Standalone) - Ecliptic Merc (Replacer)": {
       "ru": "Новый вид скафандра Эклиптики",
@@ -734,11 +689,6 @@
       "author": "kaosnyrb",
       "authorId": 87907
     },
-    "Immersive Planet Density": {
-      "ru": "Плотность объектов на планетах реалистичнее",
-      "en": "More immersive planet density",
-      "author": "Ixion XVII"
-    },
     "Realistic Ragdolls and Force - Main Download": {
       "ru": "Реалистичная физика тел",
       "en": "Realistic ragdoll physics",
@@ -751,23 +701,11 @@
       "author": "Korodic",
       "authorId": 360983
     },
-    "Better NPCs": {
-      "ru": "NPC ведут себя живее",
-      "en": "Livelier NPCs",
-      "author": "nexstephen",
-      "authorId": 125971018
-    },
     "Legendary Module Recycler - dmLegendaryRecycler_v212": {
       "ru": "Легендарные модули можно снять с вещей",
       "en": "Remove legendary modules from items",
       "author": "JonathanOstrus",
       "authorId": 14649434
-    },
-    "Breathe Without Backpacks": {
-      "ru": "Можно дышать без рюкзака",
-      "en": "Breathe without a backpack",
-      "author": "DeityVengy",
-      "authorId": 27455995
     },
     "Smart Inventory": {
       "ru": "Инвентарь разбирается сам",
@@ -1115,12 +1053,6 @@
       "author": "Kilonova24",
       "authorId": 150993138
     },
-    "Fair Ship Registration Fee": {
-      "ru": "Регистрация корабля дешевле",
-      "en": "Cheaper ship registration",
-      "author": "eljefe",
-      "authorId": 53672
-    },
     "Patch - SPE x Useful brigs - Patch SPE x usefull Brigs": {
       "ru": "Совместимость тюрем с SPE",
       "en": "Brig patch for SPE",
@@ -1130,18 +1062,6 @@
     "Simple Immersive Looting": {
       "ru": "Можно снять одежду с тел",
       "en": "Strip gear from bodies",
-      "author": "Korodic",
-      "authorId": 360983
-    },
-    "Fly Closer To Planets in Cruise Mode - Fly Closer to Planets in Cruise Mode": {
-      "ru": "Можно подлетать ближе к планетам",
-      "en": "Fly closer to planets in cruise mode",
-      "author": "gman4386",
-      "authorId": 39478300
-    },
-    "Dead Body Collision": {
-      "ru": "Тела сдвигаются, если на них наступить",
-      "en": "Bodies move when you walk into them",
       "author": "Korodic",
       "authorId": 360983
     },
@@ -1169,23 +1089,11 @@
       "author": "LiaIsShy",
       "authorId": 33114131
     },
-    "NPC Sync Walk Speed - NPC Sync Walk Speed (.esm)": {
-      "ru": "Ты ходишь с той же скоростью, что и NPC",
-      "en": "Walk at the same speed as NPCs",
-      "author": "TheMrHugoHappy",
-      "authorId": 18344479
-    },
     "Orbital Defense - Capital Ships (Optimized) - Orbital Defense - Capital Ships": {
       "ru": "Большие корабли ОК и Фристар на орбите",
       "en": "UC and Freestar capital ships in orbit",
       "author": "FrenchGentleman",
       "authorId": 16461869
-    },
-    "El Jefe Space Combat AI": {
-      "ru": "Умнее враги в космических боях",
-      "en": "Smarter enemies in space combat",
-      "author": "eljefe",
-      "authorId": 53672
     },
     "Flashy(JoeR) - Sometimes They Leave - Sometimes They Leave": {
       "ru": "Закрывает пробел в сюжете",
@@ -1266,12 +1174,6 @@
       "authorId": 194693561,
       "nameSaysItEn": true
     },
-    "Better Explosives - An Explosive Overhaul - Better Explosives": {
-      "ru": "Обновлённая взрывчатка",
-      "en": "Explosives overhaul",
-      "author": "Zzyxzz",
-      "authorId": 8515543
-    },
     "Xeno Master - Xeno Master - 1.2.77 Release": {
       "ru": "Можно приручить инопланетных существ",
       "en": "Tame alien creatures",
@@ -1289,11 +1191,6 @@
       "en": "37 new outpost modules",
       "author": "SomethingWicked3",
       "authorId": 17914189
-    },
-    "Better Piracy - GalBank Ships Have More Loot": {
-      "ru": "На кораблях GalBank больше добычи",
-      "en": "GalBank ships carry more loot",
-      "author": "deleted232436772"
     },
     "Variable Contraband Prices - Contraband More Valuable in Locations with Scans - Variable Contraband Prices": {
       "ru": "Контрабанда дороже там, где сканируют",
@@ -1335,11 +1232,6 @@
       "en": "Muria gets real skills and stays",
       "author": "TwoArmedMan15",
       "authorId": 5567617
-    },
-    "Stealth Overhaul": {
-      "ru": "Новая скрытность и обнаружение",
-      "en": "Stealth and detection overhaul",
-      "author": "Ixion XVII"
     },
     "Immersive Landing Ramps": {
       "ru": "Трап корабля открываешь сам",
@@ -1435,21 +1327,10 @@
       "en": "NPCs react to gunfire",
       "author": "wankingSkeever"
     },
-    "Improved Combat AI": {
-      "ru": "Враги в бою не стоят на месте",
-      "en": "Enemies stay active in combat",
-      "author": "Ixion XVII"
-    },
     "Royal Terror - Better Faster Stronger Terrormorphs - Royal Terror - Terrormorphs Redone": {
       "ru": "Терроморфы сильнее и быстрее",
       "en": "Stronger, faster Terrormorphs",
       "author": "JaeDL - Starborn Royalty Knights -"
-    },
-    "Outpost Shipbuilder Unlocked": {
-      "ru": "Все детали кораблей доступны на аванпосте",
-      "en": "All ship parts available at your outpost",
-      "author": "goldenchrome",
-      "authorId": 192378476
     },
     "Hjalmere's Aquariums": {
       "ru": "Аквариумы с рыбками для корабля и дома",
@@ -1821,12 +1702,6 @@
       "author": "ItsmePaulieB",
       "authorId": 128309393
     },
-    "Dark Universe Retrograde Improved Rewards - Retrograde Improved Rewards": {
-      "ru": "Больше наград за станции Retrograde",
-      "en": "Better rewards for Retrograde",
-      "author": "Professorlicme",
-      "authorId": 28983540
-    },
     "Leveled Mission Board Rewards": {
       "ru": "Награды досок заданий растут с уровнем",
       "en": "Mission board rewards scale with level",
@@ -2101,34 +1976,10 @@
       "author": "DownfallNemesis",
       "authorId": 33345910
     },
-    "Gluttony - Food and Drink Overhaul - Gluttony": {
-      "ru": "Еда и напитки дают долгие бонусы",
-      "en": "Food and drinks give longer buffs",
-      "author": "Aracelliy",
-      "authorId": 71607718
-    },
     "PoI Faction Diversity": {
       "ru": "Больше разных фракций на планетах",
       "en": "More factions at points of interest",
       "author": "Galle"
-    },
-    "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies TA DLC": {
-      "ru": "Умные враги для Terran Armada",
-      "en": "Smarter enemies for Terran Armada",
-      "author": "Kilonova24",
-      "authorId": 150993138
-    },
-    "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies SS DLC": {
-      "ru": "Умные враги для Shattered Space",
-      "en": "Smarter enemies for Shattered Space",
-      "author": "Kilonova24",
-      "authorId": 150993138
-    },
-    "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies": {
-      "ru": "Враги умнее, без губок для пуль, разного роста",
-      "en": "Smarter enemies, no bullet sponges, varied heights",
-      "author": "Kilonova24",
-      "authorId": 150993138
     },
     "Eit Clothiers Plus - Legendary Mod Patch - Eit Clothiers Legendary Patch (Vanilla and VBB)": {
       "ru": "Легендарные свойства для одежды Eit Clothiers",
@@ -2292,26 +2143,6 @@
       "ru": "Новое главное меню, музыка и экраны загрузки.",
       "en": "New main menu, music and loading screens."
     },
-    "No Cockpit Limit - Cockpit-Count-Mod-SFSE": {
-      "ru": "Несколько кабин на корабле",
-      "en": "Multiple cockpits allowed",
-      "author": "LordGregory"
-    },
-    "No Unattached Module Error - Allow-Unattached-Modules-Mod-SFSE": {
-      "ru": "Можно ставить неприкреплённые модули",
-      "en": "Unattached modules allowed",
-      "author": "LordGregory"
-    },
-    "No Build Below Bay or Invalid Docker Position or Misaligned Landing Gear Errors - Build-Below-Bay-Mod-SFSE": {
-      "ru": "Меньше ошибок при постройке корабля",
-      "en": "Fewer ship builder errors",
-      "author": "LordGregory"
-    },
-    "No Grav Drive Weight Limit - GravDrive-Weight-Mod-SFSE": {
-      "ru": "Нет предела веса для гравидвигателя",
-      "en": "No grav drive weight limit",
-      "author": "LordGregory"
-    },
     "IconSortingTags - Starfield Edition - IconSortingTags (En-De-Es-Fr-It-Pl-Ptbr)": {
       "ru": "Значки перед предметами для сортировки",
       "en": "Sorting icons in front of items",
@@ -2323,31 +2154,6 @@
       "en": "New cockpit screens",
       "author": "Yovaneth",
       "authorId": 719992
-    },
-    "No Reactor Class Requirement - Reactor-Class-Mod-SFSE": {
-      "ru": "Реактор любого класса",
-      "en": "Any reactor class allowed",
-      "author": "LordGregory"
-    },
-    "No Minimum Landing Gear - LandingGear-Count-Mod-SFSE": {
-      "ru": "Меньше обязательных шасси",
-      "en": "Fewer landing gears required",
-      "author": "LordGregory"
-    },
-    "No Shield Limit - Shield-Count-Mod-SFSE": {
-      "ru": "Можно ставить несколько щитов",
-      "en": "Multiple shields allowed",
-      "author": "LordGregory"
-    },
-    "No Reactor Limit - Reactor-Count-Mod-SFSE": {
-      "ru": "Можно ставить несколько реакторов",
-      "en": "Multiple reactors allowed",
-      "author": "LordGregory"
-    },
-    "No Engine Power Limits - Engine-Power-Mod-SFSE": {
-      "ru": "Нет предела мощности двигателей",
-      "en": "No engine power limit",
-      "author": "LordGregory"
     },
     "Luxor's Green Grass": {
       "ru": "Зелёная трава в лесах",
@@ -2538,11 +2344,6 @@
       "author": "meh321",
       "authorId": 2964753
     },
-    "No Weapon Power or Count Limits - Weapon-Power-Mod-SFSE": {
-      "ru": "Нет ограничений на мощность и число оружия на корабле",
-      "en": "No ship weapon power or count limits",
-      "author": "LordGregory"
-    },
     "Trainwreck - A Crash Logger - trainwreck": {
       "ru": "Записывает причину вылета для разбора",
       "en": "Records crash details for diagnosis",
@@ -2582,12 +2383,6 @@
       "author": "0xBobby",
       "authorId": 170797823
     },
-    "No Vehicle Weapon Aim Oxygen Penalty - SFSE": {
-      "ru": "Нет расхода кислорода при стрельбе из машины",
-      "en": "No oxygen drain when aiming vehicle weapons",
-      "author": "LarannKiar",
-      "authorId": 50285091
-    },
     "Immersive Driving - SFSE": {
       "ru": "Удобства в машине: вид тела, обзор, прицел",
       "en": "Driving extras: visible body, smart aim, view",
@@ -2608,12 +2403,6 @@
         "Bobbyclue",
         "Meridiano"
       ]
-    },
-    "Baka Quit Game Fix": {
-      "ru": "Исправляет выход из игры",
-      "en": "Fixes quitting the game",
-      "author": "shad0wshayd3",
-      "authorId": 5232181
     },
     "Baka Quick Full Saves": {
       "ru": "Быстрое сохранение как обычное",
@@ -2644,12 +2433,6 @@
       "en": "Weapon lowers quickly after aiming",
       "author": "LarannKiar",
       "authorId": 50285091
-    },
-    "Richer Merchants": {
-      "ru": "У торговцев больше денег и товаров",
-      "en": "Merchants have more credits and goods",
-      "author": "JustAnOrdinaryGuy",
-      "authorId": 28663740
     },
     "Royal Weathers  - An Immersive Starfield Climate Overhaul - Royal Weathers - Textures": {
       "author": "JaeDL - Starborn Royalty Knights",
@@ -2909,6 +2692,61 @@
       "en": "Pilot class M ships",
       "author": "3xpl01t",
       "authorId": 51893746
+    },
+    "FunkyPlay - Shipyard": {
+      "ru": "Конструктор кораблей без лишних ограничений: можно ставить больше одной кабины, реактора и генератора щита, меньше шасси, оружие и двигатели мощнее 12, модули, не прикреплённые к кораблю. Любое ограничение можно вернуть в файле настроек мода. Нужен SFSE.",
+      "en": "A ship builder with fewer limits: more than one cockpit, reactor and shield generator, fewer landing gear, weapon and engine power above 12, modules not attached to the ship. Any limit can be brought back in the mod's settings file. Requires SFSE.",
+      "author": "FunkyPlay"
+    },
+    "FunkyPlay - Comforts": {
+      "ru": "Меньше упираешься в мини-игры и цены: убеждение удаётся чаще (80 / 65 / 50% вместо 60 / 45 / 30%), в замках меньше ключей для отмычки, регистрация чужого корабля стоит 40% цены вместо 84%, на верфи аванпоста продаются детали всех производителей, дышать можно без рюкзака.",
+      "en": "The minigames and prices get in the way less: persuasion succeeds more often (80 / 65 / 50% instead of 60 / 45 / 30%), locks have fewer digipick keys, registering a stolen ship costs 40% of its value instead of 84%, the outpost shipyard sells parts from all makers, and you can breathe without a backpack.",
+      "author": "FunkyPlay"
+    },
+    "FunkyPlay - World": {
+      "ru": "На живых планетах больше растений и зверей, на бедных меньше. Шагом идёшь с той же скоростью, что и NPC, спутника ждать не нужно. Сквозь тела убитых больше не пройти. В круизе корабль подлетает к планете ближе.",
+      "en": "Lively planets get more plants and creatures, barren ones get fewer. You walk as fast as NPCs fast-walking, so you don't wait for a companion. Dead bodies are no longer walk-through. In cruise mode your ship gets closer to planets.",
+      "author": "FunkyPlay"
+    },
+    "FunkyPlay - Fast Exit": {
+      "ru": "Игра закрывается сразу, когда выходишь, без долгой уборки в памяти, на которой Starfield может зависнуть. Выключить можно в файле настроек мода. Нужен SFSE.",
+      "en": "The game closes at once when you quit, skipping the long memory cleanup where Starfield can hang. You can turn it off in the mod's settings file. Requires SFSE.",
+      "author": "FunkyPlay"
+    },
+    "FunkyPlay - High Priority": {
+      "ru": "При запуске просит Windows давать Starfield больше времени процессора, как если поставить «Высокий» приоритет в диспетчере задач. Если вернуть «Обычный» вручную, мод через 5 секунд снова ставит «Высокий». Выключить можно в файле настроек мода. Нужен SFSE.",
+      "en": "On game start, asks Windows to give Starfield more CPU time, as if you set High priority in Task Manager by hand. If you set it back to Normal, the mod sets High again after 5 seconds. You can turn it off in the mod's settings file. Requires SFSE.",
+      "author": "FunkyPlay"
+    },
+    "FunkyPlay - Economy": {
+      "ru": "В трюмах торговых кораблей GalBank больше добычи. За космический контракт на охоту за головами с доски заданий платят больше.",
+      "en": "GalBank trade ships carry more loot. Space bounty contracts from the mission board pay more.",
+      "author": "FunkyPlay"
+    },
+    "FunkyPlay - Food": {
+      "ru": "Алкоголь на время помогает убеждать собеседников. Лечение от еды остаётся как в игре.",
+      "en": "Alcohol helps you persuade people for a while. Healing from food stays as it is in the game.",
+      "author": "FunkyPlay"
+    },
+    "FunkyPlay - Combat": {
+      "ru": "Враги хуже слышат тебя из-за угла, тяжёлое снаряжение немного шумит. В бою они отвечают быстрее, стреляют чаще и метче, чаще меняют укрытие и бросают гранаты. Взрывчатка бьёт сильнее, и вражеские гранаты по тебе тоже. Для Ва'руун из Shattered Space нужно это дополнение.",
+      "en": "Enemies hear you worse around corners, and heavy gear makes a little noise. In a fight they answer faster, shoot more often and more accurately, and swap cover and throw grenades more. Explosives hit harder, and enemy grenades hit you harder too. For the Va'ruun from Shattered Space you need that expansion.",
+      "author": "FunkyPlay"
+    },
+    "FunkyPlay - Life": {
+      "ru": "Прохожие в городах меньше пристают: здороваются раз в 4 минуты вместо 15 секунд, реже перебивают, чаще разыгрывают сценки между собой, дольше сидят и гуляют.",
+      "en": "Townsfolk bother you less: they greet you once every 4 minutes instead of every 15 seconds, interrupt less, act out scenes with each other more often, and sit and wander longer.",
+      "author": "FunkyPlay"
+    },
+    "FunkyPlay - Enemies": {
+      "ru": "Врагов больше не нужно расстреливать обоймами: у многих меньше здоровья и слабее броня, а часть врагов агрессивнее и смелее. Для врагов Shattered Space и Terran Armada нужны эти дополнения.",
+      "en": "Enemies stop being bullet sponges: many have less health and weaker armor, and some are more aggressive and bolder. For Shattered Space and Terran Armada enemies you need those expansions.",
+      "author": "FunkyPlay"
+    },
+    "FunkyPlay - Space Combat": {
+      "ru": "Вражеские пилоты иногда делают бочки и финты, у части стилей стреляют метче, турели наводятся быстрее, ракеты бьют сильнее, редких кораблей и охотников за головами встречается больше. Игра меньше ослабляет урон по твоему кораблю.",
+      "en": "Enemy pilots sometimes use barrel rolls and evasive moves, some pilot styles shoot more accurately, turrets track faster, missiles hit harder, and rare ships and bounty hunters show up more often. The game cuts damage to your ship less.",
+      "author": "FunkyPlay"
     }
   }
 }

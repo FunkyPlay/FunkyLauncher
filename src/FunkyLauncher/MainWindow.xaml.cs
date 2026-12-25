@@ -89,6 +89,7 @@ public partial class MainWindow : Window
         Modlist.InstallDirOf = m => Settings.InstallDir(m);
         Addons.LangById = id => Settings.LangOf(id); // separators in Latin only for an English modlist
         Services.SeparateBuild.AfterStart(Settings, Catalog.Items); // a launcher closed during a separate install: the build the player had
+        Services.SeparateBuild.KeepOld(Settings, Catalog.Items); // variant "в": "Funky's modlist" from before our own mods stays as "Current"
         // (existing players): each installed modlist keeps its choices in its own folder too (an older launcher drops them)
         Settings.Folders = () => Catalog.Items.Select(m => (m.Id, Settings.InstallDir(m))).ToList();
         try { Settings.RestoreFromFolders(); } catch (Exception ex) { Services.AppLog.Write("settings from folders: " + ex.Message); }
@@ -378,6 +379,7 @@ public partial class MainWindow : Window
         if (await Catalog.RefreshAsync(CancellationToken.None))
         {
             Services.Variants.AfterSplit(Settings);
+            Services.SeparateBuild.KeepOld(Settings, Catalog.Items);
             _home.Refresh();
             _library.Refresh();
             _soft.Refresh();
@@ -617,7 +619,6 @@ public partial class MainWindow : Window
     /// <summary>PLAY of an installed modlist from outside the library (a shortcut, the tray).</summary>
     public void PlayNow(Modlist m, string? profile = null)
     {
-        if (_library.Playing) { Views.ScreenToast.Message("Funky Launcher", Loc.Lang == "en" ? "The game is already running." : "Игра уже запущена."); return; }
         Select(m);
         _library.Play(profile);
     }

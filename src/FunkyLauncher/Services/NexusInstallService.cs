@@ -196,7 +196,7 @@ public static class NexusInstallService
             // the 18+ pack a failed first clothes build held back comes back now and is built again ("Повторить")
             if (Addons.Adult(ml.Id) is { } held && OnPcBuild.Held(installDir)) { AddonService.Prefs(s, held).On = true; s.Save(); }
 
-            await EnsureMo2Async(installDir, downloads, progress, token);
+            await Mo2Files.EnsureAsync(installDir, downloads, x => progress.Report(new InstallProgress(x, 0, 0, null)), token);
             if (!File.Exists(Path.Combine(installDir, "ModOrganizer.ini")) || Mo2Profile.GamePath(installDir) is not { } gp
                 || !gp.Equals(game.Path, StringComparison.OrdinalIgnoreCase))
                 Mo2Profile.WriteInstance(installDir, ml, game.Path);
@@ -248,51 +248,6 @@ public static class NexusInstallService
         finally { ModlistRollback.End(s, ml, success); }
     }
 
-    /// <summary>Official MO2 release (catalog "mo2": url + sha256), unpacked into the install folder once.</summary>
-    private static async Task EnsureMo2Async(string installDir, string downloads, IProgress<InstallProgress> progress, CancellationToken token)
-    {
-        if (File.Exists(Path.Combine(installDir, "ModOrganizer.exe"))) return;
-        var src = Catalog.Mo2 ?? throw new InvalidOperationException("Mod Organizer 2: no download source in the catalog");
-        var archive = Path.Combine(downloads, Path.GetFileName(new Uri(src.Url).LocalPath));
-        if (!File.Exists(archive) || !await HashOk(archive, src.Sha256, token))
-        {
-            var dl = new UiProgress<int>(p => progress.Report(new InstallProgress(Loc.F("inst.mo2.download", p), 0, 0, null)));
-            // said before the first byte, else the screen kept "Checking the game…" while the server was silent
-            progress.Report(new InstallProgress(Loc.F("inst.mo2.download", 0), 0, 0, null));
-            await WabbajackService.DownloadFileAsync(src.Url, archive, dl, token);
-            if (!await HashOk(archive, src.Sha256, token)) throw new PlayerError(Loc.F("addon.err.hash", "Mod Organizer 2"));
-        }
-        progress.Report(new InstallProgress(Loc.T("inst.mo2.unpack"), 0, 0, null));
-        var tmp = Path.Combine(installDir, ".mo2-unpack");
-        if (Directory.Exists(tmp)) SafeFile.DeleteDir(tmp, true);
-        var code = 0;
-        try { await Archives.ExtractAsync(archive, tmp, token); }
-        catch (OperationCanceledException) { throw; }
-        catch (Exception ex) { code = 1; AppLog.Write("Mod Organizer 2 unpack: " + ex.Message); }
-        var root = tmp;
-        // some releases have one top folder
-        while (!File.Exists(Path.Combine(root, "ModOrganizer.exe")) && Directory.GetDirectories(root) is { Length: 1 } one && Directory.GetFiles(root).Length == 0)
-            root = one[0];
-        if (code != 0 || !File.Exists(Path.Combine(root, "ModOrganizer.exe")))
-        {
-            SafeFile.DeleteDir(tmp, true);
-            throw new PlayerError(Loc.F("addon.err.unpack", "Mod Organizer 2", Loc.T("err.reason.report")));
-        }
-        foreach (var e in Directory.EnumerateFileSystemEntries(root))
-        {
-            var dst = Path.Combine(installDir, Path.GetFileName(e));
-            if (Directory.Exists(e)) { if (!Directory.Exists(dst)) SafeFile.MoveDir(e, dst); }
-            else SafeFile.Move(e, dst, overwrite: true);
-        }
-        SafeFile.DeleteDir(tmp, true);
-    }
-
-    private static async Task<bool> HashOk(string file, string sha256, CancellationToken token)
-    {
-        await using var f = File.OpenRead(file);
-        return Convert.ToHexString(await SHA256.HashDataAsync(f, token)).Equals(sha256, StringComparison.OrdinalIgnoreCase);
-    }
-
     /// <summary>
     /// "Verify files" for a Nexus-list modlist: MO2 is there, every wanted mod of the base and the packs that are on
     /// has its folder with content. Returns the missing ones (they come back with INSTALL — downloaded archives are reused).
@@ -302,7 +257,8 @@ public static class NexusInstallService
         var n = 0;
         var missing = new List<string>();
         var dir = s.InstallDir(ml);
-        if (!File.Exists(Path.Combine(dir, "ModOrganizer.exe"))) missing.Add("ModOrganizer.exe");
+        // (support #1242): the exe alone said "all good" while its libraries were not there
+        if (Mo2Files.Missing(dir) is { Count: > 0 } mo2) missing.Add(mo2[0] == Mo2Files.Exe && mo2.Count == 1 ? Mo2Files.Exe : Mo2Files.Say(mo2));
         var mods = Path.Combine(dir, "mods");
         var mainId = Addons.Base(ml.Id)?.AddonId;
         foreach (var a in Addons.All(ml.Id))
@@ -398,7 +354,7 @@ public static class NexusInstallService
         return bad;
     }
 
-    private static bool LooksLikePe(string file)
+    internal static bool LooksLikePe(string file)
     {
         try
         {

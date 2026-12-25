@@ -17,8 +17,17 @@ System.Management 11.0.0, System.CodeDom 11.0.0 — © Microsoft Corporation. MI
 
 SharpCompress 0.50.9 — Copyright (c) 2025 Adam Hathcock. MIT license (text below).
   https://github.com/adamhathcock/sharpcompress
-ArchiveXL by psiberx (a patched copy of ArchiveXL.dll inside the Neon Nights fixes) — Copyright (c) 2021 Pavel Siberx.
-  MIT license (text below). Source: https://github.com/psiberx/cp2077-archive-xl
+ArchiveXL by psiberx (a copy of ArchiveXL.dll changed by FunkyPlay, inside the Neon Nights and Runner Nights files;
+  not an official version) — Copyright (c) 2021 Pavel Siberx. MIT license (text below).
+  Source: https://github.com/psiberx/cp2077-archive-xl
+  The libraries built into ArchiveXL.dll (RED4ext.SDK, TiltedCore, nameof, semver, wil, spdlog with fmt, hopscotch-map,
+  MinHook, yaml-cpp) are listed with their licenses in the THIRD_PARTY_LICENSES file next to the dll.
+TweakXL 1.13.1 by psiberx (inside the Runner Nights files, with its LICENSE and THIRD_PARTY_LICENSES) —
+  Copyright (c) 2021 Pavel Siberx. MIT license (text below). Source: https://github.com/psiberx/cp2077-tweak-xl
+RED4ext.SDK — Copyright (c) 2020 - present Octavian Dima. MIT license (text below). Compiled into FunkyPlay's own
+  plugins (Runner Nights). https://github.com/WopsS/RED4ext.SDK
+  These plugins (FunkyVoice, FunkyRadio, FunkyTrueLight, FunkyFootsteps, FunkyMarkerGuard, FunkyBlastGuard, FunkyCetTidy)
+  contain no other third-party library; each has a THIRD_PARTY_NOTICES.txt in its folder.
 
 Microsoft.Web.WebView2 1.0.4314.35 — Copyright (C) Microsoft Corporation. BSD-style license: WebView2-LICENSE.txt,
   notices: WebView2-NOTICE.txt. The WebView2 runtime itself is part of Windows / Microsoft Edge and is not
@@ -70,3 +79,25 @@ The games belong to their publishers. The launcher does not ship game files.
 Every mod belongs to its author. Mods are downloaded by the player from their pages on Nexus Mods (or the
 author's own page) under the author's terms; every mod of a modlist with a link to its page (author, license,
 permissions) is in the launcher's window "Mods of <modlist>". Our own small patches are made by FunkyPlay or, for item names, built on the player's PC.
+
+Seamless Planet Takeoffs SFSE by 0xBobby (bob128730) — GPL-3.0 with the author's modding exceptions. Nova Nights ships
+  SeamlessPlanetTakeoff.dll changed by FunkyPlay (a crash guard when landing right after takeoff; not an official
+  version), with LICENSE, EXCEPTIONS and CHANGES-FunkyPlay.md next to it.
+  Original: https://github.com/bob128730/SeamlessPlanetTakeoffsSFSE
+  Source of the changed version: https://github.com/FunkyPlay/SeamlessPlanetTakeoffsSFSE
+
+FunkyPlay mods for Fallout 4 (in data/addons/files/fallout4/own.zip). Copyright (C) 2026 Funky (FunkyPlay).
+  This notice covers only: FunkyTerminals, FunkyPowerLines, FunkySurvivalConsole, FunkyFOV, FunkyAffinity,
+  FunkyLocksmith, FunkyLegendary, FunkyRagdoll, FunkyBrutality, FunkyDarkNights, FunkyStillWires,
+  FunkyPuddles, FunkyQuietSettlements, FunkyRaidAlert, FunkyVertibirds.
+  Free to use. Please do not reupload or sell these files. Provided as is, without warranty.
+  These files are not covered by the GPL license of Funky Launcher.
+  Game data inside the plugins belongs to Bethesda. The world records from Previsibines Repair Pack
+  inside FunkyPuddles belong to the PRP authors.
+
+FunkyPlay mods for Starfield (inside Funky Launcher). Copyright (C) 2026 Funky (FunkyPlay).
+  This notice covers only: FunkyPlay Shipyard, Comforts, World, Fast Exit, High Priority, Economy, Food,
+  Combat, Life, Enemies, Space Combat.
+  Free to use. Please do not reupload or sell these files. Provided as is, without warranty.
+  These files are not covered by the GPL license of Funky Launcher.
+  Game data inside the plugins belongs to Bethesda.

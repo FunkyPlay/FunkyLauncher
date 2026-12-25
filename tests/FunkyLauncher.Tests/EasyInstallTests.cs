@@ -339,7 +339,7 @@ public static class EasyInstallTests
             if (id == "fallout4")
             {
                 // the chat's list: 22 mods and 8 translations; 2 of the mods (rights not confirmed) are not in the launcher's lists at all
-                T.Is("e17 Fallout 4 without 18+: 26 of the launcher's 389 left out (22.12: the two preset mods wait with the eyes they need, in no list; Take Cover RU in; 23.12: 16 mods and 4 translations of 0.1.6 back, off)", $"{off.Count} of {all.Count}", "26 of 389");
+                T.Is("e17 Fallout 4 without 18+: 26 of the launcher's 391 left out (25.12: 12 own mods and their 7 Russian folders in place of 11 authors' mods and 6 translations; 22.12: the two preset mods wait with the eyes they need, in no list; Take Cover RU in; 23.12: 16 mods and 4 translations of 0.1.6 back, off)", $"{off.Count} of {all.Count}", "26 of 391");
                 T.True("e17b ...the mods that need an 18+ one (presets, Project Valkyrie) and their translations go too",
                     off.Contains("Project Valkyrie") && off.Contains("RU - Project Valkyrie") && !all.Any(x => x.ModFolder is "10 Male Presets" or "Picturesque Presets - 9 Female")
                     && off.Contains("Outcasts and Remnants - Quest Mod Plus") && off.Contains("RU - Outcasts and Remnants - Quest Mod Plus RUS") && off.Contains("Enhanced Blood Textures"));
@@ -349,7 +349,7 @@ public static class EasyInstallTests
             }
             else
             {
-                T.Is("e17d Starfield without 18+: the chat's 10 mods and the KZ translation (23.12: 4 mods and 1 translation of 0.1.4 back, off)", $"{off.Count} of {all.Count}", "11 of 535");
+                T.Is("e17d Starfield without 18+: the chat's 10 mods and the KZ translation (23.12: 4 mods and 1 translation of 0.1.4 back, off)", $"{off.Count} of {all.Count}", "11 of 505"); // 40 authors' mods, 6 Russian text folders and 1 translation out, 11 own mods in
                 T.True("e17e ...the body and skin replacements go, the clothes made for ZBB stay (no file of theirs needs it)",
                     off.Any(x => x.StartsWith("ZBB - ZoNEs Beautiful Body")) && off.Any(x => x.StartsWith("STARQUEEN")) && off.Contains("KZ Aggregation of Scraps - RU"));
             }
@@ -417,7 +417,7 @@ public static class EasyInstallTests
                 var (_, less, _) = DiskSpace.Archives(sAll, m);
                 T.True("200c an archive already in the folder: not to download", getAll - less == tr[0].Size && DiskSpace.FilesToGet(sAll, m) == fAll - 1, $"{getAll - less} {tr[0].Size}");
                 File.Delete(one);
-                Directory.CreateDirectory(empty); File.WriteAllText(Path.Combine(empty, "ModOrganizer.exe"), "x");
+                Directory.CreateDirectory(empty); foreach (var f in new[] { "ModOrganizer.exe", "uibase.dll", "usvfs_x64.dll" }) File.Copy(typeof(DiskSpace).Assembly.Location, Path.Combine(empty, f), true); // whole, not the exe alone
                 var (_, noMo2, _) = DiskSpace.Archives(sAll, m);
                 T.True("200d MO2: its size counted until it is in the folder, never as a file to confirm on Nexus", DiskSpace.FilesToGet(sAll, m) == fAll && Catalog.Mo2 is { Size: > 0 } mm && getAll - noMo2 == mm.Size, $"{getAll - noMo2} {Catalog.Mo2?.Size}");
                 FunkyLauncher.Tests.Held.DeleteDir(empty, true);
@@ -518,7 +518,7 @@ public static class EasyInstallTests
             w.Contains("BeforeInstallWindow.Ask(this, false, new BeforeInstallWindow.Context") && w.Contains("NexusDownloads = GtaInstallService.NeedsNexus(p0, downloads)"));
         T.True("e15b the archives come first, the game untouched; INSTALL is 'Pause' meanwhile",
             w.Contains("if (!await FetchAsync(p0, downloads, progress") && w.Contains("_fetch != null ? Loc.T(\"inst.pause\")")
-            && w.Contains("{ if (_fetch != null) _fetch.Cancel(); else await InstallAsync(); }"));
+            && w.Contains("if (_fetch != null) { _fetch.Cancel(); return; }") && w.Contains("await InstallAsync();"));
         T.True("e15c closing the window lets the download go on; the game folder only by the button",
             w.Contains("if (!_busy || _fetch != null) Close();") && w.Contains("if (!IsVisible) { AppLog.Write(\"gta: archives downloaded with the window closed"));
         T.True("e15d a new build does not start with archives missing; the disk answered 'install anyway' is kept",

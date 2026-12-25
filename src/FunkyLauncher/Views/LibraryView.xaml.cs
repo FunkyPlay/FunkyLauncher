@@ -691,6 +691,10 @@ public partial class LibraryView : UserControl
     private void PcCheck_Click(object sender, RoutedEventArgs e) => _main.ShowPcCheck(_main.Selected);
 
     private bool _watching;
+    /// <summary>The modlist whose game is watched, and PLAY's own checks going on right now.</summary>
+    private Modlist? _watched;
+    private bool _starting;
+    private bool _lastRunOk;
 
     /// <summary>A line of "Ready to play" (mockup 4): a green tick, or a pink dot for what needs a look.</summary>
     private void AddStatus(bool ok, string text, bool first = false)
@@ -928,10 +932,15 @@ public partial class LibraryView : UserControl
         // 0.1.23: GTA V has no MO2 — its own page installs, plays and restores
         if (m.Installer == "gta") { Views.GtaWindow.Show(_main, s, m); Refresh(); return; }
         if (!s.IsInstalled(m)) { _main.ShowSetup(); return; }
-        if (_watching) return;
+        if (_starting) { Views.ScreenToast.Message("Funky Launcher", Loc.T("play.alive.starting")); return; }
+        _starting = true;
+        var mine = true; // this press owns "_starting" until the game is watched; a later press has its own
         MainButton.IsEnabled = false;
         try
         {
+            // a game still in memory (often after a crash, with no window): said and asked, PLAY never does nothing
+            if (!await GameGoneAsync(m)) return;
+
             // 1) the game was updated by Steam / Epic / GOG → mods may break
             PlayMessage.Text = Loc.T("play.checking");
             var game = await SystemCheck.FindGameAsync(m, CancellationToken.None);
@@ -957,10 +966,7 @@ public partial class LibraryView : UserControl
             }
             if (game != null && !LaunchWatcher.SameGameVersion(game.Version, m.GameVersion))
             {
-                var text = Loc.F("play.version.text", m.Game, game.Version, m.Name, m.GameVersion);
-                // when another tile of this game is made for the installed version, say so above the question
-                if (SystemCheck.OtherForVersion(m, game.Version) is { } other && text.LastIndexOf("\n\n", StringComparison.Ordinal) is var cut and > 0)
-                    text = text[..cut] + "\n\n" + SystemCheck.OtherHint(m, game.Version, other) + text[cut..];
+                var text = SystemCheck.UpdatedText(m, game.Version); // one piece of advice, see UpdatedText
                 var answer = Views.Dialog.Show(_main, text,
                     Loc.T("play.version.title"), MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No, Loc.T("play.anyway"), Loc.T("play.dont")); // not "Yes / No"
                 if (answer != MessageBoxResult.Yes) { PlayMessage.Text = ""; return; }
@@ -969,6 +975,9 @@ public partial class LibraryView : UserControl
             // a version swap or a put-back of a profile copy stopped half way: finished before the game starts
             try { ModlistRollback.FinishInterrupted(s, m); DlcService.FinishInterrupted(s, m); }
             catch (Exception ex) { AppLog.Write("play: an unfinished move: " + ex.Message); PlayMessage.Text = DlcService.MoveErrorText(ex, "move.busy.play"); return; }
+
+            // (support #1242): Mod Organizer unpacked only in part never starts: completed first
+            if (!await Mo2WholeAsync(s, m)) return;
 
             // 1-) 16.12: the paid expansions. Gone while its mods are on → ask (copy of the profile first), never rewrite
             // silently; found while its mods are off → offer to switch them on (the setup page does it), PLAY still goes on
@@ -1136,10 +1145,12 @@ public partial class LibraryView : UserControl
             }
 
             // 4) start and watch
+            GameAlive.EnsurePluginsFolder(m.GameExe);
             Services.LaunchLog.Pressed(s, m, profile); // the launch log
             var mo2Process = PlayService.Play(s, m, profile);
             PlayMessage.Text = backupNote == null ? Loc.T("play.watch") : backupNote + "\n" + Loc.T("play.watch");
-            _watching = true;
+            _watching = true; _watched = m; _starting = mine = false;
+            MainButton.IsEnabled = true; // a grey button would keep the player from the window about a frozen game
             LaunchReport report;
             try
             {
@@ -1152,11 +1163,12 @@ public partial class LibraryView : UserControl
                 // the game has exited (or the watch failed): give the programs back
                 if (gameModeByUs) { try { await Task.Run(GameMode.Disable); } catch { } _main.RefreshToolsDot(); }
             }
+            _lastRunOk = report.Result == LaunchResult.Ok;
             _watching = false;
             PlayMessage.Text = "";
             var ours = Services.Build.BuildTools.ExpectedExit; // "Game hung" ended it: no crash window
-            Services.Build.BuildTools.ExpectedExit = false;
             Services.Build.BuildTools.RaiseGameExited(s, m, report); // free save tools (after the game)
+            Services.Build.BuildTools.ExpectedExit = false; // after the tools were told: "After the game" must not switch the PC off
             if (!ours) ReportSummary.Run(s, m, report); // how the last run ended, for the report's summary
             if (report.Result != LaunchResult.Ok && !ours) await HandleProblemAsync(m, report);
         }
@@ -1167,8 +1179,49 @@ public partial class LibraryView : UserControl
         }
         finally
         {
-            MainButton.IsEnabled = true;
+            if (mine) _starting = false;
+            if (!_starting) MainButton.IsEnabled = true;
         }
+    }
+
+    /// <summary>
+    /// Before PLAY: true = no game is in the way. Otherwise the player is asked; "Close and start again" ends the process, and
+    /// the watch of that run (if it was started here) is let to finish first.
+    /// </summary>
+    private async Task<bool> GameGoneAsync(Modlist m)
+    {
+        var old = _watching ? _watched ?? m : m;
+        var found = GameAlive.Find(old.GameExe);
+        if (found.Count == 0 && _watching && Services.Build.BuildTools.Playing != null)
+        {
+            // the game has just closed, the launcher looks how it ended: some seconds, then on (a crash has its own window)
+            for (var i = 0; _watching && i < 50; i++) await Task.Delay(200);
+            if (!_watching) return _lastRunOk;
+        }
+        if (found.Count == 0 && _watching)
+        {
+            // Mod Organizer was asked, the game is not there yet
+            AppLog.Write("play: pressed again while the game is starting");
+            Views.ScreenToast.Message("Funky Launcher", Loc.T("play.alive.starting"));
+            return false;
+        }
+        if (found.Count == 0) return true;
+        AppLog.Write($"play: pressed while {old.GameExe} is still there ({string.Join("; ", found)}), {(_watching ? "started here" : "not started in this launcher run")}");
+        var (running, wanted) = GameAlive.NamesOf(old, m);
+        if (!GameAlive.Ask(_main, running, wanted)) return false;
+        if (_watching) Services.Build.BuildTools.ExpectedExit = true; // no crash window for an exit the player asked for
+        PlayMessage.Text = Loc.T("play.alive.closing");
+        var gone = await GameAlive.CloseAsync(old.GameExe);
+        for (var i = 0; gone && _watching && i < 100; i++) await Task.Delay(200); // the watch sees the exit within some seconds
+        if (!gone || _watching)
+        {
+            Services.Build.BuildTools.ExpectedExit = false;
+            PlayMessage.Text = Loc.T("play.alive.fail");
+            Views.Dialog.Show(_main, Loc.T("play.alive.fail"), Loc.T("play.alive.title"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            return false;
+        }
+        for (var i = 0; AddonService.Mo2Running(_main.Settings, old) && i < 25; i++) await Task.Delay(200); // Mod Organizer closes after its game
+        return true;
     }
 
     /// <summary>
@@ -1393,10 +1446,38 @@ public partial class LibraryView : UserControl
         }
     }
 
+    /// <summary>Before PLAY and before MO2's window: its missing program files are put back (from the archive in the downloads
+    /// folder, else downloaded). False = they could not be, and the page says why.</summary>
+    internal async Task<bool> Mo2WholeAsync(Settings s, Modlist m)
+    {
+        if (m.Installer == "gta") return true;
+        var dir = s.InstallDir(m);
+        if (await Task.Run(() => Mo2Files.Missing(dir)) is not { Count: > 0 }) return true;
+        PlayMessage.Text = Loc.T("mo2.fixing");
+        var (a, b) = (MainButton.IsEnabled, Mo2Button.IsEnabled); // PLAY keeps its button off itself
+        Mo2Button.IsEnabled = MainButton.IsEnabled = false;
+        try
+        {
+            await Mo2Files.EnsureAsync(dir, s.DownloadsDir(m), t => PlayMessage.Text = Loc.T("mo2.fixing") + "\n" + t, CancellationToken.None);
+            PlayMessage.Text = "";
+            return true;
+        }
+        catch (Exception ex)
+        {
+            AppLog.Write("Mod Organizer 2 before the start: " + ex.Message);
+            PlayMessage.Text = Loc.T("mo2.fail") + "\n" + (ex.Data.Contains(Mo2Files.NoDownload) ? Loc.T("mo2.fail.net") : PlayerError.Say(ex));
+            return false;
+        }
+        finally { (MainButton.IsEnabled, Mo2Button.IsEnabled) = (a, b); }
+    }
+
     private async void Mo2Button_Click(object sender, RoutedEventArgs e)
     {
         var (s, m) = (_main.Settings, _main.Selected);
+        if (_watching) { Views.ScreenToast.Message("Funky Launcher", Loc.T("play.alive.mo2")); return; } // its windows are hidden while the game runs: it opened and vanished
+        if (!await Mo2WholeAsync(s, m)) return;
         if (!await OwnSavesAsync(s, m, null)) return; // the game can be started from MO2's window too
+        GameAlive.EnsurePluginsFolder(m.GameExe);
         try { PlayService.OpenMo2(s, m); } catch (Exception ex) { PlayMessage.Text = Loc.F("home.play.error", PlayerError.Reason(ex)); }
     }
 }

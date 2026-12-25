@@ -240,7 +240,7 @@ public sealed class Settings
         foreach (var (id, dir) in Folders())
         {
             if (string.IsNullOrWhiteSpace(dir) || !File.Exists(Path.Combine(dir, MarkerName))) continue; // installed ones only
-            if (_unreadable.Contains(dir)) continue;
+            if (_unreadable.Contains(dir) || OtherModlistIn(dir, id)) continue; // never this modlist's choices into another modlist's folder
             var st = new FolderState
             {
                 Modlist = id,
@@ -301,9 +301,12 @@ public sealed class Settings
     /// with archives in it, it stays (they are not downloaded twice). Called when the player changes the folder and when he
     /// presses INSTALL. True = the archives now go with the modlist folder.
     /// </summary>
+    /// (support #1137): not by the old InstalledVersions record. A player whose build folder was deleted kept that record
+    /// (0.1.30, the 2.51 beta), so a folder that no longer exists stayed his archives folder for good. What counts is a build in
+    /// the folder; archives already downloaded still stay (HoldsArchives).
     public bool FreeDownloads(Modlist m)
     {
-        if (m.Installer == "gta" || InstalledVersions.ContainsKey(m.Id) || IsInstalled(m)) return false;
+        if (m.Installer == "gta" || IsInstalled(m)) return false;
         if (!DownloadDirs.TryGetValue(m.Id, out var old) || string.IsNullOrWhiteSpace(old)) return false;
         if (SameDir(old, Path.Combine(InstallDir(m), "downloads"))) return false;
         if (HoldsArchives(old) && Services.PreInstall.CannotWrite(old) == null) return false;
@@ -381,18 +384,48 @@ public sealed class Settings
     /// <summary>Installed = Mod Organizer is there AND the launcher put it there (marker file).</summary>
     public static bool IsInstalledIn(string dir) => HasMo2(dir) && File.Exists(Path.Combine(dir, MarkerName));
 
+    private static readonly Dictionary<string, (DateTime At, string Owner)> _owners = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The modlist id written in the folder's marker; "" = no marker, an old one without the id, or unreadable.</summary>
+    public static string MarkerOwner(string dir)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(dir)) return "";
+            var f = Path.Combine(dir, MarkerName);
+            if (!File.Exists(f)) return "";
+            var at = File.GetLastWriteTimeUtc(f);
+            lock (_owners) if (_owners.TryGetValue(f, out var c) && c.At == at) return c.Owner;
+            string owner;
+            using (var d = JsonDocument.Parse(File.ReadAllText(f)))
+                owner = d.RootElement.ValueKind == JsonValueKind.Object && d.RootElement.TryGetProperty("modlist", out var x)
+                    && x.ValueKind == JsonValueKind.String ? x.GetString() ?? "" : "";
+            lock (_owners) _owners[f] = (at, owner);
+            return owner;
+        }
+        catch { return ""; }
+    }
+
+    /// <summary>
+    /// Support 24.12 (Neon Nights 0.1.12 in a folder that Runner Nights pointed to as well): the launcher installed ANOTHER
+    /// modlist of the catalog into this folder. Such a folder is never "this modlist, installed": no PLAY, no check by this
+    /// modlist's lists, no install over it. A marker without an id (old launchers) or with an unknown id does not count.
+    /// </summary>
+    public static bool OtherModlistIn(string dir, string modlistId) =>
+        IsInstalledIn(dir) && MarkerOwner(dir) is { Length: > 0 } o && o != modlistId && Catalog.Find(o) != null;
+
     /// <summary>The chosen version of a modlist with High / Ultra packs: 0 Standard, 1 High, 2 Ultra (the packs' switches).</summary>
     public int VersionLevel(Modlist m) =>
         Addons.TryGetValue(m.Id + "-heavy", out var u) && u.On ? 2 : Addons.TryGetValue(m.Id + "-high", out var h) && h.On ? 1 : 0;
 
     public bool IsInstalled(Modlist m) =>
-        m.Installer == "gta" ? Services.GtaInstallService.IsInstalled(this) : IsInstalledIn(InstallDir(m));
+        m.Installer == "gta" ? Services.GtaInstallService.IsInstalled(this) : IsInstalledIn(InstallDir(m)) && !OtherModlistIn(InstallDir(m), m.Id);
 
     /// <summary>
     /// A modlist folder the launcher did not install (left from an old launcher version or copied by hand):
     /// no PLAY button for it — the player either verifies it ("check and use") or installs again.
     /// </summary>
-    public bool FoundUnknown(Modlist m) => HasMo2(InstallDir(m)) && !IsInstalled(m) && !Interrupted(m);
+    public bool FoundUnknown(Modlist m) => HasMo2(InstallDir(m)) && !IsInstalled(m) && !Interrupted(m) && !OtherModlistIn(InstallDir(m), m.Id);
 
     /// <summary>0.1.27: a first install the launcher started, per modlist id (folder). Cleared when the install finishes.</summary>
     public Dictionary<string, string> InstallStarted { get; set; } = new();
@@ -410,6 +443,7 @@ public sealed class Settings
         if (m.Installer == "gta" || IsInstalled(m)) return false;
         var dir = InstallDir(m);
         if (string.IsNullOrWhiteSpace(dir) || !Directory.Exists(dir)) return false;
+        if (OtherModlistIn(dir, m.Id)) return false; // another modlist stands there: nothing of this one to continue
         if (InstallStarted.TryGetValue(m.Id, out var d) && SameDir(d, dir)) return true;
         return !InstalledVersions.ContainsKey(m.Id) && DownloadDirs.TryGetValue(m.Id, out var dl)
             && SameDir(Path.GetDirectoryName(dl.TrimEnd('\\', '/')) ?? "", dir);

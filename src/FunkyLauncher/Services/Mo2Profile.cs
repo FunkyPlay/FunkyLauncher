@@ -370,8 +370,10 @@ public static partial class Mo2Profile
             foreach (var p in order.Plugins)
                 if (!sequence.Contains(p, StringComparer.OrdinalIgnoreCase)) InsertByOrder(sequence, order.Plugins, p, top: false);
         }
+        var lastOnes = new HashSet<string>(order.PluginsLast, StringComparer.OrdinalIgnoreCase);
         foreach (var p in sequence)
         {
+            if (lastOnes.Contains(p)) continue; // after the names plugins, below
             if (!available.Contains(p) && !InGame(p)) continue;
             plugins.Add(!mustOff.Contains(p) && (pWas.TryGetValue(p, out var pOn) ? pOn : !off.Contains(p)) ? "*" + p : p);
             order2.Add(p);
@@ -384,6 +386,13 @@ public static partial class Mo2Profile
                 foreach (var p in Directory.EnumerateFiles(dir).Where(f => IsPlugin(f) && Path.GetFileName(f).StartsWith(tr.Prefix + "_", StringComparison.OrdinalIgnoreCase))
                              .Select(Path.GetFileName).OfType<string>().OrderBy(p => p, StringComparer.Ordinal))
                     if (!order2.Contains(p, StringComparer.OrdinalIgnoreCase)) { plugins.Add("*" + p); order2.Add(p); }
+        }
+        // the plugins the order file wants after everything
+        foreach (var p in order.PluginsLast)
+        {
+            if (!available.Contains(p) && !InGame(p) || order2.Contains(p, StringComparer.OrdinalIgnoreCase)) continue;
+            plugins.Add(!mustOff.Contains(p) && (pWas.TryGetValue(p, out var pOn) ? pOn : !off.Contains(p)) ? "*" + p : p);
+            order2.Add(p);
         }
         // plugins of enabled mods that the order file does not list: switched off, at the end (never guessed into the order)
         var listed = new HashSet<string>(order2, StringComparer.OrdinalIgnoreCase);

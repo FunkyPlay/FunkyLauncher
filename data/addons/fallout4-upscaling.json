@@ -3,7 +3,7 @@
   "modlistId": "fallout4",
   "addonId": "fallout4-upscaling",
   "listVersion": "0.1.0",
-  "forMainVersion": "0.1.7",
+  "forMainVersion": "0.1.8",
   "forGameVersion": "1.11.240",
   "draft": true,
   "generated": "2026-11-17",
@@ -40,32 +40,22 @@
       ]
     },
     {
-      "id": "This Made My Spline Stiff",
-      "modFolder": "This Made My Spline Stiff",
+      "id": "FunkyStillWires (FunkyPlay 25.12)",
+      "modFolder": "FunkyStillWires (FunkyPlay 25.12)",
       "displayName": {
-        "ru": "This Made My Spline Stiff",
-        "en": "This Made My Spline Stiff"
+        "ru": "FunkyStillWires",
+        "en": "FunkyStillWires"
       },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 98935,
-        "fileId": 376653,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/98935?tab=files&file_id=376653"
-      },
-      "version": "1.0",
+      "nexus": {},
+      "own": true,
       "archive": {
-        "nexusFileName": "This Made My Spline Stiff-98935-1-0-1765039476.zip",
-        "localFileName": "This Made My Spline Stiff-98935-1-0-1765039476.zip",
-        "size": 472,
-        "sha256": "f829fbf9dd9a170688b67749b030af861c939fc8721b50eec26cb17cd5ae5dca"
+        "localFileName": ""
       },
       "plugins": [
-        "Stiff Splines.esp"
+        "FunkyStillWires.esp"
       ],
       "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false
+        "type": "bundled"
       }
     },
     {

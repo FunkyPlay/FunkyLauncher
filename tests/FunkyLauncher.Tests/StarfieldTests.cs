@@ -21,13 +21,91 @@ public static class StarfieldTests
             if (File.Exists(to)) continue;
             File.Copy(f, to); copied.Add(to);
         }
-        try { Choices(data); EngineFixesIni(data); }
+        try { Choices(data); EngineFixesIni(data); OwnMods(); }
         finally { foreach (var f in copied) File.Delete(f); }
     }
 
     /// <summary>bFixStarmapMenuDatabaseLocationCrash=0 in Starfield Engine Fixes' INI for
     /// everyone (with 1 game 1.16.244 crashes loading after death). Set at every profile write, the author's other lines stay;
     /// the mod reinstalled or updated (its INI back to 1) gets 0 again at the next write.</summary>
+    /// <summary>11 own mods of Nova Nights
+    /// in place of 40 authors' mods, as in the profile he tested; the files are the ones we named.</summary>
+    private static void OwnMods()
+    {
+        var order = Addons.Order("starfield")!;
+        var all = Addons.All("starfield").SelectMany(a => a.Mods).ToList();
+        var files = new (string Mod, string File, string Sha)[]
+        {
+            ("Shipyard", "SFSE/Plugins/FunkyPlay_Shipyard.dll", "9d949a03"), ("Shipyard", "SFSE/Plugins/FunkyPlay_Shipyard.ini", "2ba5e7fd"),
+            ("Comforts", "FunkyPlay_Comforts.esm", "871ce19f"), ("World", "FunkyPlay_World.esm", "d22d9aec"),
+            ("Fast Exit", "SFSE/Plugins/FunkyPlay_FastExit.dll", "c27c632f"), ("Fast Exit", "SFSE/Plugins/FunkyPlay_FastExit.ini", "a76fa8e3"),
+            ("High Priority", "SFSE/Plugins/FunkyPlay_HighPriority.dll", "f9e57107"), ("High Priority", "SFSE/Plugins/FunkyPlay_HighPriority.ini", "4d96c20e"),
+            ("Economy", "FunkyPlay_Economy.esm", "4b44a366"), ("Food", "FunkyPlay_Food.esm", "cca5643b"),
+            ("Combat", "FunkyPlay_Combat.esm", "31e390ba"), ("Combat", "FunkyPlay_Combat_SS.esm", "893f161f"), ("Life", "FunkyPlay_Life.esm", "f1c6b459"),
+            ("Enemies", "FunkyPlay_Enemies.esm", "92ab76b5"), ("Enemies", "FunkyPlay_Enemies_SS.esm", "a9d79874"), ("Enemies", "FunkyPlay_Enemies_TA.esm", "0279838f"),
+            ("Space Combat", "FunkyPlay_SpaceCombat.esm", "7022fda9"),
+        };
+        var names = files.Select(f => f.Mod).Distinct().ToList();
+        var root = Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons");
+        static string Sha(byte[] b) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(b)).ToLowerInvariant();
+        var bad = new List<string>();
+        foreach (var n in names)
+        {
+            var x = all.FirstOrDefault(m => m.ModFolder == "FunkyPlay - " + n);
+            if (x == null) { bad.Add(n + ": not in the list"); continue; }
+            var f = Path.Combine(root, x.Embedded.Replace('/', Path.DirectorySeparatorChar));
+            if (!File.Exists(f)) { bad.Add(n + ": no file in the launcher"); continue; }
+            var bytes = File.ReadAllBytes(f);
+            if (bytes.Length != x.Archive.Size || Sha(bytes) != x.Archive.Sha256) bad.Add(n + ": the list names another file");
+            var want = files.Where(z => z.Mod == n).ToList();
+            // every mod is an archive: its files, our licence and the note beside them
+            if (x.Install.Type != "copyAll") bad.Add(n + ": not an archive with the licence");
+            else
+            {
+                using var zip = System.IO.Compression.ZipFile.OpenRead(f);
+                var got = zip.Entries.ToDictionary(e => e.FullName, e => { using var st = e.Open(); using var ms = new MemoryStream(); st.CopyTo(ms); return ms.ToArray(); });
+                if (got.Count != want.Count + 2 || want.Any(z => !got.TryGetValue(z.File, out var h) || !Sha(h).StartsWith(z.Sha))) bad.Add(n + ": not the tested files (" + string.Join(", ", got.Keys) + ")");
+                string Txt(string name) => got.TryGetValue(name, out var t) ? System.Text.Encoding.UTF8.GetString(t) : "";
+                var lic = Txt("FunkyPlay-Starfield-mods-LICENSE.txt"); var note = Txt("FunkyPlay-Starfield-mods-README.txt");
+                if (!lic.Contains("Copyright (C) 2026 Funky (FunkyPlay)") || !lic.Contains("not covered by the GPL license of Funky Launcher") || !lic.Contains("Game data inside the plugins belongs to Bethesda")
+                    || !lic.Contains("Лицензия GPL лаунчера Funky Launcher на эти файлы не распространяется")) bad.Add(n + ": the licence is not Legal's text");
+                if (!note.Contains("SFSE, installed separately") || !note.Contains("not affiliated with Bethesda") || !note.Contains("не связаны с Bethesda")) bad.Add(n + ": the note is not Legal's text");
+                if (got.Keys.Any(k => k.Contains("sfse_loader", StringComparison.OrdinalIgnoreCase) || k.EndsWith(".pdb", StringComparison.OrdinalIgnoreCase) || k.Contains("README.md", StringComparison.OrdinalIgnoreCase)))
+                    bad.Add(n + ": SFSE itself, debug files or the chat's notes inside");
+            }
+            var esm = want.Where(z => z.File.EndsWith(".esm")).Select(z => z.File).ToList();
+            if (!x.Plugins.SequenceEqual(esm)) bad.Add(n + ": plugins " + string.Join(",", x.Plugins));
+            if (esm.Count == 0 && !x.DependsOn.Any(d => d.StartsWith("Starfield Script Extender"))) bad.Add(n + ": a dll without SFSE named");
+        }
+        T.Is("sf40 the 11 own mods: in the list, the launcher carries the very files Funky tested, with our licence and note (25.12)", string.Join("; ", bad), "");
+        var notices = File.ReadAllText(Path.Combine(BuildChoiceTests.RepoRoot(), "licenses", "THIRD-PARTY-NOTICES.txt"));
+        T.True("sf40b the same notice is in the launcher's licence file", notices.Contains("FunkyPlay mods for Starfield (inside Funky Launcher). Copyright (C) 2026 Funky (FunkyPlay).")
+            && notices.Contains("FunkyPlay Shipyard, Comforts, World, Fast Exit, High Priority, Economy, Food,") && notices.Contains("Combat, Life, Enemies, Space Combat."));
+        var plugins = new[] { "Comforts", "World", "Economy", "Food", "Combat", "Life", "Enemies", "SpaceCombat", "Enemies_TA", "Combat_SS", "Enemies_SS" }.Select(p => $"FunkyPlay_{p}.esm").ToList();
+        T.Is("sf41 their plugins load after every mod of the build (the names plugins made on the player's PC come after them)", string.Join(" ", order.Plugins.TakeLast(11)), string.Join(" ", plugins));
+        T.Is("sf41b the folders are the top of the order", string.Join("|", order.Modlist.Take(11)), string.Join("|", names.Select(n => "FunkyPlay - " + n)));
+        T.True("sf41c the Shattered Space and Terran Armada parts only with their DLC", new[] { ("FunkyPlay_Combat_SS.esm", "SS"), ("FunkyPlay_Enemies_SS.esm", "SS"), ("FunkyPlay_Enemies_TA.esm", "TA") }
+            .All(z => order.PluginsNeedDlc.TryGetValue(z.Item1, out var d) && d.SequenceEqual(new[] { z.Item2 })));
+        var gone = new[] { "Easy Speech - Easy Speech", "Easy Digipick - Easy Digipick", "Richer Merchants", "Baka Quit Game Fix", "Starfield High Priority Launcher - SF High Priority Launcher",
+            "Gluttony - Food and Drink Overhaul - Gluttony", "Stealth Overhaul", "Improved Combat AI", "Better NPCs", "El Jefe Space Combat AI", "No Cockpit Limit - Cockpit-Count-Mod-SFSE",
+            "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies", "Better Explosives - An Explosive Overhaul - Better Explosives", "Better Explosives - An Explosive Overhaul - RU",
+            "RU++ - Gluttony", "RU++ - GroundedEnemies", "RU++ - El Jefe Space Combat AI", "RU++ - BreatheWithoutBackpack", "RU++ - OutpostShipbuilderUnlocked", "RU++ - ScientificGorillaBetterGalbankShipLoot" };
+        // the lists the launcher does not read itself (the full list for "Build it yourself" data, the Russian text folders) too
+        var rawLists = new HashSet<string>();
+        using (var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "starfield-order.json"))))
+            foreach (var key in new[] { "ruTexts", "modlistFull" })
+                foreach (var e in doc.RootElement.GetProperty(key).EnumerateArray()) rawLists.Add(e.GetString() ?? "");
+        T.Is("sf42 the authors' mods they stand for are in no list and no order", string.Join(", ", gone.Where(g => all.Any(x => x.ModFolder == g) || order.Modlist.Contains(g) || rawLists.Contains(g))), "");
+        T.Is("sf42b ...and each is switched off in a build that had it (dropped)", string.Join(", ", gone.Where(g => !order.Dropped.Contains(g))), "");
+        T.Is("sf42c 47 folders left: 40 mods, 6 Russian text folders, 1 translation", order.Dropped.Count, 6 + 47);
+        var gonePlugins = new[] { "Gluttony.esm", "GroundedEnemies.esm", "GroundedEnemiesSS.esm", "GroundedEnemiesTA.esm", "Better Explosives.esm", "Stealth Overhaul.esm", "Richer Merchants.esm", "RD_Varuun_SS_AI_Overhaul.esm", "BetterNPCs.esm" };
+        T.Is("sf42d none of their plugins is in the order or asked for by a mod that stays", string.Join(", ", gonePlugins.Where(p => order.Plugins.Contains(p, StringComparer.OrdinalIgnoreCase)
+            || all.Any(x => x.Plugins.Contains(p, StringComparer.OrdinalIgnoreCase)) || order.PluginsNeedDlc.Keys.Contains(p, StringComparer.OrdinalIgnoreCase))), "");
+        T.True("sf42e no Russian text delta is asked for a mod that left", Addons.RuDeltas("starfield") is { } rd && !rd.Files.Any(f => gone.Contains(f.ModFolder)));
+        T.True("sf43 what the chat said stays does stay (24.12)", new[] { "Improved Follower Behavior", "Gun Kata", "Shotgunner" }.All(k => all.Any(x => x.ModFolder.Contains(k, StringComparison.OrdinalIgnoreCase))),
+            string.Join(", ", new[] { "Improved Follower Behavior", "Gun Kata", "Shotgunner" }.Where(k => !all.Any(x => x.ModFolder.Contains(k, StringComparison.OrdinalIgnoreCase)))));
+    }
+
     private static void EngineFixesIni(string data)
     {
         const string Folder = "Starfield Engine Fixes - SFSE - Starfield Engine Fixes - Game version 1.16.244", Key = "bFixStarmapMenuDatabaseLocationCrash";

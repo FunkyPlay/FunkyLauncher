@@ -20,3 +20,7 @@ strings never; DRAFT stays
 # The ArchiveXL patch of Neon Nights 2.5: checked in the game, already out in 0.1.30; inside it only the folders of its own build
 # (no name, no secret). This file with these bytes only: any other binary file is still checked
 file:data/addons/files/neon-nights/patches/a29c1c85-1381-4a39-b9a3-6240e7fe4df1 sha256:91dcdba81d3340a25990c0bddd784f6d129555451472d94ba0460e35a84e2ad0
+# 0.2.1: player text of "What's new" (the name of the modlist next to the name of the card) and the code constant Funky (a kind of build)
+В GTA V Funky «Сборка Funky» ставит
+d.TryGetValue(Funky, out var fun)
+d.Remove(Funky);

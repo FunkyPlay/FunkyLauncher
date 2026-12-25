@@ -52,6 +52,11 @@ public sealed class AboutView : UserControl
         ("", "Cyberpunk 2077 · ModDB", "https://www.moddb.com/mods/neon-nights"),
     }.Where(x => x.Lang.Length == 0 || x.Lang == Loc.Lang).Select(x => (x.Name, x.Url)).ToArray();
 
+    /// <summary>Quest "Help the project": the page of the project's site. Only in Russian,
+    /// not in the Nexus version.</summary>
+    public static bool SupportOn => !AppConfig.NexusEdition && Loc.Lang != "en";
+    public const string SupportUrl = "https://funkylauncher.com/podderzhat-proekt/";
+
     /// <summary>Quest 3: the bot in its "for the video" mode — empty until the bots' chat switches the intake on (then the button shows).</summary>
     public const string ClipUrl = "https://t.me/FunkyLauncherBot?start=clip";
     /// <summary>the clip intake goes through the Telegram bot, so the English launcher has none.</summary>
@@ -162,9 +167,9 @@ public sealed class AboutView : UserControl
         root.Children.Add(grid);
 
         // Side quests: three cards in a row, no "Feedback"
-        root.Children.Add(new TextBlock { Text = T("Побочные квесты: как помочь проекту", "Side quests: how to help the project"), FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 22, Margin = new Thickness(0, 14, 0, 2) });
-        root.Children.Add(new TextBlock { Text = T("Платить за это не нужно.", "None of these cost money."), FontSize = 13, FontWeight = FontWeights.Light, Foreground = Res("Secondary"), Margin = new Thickness(0, 0, 0, 14) });
-        var qs = new System.Windows.Controls.Primitives.UniformGrid { Columns = ClipsOn ? 3 : 2, Margin = new Thickness(0, 0, -16, 0) };
+        root.Children.Add(new TextBlock { Text = T("Побочные квесты: как помочь проекту", "Side quests: how to help the project"), FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 22, Margin = new Thickness(0, 14, 0, 14) });
+        // no "None of these cost money." line under the heading
+        var qs = new System.Windows.Controls.Primitives.UniformGrid { Columns = (ClipsOn ? 3 : 2) + (SupportOn ? 1 : 0), Margin = new Thickness(0, 0, -16, 0) };
         Border Quest(int n, string title, string text, UIElement? extra)
         {
             var dock = new DockPanel();
@@ -212,6 +217,17 @@ public sealed class AboutView : UserControl
             clip.Children.Add(small);
             qs.Children.Add(Quest(3, T("Поделись моментом", "Share a moment"), T("Красивый кадр или смешной случай из игры? Пришли клип или снимок: он может попасть в наше видео.", "A beautiful shot or a funny moment from the game? Send a clip or a screenshot: it may end up in our video."), clip));
         }
+        if (SupportOn) // Russian only, so the texts are Russian only. The support quest: the button only opens the project's page in the browser, the launcher sends nothing
+        {
+            var help = new StackPanel();
+            var go = new Button { Content = "Поддержать проект", Style = St("SecondaryButton"), FontSize = 13, HorizontalAlignment = HorizontalAlignment.Left };
+            go.Click += (_, _) => PlayService.OpenUrl(SupportUrl);
+            help.Children.Add(go);
+            help.Children.Add(new TextBlock { Text = "Откроется страница на сайте проекта. Оплату принимает сервис, действуют его условия.",
+                FontSize = 11.5, FontWeight = FontWeights.Light, Foreground = Res("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 0) });
+            qs.Children.Add(Quest(ClipsOn ? 4 : 3, "Помоги проекту",
+                "Добровольно. Ничего не даёт взамен: ни доступа, ни бонусов. Моды, сборки и лаунчер бесплатные для всех.", help));
+        }
         root.Children.Add(qs);
         if (_terms && ClipsOn) // the conditions, word for word
             root.Children.Add(Card(new StackPanel { Children = {
@@ -226,7 +242,6 @@ public sealed class AboutView : UserControl
         root.Children.Add(new TextBlock { Text = T("Спасибо, что пробуешь, пишешь и ждёшь обновления. Увидимся в игре!", "Thanks for trying, writing and waiting for updates. See you in the game!"), FontSize = 13, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 8, 0, 10) });
         root.Children.Add(new TextBlock { Text = T("Неофициальный фанатский проект.", "Unofficial fan project."),
             FontSize = 11.5, FontWeight = FontWeights.Light, Foreground = Res("Secondary"), TextWrapping = TextWrapping.Wrap });
-        // the donation block (Level 6) is not shown until Funky's command
 
         Content = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = root };
     }

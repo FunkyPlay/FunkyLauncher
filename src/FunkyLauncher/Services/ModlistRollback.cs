@@ -41,7 +41,13 @@ public static class ModlistRollback
     /// another version, so a profile write must not reorder or switch off what is on (see Mo2Profile.Write).</summary>
     public static bool ListsUnknown(Settings s, Modlist m) =>
         _updating != m.Id && Mo2Profile.IsNexusList(m) && s.IsInstalled(m)
-        && s.InstalledVersion(m) is { Length: > 0 } v && v != m.Version && !Directory.Exists(Path.Combine(s.InstallDir(m), ListsName));
+        && s.InstalledVersion(m) is { Length: > 0 } v && v != m.Version && !HasLists(Path.Combine(s.InstallDir(m), ListsName), m.Id);
+
+    /// <summary>Support 24.12: the folder holds this modlist's own base list and order. A folder with the lists of another modlist
+    /// only (or a broken one) is not "the lists of the installed version": by it every list of this modlist would be "missing"
+    /// and the player was told that the server had not answered.</summary>
+    public static bool HasLists(string listsDir, string modlistId) =>
+        File.Exists(Path.Combine(listsDir, $"{modlistId}-main.json")) && File.Exists(Path.Combine(listsDir, $"{modlistId}-order.json"));
     private static readonly string[] ProfileFiles = { "modlist.txt", "plugins.txt", "loadorder.txt", "lockedorder.txt", "settings.ini" };
 
     /// <summary>The modlist being updated right now (its old state goes into the store); null when none.</summary>
@@ -81,7 +87,8 @@ public static class ModlistRollback
         // a new version reaches it only as a fixed link to the same file (Addons merges those), never as a mod added or removed
         if (s.InstalledVersion(m) is not { Length: > 0 } v) return null;
         var dir = Path.Combine(s.InstallDir(m), ListsName);
-        if (Directory.Exists(dir)) return dir;
+        if (HasLists(dir, m.Id)) return dir;
+        if (Directory.Exists(dir)) return null; // not this modlist's lists: the current ones, never "no list at all"
         // an older version with no copy of its own lists takes the copy kept in the
         // launcher, so "Current" never works by the newer lists (check, reinstall, mod list, Play)
         return v != m.Version && Directory.Exists(s.InstallDir(m)) && FromArchive(m, v, dir) ? dir : null;
@@ -455,11 +462,11 @@ public static class ModlistRollback
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
             http.DefaultRequestHeaders.UserAgent.ParseAdd("FunkyLauncher/" + AppConfig.Version);
             // main first (the versions of the launchers before 0.1.26), then data2, then data3: the versions only they have
-            foreach (var branch in new[] { OnlineData.Main, OnlineData.Data2, OnlineData.Data3 })
+            // data3 twice: the folder of 0.2.0 (its history has the versions up to the day 0.2.1 came), then this launcher's own
+            foreach (var (branch, prefix) in new[] { (OnlineData.Main, ""), (OnlineData.Data2, ""), (OnlineData.Data3, OnlineData.DataFolder020), (OnlineData.Data3, OnlineData.DataFolder) })
             {
                 string log;
                 // data3 keeps its data in data/ (the root there is the old launchers'); main and data2 at the root
-                var prefix = branch == OnlineData.Data3 ? OnlineData.DataFolder : "";
                 try { log = await http.GetStringAsync($"https://api.github.com/repos/{Repo}/commits?sha={branch}&path={prefix}catalog2.json&per_page=60", token); }
                 catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound) { continue; } // no such branch
                 foreach (var c in JsonDocument.Parse(log).RootElement.EnumerateArray().Take(60))

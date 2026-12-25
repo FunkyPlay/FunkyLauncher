@@ -305,6 +305,7 @@ public static class OnPcTests
 
         Fo4Data(data);
         KeptBuild(data);
+        OwnModsStep(data);
         SidePlan(data);
         SiteNews();
     }
@@ -381,6 +382,86 @@ public static class OnPcTests
         T.Is("127m the games with the build cards checked", string.Join(", ", checkedIds), "neon-nights, fallout4, starfield, neon-nights-251");
     }
 
+    /// <summary>127p: players of 0.2.0 keep the build they play, and an update never breaks an installed build. A build installed by the card "Funky's modlist" before our own mods came becomes "Current" by a record
+    /// only: no file of the build changes. Where it cannot (the place is taken, "Build it yourself"), the update in place asks first.</summary>
+    private static void OwnModsStep(string data)
+    {
+        var lists = BuildChoiceTests.CatalogLists().Where(x => Mo2Profile.IsNexusList(x) && x.OwnModsFrom.Length > 0).ToList();
+        T.Is("127p the MO2 modlists with the step to our own mods", string.Join(", ", lists.Select(x => $"{x.Id} {x.OwnModsFrom}={x.Version}")), "fallout4 0.1.8=0.1.8, starfield 0.2.1=0.2.1");
+        static string Tree(string dir) => string.Join("\n", Directory.GetFiles(dir, "*", SearchOption.AllDirectories).OrderBy(f => f, StringComparer.Ordinal)
+            .Select(f => $"{Path.GetRelativePath(dir, f)}|{new FileInfo(f).Length}|{File.GetLastWriteTimeUtc(f).Ticks}|{Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(f)))}"));
+        foreach (var m in lists)
+        {
+            var old = m.LastUpdate?.From is { Length: > 0 } f0 ? f0 : "0.0.1";
+            m.Status = "released";
+            string Fresh(string name)
+            {
+                var d = Path.Combine(data, "127p-" + m.Id + "-" + name);
+                if (Directory.Exists(d)) FunkyLauncher.Tests.Held.DeleteDir(d, true);
+                // a build as a player has it: MO2, an authors' mod that is not in the new set, the profile, a save, its own lists
+                foreach (var (rel, text) in new[] { ("ModOrganizer.exe", ""), ("mods/Authors Mod Gone In The New Set/gone.esp", "TES4 authors"), ("profiles/Default/modlist.txt", "+Authors Mod Gone In The New Set\n"),
+                    ("profiles/Default/plugins.txt", "*gone.esp\n"), ("profiles/Default/saves/Save1.sfs", "save"), (ModlistRollback.ListsName + "/" + m.Id + "-main.json", "{\"mods\":[]}") })
+                {
+                    var file = Path.Combine(d, rel.Replace('/', Path.DirectorySeparatorChar));
+                    Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+                    File.WriteAllText(file, text);
+                }
+                return d;
+            }
+            Settings With(string dir, string version, string? kind)
+            {
+                m.DefaultInstallDir = dir;
+                var st = new Settings();
+                st.MarkInstalled(m, dir, version, notify: false);
+                if (kind != null) st.ActiveBuild[m.Id] = kind;
+                return st;
+            }
+            // 1. the usual player of 0.2.0: installed by the card "Funky's modlist"
+            var dir = Fresh("funky");
+            var s = With(dir, old, SeparateBuild.Funky);
+            var before = Tree(dir);
+            T.True($"127p {m.Id}: before: \"Funky's modlist\" {old} in use would update in place", s.NeedsUpdate(m) && !SeparateBuild.KeepsCurrent(s, m) && SeparateBuild.CrossesOwnMods(s, m));
+            T.True($"127p {m.Id}: it becomes \"Current\"", SeparateBuild.KeepOldAsCurrent(s, m) && SeparateBuild.Active(s, m) == SeparateBuild.Current);
+            T.True($"127p {m.Id}: ...which stays: no \"Update\", the new one is offered beside", SeparateBuild.KeepsCurrent(s, m) && !s.NeedsUpdate(m) && s.NewerVersion(m));
+            T.True($"127p {m.Id}: ...in the same folder, at its version", string.Equals(s.InstallDir(m).TrimEnd('\\'), dir.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase) && s.InstalledVersion(m) == old && s.IsInstalled(m));
+            T.Is($"127p {m.Id}: no file of the build changed (names, sizes, times, bytes)", Tree(dir), before);
+            T.True($"127p {m.Id}: \"Funky's modlist\" is free for the new build, in another folder", !SeparateBuild.Installed(s, m, SeparateBuild.Funky)
+                && !string.Equals(SeparateBuild.NewDir(s, m, SeparateBuild.Funky).TrimEnd('\\'), dir.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase));
+            T.True($"127p {m.Id}: a second call changes nothing", !SeparateBuild.KeepOldAsCurrent(s, m) && SeparateBuild.KeepsCurrent(s, m));
+            T.True($"127p {m.Id}: what changed is on the page before the new build is installed", UpdateWarning.Changes(s, m) is { } ch && ch.Contains(m.LastUpdate!.Text!.ToString()!) && ch.StartsWith(Loc.F("setup.changes.title", m.Version)));
+            // 2. the place of "Current" is taken (an older build kept beside): nothing is renamed, the update in place asks first
+            var dir2 = Fresh("funky-with-current"); var other = Fresh("older-current");
+            s = With(dir2, old, SeparateBuild.Funky);
+            s.BuildDirs[m.Id] = new() { [SeparateBuild.Current] = other };
+            before = Tree(dir2) + Tree(other);
+            T.True($"127p {m.Id}: the place of \"Current\" is taken: not renamed", !SeparateBuild.KeepOldAsCurrent(s, m) && SeparateBuild.Active(s, m) == SeparateBuild.Funky && s.BuildDirs[m.Id][SeparateBuild.Current] == other);
+            T.True($"127p {m.Id}: ...\"Update\" in place stays, and it asks first (the set of mods changes)", s.NeedsUpdate(m) && SeparateBuild.CrossesOwnMods(s, m));
+            T.Is($"127p {m.Id}: ...both builds untouched", Tree(dir2) + Tree(other), before);
+            // 3. "Build it yourself" stays as it is
+            s = With(Fresh("custom"), old, SeparateBuild.Custom);
+            T.True($"127p {m.Id}: \"Build it yourself\" is not renamed; its update in place asks first", !SeparateBuild.KeepOldAsCurrent(s, m) && SeparateBuild.Active(s, m) == SeparateBuild.Custom && s.NeedsUpdate(m) && SeparateBuild.CrossesOwnMods(s, m));
+            // 4. a build that already has our mods: an ordinary update, no question, no "what changed" card
+            s = With(Fresh("new"), m.OwnModsFrom, SeparateBuild.Funky);
+            T.True($"127p {m.Id}: a build with our mods already: nothing renamed, no question", !SeparateBuild.KeepOldAsCurrent(s, m) && SeparateBuild.Active(s, m) == SeparateBuild.Funky && !SeparateBuild.CrossesOwnMods(s, m) && UpdateWarning.Changes(s, m) == null);
+            // 5. in the middle of a separate install nothing is renamed
+            s = With(Fresh("busy"), old, SeparateBuild.Funky);
+            s.BuildStarted[m.Id] = SeparateBuild.Funky + "|" + SeparateBuild.Current;
+            T.True($"127p {m.Id}: not in the middle of a separate install", !SeparateBuild.KeepOldAsCurrent(s, m) && SeparateBuild.Active(s, m) == SeparateBuild.Funky);
+            // 6. an old "Current" (a player from before the build cards): as before, it stays
+            var dir6 = Fresh("current");
+            s = With(dir6, old, null);
+            before = Tree(dir6);
+            SeparateBuild.KeepOld(s, new[] { m });
+            T.True($"127p {m.Id}: an old \"Current\" stays \"Current\", no update in place", SeparateBuild.KeepsCurrent(s, m) && !s.NeedsUpdate(m) && Tree(dir6) == before);
+        }
+        T.True("127p the question before an update that changes the set of mods, in both languages, with Cancel", new[] { "ru", "en" }.All(l =>
+        {
+            var was = Loc.Lang; Loc.Set(l);
+            try { return Loc.T("update.ownmods.ask").Contains("FunkyPlay") && Loc.T("update.ownmods.title").Length > 0 && Loc.T("inst.wj.reinstall.no").Length > 0 && Loc.T("setup.changes.title").Contains("{0}"); }
+            finally { Loc.Set(was); }
+        }));
+    }
+
     /// <summary>127l for every game with the build cards: "Current" keeps its version and its mods. Its own lists
     /// win even at the same version (a mod added or removed without a new version never reaches it), a fixed link to the very same
     /// file does, a reinstall keeps those lists, there is no update in place of "Current"; "Funky's modlist" in use updates.</summary>
@@ -442,9 +523,22 @@ public static class OnPcTests
                 ModlistRollback.End(s, m, true); // a reinstall or repair finished
                 T.True($"127l {m.Id}: a reinstall keeps the lists the build was installed from", File.ReadAllText(Path.Combine(kept, m.Id + "-main.json")) == keptText);
                 s.MarkInstalled(m, m.DefaultInstallDir, "0.0.1", notify: false);
-                T.True($"127l {m.Id}: an older \"Current\": no update in place (a newer version is shown)", !s.NeedsUpdate(m) && s.NewerVersion(m) && SeparateBuild.KeepsCurrent(s, m));
+                // "Current" stays only across the step to our own mods (catalog "ownModsFrom")
+                var mark = m.OwnModsFrom;
+                m.OwnModsFrom = "";
+                T.True($"127l {m.Id}: no step to our own mods: an older \"Current\" updates in place", s.NeedsUpdate(m) && !SeparateBuild.KeepsCurrent(s, m));
+                m.OwnModsFrom = m.Version;
+                T.True($"127l {m.Id}: the new version brings our own mods: an older \"Current\" stays, the new one is shown beside",
+                    !s.NeedsUpdate(m) && s.NewerVersion(m) && SeparateBuild.KeepsCurrent(s, m));
+                var wasVer = m.Version;
+                s.MarkInstalled(m, m.DefaultInstallDir, wasVer, notify: false);
+                m.Version = "99.0.0";
+                T.True($"127l {m.Id}: installed with our own mods already: the next version updates in place", s.NeedsUpdate(m) && !SeparateBuild.KeepsCurrent(s, m));
+                s.MarkInstalled(m, m.DefaultInstallDir, "0.0.1", notify: false);
+                T.True($"127l {m.Id}: ...and a \"Current\" from before them still stays, two versions later", !s.NeedsUpdate(m) && SeparateBuild.KeepsCurrent(s, m));
                 s.ActiveBuild[m.Id] = SeparateBuild.Funky;
                 T.True($"127l {m.Id}: \"Funky's modlist\" in use updates", s.NeedsUpdate(m));
+                m.Version = wasVer; m.OwnModsFrom = mark;
             }
             finally { File.WriteAllText(cacheMain, newText); Addons.InstalledListsDir = wasDir; }
         }
@@ -669,6 +763,65 @@ public static class OnPcTests
             NexusInstallService.ExtractOwnFolder(own, order, folder, errs);
             var f = Path.Combine(own, "mods", folder, "Interface", "Translations", file);
             T.True($"127h {folder}: laid down when wanted, the file byte for byte", File.Exists(f) && Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(f))).ToLowerInvariant() == sha);
+        }
+        // 12 own mods of Atomic Nights,
+        // laid out as in the profile he tested (OwnModsTest)
+        {
+            const string Tag = " (FunkyPlay 25.12)";
+            var folders = new[] { "FunkyPuddles", "FunkyBrutality", "FunkyDarkNights", "FunkyStillWires", "FunkyVertibirds", "FunkyAffinity", "FunkyFOV", "FunkyLocksmith", "FunkyLegendary", "FunkyRaidAlert", "FunkyQuietSettlements", "FunkyRagdoll" };
+            var plugins = new[] { "FunkyRagdoll", "FunkyQuietSettlements", "FunkyRaidAlert", "FunkyLegendary", "FunkyLocksmith", "FunkyFOV", "FunkyAffinity", "FunkyVertibirds", "FunkyStillWires", "FunkyDarkNights", "FunkyBrutality", "FunkyPuddles" }.Select(x => x + ".esp").ToList();
+            var ruText = new[] { "FunkyPuddles", "FunkyVertibirds", "FunkyAffinity", "FunkyFOV", "FunkyLocksmith", "FunkyLegendary", "FunkyRaidAlert" };
+            var gone = new[] { "Simple FOV Slider", "RU - Simple FOV Slider - RU MCM", "Visible Companion Affinity", "RU - Visible Companion Affinity RUS", "Darker Nights", "RU - Darker Nights RU - 1.12p1",
+                "Quieter Settlements", "Legendary Modification", "RU - Legendary Modification RUS", "Locksmith - Lock Your Doors 'n' Containers", "RU - Locksmith - Russian Translate",
+                "Shaikujin's Better warning for settlements being attacked", "RU - Shaikujin's Better warning for settlements being attacked - RU", "Puddle Reflection Flicker Fix",
+                "Realistic Ragdoll Force", "Live Dismemberment", "This Made My Spline Stiff" };
+            var allMods = Addons.All(Id).SelectMany(a => a.Mods).ToList();
+            T.Is("127m the 17 folders the own mods stand for are in no list and no order any more", string.Join(", ", gone.Where(g => allMods.Any(x => x.ModFolder == g) || order.Modlist.Contains(g))), "");
+            T.Is("127m ...and an update switches each of them off (dropped)", string.Join(", ", gone.Where(g => !order.Dropped.Contains(g))), "");
+            T.True("127m Durable Vertibirds stays, as in the tested profile", allMods.Any(x => x.ModFolder == "Durable Vertibirds") && order.Plugins.Contains("DV-Durable Vertibirds.esp"));
+            string PackOf(string f) => Addons.All(Id).First(a => a.Mods.Any(x => x.ModFolder == f)).AddonId;
+            T.Is("127m each own mod is in the pack its authors' mod was in (the Fallout 4 chat: one for one, no new mod in a version that had none)",
+                string.Join(" ", new[] { "FunkyRagdoll", "FunkyBrutality", "FunkyStillWires", "FunkyFOV", "FunkyPuddles", "FunkyVertibirds" }.Select(f => PackOf(f + Tag))),
+                "fallout4-high fallout4-adult fallout4-upscaling fallout4-main fallout4-main fallout4-main");
+            T.Is("127m the folders are the top of the order, the Russian text above its mod", string.Join("|", order.Modlist.Take(19)),
+                string.Join("|", folders.Where(ruText.Contains).Select(f => f + " RU" + Tag).Concat(folders.Select(f => f + Tag))));
+            T.True("127m the 12 plugins are not in the plain order: they load after everything", order.PluginsLast.SequenceEqual(plugins) && !order.Plugins.Any(p => plugins.Contains(p, StringComparer.OrdinalIgnoreCase)));
+            List<string> On((Settings S, Modlist M) w) => Lines(w, "plugins.txt").Where(l => l.StartsWith('*')).Select(l => l[1..]).ToList();
+            var pEn = On(en); var pRu = On(ru);
+            T.Is("127n [en] the 12 own plugins are on and the last ones, in the tested order", string.Join(" ", pEn.TakeLast(12)), string.Join(" ", plugins));
+            T.Is("127n [ru] the same, and after the Russian names plugin", string.Join(" ", pRu.TakeLast(13)), "FunkyPlay_RU_Names_1.esp " + string.Join(" ", plugins));
+            T.Is("127n [en] no Russian text folder of an own mod is on", string.Join(", ", onEn.Where(f => f.Contains(" RU" + Tag))), "");
+            T.Is("127n [ru] all seven are on", onRu.Count(f => f.Contains(" RU" + Tag)), 7);
+            T.Is("127n none of the 17 gone plugins is listed", string.Join(", ", new[] { "Simple FOV Slider.esp", "VisibleCompanionAffinity.esp", "DarkerNights.esp", "LegendaryModification.esp", "Locksmith.esp", "SkjAlert_All_DLC.esp",
+                "PuddleReflectionFix.esp", "dD-Realistic Ragdoll Force.esp", "Stiff Splines.esp", "Live Dismemberment - RegularNoHeadshots.esp", "Quieter Settlements - Vanilla.esp" }
+                .Where(p => order.Plugins.Contains(p, StringComparer.OrdinalIgnoreCase) || allMods.Any(x => x.Plugins.Contains(p, StringComparer.OrdinalIgnoreCase)))), "");
+            // the files themselves, from the launcher's own archive
+            T.True("127o the licence and the readme of the own mods lie in the build's folder (25.12)",
+                File.Exists(Path.Combine(own, "FunkyPlay-Fallout4-mods-LICENSE.txt")) && File.Exists(Path.Combine(own, "FunkyPlay-Fallout4-mods-README.txt"))
+                && File.ReadAllText(Path.Combine(own, "FunkyPlay-Fallout4-mods-LICENSE.txt")).Contains("not covered by the GPL"));
+            T.True("127o ...and no own mod is laid down by itself: the lists switch them on", !folders.Any(f => Directory.Exists(Path.Combine(own, "mods", f + Tag))));
+            var cyr = new System.Text.RegularExpressions.Regex("[А-Яа-яЁё]{3,}");
+            var bad = new List<string>();
+            foreach (var x in allMods.Where(x => x.ModFolder.EndsWith(Tag)))
+            {
+                var ok = NexusInstallService.ExtractOwnFolder(own, order, x.ModFolder, errs);
+                var dir = Path.Combine(own, "mods", x.ModFolder);
+                if (!ok || x.Plugins.Any(pl => !File.Exists(Path.Combine(dir, pl)))) { bad.Add(x.ModFolder + ": not laid down"); continue; }
+                foreach (var f in Directory.GetFiles(dir, "*", SearchOption.AllDirectories))
+                {
+                    var bytes = File.ReadAllBytes(f);
+                    var text = f.EndsWith(".json") || f.EndsWith(".ini") ? File.ReadAllText(f) : System.Text.Encoding.UTF8.GetString(bytes);
+                    // nothing Russian for an English player: the English folders hold no Russian letter (plugins and scripts keep text as UTF-8 too)
+                    if (!x.ModFolder.Contains(" RU" + Tag) && cyr.IsMatch(text))  // three in a row: a lone pair of bytes in a binary record is not a word bad.Add(Path.GetRelativePath(own, f) + ": Russian letters");
+                    // no PC name, user or disk path in a compiled script
+                    if (f.EndsWith(".pex") && new[] { "DESKTOP-", @"C:\", @"Users\" }.Any(t => System.Text.Encoding.Latin1.GetString(bytes).Contains(t.Replace(@"\\", @"\")))) bad.Add(Path.GetRelativePath(own, f) + ": a path or a PC name");
+                }
+            }
+            T.Is("127o every own mod comes out of the launcher's archive whole; the English ones without a Russian letter, the scripts without our PC's name", string.Join("; ", bad), "");
+            T.Is("127o 12 mods and 7 Russian text folders", allMods.Count(x => x.ModFolder.EndsWith(Tag)), 19);
+            T.True("127o a Russian text folder holds only what differs (the plugin or the menu), never a second copy of the whole mod",
+                !File.Exists(Path.Combine(own, "mods", "FunkyFOV RU" + Tag, "FunkyFOV.esp")) && File.Exists(Path.Combine(own, "mods", "FunkyFOV RU" + Tag, "MCM", "Config", "FunkyFOV", "config.json"))
+                && File.Exists(Path.Combine(own, "mods", "FunkyLegendary RU" + Tag, "FunkyLegendary.esp")));
         }
         // 209: "Check files" looks at our own folders too, the bundled ones stay with the lists
         string Own(ModOrder o) => string.Join("|", NexusInstallService.OwnFolders(own, o).Where(x => x.Gone.Count > 0).Select(x => x.Folder + ": " + string.Join(",", x.Gone)));

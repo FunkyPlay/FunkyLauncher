@@ -12,6 +12,8 @@ public static class GtaTests
     public static void Run(string data)
     {
         Directory.CreateDirectory(Core.OnlineData.AddonsCache); // the group run alone
+        GtaInstallService.DownloadsForTests = Path.Combine(data, "gta", "player-downloads"); // the real one may hold a Script Hook V
+        if (Environment.GetEnvironmentVariable("FL_GTA_LEAVES") == "1") { LeavesWithBuild(data); return; } // only this part (the group takes long)
         PackEntry();
         Install(data);
         BattlEye(data);
@@ -20,12 +22,217 @@ public static class GtaTests
         GameUpdate(data);
         Checks(data);
         Clean(data);
+        KeepOld(data);
         Saves(data);
         Custom();
         NveKeep(data);
         ModLogs(data);
         MergeOwn(data);
+        OwnMods(data);
         FirstRunRetry(data);
+        LeavesWithBuild(data);
+    }
+
+    // ---------------------------------------------------------------- 247: Script Hook V goes aside with its build
+
+    /// <summary>
+    /// Script Hook V in the game came with "Current" and its archive is gone from the downloads: Funky's build was put in
+    /// without it and the launcher said "Done". The real lists (only our own mods are really laid down, the rest is downloaded).
+    /// </summary>
+    private static void LeavesWithBuild(string data)
+    {
+        var root = Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons");
+        var cached = new[] { "main", "high", "heavy", "custom" }.Select(k => "gta5v3-" + k + ".json").ToList();
+        foreach (var n in cached) File.Copy(Path.Combine(root, n), Path.Combine(Core.OnlineData.AddonsCache, n), true);
+        var dl = Path.Combine(data, "gta", "dl-leaves");
+        Directory.CreateDirectory(dl);
+        File.Copy(Path.Combine(root, "files", "gta5v2", "FunkyGtaMods-1.zip"), Path.Combine(dl, "FunkyGtaMods-1.zip"), true);
+        const string shvId = "Script Hook V";
+        var shvFiles = new[] { "ScriptHookV.dll", "xinput1_4.dll", "args.txt" };
+        var s = new Core.Settings();
+        string Setup(string name, bool journal = true)
+        {
+            var g = Game(data, "leaves-" + name);
+            Directory.CreateDirectory(Path.Combine(g, "_FunkyPlay"));
+            foreach (var f in shvFiles.Append("a.asi")) File.WriteAllText(Path.Combine(g, f), "cur");
+            File.WriteAllLines(Path.Combine(g, "_FunkyPlay", "installed.txt"), (journal ? shvFiles : Array.Empty<string>()).Append("a.asi").Select(f => "+ " + f));
+            GtaInstallService.SetActive(g, GtaInstallService.BuildCurrent, 0);
+            return g;
+        }
+        GtaInstallService.Plan PlanTo(string g, string id)
+        {
+            var p = GtaInstallService.PlanFor(s, g, dl, id, 0)!;
+            p.Install.RemoveAll(x => x.Archive.LocalFileName != "FunkyGtaMods-1.zip" && x.Id != shvId);
+            p.Merges.Clear();
+            return p;
+        }
+        static GtaInstallService.ManualStep? Shv(GtaInstallService.Plan p) => p.Manual.FirstOrDefault(m => m.Mod.Id == shvId);
+
+        foreach (var to in new[] { GtaInstallService.BuildFunky, GtaInstallService.BuildCustom })
+        {
+            var g = Setup(to);
+            var plan = PlanTo(g, to);
+            T.True($"247 {to}: Script Hook V of the build in the game is asked for again", Shv(plan) is { Done: false, Leaves: true, Required: true } && plan.Blocking.Any());
+            T.True($"247a {to}: for the build in the game itself it is done", Shv(PlanTo(g, GtaInstallService.BuildCurrent)) is { Done: true, Leaves: false });
+            var r = Sw(g, to, () => PlanTo(g, to), dl);
+            T.True($"247b {to}: not begun without it, nothing moved, no switch left open", !r.Done && r.Errors.Count == 1 && Txt(g, "ScriptHookV.dll") == "cur" && Txt(g, "a.asi") == "cur"
+                && GtaInstallService.ActiveBuild(g) == GtaInstallService.BuildCurrent && GtaInstallService.PendingSwitch(g) == null && !GtaInstallService.IsShelved(g, GtaInstallService.BuildCurrent));
+        }
+
+        // the switch began while the archive was there and it went away in the middle: never "Done", going on works once it is back
+        var m = Setup("middle");
+        var calls = 0;
+        GtaInstallService.Plan Mid(string g)
+        {
+            var p = PlanTo(g, GtaInstallService.BuildFunky);
+            if (calls++ == 0) p.Manual.Clear();
+            return p;
+        }
+        var mr = Sw(m, GtaInstallService.BuildFunky, () => Mid(m), dl);
+        T.True("247c the archive gone in the middle: not \"Done\", the switch stays open", !mr.Done && mr.Install == null && GtaInstallService.PendingSwitch(m) is { Step: "install" } && GtaInstallService.IsShelved(m, GtaInstallService.BuildCurrent));
+        foreach (var f in shvFiles) File.WriteAllText(Path.Combine(m, f), "by hand");
+        var mr2 = Sw(m, GtaInstallService.BuildFunky, () => PlanTo(m, GtaInstallService.BuildFunky), dl);
+        T.True("247d put in by hand, then on: done, Script Hook V in the game", mr2.Done && Txt(m, "ScriptHookV.dll") == "by hand" && File.Exists(Path.Combine(m, "scripts", "FunkyTaxi.dll")), string.Join("; ", mr2.Errors));
+
+        // back to "Current" and to Funky's again: each brings its own, nothing is asked
+        var back = Sw(m, GtaInstallService.BuildCurrent, () => null, dl);
+        T.True("247e back to Current: its own Script Hook V", back.Done && Txt(m, "ScriptHookV.dll") == "cur", string.Join("; ", back.Errors));
+        T.True("247f Funky's waits: his own by-hand file comes back, so nothing is asked", Shv(PlanTo(m, GtaInstallService.BuildFunky)) is { Done: true });
+        var again = Sw(m, GtaInstallService.BuildFunky, () => null, dl);
+        T.True("247f Funky's again with Script Hook V", again.Done && Txt(m, "ScriptHookV.dll") == "by hand", string.Join("; ", again.Errors));
+
+        // the player's own (not from the launcher) stays in the game: not asked for
+        var own = Setup("own", journal: false);
+        T.True("247g the player's own Script Hook V stays: done", Shv(PlanTo(own, GtaInstallService.BuildFunky)) is { Done: true, Leaves: false });
+
+        // "Restore clean game" first: asked for by the usual note, and in by hand it is enough
+        var c = Setup("clean");
+        GtaInstallService.CleanGame(c, () => GtaInstallService.ExeVersion(c));
+        T.True("247h clean game: asked for", Shv(PlanTo(c, GtaInstallService.BuildFunky)) is { Done: false, Leaves: false } && !Sw(c, GtaInstallService.BuildFunky, () => PlanTo(c, GtaInstallService.BuildFunky), dl).Done);
+        T.True("247i Current set aside whole is not asked for anything", Shv(PlanTo(c, GtaInstallService.BuildCurrent)) is { Done: true });
+
+        // a build set aside half-installed with Script Hook V in it: it comes back with it
+        var h = Setup("half");
+        var hb = Path.Combine(h, "_FunkyPlay", "builds", "funky");
+        Directory.CreateDirectory(Path.Combine(hb, "files"));
+        foreach (var f in shvFiles) File.WriteAllText(Path.Combine(hb, "files", f), "half");
+        File.WriteAllLines(Path.Combine(hb, "installed.txt"), shvFiles.Select(f => "+ " + f));
+        File.WriteAllText(Path.Combine(hb, "incomplete"), "");
+        T.True("247j half-installed build with its own Script Hook V: not asked for", Shv(PlanTo(h, GtaInstallService.BuildFunky)) is { Done: true, Leaves: false });
+        var hr = Sw(h, GtaInstallService.BuildFunky, () => PlanTo(h, GtaInstallService.BuildFunky), dl);
+        T.True("247j and goes on to the end with it", hr.Done && Txt(h, "ScriptHookV.dll") == "half", $"{hr.Done} {Txt(h, "ScriptHookV.dll")} {string.Join("; ", hr.Errors)} skipped {string.Join(",", hr.Install?.Skipped ?? new())} manual {hr.Install?.NeedManual.Count}");
+
+        // "Verify files" / "Update" of the build in the game with the player's archives deleted: Script Hook V and Dispatch V stay,
+        // a file of a mod no longer on the list still goes
+        var v = Setup("verify");
+        GtaInstallService.SetActive(v, GtaInstallService.BuildFunky, 0);
+        var dispatch = PlanTo(v, GtaInstallService.BuildFunky).Manual.First(x => x.Mod.Id.StartsWith("Dispatch")).Mod;
+        var mainPack = GtaInstallService.LoadPack("main")!;
+        string To(string rel) { foreach (var (k, val) in mainPack.Tokens["std"]) rel = rel.Replace(k, val); return Path.GetRelativePath(v, Path.GetFullPath(Path.Combine(v, rel.Replace("{gameRoot}", v)))); }
+        var laid = dispatch.MapAfterPick.Where(x => x.Count > 1 && !x[1].StartsWith("{merge}") && !x[1].StartsWith("{nested}")).Select(x => To(x[1]))
+            .Concat(mainPack.Merge.Where(x => x.Copy?.StartsWith("Dispatch ") == true && x.When != "nve").Select(x => To(x.Copy!.Split("->")[1].Trim()))).Distinct().ToList();
+        var folder = laid.Where(x => !Path.HasExtension(x)).ToList();
+        laid = laid.Select(x => Path.HasExtension(x) ? x : Path.Combine(x, "inside.meta")).ToList();
+        foreach (var f in laid) { Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(v, f))!); File.WriteAllText(Path.Combine(v, f), "dispatch"); }
+        File.AppendAllLines(Path.Combine(v, "_FunkyPlay", "installed.txt"), laid.Select(f => "+ " + f));
+        var vr = Sw(v, GtaInstallService.BuildFunky, () => PlanTo(v, GtaInstallService.BuildFunky), dl);
+        T.True("247l verify without the archives: Script Hook V stays", vr.Done && shvFiles.All(f => File.Exists(Path.Combine(v, f))), string.Join("; ", vr.Errors));
+        T.Is($"247l ...and every file of Dispatch V ({laid.Count}, folders {folder.Count})", string.Join(", ", laid.Where(f => !File.Exists(Path.Combine(v, f)))), "");
+        T.True("247l ...both stay on our list, a mod no longer on the lists is taken away", laid.Concat(shvFiles).All(f => Journal(v).Contains("+ " + f, StringComparer.OrdinalIgnoreCase)) && Txt(v, "a.asi") == "<none>" && laid.Count > 5);
+
+        // every step of the lists the player does himself, for each version: nothing that leaves counts as done
+        foreach (var x in PlanTo(Setup("all"), GtaInstallService.BuildFunky).Manual)
+            T.True("247k no hand-made step counts as done by a file that leaves: " + x.Mod.Id, !x.Done);
+        foreach (var n in cached) File.Delete(Path.Combine(Core.OnlineData.AddonsCache, n));
+    }
+
+    // ---------------------------------------------------------------- 115: GTA V Funky with our own mods (0.2.1)
+
+    /// <summary>The build of 0.2.0 in the game (made-up files of the authors' mods and the sound mod), then the real list and the real
+    /// archive of our own mods laid over it: the old plugins leave, the sound files leave, the menus take the window's language
+    /// and the player's settings stay on the next update.</summary>
+    private static void OwnMods(string data)
+    {
+        var downloads = Path.Combine(data, "gta", "dl-own");
+        Directory.CreateDirectory(downloads);
+        var real = Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons", "files", "gta5v2", "FunkyGtaMods-1.zip");
+        T.True("115 the archive of our own mods lies next to the lists", File.Exists(real));
+        if (!File.Exists(real)) return;
+        File.Copy(real, Path.Combine(downloads, Path.GetFileName(real)), true);
+        var main = GtaInstallService.ParsePack(MainPackText())!;
+        var own = main.Mods.Where(m => m.Id.StartsWith("Funky", StringComparison.Ordinal)).ToList();
+        T.True("115 the list's size and sum are the archive's", own[0].Archive.Size == new FileInfo(real).Length
+            && own[0].Archive.Sha256 == Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(real))).ToLowerInvariant());
+        using (var z = ZipFile.OpenRead(real))
+        {
+            var names = z.Entries.Select(e => e.FullName).ToList();
+            T.True("115a inside: our licence and the readme, no shop, nobody else's files", names.Contains("LICENSE.txt") && names.Contains("README.txt")
+                && !names.Any(n => n.Contains("CarShop", StringComparison.OrdinalIgnoreCase))
+                && names.Where(n => n.Contains('/')).All(n => n.StartsWith("scripts/Funky", StringComparison.Ordinal) || n.StartsWith("en/Funky", StringComparison.Ordinal)));
+            T.Is("115a every file of the archive is laid down by one mod of the list", string.Join(", ", names.Where(n => n.Contains('/'))
+                .Where(n => own.Count(x => x.Install.Map.Any(p => p[0] == n || p[0].Replace("{ru?scripts:en}", "scripts") == n || p[0].Replace("{ru?scripts:en}", "en") == n)) != 1)), "");
+            T.Is("115a every settings file comes in both languages", string.Join(", ", own.Where(x => !names.Contains($"en/{x.Id}.ini") || !names.Contains($"scripts/{x.Id}.ini")).Select(x => x.Id)), "");
+        }
+        var oldZip = Path.Combine(downloads, "authors-old.zip");
+        Zip(oldZip, ("SimpleTaxiMissions.asi", "taxi"), ("Rampage.asi", "rampage"), ("RampageFiles/Hotkeys.json", "{}"), ("scripts/Fumes.dll", "fumes"),
+            ("scripts/Fumes.ini", "[General]\nLanguage = Russian\n"), ("audio/RESIDENT.rpf", "sound"));
+        var oldJson = $$"""
+        { "mods": [ { "id": "Authors", "modFolder": "Authors", "archive": { "localFileName": "authors-old.zip", "size": {{new FileInfo(oldZip).Length}} },
+          "install": { "type": "files", "map": [ ["SimpleTaxiMissions.asi", "{gameRoot}/SimpleTaxiMissions.asi"], ["Rampage.asi", "{gameRoot}/Rampage.asi"],
+            ["RampageFiles/Hotkeys.json", "{gameRoot}/RampageFiles/Hotkeys.json"], ["scripts/Fumes.dll", "{gameRoot}/scripts/Fumes.dll"],
+            ["scripts/Fumes.ini", "{gameRoot}/scripts/Fumes.ini"], ["audio/RESIDENT.rpf", "{gameRoot}/mods/x64/audio/RESIDENT.rpf"] ] } } ] }
+        """;
+        var g = Game(data, "own-update");
+        var oldPlan = new GtaInstallService.Plan { Main = new GtaInstallService.Pack() };
+        oldPlan.Install.Add(GtaInstallService.ParsePack(oldJson)!.Mods[0]);
+        var r0 = GtaInstallService.InstallAsync(g, downloads, oldPlan, None, CancellationToken.None).GetAwaiter().GetResult();
+        T.True("115b the build of 0.2.0 in the game (made-up)", r0.Errors.Count == 0 && File.Exists(Path.Combine(g, "Rampage.asi")) && File.Exists(Path.Combine(g, "mods", "x64", "audio", "RESIDENT.rpf")));
+        File.WriteAllText(Path.Combine(g, "players-own.asi"), "his");
+
+        GtaInstallService.Plan NewPlan() { var p = new GtaInstallService.Plan { Main = main }; p.Install.AddRange(own); return p; }
+        Core.Loc.Set("en");
+        try
+        {
+            var r = GtaInstallService.InstallAsync(g, downloads, NewPlan(), None, CancellationToken.None).GetAwaiter().GetResult();
+            T.Is("115c the update installs without errors", string.Join("; ", r.Errors), "");
+            T.Is("115c all 28 mods are in scripts with their settings", own.Count(x => File.Exists(Path.Combine(g, "scripts", x.Id + ".dll")) && File.Exists(Path.Combine(g, "scripts", x.Id + ".ini"))), 28);
+            T.True("115c the pictures of the lock ring and the speedometer too", Directory.GetFiles(Path.Combine(g, "scripts", "FunkyCarjack")).Length > 0 && Directory.GetFiles(Path.Combine(g, "scripts", "FunkySpeedo")).Length > 0);
+            T.True("115d the authors' plugins left the game", !File.Exists(Path.Combine(g, "SimpleTaxiMissions.asi")) && !File.Exists(Path.Combine(g, "Rampage.asi")) && !File.Exists(Path.Combine(g, "scripts", "Fumes.dll")));
+            T.True("115d their other files and the sound mod's left too", !File.Exists(Path.Combine(g, "RampageFiles", "Hotkeys.json")) && !File.Exists(Path.Combine(g, "scripts", "Fumes.ini"))
+                && !File.Exists(Path.Combine(g, "mods", "x64", "audio", "RESIDENT.rpf")));
+            T.True("115d the player's own file and the game stay", File.Exists(Path.Combine(g, "players-own.asi")) && File.Exists(Path.Combine(g, GtaInstallService.GameExe)));
+            T.True("115d the licence and the readme of the archive do not go into the game", !File.Exists(Path.Combine(g, "LICENSE.txt")) && !File.Exists(Path.Combine(g, "README.txt")));
+            T.True("115d journal: only what is in the game now", Journal(g).Where(l => l.StartsWith("+ ")).All(l => File.Exists(Path.Combine(g, l[2..].Split('\t')[0]))) && Journal(g).Contains("+ scripts\\FunkyTaxi.dll"));
+            string Lang(string id) => GtaInstallService.GetIni(File.ReadAllLines(Path.Combine(g, "scripts", id + ".ini")).ToList(), "Main", "Language") ?? "";
+            var menus = own.Where(x => x.IniSet.Values.Any(v => v.ContainsKey("Main"))).Select(x => x.Id).ToList();
+            T.Is("115e installed from the English window: every menu is English", string.Join(", ", menus.Where(id => Lang(id) != "en")), "");
+            bool Cyr(string f) => System.Text.RegularExpressions.Regex.IsMatch(File.ReadAllText(f), "[А-Яа-яЁё]");
+            T.Is("115e installed from the English window: no Russian letter in any file of our own mods",
+                string.Join(", ", Directory.GetFiles(Path.Combine(g, "scripts"), "Funky*.ini").Where(Cyr).Select(Path.GetFileName)), "");
+            T.True("115e ...and no folder of the archive's own in the game", !Directory.Exists(Path.Combine(g, "en")) && !Directory.Exists(Path.Combine(g, "scripts", "en")));
+            T.True("115e the rest of a settings file is as it came", File.ReadAllText(Path.Combine(g, "scripts", "FunkyTaxi.ini")).Contains("ShiftKey = O"));
+
+            // the player changes a key and a language; the next update (or a repair) keeps both
+            var taxi = Path.Combine(g, "scripts", "FunkyTaxi.ini");
+            File.WriteAllText(taxi, File.ReadAllText(taxi).Replace("ShiftKey = O", "ShiftKey = P"));
+            var brake = Path.Combine(g, "scripts", "FunkyBrakeHold.ini");
+            File.AppendAllText(brake, "\r\n; mine\r\n");
+            Core.Loc.Set("ru");
+            var r2 = GtaInstallService.InstallAsync(g, downloads, NewPlan(), None, CancellationToken.None).GetAwaiter().GetResult();
+            T.True("115f a second install keeps the player's settings (a mod with a menu and one without)", r2.Errors.Count == 0
+                && File.ReadAllText(taxi).Contains("ShiftKey = P") && File.ReadAllText(brake).Contains("; mine"));
+            T.Is("115f ...and his language, until he starts the game from the Russian window", Lang("FunkyTaxi"), "en");
+
+            // a clean game from the Russian window
+            var c = Game(data, "own-clean");
+            var rc = GtaInstallService.InstallAsync(c, downloads, NewPlan(), None, CancellationToken.None).GetAwaiter().GetResult();
+            T.True("115g a clean game from the Russian window: no errors, Russian menus", rc.Errors.Count == 0
+                && GtaInstallService.GetIni(File.ReadAllLines(Path.Combine(c, "scripts", "FunkyTrainer.ini")).ToList(), "Main", "Language") == "ru");
+            T.True("115g our Russian comments in the settings survive the rewrite", File.ReadAllText(Path.Combine(c, "scripts", "FunkyTaxi.ini")).Contains("Подработка таксистом"));
+            var (removed, _, errs) = GtaInstallService.Restore(c);
+            T.True("115h \"Restore the clean game\" takes all of them away", errs.Count == 0 && removed > 0 && !Directory.Exists(Path.Combine(c, "scripts")) && File.Exists(Path.Combine(c, GtaInstallService.GameExe)));
+        }
+        finally { Core.Loc.Set("ru"); }
     }
 
     // ---------------------------------------------------------------- 113: a merge reads its own mod's archive
@@ -83,10 +290,16 @@ public static class GtaTests
         File.Copy(Path.Combine(Environment.SystemDirectory, "PING.EXE"), exe, true);
         var note = Path.Combine(game, "crashcontext.log"); var cache = Path.Combine(game, GtaFirstRun.Cache);
         GtaFirstRun.CrashContextForTests = note;
+        var (rockstarWait, comeUp) = (GtaFirstRun.RockstarWait, GtaFirstRun.ComeUp);
+        var told = new System.Collections.Concurrent.ConcurrentQueue<string>();
+        GtaFirstRun.ToldForTests = told.Enqueue;
+        GtaFirstRun.RockstarForTests = () => false;
+        GtaFirstRun.ComeUp = TimeSpan.FromSeconds(1);
         try
         {
             int Play(string? state, bool makeCache)
             {
+                told.Clear();
                 foreach (var f in new[] { note, cache }) if (File.Exists(f)) File.Delete(f);
                 var starts = 0;
                 using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe, "-n 5 127.0.0.1") { CreateNoWindow = true, UseShellExecute = false })!;
@@ -102,26 +315,79 @@ public static class GtaTests
             T.Is("234a ...the player simply closed the game: not started again", Play(null, true), 0);
             T.Is("234b ...a crash later, in the game: not started again", Play("In Game", true), 0);
             T.Is("234c ...a crash while loading with nothing prepared: not started again (it would crash in a circle)", Play("System Init", false), 0);
+            T.Is("234d ...and no word to the player about a second start", told.Count, 0);
+
+            // Rockstar's launcher was still closing and threw the second start away
+            (int Starts, bool TooEarly, string Told) Retry(double closesAfter, bool comesUp, bool playerFirst = false)
+            {
+                foreach (var f in new[] { note, cache }) if (File.Exists(f)) File.Delete(f);
+                told.Clear();
+                var (starts, early) = (0, false);
+                System.Diagnostics.Process? second = null; System.Diagnostics.Stopwatch? closing = null;
+                GtaFirstRun.RockstarForTests = () => { closing ??= System.Diagnostics.Stopwatch.StartNew(); return closing.Elapsed.TotalSeconds < closesAfter; };
+                using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe, "-n 3 127.0.0.1") { CreateNoWindow = true, UseShellExecute = false })!;
+                GtaFirstRun.Watch(game, () =>
+                {
+                    early |= closing!.Elapsed.TotalSeconds < Math.Min(closesAfter, GtaFirstRun.RockstarWait.TotalSeconds);
+                    if (comesUp) second = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe, "-n 4 127.0.0.1") { CreateNoWindow = true, UseShellExecute = false });
+                    Interlocked.Increment(ref starts);
+                });
+                Thread.Sleep(1200);
+                File.WriteAllText(note, "Version : 1\nGame State : System Init\n"); File.WriteAllText(cache, "x");
+                p.WaitForExit(30000);
+                if (playerFirst) { Thread.Sleep(500); GtaFirstRun.NewPlay(); }
+                Thread.Sleep(5000);
+                second?.WaitForExit(30000); second?.Dispose();
+                return (starts, early, string.Join(",", told));
+            }
+            GtaFirstRun.RockstarWait = TimeSpan.FromSeconds(10);
+            T.Is("234e Rockstar's launcher still closing: the second start waits for it, the game is there, no window", Retry(2, true), (1, false, "gta.firstrun.text"));
+            T.Is("234f the second start brought no game: the player is told to press Play", Retry(0, false), (1, false, "gta.firstrun.text,gta.firstrun.failed"));
+            T.Is("234g the player pressed Play while waiting: not started a second time, no window", Retry(2, true, playerFirst: true), (0, false, "gta.firstrun.text"));
+            GtaFirstRun.RockstarWait = TimeSpan.FromSeconds(1);
+            T.Is("234h Rockstar's launcher the player keeps open: started anyway after the wait", Retry(60, true), (1, false, "gta.firstrun.text"));
         }
-        finally { GtaFirstRun.CrashContextForTests = null; Held.DeleteDir(game, true); }
+        finally
+        {
+            (GtaFirstRun.RockstarWait, GtaFirstRun.ComeUp) = (rockstarWait, comeUp);
+            GtaFirstRun.ToldForTests = null; GtaFirstRun.RockstarForTests = null; GtaFirstRun.CrashContextForTests = null; Held.DeleteDir(game, true);
+        }
     }
 
-    private static string MainPackText() => File.ReadAllText(Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons", "gta5v2-main.json"));
+    private static string MainPackText() => File.ReadAllText(Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons", "gta5v3-main.json"));
 
     private static void PackEntry()
     {
+        // 0.2.1: our own mods come as one archive of ours, each as its own entry
         var main = GtaInstallService.ParsePack(MainPackText())!;
-        var ct = main.Mods.Where(m => m.Id == "Combat Tweaks Evolved").ToList();
-        T.Is("109 one Combat Tweaks entry in the main pack", ct.Count, 1);
-        var x = ct[0];
-        T.Is("109a NG file from Nexus", x.Nexus.FileId, 3819);
-        T.Is("109a sha of the NG archive", x.Archive.Sha256, "fd9459599112197322274b4d3a90a7b596761830a5d22c2ad74770bef27b5f6e");
-        T.True("109a only the NG files are laid down", x.Install.Map.All(p => p[1].Contains("CombatTweaksNG")) && x.Install.Map.Count == 2);
-        T.True("109a 1.2 files are retired", x.Retire.Contains("{gameRoot}/combat_tweaks.asi") && x.Retire.Contains("{gameRoot}/combat_tweaks.ini"));
-        T.True("109a menu key moved only from the author's F7", x.IniOnce && x.IniIf["CombatTweaksNG.ini"]["Menu"]["Key"] == "F7>0xDE");
-        T.True("109a English note without Russian", !x.SettingsNote.En.Any(c => c is >= 'А' and <= 'я'));
-        T.True("109a no other mod lays down combat_tweaks", !main.Mods.Any(m => m.Install.Map.Any(p => p.Count > 1 && p[1].Contains("combat_tweaks", StringComparison.OrdinalIgnoreCase))));
+        var own = main.Mods.Where(m => m.Id.StartsWith("Funky", StringComparison.Ordinal)).ToList();
+        T.Is("109 our own mods in the main pack", own.Count, 28);
+        T.True("109a one archive for all of them, with its size and sum", own.Select(x => x.Archive.LocalFileName + "|" + x.Archive.Size + "|" + x.Archive.Sha256 + "|" + x.Download?.Url).Distinct().Count() == 1
+            && own[0].Archive.Size > 0 && own[0].Archive.Sha256.Length == 64 && own[0].Download!.Url.StartsWith("https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/", StringComparison.Ordinal));
+        T.Is("109a each lays down its own dll and ini into scripts, nothing of another mod", string.Join(", ", own.Where(x =>
+            !x.Install.Map.Any(p => p[1] == $"{{gameRoot}}/scripts/{x.Id}.dll") || !x.Install.Map.Any(p => p[1] == $"{{gameRoot}}/scripts/{x.Id}.ini")
+            || x.Install.Map.Any(p => !p[1].StartsWith($"{{gameRoot}}/scripts/{x.Id}.", StringComparison.Ordinal) && !p[1].StartsWith($"{{gameRoot}}/scripts/{x.Id}/", StringComparison.Ordinal))).Select(x => x.Id)), "");
+        T.Is("109a the player's settings file is never laid over again", string.Join(", ", own.Where(x => !x.IniOnce).Select(x => x.Id)), "");
+        T.Is("109a the menu language follows the launcher (20 mods have a menu)", own.Count(x => x.IniSet.TryGetValue($"scripts/{x.Id}.ini", out var i) && i.TryGetValue("Main", out var mn) && mn["Language"] == "{ru?ru:en}"), 20);
+        T.Is("109a every settings file is named, so an update keeps the player's", string.Join(", ", own.Where(x => !x.IniSet.ContainsKey($"scripts/{x.Id}.ini")).Select(x => x.Id)), "");
+        T.True("109a not in the archive: the car shop still in the works", !own.Any(x => x.Id == "FunkyCarShop"));
+        T.Is("109a in the game without NVE no mod lays down a file another one retires", string.Join(", ", own.SelectMany(x => x.Retire).Where(r => main.Mods.Any(m => m.When != "nve" && m.Install.Map.Any(p => p.Count > 1 && p[1] == r)))), "");
+        T.True("109a our own mods are for the game without NVE only; with NVE the build stays as in 0.2.0", own.All(x => x.When == "std")
+            && new[] { "Rampage Trainer", "Fumes", "Bare Minimum", "Sound Pack for GTA V Enhanced", "Realistic Guns Sounds", "LSPatrol" }.All(n => main.Mods.Single(m => m.Id == n).When == "nve"));
+        var old = GtaInstallService.ParsePack(File.ReadAllText(Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons", "gta5v2-main.json")))!;
+        T.True("109a launcher 0.2.0 reads its own list, and that one has none of this", old.ListVersion == "0.1.0" && !old.Mods.Any(m => m.Id.StartsWith("Funky", StringComparison.Ordinal)) && GtaInstallService.PackFile("main") == "gta5v3-main.json");
+        T.Is("109a with NVE the list is the one of 0.2.0, mod for mod", string.Join(",", main.Mods.Where(m => m.When != "std").Select(m => m.Id)), string.Join(",", old.Mods.Where(m => m.When != "std").Select(m => m.Id)));
+        T.True("109a no two entries write the same file", main.Mods.Where(m => m.When == null).SelectMany(m => m.Install.Map.Where(p => p.Count > 1).Select(p => p[1])).GroupBy(f => f, StringComparer.OrdinalIgnoreCase).All(g => g.Count() == 1));
     }
+
+    /// <summary>A made-up entry with every kind of setting.</summary>
+    private const string NgEntry = """
+        { "mods": [ {"id": "Combat Tweaks Evolved", "displayName": "Combat Tweaks Evolved NG", "nexus": {},
+          "archive": {"localFileName": "", "size": 0, "sha256": ""},
+          "install": {"type": "files", "map": [["CombatTweaksNG/CombatTweaksNG.asi", "{gameRoot}/CombatTweaksNG.asi"], ["CombatTweaksNG/CombatTweaksNG.ini", "{gameRoot}/CombatTweaksNG.ini"]]},
+          "iniSet": {"CombatTweaksNG.ini": {"Menu": {"Key": "0xDE"}}}, "iniIf": {"CombatTweaksNG.ini": {"Menu": {"Key": "F7>0xDE"}}}, "iniOnce": true,
+          "order": 8, "modFolder": "Combat Tweaks Evolved", "retire": ["{gameRoot}/combat_tweaks.asi", "{gameRoot}/combat_tweaks.ini"]} ] }
+        """;
 
     /// <summary>A made-up archive: the given entries with their text.</summary>
     private static void Zip(string file, params (string Name, string Text)[] entries)
@@ -138,9 +404,7 @@ public static class GtaTests
     /// <summary>The pack's NG entry, pointed at a made-up archive (no hash: the archive is ours).</summary>
     private static GtaInstallService.Plan NgPlan(string downloads, string archive)
     {
-        var text = MainPackText();
-        var main = GtaInstallService.ParsePack(text)!;
-        var ng = main.Mods.First(m => m.Id == "Combat Tweaks Evolved");
+        var ng = GtaInstallService.ParsePack(NgEntry)!.Mods[0];
         ng.Archive.LocalFileName = Path.GetFileName(archive);
         ng.Archive.Size = new FileInfo(archive).Length;
         ng.Archive.Sha256 = "";
@@ -452,6 +716,80 @@ public static class GtaTests
         T.True("110j size in GB/MB", GtaInstallService.Gb(3L << 30).StartsWith("3") && GtaInstallService.Gb(5L << 20).StartsWith("5"));
     }
 
+    /// <summary>Funky's build installed before our own mods stays as "Current".</summary>
+    private static void KeepOld(string data)
+    {
+        var fb = GtaInstallService.BuildFunky; var cb = GtaInstallService.BuildCurrent;
+        (string G, string Dl, string Cur) Make(string name)
+        {
+            var dl = Path.Combine(data, "gta", "dl-" + name);
+            Directory.CreateDirectory(dl);
+            var cur = Path.Combine(dl, "cur.zip");
+            Zip(cur, ("a.asi", "a"), ("a.ini", "key=1"), ("s.dll", "s"), ("game.txt", "ours"));
+            var g = Game(data, name);
+            File.WriteAllText(Path.Combine(g, "game.txt"), "orig");
+            GtaInstallService.InstallAsync(g, dl, CurPlan(cur), None, CancellationToken.None).GetAwaiter().GetResult();
+            GtaInstallService.SetActive(g, fb, 0);
+            return (g, dl, cur);
+        }
+        string Snap(string g) => string.Join("\n", Directory.GetFiles(g, "*", SearchOption.AllDirectories)
+            .Where(f => Path.GetFileName(f) is not ("active.txt" or "current-lists.txt"))
+            .Select(f => Path.GetRelativePath(g, f) + ":" + File.ReadAllText(f)).OrderBy(x => x, StringComparer.Ordinal));
+        var m = new Core.Modlist { Id = "gta5", Installer = "gta", OwnModsFrom = "0.2.0" };
+        var plain = new Core.Modlist { Id = "gta5", Installer = "gta" };
+        var (g, dl, cur) = Make("keepold");
+        var s = new Core.Settings();
+        T.True("116a older than: 0.1.7 < 0.1.8, 0.1.10 > 0.1.8, equal is not older", SeparateBuild.Older("0.1.7", "0.1.8") && !SeparateBuild.Older("0.1.10", "0.1.8") && !SeparateBuild.Older("0.2.0", "0.2.0") && SeparateBuild.Older("0.1", "0.1.1"));
+        T.True("116b the version of the build is not known (settings lost): nothing is renamed", !GtaInstallService.KeepOldAsCurrent(s, m, g) && GtaInstallService.ActiveBuild(g) == fb);
+        s.InstalledVersions[GtaInstallService.VersionKey(fb)] = "0.2.0";
+        T.True("116c installed with our own mods already: nothing is renamed", !GtaInstallService.KeepOldAsCurrent(s, m, g) && GtaInstallService.ActiveBuild(g) == fb);
+        T.True("116c ...and its updates ask nothing", !GtaInstallService.CrossesOwnMods(s, m, g, fb));
+        s.InstalledVersions[GtaInstallService.VersionKey(fb)] = "0.1.0";
+        T.True("116d no step to our own mods in the catalog: an ordinary update", !GtaInstallService.KeepOldAsCurrent(s, plain, g) && GtaInstallService.ActiveBuild(g) == fb);
+        var before = Snap(g);
+        T.True("116e Funky's build of 0.2.0 becomes \"Current\"", GtaInstallService.KeepOldAsCurrent(s, m, g) && GtaInstallService.ActiveBuild(g) == cb && GtaInstallService.ActiveLevel(g) == 0);
+        T.True("116e ...no file of the game or of the build is touched", Snap(g) == before && Txt(g, "a.asi") == "a" && Txt(g, "game.txt") == "ours");
+        T.True("116e ...no \"Update\" on it or on Funky's card, and it is read by the lists it was installed from",
+            !GtaInstallService.HasUpdate(s, cb) && !GtaInstallService.HasUpdate(s, fb) && GtaInstallService.CurrentByOldLists(g));
+        T.True("116e ...once", !GtaInstallService.KeepOldAsCurrent(s, m, g));
+        foreach (var n in new[] { "gta5v2-main.json", "gta5v2-high.json", "gta5v2-heavy.json", "gta5v3-main.json", "gta5v3-high.json", "gta5v3-heavy.json", "gta5v3-custom.json" })
+            if (!File.Exists(Path.Combine(Core.OnlineData.AddonsCache, n))) File.Copy(Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons", n), Path.Combine(Core.OnlineData.AddonsCache, n));
+        var pc = GtaInstallService.PlanFor(s, g, dl, cb, 0); var pf = GtaInstallService.PlanFor(s, g, dl, fb, 0);
+        T.True("116f \"Current\" shows the mods of the old list, Funky's card the new one with our own mods",
+            pc?.Main.ListVersion == "0.1.0" && !pc.Install.Any(x => x.Id.StartsWith("Funky", StringComparison.Ordinal))
+            && pf?.Main.ListVersion == "0.2.0" && pf.Install.Any(x => x.Id.StartsWith("Funky", StringComparison.Ordinal)), $"{pc?.Main.ListVersion} / {pf?.Main.ListVersion}");
+        // the new build goes in by switching: the old one waits whole
+        var ng = Path.Combine(dl, "ng.zip");
+        Zip(ng, ("CombatTweaksNG/CombatTweaksNG.asi", "ng asi"), ("CombatTweaksNG/CombatTweaksNG.ini", "[Menu]\nKey = F7\n"));
+        var sw = Sw(g, fb, () => NgPlan(dl, ng), dl);
+        T.True("116g the new Funky's build installed beside: the old one waits as \"Current\"", sw.Done && GtaInstallService.ActiveBuild(g) == fb
+            && GtaInstallService.IsShelved(g, cb) && Txt(g, "a.asi") == "<none>" && Txt(g, "CombatTweaksNG.asi") == "ng asi", string.Join("; ", sw.Errors));
+        var back = Sw(g, cb, () => null, dl);
+        T.True("116g ...and comes back as it was", back.Done && GtaInstallService.ActiveBuild(g) == cb && Txt(g, "a.asi") == "a" && Txt(g, "game.txt") == "ours", string.Join("; ", back.Errors));
+        // the old build waits on the disk (clean game restored)
+        var (g2, _, _) = Make("keepold2");
+        GtaInstallService.CleanGame(g2);
+        var s2 = new Core.Settings(); s2.InstalledVersions[GtaInstallService.VersionKey(fb)] = "0.1.0";
+        T.True("116h the old build set aside: it waits as \"Current\" now", GtaInstallService.IsShelved(g2, fb) && GtaInstallService.KeepOldAsCurrent(s2, m, g2)
+            && GtaInstallService.IsShelved(g2, cb) && !GtaInstallService.IsShelved(g2, fb) && GtaInstallService.CurrentByOldLists(g2));
+        // the player already has a "Current": one slot, nothing is renamed, the update stays an ordinary one
+        var (g3, _, _) = Make("keepold3");
+        Directory.CreateDirectory(Path.Combine(g3, "_FunkyPlay", "builds", cb));
+        var s3 = new Core.Settings(); s3.InstalledVersions[GtaInstallService.VersionKey(fb)] = "0.1.0";
+        T.True("116i a \"Current\" is there already: nothing renamed, \"Update\" as before", !GtaInstallService.KeepOldAsCurrent(s3, m, g3) && GtaInstallService.ActiveBuild(g3) == fb && GtaInstallService.HasUpdate(s3, fb));
+        T.True("116i ...and that \"Update\" changes the set of mods, so the window asks first (25.12, Main)", GtaInstallService.CrossesOwnMods(s3, m, g3, fb) && !GtaInstallService.CrossesOwnMods(s3, m, g3, cb));
+        // with NaturalVision Enhanced the set of mods is the old one: an ordinary update
+        var (g4, _, _) = Make("keepold4");
+        File.WriteAllText(Path.Combine(g4, "NVE.asi"), ""); File.WriteAllText(Path.Combine(g4, "onigiri.asi"), "");
+        Directory.CreateDirectory(Path.Combine(g4, "onigiri", "dlcpacks", "NVE_update"));
+        var s4 = new Core.Settings(); s4.InstalledVersions[GtaInstallService.VersionKey(fb)] = "0.1.0";
+        T.True("116j with NVE: nothing renamed, \"Update\" as before", !GtaInstallService.KeepOldAsCurrent(s4, m, g4) && GtaInstallService.ActiveBuild(g4) == fb && GtaInstallService.HasUpdate(s4, fb));
+        T.True("116j ...and no question: with NVE the set of mods is the old one", !GtaInstallService.CrossesOwnMods(s4, m, g4, fb));
+        var cat = BuildChoiceTests.CatalogLists();
+        T.Is("116k the catalog: the step to our own mods is marked for GTA V, Atomic Nights and Nova Nights", string.Join(" ", cat.Where(x => x.OwnModsFrom.Length > 0).Select(x => x.Id + "=" + x.OwnModsFrom)), "fallout4=0.1.8 starfield=0.2.1 gta5=0.2.0");
+        T.True("116k ...and each mark is the build's version now (GTA: of its main list)", cat.First(x => x.Id == "fallout4").Version == "0.1.8" && cat.First(x => x.Id == "starfield").Version == "0.2.1" && pf?.Main.ListVersion == "0.2.0");
+    }
+
     private static void Clean(string data)
     {
         var downloads = Path.Combine(data, "gta", "dl-clean");
@@ -488,7 +826,7 @@ public static class GtaTests
                 var st = GtaInstallService.PlanFor(new Core.Settings(), g, downloads, id, 0)?.Manual.FirstOrDefault(x => x.Mod.Id == "Script Hook V");
                 return st == null ? "no step" : st.Done ? "done" : "to do";
             }
-            var packs = new[] { "gta5v2-main.json", "gta5v2-high.json", "gta5v2-heavy.json", "gta5v2-custom.json" }
+            var packs = new[] { "gta5v3-main.json", "gta5v3-high.json", "gta5v3-heavy.json", "gta5v3-custom.json" }
                 .Where(n => !File.Exists(Path.Combine(Core.OnlineData.AddonsCache, n))).ToList(); // the real lists, as the player has them
             foreach (var n in packs) File.Copy(Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons", n), Path.Combine(Core.OnlineData.AddonsCache, n));
             var kept = Path.Combine(g, "_FunkyPlay", "builds", GtaInstallService.BuildFunky, "files");
@@ -522,8 +860,8 @@ public static class GtaTests
     private static void Custom()
     {
         var root = Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons");
-        var d = GtaInstallService.ParseCustom(File.ReadAllText(Path.Combine(root, "gta5v2-custom.json")))!;
-        var packs = new[] { "main", "high", "heavy" }.Select(k => GtaInstallService.ParsePack(File.ReadAllText(Path.Combine(root, $"gta5v2-{k}.json")))!).ToList();
+        var d = GtaInstallService.ParseCustom(File.ReadAllText(Path.Combine(root, "gta5v3-custom.json")))!;
+        var packs = new[] { "main", "high", "heavy" }.Select(k => GtaInstallService.ParsePack(File.ReadAllText(Path.Combine(root, $"gta5v3-{k}.json")))!).ToList();
         var all = packs.SelectMany(p => p.Mods).ToList();
         var refs = d.Core.Concat(d.Off).Concat(d.ManualOnly).Concat(d.Mods.Keys).Concat(d.Mods.Values.SelectMany(r => r.DependsOn.Concat(r.AutoWith))).Distinct().ToList();
         T.Is("111 every name of the custom list is a mod of the packs", string.Join(", ", refs.Where(n => !all.Any(x => GtaInstallService.Named(x, n)))), "");
@@ -542,14 +880,21 @@ public static class GtaTests
         T.True("111c Benny's without SPA II does not go in", !In("Benny's Motor Works Revamped", bennysOnly, true));
         foreach (var x in all.Where(x => GtaInstallService.Named(x, "GTA SPA II"))) bennysOnly[x.Id] = true;
         T.True("111c Benny's with SPA II goes in", In("Benny's Motor Works Revamped", bennysOnly, true) && In("GTA SPA II", bennysOnly, true));
-        T.Is("111d Swap Main Ride .ini follows Swap Main Ride", S("Swap Main Ride .ini", none, false), GtaInstallService.CustomState.Auto);
-        var swap = all.First(x => GtaInstallService.Named(x, "Swap Main Ride"));
-        T.True("111d on with it, off with it", In("Swap Main Ride .ini", none, false) == In("Swap Main Ride", none, false)
-            && !In("Swap Main Ride .ini", new Dictionary<string, bool> { [swap.Id] = false }, false));
+        // 0.2.1: our own mods are plain rows: off at first, each switched on by itself, never hidden, no "needs NVE"
+        var ownRows = GtaInstallService.CustomRows(d, none, false, packs, about).Where(r => r.Mod.Id.StartsWith("Funky", StringComparison.Ordinal)).ToList();
+        var nveRows = GtaInstallService.CustomRows(d, none, true, packs, about);
+        T.True("111d with NVE our own mods are no rows, the authors' ones are", nveRows.Where(r => r.Mod.Id.StartsWith("Funky", StringComparison.Ordinal)).All(r => r.Hidden)
+            && nveRows.First(r => r.Mod.Id == "Rampage Trainer") is { Hidden: false } && nveRows.First(r => r.Mod.Id == "Fumes") is { Hidden: false });
+        var stdRows = GtaInstallService.CustomRows(d, none, false, packs, about);
+        T.Is("111d without NVE the authors' mods of the game with NVE are no rows (only those that need NVE show their lock)",
+            string.Join(", ", stdRows.Where(r => !r.Hidden && r.Mod.When == "nve").Select(r => r.Mod.Id).OrderBy(n => n)), "Benny's Motor Works Revamped, GTA SPA II");
+        T.True("111d our own mods: 28 rows, shown, off at first", ownRows.Count == 28 && ownRows.All(r => !r.Hidden && !r.Manual && r.State == GtaInstallService.CustomState.Off));
+        T.Is("111d each goes in when switched on", string.Join(", ", ownRows.Where(r =>
+            !In(r.Mod.Id, new Dictionary<string, bool> { [r.Mod.Id] = true }, false)).Select(r => r.Mod.Id)), "");
         T.True("111e NVE off by default, marked manual", S(GtaInstallService.NveName, none, false) == GtaInstallService.CustomState.Off
             && GtaInstallService.CustomRows(d, none, false, packs, about).First(r => GtaInstallService.Named(r.Mod, GtaInstallService.NveName)).Manual);
         T.True("111e with NVE in the game NVE counts as there", S(GtaInstallService.NveName, none, true) == GtaInstallService.CustomState.Core);
-        var lsp = all.FirstOrDefault(x => GtaInstallService.Named(x, "LSPatrol"));
+        var lsp = all.FirstOrDefault(x => GtaInstallService.Named(x, "GTA VI Inspired HUD"));
         T.True("111f a manual mod is marked", lsp != null && GtaInstallService.CustomRows(d, none, false, packs, about).First(r => r.Mod.Id == lsp.Id).Manual);
         T.True("111g each mod listed once", GtaInstallService.CustomRows(d, none, true, packs, about).GroupBy(r => r.Mod.Id).All(g => g.Count() == 1));
 
@@ -581,7 +926,6 @@ public static class GtaTests
             var all2 = all.ToDictionary(x => x.Id, _ => true);
             var f = GtaInstallService.CustomFilter(d, all2, nve, packs, about);
             T.True($"111i nve={nve}: switched on before, still never installed", !all.Where(x => x.Id.Contains("Drive V") || x.Id.Contains("Deformation")).Any(f));
-            T.Is($"111j nve={nve}: Swap Main Ride is one row", rows.Count(r => !r.Hidden && r.Mod.Id.StartsWith("Swap Main Ride")), 1);
             T.Is($"111j nve={nve}: one Simple Mods Loader row", rows.Count(r => !r.Hidden && r.Mod.Id.StartsWith("Simple Mods Loader")), 1);
             T.Is($"111j nve={nve}: one E.R.O row", rows.Count(r => !r.Hidden && r.Mod.Id.StartsWith("E.R.O")), 1);
         }
@@ -592,11 +936,6 @@ public static class GtaTests
         // a variant's mark is never shown; every key says where to change it back
         T.Is("111n E.R.O without its variant mark", string.Join("|", all.Where(x => x.Id.StartsWith("E.R.O") || x.Id.StartsWith("Simple Mods Loader")).Select(x => x.Shown).Distinct()), "Simple Mods Loader|E.R.O");
         T.Is("111n every key of ours says where it is", string.Join(", ", about.Where(a => a.Value.OurKeys.Any(k => string.IsNullOrWhiteSpace(k.Where?.Ru) || string.IsNullOrWhiteSpace(k.Where?.En))).Select(a => a.Key)), "");
-        var swapOn = new Dictionary<string, bool> { [swap.Id] = true };
-        T.True("111j Swap Main Ride on: its .ini goes with it", In("Swap Main Ride .ini", swapOn, false) && In("Swap Main Ride", swapOn, false));
-        T.True("111j Swap Main Ride off: its .ini stays out", !In("Swap Main Ride .ini", none, false));
-        var fumes = all.FirstOrDefault(x => GtaInstallService.Named(x, "Fumes"));
-        T.True("111k Fumes without Bare Minimum does not go in", fumes != null && !In("Fumes", new Dictionary<string, bool> { [fumes.Id] = true }, false));
 
         // our descriptions: every mod has one, the English ones have no Russian letters (as Starfield)
         T.Is("111l every mod of the packs has a description", string.Join(", ", all.Select(x => x.Id).Distinct().Where(id => GtaInstallService.AboutOf(about, all.First(x => x.Id == id)) == null)), "");

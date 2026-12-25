@@ -1081,7 +1081,9 @@ public static class BuildChoiceTests
     {
         T.Is("136 the branch read", OnlineData.Branch, "data3");
         T.True("136b the catalog and the lists come from data3's data folder, never from its root (the old launchers' one)",
-            OnlineData.CatalogUrl(OnlineData.Branch).EndsWith("/data3/data/catalog2.json") && OnlineData.AddonsUrl.EndsWith("/data3/data/addons/"));
+            OnlineData.CatalogUrl(OnlineData.Branch).EndsWith("/data3/data021/catalog2.json") && OnlineData.AddonsUrl.EndsWith("/data3/data021/addons/"));
+        T.True("136b2 25.12: never the folder launcher 0.2.0 reads (its lists do not know the own mods that come inside 0.2.1)",
+            OnlineData.DataFolder != OnlineData.DataFolder020 && !OnlineData.CatalogUrl(OnlineData.Branch).Contains("/data3/data/") && !OnlineData.AddonsUrl.Contains("/data3/data/"));
         {
             // the frozen root stays as the open branch has it; this launcher reads nothing there
             var code = string.Join("\n", Directory.GetFiles(Path.Combine(RepoRoot(), "src", "FunkyLauncher"), "*.cs", SearchOption.AllDirectories)
@@ -1091,7 +1093,7 @@ public static class BuildChoiceTests
             var csproj = File.ReadAllText(Path.Combine(RepoRoot(), "src", "FunkyLauncher", "FunkyLauncher.csproj"));
             T.True("136j the launcher is built from data\\, not the root", csproj.Contains(@"..\..\data\catalog2.json") && !csproj.Contains(@"""..\..\addons") && !csproj.Contains(@"""..\..\catalog"));
         }
-        T.True("136c data3 has its own cache, not data2's", OnlineData.CacheDir.EndsWith("data3") && !OnlineData.AddonsCache.Contains("data2"));
+        T.True("136c this launcher has its own cache, not data2's and not the one 0.2.0 keeps (data3)", OnlineData.CacheDir.EndsWith("data3-021") && !OnlineData.AddonsCache.Contains("data2"));
         var src = Path.Combine(AppConfig.DataDir, "data-source.txt");
         var had = File.Exists(src) ? File.ReadAllText(src) : null;
         try
@@ -1227,7 +1229,7 @@ public static class BuildChoiceTests
         foreach (var f in Directory.GetFiles(Path.Combine(root, "data", "addons"), "*.json"))
         {
             var name = Path.GetFileName(f);
-            if (name is "authors-adult.json" or "gta5-about.json" or "gta5v2-custom.json") continue; // shared, or GTA's own shape
+            if (name is "authors-adult.json" or "gta5-about.json" or "gta5v2-custom.json" or "gta5v3-custom.json") continue; // shared, or GTA's own shape
             try
             {
                 using var d = JsonDocument.Parse(File.ReadAllText(f));
@@ -1246,7 +1248,7 @@ public static class BuildChoiceTests
                 && JsonDocument.Parse(File.ReadAllText(order)).RootElement.GetProperty("modlistId").GetString() == x.Id);
         }
         var m = lists.First(x => x.Id == "starfield");
-        T.Is("130a Starfield in the catalog: Funky's build, test version until Funky names it", m.Version, "0.2.0");
+        T.Is("130a Starfield in the catalog: Funky's build with 11 own mods (25.12)", m.Version, "0.2.1");
         T.True("130b Starfield: sexualThemes false (nudity and revealing clothes)", m.SexualThemes == false);
         foreach (var k in new[] { "adult", "hd", "heavy", "high" }) { var c = Path.Combine(OnlineData.AddonsCache, $"starfield-{k}.json"); if (File.Exists(c)) File.Delete(c); }
         Directory.CreateDirectory(OnlineData.AddonsCache);
@@ -1263,7 +1265,7 @@ public static class BuildChoiceTests
             foreach (var d0 in new[] { dir, funkyDir }) if (Directory.Exists(d0)) FunkyLauncher.Tests.Held.DeleteDir(d0, true);
             // a new player
             s.InstallDirs["starfield"] = Path.Combine(data, "sf-new");
-            T.Is("130c new player: Starfield's list is Funky's build", Addons.Base("starfield")?.ListVersion, "0.2.0");
+            T.Is("130c new player: Starfield's list is Funky's build", Addons.Base("starfield")?.ListVersion, "0.2.1");
             T.True("130d new player: 18+ inside the build, no 18+ add-on, no HD / High / Ultra of 0.1.4",
                 ModChoices.AdultInBuild(m) && new[] { "adult", "hd", "heavy", "high" }.All(k => Addons.OfKind("starfield", k) == null));
             T.True("130e new player: the build cards", ModChoices.HasChoice(m));
@@ -1273,7 +1275,7 @@ public static class BuildChoiceTests
             s.InstallDirs["starfield"] = dir;
             s.MarkInstalled(m, dir, "0.1.4", notify: false);
             T.Is("130f has 0.1.4: the build in use is \"Current\"", SeparateBuild.Active(s, m), SeparateBuild.Current);
-            T.True("130g has 0.1.4: the cards (Current, Funky's build, Build it yourself), no update in place", ModChoices.HasChoice(m) && SeparateBuild.KeepsCurrent(s, m));
+            T.True("130g has 0.1.4: the cards (Current, Funky's build, Build it yourself); 25.12, variant \"в\": the new version has our own mods, so Current stays", ModChoices.HasChoice(m) && SeparateBuild.KeepsCurrent(s, m) && !s.NeedsUpdate(m));
             T.Is("130h has 0.1.4: \"Current\" reads the 0.1.4 lists (check, reinstall, mod list, Play)", Addons.Base("starfield")?.ListVersion, "0.1.4");
             T.True("130i has 0.1.4: its own packs and order (18+ add-on of 0.1.4, order without 18+ inside)",
                 Addons.Adult("starfield") != null && Addons.Order("starfield") is { AdultInBuild: false });
@@ -1301,7 +1303,7 @@ public static class BuildChoiceTests
             s.MarkInstalled(m, dir, "0.1.4", notify: false);
             // "Funky's build": installed beside it, by the new lists; back on "Current", the 0.1.4 lists again
             SeparateBuild.Begin(s, m, SeparateBuild.Funky, funkyDir, null);
-            T.Is("130k has 0.1.4: \"Funky's build\" installs the new lists", Addons.Base("starfield")?.ListVersion, "0.2.0");
+            T.Is("130k has 0.1.4: \"Funky's build\" installs the new lists", Addons.Base("starfield")?.ListVersion, "0.2.1");
             SeparateBuild.Back(s, m);
             T.True("130l has 0.1.4: back on \"Current\" with its 0.1.4 lists", SeparateBuild.Active(s, m) == SeparateBuild.Current
                 && s.InstallDir(m) == dir && Addons.Base("starfield")?.ListVersion == "0.1.4");
@@ -1486,6 +1488,9 @@ public static class BuildChoiceTests
             }
             Loc.Set(lang);
             T.True("224a a new player: no warning", UpdateWarning.For(new Settings { InstallDirs = { [Id] = game } }, m) == null);
+            T.True("224i an update in place has its own text: no second build and no \"Take saves\" button are named",
+                Loc.T("setup.update.doors.inplace") != "setup.update.doors.inplace" && new[] { "ru", "en" }.All(l =>
+                { var was = Loc.Lang; Loc.Set(l); try { var t = Loc.T("setup.update.doors.inplace"); return !t.Contains(Loc.T("build.current")) && !t.Contains("Взять сохранения") && !t.Contains("Take saves") && t.Contains("PlaceDoorsYourself.esm"); } finally { Loc.Set(was); } }));
             // the mod switched on in his profile decides, not the version
             {
                 var prof = Path.Combine(m.DefaultInstallDir, "profiles", m.Mo2Profile);
@@ -2854,6 +2859,14 @@ public static class BuildChoiceTests
         T.Is($"197c {id}: mods held back for the author's rights are not installed", string.Join(" | ", held.Where(now.Contains)), "");
         T.Is($"197 {id}: approved mods missing from the default set ({approved.Count} approved)", string.Join(" | ", approved.Except(now, StringComparer.OrdinalIgnoreCase)), "");
         T.Is($"197b {id}: mods in the default set that nobody approved", string.Join(" | ", now.Except(approved, StringComparer.OrdinalIgnoreCase)), "");
+        // (0.2.1, the hints of Runner Nights): a hint written for a mod of the default set reaches "How to play" of a fresh install
+        var cards = FunkyLauncher.Views.GuideWindow.Entries(full, m).Select(e => e.Name).ToList();
+        var onNow = ModChoices.Items(full, m).Where(i => i.On).Select(i => i.Folder).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var hinted = Addons.Newest(id, "main")?.Mods.Count(x => x.Guide is { IsEmpty: false } && onNow.Contains(x.ModFolder)) ?? 0;
+        T.True($"197k {id}: \"How to play\" has a card for every hinted mod of the default set ({cards.Count} cards, {hinted} hints in the main list)", cards.Count >= hinted);
+        if (id == "neon-nights-251")
+            T.Is("197l neon-nights-251: the hints of 24.12 (CET, NightShift, FunkyCallCar) have their cards",
+                string.Join(" | ", new[] { "CET 1.39.2", "NightShift", "FunkyCallCar" }.Where(w => !cards.Any(c => c.StartsWith(w)))), "");
     }
 
     /// <summary>(2.51, profile Beta251Shops): the folders that are not mods of the packs, the order, what players never get.</summary>

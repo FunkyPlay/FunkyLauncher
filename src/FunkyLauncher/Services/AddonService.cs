@@ -93,7 +93,7 @@ public static class AddonService
     }
 
     /// <summary>The Nexus file id written into an installed mod's meta.ini (0 = unknown).</summary>
-    private static long InstalledFileId(string modDir)
+    internal static long InstalledFileId(string modDir)
     {
         try
         {

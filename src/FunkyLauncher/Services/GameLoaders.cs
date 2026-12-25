@@ -90,6 +90,39 @@ public static class GameLoaders
             .FirstOrDefault(File.Exists);
     }
 
+    /// <summary>
+    /// Every file the modlist wants in the game folder is there already, byte for byte, and the version about to be installed
+    /// brings the same ones: nothing has to be written there. Anything not known for sure (no such mod, another file of it in
+    /// the new version, a file that cannot be read) is false.
+    /// </summary>
+    public static bool AllInPlace(Settings s, Modlist ml, string gamePath)
+    {
+        try
+        {
+            if (!Has(ml)) return true;
+            // always the newest list: "Current" reads its own old one, but the update brings the newest files
+            var next = Mo2Profile.IsNexusList(ml) ? Addons.Newest(ml.Id, "main") : null;
+            if (next == null && (Mo2Profile.IsNexusList(ml) || s.InstalledVersion(ml) != ml.Version)) return false;
+            // the build in use and the player's other builds of this modlist: a build started beside the old one is still empty
+            var mods = new[] { s.InstallDir(ml) }.Concat(s.BuildDirs.TryGetValue(ml.Id, out var d) ? d.Values : Enumerable.Empty<string>())
+                .Select(x => System.IO.Path.Combine(x, "mods")).Where(Directory.Exists)
+                .SelectMany(Directory.GetDirectories).ToList();
+            foreach (var l in ml.GameLoaders)
+            {
+                var dst = System.IO.Path.Combine(gamePath, Norm(l.Path));
+                if (!File.Exists(dst)) return false;
+                bool Named(string folder) => folder.StartsWith(l.Mod, StringComparison.OrdinalIgnoreCase);
+                var want = next?.Mods.Where(x => Named(x.ModFolder)).ToList();
+                var src = mods.Where(f => Named(System.IO.Path.GetFileName(f)) && File.Exists(System.IO.Path.Combine(f, Norm(l.Path)))
+                    && (want == null || AddonService.InstalledFileId(f) != 0 && want.Any(x => AddonService.IsCurrentAt(f, x)))).ToList();
+                var hash = Hash(dst);
+                if (src.Count == 0 || src.Any(f => Hash(System.IO.Path.Combine(f, Norm(l.Path))) != hash)) return false;
+            }
+            return true;
+        }
+        catch (Exception ex) { AppLog.Write($"loaders {ml.Id}: not compared: {ex.Message}"); return false; }
+    }
+
     /// <summary>Player's own (not ours) loader files that differ from the modlist's ones.</summary>
     public static List<Conflict> Conflicts(Settings s, Modlist ml, string gamePath)
     {

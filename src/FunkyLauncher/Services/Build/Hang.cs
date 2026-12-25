@@ -18,13 +18,15 @@ public static class Hang
     private static int _pid;
     private static DispatcherTimer? _timer;
     private static int _ticks;
+    private static bool _hadWindow;
+    private static int _noWindow;
     private static DateTime _firstPress;
     private static string? _restartId;
 
     public static void Start()
     {
         if (AppConfig.NexusEdition) return;
-        BuildTools.GameStarted += (_, pid) => { _pid = pid; _ticks = 0; Watch(); };
+        BuildTools.GameStarted += (_, pid) => { _pid = pid; _ticks = 0; _hadWindow = false; _noWindow = 0; Watch(); };
         BuildTools.GameExited += Exited;
         BuildTools.Add("hang", "↻", () => Ui.T("Зависла игра", "Game hung"),
             () => Ui.T("Игра не отвечает: двойное нажатие клавиши закроет её и запустит заново.", "The game doesn't respond: press the key twice to close it and start it again."),
@@ -52,12 +54,30 @@ public static class Hang
         if (!BuildData.Current.HangNotify || _pid == 0 || BuildTools.Playing is not { } m) return;
         var pid = _pid;
         // Responding waits up to 5 s for the window — never on the UI thread
-        var responding = await Task.Run(() => { try { using var p = Process.GetProcessById(pid); return p.HasExited || p.MainWindowHandle == IntPtr.Zero || p.Responding; } catch { return true; } });
+        var (window, responding) = await Task.Run(() =>
+        {
+            try { using var p = Process.GetProcessById(pid); return p.HasExited ? ((bool?)null, true) : p.MainWindowHandle == IntPtr.Zero ? (false, true) : (true, p.Responding); }
+            catch { return ((bool?)null, true); }
+        });
+        if (WindowGone(window, ref _hadWindow, ref _noWindow))
+        {
+            BuildTools.Log($"the game's window has been gone for 30 s, its process pid {pid} is still there");
+            BuildTools.Notify(Loc.T("hang.window.title"), Loc.F("hang.window.text", m.Game));
+        }
         _ticks = responding ? 0 : _ticks + 1;
         if (_ticks == 6) // ~30 s without an answer, told once per hang
             BuildTools.Notify(Ui.T("Игра не отвечает", "The game doesn't respond"),
                 Ui.T($"{m.Name}: если она не оживёт, нажми {KeyText} два раза: игра закроется и запустится снова. Несохранённое пропадёт.",
                      $"{m.Name}: if it doesn't come back, press {KeyText} twice: the game closes and starts again. Unsaved progress is lost."));
+    }
+
+    /// <summary>A game that had a window has none for ~30 s (6 looks in a row) and is still there: told once. A game that has not
+    /// opened its window yet (a long start with mods) is never taken for a frozen one.</summary>
+    internal static bool WindowGone(bool? window, ref bool had, ref int without)
+    {
+        if (window == true) had = true;
+        without = window == false && had ? without + 1 : 0;
+        return without == 6;
     }
 
     private static string KeyText => SaveKeys.Text(SaveKeys.Get("restart"));

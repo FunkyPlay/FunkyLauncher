@@ -15,6 +15,8 @@ public partial class App : Application
 
     private static Mutex? _single;
 
+    public App() => Services.StartFail.Watch(); // before the resources and the main window: an error there must be told too
+
     protected override void OnStartup(StartupEventArgs e)
     {
         // the shots mode writes only inside its test data folder (SafeFile.Guard); without one it does not start
@@ -49,7 +51,8 @@ public partial class App : Application
             // "--open <modlistId>" (a modlist's small installer): the running launcher opens that modlist
             FunkyLauncher.MainWindow.WriteOpenRequest(e.Args);
             show.Set();
-            Environment.Exit(0);
+            // its window comes up and this start ends; it closes meanwhile: this one goes on; it hangs without a window: say so
+            if (!Services.StartFail.Continue(_single)) { Environment.Exit(0); return; }
         }
         new Thread(() =>
         {

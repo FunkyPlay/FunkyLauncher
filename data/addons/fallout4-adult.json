@@ -3,7 +3,7 @@
   "modlistId": "fallout4",
   "addonId": "fallout4-adult",
   "listVersion": "0.1.0",
-  "forMainVersion": "0.1.7",
+  "forMainVersion": "0.1.8",
   "forGameVersion": "1.11.240",
   "draft": true,
   "generated": "2026-12-11",
@@ -1226,33 +1226,26 @@
       ]
     },
     {
-      "id": "Live Dismemberment",
-      "modFolder": "Live Dismemberment",
+      "id": "FunkyBrutality (FunkyPlay 25.12)",
+      "modFolder": "FunkyBrutality (FunkyPlay 25.12)",
       "displayName": {
-        "ru": "Live Dismemberment",
-        "en": "Live Dismemberment"
+        "ru": "FunkyBrutality",
+        "en": "FunkyBrutality"
       },
-      "nexus": {
-        "game": "fallout4",
-        "modId": 16400,
-        "fileId": 65679,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/16400?tab=files&file_id=65679"
-      },
-      "version": "1",
+      "nexus": {},
+      "own": true,
       "archive": {
-        "nexusFileName": "Live Dismemberment - No Increased Headshot Damage-16400-1.rar",
-        "localFileName": "Live Dismemberment - No Increased Headshot Damage-16400-1.rar",
-        "size": 770241,
-        "sha256": "cde865782e06b691fee22622457e704ab24dac7c997724edccda22b15aef4e50"
+        "localFileName": ""
       },
       "plugins": [
-        "Live Dismemberment - RegularNoHeadshots.esp"
+        "FunkyBrutality.esp"
       ],
       "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false
-      }
+        "type": "bundled"
+      },
+      "dependsOn": [
+        "Better Locational Damage and Optional Gameplay Overhauls"
+      ]
     },
     {
       "id": "CROSS Crit Gore-verhaul",

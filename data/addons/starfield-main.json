@@ -2,7 +2,7 @@
   "schema": 1,
   "modlistId": "starfield",
   "addonId": "starfield-main",
-  "listVersion": "0.2.0",
+  "listVersion": "0.2.1",
   "generated": "2026-12-16",
   "mods": [
     {
@@ -2997,72 +2997,6 @@
       }
     },
     {
-      "id": "Easy Speech - Easy Speech",
-      "modFolder": "Easy Speech - Easy Speech",
-      "nexus": {
-        "game": "starfield",
-        "modId": 450,
-        "fileId": 64692,
-        "filePage": "https://www.nexusmods.com/starfield/mods/450?tab=files&file_id=64692"
-      },
-      "version": "1.5",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Easy Speech-450-1-5-1777419438.rar",
-        "size": 267,
-        "sha256": "b55805624b78de6a70d25d9ce5864a4ee16e8f61c80f0ab400eef05e95b70385",
-        "localFileName": "Easy Speech-450-1-5-1777419438.rar"
-      },
-      "plugins": [
-        "Easy Speech.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "order": 382,
-      "displayName": {
-        "ru": "Easy Speech",
-        "en": "Easy Speech"
-      }
-    },
-    {
-      "id": "Easy Digipick - Easy Digipick",
-      "modFolder": "Easy Digipick - Easy Digipick",
-      "nexus": {
-        "game": "starfield",
-        "modId": 451,
-        "fileId": 64694,
-        "filePage": "https://www.nexusmods.com/starfield/mods/451?tab=files&file_id=64694"
-      },
-      "version": "1.4",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Easy Digipick-451-1-4-1777419475.rar",
-        "size": 483,
-        "sha256": "70794725b4c5991fff902624163b1c6c00454c96823e12e56cb1e7a10545aff9",
-        "localFileName": "Easy Digipick-451-1-4-1777419475.rar"
-      },
-      "plugins": [
-        "Easy Digipick.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "order": 381,
-      "displayName": {
-        "ru": "Easy Digipick (Lockpick)",
-        "en": "Easy Digipick (Lockpick)"
-      }
-    },
-    {
       "id": "Enemies Boarding My Ship",
       "modFolder": "Enemies Boarding My Ship",
       "nexus": {
@@ -3178,41 +3112,6 @@
       }
     },
     {
-      "id": "Starfield High Priority Launcher - SF High Priority Launcher",
-      "modFolder": "Starfield High Priority Launcher - SF High Priority Launcher",
-      "nexus": {
-        "game": "starfield",
-        "modId": 14902,
-        "fileId": 67896,
-        "filePage": "https://www.nexusmods.com/starfield/mods/14902?tab=files&file_id=67896"
-      },
-      "version": "1.1.5",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "SF High Priority Launcher 14902 1.1.5 2026-06-13T23-46Z HqFZQYY9P.zip",
-        "size": 27345,
-        "sha256": "ccd2dc286ebf2a3336672a564e6667ced8fb6e0526c1e3b7c8db89b49684de65",
-        "localFileName": "SF High Priority Launcher 14902 1.1.5 2026-06-13T23-46Z HqFZQYY9P.zip"
-      },
-      "plugins": [],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 2
-      },
-      "order": 377,
-      "displayName": {
-        "ru": "Starfield High Priority Launcher",
-        "en": "Starfield High Priority Launcher"
-      },
-      "author": "checker90",
-      "dependsOn": [
-        "Starfield Script Extender (SFSE) - SFSE"
-      ]
-    },
-    {
       "id": "Seamless Planet Takeoffs SFSE - FunkyPlay fix",
       "modFolder": "Seamless Planet Takeoffs SFSE - FunkyPlay fix",
       "version": "2.1-funkyfix1",
@@ -3319,210 +3218,6 @@
         "Starfield Script Extender (SFSE) - SFSE",
         "Address Library for SFSE Plugins - All in one - v22 (1.16.244.0) SFSE Address Library"
       ]
-    },
-    {
-      "id": "Red Dog's Starborn AI Upgrade - RD_Starborn_AI_Overhaul",
-      "modFolder": "Red Dog's Starborn AI Upgrade - RD_Starborn_AI_Overhaul",
-      "nexus": {
-        "game": "starfield",
-        "modId": 13582,
-        "fileId": 52169,
-        "filePage": "https://www.nexusmods.com/starfield/mods/13582?tab=files&file_id=52169"
-      },
-      "version": "1.0",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "RD_Starborn_AI_Overhaul-13582-1-0-1745625430.zip",
-        "size": 1136,
-        "sha256": "b2383fe7770ba739b2c82e1a4ca40049c0961d1607f54b808da31bf4a20627c7",
-        "localFileName": "RD_Starborn_AI_Overhaul-13582-1-0-1745625430.zip"
-      },
-      "plugins": [
-        "RD_Starborn_AI_Overhaul.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "RD_Starborn_AI_Overhaul",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "order": 374,
-      "displayName": {
-        "ru": "Red Dog's Starborn AI Upgrade",
-        "en": "Red Dog's Starborn AI Upgrade"
-      }
-    },
-    {
-      "id": "Red Dog's Va'ruun Zealot AI Upgrade - RD_Varuun_SS_AI_Overhaul",
-      "modFolder": "Red Dog's Va'ruun Zealot AI Upgrade - RD_Varuun_SS_AI_Overhaul",
-      "nexus": {
-        "game": "starfield",
-        "modId": 13697,
-        "fileId": 52168,
-        "filePage": "https://www.nexusmods.com/starfield/mods/13697?tab=files&file_id=52168"
-      },
-      "version": "1.0",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "RD_Varuun_SS_AI_Overhaul-13697-1-0-1745624365.zip",
-        "size": 7394,
-        "sha256": "af41707261b6a5457bc6cbe5bb2fbb642ecbdd0731054beff5edd0a3acaa97d6",
-        "localFileName": "RD_Varuun_SS_AI_Overhaul-13697-1-0-1745624365.zip"
-      },
-      "plugins": [
-        "RD_Varuun_SS_AI_Overhaul.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "RD_Varuun_SS_AI_Overhaul",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "order": 373,
-      "displayName": {
-        "ru": "Red Dog's Va'ruun Zealot AI Upgrade (Shattered Space)",
-        "en": "Red Dog's Va'ruun Zealot AI Upgrade (Shattered Space)"
-      },
-      "needsDlc": [
-        "SS"
-      ],
-      "dependsOn": [
-        "Red Dog's Va'ruun Zealot AI Upgrade - RD_Varuun_AI_Overhaul"
-      ]
-    },
-    {
-      "id": "Red Dog's Va'ruun Zealot AI Upgrade - RD_Varuun_AI_Overhaul",
-      "modFolder": "Red Dog's Va'ruun Zealot AI Upgrade - RD_Varuun_AI_Overhaul",
-      "nexus": {
-        "game": "starfield",
-        "modId": 13697,
-        "fileId": 52044,
-        "filePage": "https://www.nexusmods.com/starfield/mods/13697?tab=files&file_id=52044"
-      },
-      "version": "1.0",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "RD_Varuun_AI_Overhaul-13697-1-0-1745184173.zip",
-        "size": 966,
-        "sha256": "7911e1c8ebf95f217090e42fd82c05ae55f6560c6db35202bf4ad49a649cb7c0",
-        "localFileName": "RD_Varuun_AI_Overhaul-13697-1-0-1745184173.zip"
-      },
-      "plugins": [
-        "RD_Varuun_AI_Overhaul.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "RD_Varuun_AI_Overhaul",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "order": 372,
-      "displayName": {
-        "ru": "Red Dog's Va'ruun Zealot AI Upgrade",
-        "en": "Red Dog's Va'ruun Zealot AI Upgrade"
-      }
-    },
-    {
-      "id": "Red Dog's Ecliptic AI Upgrade - RD_Ecliptic_AI_Overhaul",
-      "modFolder": "Red Dog's Ecliptic AI Upgrade - RD_Ecliptic_AI_Overhaul",
-      "nexus": {
-        "game": "starfield",
-        "modId": 13508,
-        "fileId": 51640,
-        "filePage": "https://www.nexusmods.com/starfield/mods/13508?tab=files&file_id=51640"
-      },
-      "version": "1.1",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "RD_Ecliptic_AI_Overhaul-13508-1-1-1743654325.zip",
-        "size": 1319,
-        "sha256": "931919a7dd11d31ae7127379879c78a13f151be8a3447a000a4b9272f1f8b3c0",
-        "localFileName": "RD_Ecliptic_AI_Overhaul-13508-1-1-1743654325.zip"
-      },
-      "plugins": [
-        "RD_Ecliptic_AI_Overhaul.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "RD_Ecliptic_AI_Overhaul",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "order": 371,
-      "displayName": {
-        "ru": "Red Dog's Ecliptic AI Upgrade",
-        "en": "Red Dog's Ecliptic AI Upgrade"
-      }
-    },
-    {
-      "id": "Red Dog's Crimson Fleet AI Upgrade - RD_Pirate_AI_Overhaul",
-      "modFolder": "Red Dog's Crimson Fleet AI Upgrade - RD_Pirate_AI_Overhaul",
-      "nexus": {
-        "game": "starfield",
-        "modId": 13521,
-        "fileId": 51639,
-        "filePage": "https://www.nexusmods.com/starfield/mods/13521?tab=files&file_id=51639"
-      },
-      "version": "1.1",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "RD_Pirate_AI_Overhaul-13521-1-1-1743654232.zip",
-        "size": 1255,
-        "sha256": "d94fa27f17662ad9c6981d7c3c564d1240af29a6636a978bbfde7c8c86b90f58",
-        "localFileName": "RD_Pirate_AI_Overhaul-13521-1-1-1743654232.zip"
-      },
-      "plugins": [
-        "RD_Pirate_AI_Overhaul.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "RD_Pirate_AI_Overhaul",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "order": 370,
-      "displayName": {
-        "ru": "Red Dog's Crimson Fleet AI Upgrade",
-        "en": "Red Dog's Crimson Fleet AI Upgrade"
-      }
-    },
-    {
-      "id": "Red Dog's Spacer AI Upgrade - RD_Spacer_AI_Overhaul",
-      "modFolder": "Red Dog's Spacer AI Upgrade - RD_Spacer_AI_Overhaul",
-      "nexus": {
-        "game": "starfield",
-        "modId": 13647,
-        "fileId": 51843,
-        "filePage": "https://www.nexusmods.com/starfield/mods/13647?tab=files&file_id=51843"
-      },
-      "version": "1.0",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "RD_Spacer_AI_Overhaul-13647-1-0-1744489512.zip",
-        "size": 1190,
-        "sha256": "900baad62c226d072299fe095fbb616acc2b909a29614cc8d6d4e720bf72a04f",
-        "localFileName": "RD_Spacer_AI_Overhaul-13647-1-0-1744489512.zip"
-      },
-      "plugins": [
-        "RD_Spacer_AI_Overhaul.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "RD_Spacer_AI_Overhaul",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "order": 369,
-      "displayName": {
-        "ru": "Red Dog's Spacer AI Upgrade",
-        "en": "Red Dog's Spacer AI Upgrade"
-      }
     },
     {
       "id": "Ecliptic Mercenary (Replacer or Standalone) - Ecliptic Merc (Replacer)",
@@ -4767,39 +4462,6 @@
       }
     },
     {
-      "id": "Immersive Planet Density",
-      "modFolder": "Immersive Planet Density",
-      "order": 324,
-      "nexus": {
-        "game": "starfield",
-        "modId": 2686,
-        "fileId": 64688,
-        "filePage": "https://www.nexusmods.com/starfield/mods/2686?tab=files&file_id=64688"
-      },
-      "version": "1.4",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Immersive Planet Density-2686-1-4-1777419357.rar",
-        "size": 446,
-        "sha256": "b2e0ca2f674d0fbcbe5e33308d43079ff6b20fb8f0afae55bd296ff8c6477f17",
-        "localFileName": "Immersive Planet Density-2686-1-4-1777419357.rar"
-      },
-      "plugins": [
-        "Immersive Planet Density.esm"
-      ],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Immersive Planet Density",
-        "en": "Immersive Planet Density"
-      }
-    },
-    {
       "id": "Realistic Ragdolls and Force - Main Download",
       "modFolder": "Realistic Ragdolls and Force - Main Download",
       "order": 323,
@@ -4866,39 +4528,6 @@
       }
     },
     {
-      "id": "Better NPCs",
-      "modFolder": "Better NPCs",
-      "order": 321,
-      "nexus": {
-        "game": "starfield",
-        "modId": 5622,
-        "fileId": 36414,
-        "filePage": "https://www.nexusmods.com/starfield/mods/5622?tab=files&file_id=36414"
-      },
-      "version": "1.4.1",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Better NPCs-5622-1-4-1-1717664767.zip",
-        "size": 1917,
-        "sha256": "88e9a3b744f70e02595c0375051f63255eec14769960ad783d2433c59f27df76",
-        "localFileName": "Better NPCs-5622-1-4-1-1717664767.zip"
-      },
-      "plugins": [
-        "BetterNPCs.esm"
-      ],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Better NPCs",
-        "en": "Better NPCs"
-      }
-    },
-    {
       "id": "Legendary Module Recycler - dmLegendaryRecycler_v212",
       "modFolder": "Legendary Module Recycler - dmLegendaryRecycler_v212",
       "order": 319,
@@ -4929,39 +4558,6 @@
       "displayName": {
         "ru": "Legendary Module Recycler",
         "en": "Legendary Module Recycler"
-      }
-    },
-    {
-      "id": "Breathe Without Backpacks",
-      "modFolder": "Breathe Without Backpacks",
-      "order": 318,
-      "nexus": {
-        "game": "starfield",
-        "modId": 13689,
-        "fileId": 52010,
-        "filePage": "https://www.nexusmods.com/starfield/mods/13689?tab=files&file_id=52010"
-      },
-      "version": "0.1",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Breathe Without Backpacks-13689-0-1-1745063814.7z",
-        "size": 1570,
-        "sha256": "5966cc6df9760787063528bf70a55badc751a0174603a77223f22be623f8b00e",
-        "localFileName": "Breathe Without Backpacks-13689-0-1-1745063814.7z"
-      },
-      "plugins": [
-        "BreatheWithoutBackpack.esm"
-      ],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Breathe Without Backpacks",
-        "en": "Breathe Without Backpacks"
       }
     },
     {
@@ -7101,39 +6697,6 @@
       ]
     },
     {
-      "id": "Fair Ship Registration Fee",
-      "modFolder": "Fair Ship Registration Fee",
-      "order": 208,
-      "nexus": {
-        "game": "starfield",
-        "modId": 12579,
-        "fileId": 58937,
-        "filePage": "https://www.nexusmods.com/starfield/mods/12579?tab=files&file_id=58937"
-      },
-      "version": "1.0",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Fair Ship Registration Fee-12579-1-0-1765311433.zip",
-        "size": 385,
-        "sha256": "426e3a1811f465aaa4cc1b356c7e36b5e6bac5130358a3cf8c08878e16732355",
-        "localFileName": "Fair Ship Registration Fee-12579-1-0-1765311433.zip"
-      },
-      "plugins": [
-        "Fair Ship Registration Fee.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Fair Ship Registration Fee",
-        "en": "Fair Ship Registration Fee"
-      }
-    },
-    {
       "id": "Patch - SPE x Useful brigs - Patch SPE x usefull Brigs",
       "modFolder": "Patch - SPE x Useful brigs - Patch SPE x usefull Brigs",
       "order": 207,
@@ -7201,72 +6764,6 @@
       "displayName": {
         "ru": "Simple Immersive Looting",
         "en": "Simple Immersive Looting"
-      }
-    },
-    {
-      "id": "Fly Closer To Planets in Cruise Mode - Fly Closer to Planets in Cruise Mode",
-      "modFolder": "Fly Closer To Planets in Cruise Mode - Fly Closer to Planets in Cruise Mode",
-      "order": 205,
-      "nexus": {
-        "game": "starfield",
-        "modId": 16425,
-        "fileId": 63836,
-        "filePage": "https://www.nexusmods.com/starfield/mods/16425?tab=files&file_id=63836"
-      },
-      "version": "3",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Fly Closer to Planets in Cruise Mode-16425-3-1776834779.zip",
-        "size": 438,
-        "sha256": "3e3b480c5f10c6838949e6da6fdf8922f17227ab55680c10ef1a3c530ad5c65f",
-        "localFileName": "Fly Closer to Planets in Cruise Mode-16425-3-1776834779.zip"
-      },
-      "plugins": [
-        "CruiseTweaks.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Fly Closer To Planets in Cruise Mode",
-        "en": "Fly Closer To Planets in Cruise Mode"
-      }
-    },
-    {
-      "id": "Dead Body Collision",
-      "modFolder": "Dead Body Collision",
-      "order": 204,
-      "nexus": {
-        "game": "starfield",
-        "modId": 5541,
-        "fileId": 18995,
-        "filePage": "https://www.nexusmods.com/starfield/mods/5541?tab=files&file_id=18995"
-      },
-      "version": "1.0",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Dead Body Collision-5541-1-0-1697731551.7z",
-        "size": 522,
-        "sha256": "4a7c26835292415f900fdebe78b3e99380b5e3aabb332f24a9ba048899289024",
-        "localFileName": "Dead Body Collision-5541-1-0-1697731551.7z"
-      },
-      "plugins": [
-        "Dead Body Collision.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Dead Body Collision",
-        "en": "Dead Body Collision"
       }
     },
     {
@@ -7398,39 +6895,6 @@
       }
     },
     {
-      "id": "NPC Sync Walk Speed - NPC Sync Walk Speed (.esm)",
-      "modFolder": "NPC Sync Walk Speed - NPC Sync Walk Speed (.esm)",
-      "order": 199,
-      "nexus": {
-        "game": "starfield",
-        "modId": 9566,
-        "fileId": 62397,
-        "filePage": "https://www.nexusmods.com/starfield/mods/9566?tab=files&file_id=62397"
-      },
-      "version": "1.2",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "NPC Sync Walk Speed (.esm)-9566-1-2-1775907229.zip",
-        "size": 431,
-        "sha256": "f1d805e7cc632c07ed223a2d9766a09cfa6ce20b425bd92e506c88435fbe04b8",
-        "localFileName": "NPC Sync Walk Speed (.esm)-9566-1-2-1775907229.zip"
-      },
-      "plugins": [
-        "NPC Sync Walk Speed 1.2.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "NPC Sync Walk Speed",
-        "en": "NPC Sync Walk Speed"
-      }
-    },
-    {
       "id": "Orbital Defense - Capital Ships (Optimized) - Orbital Defense - Capital Ships",
       "modFolder": "Orbital Defense - Capital Ships (Optimized) - Orbital Defense - Capital Ships",
       "order": 198,
@@ -7461,44 +6925,6 @@
       "displayName": {
         "ru": "Orbital Defense - Capital Ships (Optimized)",
         "en": "Orbital Defense - Capital Ships (Optimized)"
-      }
-    },
-    {
-      "id": "El Jefe Space Combat AI",
-      "modFolder": "El Jefe Space Combat AI",
-      "order": 197,
-      "nexus": {
-        "game": "starfield",
-        "modId": 15386,
-        "fileId": 74153,
-        "filePage": "https://www.nexusmods.com/starfield/mods/15386?tab=files&file_id=74153"
-      },
-      "version": "2.1",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "El Jefe Space Combat AI 15386 2.1 2026-11-12T17-48Z n7K06fFP1.zip",
-        "size": 546510,
-        "sha256": "6c397b45b22aa8fe4a733f6b02eab3de6d199714e6422a456ce1e53052a02517",
-        "localFileName": "El Jefe Space Combat AI 15386 2.1 2026-11-12T17-48Z n7K06fFP1.zip"
-      },
-      "plugins": [
-        "El Jefe Space Combat AI.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "files",
-        "map": [
-          [
-            "El Jefe Space Combat AI.esm",
-            "El Jefe Space Combat AI.esm"
-          ]
-        ],
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "El Jefe Space Combat AI",
-        "en": "El Jefe Space Combat AI"
       }
     },
     {
@@ -7998,42 +7424,6 @@
       "author": "StaticMeth0d"
     },
     {
-      "id": "Better Explosives - An Explosive Overhaul - Better Explosives",
-      "modFolder": "Better Explosives - An Explosive Overhaul - Better Explosives",
-      "order": 182,
-      "nexus": {
-        "game": "starfield",
-        "modId": 9650,
-        "fileId": 62423,
-        "filePage": "https://www.nexusmods.com/starfield/mods/9650?tab=files&file_id=62423"
-      },
-      "version": "1.0.3",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Better Explosives-9650-1-0-3-1775923717.zip",
-        "size": 5077,
-        "sha256": "0ea683cd262e1685fbd58609745a0dd39062dca20105a3c03ed3e40d2210716a",
-        "localFileName": "Better Explosives-9650-1-0-3-1775923717.zip"
-      },
-      "plugins": [
-        "Better Explosives.esm"
-      ],
-      "ru": "translated",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Better Explosives - An Explosive Overhaul",
-        "en": "Better Explosives - An Explosive Overhaul"
-      },
-      "needsDlc": [
-        "SS"
-      ]
-    },
-    {
       "id": "Xeno Master - Xeno Master - 1.2.77 Release",
       "modFolder": "Xeno Master - Xeno Master - 1.2.77 Release",
       "order": 181,
@@ -8137,39 +7527,6 @@
       "displayName": {
         "ru": "Wicked Workshop - Outpost Projeckt 2",
         "en": "Wicked Workshop - Outpost Projeckt 2"
-      }
-    },
-    {
-      "id": "Better Piracy - GalBank Ships Have More Loot",
-      "modFolder": "Better Piracy - GalBank Ships Have More Loot",
-      "order": 178,
-      "nexus": {
-        "game": "starfield",
-        "modId": 13712,
-        "fileId": 52098,
-        "filePage": "https://www.nexusmods.com/starfield/mods/13712?tab=files&file_id=52098"
-      },
-      "version": "1.0",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Better Piracy - GalBank Ships Have More Loot-13712-1-0-1745397362.zip",
-        "size": 29889,
-        "sha256": "f272203b22bbee3018454511202fe8e36f9aac57dd5fcab970e61788f123e140",
-        "localFileName": "Better Piracy - GalBank Ships Have More Loot-13712-1-0-1745397362.zip"
-      },
-      "plugins": [
-        "ScientificGorillaBetterGalbankShipLoot.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Better Piracy - GalBank Ships Have More Loot",
-        "en": "Better Piracy - GalBank Ships Have More Loot"
       }
     },
     {
@@ -8401,39 +7758,6 @@
       "displayName": {
         "ru": "Muria Mended",
         "en": "Muria Mended"
-      }
-    },
-    {
-      "id": "Stealth Overhaul",
-      "modFolder": "Stealth Overhaul",
-      "order": 170,
-      "nexus": {
-        "game": "starfield",
-        "modId": 819,
-        "fileId": 64690,
-        "filePage": "https://www.nexusmods.com/starfield/mods/819?tab=files&file_id=64690"
-      },
-      "version": "1.7",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Stealth Overhaul-819-1-7-1777419408.rar",
-        "size": 324,
-        "sha256": "8839f4d00b82b85b48fb02254c5e44edef9691f5b52700628c3b8e0e0db01928",
-        "localFileName": "Stealth Overhaul-819-1-7-1777419408.rar"
-      },
-      "plugins": [
-        "Stealth Overhaul.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Stealth Overhaul",
-        "en": "Stealth Overhaul"
       }
     },
     {
@@ -9013,39 +8337,6 @@
       }
     },
     {
-      "id": "Improved Combat AI",
-      "modFolder": "Improved Combat AI",
-      "order": 152,
-      "nexus": {
-        "game": "starfield",
-        "modId": 1392,
-        "fileId": 64689,
-        "filePage": "https://www.nexusmods.com/starfield/mods/1392?tab=files&file_id=64689"
-      },
-      "version": "1.4",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Improved Combat AI-1392-1-4-1777419381.rar",
-        "size": 757,
-        "sha256": "982b299fe51cd13f0413126dfbee17ab7ed121e07b09ec4cf180c7d107cd5ddc",
-        "localFileName": "Improved Combat AI-1392-1-4-1777419381.rar"
-      },
-      "plugins": [
-        "Improved Combat AI.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Improved Combat AI",
-        "en": "Improved Combat AI"
-      }
-    },
-    {
       "id": "Royal Terror - Better Faster Stronger Terrormorphs - Royal Terror - Terrormorphs Redone",
       "modFolder": "Royal Terror - Better Faster Stronger Terrormorphs - Royal Terror - Terrormorphs Redone",
       "order": 151,
@@ -9076,39 +8367,6 @@
       "displayName": {
         "ru": "Royal Terror - Better Faster Stronger Terrormorphs",
         "en": "Royal Terror - Better Faster Stronger Terrormorphs"
-      }
-    },
-    {
-      "id": "Outpost Shipbuilder Unlocked",
-      "modFolder": "Outpost Shipbuilder Unlocked",
-      "order": 150,
-      "nexus": {
-        "game": "starfield",
-        "modId": 5667,
-        "fileId": 62678,
-        "filePage": "https://www.nexusmods.com/starfield/mods/5667?tab=files&file_id=62678"
-      },
-      "version": "2.1",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Outpost Shipbuilder Unlocked-5667-2-1-1776044896.zip",
-        "size": 2185,
-        "sha256": "e3fae3b715ab434a9d507aab78654e40e6cef165e07e2d7ea262c519a3e4b30d",
-        "localFileName": "Outpost Shipbuilder Unlocked-5667-2-1-1776044896.zip"
-      },
-      "plugins": [
-        "OutpostShipbuilderUnlocked.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Outpost Shipbuilder Unlocked",
-        "en": "Outpost Shipbuilder Unlocked"
       }
     },
     {
@@ -11420,42 +10678,6 @@
       "author": "ItsmePaulieB"
     },
     {
-      "id": "Dark Universe Retrograde Improved Rewards - Retrograde Improved Rewards",
-      "modFolder": "Dark Universe Retrograde Improved Rewards - Retrograde Improved Rewards",
-      "order": 81,
-      "nexus": {
-        "game": "starfield",
-        "modId": 16758,
-        "fileId": 64020,
-        "filePage": "https://www.nexusmods.com/starfield/mods/16758?tab=files&file_id=64020"
-      },
-      "version": "1",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Retrograde Improved Rewards-16758-1-1776935870.rar",
-        "size": 6641,
-        "sha256": "28c7e3c9657f449fea5ae96215124d3224155dbf62e2a563c39f7890d12cd7ac",
-        "localFileName": "Retrograde Improved Rewards-16758-1-1776935870.rar"
-      },
-      "plugins": [
-        "Retrograde Improved Rewards.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Dark Universe Retrograde Improved Rewards",
-        "en": "Dark Universe Retrograde Improved Rewards"
-      },
-      "dependsOn": [
-        "Dark Universe - Retrograde"
-      ]
-    },
-    {
       "id": "Leveled Mission Board Rewards",
       "modFolder": "Leveled Mission Board Rewards",
       "order": 80,
@@ -13062,39 +12284,6 @@
       }
     },
     {
-      "id": "Gluttony - Food and Drink Overhaul - Gluttony",
-      "modFolder": "Gluttony - Food and Drink Overhaul - Gluttony",
-      "order": 31,
-      "nexus": {
-        "game": "starfield",
-        "modId": 14202,
-        "fileId": 54064,
-        "filePage": "https://www.nexusmods.com/starfield/mods/14202?tab=files&file_id=54064"
-      },
-      "version": "1.0",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Gluttony-14202-1-0-1750601948.zip",
-        "size": 34046,
-        "sha256": "94a3d7c096fb13b811f8ebd277181d65da843c0a145a789ef014386cf0d838f1",
-        "localFileName": "Gluttony-14202-1-0-1750601948 (1).zip"
-      },
-      "plugins": [
-        "Gluttony.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Gluttony - Food and Drink Overhaul",
-        "en": "Gluttony - Food and Drink Overhaul"
-      }
-    },
-    {
       "id": "PoI Faction Diversity",
       "modFolder": "PoI Faction Diversity",
       "order": 30,
@@ -13141,111 +12330,6 @@
       "displayName": {
         "ru": "PoI Faction Diversity",
         "en": "PoI Faction Diversity"
-      }
-    },
-    {
-      "id": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies TA DLC",
-      "modFolder": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies TA DLC",
-      "order": 29,
-      "nexus": {
-        "game": "starfield",
-        "modId": 16957,
-        "fileId": 68234,
-        "filePage": "https://www.nexusmods.com/starfield/mods/16957?tab=files&file_id=68234"
-      },
-      "version": "1.1",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "d7/61/1b/d7611b9b-f9b7-4ae9-95ce-f63618ce0586",
-        "size": 144931,
-        "sha256": "093f5d2679a5de7415b50ccae052ec708fadce8ee1d6ad99deb0ffc3e76c25da",
-        "localFileName": "Grounded Enemies TA DLC 16957 1.1 2026-06-18T18-46Z JIVrWAAnr.zip"
-      },
-      "plugins": [
-        "GroundedEnemiesTA.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Grounded Enemies (Terran Armada)",
-        "en": "Grounded Enemies (Terran Armada)"
-      },
-      "needsDlc": [
-        "TA"
-      ]
-    },
-    {
-      "id": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies SS DLC",
-      "modFolder": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies SS DLC",
-      "order": 28,
-      "nexus": {
-        "game": "starfield",
-        "modId": 16957,
-        "fileId": 67425,
-        "filePage": "https://www.nexusmods.com/starfield/mods/16957?tab=files&file_id=67425"
-      },
-      "version": "1.0",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Grounded Enemies SS DLC-16957-1-0-1780549122.zip",
-        "size": 26326,
-        "sha256": "88f2ef7e3c908e31567d1de51024d3cb145cfc67254d06b004f78e3bfb738925",
-        "localFileName": "Grounded Enemies SS DLC-16957-1-0-1780549122 (1).zip"
-      },
-      "plugins": [
-        "GroundedEnemiesSS.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Grounded Enemies (Shattered Space)",
-        "en": "Grounded Enemies (Shattered Space)"
-      },
-      "needsDlc": [
-        "SS"
-      ]
-    },
-    {
-      "id": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies",
-      "modFolder": "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies",
-      "order": 27,
-      "nexus": {
-        "game": "starfield",
-        "modId": 16957,
-        "fileId": 68233,
-        "filePage": "https://www.nexusmods.com/starfield/mods/16957?tab=files&file_id=68233"
-      },
-      "version": "1.1",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "78/12/57/781257fc-c2b3-4bf4-a166-de3ea72ff74e",
-        "size": 127289,
-        "sha256": "0c6e0661349a75fa7cb8cbd80fcae5cdd6935c944f9bf27c7abd1b4389f73e0c",
-        "localFileName": "Grounded Enemies 16957 1.1 2026-06-18T18-46Z qd5Tg99R0 (1).zip"
-      },
-      "plugins": [
-        "GroundedEnemies.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Grounded Enemies",
-        "en": "Grounded Enemies"
       }
     },
     {
@@ -14170,142 +13254,6 @@
       }
     },
     {
-      "id": "No Cockpit Limit - Cockpit-Count-Mod-SFSE",
-      "modFolder": "No Cockpit Limit - Cockpit-Count-Mod-SFSE",
-      "order": 361,
-      "nexus": {
-        "game": "starfield",
-        "modId": 7079,
-        "fileId": 67886,
-        "filePage": "https://www.nexusmods.com/starfield/mods/7079?tab=files&file_id=67886"
-      },
-      "version": "2.4",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "44/5e/73/445e7349-7a3f-44b6-aeaa-e4a75222aad2",
-        "size": 36902,
-        "sha256": "a1184eeb2f77a51be1e8464c8a4c9f02e7882db710060c2b7acf2991581932b5",
-        "localFileName": "Cockpit-Count-Mod-SFSE 7079 2.4 2026-06-13T23-03Z V3GMAEEFS.7z"
-      },
-      "plugins": [],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 2
-      },
-      "displayName": {
-        "ru": "No Cockpit Limit",
-        "en": "No Cockpit Limit"
-      },
-      "dependsOn": [
-        "Starfield Script Extender (SFSE) - SFSE"
-      ]
-    },
-    {
-      "id": "No Unattached Module Error - Allow-Unattached-Modules-Mod-SFSE",
-      "modFolder": "No Unattached Module Error - Allow-Unattached-Modules-Mod-SFSE",
-      "order": 360,
-      "nexus": {
-        "game": "starfield",
-        "modId": 7095,
-        "fileId": 67884,
-        "filePage": "https://www.nexusmods.com/starfield/mods/7095?tab=files&file_id=67884"
-      },
-      "version": "2.4",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "9f/b2/6e/9fb26ea4-7759-48c0-a6b0-5c0fab2eb871",
-        "size": 36928,
-        "sha256": "b219e89879c1826e61e639e5263c6b8a07ad3b513e165afbf31037556af28d12",
-        "localFileName": "Allow-Unattached-Modules-Mod-SFSE 7095 2.4 2026-06-13T23-03Z gn9b522ft.7z"
-      },
-      "plugins": [],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 2
-      },
-      "displayName": {
-        "ru": "No Unattached Module Error",
-        "en": "No Unattached Module Error"
-      },
-      "dependsOn": [
-        "Starfield Script Extender (SFSE) - SFSE"
-      ]
-    },
-    {
-      "id": "No Build Below Bay or Invalid Docker Position or Misaligned Landing Gear Errors - Build-Below-Bay-Mod-SFSE",
-      "modFolder": "No Build Below Bay or Invalid Docker Position or Misaligned Landing Gear Errors - Build-Below-Bay-Mod-SFSE",
-      "order": 359,
-      "nexus": {
-        "game": "starfield",
-        "modId": 7078,
-        "fileId": 67885,
-        "filePage": "https://www.nexusmods.com/starfield/mods/7078?tab=files&file_id=67885"
-      },
-      "version": "2.4",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "83/8b/06/838b069d-df36-4ad0-a9b7-8ec656b2af2a",
-        "size": 36906,
-        "sha256": "b7bde232ce9d4a93286bcaef6703f5a6bf5e57dbc1dcacf3a7ef600d53451ed5",
-        "localFileName": "Build-Below-Bay-Mod-SFSE 7078 2.4 2026-06-13T23-03Z EFSwD44C6.7z"
-      },
-      "plugins": [],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 2
-      },
-      "displayName": {
-        "ru": "No Build Below Bay or Invalid Docker Position or Misaligned Landing Gear Errors",
-        "en": "No Build Below Bay or Invalid Docker Position or Misaligned Landing Gear Errors"
-      },
-      "dependsOn": [
-        "Starfield Script Extender (SFSE) - SFSE"
-      ]
-    },
-    {
-      "id": "No Grav Drive Weight Limit - GravDrive-Weight-Mod-SFSE",
-      "modFolder": "No Grav Drive Weight Limit - GravDrive-Weight-Mod-SFSE",
-      "order": 358,
-      "nexus": {
-        "game": "starfield",
-        "modId": 2599,
-        "fileId": 67888,
-        "filePage": "https://www.nexusmods.com/starfield/mods/2599?tab=files&file_id=67888"
-      },
-      "version": "2.4",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "77/4b/7c/774b7c98-8b15-417d-9ab4-83a452afa852",
-        "size": 36836,
-        "sha256": "084d80f0a3597271643bb65c1194236c877c6975d8968d6f69210d7a9287f527",
-        "localFileName": "GravDrive-Weight-Mod-SFSE 2599 2.4 2026-06-13T23-03Z OSHy3QQgh.7z"
-      },
-      "plugins": [],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 2
-      },
-      "displayName": {
-        "ru": "No Grav Drive Weight Limit",
-        "en": "No Grav Drive Weight Limit"
-      },
-      "dependsOn": [
-        "Starfield Script Extender (SFSE) - SFSE"
-      ]
-    },
-    {
       "id": "IconSortingTags - Starfield Edition - IconSortingTags (En-De-Es-Fr-It-Pl-Ptbr)",
       "modFolder": "IconSortingTags - Starfield Edition - IconSortingTags (En-De-Es-Fr-It-Pl-Ptbr)",
       "order": 356,
@@ -14366,176 +13314,6 @@
         "ru": "Flight Displays Retextures",
         "en": "Flight Displays Retextures"
       }
-    },
-    {
-      "id": "No Reactor Class Requirement - Reactor-Class-Mod-SFSE",
-      "modFolder": "No Reactor Class Requirement - Reactor-Class-Mod-SFSE",
-      "order": 335,
-      "nexus": {
-        "game": "starfield",
-        "modId": 1482,
-        "fileId": 67891,
-        "filePage": "https://www.nexusmods.com/starfield/mods/1482?tab=files&file_id=67891"
-      },
-      "version": "2.4",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "b3/ae/00/b3ae0003-cb22-41f1-bf43-06b3aaffec92",
-        "size": 36876,
-        "sha256": "5f542c22a34d7701b322d56edeec0a3d093c6aff7a4bd8586d52a455d28392c7",
-        "localFileName": "Reactor-Class-Mod-SFSE 1482 2.4 2026-06-13T23-03Z n7K06ffkN.7z"
-      },
-      "plugins": [],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 2
-      },
-      "displayName": {
-        "ru": "No Reactor Class Requirement",
-        "en": "No Reactor Class Requirement"
-      },
-      "dependsOn": [
-        "Starfield Script Extender (SFSE) - SFSE"
-      ]
-    },
-    {
-      "id": "No Minimum Landing Gear - LandingGear-Count-Mod-SFSE",
-      "modFolder": "No Minimum Landing Gear - LandingGear-Count-Mod-SFSE",
-      "order": 334,
-      "nexus": {
-        "game": "starfield",
-        "modId": 1479,
-        "fileId": 67892,
-        "filePage": "https://www.nexusmods.com/starfield/mods/1479?tab=files&file_id=67892"
-      },
-      "version": "2.4",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "97/c5/aa/97c5aafd-92a1-45d6-80e0-f2768fc78d15",
-        "size": 36905,
-        "sha256": "0c20d4ee4a78864c29ecebae792c776430d232f780873d3ee2487f0b68e67e93",
-        "localFileName": "LandingGear-Count-Mod-SFSE 1479 2.4 2026-06-13T23-03Z 9KlL2rroT.7z"
-      },
-      "plugins": [],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 2
-      },
-      "displayName": {
-        "ru": "No Minimum Landing Gear",
-        "en": "No Minimum Landing Gear"
-      },
-      "dependsOn": [
-        "Starfield Script Extender (SFSE) - SFSE"
-      ]
-    },
-    {
-      "id": "No Shield Limit - Shield-Count-Mod-SFSE",
-      "modFolder": "No Shield Limit - Shield-Count-Mod-SFSE",
-      "order": 333,
-      "nexus": {
-        "game": "starfield",
-        "modId": 1475,
-        "fileId": 67893,
-        "filePage": "https://www.nexusmods.com/starfield/mods/1475?tab=files&file_id=67893"
-      },
-      "version": "2.4",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "67/88/85/6788852a-fd04-45a7-9aef-10c2667cfd7f",
-        "size": 36890,
-        "sha256": "7b022c44ab15a5b9c50f4c0537d96c0a5203ef6544f2e464091bce2e4812a4b9",
-        "localFileName": "Shield-Count-Mod-SFSE 1475 2.4 2026-06-13T23-03Z xzTDtbb0s.7z"
-      },
-      "plugins": [],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 2
-      },
-      "displayName": {
-        "ru": "No Shield Limit",
-        "en": "No Shield Limit"
-      },
-      "dependsOn": [
-        "Starfield Script Extender (SFSE) - SFSE"
-      ]
-    },
-    {
-      "id": "No Reactor Limit - Reactor-Count-Mod-SFSE",
-      "modFolder": "No Reactor Limit - Reactor-Count-Mod-SFSE",
-      "order": 332,
-      "nexus": {
-        "game": "starfield",
-        "modId": 1169,
-        "fileId": 67894,
-        "filePage": "https://www.nexusmods.com/starfield/mods/1169?tab=files&file_id=67894"
-      },
-      "version": "2.4",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "28/a3/9e/28a39ebb-e88f-4d7b-aa1d-55bafaf055cc",
-        "size": 36843,
-        "sha256": "ff89958f57e51f6650b2815c54af1cd8060df014867b3c22fd1024d1517f8cd5",
-        "localFileName": "Reactor-Count-Mod-SFSE 1169 2.4 2026-06-13T23-03Z vPWlJVV3A.7z"
-      },
-      "plugins": [],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 2
-      },
-      "displayName": {
-        "ru": "No Reactor Limit",
-        "en": "No Reactor Limit"
-      },
-      "dependsOn": [
-        "Starfield Script Extender (SFSE) - SFSE"
-      ]
-    },
-    {
-      "id": "No Engine Power Limits - Engine-Power-Mod-SFSE",
-      "modFolder": "No Engine Power Limits - Engine-Power-Mod-SFSE",
-      "order": 331,
-      "nexus": {
-        "game": "starfield",
-        "modId": 1511,
-        "fileId": 67890,
-        "filePage": "https://www.nexusmods.com/starfield/mods/1511?tab=files&file_id=67890"
-      },
-      "version": "2.4",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "22/5b/8a/225b8a8e-8380-42ad-8a0a-3828eee8b300",
-        "size": 36884,
-        "sha256": "6f404f8c07634d512deed7c2f780a823af47146e8c1077dfff8e179f570eb0b5",
-        "localFileName": "Engine-Power-Mod-SFSE 1511 2.4 2026-06-13T23-03Z p8zQjmmNd.7z"
-      },
-      "plugins": [],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 2
-      },
-      "displayName": {
-        "ru": "No Engine Power Limits",
-        "en": "No Engine Power Limits"
-      },
-      "dependsOn": [
-        "Starfield Script Extender (SFSE) - SFSE"
-      ]
     },
     {
       "id": "Luxor's Green Grass",
@@ -16155,40 +14933,6 @@
       }
     },
     {
-      "id": "No Weapon Power or Count Limits - Weapon-Power-Mod-SFSE",
-      "modFolder": "No Weapon Power or Count Limits - Weapon-Power-Mod-SFSE",
-      "order": 236,
-      "nexus": {
-        "game": "starfield",
-        "modId": 1510,
-        "fileId": 67889,
-        "filePage": "https://www.nexusmods.com/starfield/mods/1510?tab=files&file_id=67889"
-      },
-      "version": "2.4",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "dd/11/4f/dd114f92-f578-4a29-bfd3-404295b02096",
-        "size": 36889,
-        "sha256": "3affb83fbc0672a050e8187014e3d9ec6b8817bd3841c5a6fcf104f70976bb2c",
-        "localFileName": "Weapon-Power-Mod-SFSE 1510 2.4 2026-06-13T23-03Z AHEeGDDYa.7z"
-      },
-      "plugins": [],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 2
-      },
-      "displayName": {
-        "ru": "No Weapon Power or Count Limits",
-        "en": "No Weapon Power or Count Limits"
-      },
-      "dependsOn": [
-        "Starfield Script Extender (SFSE) - SFSE"
-      ]
-    },
-    {
       "id": "Trainwreck - A Crash Logger - trainwreck",
       "modFolder": "Trainwreck - A Crash Logger - trainwreck",
       "order": 235,
@@ -16435,40 +15179,6 @@
       ]
     },
     {
-      "id": "No Vehicle Weapon Aim Oxygen Penalty - SFSE",
-      "modFolder": "No Vehicle Weapon Aim Oxygen Penalty - SFSE",
-      "order": 228,
-      "nexus": {
-        "game": "starfield",
-        "modId": 11136,
-        "fileId": 67880,
-        "filePage": "https://www.nexusmods.com/starfield/mods/11136?tab=files&file_id=67880"
-      },
-      "version": "4.0",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "ac/7e/aa/ac7eaaf6-7aaa-46ab-a916-7005234d0991",
-        "size": 66070,
-        "sha256": "2aef0fac14dba3e0f37d8189a0d64b145fd5627741363735651c188b53417a9b",
-        "localFileName": "No Vehicle Weapon Aim Oxygen Penalty - SFSE 11136 4.0 2026-06-13T20-58Z cjtExTTak.zip"
-      },
-      "plugins": [],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "No Vehicle Weapon Aim Oxygen Penalty - SFSE",
-        "en": "No Vehicle Weapon Aim Oxygen Penalty - SFSE"
-      },
-      "dependsOn": [
-        "Starfield Script Extender (SFSE) - SFSE"
-      ]
-    },
-    {
       "id": "Immersive Driving - SFSE",
       "modFolder": "Immersive Driving - SFSE",
       "order": 227,
@@ -16589,41 +15299,6 @@
       "displayName": {
         "ru": "Console Command Runner Updated",
         "en": "Console Command Runner Updated"
-      },
-      "dependsOn": [
-        "Starfield Script Extender (SFSE) - SFSE",
-        "Address Library for SFSE Plugins - All in one - v22 (1.16.244.0) SFSE Address Library"
-      ]
-    },
-    {
-      "id": "Baka Quit Game Fix",
-      "modFolder": "Baka Quit Game Fix",
-      "order": 224,
-      "nexus": {
-        "game": "starfield",
-        "modId": 1662,
-        "fileId": 52869,
-        "filePage": "https://www.nexusmods.com/starfield/mods/1662?tab=files&file_id=52869"
-      },
-      "version": "6.0.0",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Baka Quit Game Fix-1662-6-0-0-1748327471.7z",
-        "size": 2371154,
-        "sha256": "0ad7d96781bf65c9635c16f20dd5d5730dee6bc1f636489be479a7560b1224f8",
-        "localFileName": "Baka Quit Game Fix-1662-6-0-0-1748327471.7z"
-      },
-      "plugins": [],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 2
-      },
-      "displayName": {
-        "ru": "Baka Quit Game Fix",
-        "en": "Baka Quit Game Fix"
       },
       "dependsOn": [
         "Starfield Script Extender (SFSE) - SFSE",
@@ -16844,163 +15519,6 @@
       "dependsOn": [
         "Starfield Script Extender (SFSE) - SFSE"
       ]
-    },
-    {
-      "id": "Richer Merchants",
-      "modFolder": "Richer Merchants",
-      "order": 165,
-      "nexus": {
-        "game": "starfield",
-        "modId": 1143,
-        "fileId": 34919,
-        "filePage": "https://www.nexusmods.com/starfield/mods/1143?tab=files&file_id=34919"
-      },
-      "version": "1.6",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Richer Merchants-1143-1-6-1715795317.zip",
-        "size": 46798,
-        "sha256": "d96f15dc89fda661e18f99f3add62c62829e1dbe437d24941145887cccaa1cb0",
-        "localFileName": "Richer Merchants-1143-1-6-1715795317.zip"
-      },
-      "plugins": [
-        "Richer Merchants.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "files",
-        "fomod": true,
-        "choices": [
-          "Options [SelectExactlyOne]: All In One",
-          "Options [SelectExactlyOne]: 2x",
-          "Credits [SelectExactlyOne]: 2x",
-          "Ammo [SelectExactlyOne]: 2x",
-          "Resources [SelectExactlyOne]: 2x"
-        ],
-        "overrides": {},
-        "map": [
-          [
-            "00 - All In One/O0 - 2x/Richer Merchants.esm",
-            "00 - All In One/O0 - 2x/Richer Merchants.esm"
-          ],
-          [
-            "00 - All In One/O1 - 3x/Richer Merchants.esm",
-            "00 - All In One/O1 - 3x/Richer Merchants.esm"
-          ],
-          [
-            "00 - All In One/O2 - 5x/Richer Merchants.esm",
-            "00 - All In One/O2 - 5x/Richer Merchants.esm"
-          ],
-          [
-            "00 - All In One/O3 - 10x/Richer Merchants.esm",
-            "00 - All In One/O3 - 10x/Richer Merchants.esm"
-          ],
-          [
-            "00 - All In One/O4 - 25x/Richer Merchants.esm",
-            "00 - All In One/O4 - 25x/Richer Merchants.esm"
-          ],
-          [
-            "00 - All In One/O5 - 50x/Richer Merchants.esm",
-            "00 - All In One/O5 - 50x/Richer Merchants.esm"
-          ],
-          [
-            "00 - All In One/O6 - 10,000x/Richer Merchants.esm",
-            "00 - All In One/O6 - 10,000x/Richer Merchants.esm"
-          ],
-          [
-            "01 - Modular/C0 - Credits/O00 - 2x/Richer Merchants - Credits.esm",
-            "01 - Modular/C0 - Credits/O00 - 2x/Richer Merchants - Credits.esm"
-          ],
-          [
-            "01 - Modular/C0 - Credits/O01 - 3x/Richer Merchants - Credits.esm",
-            "01 - Modular/C0 - Credits/O01 - 3x/Richer Merchants - Credits.esm"
-          ],
-          [
-            "01 - Modular/C0 - Credits/O02 - 5x/Richer Merchants - Credits.esm",
-            "01 - Modular/C0 - Credits/O02 - 5x/Richer Merchants - Credits.esm"
-          ],
-          [
-            "01 - Modular/C0 - Credits/O03 - 10x/Richer Merchants - Credits.esm",
-            "01 - Modular/C0 - Credits/O03 - 10x/Richer Merchants - Credits.esm"
-          ],
-          [
-            "01 - Modular/C0 - Credits/O04 - 25x/Richer Merchants - Credits.esm",
-            "01 - Modular/C0 - Credits/O04 - 25x/Richer Merchants - Credits.esm"
-          ],
-          [
-            "01 - Modular/C0 - Credits/O05 - 50x/Richer Merchants - Credits.esm",
-            "01 - Modular/C0 - Credits/O05 - 50x/Richer Merchants - Credits.esm"
-          ],
-          [
-            "01 - Modular/C0 - Credits/O06 - 10,000x/Richer Merchants - Credits.esm",
-            "01 - Modular/C0 - Credits/O06 - 10,000x/Richer Merchants - Credits.esm"
-          ],
-          [
-            "01 - Modular/C1 - Ammo/O10 - 2x/Richer Merchants - Ammo.esm",
-            "01 - Modular/C1 - Ammo/O10 - 2x/Richer Merchants - Ammo.esm"
-          ],
-          [
-            "01 - Modular/C1 - Ammo/O11 - 3x/Richer Merchants - Ammo.esm",
-            "01 - Modular/C1 - Ammo/O11 - 3x/Richer Merchants - Ammo.esm"
-          ],
-          [
-            "01 - Modular/C1 - Ammo/O12 - 5x/Richer Merchants - Ammo.esm",
-            "01 - Modular/C1 - Ammo/O12 - 5x/Richer Merchants - Ammo.esm"
-          ],
-          [
-            "01 - Modular/C1 - Ammo/O13 - 10x/Richer Merchants - Ammo.esm",
-            "01 - Modular/C1 - Ammo/O13 - 10x/Richer Merchants - Ammo.esm"
-          ],
-          [
-            "01 - Modular/C1 - Ammo/O14 - 25x/Richer Merchants - Ammo.esm",
-            "01 - Modular/C1 - Ammo/O14 - 25x/Richer Merchants - Ammo.esm"
-          ],
-          [
-            "01 - Modular/C1 - Ammo/O15 - 50x/Richer Merchants - Ammo.esm",
-            "01 - Modular/C1 - Ammo/O15 - 50x/Richer Merchants - Ammo.esm"
-          ],
-          [
-            "01 - Modular/C1 - Ammo/O16 - 10,000x/Richer Merchants - Ammo.esm",
-            "01 - Modular/C1 - Ammo/O16 - 10,000x/Richer Merchants - Ammo.esm"
-          ],
-          [
-            "01 - Modular/C2 - Resources/O20 - 2x/Richer Merchants - Resources.esm",
-            "01 - Modular/C2 - Resources/O20 - 2x/Richer Merchants - Resources.esm"
-          ],
-          [
-            "01 - Modular/C2 - Resources/O21 - 3x/Richer Merchants - Resources.esm",
-            "01 - Modular/C2 - Resources/O21 - 3x/Richer Merchants - Resources.esm"
-          ],
-          [
-            "01 - Modular/C2 - Resources/O22 - 5x/Richer Merchants - Resources.esm",
-            "01 - Modular/C2 - Resources/O22 - 5x/Richer Merchants - Resources.esm"
-          ],
-          [
-            "01 - Modular/C2 - Resources/O23 - 10x/Richer Merchants - Resources.esm",
-            "01 - Modular/C2 - Resources/O23 - 10x/Richer Merchants - Resources.esm"
-          ],
-          [
-            "01 - Modular/C2 - Resources/O24 - 25x/Richer Merchants - Resources.esm",
-            "01 - Modular/C2 - Resources/O24 - 25x/Richer Merchants - Resources.esm"
-          ],
-          [
-            "01 - Modular/C2 - Resources/O25 - 50x/Richer Merchants - Resources.esm",
-            "01 - Modular/C2 - Resources/O25 - 50x/Richer Merchants - Resources.esm"
-          ],
-          [
-            "01 - Modular/C2 - Resources/O26 - 10,000x/Richer Merchants - Resources.esm",
-            "01 - Modular/C2 - Resources/O26 - 10,000x/Richer Merchants - Resources.esm"
-          ],
-          [
-            "00 - All In One/O0 - 2x",
-            ""
-          ]
-        ]
-      },
-      "displayName": {
-        "ru": "Richer Merchants",
-        "en": "Richer Merchants"
-      }
     },
     {
       "id": "Royal Weathers  - An Immersive Starfield Climate Overhaul - Royal Weathers - Textures",
@@ -17306,6 +15824,345 @@
       "displayName": {
         "ru": "Piloting for M-Class Ships",
         "en": "Piloting for M-Class Ships"
+      }
+    },
+    {
+      "id": "FunkyPlay - Shipyard",
+      "modFolder": "FunkyPlay - Shipyard",
+      "version": "1.0",
+      "archive": {
+        "localFileName": "FunkyPlay - Shipyard.zip",
+        "size": 92860,
+        "sha256": "88c21a1346e392a1519c7b1845c64dd7749a76ab2c0ddbd355a55c2ba0d0bb50"
+      },
+      "plugins": [],
+      "ru": "noText",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 4
+      },
+      "displayName": {
+        "ru": "FunkyPlay: Shipyard",
+        "en": "FunkyPlay: Shipyard"
+      },
+      "embedded": "files/starfield/FunkyPlay - Shipyard.zip",
+      "nexus": {
+        "game": "starfield",
+        "modId": 0,
+        "fileId": 0
+      },
+      "dependsOn": [
+        "Starfield Script Extender (SFSE) - SFSE",
+        "Address Library for SFSE Plugins - All in one - v22 (1.16.244.0) SFSE Address Library"
+      ]
+    },
+    {
+      "id": "FunkyPlay - Comforts",
+      "modFolder": "FunkyPlay - Comforts",
+      "version": "1.1",
+      "archive": {
+        "localFileName": "FunkyPlay - Comforts.zip",
+        "size": 4323,
+        "sha256": "1e88fd2efc921894c1ba485e38b881b80aa9681ce0a8171d779092216845701f"
+      },
+      "plugins": [
+        "FunkyPlay_Comforts.esm"
+      ],
+      "ru": "noTranslation",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 3
+      },
+      "displayName": {
+        "ru": "FunkyPlay: Comforts",
+        "en": "FunkyPlay: Comforts"
+      },
+      "embedded": "files/starfield/FunkyPlay - Comforts.zip",
+      "nexus": {
+        "game": "starfield",
+        "modId": 0,
+        "fileId": 0
+      }
+    },
+    {
+      "id": "FunkyPlay - World",
+      "modFolder": "FunkyPlay - World",
+      "version": "1.1",
+      "archive": {
+        "localFileName": "FunkyPlay - World.zip",
+        "size": 2228,
+        "sha256": "7d38ce0e7ef40c5eeee026c49b6ff782f2da6eab6bf5dd318ebc9b94f95d607c"
+      },
+      "plugins": [
+        "FunkyPlay_World.esm"
+      ],
+      "ru": "noText",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 3
+      },
+      "displayName": {
+        "ru": "FunkyPlay: World",
+        "en": "FunkyPlay: World"
+      },
+      "embedded": "files/starfield/FunkyPlay - World.zip",
+      "nexus": {
+        "game": "starfield",
+        "modId": 0,
+        "fileId": 0
+      }
+    },
+    {
+      "id": "FunkyPlay - Fast Exit",
+      "modFolder": "FunkyPlay - Fast Exit",
+      "version": "1.0",
+      "archive": {
+        "localFileName": "FunkyPlay - Fast Exit.zip",
+        "size": 91589,
+        "sha256": "10a4f1613d9daf73c342f83f6def7eac7a25cde541b3a8c41157bba7f40943c6"
+      },
+      "plugins": [],
+      "ru": "noText",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 4
+      },
+      "displayName": {
+        "ru": "FunkyPlay: Fast Exit",
+        "en": "FunkyPlay: Fast Exit"
+      },
+      "embedded": "files/starfield/FunkyPlay - Fast Exit.zip",
+      "nexus": {
+        "game": "starfield",
+        "modId": 0,
+        "fileId": 0
+      },
+      "dependsOn": [
+        "Starfield Script Extender (SFSE) - SFSE",
+        "Address Library for SFSE Plugins - All in one - v22 (1.16.244.0) SFSE Address Library"
+      ]
+    },
+    {
+      "id": "FunkyPlay - High Priority",
+      "modFolder": "FunkyPlay - High Priority",
+      "version": "1.1",
+      "archive": {
+        "localFileName": "FunkyPlay - High Priority.zip",
+        "size": 91757,
+        "sha256": "eb88bdbd1ff4995720d446f20cdaa10fde0de4a7a069635f1bff40a40e0d6954"
+      },
+      "plugins": [],
+      "ru": "noText",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 4
+      },
+      "displayName": {
+        "ru": "FunkyPlay: High Priority",
+        "en": "FunkyPlay: High Priority"
+      },
+      "embedded": "files/starfield/FunkyPlay - High Priority.zip",
+      "nexus": {
+        "game": "starfield",
+        "modId": 0,
+        "fileId": 0
+      },
+      "dependsOn": [
+        "Starfield Script Extender (SFSE) - SFSE",
+        "Address Library for SFSE Plugins - All in one - v22 (1.16.244.0) SFSE Address Library"
+      ]
+    },
+    {
+      "id": "FunkyPlay - Economy",
+      "modFolder": "FunkyPlay - Economy",
+      "version": "1.0",
+      "archive": {
+        "localFileName": "FunkyPlay - Economy.zip",
+        "size": 1994,
+        "sha256": "75ddc3a7cf56087cd61bdbec9a57be53767c164dd61ada554dd1526aee336d7a"
+      },
+      "plugins": [
+        "FunkyPlay_Economy.esm"
+      ],
+      "ru": "noTranslation",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 3
+      },
+      "displayName": {
+        "ru": "FunkyPlay: Economy",
+        "en": "FunkyPlay: Economy"
+      },
+      "embedded": "files/starfield/FunkyPlay - Economy.zip",
+      "nexus": {
+        "game": "starfield",
+        "modId": 0,
+        "fileId": 0
+      }
+    },
+    {
+      "id": "FunkyPlay - Food",
+      "modFolder": "FunkyPlay - Food",
+      "version": "1.0",
+      "archive": {
+        "localFileName": "FunkyPlay - Food.zip",
+        "size": 31381,
+        "sha256": "aa3821b68e04374325cdbf40c077db08f6033ea85f47be964e5c6c2122a90170"
+      },
+      "plugins": [
+        "FunkyPlay_Food.esm"
+      ],
+      "ru": "noTranslation",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 3
+      },
+      "displayName": {
+        "ru": "FunkyPlay: Food",
+        "en": "FunkyPlay: Food"
+      },
+      "embedded": "files/starfield/FunkyPlay - Food.zip",
+      "nexus": {
+        "game": "starfield",
+        "modId": 0,
+        "fileId": 0
+      }
+    },
+    {
+      "id": "FunkyPlay - Combat",
+      "modFolder": "FunkyPlay - Combat",
+      "version": "1.0",
+      "archive": {
+        "localFileName": "FunkyPlay - Combat.zip",
+        "size": 6978,
+        "sha256": "61851e1b0417b1b203087df6dad8bcf4a0627b8bdd6c17a9a5535a9284c0f69f"
+      },
+      "plugins": [
+        "FunkyPlay_Combat.esm",
+        "FunkyPlay_Combat_SS.esm"
+      ],
+      "ru": "noTranslation",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 4
+      },
+      "displayName": {
+        "ru": "FunkyPlay: Combat",
+        "en": "FunkyPlay: Combat"
+      },
+      "embedded": "files/starfield/FunkyPlay - Combat.zip",
+      "nexus": {
+        "game": "starfield",
+        "modId": 0,
+        "fileId": 0
+      }
+    },
+    {
+      "id": "FunkyPlay - Life",
+      "modFolder": "FunkyPlay - Life",
+      "version": "1.0",
+      "archive": {
+        "localFileName": "FunkyPlay - Life.zip",
+        "size": 3133,
+        "sha256": "7d2164df790939bb9a3db415825eb6dab3528df91ab76c25844f70293f9c6b55"
+      },
+      "plugins": [
+        "FunkyPlay_Life.esm"
+      ],
+      "ru": "noText",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 3
+      },
+      "displayName": {
+        "ru": "FunkyPlay: Life",
+        "en": "FunkyPlay: Life"
+      },
+      "embedded": "files/starfield/FunkyPlay - Life.zip",
+      "nexus": {
+        "game": "starfield",
+        "modId": 0,
+        "fileId": 0
+      }
+    },
+    {
+      "id": "FunkyPlay - Enemies",
+      "modFolder": "FunkyPlay - Enemies",
+      "version": "1.1",
+      "archive": {
+        "localFileName": "FunkyPlay - Enemies.zip",
+        "size": 64639,
+        "sha256": "4c8222c0ba2c88598c85f45df66e49e4fb4382d15dc72fb328234807d4f195c1"
+      },
+      "plugins": [
+        "FunkyPlay_Enemies.esm",
+        "FunkyPlay_Enemies_SS.esm",
+        "FunkyPlay_Enemies_TA.esm"
+      ],
+      "ru": "noTranslation",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 5
+      },
+      "displayName": {
+        "ru": "FunkyPlay: Enemies",
+        "en": "FunkyPlay: Enemies"
+      },
+      "embedded": "files/starfield/FunkyPlay - Enemies.zip",
+      "nexus": {
+        "game": "starfield",
+        "modId": 0,
+        "fileId": 0
+      }
+    },
+    {
+      "id": "FunkyPlay - Space Combat",
+      "modFolder": "FunkyPlay - Space Combat",
+      "version": "1.0",
+      "archive": {
+        "localFileName": "FunkyPlay - Space Combat.zip",
+        "size": 5398,
+        "sha256": "5113803b69f6ac089a73c8ba7ce821fc681501adeae6077def6f112839d92637"
+      },
+      "plugins": [
+        "FunkyPlay_SpaceCombat.esm"
+      ],
+      "ru": "noTranslation",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "fomod": false,
+        "fileCount": 3
+      },
+      "displayName": {
+        "ru": "FunkyPlay: Space Combat",
+        "en": "FunkyPlay: Space Combat"
+      },
+      "embedded": "files/starfield/FunkyPlay - Space Combat.zip",
+      "nexus": {
+        "game": "starfield",
+        "modId": 0,
+        "fileId": 0
       }
     }
   ]
