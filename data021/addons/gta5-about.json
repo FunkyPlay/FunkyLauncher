@@ -28,8 +28,8 @@
         "ram": "low"
       },
       "ourNote": {
-        "ru": "Без NVE мы включаем в TweaksV загрузку открытых архивов RPF (как OpenRPF) и сразу сюжетный режим при запуске, свою папку mods у него выключаем: моды из папки подгружает Simple Mods Loader. С NVE это делает сам NVE, и эти части выключены. Где: TweaksV.ini, разделы [RAGEOPENV] и [STRAIGHTTOSTORYMODE].",
-        "en": "Without NVE we switch on TweaksV's loading of open RPF archives (like OpenRPF) and the straight-to-story start, and switch off its own mods folder: Simple Mods Loader loads that folder. With NVE, NVE does this and these parts are off. Where: TweaksV.ini, sections [RAGEOPENV] and [STRAIGHTTOSTORYMODE]."
+        "ru": "Без NVE лаунчер включает в TweaksV загрузку открытых архивов RPF (как OpenRPF) и сразу сюжетный режим при запуске, свою папку mods у него выключает: моды из папки подгружает Simple Mods Loader. С NVE это делает сам NVE, и эти части выключены. Где: TweaksV.ini, разделы [RAGEOPENV] и [STRAIGHTTOSTORYMODE].",
+        "en": "Without NVE the launcher switches on TweaksV's loading of open RPF archives (like OpenRPF) and the straight-to-story start, and switches off its own mods folder: Simple Mods Loader loads that folder. With NVE, NVE does this and these parts are off. Where: TweaksV.ini, sections [RAGEOPENV] and [STRAIGHTTOSTORYMODE]."
       }
     },
     "ScriptHookVDotNet Enhanced": {
