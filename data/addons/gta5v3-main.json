@@ -2,7 +2,7 @@
   "schema": 1,
   "modlistId": "gta5",
   "addonId": "gta5-main",
-  "listVersion": "0.2.0",
+  "listVersion": "0.2.1",
   "forMainVersion": "0.1.0",
   "generated": "2026-12-08",
   "game": "GTA V Enhanced",
@@ -4727,12 +4727,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -4777,12 +4777,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -4832,12 +4832,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -4992,12 +4992,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5052,12 +5052,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5102,12 +5102,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5148,12 +5148,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5198,12 +5198,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5254,12 +5254,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5291,12 +5291,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5337,12 +5337,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5374,12 +5374,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5408,12 +5408,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5445,12 +5445,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5495,12 +5495,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5550,12 +5550,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5587,12 +5587,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5642,12 +5642,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5680,12 +5680,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5721,12 +5721,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5762,12 +5762,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5836,12 +5836,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5896,12 +5896,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5946,12 +5946,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -5998,12 +5998,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -6050,12 +6050,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -6097,12 +6097,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",
@@ -6147,12 +6147,12 @@
       "author": "FunkyPlay",
       "nexus": {},
       "download": {
-        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-1.zip"
+        "url": "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/data021/addons/files/gta5v2/FunkyGtaMods-2.zip"
       },
       "archive": {
-        "localFileName": "FunkyGtaMods-1.zip",
-        "size": 451703,
-        "sha256": "8247603e3316db684666494254f12249bc059ac7cff2fd9e4a4b2e280eb7a376"
+        "localFileName": "FunkyGtaMods-2.zip",
+        "size": 454926,
+        "sha256": "7e0dd10618041baf0efeade20a99513bb9d3abc57a34765e66a580ae2de0f2a1"
       },
       "install": {
         "type": "files",

@@ -387,12 +387,13 @@ public static class OnPcTests
     private static void OwnModsStep(string data)
     {
         var lists = BuildChoiceTests.CatalogLists().Where(x => Mo2Profile.IsNexusList(x) && x.OwnModsFrom.Length > 0).ToList();
-        T.Is("127p the MO2 modlists with the step to our own mods", string.Join(", ", lists.Select(x => $"{x.Id} {x.OwnModsFrom}={x.Version}")), "fallout4 0.1.8=0.1.8, starfield 0.2.1=0.2.1");
+        T.Is("127p the MO2 modlists with the step to our own mods", string.Join(", ", lists.Select(x => $"{x.Id} {x.OwnModsFrom}={x.Version}")), "fallout4 0.1.8=0.1.8, starfield 0.2.1=0.2.2");
         static string Tree(string dir) => string.Join("\n", Directory.GetFiles(dir, "*", SearchOption.AllDirectories).OrderBy(f => f, StringComparer.Ordinal)
             .Select(f => $"{Path.GetRelativePath(dir, f)}|{new FileInfo(f).Length}|{File.GetLastWriteTimeUtc(f).Ticks}|{Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(f)))}"));
         foreach (var m in lists)
         {
-            var old = m.LastUpdate?.From is { Length: > 0 } f0 ? f0 : "0.0.1";
+            // a version from before our own mods (Nova Nights 0.2.2 comes after the step)
+            var old = m.LastUpdate?.From is { Length: > 0 } f0 && SeparateBuild.Older(f0, m.OwnModsFrom) ? f0 : "0.0.1";
             m.Status = "released";
             string Fresh(string name)
             {

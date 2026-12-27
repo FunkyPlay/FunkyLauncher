@@ -601,7 +601,9 @@
     "RED4ext 2380 1.32.3 (upd 22.12)",
     "redscript 1511 0.5.32 2026"
   ],
-  "modlistOff": [],
+  "modlistOff": [
+    "Limited HUD 2592 (10.12)"
+  ],
   "plugins": [],
   "ownFiles": "files/neon-nights-251/own.zip",
   "ownFolders": [

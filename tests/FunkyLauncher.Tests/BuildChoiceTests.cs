@@ -818,7 +818,7 @@ public static class BuildChoiceTests
         T.True("149l ...the ArchiveXL FunkyPlay build too (its dll), no debug file, no meta.ini, no leftovers",
             names.Any(n => n.StartsWith("mods/ArchiveXL ") && n.EndsWith("ArchiveXL.dll", StringComparison.OrdinalIgnoreCase))
             && !names.Any(n => n.EndsWith(".pdb", StringComparison.OrdinalIgnoreCase) || n.EndsWith("/meta.ini", StringComparison.OrdinalIgnoreCase) || n.Contains(".bak", StringComparison.OrdinalIgnoreCase) || n.Contains(".off_")));
-        T.True("149m only the mods switched on in Beta251Shops: nothing \"off by default\"", order.ModlistOff.Count == 0);
+        T.Is("149m off by default: only Limited HUD", string.Join(" | ", order.ModlistOff), "Limited HUD 2592 (10.12)");
 
         // (second message): our 43 mods are rows of the list; the service folders still come by themselves
         var bundled = packs["main"].GetProperty("mods").EnumerateArray().Where(m => m.GetProperty("install").GetProperty("type").GetString() == "bundled" && !m.TryGetProperty("forMod", out _)).Select(Folder).ToList();
@@ -1248,7 +1248,7 @@ public static class BuildChoiceTests
                 && JsonDocument.Parse(File.ReadAllText(order)).RootElement.GetProperty("modlistId").GetString() == x.Id);
         }
         var m = lists.First(x => x.Id == "starfield");
-        T.Is("130a Starfield in the catalog: Funky's build with 11 own mods (25.12)", m.Version, "0.2.1");
+        T.Is("130a Starfield in the catalog: Funky's build with 11 own mods (25.12)", m.Version, "0.2.2");
         T.True("130b Starfield: sexualThemes false (nudity and revealing clothes)", m.SexualThemes == false);
         foreach (var k in new[] { "adult", "hd", "heavy", "high" }) { var c = Path.Combine(OnlineData.AddonsCache, $"starfield-{k}.json"); if (File.Exists(c)) File.Delete(c); }
         Directory.CreateDirectory(OnlineData.AddonsCache);
@@ -1265,7 +1265,7 @@ public static class BuildChoiceTests
             foreach (var d0 in new[] { dir, funkyDir }) if (Directory.Exists(d0)) FunkyLauncher.Tests.Held.DeleteDir(d0, true);
             // a new player
             s.InstallDirs["starfield"] = Path.Combine(data, "sf-new");
-            T.Is("130c new player: Starfield's list is Funky's build", Addons.Base("starfield")?.ListVersion, "0.2.1");
+            T.Is("130c new player: Starfield's list is Funky's build", Addons.Base("starfield")?.ListVersion, "0.2.2");
             T.True("130d new player: 18+ inside the build, no 18+ add-on, no HD / High / Ultra of 0.1.4",
                 ModChoices.AdultInBuild(m) && new[] { "adult", "hd", "heavy", "high" }.All(k => Addons.OfKind("starfield", k) == null));
             T.True("130e new player: the build cards", ModChoices.HasChoice(m));
@@ -1303,7 +1303,7 @@ public static class BuildChoiceTests
             s.MarkInstalled(m, dir, "0.1.4", notify: false);
             // "Funky's build": installed beside it, by the new lists; back on "Current", the 0.1.4 lists again
             SeparateBuild.Begin(s, m, SeparateBuild.Funky, funkyDir, null);
-            T.Is("130k has 0.1.4: \"Funky's build\" installs the new lists", Addons.Base("starfield")?.ListVersion, "0.2.1");
+            T.Is("130k has 0.1.4: \"Funky's build\" installs the new lists", Addons.Base("starfield")?.ListVersion, "0.2.2");
             SeparateBuild.Back(s, m);
             T.True("130l has 0.1.4: back on \"Current\" with its 0.1.4 lists", SeparateBuild.Active(s, m) == SeparateBuild.Current
                 && s.InstallDir(m) == dir && Addons.Base("starfield")?.ListVersion == "0.1.4");

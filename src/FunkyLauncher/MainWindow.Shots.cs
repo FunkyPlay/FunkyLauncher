@@ -107,6 +107,20 @@ public partial class MainWindow
                     _home.ReloadNews();
                     await Task.Delay(6000);
                     Save(Path.Combine(dir, $"{lang}-home{(off ? "-site-not-answering" : "")}.png"));
+                    if (off || _home.FindName("WhatsNewCard") is not FrameworkElement card) continue;
+                    // the whole "What's new" card, its end is below the window
+                    var bmp = new System.Windows.Media.Imaging.RenderTargetBitmap((int)(card.ActualWidth * 2), (int)(card.ActualHeight * 2), 192, 192, System.Windows.Media.PixelFormats.Pbgra32);
+                    var dv = new System.Windows.Media.DrawingVisual();
+                    using (var dc = dv.RenderOpen())
+                    {
+                        var r = new Rect(0, 0, card.ActualWidth, card.ActualHeight);
+                        dc.DrawRectangle(System.Windows.Media.Brushes.Black, null, r);
+                        dc.DrawRectangle(new System.Windows.Media.VisualBrush(card), null, r);
+                    }
+                    bmp.Render(dv);
+                    var png = new System.Windows.Media.Imaging.PngBitmapEncoder();
+                    png.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bmp));
+                    using (var fs = SafeFile.Create(Path.Combine(dir, $"{lang}-whatsnew.png"))) png.Save(fs);
                 }
             }
             catch (Exception e) { SafeFile.AppendAllText(Path.Combine(dir, "errors.txt"), "home: " + e + "\n"); }

@@ -18,6 +18,9 @@ public static class TranslationDeltaService
     /// <summary>How many plugins stayed in English in the last run (0 = all translated or nothing to do).</summary>
     public static int LastSkipped { get; private set; }
 
+    /// <summary>a switch of the language counts from zero, not from an install of another modlist before it.</summary>
+    internal static void Forget() { LastSkipped = 0; LastManual = new(); }
+
     public static async Task ApplyAsync(Settings s, Modlist m, string installDir, bool russian, CancellationToken token)
     {
         LastSkipped = 0;

@@ -79,5 +79,128 @@ internal static class DeltaMoreTests
         T.Is("dm3a without it: none", td.Files[1].More.Count, 0);
         T.True("dm3b the service checks the other file's SHA-256 and skips the mod when it is missing",
             File.ReadAllText(Path.Combine(BuildChoiceTests.RepoRoot(), "src", "FunkyLauncher", "Services", "TranslationDeltaService.cs")).Contains("foreach (var x in f.More)"));
+        AfterRussianPack(data, author, other, want, delta);
+        RealNovaNights(data);
+    }
+
+    /// <summary>the same with the real list of Nova Nights in an empty folder without Segnet. Only where the authors' files are
+    /// (FL_SF_REAL = modlist folders, ";" between, only read; FL_SF_STORE = the folder with the deltas). Nothing is downloaded.</summary>
+    private static void RealNovaNights(string data)
+    {
+        if (Environment.GetEnvironmentVariable("FL_SF_REAL") is not { Length: > 0 } real || Environment.GetEnvironmentVariable("FL_SF_STORE") is not { Length: > 0 } store) return;
+        const string id = "starfield";
+        var m = BuildChoiceTests.CatalogLists().First(x => x.Id == id); var dir = Path.Combine(data, "nova-real"); var dl = Path.Combine(dir, "dl");
+        var listFile = Path.Combine(OnlineData.AddonsCache, id + "-ru-deltas.json"); var was = File.Exists(listFile) ? File.ReadAllText(listFile) : null;
+        var download = TranslationDeltaService.DownloadTranslator;
+        try
+        {
+            Directory.CreateDirectory(OnlineData.AddonsCache); Directory.CreateDirectory(dl);
+            foreach (var f in Directory.GetFiles(Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons"), id + "-*.json")) File.Copy(f, Path.Combine(OnlineData.AddonsCache, Path.GetFileName(f)), true);
+            var td = Addons.RuDeltas(id)!; td.Store = store; File.WriteAllText(listFile, System.Text.Json.JsonSerializer.Serialize(td));
+            // the first of the folders that has the very file the list names
+            void Copy(string rel, string to, string sha)
+            {
+                if (File.Exists(to)) return;
+                var from = real.Split(';').Select(r => Path.Combine(r, rel)).FirstOrDefault(f => File.Exists(f) && (sha.Length == 0 || RecordDelta.Sha256(File.ReadAllBytes(f)) == sha));
+                if (from == null) return;
+                Directory.CreateDirectory(Path.GetDirectoryName(to)!); File.Copy(from, to);
+            }
+            foreach (var f in td.Files)
+                foreach (var (n, sha) in new[] { (f.Basis.Length > 0 ? f.Basis : f.Plugin, f.Source), (f.File3.Length > 0 ? f.Ba2 : "", "") }.Where(x => x.Item1.Length > 0))
+                    Copy(Path.Combine("mods", f.ModFolder, n), Path.Combine(dir, "mods", f.ModFolder, n), sha);
+            var seg = Addons.Russian(id)!; seg.Mods.RemoveAll(x => !x.ModFolder.StartsWith("Segnet"));
+            foreach (var a in td.Files.Where(f => f.Archive2 != null).Select(f => f.Archive2!).Append(seg.Mods[0].Archive))
+                Copy(Path.Combine("downloads", a.LocalFileName), Path.Combine(dl, a.LocalFileName), a.Sha256);
+            TranslationDeltaService.DownloadTranslator = (_, _, _) => Task.FromResult(AddonService.DownloadOutcome.Manual);
+            var s = new Settings { AdultAnswer = "full" }; s.InstallDirs[id] = dir; s.DownloadDirs[id] = dl; s.ModlistLang[id] = "ru"; ModChoices.SyncPacks(s, m);
+            int Made() => td.Files.Count(f => Path.Combine(dir, "mods", td.Folder, f.Plugin) is var p && File.Exists(p) && RecordDelta.Sha256(File.ReadAllBytes(p)) == f.Result);
+            TranslationDeltaService.ApplyAsync(s, m, dir, true, CancellationToken.None).GetAwaiter().GetResult();
+            Mo2Profile.Write(s, m, Addons.Order(id)!, full: true);
+            var first = Made(); var left = TranslationDeltaService.LastSkipped;
+            var logged = File.ReadAllLines(AppLog.File).Length;
+            var r = AddonService.InstallAsync(s, m, seg, level2: false, new Progress<string>(), CancellationToken.None).GetAwaiter().GetResult();
+            Console.WriteLine($"  dmR Nova Nights, an empty folder: {first} of {td.Files.Count} before the Russian pack ({left} left), {Made()} after it ({TranslationDeltaService.LastSkipped} left); not made: "
+                + string.Join(", ", td.Files.Where(f => !File.Exists(Path.Combine(dir, "mods", td.Folder, f.Plugin)) || RecordDelta.Sha256(File.ReadAllBytes(Path.Combine(dir, "mods", td.Folder, f.Plugin))) != f.Result).Select(f => f.Plugin)));
+            foreach (var l in File.ReadAllLines(AppLog.File).Skip(logged).Where(l => l.Contains("stays English") || l.Contains("not made"))) Console.WriteLine("  dmR " + l);
+            T.True("dmR every delta that needs Segnet is made after Segnet is there", r.NeedManual.Count == 0 && r.Errors.Count == 0 && first < 50
+                && td.Files.Where(f => f.More.Count > 0 && File.Exists(Path.Combine(dir, "mods", f.ModFolder, f.Basis.Length > 0 ? f.Basis : f.Plugin)) && TranslationDeltaService.On(f, TranslationDeltaService.ModsOn(s, m)))
+                    .All(f => File.Exists(Path.Combine(dir, "mods", td.Folder, f.Plugin)) && RecordDelta.Sha256(File.ReadAllBytes(Path.Combine(dir, "mods", td.Folder, f.Plugin))) == f.Result));
+        }
+        finally
+        {
+            TranslationDeltaService.DownloadTranslator = download;
+            if (was != null) File.WriteAllText(listFile, was); else File.Delete(listFile);
+            Held.DeleteDir(dir, true);
+        }
+    }
+
+    /// <summary>the delta needs a file of the Russian pack, and that pack is laid down after the install
+    /// itself. Checked on an empty folder: a new Russian install, a switch from English, an older installed version. Made-up files.</summary>
+    private static void AfterRussianPack(string data, byte[] author, byte[] other, byte[] want, byte[] delta)
+    {
+        const string id = "tru", ours = "Our texts", mod = "Coats", seg = "Russian base";
+        var m = new Modlist { Id = id, Version = "2.0", Game = "Starfield", Installer = "nexus", DefaultInstallDir = Path.Combine(data, id) };
+        var dir = m.DefaultInstallDir; var store = Path.Combine(data, id + "-store");
+        if (Directory.Exists(dir)) Held.DeleteDir(dir, true);
+        Directory.CreateDirectory(store); File.WriteAllBytes(Path.Combine(store, "coat.fprd"), delta); Directory.CreateDirectory(OnlineData.AddonsCache);
+        void Put(string kind, object o) => File.WriteAllText(Path.Combine(OnlineData.AddonsCache, $"{id}-{kind}.json"), System.Text.Json.JsonSerializer.Serialize(o));
+        AddonMod Mod(string folder, int n, AddonArchive a) => new() { Id = folder, ModFolder = folder, DisplayName = new LocText(), Nexus = new AddonNexus { Game = "starfield", ModId = n, FileId = n }, Archive = a };
+        TranslationDelta Row(string plugin, string folder2) => new() { ModFolder = mod, Plugin = plugin, Source = RecordDelta.Sha256(author), Result = RecordDelta.Sha256(want), Delta = "coat.fprd",
+            DeltaSha256 = RecordDelta.Sha256(delta), More = new() { new() { ModFolder = folder2, File = "Strings/x.strings", Sha256 = RecordDelta.Sha256(other) } } };
+        string InMods(string folder, string file) => Path.Combine(dir, "mods", folder, file.Replace('/', '\\'));
+        void Lay(string folder, string file, byte[] b) { Directory.CreateDirectory(Path.GetDirectoryName(InMods(folder, file))!); File.WriteAllBytes(InMods(folder, file), b); }
+        bool Made(string plugin) => File.Exists(InMods(ours, plugin)) && File.ReadAllBytes(InMods(ours, plugin)).SequenceEqual(want);
+        string Line(Settings s) => File.ReadAllLines(Path.Combine(Mo2Profile.ProfileDir(s, m), "modlist.txt")).FirstOrDefault(l => l.Length > 1 && l[1..] == ours) ?? "none";
+        var zip = new MemoryStream();
+        using (var z = new ZipArchive(zip, ZipArchiveMode.Create, true)) using (var e = z.CreateEntry("Strings/x.strings").Open()) e.Write(other);
+        try
+        {
+            Put("main", new AddonFile { Schema = 1, ModlistId = id, AddonId = id + "-main", Mods = new() { Mod(mod, 1, new AddonArchive { LocalFileName = "coats.zip", Size = 1 }) } });
+            Put("ru", new AddonFile { Schema = 1, ModlistId = id, AddonId = id + "-ru", Mods = new() { Mod(seg, 2, new AddonArchive { LocalFileName = "seg.zip", Size = zip.Length, Sha256 = RecordDelta.Sha256(zip.ToArray()) }) } });
+            Put("order", new ModOrder { ModlistId = id, Modlist = new() { ours, seg, mod } });
+            Put("ru-deltas", new TranslationDeltas { ModlistId = id, Store = store, Folder = ours, Files = new() { Row("coat.esm", seg), Row("near.esm", mod) } });
+            Settings New(string lang)
+            {
+                if (Directory.Exists(dir)) Held.DeleteDir(dir, true);
+                var n = new Settings(); n.InstallDirs[id] = dir; n.ModlistLang[id] = lang; n.DownloadDirs[id] = Path.Combine(dir, "dl");
+                Lay(mod, "coat.esm", author); Lay(mod, "near.esm", author); Lay(mod, "Strings/x.strings", other);
+                File.WriteAllText(Path.Combine(dir, "ModOrganizer.exe"), ""); Directory.CreateDirectory(n.DownloadDirs[id]); File.WriteAllBytes(Path.Combine(n.DownloadDirs[id], "seg.zip"), zip.ToArray());
+                AddonService.Prefs(n, Addons.Base(id)!).On = true;
+                return n;
+            }
+            // what NexusInstallService.RunAsync does at its end, then what the page does: the Russian pack
+            void Main(Settings s) { TranslationDeltaService.ApplyAsync(s, m, dir, s.LangOf(id) == "ru", CancellationToken.None).GetAwaiter().GetResult(); Mo2Profile.Write(s, m, Addons.Order(id)!, full: true); }
+            AddonResult Russian(Settings s) => AddonService.InstallAsync(s, m, Addons.Russian(id)!, level2: false, new Progress<string>(), CancellationToken.None).GetAwaiter().GetResult();
+
+            var s = New("ru"); Main(s);
+            T.True("dm4 a new folder, before the Russian pack: only the text that does not need it", Made("near.esm") && !Made("coat.esm") && TranslationDeltaService.LastSkipped == 1);
+            var r = Russian(s);
+            T.Is("dm4a the Russian pack is laid down", $"{r.NeedManual.Count} {string.Join(";", r.Errors)} {File.Exists(InMods(seg, "Strings/x.strings"))}", "0  True");
+            T.True("dm4b ...and now every text of ours is there, none counted as left in English", Made("coat.esm") && Made("near.esm") && TranslationDeltaService.LastSkipped == 0);
+            T.Is("dm4c ...our folder is on in the profile", Line(s), "+" + ours);
+            T.True("dm4d the author's file is as it was", File.ReadAllBytes(InMods(mod, "coat.esm")).SequenceEqual(author));
+            s.MarkInstalled(m, dir, m.Version, notify: false); r = Russian(s);
+            T.True("dm4e once more over it: the same", Made("coat.esm") && Made("near.esm") && Line(s) == "+" + ours);
+
+            s = New("en"); Main(s);
+            T.True("dm5 installed in English: none of ours", !Directory.Exists(Path.Combine(dir, "mods", ours)));
+            s.MarkInstalled(m, dir, m.Version, notify: false); s.ModlistLang[id] = "ru"; Russian(s);
+            T.True("dm5a switched to Russian: all of them, the folder is on", Made("coat.esm") && Made("near.esm") && Line(s) == "+" + ours);
+            s.ModlistLang[id] = "en"; AddonService.Disable(s, m, Addons.Russian(id)!);
+            T.Is("dm5b back to English: the folder is off", Line(s), "-" + ours);
+
+            s = New("ru"); Lay(ours, "old.esm", author); s.MarkInstalled(m, dir, "1.0", notify: false); Russian(s);
+            T.True("dm6 an older installed version with our folder: nothing in it is touched", s.InstalledVersion(m) == "1.0" && File.Exists(InMods(ours, "old.esm")) && !Made("coat.esm"));
+
+            s = New("ru"); Put("ru-deltas", new TranslationDeltas { ModlistId = id, Store = Path.Combine(data, "no-such-store"), Folder = ours, Files = new() { Row("coat.esm", seg) } });
+            r = Russian(s);
+            T.True("dm7 no store: English, the Russian pack is on all the same, counted for the player's line", !Made("coat.esm") && r.Errors.Count == 0 && AddonService.Prefs(s, Addons.Russian(id)!).On && TranslationDeltaService.LastSkipped == 1);
+        }
+        finally
+        {
+            if (Directory.Exists(dir)) Held.DeleteDir(dir, true);
+            Held.DeleteDir(store, true);
+            foreach (var f in Directory.GetFiles(OnlineData.AddonsCache, id + "-*.json")) File.Delete(f);
+        }
     }
 }

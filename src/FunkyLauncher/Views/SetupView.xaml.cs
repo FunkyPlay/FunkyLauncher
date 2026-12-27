@@ -1213,6 +1213,7 @@ public partial class SetupView : UserControl
             // the language first: the profile is written by it (our Russian folders stayed on after "English")
             var was = _main.Settings.ModlistLang.TryGetValue(Ml.Id, out var old) ? old : null;
             _main.Settings.ModlistLang[Ml.Id] = lang;
+            TranslationDeltaService.Forget();
             try { ProgressText.Text = await ApplyLanguageAsync(ru, lang); }
             catch { if (was == null) _main.Settings.ModlistLang.Remove(Ml.Id); else _main.Settings.ModlistLang[Ml.Id] = was; throw; }
             _main.Settings.Save();
@@ -1239,13 +1240,18 @@ public partial class SetupView : UserControl
         AddonService.NewRun("pack " + ru.AddonId);
         TranslationService.Last = null;
         var r = await AddonService.InstallAsync(s, Ml, ru, level2: false, progress, CancellationToken.None);
-        if (r.NeedManual.Count > 0)
+        // the translators' archives our translations need go into the same window (a switch to Russian without Premium)
+        var translators = Mo2Profile.IsNexusList(Ml) ? TranslatorsToOffer() : new List<ManualItem>();
+        if (r.NeedManual.Count + translators.Count > 0)
         {
-            var win = new ManualDownloadWindow(r.NeedManual, s.DownloadsDir(Ml)) { Owner = _main };
+            var list = r.NeedManual.Concat(translators).ToList();
+            var win = new ManualDownloadWindow(list, s.DownloadsDir(Ml)) { Owner = _main };
             win.ShowDialog();
-            if (r.NeedManual.Any(i => i.Done)) r = await AddonService.InstallAsync(s, Ml, ru, level2: false, progress, CancellationToken.None);
+            foreach (var i in translators.Where(i => !i.Done)) _translatorsSkipped.Add(i.ArchiveName);
+            if (list.Any(i => i.Done)) r = await AddonService.InstallAsync(s, Ml, ru, level2: false, progress, CancellationToken.None);
         }
         var lines = new List<string> { Loc.F("comp.lang.done.ru", Loc.Translations(r.Installed)) };
+        if (Mo2Profile.IsNexusList(Ml) && TranslationDeltaService.LastSkipped > 0) lines.Add(Loc.F("inst.tr.skipped", TranslationDeltaService.LastSkipped));
         if (TranslationService.Last?.Error is { } names) lines.Add(Loc.F("trans.failed", names)); // never "done" in silence
         if (r.NeedManual.Count > 0) AddTodo(LangTodo(r.NeedManual.Count, ru));
         if (r.Errors.Count > 0) lines.Add(Loc.F("addon.errors", string.Join("\n", r.Errors)));
@@ -2216,7 +2222,9 @@ public partial class SetupView : UserControl
                     ProgressText.Text = Failure(ProgressText.Text, nexus ? string.Join(Environment.NewLine, NexusInstallService.LastErrors.Take(8))
                         : InstallService.LastNetError ?? $"Wabbajack exit code {code}");
                 // translations that could not be put in: those mods stay English, the modlist works
-                if (outcome == InstallOutcome.Success && nexus && TranslationDeltaService.LastSkipped > 0)
+                // with a Russian pack the line comes after it (ApplyLanguageAsync): only then the number is the real one
+                if (outcome == InstallOutcome.Success && nexus && TranslationDeltaService.LastSkipped > 0
+                    && ForThisVersion(Packs(() => Addons.Russian(Ml.Id))) == null)
                     ProgressText.Text += "\n" + Loc.F("inst.tr.skipped", TranslationDeltaService.LastSkipped);
                 // the 18+ clothes did not build: the first time the 18+ pack stays off, a rebuild keeps the old clothes
                 if (outcome == InstallOutcome.Success && nexus && OnPcBuild.Last is { Failed: true } bs) BodySlideFailed(bs.HeldAdult);

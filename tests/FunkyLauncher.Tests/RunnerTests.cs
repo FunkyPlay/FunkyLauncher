@@ -112,7 +112,7 @@ internal static class RunnerTests
                 dropped.Contains("Footstep Sounds Fix (2.51) 1.0.0 (2.51 15.12)") && dropped.Contains("Footstep Sounds Fix - Plugin (2.51) 1.0.1 (2.51 15.12)")
                 && !order.GetProperty("modlist").EnumerateArray().Any(x => x.GetString()!.StartsWith("Footstep Sounds Fix")));
             T.True("228b ...nothing depends on it", !main.GetProperty("mods").EnumerateArray().Any(m => m.TryGetProperty("dependsOn", out var d) && d.GetRawText().Contains("Footstep Sounds Fix")));
-            T.Is("228c Runner Nights is 0.1.16 (0.1.15: no Footstep 2.51; 0.1.16: FunkyCallCar 1.1.0 and three translations), so an installed build gets Update", BuildChoiceTests.CatalogLists().First(x => x.Id == "neon-nights-251").Version, "0.1.16");
+            T.Is("228c Runner Nights is 0.1.17 (0.1.16: FunkyCallCar 1.1.0 and three translations; 0.1.17: Limited HUD off by default), so an installed build gets Update", BuildChoiceTests.CatalogLists().First(x => x.Id == "neon-nights-251").Version, "0.1.17");
         }
         // FunkyCallCar 1.1.0, our Russian Stock Market, NightShift, WORLD EVENTS;
         // 2.50 gets Stock Market RU only. The translations are ours, bundled, Russian version only, above their mods.
@@ -155,7 +155,7 @@ internal static class RunnerTests
                 && !o251.GetProperty("modlist").EnumerateArray().Any(x => x.GetString() == "FunkyCallCar 1.0.0 (FunkyPlay 13.12)") && !J("neon-nights-251-main.json").GetRawText().Contains("FunkyCallCar 1.0.0"));
             T.True("229e 2.50: only Stock Market RU is new (no FunkyCallCar, NightShift RU, WORLD EVENTS RU)", !File.ReadAllText(Path.Combine(dir, "neon-nights-ru.json")).Contains(ns)
                 && !File.ReadAllText(Path.Combine(dir, "neon-nights-ru.json")).Contains(we) && !File.ReadAllText(Path.Combine(dir, "neon-nights-main.json")).Contains(car));
-            T.Is("229f Neon Nights 2.50 is 0.1.13, so an installed build gets Update", BuildChoiceTests.CatalogLists().First(x => x.Id == "neon-nights").Version, "0.1.13");
+            T.Is("229f Neon Nights 2.50 is 0.1.14 (Limited HUD off by default), so an installed build gets Update", BuildChoiceTests.CatalogLists().First(x => x.Id == "neon-nights").Version, "0.1.14");
         }
         // (the comparison, items 72 and 159): nothing checked them
         foreach (var id in new[] { "neon-nights", "neon-nights-251" })

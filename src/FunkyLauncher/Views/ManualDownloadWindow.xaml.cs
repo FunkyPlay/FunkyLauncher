@@ -95,17 +95,19 @@ public partial class ManualDownloadWindow : Window
         _downloadsWatch.Tick += async (_, _) => await TakeFromDownloadsAsync();
         _pauseTimer.Tick += (_, _) => PauseTick();
         _markTimer.Tick += async (_, _) => await MarkAsync();
+        _netTimer.Tick += (_, _) => NetTick();
         // 0.1.28: the journal (and so the error report) tells Support how far the player got and why it stopped
         AppLog.Write($"manual window: {_items.Count(i => !i.Done)} of {_items.Count} files to download");
         Closed += (_, _) =>
         {
-            _nexusWatch.Stop(); _downloadsWatch.Stop(); _pauseTimer.Stop(); _markTimer.Stop();
+            _nexusWatch.Stop(); _downloadsWatch.Stop(); _pauseTimer.Stop(); _markTimer.Stop(); _netTimer.Stop();
             AppLog.Write($"manual window closed: {_items.Count(i => i.Done)} of {_items.Count} downloaded, broke off {_autoRetried.Count}, Nexus refused {_refused.Count}"
                          + (_current is { Done: false } c ? $", stopped at {c.ModName}" : ""));
         };
         // the launcher's own browser profile, so the Nexus login is remembered between runs
         _guard = new WebGuard(WebHost, SetupAsync, () => _current?.PageUrl, Loc.T("manual.outside.note"))
         {
+            TryAgain = NetFailed,
             OpenedOutside = () => { _outside = true; _downloadsWatch.Start(); StatusText.Text = OutsideStatus(); },
         };
         Loaded += async (_, _) =>
@@ -121,6 +123,7 @@ public partial class ManualDownloadWindow : Window
     {
         var core = web.CoreWebView2;
         core.DownloadStarting += OnDownloadStarting;
+        core.NavigationStarting += (_, e) => { _navId = e.NavigationId; _navUrl = e.Uri; };
         core.NewWindowRequested += (_, e) => { e.Handled = true; core.Navigate(e.Uri); };
         // the browser holds the second file of a page ("download multiple files?") until somebody answers: the window looked dead.
         // The three parts are what this window is for, and a file not asked for is refused here anyway. Only the current file's own page
@@ -137,6 +140,7 @@ public partial class ManualDownloadWindow : Window
         // after logging in Nexus lands on its home page — go back to the current mod's file page
         core.NavigationCompleted += async (_, e) =>
         {
+            if (NetAnswered(core, e)) return;
             await PageFailedAsync(core, e);
             if (_current == null || !Uri.TryCreate(core.Source, UriKind.Absolute, out var u)) return;
             if (u.Host == "www.nexusmods.com" && u.AbsolutePath.Trim('/') is "" or "cyberpunk2077")
@@ -151,9 +155,141 @@ public partial class ManualDownloadWindow : Window
     /// <summary>Opens a mod's page: in the built-in browser, or in the normal one after "Open in the normal browser".</summary>
     private void Open(ManualItem item)
     {
+        NetStop();
         if (!_guard.Failed && Web.CoreWebView2 != null) { Web.CoreWebView2.Navigate(item.PageUrl); return; }
-        if (!_outside) return;
+        if (!_outside)
+        {
+            // "Skip" over "The page didn't open" only moved the mark in the queue, the message stayed: the browser starts
+            // again and SetupAsync opens the current mod
+            if (_guard.Failed) _ = _guard.RetryAsync();
+            return;
+        }
         PlayService.OpenUrlOrCopy(item.PageUrl); // (#456–#458): never silent on a Windows without a default browser
+    }
+
+    // Support, four players in a week: files.nexus-cdn.com resets the connection before the first byte, the player got
+    // "The page didn't open" at once and had to press "Slow download" again. The launcher now asks for the same address
+    // again by itself: one request after each growing pause, the site's own page is not opened again. A file whose
+    // server does not answer for hours exists too (seen in the journals), so the tries are few and "Skip" works meanwhile.
+    internal static int[] NetPauses = { 5, 15, 30, 60 };
+    internal static int NetAnswerSeconds = 90;
+    private enum Net { None, Wait, Try, Saving }
+    private readonly System.Windows.Threading.DispatcherTimer _netTimer = new() { Interval = TimeSpan.FromSeconds(1) };
+    private Net _net;
+    private int _netTries, _netLeft;
+    private string _netUrl = "", _navUrl = "";
+    private ulong _navId;
+    private ManualItem? _netItem;
+    internal bool NetWaiting => _net is Net.Wait or Net.Try;
+    internal int NetTries => _netTries;
+    internal bool NetCovered => _guard.Covered;
+
+    /// <summary>The connection broke or never came up; an answer of the site, a wrong certificate or a login are not that.</summary>
+    internal static bool IsNet(CoreWebView2WebErrorStatus s) => s is CoreWebView2WebErrorStatus.ConnectionReset or CoreWebView2WebErrorStatus.Disconnected
+        or CoreWebView2WebErrorStatus.CannotConnect or CoreWebView2WebErrorStatus.Timeout or CoreWebView2WebErrorStatus.ServerUnreachable
+        or CoreWebView2WebErrorStatus.HostNameNotResolved or CoreWebView2WebErrorStatus.ErrorHttpInvalidServerResponse;
+
+    /// <summary>WebGuard asks before it shows "The page didn't open". True = tried again after a pause.</summary>
+    private bool NetFailed(CoreWebView2 core, CoreWebView2NavigationCompletedEventArgs e)
+    {
+        if (!IsNet(e.WebErrorStatus) || _current is not { Done: false }) return false;
+        if (e.NavigationId != _navId) return true; // a late word about a page we have left: not the current mod's
+        if (_op != null) return false;
+        return NetNext(_navUrl.StartsWith("http", StringComparison.OrdinalIgnoreCase) ? _navUrl : _current.PageUrl, e.WebErrorStatus.ToString());
+    }
+
+    private bool NetNext(string url, string why)
+    {
+        if (_current == null) return false;
+        if (_netItem != _current) { _netItem = _current; _netTries = 0; }
+        if (_netTries >= NetPauses.Length)
+        {
+            AppLog.Write($"manual net: {_current.ModName}, {why}, all {NetPauses.Length} tries used, told the player");
+            NetStop();
+            _netTries = 0; // "Try again" of the player starts anew
+            return false;
+        }
+        _netLeft = NetPauses[_netTries++];
+        _netUrl = url;
+        _net = Net.Wait;
+        AppLog.Write($"manual net: {_current.ModName}, {why}, try {_netTries} of {NetPauses.Length} in {_netLeft} s, {(Uri.TryCreate(url, UriKind.Absolute, out var u) ? u.Host : "?")}");
+        ClearRefusal();
+        StatusText.Text = "";
+        NetCover();
+        _netTimer.Start();
+        return true;
+    }
+
+    private void NetCover()
+    {
+        var file = Uri.TryCreate(_netUrl, UriKind.Absolute, out var u) && u.Host.EndsWith("nexus-cdn.com", StringComparison.OrdinalIgnoreCase);
+        // the page can be another site too (an author's own page): then its address is named
+        var nexus = u == null || u.Host.EndsWith("nexusmods.com", StringComparison.OrdinalIgnoreCase);
+        var title = file ? Loc.T("manual.net.title.file") : Loc.F("manual.net.title.page", nexus ? "Nexus" : u!.Host.Replace("www.", ""));
+        if (_net == Net.Wait) _guard.Cover(title, Loc.F("manual.net.wait", Loc.InSeconds(_netLeft), _netTries, NetPauses.Length), Loc.T("manual.net.now"), NetTry);
+        else if (_net == Net.Try) _guard.Cover(title, Loc.F("manual.net.try", _netTries, NetPauses.Length), working: true);
+    }
+
+    private void NetTick()
+    {
+        if (_guard.Failed || _current == null || _netItem != _current) { NetStop(); return; }
+        if (_net == Net.Saving)
+        {
+            // the file broke off after it had started: the line under the page says what to do, the message must not say "downloading"
+            if (_pauseTimer.IsEnabled) return; // PauseText keeps the message
+            if (_op == null && RetryButton.Visibility == Visibility.Visible) { _netTimer.Stop(); _guard.Cover(Loc.T("manual.net.broke"), StatusText.Text); }
+            return;
+        }
+        if (--_netLeft > 0) { if (_net == Net.Wait) NetCover(); return; }
+        if (_net == Net.Wait) { NetTry(); return; }
+        // the try got no answer at all
+        if (NetNext(_netUrl, "no answer")) return;
+        _guard.Show(WebGuard.Fail.Page, CoreWebView2WebErrorStatus.Timeout.ToString());
+    }
+
+    private void NetTry()
+    {
+        if (_net != Net.Wait || Web.CoreWebView2 == null) return;
+        _net = Net.Try;
+        _netLeft = NetAnswerSeconds;
+        NetCover();
+        Web.CoreWebView2.Navigate(_netUrl);
+    }
+
+    /// <summary>What came of a try. True = nothing more to do with this answer.</summary>
+    private bool NetAnswered(CoreWebView2 core, CoreWebView2NavigationCompletedEventArgs e)
+    {
+        if (e.NavigationId != _navId) return false;
+        if (e.IsSuccess && _net == Net.None) _netTries = 0;
+        if (_net != Net.Try) return _net is Net.Wait;
+        // the answer became a download (OnDownloadStarting has it), or it was called off: a short wait, then the next try
+        if (e.WebErrorStatus is CoreWebView2WebErrorStatus.ConnectionAborted or CoreWebView2WebErrorStatus.OperationCanceled && e.HttpStatusCode == 0)
+        { _netLeft = Math.Min(_netLeft, 10); return false; }
+        if (!e.IsSuccess && e.HttpStatusCode == 0) return false; // WebGuard has taken it
+        var page = _netUrl == _current?.PageUrl;
+        AppLog.Write($"manual net: try {_netTries} answered, http {e.HttpStatusCode}");
+        NetStop();
+        if (e.IsSuccess) _netTries = 0;
+        if (page || e.IsSuccess || _current == null) return false;
+        Open(_current); // the file's link is no longer good: a new one from the mod's page
+        return true;
+    }
+
+    /// <summary>The download began after a try: the page under the message is the browser's error page, so the message stays till the next mod.</summary>
+    private void NetSaving()
+    {
+        if (_net == Net.None) return;
+        AppLog.Write($"manual net: try {_netTries} gave the file");
+        _net = Net.Saving;
+        _netTimer.Start();
+        _guard.Cover(Loc.T("manual.net.saving"), Loc.T("manual.net.saving.text"));
+    }
+
+    private void NetStop()
+    {
+        _netTimer.Stop();
+        _net = Net.None;
+        _guard.Uncover();
     }
 
     /// <summary>
@@ -537,10 +673,13 @@ public partial class ManualDownloadWindow : Window
         Next();
     }
 
-    private void PauseText() =>
+    private void PauseText()
+    {
         StatusText.Text = _longPause
             ? Loc.F("manual.pause.long", _inARow, _pauseLeft >= 60 ? $"{_pauseLeft / 60}:{_pauseLeft % 60:00}" : $"{_pauseLeft} {(Loc.Lang == "en" ? "s" : "с")}")
             : Loc.F("manual.pause", _pauseLeft);
+        if (_net == Net.Saving) _guard.Cover(StatusText.Text, ""); // not "downloading" any more, and the same seconds as the line below
+    }
 
     /// <summary>The hint over the Nexus page. "Nexus asks for Premium" only after Nexus really refused (Wabbajack:
     /// "Premium is required"). (support #581, "I have Premium but files do not download by themselves"): when it was
@@ -624,6 +763,7 @@ public partial class ManualDownloadWindow : Window
         e.Handled = true; // hide the browser's own download bubble
         var op = e.DownloadOperation;
         _op = op; _opItem = item; _lastBytes = DateTime.Now; _cancelledByUs = false; Tired();
+        NetSaving();
         if (item.HasSteps) { _alert = ""; _percent = 0; RenderSteps(); }
         op.BytesReceivedChanged += (_, _) =>
         {

@@ -401,8 +401,35 @@ public static class AddonService
     /// <summary>The Russian pack is on: the Russian names of items from the mods are built on this PC (a failure only leaves them in English).</summary>
     private static async Task AfterRussianAsync(Settings s, Modlist m, AddonFile a, IProgress<string> progress, CancellationToken token)
     {
-        if (Addons.Russian(m.Id) is { } ru && ru.AddonId == a.AddonId && TranslationService.Spec(m) != null)
-            await TranslationService.BuildAsync(s, m, progress, token);
+        if (Addons.Russian(m.Id) is not { } ru || ru.AddonId != a.AddonId) return;
+        await OurTranslationsAsync(s, m, progress, token);
+        if (TranslationService.Spec(m) != null) await TranslationService.BuildAsync(s, m, progress, token);
+    }
+
+    /// <summary>most of our translations need files of the Russian pack, and the install puts them in before that
+    /// pack is there: a new folder got 47 of 204. A switch from English to Russian got none. So once more, when the pack is on disk,
+    /// and before the names are built. What is made already stays as it is. The list is the catalog's version: an older installed
+    /// version that has our folder keeps it untouched. A failure leaves English, the names are still built.</summary>
+    private static async Task OurTranslationsAsync(Settings s, Modlist m, IProgress<string> progress, CancellationToken token)
+    {
+        if (!Mo2Profile.IsNexusList(m) || s.LangOf(m.Id) != "ru" || Addons.RuDeltas(m.Id) is not { } td || Addons.Order(m.Id) is not { } order) return;
+        var dir = s.InstallDir(m);
+        if (s.InstalledVersion(m) is { Length: > 0 } v && v != m.Version && Directory.Exists(Path.Combine(dir, "mods", td.Folder)))
+        {
+            AppLog.Write($"translation delta {m.Id}: version {v} is installed, the list is for {m.Version}: our folder stays as it is");
+            return;
+        }
+        try
+        {
+            progress.Report(Loc.T("inst.tr.deltas"));
+            await Task.Run(async () =>
+            {
+                await TranslationDeltaService.ApplyAsync(s, m, dir, true, token);
+                Mo2Profile.Write(s, m, order, changed: new[] { td.Folder });
+            }, token);
+        }
+        catch (OperationCanceledException) { throw; }
+        catch (Exception ex) { AppLog.Write($"translation delta {m.Id}: after the Russian pack: {ex.Message}"); }
     }
 
     /// <summary>Switches the add-on's mods off in modlist.txt. The files stay in the mods folder.</summary>

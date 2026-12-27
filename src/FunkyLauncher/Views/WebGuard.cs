@@ -24,11 +24,14 @@ internal sealed class WebGuard
     private readonly Func<WebView2, Task> _setup;
     private readonly Func<string?> _url;
     private readonly string _outsideNote;
-    private Border? _panel;
+    private Border? _panel, _cover;
 
     public WebView2 Web { get; private set; }
     public Action? OpenedOutside { get; set; }
     public bool Failed => _panel != null;
+    /// <summary>A page did not open: true = the window tries again by itself (it shows its own <see cref="Cover"/>), no panel yet.</summary>
+    public Func<CoreWebView2, CoreWebView2NavigationCompletedEventArgs, bool>? TryAgain { get; set; }
+    public bool Covered => _cover != null;
 
     /// <param name="host">An empty Grid where the browser lives.</param>
     /// <param name="setup">Hooks the window's events on a freshly started browser and opens its page.</param>
@@ -76,6 +79,7 @@ internal sealed class WebGuard
             // OperationCanceled = we opened another page; ConnectionAborted = the page turned into a file download.
             if (e.HttpStatusCode > 0 || e.WebErrorStatus is CoreWebView2WebErrorStatus.OperationCanceled
                     or CoreWebView2WebErrorStatus.ConnectionAborted) return;
+            if (TryAgain?.Invoke(core, e) == true) return;
             Show(Fail.Page, e.WebErrorStatus.ToString());
         };
         await _setup(Web);
@@ -86,6 +90,7 @@ internal sealed class WebGuard
     public void Show(Fail kind, string detail)
     {
         Hide();
+        Uncover();
         Web.Visibility = Visibility.Collapsed;
         _panel = Panel(kind, detail, _outsideNote,
             () => Open(WebProfile.RuntimeUrl),
@@ -147,10 +152,53 @@ internal sealed class WebGuard
         _panel = null;
     }
 
+    /// <summary>A calm message in place of the page while the launcher tries again by itself: the browser works on under it
+    /// (its own English "connection was reset" page is not shown).</summary>
+    public void Cover(string title, string text, string? button = null, Action? click = null, bool working = false)
+    {
+        if (_cover != null) _host.Children.Remove(_cover);
+        // hidden between the tries: a shown error page is loaded again by the browser itself after 1, 5, 30 s, requests we do
+        // not count. During a try one point in the corner is "shown": a hidden browser tells of a failed page only later
+        Web.Visibility = working ? Visibility.Visible : Visibility.Collapsed;
+        Web.HorizontalAlignment = HorizontalAlignment.Left;
+        Web.VerticalAlignment = VerticalAlignment.Top;
+        Web.Width = Web.Height = 1;
+        _cover = CoverPanel(title, text, button, click);
+        _host.Children.Add(_cover);
+    }
+
+    internal static Border CoverPanel(string title, string text, string? button, Action? click)
+    {
+        var box = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        box.Children.Add(new TextBlock { Text = title, FontSize = 22, FontWeight = FontWeights.Bold, Foreground = R("Text"), TextWrapping = TextWrapping.Wrap, MaxWidth = 740, TextAlignment = TextAlignment.Center });
+        box.Children.Add(new TextBlock { Text = text, FontSize = 14, Foreground = R("Muted"), TextWrapping = TextWrapping.Wrap, MaxWidth = 740, TextAlignment = TextAlignment.Center, LineHeight = 20, Margin = new Thickness(0, 10, 0, 0) });
+        if (button != null && click != null)
+        {
+            var b = Btn(button, "SecondaryButton", click);
+            b.HorizontalAlignment = HorizontalAlignment.Center;
+            b.Margin = new Thickness(0, 20, 0, 0);
+            box.Children.Add(b);
+        }
+        return new Border { Background = R("Card"), Padding = new Thickness(28), Child = box };
+    }
+
+    /// <summary>The page is shown again.</summary>
+    public void Uncover()
+    {
+        if (_cover == null) return;
+        _host.Children.Remove(_cover);
+        _cover = null;
+        Web.Width = Web.Height = double.NaN;
+        Web.HorizontalAlignment = HorizontalAlignment.Stretch;
+        Web.VerticalAlignment = VerticalAlignment.Stretch;
+        if (_panel == null) Web.Visibility = Visibility.Visible;
+    }
+
     /// <summary>A new browser control, started again; the window's events are hooked anew by its setup.</summary>
     public async Task RetryAsync()
     {
         Hide();
+        Uncover();
         AppLog.Write("webview2 try again");
         _host.Children.Remove(Web);
         try { Web.Dispose(); } catch { }
