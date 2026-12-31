@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "modlistId": "fallout4",
+  "bodySlide": {
+    "on": true,
+    "folder": "FunkyPlay - 18+ BodySlide",
+    "tool": "BodySlide and Outfit Studio",
+    "sources": [
+      "Caliente's Beautiful Bodies Enhancer -CBBE-",
+      "Vtaw Wardrobe 8 - BodySlide"
+    ],
+    "preset": "CBBE Curvy",
+    "group": "FunkyPlay Build",
+    "prefer": {
+      "Meshes\\Actors\\Character\\CharacterAssets\\FemaleBody": "CBBE Body"
+    },
+    "idleMinutes": 5,
+    "bytes": 932812028,
+    "needBytes": 2684354560
+  },
+  "copies": [
+    {
+      "on": true,
+      "folder": "FunkyPlay - LooksMenu Settings",
+      "mod": "LooksMenu",
+      "files": [
+        {
+          "from": "F4SE/Plugins/f4ee.ini",
+          "to": "F4SE/Plugins/f4ee.ini",
+          "sha256": "7c4bc11914a56e2c7ea4f0e395d7b93f1733badc46927192a2ade4c3a54b20b9",
+          "section": "Skin",
+          "key": "bEnableSkinOverrides",
+          "value": "0",
+          "result": "0bb68f2d30d965b548095a2d70cb4cb4602412a34fe4128b80eeac91ee77190a"
+        }
+      ]
+    },
+    {
+      "on": true,
+      "folder": "FunkyPlay - Old Body for CBBE",
+      "mod": "Caliente's Beautiful Bodies Enhancer -CBBE-",
+      "files": [
+        {
+          "from": "textures/actors/character/basehumanfemale/FemaleBody_d.dds",
+          "to": "textures/actors/character/oldhumanfemale/oldhumanfemalebody_d.dds",
+          "sha256": "c7f49a6567decca75846e2722cc09021a7ae5a8b19fc85141d864425e8a18fdd"
+        },
+        {
+          "from": "textures/actors/character/basehumanfemale/FemaleBody_n.dds",
+          "to": "textures/actors/character/oldhumanfemale/oldhumanfemalebody_n.dds",
+          "sha256": "447b3df5f264c8718735af9b8f0290b739c9d2dfd57bf86c54b75b4b4de44e4b"
+        },
+        {
+          "from": "textures/actors/character/basehumanfemale/FemaleBody_s.dds",
+          "to": "textures/actors/character/oldhumanfemale/oldhumanfemalebody_s.dds",
+          "sha256": "c86747463fb0415860b41c6612e0adaddc27e471ae443c1f3fd6790ea920fc42"
+        }
+      ]
+    }
+  ]
+}

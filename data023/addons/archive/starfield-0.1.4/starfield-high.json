@@ -1,0 +1,177 @@
+{
+ "schema": 1,
+ "modlistId": "starfield",
+ "addonId": "starfield-high",
+ "listVersion": "0.1.1",
+ "forMainVersion": "0.1.4",
+ "generated": "2026-12-12",
+ "default": true,
+ "mods": [
+  {
+   "id": "Rabbit's Real Lights Akila",
+   "modFolder": "Rabbit's Real Lights Akila",
+   "order": 444,
+   "nexus": {
+    "game": "starfield",
+    "modId": 10973,
+    "fileId": 64669,
+    "filePage": "https://www.nexusmods.com/starfield/mods/10973?tab=files&file_id=64669"
+   },
+   "version": "1.2",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "RRLAC - Rabbit's Real Lights Akila City-10973-1-2-1777409587.zip",
+    "size": 6657195,
+    "sha256": "4d4658fd568b3a509e651e3425e48bc3a4ef591851e99c2d36c41fa9619e9b18",
+    "localFileName": "RRLAC - Rabbit's Real Lights Akila City-10973-1-2-1777409587.zip"
+   },
+   "plugins": [
+    "RRLAC - Rabbit's Real Lights Akila City.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "RabbitDoesStuff",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Rabbit's REAL LIGHTS Akila City",
+    "en": "Rabbit's REAL LIGHTS Akila City"
+   }
+  },
+  {
+   "id": "SETI Ship Lights",
+   "modFolder": "SETI Ship Lights",
+   "order": 445,
+   "nexus": {
+    "game": "starfield",
+    "modId": 11480,
+    "fileId": 45575,
+    "filePage": "https://www.nexusmods.com/starfield/mods/11480?tab=files&file_id=45575"
+   },
+   "version": "0.3.1",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "SETI v0.3.1-11480-0-3-1-1728673629.zip",
+    "size": 268911,
+    "sha256": "c4cdf884c68ca7b68ababb986cc2ee1cc91c41cec2e83bb843d99d0f239d5632",
+    "localFileName": "SETI v0.3.1-11480-0-3-1-1728673629.zip"
+   },
+   "plugins": [
+    "SETI_ShipLights_by_BosDragon.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "BosDragon",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 2
+   },
+   "displayName": {
+    "ru": "SETI - Ship Exterior True Illumination",
+    "en": "SETI - Ship Exterior True Illumination"
+   }
+  },
+  {
+   "id": "Immersive Star Colours",
+   "modFolder": "Immersive Star Colours",
+   "order": 447,
+   "nexus": {
+    "game": "starfield",
+    "modId": 14274,
+    "fileId": 64704,
+    "filePage": "https://www.nexusmods.com/starfield/mods/14274?tab=files&file_id=64704"
+   },
+   "version": "1.1.0",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "Immersive Star Colours-14274-1-1-0-1777431679.zip",
+    "size": 7645870,
+    "sha256": "8783cc917881ccac23f709f30b74aa2052f3a9453fb33570718f04c9e5eb905e",
+    "localFileName": "Immersive Star Colours-14274-1-1-0-1777431679.zip"
+   },
+   "plugins": [
+    "ImmersiveStarColours.esm"
+   ],
+   "ru": "noTranslation",
+   "author": "Fuar",
+   "install": {
+    "type": "copyAll",
+    "from": "",
+    "fomod": false,
+    "fileCount": 1
+   },
+   "displayName": {
+    "ru": "Immersive Star Colours",
+    "en": "Immersive Star Colours"
+   }
+  },
+  {
+   "id": "Nice Vending Machines",
+   "modFolder": "Nice Vending Machines",
+   "order": 448,
+   "nexus": {
+    "game": "starfield",
+    "modId": 14951,
+    "fileId": 75336,
+    "filePage": "https://www.nexusmods.com/starfield/mods/14951?tab=files&file_id=75336"
+   },
+   "version": "2",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "f2/f4/c6/f2f4c6dd-ceff-4855-accd-9e804c6f3d1e",
+    "size": 10252721,
+    "sha256": "87ceddd8e17c8b276c0ffd5d5901f3c713a508ce90e5173ef7b5248ef549949f",
+    "localFileName": "Beyond the Stars - Nice Vending Machines 14951 2.7z"
+   },
+   "plugins": [],
+   "ru": "noText",
+   "author": "Antiwomaagnot",
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false,
+    "fileCount": 10
+   },
+   "displayName": {
+    "ru": "Beyond the Stars - Nice Vending Machines",
+    "en": "Beyond the Stars - Nice Vending Machines"
+   }
+  },
+  {
+   "id": "Attractive Drinks",
+   "modFolder": "Attractive Drinks",
+   "order": 449,
+   "nexus": {
+    "game": "starfield",
+    "modId": 14905,
+    "fileId": 75340,
+    "filePage": "https://www.nexusmods.com/starfield/mods/14905?tab=files&file_id=75340"
+   },
+   "version": "2",
+   "adultOnNexus": false,
+   "archive": {
+    "nexusFileName": "d0/33/8f/d0338fdb-c62d-4cb0-8cb8-7dcbe4e57776",
+    "size": 33549070,
+    "sha256": "e670cc407f23caefcac254f3a5ccf7893aaa1bddaba61fde5c2722c1dfc36024",
+    "localFileName": "Beyond the Stars - Attractive Starfield Drinks 14905 2.7z"
+   },
+   "plugins": [],
+   "ru": "noText",
+   "author": "Antiwomaagnot",
+   "install": {
+    "type": "copyAll",
+    "from": "Data",
+    "fomod": false,
+    "fileCount": 11
+   },
+   "displayName": {
+    "ru": "Beyond the Stars - Attractive Starfield Drinks",
+    "en": "Beyond the Stars - Attractive Starfield Drinks"
+   }
+  }
+ ]
+}

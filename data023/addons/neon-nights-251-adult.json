@@ -1,0 +1,1385 @@
+{
+  "schema": 1,
+  "modlistId": "neon-nights-251",
+  "addonId": "neon-nights-251-adult",
+  "listVersion": "0.1.19",
+  "forMainVersion": "0.1.19",
+  "draft": false,
+  "generated": "2026-12-19",
+  "mods": [
+    {
+      "id": "BV - Pressurelicious Pose Pack - 2.2",
+      "level": 1,
+      "displayName": {
+        "ru": "Позы для фоторежима, набор 2",
+        "en": "Photo mode poses, pack 2"
+      },
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 16078,
+        "fileId": 98906,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/16078?tab=files&file_id=98906"
+      },
+      "archive": {
+        "localFileName": "BV - Pressurelicious Pose Pack - 2.2-16078-2-2-2-1737504498.zip",
+        "size": 97822,
+        "sha256": "19908d8cb9d311d872442c532dd73b1fb6c30a601fd2841006e51199c5ff5bda",
+        "wabbajackXxHash64": null
+      },
+      "modFolder": "BV - Pressurelicious Pose Pack - 2.2",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "to": "",
+        "fomod": false,
+        "expectedTopFolders": [
+          "archive",
+          "r6"
+        ],
+        "fileCount": 3
+      },
+      "modlist": {
+        "insertAbove": "Angy Pose Packs - Cute and Sexy",
+        "fallbackInsertBelow": "Rev's Poses - Pictures of You"
+      },
+      "dependsOn": [],
+      "touchesOutsideModFolder": false
+    },
+    {
+      "id": "I Touch Myself - Pose Pack - AMM",
+      "level": 1,
+      "displayName": {
+        "ru": "Позы для фоторежима, набор 1",
+        "en": "Photo mode poses, pack 1"
+      },
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 13768,
+        "fileId": 129925,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/13768?tab=files&file_id=129925"
+      },
+      "archive": {
+        "localFileName": "I Touch Myself - Pose Pack - AMM-13768-1-4-1765734569.zip",
+        "size": 315237,
+        "sha256": "0e86ee6ac84b12e576f2b64c6710012c5254fdb681ec0c507c3f40161dce8f08",
+        "wabbajackXxHash64": null
+      },
+      "modFolder": "I Touch Myself - Pose Pack - AMM",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "to": "",
+        "fomod": false,
+        "expectedTopFolders": [
+          "archive",
+          "bin"
+        ],
+        "fileCount": 2
+      },
+      "modlist": {
+        "insertAbove": "Angy Pose Packs - Cute and Sexy",
+        "fallbackInsertBelow": "Rev's Poses - Pictures of You"
+      },
+      "dependsOn": [],
+      "touchesOutsideModFolder": false
+    },
+    {
+      "id": "Sub Pose Pack (F)",
+      "level": 1,
+      "displayName": {
+        "ru": "Позы для фоторежима, набор 3",
+        "en": "Photo mode poses, pack 3"
+      },
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 14481,
+        "fileId": 76255,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/14481?tab=files&file_id=76255"
+      },
+      "archive": {
+        "localFileName": "Sub Pose Pack (F)-14481-1-0-1714551712.rar",
+        "size": 759067,
+        "sha256": "607d84aa25b0c91291f5385da34be3b8a739cb9f0c6831a0e64b491b48981d54",
+        "wabbajackXxHash64": null
+      },
+      "modFolder": "Sub Pose Pack (F)",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "to": "",
+        "fomod": false,
+        "expectedTopFolders": [
+          "archive",
+          "r6"
+        ],
+        "fileCount": 3
+      },
+      "modlist": {
+        "insertAbove": "Angy Pose Packs - Cute and Sexy",
+        "fallbackInsertBelow": "Rev's Poses - Pictures of You"
+      },
+      "dependsOn": [],
+      "touchesOutsideModFolder": false
+    },
+    {
+      "id": "NakedNPCsTubeDancers.zip",
+      "level": 1,
+      "displayName": {
+        "ru": "Модели персонажей: танцовщицы клубов",
+        "en": "Character models: club dancers"
+      },
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 9689,
+        "fileId": 58951,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/9689?tab=files&file_id=58951"
+      },
+      "archive": {
+        "localFileName": "NakedNPCsTubeDancers.zip-9689-2-0-2-2-2-1700977859.zip",
+        "size": 976815,
+        "sha256": "f9f3bf30d65938105a86465782827d700a5f0b3233e351b437a6e0ba659cfba4",
+        "wabbajackXxHash64": null
+      },
+      "modFolder": "NakedNPCsTubeDancers.zip",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "to": "",
+        "fomod": false,
+        "expectedTopFolders": [
+          "archive"
+        ],
+        "fileCount": 1
+      },
+      "modlist": {
+        "insertAbove": "Misty's New Look No Lipstick",
+        "fallbackInsertBelow": "Missing Persons - Fixer's Hidden Gems"
+      },
+      "dependsOn": [],
+      "touchesOutsideModFolder": false
+    },
+    {
+      "id": "NakedNPCsHolograms.zip",
+      "level": 1,
+      "displayName": {
+        "ru": "Модели персонажей: голограммы",
+        "en": "Character models: holograms"
+      },
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 9785,
+        "fileId": 62749,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/9785?tab=files&file_id=62749"
+      },
+      "archive": {
+        "localFileName": "NakedNPCsHolograms.zip-9785-2-1-0-2-4-1703897796.zip",
+        "size": 1119576,
+        "sha256": "2f87f2a5f7cf83dc3aaca043d78c29cd64f7c9e8bc844d6e909f27d083023377",
+        "wabbajackXxHash64": null
+      },
+      "modFolder": "NakedNPCsHolograms.zip",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "to": "",
+        "fomod": false,
+        "expectedTopFolders": [
+          "archive"
+        ],
+        "fileCount": 1
+      },
+      "modlist": {
+        "insertAbove": "Misty's New Look No Lipstick",
+        "fallbackInsertBelow": "Missing Persons - Fixer's Hidden Gems"
+      },
+      "dependsOn": [],
+      "touchesOutsideModFolder": false
+    },
+    {
+      "id": "Hyst_NPCs_Enhancement 9887 1.0.4 2026",
+      "level": 1,
+      "displayName": {
+        "ru": "Модели персонажей: горожане",
+        "en": "Character models: citizens"
+      },
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 9887,
+        "fileId": 170791,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/9887?tab=files&file_id=170791"
+      },
+      "archive": {
+        "localFileName": "Hyst_NPCs_Enhancement 9887 1.0.4 2026-10-30T03-53Z X32s3EhrC.zip",
+        "size": 136218477,
+        "sha256": "07894d81e374b9b63649d35346b54d1bf29711cb7f6a99eddff430225c057a01",
+        "wabbajackXxHash64": "kAA3BA605tk="
+      },
+      "modFolder": "Hyst_NPCs_Enhancement 9887 1.0.4 2026",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "to": "",
+        "fomod": false,
+        "expectedTopFolders": [
+          "archive"
+        ],
+        "fileCount": 1
+      },
+      "modlist": {
+        "insertAbove": "Named NPCs AIO 2K",
+        "fallbackInsertBelow": "Misty's New Look No Lipstick"
+      },
+      "dependsOn": [],
+      "touchesOutsideModFolder": false
+    },
+    {
+      "id": "Judy Enhanced Body with 4K Texture",
+      "level": 1,
+      "displayName": {
+        "ru": "Модель персонажа: Джуди",
+        "en": "Character model: Judy"
+      },
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 10150,
+        "fileId": 175005,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/10150?tab=files&file_id=175005"
+      },
+      "archive": {
+        "localFileName": "Judy Enhanced Body with 4K Texture 10150 1.0.5 2026-11-07T15-20Z tvQTvsRFf.zip",
+        "size": 17557406,
+        "sha256": "8d9e5fd312b20fb5ba7e4e6071e7706ea5502a1f438c02060f98608af6ea5e35",
+        "wabbajackXxHash64": "CwVZm8wV1AA="
+      },
+      "modFolder": "Judy Enhanced Body with 4K Texture",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "to": "",
+        "fomod": false,
+        "expectedTopFolders": [
+          "archive",
+          "bin"
+        ],
+        "fileCount": 3
+      },
+      "modlist": {
+        "insertAbove": "Named NPCs AIO 2K",
+        "fallbackInsertBelow": "Misty's New Look No Lipstick"
+      },
+      "dependsOn": [],
+      "touchesOutsideModFolder": false
+    },
+    {
+      "id": "Romanced Enhanced Showers Feature",
+      "level": 1,
+      "displayName": {
+        "ru": "Романтические сцены: душ",
+        "en": "Romance scenes: shower"
+      },
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 23074,
+        "fileId": 115704,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/23074?tab=files&file_id=115704"
+      },
+      "archive": {
+        "localFileName": "Romanced Enhanced Showers Feature-23074-1-0-0-1753901950.zip",
+        "size": 2377,
+        "sha256": "888dfbdbd2567aaf9fa51a87aa9687e9db6d31be33a8bc9f70e94078b502ea0c",
+        "wabbajackXxHash64": null
+      },
+      "modFolder": "Romanced Enhanced Showers Feature",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "to": "",
+        "fomod": false,
+        "expectedTopFolders": [
+          "archive"
+        ],
+        "fileCount": 2
+      },
+      "modlist": {
+        "insertAbove": "Kerry Romanced Enhanced",
+        "fallbackInsertBelow": "Really Want To Stay At Your House"
+      },
+      "dependsOn": [],
+      "touchesOutsideModFolder": false
+    },
+    {
+      "id": "Dusty Virtual Atelier 14797 75 2026",
+      "modFolder": "Dusty Virtual Atelier 14797 75 2026",
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 14797,
+        "fileId": 180251,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/14797?tab=files&file_id=180251"
+      },
+      "archive": {
+        "localFileName": "Dusty Virtual Atelier 14797 77 2026-11-18T01-55Z LACBAIxE1.zip",
+        "size": 23614,
+        "sha256": "4b58b8b3b3d60a7338a1066af31ac23cbdc9b3aaa339054797a634fcb5bacd19"
+      },
+      "install": {
+        "type": "files",
+        "map": [
+          [
+            "archive/pc/mod/Dusty_VirtualAtelier.archive",
+            "archive/pc/mod/Dusty_VirtualAtelier.archive"
+          ],
+          [
+            "r6/scripts/DustyVirtualAtelier-atelier-store.reds",
+            "r6/scripts/DustyVirtualAtelier-atelier-store.reds"
+          ]
+        ],
+        "fomod": false,
+        "fileCount": 2
+      },
+      "displayName": {
+        "ru": "Dusty Virtual Atelier 14797 75 2026",
+        "en": "Dusty Virtual Atelier 14797 75 2026"
+      },
+      "level": 1,
+      "modlist": {
+        "insertAbove": "Arasaka Gymwear Top 4890 1.2 (beta251 18.12)",
+        "fallbackInsertBelow": "Virtual Car Dealer 4454 2.3.0 2026"
+      },
+      "dependsOn": [],
+      "touchesOutsideModFolder": false
+    },
+    {
+      "id": "MaxTac Suit 26517 1.0 (male 22.12)",
+      "modFolder": "MaxTac Suit 26517 1.0 (male 22.12)",
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 26517,
+        "fileId": 130970,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/26517?tab=files&file_id=130970"
+      },
+      "archive": {
+        "localFileName": "Dusty_MaxTacSuit-26517-1-0-1766844711.zip",
+        "size": 33187948,
+        "sha256": "4e51846f5ab9735c820bd3cd8f325cb86c903d8ee1646083c6034413b502fb5f"
+      },
+      "install": {
+        "type": "files",
+        "map": [
+          [
+            "ACM.txt",
+            "ACM.txt"
+          ],
+          [
+            "Codes_fem.txt",
+            "Codes_fem.txt"
+          ],
+          [
+            "Codes_male.txt",
+            "Codes_male.txt"
+          ],
+          [
+            "archive/pc/mod/Dusty_MaxTacSuit.archive",
+            "archive/pc/mod/Dusty_MaxTacSuit.archive"
+          ],
+          [
+            "archive/pc/mod/Dusty_MaxTacSuit_F.xl",
+            "archive/pc/mod/Dusty_MaxTacSuit_F.xl"
+          ],
+          [
+            "archive/pc/mod/Dusty_MaxTacSuit_M.xl",
+            "archive/pc/mod/Dusty_MaxTacSuit_M.xl"
+          ],
+          [
+            "r6/tweaks/Dusty/Dusty_MaxTacSuit_F.yaml",
+            "r6/tweaks/Dusty/Dusty_MaxTacSuit_F.yaml"
+          ],
+          [
+            "r6/tweaks/Dusty/Dusty_MaxTacSuit_M.yaml",
+            "r6/tweaks/Dusty/Dusty_MaxTacSuit_M.yaml"
+          ]
+        ],
+        "fomod": false,
+        "fileCount": 8
+      },
+      "displayName": {
+        "ru": "MaxTac Suit 26517 1.0 (male 22.12)",
+        "en": "MaxTac Suit 26517 1.0 (male 22.12)"
+      },
+      "level": 1,
+      "modlist": {
+        "insertAbove": "Veegee Casual Style Outfit Pt8 16345 1.0 (male 22.12)",
+        "fallbackInsertBelow": "raem Atelier - Clothes RC Outlet 14210 2.0 (male 22.12)"
+      },
+      "dependsOn": [
+        "Dusty Virtual Atelier 14797 75 2026"
+      ],
+      "touchesOutsideModFolder": false
+    },
+    {
+      "id": "ND_After_Dark_Lingerie_FemV",
+      "displayName": {
+        "ru": "Бельё After Dark",
+        "en": "After Dark lingerie"
+      },
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 19459,
+        "fileId": 185644,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/19459?tab=files&file_id=185644"
+      },
+      "archive": {
+        "localFileName": "ND_After_Dark_Lingerie_FemV 19459 1.3 2026-11-29T17-54Z RXDpXNYdF.zip",
+        "size": 286482751,
+        "sha256": "c50d42bfa36eab5d6bf8f083331881ffef13cbdc6caaa974c574eed1da6aa3e8"
+      },
+      "modFolder": "ND_After_Dark_Lingerie_FemV",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "to": "",
+        "fomod": false,
+        "expectedTopFolders": [
+          "Item codes.txt",
+          "archive",
+          "r6"
+        ],
+        "fileCount": 4
+      },
+      "touchesOutsideModFolder": false
+    },
+    {
+      "id": "ND_Pirate's_bride_lingerie_FemV",
+      "displayName": {
+        "ru": "Бельё «Невеста пирата»",
+        "en": "Pirate's bride lingerie"
+      },
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 19604,
+        "fileId": 185642,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/19604?tab=files&file_id=185642"
+      },
+      "archive": {
+        "localFileName": "ND_Pirate's_bride_lingerie_FemV 19604 1.2 2026-11-29T17-49Z sHlUHDu1j.zip",
+        "size": 258767832,
+        "sha256": "2ea6ddca83299254aaf016d6180f994299847a2acbe5eea4239a2d7aa386ffe3"
+      },
+      "modFolder": "ND_Pirate's_bride_lingerie_FemV",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "to": "",
+        "fomod": false,
+        "expectedTopFolders": [
+          "ND_Pirate's_bride_lingerie Item codes.txt",
+          "archive",
+          "r6"
+        ],
+        "fileCount": 4
+      },
+      "touchesOutsideModFolder": false
+    },
+    {
+      "id": "ND_beach_outfit_and_fishnet_dress_FemV",
+      "displayName": {
+        "ru": "Пляжный наряд и платье-сетка",
+        "en": "Beach outfit and fishnet dress"
+      },
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 6437,
+        "fileId": 119899,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6437?tab=files&file_id=119899"
+      },
+      "archive": {
+        "localFileName": "ND_beach_outfit_and_fishnet_dress_FemV-6437-1-3-1756751278.zip",
+        "size": 9440646,
+        "sha256": "74cff213966bf65a0e38e8f3137f94b1c6de669bcd994445760b5f2d6efbd9e8",
+        "wabbajackXxHash64": null
+      },
+      "modFolder": "ND_beach_outfit_and_fishnet_dress_FemV",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "to": "",
+        "fomod": false,
+        "expectedTopFolders": [
+          "ND_beach_outfit_and_fishnet_dress Item_codes.txt",
+          "archive",
+          "r6"
+        ],
+        "fileCount": 7
+      },
+      "touchesOutsideModFolder": false
+    },
+    {
+      "id": "ND_Stockings_Collection_4K_FemV",
+      "displayName": {
+        "ru": "Коллекция чулок",
+        "en": "Stockings collection"
+      },
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 12572,
+        "fileId": 130161,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/12572?tab=files&file_id=130161"
+      },
+      "archive": {
+        "localFileName": "ND_Stockings_Collection_4K_FemV-12572-1-1-1765973642.zip",
+        "size": 512707244,
+        "sha256": "5272d004bac6969bd97ae7991b92a3db0d198e05c88ce773106951811ff1d683",
+        "wabbajackXxHash64": null
+      },
+      "modFolder": "ND_Stockings_Collection_4K_FemV",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "to": "",
+        "fomod": false,
+        "expectedTopFolders": [
+          "ND_Stockings_Collection_Item codes.txt",
+          "archive",
+          "r6"
+        ],
+        "fileCount": 4
+      },
+      "touchesOutsideModFolder": false
+    },
+    {
+      "id": "PeachuHyst AtelierStore 6943 1.09 2026",
+      "displayName": {
+        "ru": "Магазин одежды PeachuHyst",
+        "en": "PeachuHyst clothing store"
+      },
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 6943,
+        "fileId": 47938,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6943?tab=files&file_id=47938"
+      },
+      "archive": {
+        "localFileName": "PeachuHyst_AtelierStore-6943-1-09-1692276284.zip",
+        "size": 16117,
+        "sha256": "13223933300924ec52c58f950ccc1cd36637c9d6aa6d684a8cd8d0e0514fee89",
+        "wabbajackXxHash64": null
+      },
+      "modFolder": "PeachuHyst AtelierStore 6943 1.09 2026",
+      "install": {
+        "type": "files",
+        "map": [
+          [
+            "archive/pc/mod/PeachuHystAtelierStore.archive",
+            "archive/pc/mod/PeachuHystAtelierStore.archive"
+          ],
+          [
+            "r6/scripts/PeachuHystVirtualStore-atelier-store.reds",
+            "r6/scripts/PeachuHystVirtualStore-atelier-store.reds"
+          ]
+        ]
+      },
+      "dependsOn": [
+        "Virtual Atelier 2987 1.6.4 2026"
+      ],
+      "touchesOutsideModFolder": false
+    },
+    {
+      "id": "Loverdose Lingerie",
+      "displayName": {
+        "ru": "Комплект белья Loverdose",
+        "en": "Loverdose lingerie set"
+      },
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 33205,
+        "fileId": 157917,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/33205?tab=files&file_id=157917"
+      },
+      "archive": {
+        "localFileName": "Loverdose Lingerie 33205 1.0 2026-08-27T11-40Z ujWojT3m5.zip",
+        "size": 125278330,
+        "sha256": "73b2edb36e1bbba1b39f91c49e9f578506067be81a59baf0c1f8c0a38e9829be",
+        "wabbajackXxHash64": null
+      },
+      "modFolder": "Loverdose Lingerie",
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "to": "",
+        "fomod": false,
+        "expectedTopFolders": [
+          "archive",
+          "r6",
+          "tony_loverdose_lingerie_codes.txt",
+          "tony_loverdose_lingerie_items.jpg"
+        ],
+        "fileCount": 5
+      },
+      "touchesOutsideModFolder": false
+    },
+    {
+      "id": "Ms.Flower's Clothes for masc V 6860 1",
+      "modFolder": "Ms.Flower's Clothes for masc V 6860 1",
+      "author": "FrauBlume",
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 6860,
+        "fileId": 78598,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6860?tab=files&file_id=78598"
+      },
+      "archive": {
+        "localFileName": "001_XL_tank_dino-6860-1-1716733307.zip",
+        "size": 1022216,
+        "sha256": "8486ab290011e73cede0070ed58eccd3f72a0bf34bcd0d6d63f040f10180161c"
+      },
+      "archives": [
+        {
+          "localFileName": "001_XL_tank_dino-6860-1-1716733307.zip",
+          "size": 1022216,
+          "sha256": "8486ab290011e73cede0070ed58eccd3f72a0bf34bcd0d6d63f040f10180161c",
+          "nexus": {
+            "game": "cyberpunk2077",
+            "modId": 6860,
+            "fileId": 78598,
+            "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6860?tab=files&file_id=78598"
+          }
+        },
+        {
+          "localFileName": "002_XL_suspenders_suit-6860-1-1716733434.zip",
+          "size": 943076,
+          "sha256": "ec5aaf1ffaba4a845a20f3caf0a0e71c6bfb85e1e8a9cd2bdbc1b5d37c37bb14",
+          "nexus": {
+            "game": "cyberpunk2077",
+            "modId": 6860,
+            "fileId": 78599,
+            "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6860?tab=files&file_id=78599"
+          }
+        },
+        {
+          "localFileName": "003_XL_suspenders_casual-6860-1-1716733461.zip",
+          "size": 944638,
+          "sha256": "2b40d86407c7e190797491f5811fbf346e5bc4ba94b8c43598c183873351e059",
+          "nexus": {
+            "game": "cyberpunk2077",
+            "modId": 6860,
+            "fileId": 78600,
+            "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6860?tab=files&file_id=78600"
+          }
+        },
+        {
+          "localFileName": "005_XL_tank_low_cut-6860-1-1716733538.zip",
+          "size": 624509,
+          "sha256": "12173ee4ec9bdc86103d2ba107b0daad6dbe1903587fb744186330d84cfa86eb",
+          "nexus": {
+            "game": "cyberpunk2077",
+            "modId": 6860,
+            "fileId": 78602,
+            "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6860?tab=files&file_id=78602"
+          }
+        },
+        {
+          "localFileName": "006_XL_tank_low_cut_inside-6860-1-1716733579.zip",
+          "size": 599575,
+          "sha256": "ca6cfcf3b61aafa1315c287a4e252634238509561d906d006b8c56ecc59bb6d4",
+          "nexus": {
+            "game": "cyberpunk2077",
+            "modId": 6860,
+            "fileId": 78603,
+            "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6860?tab=files&file_id=78603"
+          }
+        },
+        {
+          "localFileName": "007_XL_pants_tight_transparent-6860-1-1716733627.zip",
+          "size": 1317011,
+          "sha256": "04c6a16696da94872e02f7e3cdfafde8f7b96668bb59ce122b148d5c923316ca",
+          "nexus": {
+            "game": "cyberpunk2077",
+            "modId": 6860,
+            "fileId": 78604,
+            "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6860?tab=files&file_id=78604"
+          }
+        },
+        {
+          "localFileName": "008_XL_pants_panties-6860-1-1716733648.zip",
+          "size": 224410,
+          "sha256": "497d70635ec9645226f401eee24d7ab8c189dd446f311b6ccfed43f4b0094a51",
+          "nexus": {
+            "game": "cyberpunk2077",
+            "modId": 6860,
+            "fileId": 78606,
+            "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6860?tab=files&file_id=78606"
+          }
+        },
+        {
+          "localFileName": "009_XL_tank_nipple_pasties-6860-1-1716733875.zip",
+          "size": 402414,
+          "sha256": "ad70558aadfbae0f21d8c0713c7d63f764e2fe7afad6b346d2150160cf902841",
+          "nexus": {
+            "game": "cyberpunk2077",
+            "modId": 6860,
+            "fileId": 78607,
+            "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6860?tab=files&file_id=78607"
+          }
+        },
+        {
+          "localFileName": "010_XL_shirt_vest_valentino-6860-1-1716733906.zip",
+          "size": 1899024,
+          "sha256": "5c8416b9713c8f2e7f32b0b5e43ff01bc2e654c8af3f51649d80d7f571409436",
+          "nexus": {
+            "game": "cyberpunk2077",
+            "modId": 6860,
+            "fileId": 78609,
+            "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6860?tab=files&file_id=78609"
+          }
+        },
+        {
+          "localFileName": "012_XL_jewlery_necklace-6860-1-1716734023.zip",
+          "size": 460368,
+          "sha256": "9fb6e44d01054973a6de9acc6be130e1c6a0346347a11d61d6a991751f583cb6",
+          "nexus": {
+            "game": "cyberpunk2077",
+            "modId": 6860,
+            "fileId": 78611,
+            "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6860?tab=files&file_id=78611"
+          }
+        },
+        {
+          "localFileName": "013_XL_jewlery_earrings_cross-6860-1-1716734075.zip",
+          "size": 492684,
+          "sha256": "3aababd953ebbab67572fb34280f4e450b383e23293659c2f84bdebc2041c7f9",
+          "nexus": {
+            "game": "cyberpunk2077",
+            "modId": 6860,
+            "fileId": 78612,
+            "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6860?tab=files&file_id=78612"
+          }
+        },
+        {
+          "localFileName": "014_XL_vest_dino-6860-1-1716734260.zip",
+          "size": 4778001,
+          "sha256": "720beb3968f3106733e4bdb181d2e6ba5c06b0572c54257a78dea2538ca5d835",
+          "nexus": {
+            "game": "cyberpunk2077",
+            "modId": 6860,
+            "fileId": 78613,
+            "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6860?tab=files&file_id=78613"
+          }
+        },
+        {
+          "localFileName": "019_XL_item_gun_harness-6860-1-1716734325.zip",
+          "size": 3424568,
+          "sha256": "35f990b4c86232d760e3a4501e53d812db2bb0a385fb77a1a61b0b5d10c0aa55",
+          "nexus": {
+            "game": "cyberpunk2077",
+            "modId": 6860,
+            "fileId": 78615,
+            "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6860?tab=files&file_id=78615"
+          }
+        },
+        {
+          "localFileName": "024_XL_jewlery_signet_rings-6860-1-1716734477.zip",
+          "size": 583294,
+          "sha256": "0703cd91b21addf9eda60c37eebe6471cddfa26ecaf38ae6368333423380fce3",
+          "nexus": {
+            "game": "cyberpunk2077",
+            "modId": 6860,
+            "fileId": 78618,
+            "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6860?tab=files&file_id=78618"
+          }
+        }
+      ],
+      "install": {
+        "type": "files",
+        "map": [
+          [
+            "0/archive/pc/mod/MsFlower_XL_tank_dino.archive",
+            "archive/pc/mod/MsFlower_XL_tank_dino.archive"
+          ],
+          [
+            "0/archive/pc/mod/MsFlower_XL_tank_dino.xl",
+            "archive/pc/mod/MsFlower_XL_tank_dino.xl"
+          ],
+          [
+            "0/item_codes.txt",
+            "item_codes.txt"
+          ],
+          [
+            "0/r6/tweaks/MsFlower_XL/XL_tank_dino.yaml",
+            "r6/tweaks/MsFlower_XL/XL_tank_dino.yaml"
+          ],
+          [
+            "1/archive/pc/mod/MsFlower_XL_suspenders_suit.archive",
+            "archive/pc/mod/MsFlower_XL_suspenders_suit.archive"
+          ],
+          [
+            "1/archive/pc/mod/MsFlower_XL_suspenders_suit.xl",
+            "archive/pc/mod/MsFlower_XL_suspenders_suit.xl"
+          ],
+          [
+            "1/r6/tweaks/MsFlower_XL/XL_suspenders_suit.yaml",
+            "r6/tweaks/MsFlower_XL/XL_suspenders_suit.yaml"
+          ],
+          [
+            "2/archive/pc/mod/MsFlower_XL_suspenders_casual.archive",
+            "archive/pc/mod/MsFlower_XL_suspenders_casual.archive"
+          ],
+          [
+            "2/archive/pc/mod/MsFlower_XL_suspenders_casual.xl",
+            "archive/pc/mod/MsFlower_XL_suspenders_casual.xl"
+          ],
+          [
+            "2/r6/tweaks/MsFlower_XL/XL_suspenders_casual.yaml",
+            "r6/tweaks/MsFlower_XL/XL_suspenders_casual.yaml"
+          ],
+          [
+            "3/archive/pc/mod/MsFlower_XL_tank_low_cut.archive",
+            "archive/pc/mod/MsFlower_XL_tank_low_cut.archive"
+          ],
+          [
+            "3/archive/pc/mod/MsFlower_XL_tank_low_cut.xl",
+            "archive/pc/mod/MsFlower_XL_tank_low_cut.xl"
+          ],
+          [
+            "3/r6/tweaks/MsFlower_XL/XL_tank_low_cut.yaml",
+            "r6/tweaks/MsFlower_XL/XL_tank_low_cut.yaml"
+          ],
+          [
+            "4/archive/pc/mod/MsFlower_XL_tank_low_cut_inside.archive",
+            "archive/pc/mod/MsFlower_XL_tank_low_cut_inside.archive"
+          ],
+          [
+            "4/archive/pc/mod/MsFlower_XL_tank_low_cut_inside.xl",
+            "archive/pc/mod/MsFlower_XL_tank_low_cut_inside.xl"
+          ],
+          [
+            "4/r6/tweaks/MsFlower_XL/XL_tank_low_cut_inside.yaml",
+            "r6/tweaks/MsFlower_XL/XL_tank_low_cut_inside.yaml"
+          ],
+          [
+            "5/archive/pc/mod/MsFlower_XL_pants_tight_transparent.archive",
+            "archive/pc/mod/MsFlower_XL_pants_tight_transparent.archive"
+          ],
+          [
+            "5/archive/pc/mod/MsFlower_XL_pants_tight_transparent.xl",
+            "archive/pc/mod/MsFlower_XL_pants_tight_transparent.xl"
+          ],
+          [
+            "5/r6/tweaks/MsFlower_XL/XL_pants_tight_transparent.yaml",
+            "r6/tweaks/MsFlower_XL/XL_pants_tight_transparent.yaml"
+          ],
+          [
+            "6/archive/pc/mod/MsFlower_XL_pants_panties.archive",
+            "archive/pc/mod/MsFlower_XL_pants_panties.archive"
+          ],
+          [
+            "6/archive/pc/mod/MsFlower_XL_pants_panties.xl",
+            "archive/pc/mod/MsFlower_XL_pants_panties.xl"
+          ],
+          [
+            "6/r6/tweaks/MsFlower_XL/XL_pants_panties.yaml",
+            "r6/tweaks/MsFlower_XL/XL_pants_panties.yaml"
+          ],
+          [
+            "7/archive/pc/mod/MsFlower_XL_tank_nipple_pasties.archive",
+            "archive/pc/mod/MsFlower_XL_tank_nipple_pasties.archive"
+          ],
+          [
+            "7/archive/pc/mod/MsFlower_XL_tank_nipple_pasties.xl",
+            "archive/pc/mod/MsFlower_XL_tank_nipple_pasties.xl"
+          ],
+          [
+            "7/r6/tweaks/MsFlower_XL/XL_tank_nipple_pasties.yaml",
+            "r6/tweaks/MsFlower_XL/XL_tank_nipple_pasties.yaml"
+          ],
+          [
+            "8/archive/pc/mod/MsFlower_XL_shirt_vest_valentino.archive",
+            "archive/pc/mod/MsFlower_XL_shirt_vest_valentino.archive"
+          ],
+          [
+            "8/archive/pc/mod/MsFlower_XL_shirt_vest_valentino.xl",
+            "archive/pc/mod/MsFlower_XL_shirt_vest_valentino.xl"
+          ],
+          [
+            "8/r6/tweaks/MsFlower_XL/xl_shirt_vest_valentino.yaml",
+            "r6/tweaks/MsFlower_XL/xl_shirt_vest_valentino.yaml"
+          ],
+          [
+            "9/archive/pc/mod/MsFlower_XL_jewlery_necklace_02.archive",
+            "archive/pc/mod/MsFlower_XL_jewlery_necklace_02.archive"
+          ],
+          [
+            "9/archive/pc/mod/MsFlower_XL_jewlery_necklace_02.xl",
+            "archive/pc/mod/MsFlower_XL_jewlery_necklace_02.xl"
+          ],
+          [
+            "9/r6/tweaks/MsFlower_XL/XL_jewlery_necklace_02.yaml",
+            "r6/tweaks/MsFlower_XL/XL_jewlery_necklace_02.yaml"
+          ],
+          [
+            "10/archive/pc/mod/MsFlower_XL_jewlery_earrings_cross.archive",
+            "archive/pc/mod/MsFlower_XL_jewlery_earrings_cross.archive"
+          ],
+          [
+            "10/archive/pc/mod/MsFlower_XL_jewlery_earrings_cross.xl",
+            "archive/pc/mod/MsFlower_XL_jewlery_earrings_cross.xl"
+          ],
+          [
+            "10/r6/tweaks/MsFlower_XL/XL_jewlery_earrings_cross.yaml",
+            "r6/tweaks/MsFlower_XL/XL_jewlery_earrings_cross.yaml"
+          ],
+          [
+            "11/archive/pc/mod/MsFlower_XL_vest_dino.archive",
+            "archive/pc/mod/MsFlower_XL_vest_dino.archive"
+          ],
+          [
+            "11/archive/pc/mod/MsFlower_XL_vest_dino.xl",
+            "archive/pc/mod/MsFlower_XL_vest_dino.xl"
+          ],
+          [
+            "11/r6/tweaks/MsFlower_XL/XL_vest_dino.yaml",
+            "r6/tweaks/MsFlower_XL/XL_vest_dino.yaml"
+          ],
+          [
+            "12/archive/pc/mod/MsFlower_XL_item_gun_harness.archive",
+            "archive/pc/mod/MsFlower_XL_item_gun_harness.archive"
+          ],
+          [
+            "12/archive/pc/mod/MsFlower_XL_item_gun_harness.xl",
+            "archive/pc/mod/MsFlower_XL_item_gun_harness.xl"
+          ],
+          [
+            "12/r6/tweaks/MsFlower_XL/xl_item_gun_harness.yaml",
+            "r6/tweaks/MsFlower_XL/xl_item_gun_harness.yaml"
+          ],
+          [
+            "13/archive/pc/mod/MsFlower_XL_jewlery_signet_ring.archive",
+            "archive/pc/mod/MsFlower_XL_jewlery_signet_ring.archive"
+          ],
+          [
+            "13/archive/pc/mod/MsFlower_XL_jewlery_signet_ring.xl",
+            "archive/pc/mod/MsFlower_XL_jewlery_signet_ring.xl"
+          ],
+          [
+            "13/r6/tweaks/MsFlower_XL/xl_jewlery_signet_ring.yaml",
+            "r6/tweaks/MsFlower_XL/xl_jewlery_signet_ring.yaml"
+          ]
+        ],
+        "fomod": false,
+        "fileCount": 43,
+        "perArchiveFolders": true
+      },
+      "displayName": {
+        "ru": "Ms.Flower's Clothes for masc V 6860 1",
+        "en": "Ms.Flower's Clothes for masc V 6860 1"
+      }
+    },
+    {
+      "id": "Bodysuit 6663 1.2.1",
+      "modFolder": "Bodysuit 6663 1.2.1",
+      "author": "Hyst",
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 6663,
+        "fileId": 145236,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6663?tab=files&file_id=145236"
+      },
+      "archive": {
+        "localFileName": "Bodysuit XL-6663-1-2-1-1778720753.zip",
+        "size": 3625947,
+        "sha256": "2a766fa1b731b1b4e032be8daad22394e1595a3804938f1a3538d22d2766f2dc"
+      },
+      "install": {
+        "type": "files",
+        "map": [
+          [
+            "archive/pc/mod/Hyst_Bodysuit_XL.archive",
+            "archive/pc/mod/Hyst_Bodysuit_XL.archive"
+          ],
+          [
+            "archive/pc/mod/hyst_bodysuitsleeve_XL.xl",
+            "archive/pc/mod/hyst_bodysuitsleeve_XL.xl"
+          ],
+          [
+            "r6/tweaks/hyst_bodysuit.yaml",
+            "r6/tweaks/hyst_bodysuit.yaml"
+          ]
+        ],
+        "fomod": false,
+        "fileCount": 3
+      },
+      "displayName": {
+        "ru": "Bodysuit 6663 1.2.1",
+        "en": "Bodysuit 6663 1.2.1"
+      }
+    },
+    {
+      "id": "Fishnet Tights V2 7386 3.0.2",
+      "modFolder": "Fishnet Tights V2 7386 3.0.2",
+      "author": "Hyst",
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 7386,
+        "fileId": 144361,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/7386?tab=files&file_id=144361"
+      },
+      "archive": {
+        "localFileName": "Fishnet Thighs - Archive XL-7386-3-0-2-1778028096.zip",
+        "size": 11233343,
+        "sha256": "c855961039c96f15464d9e6614cca4f13812615c97071b3421a95220e62b0bc9"
+      },
+      "install": {
+        "type": "files",
+        "map": [
+          [
+            "archive/pc/mod/Hyst_Fishnet_Tights_XL.archive",
+            "archive/pc/mod/Hyst_Fishnet_Tights_XL.archive"
+          ],
+          [
+            "archive/pc/mod/hyst_fishnet_tights_XL.xl",
+            "archive/pc/mod/hyst_fishnet_tights_XL.xl"
+          ],
+          [
+            "r6/tweaks/hyst_fishnet_tights.yaml",
+            "r6/tweaks/hyst_fishnet_tights.yaml"
+          ]
+        ],
+        "fomod": false,
+        "fileCount": 3
+      },
+      "displayName": {
+        "ru": "Fishnet Tights V2 7386 3.0.2",
+        "en": "Fishnet Tights V2 7386 3.0.2"
+      }
+    },
+    {
+      "id": "Hyst x Angy - Erotic Lace Lingerie Suit Bustier Bra and Pant 9317 1",
+      "modFolder": "Hyst x Angy - Erotic Lace Lingerie Suit Bustier Bra and Pant 9317 1",
+      "author": "xBaebsae and Hyst",
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 9317,
+        "fileId": 49718,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/9317?tab=files&file_id=49718"
+      },
+      "archive": {
+        "localFileName": "Hyst x Angy - Erotic Lingerie Set-9317-1-1695853084.zip",
+        "size": 30903765,
+        "sha256": "d91217742d6dcc784086d56282423c67cf69c8346ecb247153fd767746f8cf9e"
+      },
+      "install": {
+        "type": "files",
+        "map": [
+          [
+            "archive/pc/mod/HystXAngy_Erotic_Lingerie_Suit.archive",
+            "archive/pc/mod/HystXAngy_Erotic_Lingerie_Suit.archive"
+          ],
+          [
+            "archive/pc/mod/HystXAngy_Erotic_Lingerie_Suit.xl",
+            "archive/pc/mod/HystXAngy_Erotic_Lingerie_Suit.xl"
+          ],
+          [
+            "r6/tweaks/xbaebsae/HystXAngy_Erotic_Lingerie_Suit.yaml",
+            "r6/tweaks/xbaebsae/HystXAngy_Erotic_Lingerie_Suit.yaml"
+          ]
+        ],
+        "fomod": false,
+        "fileCount": 3
+      },
+      "displayName": {
+        "ru": "Hyst x Angy - Erotic Lace Lingerie Suit Bustier Bra and Pant 9317 1",
+        "en": "Hyst x Angy - Erotic Lace Lingerie Suit Bustier Bra and Pant 9317 1"
+      }
+    },
+    {
+      "id": "Latex Fishnet Suit 12542 1.2",
+      "modFolder": "Latex Fishnet Suit 12542 1.2",
+      "author": "Hyst",
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 12542,
+        "fileId": 144535,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/12542?tab=files&file_id=144535"
+      },
+      "archive": {
+        "localFileName": "Latex Fishnet Suit XL-12542-1-2-1778158190.zip",
+        "size": 5320197,
+        "sha256": "5026e60e92417284779428181e23b187fb4b87e1edf76c0204ea53e9d2fbf1fd"
+      },
+      "install": {
+        "type": "files",
+        "map": [
+          [
+            "Items codes.txt",
+            "Items codes.txt"
+          ],
+          [
+            "archive/pc/mod/Hyst_Latex_Fishnet_Suit_XL.archive",
+            "archive/pc/mod/Hyst_Latex_Fishnet_Suit_XL.archive"
+          ],
+          [
+            "archive/pc/mod/hyst_latex_fishnet_suit.xl",
+            "archive/pc/mod/hyst_latex_fishnet_suit.xl"
+          ],
+          [
+            "r6/tweaks/hyst_latex_fishnet_suit.yaml",
+            "r6/tweaks/hyst_latex_fishnet_suit.yaml"
+          ]
+        ],
+        "fomod": false,
+        "fileCount": 4
+      },
+      "displayName": {
+        "ru": "Latex Fishnet Suit 12542 1.2",
+        "en": "Latex Fishnet Suit 12542 1.2"
+      }
+    },
+    {
+      "id": "Nola Dreamer's fishnet pants and top with nipple stickers 6529 1.4",
+      "modFolder": "Nola Dreamer's fishnet pants and top with nipple stickers 6529 1.4",
+      "author": "NolaDreamer",
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 6529,
+        "fileId": 122704,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6529?tab=files&file_id=122704"
+      },
+      "archive": {
+        "localFileName": "ND_fishnet_top_pants_and_nipple_stickers_FemV-6529-1-4-1758912715.zip",
+        "size": 24483505,
+        "sha256": "051527e85b79726412f144cd5873daf8a56d770c07eb95dd5f34d36db76b4f90"
+      },
+      "install": {
+        "type": "files",
+        "map": [
+          [
+            "ND_fishnet_top_pants_and_nipple_stickers Item_codes.txt",
+            "ND_fishnet_top_pants_and_nipple_stickers Item_codes.txt"
+          ],
+          [
+            "archive/pc/mod/ND_fishnet_top_and_pants_FemV.archive",
+            "archive/pc/mod/ND_fishnet_top_and_pants_FemV.archive"
+          ],
+          [
+            "archive/pc/mod/ND_nipple_stickers_FemV.archive",
+            "archive/pc/mod/ND_nipple_stickers_FemV.archive"
+          ],
+          [
+            "archive/pc/mod/nd_fishnet_top_pants_XL.xl",
+            "archive/pc/mod/nd_fishnet_top_pants_XL.xl"
+          ],
+          [
+            "archive/pc/mod/nd_nipple_stickers_XL.xl",
+            "archive/pc/mod/nd_nipple_stickers_XL.xl"
+          ],
+          [
+            "r6/tweaks/nola_dreamer/nd_fishnet_top_pants_XL.yaml",
+            "r6/tweaks/nola_dreamer/nd_fishnet_top_pants_XL.yaml"
+          ],
+          [
+            "r6/tweaks/nola_dreamer/nd_nipple_stickers_XL.yaml",
+            "r6/tweaks/nola_dreamer/nd_nipple_stickers_XL.yaml"
+          ]
+        ],
+        "fomod": false,
+        "fileCount": 7
+      },
+      "displayName": {
+        "ru": "Nola Dreamer's fishnet pants and top with nipple stickers 6529 1.4",
+        "en": "Nola Dreamer's fishnet pants and top with nipple stickers 6529 1.4"
+      }
+    },
+    {
+      "id": "Peachu Lingerie Suit 6963 1.1",
+      "modFolder": "Peachu Lingerie Suit 6963 1.1",
+      "author": "Hyst",
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 6963,
+        "fileId": 79978,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6963?tab=files&file_id=79978"
+      },
+      "archive": {
+        "localFileName": "Peachu Lingerie Suit - Archive XL-6963-1-1-1718217225.zip",
+        "size": 36863674,
+        "sha256": "509d7a894fdab15e75b1bb0afa0d981ddac7d73e326ab5f1f276eaf8e5597e06"
+      },
+      "install": {
+        "type": "files",
+        "map": [
+          [
+            "archive/pc/mod/Hyst_Peachu_Lingerie_suit_XL.archive",
+            "archive/pc/mod/Hyst_Peachu_Lingerie_suit_XL.archive"
+          ],
+          [
+            "archive/pc/mod/peachu_lingerie_suit_XL.xl",
+            "archive/pc/mod/peachu_lingerie_suit_XL.xl"
+          ],
+          [
+            "r6/tweaks/peachu_xl/peachu_lingerie_suit.yaml",
+            "r6/tweaks/peachu_xl/peachu_lingerie_suit.yaml"
+          ]
+        ],
+        "fomod": false,
+        "fileCount": 3
+      },
+      "displayName": {
+        "ru": "Peachu Lingerie Suit 6963 1.1",
+        "en": "Peachu Lingerie Suit 6963 1.1"
+      }
+    },
+    {
+      "id": "Peachu Swimsuit 6926 1.1",
+      "modFolder": "Peachu Swimsuit 6926 1.1",
+      "author": "Hyst",
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 6926,
+        "fileId": 79770,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6926?tab=files&file_id=79770"
+      },
+      "archive": {
+        "localFileName": "Peachu Swimsuit - Archive XL-6926-1-1-1717944255.zip",
+        "size": 63847348,
+        "sha256": "a472475c9570a8bfd668629f689a2857d0b94f03bf1eeafee55a267e60f0b1ea"
+      },
+      "install": {
+        "type": "files",
+        "map": [
+          [
+            "archive/pc/mod/Peachu_Hyst_Swimsuit_XL.archive",
+            "archive/pc/mod/Peachu_Hyst_Swimsuit_XL.archive"
+          ],
+          [
+            "archive/pc/mod/peachu_swimsuit_XL.xl",
+            "archive/pc/mod/peachu_swimsuit_XL.xl"
+          ],
+          [
+            "r6/tweaks/peachu_xl/peachu_swimsuit.yaml",
+            "r6/tweaks/peachu_xl/peachu_swimsuit.yaml"
+          ]
+        ],
+        "fomod": false,
+        "fileCount": 3
+      },
+      "displayName": {
+        "ru": "Peachu Swimsuit 6926 1.1",
+        "en": "Peachu Swimsuit 6926 1.1"
+      }
+    },
+    {
+      "id": "Thigh High Boots Latex 6334 1.2",
+      "modFolder": "Thigh High Boots Latex 6334 1.2",
+      "author": "Hyst",
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 6334,
+        "fileId": 144931,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6334?tab=files&file_id=144931"
+      },
+      "archive": {
+        "localFileName": "Thigh High Boots Latex - Archive XL-6334-1-2-1778507580.zip",
+        "size": 1302311,
+        "sha256": "96b10eb2d6179ed730ecda214d164e2dfbd995e2dbe9dda565812c8f8f493f22"
+      },
+      "install": {
+        "type": "files",
+        "map": [
+          [
+            "archive/pc/mod/Hyst_Thigh_high_boots_latex_XL.archive",
+            "archive/pc/mod/Hyst_Thigh_high_boots_latex_XL.archive"
+          ],
+          [
+            "archive/pc/mod/hyst_highboots_XL.xl",
+            "archive/pc/mod/hyst_highboots_XL.xl"
+          ],
+          [
+            "r6/tweaks/hyst_highboots.yaml",
+            "r6/tweaks/hyst_highboots.yaml"
+          ]
+        ],
+        "fomod": false,
+        "fileCount": 3
+      },
+      "displayName": {
+        "ru": "Thigh High Boots Latex 6334 1.2",
+        "en": "Thigh High Boots Latex 6334 1.2"
+      }
+    },
+    {
+      "id": "Fishnet Turtle Neck Suit 6824 1.2",
+      "modFolder": "Fishnet Turtle Neck Suit 6824 1.2",
+      "author": "Hyst",
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 6824,
+        "fileId": 144533,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/6824?tab=files&file_id=144533"
+      },
+      "archive": {
+        "localFileName": "Turtleneck Suit - Archive XL-6824-1-2-1778156546.zip",
+        "size": 3988838,
+        "sha256": "a6e8337e28f6d30bb7048f10f27375a4bd505dbe6617c0251437f63e2077700b"
+      },
+      "install": {
+        "type": "files",
+        "map": [
+          [
+            "archive/pc/mod/Hyst_Turtleneck_suit_XL.archive",
+            "archive/pc/mod/Hyst_Turtleneck_suit_XL.archive"
+          ],
+          [
+            "archive/pc/mod/hyst_turtleneck_suit.xl",
+            "archive/pc/mod/hyst_turtleneck_suit.xl"
+          ],
+          [
+            "r6/tweaks/hyst_turtleneck_suit.yaml",
+            "r6/tweaks/hyst_turtleneck_suit.yaml"
+          ]
+        ],
+        "fomod": false,
+        "fileCount": 3
+      },
+      "displayName": {
+        "ru": "Fishnet Turtle Neck Suit 6824 1.2",
+        "en": "Fishnet Turtle Neck Suit 6824 1.2"
+      }
+    },
+    {
+      "id": "Tony Adult Store 2 (Virtual Atelier) V4.4 28555 4.4 2026",
+      "modFolder": "Tony Adult Store 2 (Virtual Atelier) V4.4 28555 4.4 2026",
+      "author": "Tonydiz",
+      "nexus": {
+        "game": "cyberpunk2077",
+        "modId": 28555,
+        "fileId": 173893,
+        "filePage": "https://www.nexusmods.com/cyberpunk2077/mods/28555?tab=files&file_id=173893"
+      },
+      "archive": {
+        "localFileName": "Tony Adult Store 2 (Virtual Atelier) V4.4 28555 4.4 2026-11-05T06-39Z Z0ER0Bw74.zip",
+        "size": 36077,
+        "sha256": "a64a1b9c48e6b24ec2a094f954c8e590c33ed639b05e4b77bd45cba7ee05a4a7"
+      },
+      "install": {
+        "type": "files",
+        "map": [
+          [
+            "archive/pc/mod/Tony_adult_store_2_(Virtual_Atelier).archive",
+            "archive/pc/mod/Tony_adult_store_2_(Virtual_Atelier).archive"
+          ],
+          [
+            "r6/scripts/TonydizAdultStore2-atelier-store.reds",
+            "r6/scripts/TonydizAdultStore2-atelier-store.reds"
+          ]
+        ],
+        "fomod": false,
+        "fileCount": 2
+      },
+      "displayName": {
+        "ru": "Tony Adult Store 2 (Virtual Atelier) V4.4 28555 4.4 2026",
+        "en": "Tony Adult Store 2 (Virtual Atelier) V4.4 28555 4.4 2026"
+      },
+      "dependsOn": [
+        "Virtual Atelier 2987 1.6.4 2026"
+      ]
+    }
+  ]
+}

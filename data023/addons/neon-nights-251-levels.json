@@ -1,0 +1,4467 @@
+{
+  "modlistId": "neon-nights-251",
+  "schema": 1,
+  "minList": "0.1.14",
+  "gpu": {
+    "vramGb": [
+      8,
+      12
+    ],
+    "gameMinVramGb": 6,
+    "minVramGb": 8,
+    "high": [
+      "RTX 2080 Ti",
+      "RTX 3060 Ti",
+      "RTX 3070",
+      "RTX 3080",
+      "RTX 3090",
+      "RTX 4060 Ti",
+      "RTX 4070",
+      "RTX 4080",
+      "RTX 4090",
+      "RTX 5060 Ti",
+      "RTX 5070",
+      "RTX 5080",
+      "RTX 5090",
+      "RX 6700",
+      "RX 6750",
+      "RX 6800",
+      "RX 6900",
+      "RX 6950",
+      "RX 7700",
+      "RX 7800",
+      "RX 7900",
+      "RX 9060 XT",
+      "RX 9070",
+      "Arc B580"
+    ],
+    "mid": [
+      "RTX 2060 SUPER",
+      "RTX 2070",
+      "RTX 2080",
+      "RTX 3060",
+      "RTX 4060",
+      "RTX 5050",
+      "RTX 5060",
+      "RX 5700",
+      "RX 6600",
+      "RX 6650",
+      "RX 7600",
+      "RX 9060",
+      "Arc A750",
+      "Arc A770",
+      "Arc B570"
+    ],
+    "low": [
+      "GTX 9",
+      "GTX 10",
+      "GTX 16",
+      "RTX 2060",
+      "RTX 3050",
+      "RX 4",
+      "RX 5",
+      "RX 6400",
+      "RX 6500",
+      "Arc A3",
+      "Arc A5",
+      "Radeon Graphics",
+      "UHD Graphics",
+      "Iris"
+    ],
+    "laptopKeep": [
+      "RTX 3080",
+      "RTX 4080",
+      "RTX 4090",
+      "RTX 5070 Ti",
+      "RTX 5080",
+      "RTX 5090"
+    ]
+  },
+  "cpu": [
+    {
+      "threads": 8,
+      "ramGb": 16,
+      "intelGen": 8,
+      "ryzen": 3000
+    },
+    {
+      "threads": 12,
+      "ramGb": 24
+    }
+  ],
+  "steps": {
+    "(AMM) SOLO": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "-CMB- 31975 0.06.0 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "105.1 SyberLilly FM": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "FunkyRadio 1.0.1 (FunkyPlay 19.12)"
+      ]
+    },
+    "808.9 Afterworks Radio": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "FunkyRadio 1.0.1 (FunkyPlay 19.12)"
+      ]
+    },
+    "Action Pose Pack 8698 1.01 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Actual Chrome Compression 14044 1.0.0 (11.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Ad System Overhaul 41617 1.1.0 (upd 22.12b)": {
+      "g": 2,
+      "p": 2,
+      "safe": true,
+      "look": true,
+      "load": [
+        2,
+        2,
+        2,
+        0
+      ]
+    },
+    "Advanced Crash Reporter 1.7.0 (2.51 15.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "afterlife unit a - apartment 28425 2 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Air Traffic Fix": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "AldecaldosHighStakes": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Alex Romanced 30777 2.0.1 2026": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "All Guns": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "All in One": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "All Vehicles Can Steer": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Always First Equip 2557 2.2.3 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Input Loader 0.2.7 (2.51 15.12)"
+      ]
+    },
+    "Angy Pose Packs - Cute and Sexy": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Apartment Cats Corpo Plaza 6329 3.0.0 (11.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Apartment Cats Dogtown 10325 (10.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Apartment Cats Japantown 6493 (10.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Apartment Cats Northside 6379 3.0.0 (11.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Apartment Cats The Glen 6276 3.0.1 (11.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Apartments Enhanced - H10 addon 19521 2.04 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Apartments Enhanced - Japantown addon 19521 2.04 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Apartments Enhanced - Smartframe pack 19521 1.07 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Apartments Enhanced CORE - Install first 19521 2.04 2026": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "Apartments Enhanced Corpo Plaza Addon 19521 2.04 2026 upd 2.05 (10.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Appearance Menu Mod 790 2.17.0 2026": {
+      "load": [
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    "Arasaka Gymwear Top 4890 1.2 (beta251 18.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "NC Fashion Virtual Atelier 4805 10.1 (beta251 18.12)"
+      ]
+    },
+    "Asterina Hair - PHYSCIS ENABLED": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "AudioXL 33442 0.12.1 (upd 22.12b)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Authentic Shift 6823 (10.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Auto Drive Enhanced 23157 0.0.0.22 2026": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Input Loader 0.2.7 (2.51 15.12)"
+      ]
+    },
+    "Autoloot 5202 3.14.1 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Aventador SVJ 11176 (10.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "BDF_DRe_ArchV4_Mirrors": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Better Building Windows 7160 (10.12)": {
+      "g": 2,
+      "safe": true,
+      "look": true,
+      "load": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "Better Loot Markers 3486 1.4.1 2026": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Better Vehicle First Person 2202 1.4.3 (14.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Big Bun": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Bikes Edge 14719 (10.12)": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "Black Ledger 39933 1.0.5 (beta251 18.12)": {
+      "load": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    "Blur Begone - Optical Camo": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Bmw M1000RR": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "BMW M5 Competition F90 V1.101 37119 3 2026": {
+      "load": [
+        2,
+        1,
+        1,
+        0
+      ]
+    },
+    "BMW M8 10397 (10.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Bomber Jackets 19132 1.2 (male 22.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Bounty Contracts XP 37879 2.6.3 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Braided Bob": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Brainfunk radio": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "FunkyRadio 1.0.1 (FunkyPlay 19.12)"
+      ]
+    },
+    "Broken Screens And Signs Fix": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Browser Extension 10038 0.9.7 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "BrowserExtensionFramework": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Buttslinger Quickmelee": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "BV - Pressurelicious Pose Pack - 2.2": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Californication": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "CallList-VehicleDetailsOverlay-CET": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Cannot Remove Scope Fix 38949 1.0.0 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Canyon Fixes 25918 1.2.2 (14.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Capri2077 V1.4.0 36458 1.4.0 (upd 22.12)": {
+      "load": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "needs": [
+        "AudioXL 33442 0.12.1 (upd 22.12b)"
+      ]
+    },
+    "CC Fix - Remake": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "CCXL Sub Hair Pack - AllInOne": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "CET 1.39.2 - Game version 2.51 107 1.39.2 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "CET NPC Body Tweaks with Codeware Extensions 10458 2.2.6 2026": {
+      "p": 2,
+      "load": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Challenger Demon 12556 (10.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "ChunLi Hairs - PHYSCIS ENABLED": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Claire": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Classic Leather and Denim Jackets 16508 2.3 (male 22.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Claudette": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Clean Computer Wallpaper 13657 1.0 (11.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Clear Windows - Little Smearing 13497 2.5 2026": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Clothing Brands Virtual Ateliers 22968 1.1.0 2026": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Virtual Atelier 2987 1.6.4 2026"
+      ]
+    },
+    "Codeware 7780 1.22.4 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "Combat Vest 5033 1.1 (beta251 18.12)": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "NC Fashion Virtual Atelier 4805 10.1 (beta251 18.12)"
+      ]
+    },
+    "Commissioner Hair - PHYSCIS ENABLED": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Computer Anywhere": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Conflict Begone": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Cosplay Bright Eyes CCXL by protossvoid": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Crowd Gangers 38686 1.1.4 (upd 22.12)": {
+      "p": 3,
+      "load": [
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    "Crowd Props Restored 35285 1.0.2 (11.12)": {
+      "p": 2,
+      "load": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    "Crowd Seat Overlap Fix 34735 1.2.0 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Crowd Walks Restored 34789 1.0.1 (11.12)": {
+      "p": 2,
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Custom Perk Framework 26771 2.14 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Cyberpunk Story Quest Fixes 29152 1.23.1 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Cyber Sight 38193 0.5.0": {
+      "load": [
+        1,
+        1,
+        3,
+        1
+      ]
+    },
+    "Cyberware-EX 9429 1.7.0 2026 upd 1.7.2 (10.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "CyberwareEx-ExtendedMode": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Cyberware-EX 9429 1.7.0 2026 upd 1.7.2 (10.12)"
+      ]
+    },
+    "Dance Off 10615 1.2.0 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Dani Hair - PHYSCIS ENABLED": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Dash Fix 16272 1.0.1 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Deadeye And Optical Camo Crash Fix 41202 1.0.1 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Deceptious Bug Fixes 18318 1.4.3 2026": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Deceptious Quest Core 7831 3.3.4 (upd 22.12b)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Dedra Core 34882 1.13 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Devel Sixteen ver. A": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "DigitalVixenCore 28390 5.1.1 (upd 22.12)": {
+      "load": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "Input Loader 0.2.7 (2.51 15.12)",
+        "RedFunctions 32312 0.25.1 (upd 22.12b)",
+        "RedLogger 1.5.2 (2.51 15.12)",
+        "Redscript Config Framework 30726 3.4.3 (upd 22.12)"
+      ]
+    },
+    "Dirt Begone - 1.3.0d - DLSS": {
+      "safe": true,
+      "load": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "Diviner Drugs radio": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "FunkyRadio 1.0.1 (FunkyPlay 19.12)"
+      ]
+    },
+    "DMC_BTF_MainFile": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Dusty Virtual Atelier 14797 75 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Virtual Atelier 2987 1.6.4 2026"
+      ]
+    },
+    "Dynamic License Plates": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "DynamicNPCItems": {
+      "p": 3,
+      "load": [
+        1,
+        0,
+        2,
+        0
+      ]
+    },
+    "E3 Smart Windows 7026 1.2 (11.12)": {
+      "g": 2,
+      "look": true,
+      "load": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "Edgerunners Lucy NPC 9812 2.2 (beta251 18.12)": {
+      "load": [
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    "EKT_Preem_hair_Wingdeer_hair_Patch": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "EKT_Preem_hair_Wingdeer_hair_Patch_2": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Emmerick's Jacket 14356 1.3 (male 22.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Emo Wolfcut - CCXL": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Empty Store Checker 35634 2.0.0 2026": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Enable_Advert_Animations": {
+      "safe": true,
+      "load": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    "Enemy Melee Moves Unlocked 34153 1.0.0 (11.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Enhanced Air Traffic 20208 1.2.0 2026": {
+      "p": 3,
+      "load": [
+        1,
+        1,
+        2,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Enhanced Craft 4378 4.2.0 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Input Loader 0.2.7 (2.51 15.12)"
+      ]
+    },
+    "Equipment-EX 6945 1.3.3 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Expanded Dual Wielding - IFP patch 35626 1 2026": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Expanded Dual Wielding 35626 3.8 2026": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Extra Iconics 15889 (10.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Eyes LOD Fix - No more disappearing eyes": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Find-EX 8340 1.2.0 (11.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Fire and Explosions 15205 (10.12)": {
+      "safe": true,
+      "load": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "Firestarter Escape Scene Fix 41215 1.0.0 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FlowerShop 6852 1.12.12 (male 22.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Virtual Atelier 2987 1.6.4 2026"
+      ]
+    },
+    "Fluff Vendor Fixes 27795 1.1.2 (11.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Ford Mustang GT Fastback 2p2": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "FrameFlow CPU V": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Freight Trains Unlocked (2.5-2.51) 39532 1.0.1 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Fresh Start 18223 1.6.2 (upd 22.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyBlastGuard 1.0.0 (FunkyPlay 19.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyBlinkers 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyBodyShield 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyBoltShot 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyBuffTimers 1.0.1 (FunkyPlay 27.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyBurnCrit 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyCallCar 1.2.0 (FunkyPlay 22.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyCalmCrowd 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyCarBrandIcon 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyCarExit 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyCetTidy 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "FunkyChopDocs 1.1.0 (FunkyPlay 27.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyClearGlass 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyCrowdLooks 1.1.0 (FunkyPlay 23.12)": {
+      "g": 2,
+      "p": 3,
+      "load": [
+        2,
+        1,
+        2,
+        1
+      ]
+    },
+    "FunkyCyberCapacity 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyDodgeStamina 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyEddiesPopup 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyEyeInTheSky 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyFinisherCamera 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyFinisherGrace 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyFinisherRagdoll 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyFirstPerson 1.1.0 (FunkyPlay 25.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyFootsteps 1.0.0 (FunkyPlay 12.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyGangPolice 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyHeadlights 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyKerenzikovThrow 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "FunkyKeys Merc Protocol (beta251 18.12)": {
+      "p": 2,
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Merc Protocol - Perk Gameplay Expansion 26751 2.13 2026"
+      ]
+    },
+    "FunkyMapFix 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyMapTravel 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyMarkerGuard 1.0.0 (FunkyPlay 19.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyObliterate 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyRadio 1.0.1 (FunkyPlay 19.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyRadioPort 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyReadShards 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "FunkyReconGrenade 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyRespec 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkySandyRate 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkySearch 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkySecondHeart 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkySleeves 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyStability 0.3.0 (FunkyPlay 22.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyStackSlider 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyStaminaFps 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "FunkyTrueLight 0.1.0 (test 15.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "FunkyVoice 1.1.2 (FunkyPlay 27.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FunkyVoice Capricorn patch 1.0.0 (FunkyPlay 19.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "FunkyVoice 1.1.2 (FunkyPlay 27.12)"
+      ]
+    },
+    "FunkyWeight 1.0.0 (FunkyPlay 13.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Fuyutsuki Edgerunner V2.0.1 40335 2.0.1 (upd 22.12b)": {
+      "load": [
+        2,
+        1,
+        1,
+        0
+      ]
+    },
+    "Gambling Props": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Gambling System - Roulette 15450 1.1.4 2026": {
+      "p": 2,
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "gambling-system-blackjack 19575 1.1.5 2026": {
+      "p": 2,
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Glam Blowout": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Go on a Date": {
+      "p": 2,
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Go on a Date (Panam)": {
+      "p": 2,
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "DigitalVixenCore 28390 5.1.1 (upd 22.12)"
+      ]
+    },
+    "Gonk Fixes 2.51 38107 1.6 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Gorilla Arms Aerial Takedown Fix 34044 1.0.1 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Grenade Trajectory Preview Fix 40560 1.0.0 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Gripped Up - VanillaPlus": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "H10 Reward Crates Fix 41020 1.0.1 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Hair Profiles CCXL 1.02": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Heres Johnny 13779 1.1.2 (11.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Hime Long Jelly - CCXL": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Hime Medium - CCXL": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "HUD Painter 14935 1.4.1 2026": {
+      "load": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "needs": [
+        "RedData 0.12.0 (2.51 15.12)",
+        "RedFileSystem 0.17.0 (2.51 15.12)"
+      ]
+    },
+    "HunterFM": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "FunkyRadio 1.0.1 (FunkyPlay 19.12)"
+      ]
+    },
+    "Hyst_NPCs_Enhancement 9887 1.0.4 2026": {
+      "load": [
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    "I Touch Myself - Pose Pack - AMM": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Iconic Hair": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Immersive Air Traffic (2.5) 39414 1.1.2 (upd 22.12)": {
+      "p": 2,
+      "load": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "Immersive Bartenders": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Immersive Bartenders - Dogtown": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Immersive Cockpits Realistic version": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Immersive Fixers": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Immersive Food Vendors": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Immersive Food Vendors - Dogtown": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Immersive Night City Fixes 20588 0.39 (beta251 18.12)": {
+      "load": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "Immersive Night City Fixes CORE 27040 1.5 2026": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Immersive Rippers - Dogtown 10255 1.3.2 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Immersive Rippers 7064 2.6.2 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Immersive Timeskip 5115 2.2.3 2026": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Input Loader 0.2.7 (2.51 15.12)"
+      ]
+    },
+    "Immersive Vik": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "InplaceSectorsNulled 14197 0.14 2026": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "Input Loader 0.2.7 (2.51 15.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Inventory Adjustments Hub 19632 1.5.1 (11.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Jason Foreman Door Fix 39110 1.0.0 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Jess Hair": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Judy Enhanced Body with 4K Texture": {
+      "load": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "Judy Romanced Enhanced": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Kabuki Gun Range Enhanced 13466 1.3.1 (11.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "KAFU UI for HUD Painter": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Kala's Eyes Standalone": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Karina Hair": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Keep Tracked Quest 38954 1.0.4 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Kelly Hair - PHYSCIS ENABLED": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Kenny Hair - PHYSCIS ENABLED": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Kerry Romanced Enhanced": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Ket CombatTacticsTraining V1.3 36857 1.3 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Kiroshi Night Vision Mod 2.1 8326 2.1 2026": {
+      "load": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "KRNLNIK Dodge Charger R T": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "KRNLNIK Ford Mustang Boss 302": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "KRNLNIK RTR Spec 5": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Lada 2105 30067 (10.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Lada 2110 37163 (10.12)": {
+      "load": [
+        2,
+        1,
+        1,
+        0
+      ]
+    },
+    "Lada Priora SE 33641 (10.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Lamborghini Veneno": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Law Enforcement Overhaul": {
+      "load": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "Law Enforcement Overhaul Reset - AIO 26045 1.3.1aio 2026": {
+      "load": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "Lee Hair - PHYSCIS ENABLED": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Leon Requiem Outfit 31325 1.0.1 (male 22.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Limited HUD 2592 (10.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Input Loader 0.2.7 (2.51 15.12)"
+      ]
+    },
+    "LiveALittle": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Lizzie's Braindances Language Pack 19713 3.27 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Lizzy Wizzy": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Lob with Bangs": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Long Mullet": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Looting QoL 14730 2.5 (upd 22.12b)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Low Bun": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Lucy Romanced Part 1 33231 2.2 (beta251 18.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Dedra Core 34882 1.13 (beta251 18.12)",
+        "Edgerunners Lucy NPC 9812 2.2 (beta251 18.12)"
+      ]
+    },
+    "Lucy Romanced Part 2 38308 1.3 (beta251 18.12)": {
+      "load": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Dedra Core 34882 1.13 (beta251 18.12)",
+        "Edgerunners Lucy NPC 9812 2.2 (beta251 18.12)",
+        "Lucy Romanced Part 1 33231 2.2 (beta251 18.12)"
+      ]
+    },
+    "Lucy Romanced Part 3 38310 1.3 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Dedra Core 34882 1.13 (beta251 18.12)",
+        "Edgerunners Lucy NPC 9812 2.2 (beta251 18.12)",
+        "Lucy Romanced Part 1 33231 2.2 (beta251 18.12)"
+      ]
+    },
+    "LUT Pack GITS (Kuria)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "LUT Pack Nova": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "LUT Pack Nova SDR 16310 1.4.1n (15.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "LUTSwitcher 16310 3.5.0 2026": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Lynn's Eyeliners And Eyeshadows Collection - Vol.1": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "M1_MainFile": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Machete Finisher Kill Fix 34454 1 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Mantis Blades Aerial Takedown Fix 34044 1.0.1 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "MaxTac Suit 26517 1.0 (male 22.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Dusty Virtual Atelier 14797 75 2026"
+      ]
+    },
+    "Mayo Eve Jeans 2K 25537 1.0.2 (beta251 18.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Mayo Virtual Atelier 12939 1.3.3 (beta251 18.12)"
+      ]
+    },
+    "Mayo High Waist Leggings 2K 17045 3.0.4 (beta251 18.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Mayo Virtual Atelier 12939 1.3.3 (beta251 18.12)"
+      ]
+    },
+    "Mayo Late Night Outfit 20967 1.0 (beta251 19.12)": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Mayo Virtual Atelier 12939 1.3.3 (beta251 18.12)"
+      ]
+    },
+    "Mayo Short Skirt 2K 12961 2.0.2 (beta251 18.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Mayo Virtual Atelier 12939 1.3.3 (beta251 18.12)"
+      ]
+    },
+    "Mayo Tank Top 2K 13211 2.0.2 (beta251 18.12)": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Mayo Virtual Atelier 12939 1.3.3 (beta251 18.12)"
+      ]
+    },
+    "Mayo Virtual Atelier 12939 1.3.3 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Virtual Atelier 2987 1.6.4 2026"
+      ]
+    },
+    "McLaren Senna - version A": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Melee Attacks Fixes And Enhancements": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Merc Protocol - Perk Gameplay Expansion 26751 2.13 2026": {
+      "p": 2,
+      "load": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026",
+        "Custom Perk Framework 26771 2.14 2026"
+      ]
+    },
+    "Mercedes Maybach S680 2021 V1.4 36416 4 2026": {
+      "load": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Mercedes One AMG Livery": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Meredith Stout Romance Addon": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Mid-Century Mansion - All-In-One 36445 1.2.1 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Mina Hair": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Missing Persons - Fixer's Hidden Gems": {
+      "p": 2,
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Misty's New Look No Lipstick": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Mod Configuration Menu 31640 0.10.15 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Mod Settings 0.2.39 (2.51 15.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "More Head and Body Meshes": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "MovementFixes 35942 1.0.1 2026": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Ms.Flower Open Hoodie 9044 1.1 (male 22.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Much Better Contracts 35142 2.7.0 (upd 22.12)": {
+      "load": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Mustang_GTD": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Myers": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "NakedNPCsHolograms.zip": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "NakedNPCsTubeDancers.zip": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Native Interactions Framework 1.1.5 21422 1.1.5 2026": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Native Settings UI 1.97 3518 1.97 2026": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Native Settings UI Side Menu Add-on 16218 1.6.0 2026": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "NC Fashion Virtual Atelier 4805 10.1 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Virtual Atelier 2987 1.6.4 2026"
+      ]
+    },
+    "NCI Badlands and Pacifica 15138 2.0.2 2026": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "NCI City Center": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "NCI Heywood": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "NCI Santo Domingo": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "NCI Watson": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "NCI Westbrook": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "ND Aquelyras Cargo Outfit FemV 13323 1.1 (beta251 19.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Nola and Aquelyras feminine atelier 8704 3.2 (beta251 19.12)"
+      ]
+    },
+    "ND Aquelyras Combat Outfit FemV 10115 1.3 (beta251 19.12)": {
+      "load": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "needs": [
+        "Nola and Aquelyras feminine atelier 8704 3.2 (beta251 19.12)"
+      ]
+    },
+    "ND_Eunji_Choi_hair_AXL": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "ND_Nikki_hair_AXL прическа": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "ND_Roxy_hair_AXL прическа": {
+      "load": [
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    "Nicki Hair - PHYSCIS ENABLED": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Night City Allies - AIO 27625 1.6.12 2026": {
+      "p": 3,
+      "load": [
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    "Night City Fleet Expansion": {
+      "load": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "Night City Interactions - Core 5519 4.1.1 2026": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "NightShift - A Merc's Life (Infinite Gigs) 39914 0.97 (upd 22.12b)": {
+      "load": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "AudioXL 33442 0.12.1 (upd 22.12b)",
+        "Browser Extension 10038 0.9.7 (beta251 18.12)",
+        "Computer Anywhere",
+        "Deceptious Quest Core 7831 3.3.4 (upd 22.12b)",
+        "Mod Configuration Menu 31640 0.10.15 (upd 22.12)",
+        "RedData 0.12.0 (2.51 15.12)",
+        "RedFileSystem 0.17.0 (2.51 15.12)"
+      ]
+    },
+    "Nina": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "NLD_MPAF_MultiPosePackAndAnimationFramework.zip": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Nokota Stingray - Dark Steel": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Nola and Aquelyras feminine atelier 8704 3.2 (beta251 19.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Virtual Atelier 2987 1.6.4 2026"
+      ]
+    },
+    "NolaXVeegee feminine store 11964 1.2 (beta251 19.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Virtual Atelier 2987 1.6.4 2026"
+      ]
+    },
+    "NolaxVeegee Rough Outfit FemV 15606 1.2 (beta251 19.12)": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "NoMoreMenuBackgrounds": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "northside garage flat 28911 2 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Nova LUT 4 11622 4.0.0 (11.12)": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Nova Optics 29190 1.4.2 (11.12)": {
+      "load": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "Nova Rain": {
+      "safe": true,
+      "load": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "Nova Rain - Ripples": {
+      "safe": true,
+      "load": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "Nova Scanner": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "NPC Vehicle Reactions Fixed 19530 1.1.0 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Okrasha_Shelby_Cobra_427": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "One More Light 7834 2.2.1 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Oranje3 Canyon Bridge 2.5 Game version 25611 1.0.4 (14.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Oranje3 Canyon Explorer 2.5 Game version 25617 1.0.3 (14.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Oranje3 Canyon Ramps 2.5 Game version 27013 1.0.2 (14.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Oranje3 Vehicles Resource Pack 2.5 game version 37360 1.0.2 (14.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Outdoor V - Canyon Forest": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Overclocked Lynx Paws": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Panam": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Panam Conversations Addon 32507 1.1.3 2026": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Panam Romanced Enhanced 4626 2.6.4 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Parking Spots Enhanced 15708 1.2.5 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Perk Addition Framework 22758 1.0.1 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Perks And Skills Fixes 37252 1.0.3a (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Personal Link Animations Patch 28624 1.1.5 (11.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Pet Your Cat": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Photo Mode Unlocker 2.3 XL": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Photomode Facial Expression Mega Pack": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Photomode NPCs Extended": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "PhotoMode-EX 18839 1.5.2 (14.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Pistol Pack": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "Porsche 911 GT3 RS (Main File)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Porsche 911 GT3 RS White_Black": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Porsche 918 9125 (10.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Preem Hair (2K) 8223 3.0.0b 2026": {
+      "g": 2,
+      "safe": true,
+      "look": true,
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "Preem Hair - Brunette Judy": {
+      "look": true,
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Preem Scope - Militech Holosight Compat": {
+      "safe": true,
+      "load": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "Preem Scopes": {
+      "safe": true,
+      "load": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "Preem Scopes - Smart Weapons": {
+      "safe": true,
+      "load": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "Preem Water 2.0 - Paradise": {
+      "safe": true,
+      "load": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "Priora Low 33747 (10.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Project Capricorn 36701 1.3.3 2026": {
+      "load": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Input Loader 0.2.7 (2.51 15.12)",
+        "FunkyVoice 1.1.2 (FunkyPlay 27.12)"
+      ]
+    },
+    "Purple Force": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Quests Not Starting Fix 37557 1.0.0 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "QuestTriggerFixes AIO 17980 1.4 (upd 22.12b)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "QuestWidget - RightAligned 17229 1.3 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Quickhack Hotkeys 7238 2.3.3 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Input Loader 0.2.7 (2.51 15.12)"
+      ]
+    },
+    "Quickhack Loadouts 11682 1.5.1 (11.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "raem Atelier - Clothes Main Store 14210 2.0 (male 22.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Virtual Atelier 2987 1.6.4 2026"
+      ]
+    },
+    "raem Atelier - Clothes RC Outlet 14210 2.0 (male 22.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Virtual Atelier 2987 1.6.4 2026"
+      ]
+    },
+    "raem's Atelier Store 14210 2.0 (male 22.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Virtual Atelier 2987 1.6.4 2026"
+      ]
+    },
+    "Ragdoll Execution Fix 23206 1.0.2 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Ragdoll Physics Overhaul 3.1.1 BETA 3.1.1 (2.51 15.12)": {
+      "p": 3,
+      "load": [
+        0,
+        0,
+        3,
+        0
+      ]
+    },
+    "Rasetsu Screens Fix 16896 1.0.0 (11.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Really Want To Stay At Your House": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Really Want To Stay At Your House - Judy": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Really Want To Stay At Your House - Kerry": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Really Want To Stay At Your House - River": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "RED4ext 2380 1.32.3 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "RedData 0.12.0 (2.51 15.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "RedFileSystem 0.17.0 (2.51 15.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "RedData 0.12.0 (2.51 15.12)"
+      ]
+    },
+    "RedFunctions 32312 0.25.1 (upd 22.12b)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "RedFileSystem 0.17.0 (2.51 15.12)",
+        "RedLogger 1.5.2 (2.51 15.12)"
+      ]
+    },
+    "RedLogger 1.5.2 (2.51 15.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "redscript 1511 0.5.32 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Redscript Config Framework 30726 3.4.3 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Input Loader 0.2.7 (2.51 15.12)",
+        "RedFunctions 32312 0.25.1 (upd 22.12b)",
+        "RedLogger 1.5.2 (2.51 15.12)"
+      ]
+    },
+    "ReImagined 25845 0.6.1 (11.12)": {
+      "g": 2,
+      "look": true,
+      "load": [
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    "Reinforcements System 21532 (10.12)": {
+      "p": 2,
+      "load": [
+        1,
+        1,
+        2,
+        0
+      ]
+    },
+    "ReLUX 20808 2.2.2 (upd 22.12)": {
+      "g": 2,
+      "safe": true,
+      "look": true,
+      "load": [
+        1,
+        3,
+        1,
+        0
+      ]
+    },
+    "ReLUX Plus (Riders on the Storm) 22129 2.2.0 (upd 22.12)": {
+      "g": 2,
+      "look": true,
+      "load": [
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    "ResponsiveV": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Rev's Poses - Pictures of You": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "RIOT penthouse with garage 27515 2.1 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Ripper Pants and Belt 18084 1.2 (male 22.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "River Romanced Enhanced 4870 2.7.1 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Rogue": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Romance Hangouts Enhanced": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Romanced Enhanced Showers Feature": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Running Man 26611 1.2.2 2026": {
+      "load": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Input Loader 0.2.7 (2.51 15.12)"
+      ]
+    },
+    "Santiago's Jacket 24165 1.1 (male 22.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Say Something Damn It 22228 1.18.2 (upd 22.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Scope And Sight Alignment Fix": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "SCPIT_compatible": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "SFXToggle-V1.4 20421 1.4 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Short Choppy": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Silent Silencers and Throwing Knives 4070 1.6.3 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Simple Flashlight 2913 2.6 2026": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "SkillTrainers V-1-0-7.zip": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Smoke Texture 15226 (10.12)": {
+      "safe": true,
+      "load": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "Songbird": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Songbird Messy": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Songbird Tucked": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Sonora Apex 25999 1.0.6 (upd 22.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "AudioXL 33442 0.12.1 (upd 22.12b)",
+        "FunkyVoice 1.1.2 (FunkyPlay 27.12)"
+      ]
+    },
+    "Spark Hair": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Speedometer Fixes": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "SPIDER'S LOOOONG HAIR": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - 3D World Map Fixed 26500": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Air Traffic Dupe Fix 31304": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Buzzsaw VFX Fix 23060": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Chippin In Ebunike Combat Fixes 30209": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Cyberarms Stutter Fix 28109": {
+      "load": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    "Stab - Database Fixes 10636": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Enemies Melee Attacks Fixes 32747": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Epistrophy Delamain Despawn Fix 29851": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Flashback Fixer 16236": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Redscript Config Framework 30726 3.4.3 (upd 22.12)"
+      ]
+    },
+    "Stab - General Shadows Fixes 20405": {
+      "load": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "Stab - Gone Away 19412": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Immersion Patch - Holdin On 25792": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Immersion Patch - Minor Activities 27162": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Immersion Patch - NCART Train Motion 24914": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Immersion Patch - Path of Glory Afterlife 23875": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Immersion Patch - Path of Glory Shuttle 23897": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Immersion Patch - Quest Vehicle Motion 24772": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Immersion Patch - The Hunt missing audio 7413": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Immersion Patch - Waiting for Dodger 28037": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Impact Kill Looting Fix 28099": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - In Cold Blood NPC Execution Fix 14880": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Leaky Interiors Fixed 29002": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Lost Content 31523": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Map Exit Lighting and HDR Fixes 23420": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Material and Texture Override (Crashes Resolved) 25246": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Modded Save Loading Screen Fix 35867": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - NCPD Fixes 22838": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - NPC Actions Fixes 16720": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Quickhack Fixes 18290": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Semimaru Quest Restart Bug Fix 23031": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Shotgun Shell Eject Fix 35058": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Smart Gun Lock Speed Fixes 21798": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Sound SFX Fixes 20963": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stab - Stats Bar UI Fix 24925": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stand Still Please 4714 2.1.0 (11.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stella": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stellar Hair": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Stock Market and News System 6319 1.4 (11.12)": {
+      "load": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    "Streaming Bug Workaround": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Street Life 40195 7 (upd 22.12)": {
+      "p": 3,
+      "load": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "needs": [
+        "RedFileSystem 0.17.0 (2.51 15.12)"
+      ]
+    },
+    "Sub Pose Pack (F)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Takemura's Shopping Trip - market bugfix 38801 1 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Takemura's Shopping Trip 38801 3.0.1 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Taxi Work in Night City 15624 0.4.7-hotfix 2026": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Teko Font and Menus Recolor": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "The Assassins Of Night City PM 11465 2.2.3 2026": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "The Community Palette Project 10437 1.1 (11.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "THE GLEN PROJECT - Garage Addon 20191 1.46 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "THE GLEN PROJECT 20191 1.46 2026 upd 1.47 Blue (10.12)": {
+      "load": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    "The Grid 34592 1.0.1 (11.12)": {
+      "load": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    "The Nullifier 23091 1.5.0 (11.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Time Dilation Overhaul 4931 (10.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "Toyota Supra 12652 (10.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Trigger Mode Control 13077 3.0.4 (11.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Input Loader 0.2.7 (2.51 15.12)"
+      ]
+    },
+    "Tucked Back Long": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Two Buns": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Unique Eyes - Core Legacy 1937 3.0.0-Beta-3 2026": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Unlock Me The Mods 2.01": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "V's Loooong Hair": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "V's Santo Domingo Safehouse 24408 1.3 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Valentine Hair - PHYSCIS ENABLED": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Valeria Hair - PHYSCIS ENABLED": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Veegee Casual Style Outfit Pt8 16345 1.0 (male 22.12)": {
+      "load": [
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    "Veegee Casual Suit 13210 1.0 (male 22.12)": {
+      "load": [
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    "Veegee Cyber Samurai Armor 19735 1.0 (beta251 19.12)": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "Veegee Shop 2": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Virtual Atelier 2987 1.6.4 2026"
+      ]
+    },
+    "Veegee Shop 3 18890 1.5.2 (beta251 19.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Virtual Atelier 2987 1.6.4 2026"
+      ]
+    },
+    "Veegee Tactical Style Outfit 18059 1.0 (beta251 19.12)": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "Veegee Tactical Style Outfit Pt2 22635 1.0 (beta251 19.12)": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "Veegee Tactical Style Outfit Pt3 23301 1.01 (beta251 19.12)": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "Veegee Tactical Style Outfit Pt4 23559 1.0 (beta251 19.12)": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "Veegee Urban Techwear Outfit 25512 1.0 (beta251 19.12)": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "Vehicle Manufacturers Resource 7855 (10.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "VendorsXL": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Villa V - Main File for 2.51 36764 1.5 (upd 22.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Virtual Atelier 2987 1.6.4 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Virtual Car Dealer 4454 2.3.0 2026": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Visual Holsters 21936 1.4 2026": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Native Settings UI 1.97 3518 1.97 2026"
+      ]
+    },
+    "VOID Leggings 12754 0.7 (beta251 18.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "VOIDWEAR Virtual Atelier 12637 0.85 (beta251 18.12)"
+      ]
+    },
+    "VOID Long Coat 12266 0.12 (beta251 18.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "VOIDWEAR Virtual Atelier 12637 0.85 (beta251 18.12)"
+      ]
+    },
+    "VOID Mid Coat 12266 0.12 (beta251 18.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "VOIDWEAR Virtual Atelier 12637 0.85 (beta251 18.12)"
+      ]
+    },
+    "VOID Modular Harness 16348 1.1 (beta251 18.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "VOIDWEAR Virtual Atelier 12637 0.85 (beta251 18.12)"
+      ]
+    },
+    "VOID Reeds Coat 15041 0.9 (beta251 18.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "VOIDWEAR Virtual Atelier 12637 0.85 (beta251 18.12)"
+      ]
+    },
+    "VOIDWEAR Virtual Atelier 12637 0.85 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Virtual Atelier 2987 1.6.4 2026"
+      ]
+    },
+    "VSS-Vintorez-Black-Wolf 34518 1.0.4 2026": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Wash Props 420 Smoking": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "Weapon Bonus Stats Fix 40950 1.0.0 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Weather Switcher 18027 (11.12)": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "Weeee H10 Exit 22334 (10.12)": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Whispers Of Night City 39745 0.4.0 (beta251 18.12)": {
+      "load": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    "Who Was That Again": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Wilsons Range 7367 2.0.0 (11.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Wind Begone 12252 1.3.1a (14.12)": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Windswept - V hair blowing while driving bikes": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "WINGDEER_Manavortex Hair": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Wolverine Claws - FEMALE Version 34078 4 2026": {
+      "load": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    "WORLD EVENTS V0.6.5 40937 5 (upd 22.12)": {
+      "p": 2,
+      "load": [
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    "Wrecked Car Lights Fix 40916 1.0.0 (beta251 18.12)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "XRX Tactical Shorts 9400 1.3 (beta251 18.12)": {
+      "load": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "NC Fashion Virtual Atelier 4805 10.1 (beta251 18.12)"
+      ]
+    },
+    "Zenitex Core Dependency": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Zenitex Core Dependency - Black Decals": {
+      "load": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "Zenitex Core Dependency - Coyote Set": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Zenitex Core Dependency - Verdant Set": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ZKV_StealthFinishers": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
