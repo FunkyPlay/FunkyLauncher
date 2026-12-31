@@ -6,12 +6,12 @@ using FunkyLauncher.Services;
 
 namespace FunkyLauncher.Views;
 
-/// <summary>"Support" and "Report a flaw" inside the windows that hold the launcher while they are
+/// <summary>"Support" inside the windows that hold the launcher while they are
 /// open (manual download, the mods window). They open next to that window and close nothing: the queue goes on.</summary>
 public static class HelpButtons
 {
-    /// <summary>The two buttons, the same texts and actions as in the main window; none in the Nexus version.
-    /// <paramref name="report"/> (the manual download window): "Support" alone, it makes the error report itself.</summary>
+    /// <summary>"Support", as in the main window; none in the Nexus version. one button in every such window
+    /// ("Report a flaw" stays on the modlist page). <paramref name="report"/> (the manual download window): it makes the error report itself.</summary>
     public static StackPanel Make(Window owner, double height = 39, bool report = false)
     {
         var p = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Left };
@@ -37,7 +37,6 @@ public static class HelpButtons
             return p;
         }
         B(Loc.T("start.support"), (_, _) => { if (Context() is { } c) SupportChatWindow.Open(owner, c.Item1, c.Item2); });
-        B(Loc.T("flaw.button"), (_, _) => { if (Context() is { } c) FlawWindow.Open(owner, c.Item1, c.Item2); });
         return p;
     }
 

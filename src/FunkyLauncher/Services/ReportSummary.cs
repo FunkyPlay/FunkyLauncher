@@ -36,7 +36,7 @@ public static class ReportSummary
     public sealed record Parts(string Summary, string Mods, List<string> HiddenNames);
 
     /// <summary>One line of MO2's mod list, in the order the MO2 window shows (the lowest priority first).</summary>
-    public sealed record ModLine(string Folder, bool On, string Version, bool Ours, bool PlayerAdult, bool OffByPlayer);
+    public sealed record ModLine(string Folder, bool On, string Version, bool Ours, bool PlayerAdult, bool OffByPlayer, bool Dropped = false);
 
     public static void Problem(Settings s, Modlist m, string what, string detail)
     {
@@ -54,7 +54,8 @@ public static class ReportSummary
                 LaunchResult.ClosedEarly => R("игра закрылась сразу после запуска", "the game closed right after start"),
                 _ => R("игра вылетела", "the game crashed"),
             };
-            s.LastRun = new ReportEvent { Modlist = m.Id, What = how, Detail = R($"проработала {(int)r.RunTime.TotalSeconds} с", $"ran {(int)r.RunTime.TotalSeconds} s") + (r.CrashFile != null ? R(", есть отчёт о вылете", ", there is a crash report") : ""), At = DateTime.Now,
+            s.LastRun = new ReportEvent { Modlist = m.Id, What = how, Detail = R($"проработала {(int)r.RunTime.TotalSeconds} с", $"ran {(int)r.RunTime.TotalSeconds} s") + (r.CrashFile != null ? R(", есть отчёт о вылете", ", there is a crash report") : "")
+                    + (r.ExitCode is { } code && r.Result != LaunchResult.Ok ? R($", код выхода {RunSigns.CodeText(code)}", $", exit code {RunSigns.CodeText(code)}") : "") + (r.ModsLoaded == false ? R(", моды не загрузились", ", the mods did not load") : ""), At = DateTime.Now,
                 Crash = r.CrashFile != null ? CrashLine(r.CrashFile) : null };
             s.Save();
         }
@@ -163,6 +164,8 @@ public static class ReportSummary
 
     private static string Or(string? v) => string.IsNullOrWhiteSpace(v) ? Unknown : v.Trim();
 
+    internal const string MicrosoftStore = "Xbox / Microsoft Store";
+
     public static string Store(string gamePath)
     {
         // (real-data example: a Steam copy outside "steamapps" said "not known"): the store's own files in the folder first
@@ -172,7 +175,7 @@ public static class ReportSummary
             if (Has("steam_api64.dll") || Has("steam_appid.txt")) return "Steam";
             if (Directory.EnumerateFiles(gamePath, "goggame-*.info").Any() || Has("Galaxy64.dll")) return "GOG";
             if (Has("EOSSDK-Win64-Shipping.dll") || Directory.Exists(Path.Combine(gamePath, ".egstore"))) return "Epic Games";
-            if (Has("MicrosoftGame.config") || Has("appxmanifest.xml")) return "Xbox / Microsoft Store";
+            if (Has("MicrosoftGame.config") || Has("appxmanifest.xml")) return MicrosoftStore;
             if (Has("PlayGTAV.exe") && !Has("steam_api64.dll")) return "Rockstar Games Launcher";
         }
         catch { }
@@ -180,7 +183,7 @@ public static class ReportSummary
         if (p.Contains(@"\steamapps\", StringComparison.OrdinalIgnoreCase)) return "Steam";
         if (p.Contains("GOG", StringComparison.OrdinalIgnoreCase)) return "GOG";
         if (p.Contains("Epic Games", StringComparison.OrdinalIgnoreCase)) return "Epic Games";
-        if (p.Contains("XboxGames", StringComparison.OrdinalIgnoreCase) || p.Contains("WindowsApps", StringComparison.OrdinalIgnoreCase)) return "Xbox / Microsoft Store";
+        if (p.Contains("XboxGames", StringComparison.OrdinalIgnoreCase) || p.Contains("WindowsApps", StringComparison.OrdinalIgnoreCase)) return MicrosoftStore;
         if (p.Contains("Rockstar Games", StringComparison.OrdinalIgnoreCase)) return "Rockstar Games Launcher";
         return R("не определён", "unknown");
     }
@@ -267,6 +270,7 @@ public static class ReportSummary
         if (off.Count > 0) sb.Append(R("\n  выключил: ", "\n  switched off: ") + string.Join(", ", off.Take(10)) + (off.Count > 10 ? R($" и ещё {off.Count - 10}", $" and {off.Count - 10} more") : ""));
         if (added.Count > 0)
             sb.Append(R("\n  добавил: ", "\n  added: ") + string.Join(", ", added.Take(10).Select(x => x.PlayerAdult ? HiddenPlayerMod : x.Folder)) + (added.Count > 10 ? R($" и ещё {added.Count - 10}", $" and {added.Count - 10} more") : ""));
+        if (mods.Count(x => x.Dropped) is > 0 and var gone) sb.Append(R($"\n  убрано обновлением сборки: {gone}", $"\n  removed by a modlist update: {gone}"));
         return sb.ToString();
     }
 
@@ -307,6 +311,9 @@ public static class ReportSummary
         return free > 0 ? R($"{kind}, свободно {free / (double)(1L << 30):0} ГБ", $"{kind}, {free / (double)(1L << 30):0} GB free") : R($"{kind}, свободное место {Unknown}", $"{kind}, free space {Unknown}");
     }
 
+    /// <summary>Has the player switched on mods of his own (yes or no, for the measurements)?</summary>
+    public static bool HasOwnMods(Settings s, Modlist m) => ReadMods(s, m).Any(x => x.On && !x.Ours && !x.Folder.EndsWith("_separator", StringComparison.OrdinalIgnoreCase));
+
     /// <summary>MO2's mod list of the modlist, in the order its window shows; which mods are the modlist's and which the player's.</summary>
     public static List<ModLine> ReadMods(Settings s, Modlist m)
     {
@@ -320,16 +327,22 @@ public static class ReportSummary
         if (order != null)
         {
             foreach (var f in order.Modlist.Concat(order.OwnFolders).Concat(order.Separators).Concat(order.ModlistOff)) ours.Add(f.TrimStart('+', '-'));
+            foreach (var f in NexusInstallService.ArchiveFolders(order)) ours.Add(f); // laid into an older build by an earlier repair
         }
         var known = order != null || data.Count > 0 || Mo2Profile.Ours(s, m).Count > 0;
         var wanted = ModChoices.Filter(s, m);
         var wantedOn = data.Where(wanted).Select(x => x.ModFolder).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var dataFolders = data.Select(x => x.ModFolder).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var offInOrder = (order?.ModlistOff ?? new()).Select(f => f.TrimStart('+', '-')).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        // our folders this version's lists do not have: off is right for them
+        var later = order == null ? new HashSet<string>() : NexusInstallService.ArchiveFolders(order)
+            .Except(order.Modlist.Concat(order.OwnFolders), StringComparer.OrdinalIgnoreCase).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var modsDir = AddonService.ModsDir(s, m);
         // MO2 has no version for the mods Wabbajack or the launcher put in; our list's version then
         var dataVersion = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         foreach (var x in data) if (!string.IsNullOrWhiteSpace(x.Version)) dataVersion.TryAdd(x.ModFolder, x.Version.Trim());
+        // a mod an update of the modlist took out is neither "off by the player" nor "added by the player"
+        Func<string, bool> old = order == null ? _ => false : Mo2Profile.OldVersions(order);
         var list = new List<ModLine>();
         foreach (var raw in File.ReadAllLines(file).Reverse())
         {
@@ -338,8 +351,9 @@ public static class ReportSummary
             var on = l[0] == '+' || l[0] == '*';
             var folder = l[1..].Trim();
             if (l[0] == '*') continue; // the game's own files (DLC, Creation Club) that MO2 lists without a folder
-            var isOurs = !known || ours.Contains(folder) || folder.EndsWith("_separator", StringComparison.OrdinalIgnoreCase);
-            var expectOn = dataFolders.Contains(folder) ? wantedOn.Contains(folder) : !offInOrder.Contains(folder);
+            var dropped = !dataFolders.Contains(folder) && old(folder);
+            var isOurs = !known || dropped || ours.Contains(folder) || folder.EndsWith("_separator", StringComparison.OrdinalIgnoreCase);
+            var expectOn = dataFolders.Contains(folder) ? wantedOn.Contains(folder) : !offInOrder.Contains(folder) && (order == null || !later.Contains(folder));
             var ver = Safe(() => MetaVersion(Path.Combine(modsDir, folder)), "");
             if (ver.Length == 0 && isOurs && dataVersion.TryGetValue(folder, out var dv)) ver = dv;
             // our own folders (FunkyPlay - …) come with the modlist: its installed version
@@ -348,7 +362,7 @@ public static class ReportSummary
                 ver = (s.InstalledVersion(m) ?? "") is { Length: > 0 } iv ? R("сборки ", "modlist ") + iv : "";
             list.Add(new ModLine(folder, on, ver, isOurs,
                 !isOurs && Safe(() => PlayerAdult(Path.Combine(modsDir, folder), folder), false),
-                isOurs && known && !on && expectOn && !folder.EndsWith("_separator", StringComparison.OrdinalIgnoreCase)));
+                isOurs && known && !on && expectOn && !dropped && !folder.EndsWith("_separator", StringComparison.OrdinalIgnoreCase), dropped));
         }
         return list;
     }
@@ -425,7 +439,7 @@ public static class ReportSummary
         {
             if (x.Folder.EndsWith("_separator", StringComparison.OrdinalIgnoreCase)) { sb.AppendLine("== " + x.Folder[..^10] + " =="); continue; }
             var name = x.PlayerAdult ? HiddenPlayerMod : x.Folder;
-            var whose = x.Ours ? (x.OffByPlayer ? R("сборка, выключил игрок", "modlist, off by the player") : R("сборка", "modlist")) : R("игрока", "player's");
+            var whose = x.Dropped ? R("убрано обновлением сборки", "removed by a modlist update") : x.Ours ? (x.OffByPlayer ? R("сборка, выключил игрок", "modlist, off by the player") : R("сборка", "modlist")) : R("игрока", "player's");
             sb.AppendLine($"[{(x.On ? On : Off)}] {name} · {(x.PlayerAdult || x.Version.Length == 0 ? "—" : x.Version)} · {whose}");
         }
         if (mods.Count == 0) sb.AppendLine(Mo2Profile.IsNexusList(m) || m.Installer != "gta" ? R("Список Mod Organizer не найден.", "No Mod Organizer list found.") : "");

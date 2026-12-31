@@ -52,10 +52,9 @@ public sealed class AboutView : UserControl
         ("", "Cyberpunk 2077 · ModDB", "https://www.moddb.com/mods/neon-nights"),
     }.Where(x => x.Lang.Length == 0 || x.Lang == Loc.Lang).Select(x => (x.Name, x.Url)).ToArray();
 
-    /// <summary>Quest "Help the project": the page of the project's site. Only in Russian,
-    /// not in the Nexus version.</summary>
-    public static bool SupportOn => !AppConfig.NexusEdition && Loc.Lang != "en";
-    public const string SupportUrl = "https://funkylauncher.com/podderzhat-proekt/";
+    /// <summary>Quest "Help the project": the QR codes.
+    /// Not in the Nexus version.</summary>
+    public static bool SupportOn => !AppConfig.NexusEdition;
 
     /// <summary>Quest 3: the bot in its "for the video" mode — empty until the bots' chat switches the intake on (then the button shows).</summary>
     public const string ClipUrl = "https://t.me/FunkyLauncherBot?start=clip";
@@ -153,8 +152,8 @@ public sealed class AboutView : UserControl
             foreach (var line in new[]
             {
                 T("Работаю над сборками и лаунчером: чиню вылеты, обновляю моды, добавляю новое.", "I work on the modlists and the launcher: fixing crashes, updating mods, adding new things."),
-                T("Разбираем каждое обращение и стараемся помочь. Если причина в сборке или лаунчере, стараемся исправить это в обновлении.", "We look into every request and try to help. If the cause is in a modlist or the launcher, we try to fix it in an update."),
-                T("На частые вопросы в боте может отвечать ИИ-помощник, остальное разбираем по очереди.", "Common questions in the bot may be answered by an AI assistant; we get to the rest in turn."),
+                T("Разбираю каждое обращение и стараюсь помочь. Если причина в сборке или лаунчере, стараюсь исправить это в обновлении.", "I look into every request and try to help. If the cause is in a modlist or the launcher, I try to fix it in an update."),
+                T("На частые вопросы в боте может отвечать ИИ-помощник, остальное разбираю по очереди.", "Common questions in the bot may be answered by an AI assistant; I get to the rest in turn."),
             }) what.Children.Add(Para("•  " + line, 6));
         }
         what.Children.Add(Link(_more ? T("Свернуть ▴", "Show less ▴") : T("Читать дальше ▾", "Read more ▾"), () => { _more = !_more; Refresh(); }));
@@ -169,7 +168,7 @@ public sealed class AboutView : UserControl
         // Side quests: three cards in a row, no "Feedback"
         root.Children.Add(new TextBlock { Text = T("Побочные квесты: как помочь проекту", "Side quests: how to help the project"), FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 22, Margin = new Thickness(0, 14, 0, 14) });
         // no "None of these cost money." line under the heading
-        var qs = new System.Windows.Controls.Primitives.UniformGrid { Columns = (ClipsOn ? 3 : 2) + (SupportOn ? 1 : 0), Margin = new Thickness(0, 0, -16, 0) };
+        var qs = new System.Windows.Controls.Primitives.UniformGrid { Columns = (ClipsOn ? 3 : 2), Margin = new Thickness(0, 0, -16, 0) };
         Border Quest(int n, string title, string text, UIElement? extra)
         {
             var dock = new DockPanel();
@@ -208,32 +207,49 @@ public sealed class AboutView : UserControl
             send.Click += (_, _) => { if (Application.Current.MainWindow is MainWindow mw) ClipConsentWindow.Open(mw); };
             clip.Children.Add(send);
             var small = new TextBlock { FontSize = 11.5, FontWeight = FontWeights.Light, Foreground = Res("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 0) };
-            small.Inlines.Add(new System.Windows.Documents.Run(T("Только своя запись, и тебе есть 18 лет. Перед отправкой поставишь галочку согласия. Подробно в ", "Your own recording only, and you are 16 or older. Before sending you tick the consent box. Details in the ")));
+            small.Inlines.Add(new System.Windows.Documents.Run(T("Только своя запись, и тебе есть 18 лет. Перед отправкой поставишь галочку согласия. Подробно в ", "Your own recording only, and you are 18 or older. Before sending you tick the consent box. Details in the ")));
             var terms = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(T("«Условия»", "Terms"))) { TextDecorations = null };
             terms.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, "Link");
             terms.Click += (_, _) => { _terms = !_terms; Refresh(); };
             small.Inlines.Add(terms);
             small.Inlines.Add(new System.Windows.Documents.Run("."));
             clip.Children.Add(small);
-            qs.Children.Add(Quest(3, T("Поделись моментом", "Share a moment"), T("Красивый кадр или смешной случай из игры? Пришли клип или снимок: он может попасть в наше видео.", "A beautiful shot or a funny moment from the game? Send a clip or a screenshot: it may end up in our video."), clip));
-        }
-        if (SupportOn) // Russian only, so the texts are Russian only. The support quest: the button only opens the project's page in the browser, the launcher sends nothing
-        {
-            var help = new StackPanel();
-            var go = new Button { Content = "Поддержать проект", Style = St("SecondaryButton"), FontSize = 13, HorizontalAlignment = HorizontalAlignment.Left };
-            go.Click += (_, _) => PlayService.OpenUrl(SupportUrl);
-            help.Children.Add(go);
-            help.Children.Add(new TextBlock { Text = "Откроется страница на сайте проекта. Оплату принимает сервис, действуют его условия.",
-                FontSize = 11.5, FontWeight = FontWeights.Light, Foreground = Res("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 0) });
-            qs.Children.Add(Quest(ClipsOn ? 4 : 3, "Помоги проекту",
-                "Добровольно. Ничего не даёт взамен: ни доступа, ни бонусов. Моды, сборки и лаунчер бесплатные для всех.", help));
+            qs.Children.Add(Quest(3, T("Поделись моментом", "Share a moment"), T("Красивый кадр или смешной случай из игры? Пришли клип или снимок: он может попасть в мой ролик.", "A beautiful shot or a funny moment from the game? Send a clip or a screenshot: it may end up in my video."), clip));
         }
         root.Children.Add(qs);
+        if (SupportOn) // a card of its own under the quests, the codes at once
+        {
+            var line = new Grid();
+            line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto }); // the codes on the left, the words next to them
+            line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            var words = new StackPanel { MaxWidth = 440, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(32, 0, 0, 0) };
+            words.Children.Add(Kicker(T("Квест ", "Quest ") + (ClipsOn ? 4 : 3)));
+            words.Children.Add(SupportCodes.Words());
+            var codes = SupportCodes.Row();
+            line.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            line.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            void Place() // a small window has no room next to three codes: the words go above them
+            {
+                var above = line.ActualWidth > 0 && line.ActualWidth - codes.ActualWidth < 32 + 280;
+                Grid.SetRow(codes, above ? 1 : 0);
+                Grid.SetColumn(words, above ? 0 : 1);
+                Grid.SetColumnSpan(words, above ? 2 : 1);
+                Grid.SetColumnSpan(codes, above ? 2 : 1);
+                words.Margin = above ? new Thickness(0, 0, 0, 19) : new Thickness(32, 0, 0, 0);
+            }
+            Place();
+            line.SizeChanged += (_, _) => Place();
+            line.Children.Add(words);
+            line.Children.Add(codes);
+            var card = Card(line);
+            card.Padding = new Thickness(20, 18, 20, 18);
+            root.Children.Add(card);
+        }
         if (_terms && ClipsOn) // the conditions, word for word
             root.Children.Add(Card(new StackPanel { Children = {
                 Kicker(T("Квест 3 · Условия", "Quest 3 · Terms")),
-                Para(T("Есть красивый кадр или смешной случай из игры? Пришли клип или снимок в @FunkyLauncherBot с подписью «в ролик». Бот сначала покажет условия: пока ты не нажмёшь «Согласен(на)», файл мы не сохраняем и не используем. Хочешь, чтобы тебя подписали, добавь в подпись «ник: …». Понравившийся клип может попасть в наше видео или пост.",
-                    "Got a beautiful shot or a funny moment from the game? Send a clip or a screenshot to @FunkyLauncherBot captioned \"for the video\". The bot shows the terms first: until you press \"I agree\", we do not save or use the file. Want to be credited? Add \"nick: …\" to the caption. A clip we like may end up in our video or post."), 0),
+                Para(T("Есть красивый кадр или смешной случай из игры? Пришли клип или снимок в @FunkyLauncherBot с подписью «в ролик». Бот сначала покажет условия: пока ты не нажмёшь «Согласен(на)», файл не сохраняется и не используется. Хочешь, чтобы тебя подписали, добавь в подпись «ник: …». Понравившийся клип может попасть в мой ролик или пост.",
+                    "Got a beautiful shot or a funny moment from the game? Send a clip or a screenshot to @FunkyLauncherBot captioned \"for the video\". The bot shows the terms first: until you press \"I agree\", the file is not saved or used. Want to be credited? Add \"nick: …\" to the caption. A clip I like may end up in my video or post."), 0),
                 Para(T("Условия коротко: запись твоя и тебе есть 18 лет; ты бесплатно разрешаешь FunkyPlay показывать её в своих роликах и постах (YouTube, Telegram и другие наши страницы), обрезать и монтировать, даже если ролик приносит доход. Без личных данных, чужих ников и голосов, переписок, чужой музыки и 18+. Неотобранный клип удаляется через 90 дней, отобранное и согласие храним, пока используем. Хочешь отозвать: напиши боту «убери мой клип» или на privacy@funkylauncher.com.",
                     "The terms in short: you recorded it yourself and you are 18 or older; you allow FunkyPlay, free of charge, to show it in its videos and posts (YouTube, Telegram and our other pages) and to trim and edit it, even if a video earns money. No personal data, other people's names or voices, chats, third-party music or adult content. A clip we do not select is deleted after 90 days; selected material and your consent are kept while we use them. Want to withdraw? Send the bot \"remove my clip\" or write to privacy@funkylauncher.com.")),
                 Link(T("Подробнее: в политике конфиденциальности ›", "Details: privacy policy ›"), () => PlayService.OpenUrl(Loc.Lang == "en" ? "https://funkylauncher.com/legal.html#clips-en" : "https://funkylauncher.com/legal.html#clips")),

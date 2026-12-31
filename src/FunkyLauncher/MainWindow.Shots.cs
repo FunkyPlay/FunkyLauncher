@@ -208,6 +208,32 @@ public partial class MainWindow
             finally { Core.Loc.Set(startLang); _exiting = true; Application.Current.Shutdown(); }
             return;
         }
+        // the QR codes of "About", at the end of the page
+        if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_SUPPORT") == "1")
+        {
+            try
+            {
+                foreach (var lang in ShotLangs())
+                {
+                    Core.Loc.Set(lang); (lang == "en" ? LangEn : LangRu).IsChecked = true;
+                    Height = _shotBaseHeight + dh;
+                    NavHome.IsChecked = true; ShowAbout(); _about!.Refresh();
+                    await Task.Delay(1500);
+                    if (_about.Content is System.Windows.Controls.ScrollViewer sv) { sv.UpdateLayout(); sv.ScrollToEnd(); }
+                    await Task.Delay(1200);
+                    Save(Path.Combine(dir, $"{lang}-support.png"));
+                    var wide = Width; Width = MinWidth; Height = MinHeight; _about.Refresh(); // the smallest window
+                    await Task.Delay(1200);
+                    if (_about.Content is System.Windows.Controls.ScrollViewer sm) { sm.UpdateLayout(); sm.ScrollToEnd(); }
+                    await Task.Delay(800);
+                    Save(Path.Combine(dir, $"{lang}-support-small.png"));
+                    Width = wide;
+                }
+            }
+            catch (Exception e) { SafeFile.AppendAllText(Path.Combine(dir, "errors.txt"), "support: " + e + "\n"); }
+            finally { Core.Loc.Set(startLang); _exiting = true; Application.Current.Shutdown(); }
+            return;
+        }
         // Fallout 4 0.1.7 — the cards, "Build it yourself" with only the required on, the BodySlide failure line
         if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_FO4") == "1")
         {
@@ -221,6 +247,22 @@ public partial class MainWindow
         {
             try { foreach (var lang in ShotLangs()) { Core.Loc.Set(lang); (lang == "en" ? LangEn : LangRu).IsChecked = true; await ShotGtaButtonsAsync(dir, lang); } }
             catch (Exception e) { SafeFile.AppendAllText(Path.Combine(dir, "errors.txt"), $"gtabuttons: {e}\n"); }
+            finally { Core.Loc.Set(startLang); _exiting = true; Application.Current.Shutdown(); }
+            return;
+        }
+        // measurements: both consent windows, the switches in Settings, the card after a game (wide and narrow)
+        if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_MEASURE") == "1")
+        {
+            try { foreach (var lang in ShotLangs()) { Core.Loc.Set(lang); (lang == "en" ? LangEn : LangRu).IsChecked = true; await ShotMeasureAsync(dir, lang); } }
+            catch (Exception e) { SafeFile.AppendAllText(Path.Combine(dir, "errors.txt"), $"measure: {e}\n"); }
+            finally { Core.Loc.Set(startLang); _exiting = true; Application.Current.Shutdown(); }
+            return;
+        }
+        // "Match to my PC": the row on the page, the window, the small sheets, GTA V, on made-up hardware and folders
+        if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SHOTS_MATCH") == "1")
+        {
+            try { foreach (var lang in ShotLangs()) { Core.Loc.Set(lang); (lang == "en" ? LangEn : LangRu).IsChecked = true; await ShotMatchAsync(dir, lang, dh); } }
+            catch (Exception e) { SafeFile.AppendAllText(Path.Combine(dir, "errors.txt"), $"match: {e}\n"); }
             finally { Core.Loc.Set(startLang); _exiting = true; Application.Current.Shutdown(); }
             return;
         }
@@ -1404,6 +1446,185 @@ public partial class MainWindow
         }
     }
 
+    private async Task ShotMeasureAsync(string dir, string lang)
+    {
+        foreach (var (name, measure) in new[] { ("c1-consent", true), ("c2-statistics-tick", false) })
+        {
+            var (body, bg, width) = Views.StatsConsentWindow.ForShots(measure);
+            var holder = new System.Windows.Controls.Border { Background = bg, Child = body, Width = width };
+            holder.Measure(new Size(width, double.PositiveInfinity)); holder.Arrange(new Rect(holder.DesiredSize)); holder.UpdateLayout();
+            await Task.Delay(300);
+            SaveElement(holder, Path.Combine(dir, $"{lang}-{name}.png"));
+        }
+        var all = (FrameworkElement)Content;
+        var (stats, meas) = (Settings.StatsConsent, Settings.MeasureConsent);
+        async Task Shot(string name, double w, double h)
+        {
+            Width = w; Height = h;
+            await Task.Delay(900);
+            SaveElement(all, Path.Combine(dir, $"{lang}-{name}.png"));
+        }
+        try
+        {
+            NavSettings.IsChecked = true;
+            foreach (var (name, on) in new[] { ("c3-settings-off", "no"), ("c3-settings-on", "yes") })
+            {
+                Settings.StatsConsent = Settings.MeasureConsent = on;
+                _settingsView.ShotStats();
+                await Shot(name, 1280, 800);
+            }
+            ShowFeel("neon-nights-251", _ => { });
+            NavLibrary.IsChecked = true;
+            _library.ShowGrid();
+            await Shot("c4-after-game", 1280, 800);
+            await Shot("c4n-after-game-narrow", MinWidth, MinHeight);
+            NavHome.IsChecked = true;
+            await Shot("c4h-after-game-home-narrow", MinWidth, MinHeight);
+            OpenModlist("neon-nights-251");
+            await Shot("c4p-after-game-page-narrow", MinWidth, MinHeight);
+            await Shot("c4p-after-game-page", 1280, 800);
+        }
+        finally { CornerCard.Visibility = Visibility.Collapsed; CornerCard.Child = null; (Settings.StatsConsent, Settings.MeasureConsent) = (stats, meas); }
+    }
+
+    private async Task ShotMatchAsync(string dir, string lang, double dh)
+    {
+        static Services.HardwareInfo Pc(string gpu, double vram, string cpu, int threads, double ram) => new() { Gpu = gpu, VramGb = vram, Cpu = cpu, Threads = threads, Cores = threads / 2, RamGb = ram };
+        // 6 GB is below the least for our games now; Fallout 4's screens show a good card with an old processor
+        var older = Pc("NVIDIA GeForce RTX 3070", 8, "Intel(R) Core(TM) i7-4770 CPU @ 3.40GHz", 8, 15.9);
+        var laptop = Pc("NVIDIA GeForce RTX 3060 Laptop GPU", 6, "12th Gen Intel(R) Core(TM) i5-12500H", 16, 15.7);
+        var strong = Pc("NVIDIA GeForce RTX 4080 Laptop GPU", 12, "13th Gen Intel(R) Core(TM) i7-13700HX", 24, 31.7);
+        var unknownCard = Pc("NVIDIA GeForce RTX 9070 Ti SUPER", 16, "AMD Ryzen 7 9800X3D 8-Core Processor", 16, 63.8);
+        var old = Pc("NVIDIA GeForce GTX 960", 2, "Intel(R) Core(TM) i5-4460  CPU @ 3.20GHz", 4, 7.9);
+        const long Gb = 1L << 30;
+        var space = new Views.PcMatchWindow.Space("C:", 210 * Gb, 84 * Gb);
+        async Task Body(FrameworkElement b, Brush bg, double w, double h, string name)
+        {
+            var frame = new System.Windows.Controls.Border { Background = bg, Child = b, Width = w, Height = h };
+            frame.Measure(new Size(w, double.IsNaN(h) ? double.PositiveInfinity : h));
+            frame.Arrange(new Rect(frame.DesiredSize));
+            frame.UpdateLayout();
+            await Task.Delay(300);
+            SaveElement(frame, Path.Combine(dir, $"{lang}-{name}.png"));
+        }
+        async Task Win(string id, Services.HardwareInfo hw, string name, bool all = false, Dictionary<string, bool>? mine = null, Views.PcMatchWindow.Space? sp = null, double? width = null, string? gta = null, string[]? only = null)
+        {
+            var m = Core.Catalog.Find(id)!;
+            var model = gta != null ? Services.PcMatch.ForGta(Settings, gta)! : Services.PcMatch.For(Settings, m)!;
+            var fit = Services.PcMatch.Of(hw, model.Data, m.PcCheck);
+            var (b, bg, w, h) = Views.PcMatchWindow.ForShots(model, hw, fit, mine, sp ?? space, all, width, only);
+            await Body(b, bg, w, h, name);
+        }
+        async Task Page(Action show, string name, double height = 1240)
+        {
+            Height = height + dh;
+            show();
+            await Task.Delay(3500);
+            Save(Path.Combine(dir, $"{lang}-{name}.png"));
+        }
+        var fo = Core.Catalog.Find("fallout4")!;
+        var had = Settings.AdultAnswer;
+        Settings.AdultAnswer = "none"; // the mockups' numbers: a new player without 18+
+        try
+        {
+            void Applied(string id, Services.HardwareInfo hw, bool draft, bool own = true)
+            {
+                var m = Core.Catalog.Find(id)!;
+                var model = Services.PcMatch.For(Settings, m)!;
+                var fit = Services.PcMatch.Of(hw, model.Data, m.PcCheck);
+                var set = model.Set(fit.G, fit.P);
+                Services.PcMatch.Apply(Settings, m, model.Shown(fit.G, fit.P), set, set, "funky", draft, fit.BelowGame);
+                if (!draft && own)
+                {
+                    var two = model.Rows.Where(r => !r.Locked && !r.Auto && r.DefaultOn && set[r.Folder] && model.Rules.GoOffWith(r.Folder, set).Count == 0).Take(2).Select(r => r.Folder).ToHashSet();
+                    Services.ModChoices.Save(Settings, m, set.Select(x => (x.Key, x.Value && !two.Contains(x.Key))));
+                }
+            }
+            void Clean(string id) { Settings.PcMatch.Clear(); Settings.CustomDraft.Remove(id); Settings.ModChoices.Remove(id); }
+            Clean("fallout4");
+            await Page(() => ShotChoicePage("fallout4", false, "funky", false, false), "m1-page-new");
+            await Page(() => { ShotChoicePage("fallout4", false, "funky", false, false); Applied("fallout4", older, false); _setup.ShotChoice("custom", false); }, "m2-page-applied");
+            await Page(() => { ShotChoicePage("fallout4", false, "funky", false, true); _setup.ShotChoice("custom", false); }, "m2n-page-applied-narrow");
+            Clean("fallout4");
+            await Page(() => { ShotChoicePage("fallout4", false, "funky", false, false); Applied("fallout4", older, false, own: false); _setup.ShotChoice("custom", false); }, "m9-page-at-once");
+            await Page(() => { ShotChoicePage("fallout4", false, "funky", false, true); _setup.ShotChoice("custom", false); }, "m9n-page-at-once-narrow");
+            Clean("fallout4");
+            await Page(() => { ShotChoicePage("fallout4", false, "funky", false, false); Applied("fallout4", strong, false, own: false); _setup.ShotChoice("funky", false); }, "m9f-page-at-once-full");
+            Clean("fallout4");
+            await Page(() => { ShotChoicePage("starfield", false, "funky", false, false); Applied("starfield", laptop, false, own: false); _setup.ShotChoice("custom", false); }, "m9b-page-below-game");
+            Clean("starfield"); Clean("fallout4");
+            await Page(() => ShotChoicePage("fallout4", true, "funky", false, false, "0.1.7"), "m2c-page-installed-other", 1500);
+            await Page(() => { Applied("fallout4", older, true); _setup.ShotChoice("custom", false); }, "m2d-page-installed-draft", 1500);
+            Clean("fallout4");
+            await Page(() => { ShotChoicePage(null, false, "", false, false); ShotBuildPage(null, null); }, "m2z-back", 800);
+
+            Settings.InstallDirs["fallout4"] = Path.Combine(Core.AppConfig.DataDir, "shot-cards", "fallout4-new"); // the same new player as on the page: this PC has the game installed with its older lists
+            await Win("fallout4", older, "m3-window");
+            var f4 = Services.PcMatch.For(Settings, fo)!;
+            var fset = f4.Set(3, 1);
+            var up = f4.Rows.First(r => r.DefaultOn && !fset[r.Folder] && f4.Rules.Needs(r.Folder).Count == 0).Folder;
+            var down = f4.Rows.First(r => !r.Locked && !r.Auto && fset[r.Folder] && f4.Rules.GoOffWith(r.Folder, fset).Count == 0).Folder;
+            await Win("fallout4", older, "m4-window-all", all: true, mine: new() { [up] = true, [down] = false });
+            // the marks "turned on / off by you": the search leaves only these two rows
+            await Win("fallout4", older, "m4b-window-marks", all: true, mine: new() { [up] = true, [down] = false }, only: new[] { up, down });
+            var (lb, lbg, lw, lh) = Views.ModsWindow.ForShots(Settings, fo, custom: true);
+            await Body(lb, lbg, lw, lh, "m8-mod-list");
+            await Win("fallout4", older, "m3n-window-narrow", width: MinWidth - 20);
+            await Win("fallout4", older, "m3s-window-no-space", sp: new("C:", 40 * Gb, 84 * Gb));
+            await Win("fallout4", strong, "m3f-window-full");
+            await Win("fallout4", unknownCard, "m3g-window-guessed");
+            if (Core.Catalog.Find("starfield") != null)
+            {
+                Settings.InstallDirs["starfield"] = Path.Combine(Core.AppConfig.DataDir, "shot-cards", "starfield-new"); // a new player, not the build on this PC with its older lists
+                await Win("starfield", laptop, "m7-window-below-game");
+                await Win("starfield", strong, "m7b-window-starfield-full");
+            }
+            Settings.AdultAnswer = "";
+            var with18 = Services.PcMatch.For(Settings, fo)!;
+            var (off, stay) = with18.Lighten(with18.Rows.ToDictionary(r => r.Folder, r => r.DefaultOn, StringComparer.OrdinalIgnoreCase), 1, 2);
+            var names = off.Select(with18.NameOf).ToList();
+            var L = (string k) => Core.Loc.T(k);
+            foreach (var (name, body) in new (string, UIElement)[]
+            {
+                ("m5a-lighten", Views.PcMatchSheets.LightenBody(names, stay.Count, _ => { })),
+                ("m5a2-lighten-list", Views.PcMatchSheets.LightenBody(names, stay.Count, _ => { }, open: true)),
+                ("m5a3-lighten-nothing", Views.PcMatchSheets.LightenBody(new List<string>(), stay.Count, _ => { })),
+                ("m5a4-lighten-fits", Views.PcMatchSheets.LightenBody(new List<string>(), 0, _ => { })),
+                ("m5a5-lighten-no-stay", Views.PcMatchSheets.LightenBody(names, 0, _ => { })),
+                ("m5b-two-cards", Views.PcMatchSheets.CardsBody(new List<Services.GpuCard> { new("NVIDIA GeForce RTX 3060 Laptop GPU", 6, false), new("AMD Radeon RX 7800 XT", 16, false), new("Intel(R) UHD Graphics", 0.1, true) }, _ => { })),
+                ("m5c-unknown", Views.PcMatchSheets.UnknownBody(_ => { })),
+                ("m5d-below", Views.PcMatchSheets.BelowBody(old, _ => { })),
+                ("m6b-own-set", Views.PcMatchSheets.AskBody(L("match.own"), L("match.own.yes"), L("match.own.no"), _ => { })),
+                ("m6c-started", Views.PcMatchSheets.AskBody(L("match.started"), L("match.started.yes"), L("mods.cancel"), _ => { })),
+            })
+                await Body(Views.PcMatchSheets.Frame(body), (Brush)FindResource("Bg"), 608, double.NaN, name);
+
+            if (Core.Catalog.Find("gta5") is { } gm)
+            {
+                var game = Path.Combine(Core.AppConfig.DataDir, "shot-gta-match");
+                SafeFile.CreateDir(game);
+                SafeFile.WriteAllText(Path.Combine(game, Services.GtaInstallService.GameExe), "exe");
+                Views.GtaWindow.ShotPath = @"D:\Games\Grand Theft Auto V Enhanced";
+                try
+                {
+                    async Task Gta(string name, string? pick) { var (b, bg, w, h) = Views.GtaWindow.ForShots(Settings, gm, game, pick); await Body(b, bg, w, 1100, name); }
+                    await Gta("g1-gta-new", null);
+                    var small = new Views.PcMatchWindow.Space("D:", 210 * Gb, 21 * Gb);
+                    await Win("gta5", old, "g2-gta-window", sp: small, gta: game);
+                    if (Views.GtaModsWindow.ForShots(Settings, game, Path.Combine(Core.AppConfig.DataDir, "shot-gta-dl")) is var (gb, gbg, gw, gh)) await Body(gb, gbg, gw, gh, "g4-gta-mod-list");
+                    await Win("gta5", strong, "g2f-gta-window-full", sp: small, gta: game);
+                    var model = Services.PcMatch.ForGta(Settings, game)!;
+                    var set = model.Set(1, 1);
+                    Services.PcMatch.ApplyGta(Settings, 1, set, set, "funky", installed: false);
+                    await Gta("g3-gta-applied", Services.GtaInstallService.BuildCustom);
+                    Services.PcMatch.Undo(Settings, gm, Services.GtaInstallService.CustomKey);
+                }
+                finally { Views.GtaWindow.ShotPath = null; }
+            }
+        }
+        finally { Settings.AdultAnswer = had; Height = _shotBaseHeight + dh; }
+    }
+
     private async Task ShotGtaBuildsAsync(string dir, string lang)
     {
         if (Core.Catalog.Find("gta5") is not { } gm) return;
@@ -2292,6 +2513,7 @@ public partial class MainWindow
             ("f3-cards-current", () => ShotChoicePage("fallout4", true, "current", false, false, "0.1.6")), // a real player has 0.1.6
             // right after installing Funky's modlist (a test folder, not this PC's real install)
             ("f4-done-bodyslide-held", () => { ShotChoicePage("fallout4", true, "current", false, false); _setup.ShotBodySlide(true); }),
+            ("f4b-done-bodyslide-notloaded", () => { ShotChoicePage("fallout4", true, "current", false, false); _setup.ShotBodySlide(true, true); }),
             ("f5-done-bodyslide-kept", () => { ShotChoicePage("fallout4", true, "current", false, false); _setup.ShotBodySlide(false); }),
         })
             try

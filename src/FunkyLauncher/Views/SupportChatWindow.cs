@@ -39,7 +39,13 @@ public sealed class SupportChatWindow : Window
     private readonly TextBlock _attachText;
     private readonly TextBlock _reportNotice;
 
-    private void ShowReportNotice() => _reportNotice.Visibility = _attach.Any(ReportPreview.IsReport) ? Visibility.Visible : Visibility.Collapsed;
+    private void ShowReportNotice()
+    {
+        _reportNotice.Visibility = _attach.Any(ReportPreview.IsReport) ? Visibility.Visible : Visibility.Collapsed;
+        _textNotice.Visibility = _attach.Any(IsText) ? Visibility.Visible : Visibility.Collapsed;
+    }
+    /// <summary>a .txt or .log is attached: what may be in it, before "Send".</summary>
+    private readonly TextBlock _textNotice = new() { FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0), Visibility = Visibility.Collapsed };
     private readonly Button _send;
     private readonly string _label;
     // (support #473): several files — a log added by the player no longer replaces the error report
@@ -115,7 +121,7 @@ public sealed class SupportChatWindow : Window
         // and a grey hint inside that goes away once the player types, as the searches in Authors and Game deals
         _box.SetResourceReference(BackgroundProperty, "GlassFill");
         _box.SetResourceReference(BorderBrushProperty, "GlassBorder");
-        var boxHint = new TextBlock { Text = Services.Build.Ui.T("Напиши вопрос или что не работает…", "Ask a question or tell us what's not working…"), FontSize = 13.5, Foreground = R("Secondary"),
+        var boxHint = new TextBlock { Text = Services.Build.Ui.T("Напиши вопрос или что не работает…", "Ask a question or tell me what's not working…"), FontSize = 13.5, Foreground = R("Secondary"),
             IsHitTestVisible = false, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(13, 9, 0, 0) };
         _box.TextChanged += (_, _) => boxHint.Visibility = _box.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         var boxHost = new Grid();
@@ -150,6 +156,9 @@ public sealed class SupportChatWindow : Window
             () => _attach.FirstOrDefault(ReportPreview.IsReport)); // the logs too can be read before "Send"
         _reportNotice.Visibility = Visibility.Collapsed;
         bottom.Children.Add(_reportNotice);
+        _textNotice.Text = Loc.T("chat.text.notice");
+        _textNotice.SetResourceReference(TextBlock.ForegroundProperty, "PcWarning");
+        bottom.Children.Add(_textNotice);
         // 0.1.17: a screenshot without a file (Win+Shift+S) is pasted, a file can be dropped
         bottom.Children.Add(new TextBlock { Text = Loc.T("chat.paste") + ". " + Loc.T("chat.drop"), FontSize = 11.5, FontWeight = FontWeights.Light, Foreground = R("Secondary"), Margin = new Thickness(0, 8, 0, 0), TextWrapping = TextWrapping.Wrap });
         _status = new TextBlock { FontSize = 12, Foreground = R("Secondary"), Margin = new Thickness(0, 6, 0, 0), TextWrapping = TextWrapping.Wrap };
@@ -228,7 +237,9 @@ public sealed class SupportChatWindow : Window
 
     /// <summary>What the support server takes (the file dialog's filter): a screenshot or a report.</summary>
     internal static bool Accepted(string path) =>
-        Path.GetExtension(path).ToLowerInvariant() is ".png" or ".jpg" or ".jpeg" or ".zip";
+        Path.GetExtension(path).ToLowerInvariant() is ".png" or ".jpg" or ".jpeg" or ".zip" || IsText(path);
+
+    private static bool IsText(string path) => Path.GetExtension(path).ToLowerInvariant() is ".txt" or ".log";
 
     private void SetAttach(string path)
     {

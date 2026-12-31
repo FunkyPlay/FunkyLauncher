@@ -36,6 +36,7 @@ public sealed class ModsWindow : Window
     /// does not work with it goes off (asked). No answers "yes": nothing changes.</summary>
     private void Flip(string folder, bool on)
     {
+        if (!on && !SureInStartedGame(folder)) { Render(); return; }
         if (on && _rules.ConflictsOn(folder, _on) is { Count: > 0 } bad)
         {
             if (Dialog.Show(this, Loc.F("mods.conflict", NameOf(folder), string.Join(", ", bad.Select(b => Quoted(NameOf(b))))), Loc.T("mods.conflict.title"),
@@ -52,6 +53,20 @@ public sealed class ModsWindow : Window
         _why = _rules.Complete(_on, _known);
         Render();
     }
+    // a mod that is not safe to take out goes off in a started game: asked at the switch
+    private PcMatch.Levels? _levels;
+    private bool _startedGame;
+    private readonly HashSet<string> _sure = new(StringComparer.OrdinalIgnoreCase);
+
+    private bool SureInStartedGame(string folder)
+    {
+        if (!_startedGame || _levels == null || _sure.Contains(folder) || _items.FirstOrDefault(i => i.Folder.Equals(folder, StringComparison.OrdinalIgnoreCase)) is not { On: true }
+            || _levels.Mods.TryGetValue(folder, out var l) && l.Safe) return true;
+        if (!PcMatchSheets.Ask(this, Loc.T("match.started"), Loc.T("match.started.yes"), Loc.T("mods.cancel"))) return false;
+        _sure.Add(folder);
+        return true;
+    }
+
     private readonly Border _cleanup = new() { Visibility = Visibility.Collapsed, Margin = new Thickness(0, 0, 0, 12) };
     private List<ModCleanup.Item> _unused = new();
 
@@ -106,6 +121,11 @@ public sealed class ModsWindow : Window
         _rules = ModRules.Of(m);
         _known = _items.Select(i => i.Folder).ToHashSet(StringComparer.OrdinalIgnoreCase);
         _why = _rules.Complete(_on, _known);
+        if (_draft == null && s.IsInstalled(m) && PcMatch.Ready(m.Id) is { } lv)
+        {
+            _levels = lv;
+            try { _startedGame = m.ResolveSaveFolder() is { } sd && BackupService.CountSaves(sd) > 0; } catch { }
+        }
         Title = Loc.F("mods.title", NiceTitle(m.Title));
         // iOS style: a glass sheet 720 wide (+ room for its shadow), no Windows frame
         // wider for the three PC load columns
@@ -135,6 +155,9 @@ public sealed class ModsWindow : Window
         top.Children.Add(titleBox);
         head.Children.Add(top);
         head.Children.Add(new TextBlock { Text = Loc.T(_custom ? "mods.custom.hint" : Choice ? "mods.hint2" : Bethesda ? "mods.hint.saves" : "mods.hint"), FontSize = 13, FontWeight = FontWeights.Light, LineHeight = 19, Foreground = ThemeColors.Res("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) });
+        // (support #1323): a build is installed and this list is for a new one next to it: said in plain words
+        if (_draft != null && s.IsInstalled(m))
+            head.Children.Add(new TextBlock { Text = Loc.T("mods.draft.hint"), FontSize = 13, LineHeight = 19, Foreground = ThemeColors.Res("CodeWindowText"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0) });
         head.Children.Add(new Border { Height = 1, Background = ThemeColors.Res("SheetDivider"), Margin = new Thickness(0, 16, 0, 14) });
         var bar = new DockPanel { Margin = new Thickness(0, 0, 0, 10) };
         DockPanel.SetDock(_count, Dock.Right);
@@ -205,11 +228,12 @@ public sealed class ModsWindow : Window
     // the columns of the "Make it yours" list: mod | processor | graphics card | memory | switch | delete
     private static readonly double[] Cols = { 104, 104, 104, 70, 96 };
 
-    internal static Grid ColumnsGrid()
+    /// <param name="delete">With the last column, "Delete".</param>
+    internal static Grid ColumnsGrid(bool delete = true)
     {
         var g = new Grid();
         g.ColumnDefinitions.Add(new ColumnDefinition());
-        foreach (var w in Cols) g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(w) });
+        foreach (var w in delete ? Cols : Cols[..^1]) g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(w) });
         return g;
     }
 
@@ -221,10 +245,10 @@ public sealed class ModsWindow : Window
     }
 
     /// <summary>The list with its column heads: "Mod", "PC load" over "Processor · Graphics card · Memory", "On".</summary>
-    internal static FrameworkElement WithHeader(ScrollViewer list)
+    internal static FrameworkElement WithHeader(ScrollViewer list, bool delete = true)
     {
         var dock = new DockPanel();
-        var h = ColumnsGrid();
+        var h = ColumnsGrid(delete);
         h.Margin = new Thickness(10, 8, 10, 6);
         h.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         h.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
@@ -232,6 +256,7 @@ public sealed class ModsWindow : Window
         {
             Text = t, FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = ThemeColors.Res("Secondary"),
             HorizontalAlignment = center ? HorizontalAlignment.Center : HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom,
+            TextAlignment = center ? TextAlignment.Center : TextAlignment.Left,
         };
         Put(h, Head(Loc.T("mods.h.mod"), false), 0);
         Put(h, new Border
@@ -270,11 +295,13 @@ public sealed class ModsWindow : Window
     }
 
     /// <summary>The mod's name; a mod marked 18+ on Nexus (or of the 18+ pack) gets the "18+" mark.</summary>
-    private FrameworkElement NameLine(ModChoices.Item i, bool on, bool changed)
+    private static FrameworkElement NameLine(ModChoices.Item i, bool on, bool changed) =>
+        NameLine(i.Name, i.AdultOnNexus, changed ? R("Link") : on ? ThemeColors.Res("ModsItemText") : ThemeColors.Res("Secondary"));
+
+    internal static FrameworkElement NameLine(string text, bool adult, Brush color)
     {
-        var name = new TextBlock { Text = i.Name, FontSize = 14, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center,
-            Foreground = changed ? R("Link") : on ? ThemeColors.Res("ModsItemText") : ThemeColors.Res("Secondary") };
-        if (!i.AdultOnNexus) return name;
+        var name = new TextBlock { Text = text, FontSize = 14, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center, Foreground = color };
+        if (!adult) return name;
         var d = new DockPanel { LastChildFill = true };
         var mark = new Border
         {
@@ -522,7 +549,7 @@ public sealed class ModsWindow : Window
             Close();
             return;
         }
-        var turnedOff = _items.Where(i => i.HasPlugin && i.On && !_on[i.Folder]).Select(i => i.Name).ToList();
+        var turnedOff = _items.Where(i => i.HasPlugin && i.On && !_on[i.Folder] && !_sure.Contains(i.Folder)).Select(i => i.Name).ToList();
         if (Bethesda && turnedOff.Count > 0
             && Dialog.Show(this, Loc.F("mods.saves.warn", string.Join("\n", turnedOff.Take(8).Select(n => "• " + n))), Title,
                 MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;

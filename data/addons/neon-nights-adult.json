@@ -2,8 +2,8 @@
   "schema": 1,
   "modlistId": "neon-nights",
   "addonId": "neon-nights-adult",
-  "listVersion": "0.1.14",
-  "forMainVersion": "0.1.14",
+  "listVersion": "0.1.15",
+  "forMainVersion": "0.1.15",
   "draft": false,
   "generated": "2026-12-12",
   "mods": [
@@ -246,7 +246,9 @@
         "insertAbove": "Peachu Bikini 7131 1.1 2026",
         "fallbackInsertBelow": "French Lingerie XL"
       },
-      "dependsOn": [],
+      "dependsOn": [
+        "Virtual Atelier 2987 1.6.4 2026"
+      ],
       "touchesOutsideModFolder": false
     },
     {

@@ -360,11 +360,6 @@
    "author": "Seijax",
    "authorId": 53009476
   },
-  "Decals Flickering Fix 16579 0.3 2026": {
-   "ru": "Убирает мерцание надписей и наклеек",
-   "en": "Fixes flickering decals",
-   "author": "sosuinepsixuyu"
-  },
   "Deceptious Bug Fixes 18318 1.4.3 2026": {
    "ru": "Сборник исправлений ошибок игры",
    "en": "A collection of game bug fixes",
@@ -404,11 +399,6 @@
    "en": "Back to the Future DeLorean",
    "author": "SDH0",
    "authorId": 7484287
-  },
-  "Dodging Fix": {
-   "ru": "Враги уклоняются правильно",
-   "en": "Fixes enemy dodging",
-   "author": "sosuinepsixuyu"
   },
   "Dog Town Visuals Nulled": {
    "ru": "Исправляет освещение Догтауна для модов света",
@@ -661,12 +651,6 @@
    "author": "Deceptious",
    "authorId": 4035601
   },
-  "ImprovedSlide": {
-   "ru": "Подкат в стороны и дальше, не сбивается на ступеньках",
-   "en": "Side slides, longer slides, no stops on stairs",
-   "author": "zouzoulle",
-   "authorId": 1408962
-  },
   "InplaceSectorsNulled 14197 0.14 2026": {
    "ru": "Нужен модам, которые меняют мир игры",
    "en": "Lets mods change world assets",
@@ -916,11 +900,6 @@
    "en": "Ford Mustang GTD",
    "author": "CyberDaaN",
    "authorId": 233030172
-  },
-  "Muted Markers": {
-   "ru": "Настройка значков взаимодействия и добычи",
-   "en": "Tweak interaction and loot markers",
-   "author": "DJ_Kovrik"
   },
   "Myers": {
    "ru": "Причёска Myers для женской Ви",
@@ -1227,11 +1206,6 @@
    "en": "Lets mods add radio stations",
    "author": "keanuWheeze"
   },
-  "Real Vendor Names 4941 2.1.1 2026": {
-   "ru": "На карте имена торговцев, а не просто тип",
-   "en": "Map shows vendor names, not just types",
-   "author": "DJ_Kovrik"
-  },
   "Really Want To Stay At Your House": {
    "ru": "Панам может пожить у Ви",
    "en": "Panam can stay at V's place",
@@ -1407,12 +1381,6 @@
    "author": "prius310l",
    "authorId": 74894353
   },
-  "SmootherDodgeAndDash": {
-   "ru": "Уклонение и рывок плавнее и чуть дальше",
-   "en": "Smoother, slightly longer dodge and dash",
-   "author": "zouzoulle",
-   "authorId": 1408962
-  },
   "Songbird": {
    "ru": "Причёска Songbird для женской Ви",
    "en": "Songbird hairstyle for female V",
@@ -1523,8 +1491,7 @@
   },
   "Unlock Me The Mods 2.01": {
    "ru": "Можно снять модули с оружия и прицелы",
-   "en": "Remove weapon mods and scopes",
-   "author": "CDPR and Me"
+   "en": "Remove weapon mods and scopes"
   },
   "V's Loooong Hair": {
    "ru": "Очень длинные волосы Ви",
@@ -1550,12 +1517,6 @@
    "ru": "Фары машин видно дальше",
    "en": "Car lights visible from farther away",
    "author": "sosuinepsixuyu"
-  },
-  "Vehicle Summon Tweaks - Dismiss": {
-   "ru": "Вызов машины: можно отпустить, ремонт дороже",
-   "en": "Vehicle summon tweaks: dismiss, pricier repairs",
-   "author": "DJ_Kovrik",
-   "nameSaysItEn": true
   },
   "Vendor Search": {
    "ru": "Поиск в меню торговцев",
@@ -2217,7 +2178,11 @@
    "author": "keanuWheeze"
   },
   "Stock Market and News System 6319 1.4 (11.12)": {
-   "author": "keanuWheeze and scornthegreat"
+   "author": "keanuWheeze and scornthegreat",
+   "authors": [
+    "keanuWheeze",
+    "scornthegreat"
+   ]
   },
   "Heres Johnny 13779 1.1.2 (11.12)": {
    "author": "Deceptious"
@@ -2303,9 +2268,6 @@
   "Trigger Mode Control 13077 3.0.4 (11.12)": {
    "author": "Seijax"
   },
-  "Faster Vehicle Knockback 5431 (10.12)": {
-   "author": "JohnsonsStuff"
-  },
   "Hide Read Shards 2820 (10.12)": {
    "author": "DJ_Kovrik"
   },
@@ -2326,9 +2288,6 @@
   },
   "Adaptive Sliders 5075 (10.12)": {
    "author": "DeepBlueFrog"
-  },
-  "Clear Skill Checks 2805 (10.12)": {
-   "author": "RMK"
   },
   "Lada 2105 30067 (10.12)": {
    "author": "Cornmilf"
@@ -2425,9 +2384,6 @@
   },
   "The Nullifier 23091 1.5.0 (11.12)": {
    "author": "robber804"
-  },
-  "Disable Quest Weather 21214 1.2 (11.12)": {
-   "author": "MisterChedda"
   },
   "Stab - Material and Texture Override (Crashes Resolved) 25246": {
    "author": "Sosuinepsixuyu"
@@ -2542,11 +2498,6 @@
    "en": "Restores footstep sounds on two surfaces that are silent in 2.51: trash (the game's sound table has no footstep for it) and mud (the table points to a sound that does not exist). The mod uses the game's own mud and trash footstep sounds, for V and NPCs. Applied when a save is loaded.",
    "author": "FunkyPlay"
   },
-  "FunkyFirstPerson 1.0.0 (FunkyPlay 13.12)": {
-   "ru": "Настройки камеры от первого лица в меню: высота глаз V (выше или ниже), наклон камеры вперёд, когда смотришь вниз (видно своё тело и ноги), отдельный угол обзора в машине. В сценах, брейндансах, фоторежиме и при взаимодействии с предметами камера как в игре.",
-   "en": "First-person camera settings in the menu: V's eye height (taller or shorter), the camera leans forward when you look down (you see your body and feet), a separate field of view in cars. In scenes, braindances, photo mode and workspots the camera stays the game's own.",
-   "author": "FunkyPlay"
-  },
   "FunkyFinisherRagdoll 1.0.0 (FunkyPlay 13.12)": {
    "ru": "После добивания тело падает по физике, а не застывает в позе из анимации.",
    "en": "After a finisher the body falls with physics instead of freezing in the animation pose.",
@@ -2582,24 +2533,14 @@
    "en": "More cyberware capacity: pick in the menu how much to add (+50 by default). The bonus is not written into the save, so the mod can be removed cleanly.",
    "author": "FunkyPlay"
   },
-  "FunkyCrowdLooks 1.0.0 (FunkyPlay 13.12)": {
-   "ru": "В файлах игры лежат тысячи образов прохожих, которые игра не показывает. Мод раздаёт их прохожим на улицах. Список собран из файлов самой игры (118 видов прохожих, 4863 образа). Образы из заданий, тестовые, раненые и голые не берутся. Переодеваются только прохожие из толпы и только дальше 8 м от тебя. Как часто попадаются новые образы, выбираешь в меню.",
-   "en": "The game files hold thousands of crowd looks the game never shows. This mod gives them to people on the streets. The list comes from the game's own files (118 crowd types, 4863 looks). Quest, test, wounded and naked looks are left out. Only crowd civilians change, and only more than 8 m away from you. You pick in the menu how often the new looks show up.",
-   "author": "FunkyPlay"
-  },
   "FunkyClearGlass 1.0.0 (FunkyPlay 13.12)": {
    "ru": "Чистое стекло без размытия. Когда игра загружает материалы стекла, мод меняет в них размытие, искажение, грязь и неровности: стекло зданий и витрин, матовое стекло, стекло машин, тёмные окна домов. Отдельно можно убрать эффект зума киберглаз (и размытие у оружия, если его включает другой мод: в 2.51 игра его не показывает). Всё настраивается в MCM, 100 = как в игре. Изменения видны на стекле, загруженном после них (загрузи сохранение). Файлов игры в моде нет, только скрипты.",
    "en": "Clear glass without blur. When the game loads glass materials, the mod changes their blur, distortion, dirt and roughness: building and shop windows, frosted glass, car glass, dark house windows. The cyberoptics zoom effect can be turned off too (and weapon blur, if another mod turns it on: in 2.51 the game does not show it). Everything is set in MCM, 100 = vanilla. Changes apply to glass loaded afterwards (load a save). No game files inside, scripts only.",
    "author": "FunkyPlay"
   },
-  "FunkyChopDocs 1.0.0 (FunkyPlay 13.12)": {
-   "ru": "Риперы покупают тела на запчасти. Принеси тело врага к риперу и сам положи его рядом (ближе 5 м). Если V выронит тело, рипер его не возьмёт. Рипер заплатит эдди и заберёт тело. Цена зависит от того, насколько сильным был враг; оглушённых по умолчанию не берут (так не сорвётся заказ «доставить живым»), в меню можно включить, за них платят больше. Персонажей из заданий и торговцев риперы не берут. В меню: цена, брать ли оглушённых и прохожих, сколько тел один рипер берёт за игровой день.",
-   "en": "Ripperdocs buy bodies for parts. Carry an enemy's body to a ripperdoc and put it down next to them yourself (closer than 5 m). If V drops the body after being hit, it does not count. The ripperdoc pays in eddies and takes the body. The price depends on how tough the enemy was; knocked-out ones are off by default (so a bring-them-alive gig is not lost) and can be turned on in the menu, they pay more. Quest characters and vendors are never bought. In the menu: price, whether unconscious bodies and civilians are bought, how many bodies one ripperdoc takes per game day.",
-   "author": "FunkyPlay"
-  },
   "FunkyCetTidy 1.0.0 (FunkyPlay 13.12)": {
    "ru": "В меню CET одно маленькое окно со списком всех окон CET. Сними галочку, и окно спрячется при каждом открытии меню. «Показать все» возвращает все окна. Есть поиск по названию. Язык русский или английский, как в игре. Внутри маленький плагин RED4ext: он отдаёт моду список окон из настроек CET.",
-   "en": "One small window in the CET overlay lists every CET window. Untick one and it stays hidden each time the overlay opens. \"Show all\" brings them back. Search by name. Russian or English, following the game language. A small RED4ext plugin passes the window list from CET settings to the mod.",
+   "en": "One small window in the CET overlay lists every CET window. Untick one and it stays hidden each time the overlay opens. \"Show all\" brings them back. Search by name. A small RED4ext plugin passes the window list from CET settings to the mod.",
    "author": "FunkyPlay"
   },
   "FunkyCarExit 1.0.0 (FunkyPlay 13.12)": {
@@ -2625,11 +2566,6 @@
   "FunkyBurnCrit 1.0.0 (FunkyPlay 13.12)": {
    "ru": "Бонус киберимплантов «Вероятность критического попадания по горящим врагам» снова работает. Игра записывала его в служебную характеристику, которую никто не читает, и бонус не давал ничего. Теперь при попадании по горящему врагу шанс крита растёт на значение бонуса.",
    "en": "The cyberware bonus \"Crit chance vs burning enemies\" works again. The game stored it in a helper stat that nothing reads, so it gave nothing. Now a hit on a burning enemy gets that much extra crit chance.",
-   "author": "FunkyPlay"
-  },
-  "FunkyBuffTimers 1.0.0 (FunkyPlay 13.12)": {
-   "ru": "Таймеры баффов и дебаффов показываются правильно. Время больше минуты считается без часового пояса компьютера (раньше при поясе вроде UTC+5:30 оно сдвигалось на 30 минут). В колесе оружия доли секунды идут с нулём: 17.09, а не 17.9. После загрузки сохранения иконка баффа в колесе оружия заполняется по полному времени эффекта.",
-   "en": "Buff and debuff timers show the right time. Times over a minute no longer depend on your PC time zone (with zones like UTC+5:30 they used to be 30 minutes off). The weapon wheel shows hundredths with a leading zero: 17.09, not 17.9. After loading a save the buff icon in the weapon wheel fills by the full effect time.",
    "author": "FunkyPlay"
   },
   "FunkyBoltShot 1.0.0 (FunkyPlay 13.12)": {
@@ -2743,11 +2679,6 @@
    "en": "Capri's subtitles are no longer lost when somebody else speaks. When she is interrupted, her voice stops together with the subtitle.",
    "author": "FunkyPlay"
   },
-  "FunkyVoice 1.1.1 (FunkyPlay 19.12)": {
-   "ru": "Проигрывает голоса и звуки, которые добавляют другие моды сборки, например Project Capricorn и Sonora Apex. Звук на предметах в мире тише с расстоянием: полная громкость до 3 м, тишина с 35 м. Пока открыто меню игры, голос ждёт.",
-   "en": "Plays the voices and sounds that other mods of the modlist add, for example Project Capricorn and Sonora Apex. Sounds on objects in the world fade with distance: full volume up to 3 m, silent from 35 m. The voice waits while the game menu is open.",
-   "author": "FunkyPlay"
-  },
   "FunkyRadio 1.0.1 (FunkyPlay 19.12)": {
    "ru": "Добавляет станции сборки в радио машины и карманное радио. Песни идут в случайном порядке. Станция помнит песню и место в ней до выхода из игры. Пешком она молчит там же, где игра глушит карманное радио: в квартирах, клубах, во время звонков и сцен. Не ставить вместе с RadioExt.",
    "en": "Adds the stations of the modlist to the car radio and the pocket radio. Songs play in random order. A station remembers the song and the position until you quit the game. On foot it stays silent wherever the game mutes the pocket radio: apartments, clubs, calls and scenes. Do not install together with RadioExt.",
@@ -2788,11 +2719,6 @@
    "en": "Weapon bonuses for headshots, stealth and ricochet are no longer counted twice. Damage matches the description.",
    "author": "dnbnhlp"
   },
-  "Walk Counts As Crouch Fix 41008 1.0.0 (beta251 18.12)": {
-   "ru": "Обычный шаг больше не считается приседом. Перки и импланты для приседа не включаются, когда V просто идёт.",
-   "en": "Walking no longer counts as crouching. Crouch perks and implants don't kick in when V just walks.",
-   "author": "dnbnhlp"
-  },
   "Grenade Trajectory Preview Fix 40560 1.0.0 (beta251 18.12)": {
    "ru": "Линия броска показывает место, где граната взорвётся на самом деле.",
    "en": "The throw line shows where the grenade will actually explode.",
@@ -2828,21 +2754,6 @@
    "en": "Many small fixes, each can be switched off: hands don't get stuck in the sights after a shot, the weapon doesn't holster when you press its key, and more.",
    "author": "Ca11MeBucky"
   },
-  "Loot Icon Fix - Corpses 39760 1.0.0 (beta251 18.12)": {
-   "ru": "Значок добычи на телах не пропадает после загрузки сохранения или когда V отходит и возвращается.",
-   "en": "The loot icon on bodies doesn't vanish after loading a save or when V walks away and comes back.",
-   "author": "dnbnhlp"
-  },
-  "Loot Icon Fix - Range 39760 1.0.0 (beta251 18.12)": {
-   "ru": "Значок самой редкой добычи для уровня V виден издалека.",
-   "en": "The icon of the rarest loot for V's level is visible from afar.",
-   "author": "dnbnhlp"
-  },
-  "Conditional Reload Speed Fix 37385 1.0.1 (beta251 18.12)": {
-   "ru": "Бонусы к скорости перезарядки включаются и выключаются как надо: часть перков больше не работает всегда, другие начинают работать.",
-   "en": "Reload speed bonuses turn on and off as they should: some perks no longer work all the time, others finally work.",
-   "author": "Emil8000"
-  },
   "Cannot Remove Scope Fix 38949 1.0.0 (beta251 18.12)": {
    "ru": "Прицелы, которые нельзя было снять с оружия, снова снимаются.",
    "en": "Scopes that couldn't be removed from a weapon can be removed again.",
@@ -2861,12 +2772,20 @@
   "Takemura's Shopping Trip - market bugfix 38801 1 (beta251 18.12)": {
    "ru": "Исправление к моду Takemura's Shopping Trip: сцена на рынке с Такемурой проходит без ошибки.",
    "en": "A fix for Takemura's Shopping Trip: the market scene with Takemura runs without an error.",
-   "author": "sin of pride and manavortex"
+   "author": "sin of pride and manavortex",
+   "authors": [
+    "sin of pride",
+    "manavortex"
+   ]
   },
   "Takemura's Shopping Trip 38801 3.0.1 (beta251 18.12)": {
    "ru": "Возвращает вырезанное: после задания «На улице» Такемура остаётся рядом ещё какое-то время.",
    "en": "Brings back cut content: after the “Down on the Street” quest, Takemura stays around for a while.",
-   "author": "sin of pride and manavortex"
+   "author": "sin of pride and manavortex",
+   "authors": [
+    "sin of pride",
+    "manavortex"
+   ]
   },
   "Black Ledger 39933 1.0.5 (beta251 18.12)": {
    "ru": "Новый сайт в браузере игры, где заказчики выставляют частные награды за головы: бесконечные задания охотника за головами.",
@@ -2886,7 +2805,11 @@
   "Browser Extension 10038 0.9.7 (beta251 18.12)": {
    "ru": "Служебный мод: даёт другим модам добавлять свои сайты в браузер игры. Сам по себе ничего не меняет.",
    "en": "A helper mod: lets other mods add their own sites to the in-game browser. It changes nothing by itself.",
-   "author": "r457 and gh057"
+   "author": "r457 and gh057",
+   "authors": [
+    "r457",
+    "gh057"
+   ]
   },
   "Edgerunners Lucy NPC 9812 2.2 (beta251 18.12)": {
    "ru": "Люси из «Бегущих по краю» появляется в нескольких местах Найт-Сити, её можно вызвать через AMM или фоторежим.",
@@ -2921,7 +2844,11 @@
   "Combat Vest 5033 1.1 (beta251 18.12)": {
    "ru": "Боевой жилет, только для женской V.",
    "en": "A combat vest, for female V only.",
-   "author": "DBRV x EzioMaverick"
+   "author": "DBRV x EzioMaverick",
+   "authors": [
+    "DBRV",
+    "EzioMaverick"
+   ]
   },
   "Mayo Eve Jeans 2K 25537 1.0.2 (beta251 18.12)": {
    "ru": "Джинсы, 30 вариантов, для женской V, сами подстраиваются под тело.",
@@ -2956,27 +2883,27 @@
   "VOID Leggings 12754 0.7 (beta251 18.12)": {
    "ru": "Леггинсы, 23 варианта, для женской V.",
    "en": "Leggings, 23 variants, for female V.",
-   "author": "CD PROJEKT RED and yellingintothevoid"
+   "author": "yellingintothevoid"
   },
   "VOID Long Coat 12266 0.12 (beta251 18.12)": {
    "ru": "Длинное пальто, 15 вариантов, для женской V.",
    "en": "A long coat, 15 variants, for female V.",
-   "author": "CD PROJEKT RED and yellingintothevoid"
+   "author": "yellingintothevoid"
   },
   "VOID Mid Coat 12266 0.12 (beta251 18.12)": {
    "ru": "Пальто средней длины, 15 вариантов, для женской V.",
    "en": "A mid-length coat, 15 variants, for female V.",
-   "author": "CD PROJEKT RED and yellingintothevoid"
+   "author": "yellingintothevoid"
   },
   "VOID Modular Harness 16348 1.1 (beta251 18.12)": {
    "ru": "Разгрузка и рюкзак, которые собираешь сам из 24 частей.",
    "en": "A harness and backpack you build yourself from 24 parts.",
-   "author": "CD PROJEKT RED and yellingintothevoid"
+   "author": "yellingintothevoid"
   },
   "VOID Reeds Coat 15041 0.9 (beta251 18.12)": {
    "ru": "Пальто Рида из Phantom Liberty, 10 цветов, для женской V.",
    "en": "Reed's coat from Phantom Liberty, 10 colors, for female V.",
-   "author": "CD PROJEKT RED and yellingintothevoid"
+   "author": "yellingintothevoid"
   },
   "Veegee Tactical Style Outfit 18059 1.0 (beta251 19.12)": {
    "ru": "Тактический комплект одежды для V любого пола.",
@@ -3001,7 +2928,11 @@
   "ND Aquelyras Combat Outfit FemV 10115 1.3 (beta251 19.12)": {
    "ru": "Боевой комплект: топ, жилет, штаны, ботинки, для женской V.",
    "en": "A combat outfit: top, vest, pants, boots, for female V.",
-   "author": "NolaDreamer x Aquelyras"
+   "author": "NolaDreamer x Aquelyras",
+   "authors": [
+    "NolaDreamer",
+    "Aquelyras"
+   ]
   },
   "Veegee Urban Techwear Outfit 25512 1.0 (beta251 19.12)": {
    "ru": "Городской комплект в стиле techwear, для V любого пола.",
@@ -3011,12 +2942,20 @@
   "ND Aquelyras Cargo Outfit FemV 13323 1.1 (beta251 19.12)": {
    "ru": "Комплект с карго-штанами, 8 цветов, для женской V.",
    "en": "An outfit with cargo pants, 8 colors, for female V.",
-   "author": "NolaDreamer x Aquelyras"
+   "author": "NolaDreamer x Aquelyras",
+   "authors": [
+    "NolaDreamer",
+    "Aquelyras"
+   ]
   },
   "NolaxVeegee Rough Outfit FemV 15606 1.2 (beta251 19.12)": {
    "ru": "Грубый рабочий комплект: рубашка, куртка, штаны, ботинки, подтяжки, комбинезон, 10 цветов, для женской V.",
    "en": "A rough work outfit: shirt, jacket, pants, boots, suspenders, overalls, 10 colors, for female V.",
-   "author": "Nola x Veegee"
+   "author": "Nola x Veegee",
+   "authors": [
+    "Nola",
+    "Veegee"
+   ]
   },
   "Veegee Cyber Samurai Armor 19735 1.0 (beta251 19.12)": {
    "ru": "Кибер-самурайская броня, для V любого пола.",
@@ -3036,12 +2975,20 @@
   "Nola and Aquelyras feminine atelier 8704 3.2 (beta251 19.12)": {
    "ru": "Одежду Nola Dreamer и Aquelyras можно купить на компьютере V без длинных кодов.",
    "en": "Nola Dreamer's and Aquelyras' clothes can be bought on V's computer, no long codes needed.",
-   "author": "NolaDreamer and Aquelyras"
+   "author": "NolaDreamer and Aquelyras",
+   "authors": [
+    "NolaDreamer",
+    "Aquelyras"
+   ]
   },
   "NolaXVeegee feminine store 11964 1.2 (beta251 19.12)": {
    "ru": "Одежду Nola Dreamer и Veegee можно купить на компьютере V без длинных кодов.",
    "en": "Nola Dreamer's and Veegee's clothes can be bought on V's computer, no long codes needed.",
-   "author": "Nola x Veegee"
+   "author": "Nola x Veegee",
+   "authors": [
+    "Nola",
+    "Veegee"
+   ]
   },
   "VOIDWEAR Virtual Atelier 12637 0.85 (beta251 18.12)": {
    "ru": "Одежду VOID можно купить на компьютере в квартирах V.",
@@ -3156,7 +3103,11 @@
   "Veegee Casual Suit 13210 1.0 (male 22.12)": {
    "ru": "Костюм в четырёх комплектах, по 9 цветов. Обувь только для мужского V. Продаётся в магазине Veegee Shop 2.",
    "en": "A suit in four sets, 9 colors each. The shoes are for male V only. Sold in the Veegee Shop 2 store.",
-   "author": "Veegee and Gabriella"
+   "author": "Veegee and Gabriella",
+   "authors": [
+    "Veegee",
+    "Gabriella"
+   ]
   },
   "Ms.Flower Open Hoodie 9044 1.1 (male 22.12)": {
    "ru": "Распахнутое худи для мужского V, 16 вариантов. Продаётся в магазине FlowerShop.",
@@ -3179,11 +3130,6 @@
    "author": "Dusty2077",
    "authorId": 113705328
   },
-  "FunkyCallCar 1.1.0 (FunkyPlay 22.12)": {
-   "ru": "Вызов машины удобнее. Если машина стоит далеко (по умолчанию дальше 60 м), повторный вызов отправляет её обратно и вызывает заново, и она едет к V, а не только сигналит. Если стоит недалеко, повторный вызов подгоняет её к V и ставит в нескольких метрах сбоку. Вызванная машина тормозит рядом с V и не проезжает мимо. Если включить в настройках «Машина едет за V», машина едет за тобой следом около двух минут, пока в неё не сядешь. Всё выключается в настройках мода.",
-   "en": "Calling your car works better. If the car is far away (by default farther than 60 m), calling it again sends it back and calls it anew, so it comes to V instead of just honking. If it is close, calling it again brings it to a spot a few metres beside V. A called car brakes near V instead of driving past. With \"Car follows V\" turned on in the settings, the car follows you for about two minutes until you get in. Each part can be turned off in the mod's settings.",
-   "author": "FunkyPlay"
-  },
   "Stock Market RU (FunkyPlay 22.12)": {
    "ru": "Русский перевод Stock Market and News System 1.4: биржа (51 строка) и новости N54 (70 новостей). Авторы мода: keanuWheeze и scornthegreat, nexusmods.com/cyberpunk2077/mods/6319. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
    "en": "Russian translation of Stock Market and News System 1.4: the stock market (51 lines) and N54 news (70 news items). Mod authors: keanuWheeze and scornthegreat, nexusmods.com/cyberpunk2077/mods/6319. Translation by FunkyPlay, made with the help of AI.",
@@ -3200,8 +3146,8 @@
    "author": "FunkyPlay"
   },
   "FunkyStability 0.3.0 (FunkyPlay 22.12)": {
-   "ru": "Исправления ошибок сборки, файлы других модов не меняются. ИИ врагов с клинком и дубинкой (8 наборов приёмов) больше не ссылается на два приёма, которых нет в игре 2.51. У стволов из All Guns, Pistol Pack и Nokota Stingray снова работают бонусы, которые авторы указали, но не описали (значения наши). В фоторежиме позы Pressurelicious есть и у Red Menace, молодой Роуг и Певчей птички. Рецепт переделки деки в Project Capricorn (Canto) снова с ингредиентами.",
-   "en": "Fixes for errors in the modlist; other mods' files are not changed. Enemy AI with blades and clubs (8 move sets) no longer points to two moves that do not exist in game 2.51. Guns from All Guns, Pistol Pack and Nokota Stingray get back the bonuses their authors listed but never defined (our values). In photo mode the Pressurelicious poses also work for Red Menace, young Rogue and Songbird. The Project Capricorn Canto conversion recipe has its ingredients again.",
+   "ru": "Исправления ошибок сборки, файлы других модов не меняются. ИИ врагов с клинком и дубинкой (8 наборов приёмов) больше не ссылается на два приёма, которых нет в игре 2.51. У стволов из All Guns, Pistol Pack и Nokota Stingray снова работают бонусы, которые авторы указали, но не описали (значения мои). В фоторежиме позы Pressurelicious есть и у Red Menace, молодой Роуг и Певчей птички. Рецепт переделки деки в Project Capricorn (Canto) снова с ингредиентами.",
+   "en": "Fixes for errors in the modlist; other mods' files are not changed. Enemy AI with blades and clubs (8 move sets) no longer points to two moves that do not exist in game 2.51. Guns from All Guns, Pistol Pack and Nokota Stingray get back the bonuses their authors listed but never defined (my values). In photo mode the Pressurelicious poses also work for Red Menace, young Rogue and Songbird. The Project Capricorn Canto conversion recipe has its ingredients again.",
    "author": "FunkyPlay"
   },
   "Perks And Skills Fixes RU 41480 1 (22.12)": {
@@ -3238,6 +3184,1107 @@
    "ru": "Русский перевод Flashback Fixer. Автор мода: paktojack, nexusmods.com/cyberpunk2077/mods/16236. Автор перевода: 8LOMU8, nexusmods.com/cyberpunk2077/mods/22595.",
    "en": "Russian translation of Flashback Fixer. Mod author: paktojack, nexusmods.com/cyberpunk2077/mods/16236. Translation by 8LOMU8, nexusmods.com/cyberpunk2077/mods/22595.",
    "author": "8LOMU8"
+  },
+  "FunkyVoice 1.1.2 (FunkyPlay 27.12)": {
+   "ru": "Проигрывает голоса и звуки, которые добавляют другие моды сборки, например Project Capricorn и Sonora Apex. Звук на предметах в мире тише с расстоянием: полная громкость до 3 м, тишина с 35 м. Пока открыто меню игры, голос ждёт.",
+   "en": "Plays the voices and sounds that other mods of the modlist add, for example Project Capricorn and Sonora Apex. Sounds on objects in the world fade with distance: full volume up to 3 m, silent from 35 m. The voice waits while the game menu is open.",
+   "author": "FunkyPlay"
+  },
+  "FunkyFirstPerson 1.1.0 (FunkyPlay 25.12)": {
+   "ru": "Настройки камеры от первого лица в меню: высота глаз V (выше или ниже), наклон камеры вперёд, когда смотришь вниз (видно своё тело и ноги), отдельный угол обзора в машине. В сценах, брейндансах, фоторежиме и при взаимодействии с предметами камера как в игре.",
+   "en": "First-person camera settings in the menu: V's eye height (taller or shorter), the camera leans forward when you look down (you see your body and feet), a separate field of view in cars. In scenes, braindances, photo mode and workspots the camera stays the game's own.",
+   "author": "FunkyPlay"
+  },
+  "FunkyCrowdLooks 1.1.0 (FunkyPlay 23.12)": {
+   "ru": "В файлах игры лежат тысячи образов прохожих, которые игра не показывает. Мод раздаёт их прохожим на улицах. Список собран из файлов самой игры (118 видов прохожих, 4863 образа). Образы из заданий, тестовые, раненые и голые не берутся. Переодеваются только прохожие из толпы и только дальше 8 м от тебя. Как часто попадаются новые образы, выбираешь в меню.",
+   "en": "The game files hold thousands of crowd looks the game never shows. This mod gives them to people on the streets. The list comes from the game's own files (118 crowd types, 4863 looks). Quest, test, wounded and naked looks are left out. Only crowd civilians change, and only more than 8 m away from you. You pick in the menu how often the new looks show up.",
+   "author": "FunkyPlay"
+  },
+  "FunkyChopDocs 1.1.0 (FunkyPlay 27.12)": {
+   "ru": "Риперы покупают тела на запчасти. Принеси тело врага к риперу и сам положи его рядом (ближе 5 м). Если V выронит тело, рипер его не возьмёт. Рипер заплатит эдди и заберёт тело. Цена зависит от того, насколько сильным был враг; оглушённых по умолчанию не берут (так не сорвётся заказ «доставить живым»), в меню можно включить, за них платят больше. Персонажей из заданий и торговцев риперы не берут. В меню: цена, брать ли оглушённых и прохожих, сколько тел один рипер берёт за игровой день.",
+   "en": "Ripperdocs buy bodies for parts. Carry an enemy's body to a ripperdoc and put it down next to them yourself (closer than 5 m). If V drops the body after being hit, it does not count. The ripperdoc pays in eddies and takes the body. The price depends on how tough the enemy was; knocked-out ones are off by default (so a bring-them-alive gig is not lost) and can be turned on in the menu, they pay more. Quest characters and vendors are never bought. In the menu: price, whether unconscious bodies and civilians are bought, how many bodies one ripperdoc takes per game day.",
+   "author": "FunkyPlay"
+  },
+  "FunkyCallCar 1.2.0 (FunkyPlay 22.12)": {
+   "ru": "Вызов машины удобнее. Если машина стоит далеко (по умолчанию дальше 60 м), повторный вызов отправляет её обратно и вызывает заново, и она едет к V, а не только сигналит. Если стоит недалеко, повторный вызов подгоняет её к V и ставит в нескольких метрах сбоку. Вызванная машина тормозит рядом с V и не проезжает мимо. Если включить в настройках «Машина едет за V», машина едет за тобой следом около двух минут, пока в неё не сядешь. Всё выключается в настройках мода.",
+   "en": "Calling your car works better. If the car is far away (by default farther than 60 m), calling it again sends it back and calls it anew, so it comes to V instead of just honking. If it is close, calling it again brings it to a spot a few metres beside V. A called car brakes near V instead of driving past. With \"Car follows V\" turned on in the settings, the car follows you for about two minutes until you get in. Each part can be turned off in the mod's settings.",
+   "author": "FunkyPlay"
+  },
+  "FunkyBuffTimers 1.0.1 (FunkyPlay 27.12)": {
+   "ru": "Таймеры баффов и дебаффов показываются правильно. Время больше минуты считается без часового пояса компьютера (раньше при поясе вроде UTC+5:30 оно сдвигалось на 30 минут). В колесе оружия доли секунды идут с нулём: 17.09, а не 17.9. После загрузки сохранения иконка баффа в колесе оружия заполняется по полному времени эффекта.",
+   "en": "Buff and debuff timers show the right time. Times over a minute no longer depend on your PC time zone (with zones like UTC+5:30 they used to be 30 minutes off). The weapon wheel shows hundredths with a leading zero: 17.09, not 17.9. After loading a save the buff icon in the weapon wheel fills by the full effect time.",
+   "author": "FunkyPlay"
+  },
+  "Stats Screen Unlocked 40222 1.0.1": {
+   "ru": "Больше характеристик V на экране статистики, вкладки скриптов и имплантов",
+   "en": "More of V's stats, with quickhack and cyberware tabs",
+   "author": "dnbnhlp"
+  },
+  "Immersive Vending Machines 41122 1.0.2": {
+   "ru": "Живая реклама на автоматах, товары в них по марке автомата",
+   "en": "Animated ads on vending machines, with goods that match the brand",
+   "author": "dnbnhlp"
+  },
+  "Immersive Door Opening 40440 1.2.2": {
+   "ru": "V открывает двери рукой, с анимацией",
+   "en": "V opens doors by hand, with an animation",
+   "author": "dnbnhlp"
+  },
+  "Lanterns Reworked 2K 39650 1.0": {
+   "ru": "Новые текстуры фонариков, 2K",
+   "en": "New lantern textures, 2K",
+   "author": "Dys7rophy"
+  },
+  "DELANGE_Mansion 27180 1.1": {
+   "ru": "Особняк, который можно посетить и в котором можно жить",
+   "en": "A mansion to visit and live in",
+   "author": "77reye"
+  },
+  "FunkyChargeBridge 1.0.0 (FunkyPlay 25.12)": {
+   "ru": "Оружие с зарядом работает вместе с другими модами сборки",
+   "en": "Charge weapons work with the other mods in the build",
+   "author": "FunkyPlay"
+  },
+  "FunkyBikeFix BMW M1000RR 1.0.0 (FunkyPlay 25.12)": {
+   "ru": "Исправляет езду на мотоцикле из мода",
+   "en": "Fixes riding for this modded bike",
+   "author": "FunkyPlay"
+  },
+  "FunkyDefaults Dual Wielding (FunkyPlay 25.12)": {
+   "ru": "Настройки Expanded Dual Wielding: любое оружие в двух руках",
+   "en": "Expanded Dual Wielding settings: any weapon in both hands",
+   "author": "FunkyPlay"
+  },
+  "Batcycle Archive XL 14088 1.2": {
+   "ru": "Мотоцикл из комиксов",
+   "en": "A comic book motorcycle",
+   "author": "EzioMaverick"
+  },
+  "Batmobile BVS Archive XL 20605 1.2": {
+   "ru": "Машина из комиксов",
+   "en": "A comic book car",
+   "author": "EzioMaverick"
+  },
+  "Dedka Dealership 24887 1.2": {
+   "ru": "Ещё один автосалон",
+   "en": "One more car dealer",
+   "author": "Dedra and Kaoziun",
+   "authors": [
+    "Dedra",
+    "Kaoziun"
+   ]
+  },
+  "FERRARI SF90 XX STRADALE 19922 1.7": {
+   "ru": "Новая машина для V",
+   "en": "A new car for V",
+   "author": "ICyberDan"
+  },
+  "Harley-Davidson Thundergod 21522 1.1.0": {
+   "ru": "Мотоцикл",
+   "en": "A motorcycle",
+   "author": "PinkyDude"
+  },
+  "KRNLNIK Audi R8 LBW 8827 1.3": {
+   "ru": "Новая машина для V",
+   "en": "A new car for V",
+   "author": "Cornmilf"
+  },
+  "KRNLNIK C63S AMG 9075 1.4": {
+   "ru": "Новая машина для V",
+   "en": "A new car for V",
+   "author": "Cornmilf"
+  },
+  "KRNLNIK Pagani Zonda CInque Roadster 8795 1.4": {
+   "ru": "Новая машина для V",
+   "en": "A new car for V",
+   "author": "Cornmilf"
+  },
+  "KRNLNIK_Mazda_Rx7_FD_WIDEBODY 13415 1.0.5-Minor": {
+   "ru": "Новая машина для V",
+   "en": "A new car for V",
+   "author": "Cornmilf"
+  },
+  "Kawasaki Ninja H2R - original green 21369 1.2": {
+   "ru": "Мотоцикл",
+   "en": "A motorcycle",
+   "author": "tof1c"
+  },
+  "Nissan GT-R Lone Wanderer 20237 1.11a": {
+   "ru": "Спорткар в стиле кочевников",
+   "en": "A nomad style sports car",
+   "author": "ctxrlsec and GRLDY",
+   "authors": [
+    "ctxrlsec",
+    "GRLDY"
+   ]
+  },
+  "Okrasha_Subaru_WRX_STI_2008 17460 1.4": {
+   "ru": "Новая машина для V",
+   "en": "A new car for V",
+   "author": "Okrasha"
+  },
+  "Rolls Royce Wraith 22046 1.2": {
+   "ru": "Новая машина для V",
+   "en": "A new car for V",
+   "author": "Cornmilf"
+  },
+  "SDH0 EngineAudio 34861 2.0": {
+   "ru": "Новые звуки моторов",
+   "en": "New engine sounds",
+   "author": "SDH0"
+  },
+  "SDH0 EnginePicker For 2.51 34861 2.0.1": {
+   "ru": "Выбор звука мотора для машины",
+   "en": "Pick an engine sound for a car",
+   "author": "SDH0"
+  },
+  "Standalone - Rayfield Caliburn Legacy 24222 1.1": {
+   "ru": "Гиперкар в стиле Найт-Сити",
+   "en": "A Night City style hypercar",
+   "author": "BONeill"
+  },
+  "Vehicle Customizer 19243 3.8": {
+   "ru": "Меняет детали машин, где автор это сделал",
+   "en": "Changes car parts where the author allows it",
+   "author": "LemurLord and Buzzler",
+   "authors": [
+    "LemurLord",
+    "Buzzler"
+   ]
+  },
+  "Yaiba ASM-R250 Legacy 20992 1.2": {
+   "ru": "Мотоцикл в стиле Найт-Сити",
+   "en": "A Night City style motorcycle",
+   "author": "HausVonSin and BONeill",
+   "authors": [
+    "HausVonSin",
+    "BONeill"
+   ]
+  },
+  "Yaiba ASM-R250 Muramasa - Legacy Conversion 23040 1.1": {
+   "ru": "Мотоцикл в стиле Найт-Сити",
+   "en": "A Night City style motorcycle",
+   "author": "BONeill"
+  },
+  "Car Dealer Pictures void (FunkyPlay 28.12)": {
+   "ru": "Картинки машин в автосалоне",
+   "en": "Car pictures for the car dealer",
+   "author": "FunkyPlay"
+  },
+  "void_Audi_R8_V10 24800 1.4.5": {
+   "ru": "Новая машина для V",
+   "en": "A new car for V",
+   "author": "yellingintothevoid"
+  },
+  "void_Ferrari_Enzo 22122 1.4.1": {
+   "ru": "Новая машина для V",
+   "en": "A new car for V",
+   "author": "yellingintothevoid"
+  },
+  "void_Lamborghini_Murcielago_SV 22609 1.5.3": {
+   "ru": "Новая машина для V",
+   "en": "A new car for V",
+   "author": "yellingintothevoid"
+  },
+  "void_Lotus_Esprit_Turbo 21574 1.6.3": {
+   "ru": "Новая машина для V",
+   "en": "A new car for V",
+   "author": "yellingintothevoid"
+  },
+  "void_Mitsubishi_Lancer_Evo_9 24076 2.1.4": {
+   "ru": "Новая машина для V",
+   "en": "A new car for V",
+   "author": "yellingintothevoid"
+  },
+  "void_Toyota_GT86 23632 1.4.5": {
+   "ru": "Новая машина для V",
+   "en": "A new car for V",
+   "author": "yellingintothevoid"
+  },
+  "void_Toyota_Supra 22467 1.5.1": {
+   "ru": "Новая машина для V",
+   "en": "A new car for V",
+   "author": "yellingintothevoid"
+  },
+  "FunkyCyberSteps 1.2.0 (FunkyPlay 26.12)": {
+   "ru": "Свой звук шагов, когда V идёт босиком, выбирается в настройках",
+   "en": "Custom footsteps for a barefoot V, pick the sound in settings",
+   "author": "FunkyPlay"
+  },
+  "FunkyStash 1.0.0 (FunkyPlay 23.12)": {
+   "ru": "Оружие из модов, которое нигде не купить, само появляется в хранилище V",
+   "en": "Mod weapons that no shop sells show up in V's stash",
+   "author": "FunkyPlay"
+  },
+  "FunkyFastWear 0.1.1 (FunkyPlay 26.12)": {
+   "ru": "Одежда V после загрузки появляется быстрее",
+   "en": "V's clothes show up faster after loading",
+   "author": "FunkyPlay"
+  },
+  "FunkySkillChecks 0.1.0 (FunkyPlay 22.12)": {
+   "ru": "Проверка навыка в диалоге показывает твой уровень и нужный",
+   "en": "Dialogue skill checks show your level and the one you need",
+   "author": "FunkyPlay"
+  },
+  "FunkyLootIcons 0.1.0 (FunkyPlay 22.12)": {
+   "ru": "Хорошую добычу видно издалека, слабую только вблизи",
+   "en": "Good loot shows from afar, weak loot only up close",
+   "author": "FunkyPlay"
+  },
+  "FunkyQuietMarkers 0.1.0 (FunkyPlay 22.12)": {
+   "ru": "Меньше значков добычи на экране, видимость настраивается",
+   "en": "Fewer loot markers, you choose which ones to see",
+   "author": "FunkyPlay"
+  },
+  "FunkyHealSlot 1.0.0 (FunkyPlay 25.12)": {
+   "ru": "Кнопка лечения больше не занята пустым предметом",
+   "en": "The heal key no longer holds an empty item",
+   "author": "FunkyPlay"
+  },
+  "FunkySmallFixes 0.1.0 (FunkyPlay 22.12)": {
+   "ru": "Исправляет медленный шаг, бонусы к перезарядке и мерцание граффити",
+   "en": "Fixes slow walk, reload speed bonuses and flickering graffiti",
+   "author": "FunkyPlay"
+  },
+  "FunkyClearSky 0.1.0 (FunkyPlay 22.12)": {
+   "ru": "Задания больше не меняют погоду в городе",
+   "en": "Quests no longer change the city's weather",
+   "author": "FunkyPlay"
+  },
+  "FunkyMoves 0.2.0 (FunkyPlay 22.12)": {
+   "ru": "Плавнее рывок и уклонение, подкат поворачивается камерой",
+   "en": "Smoother dash and dodge, the slide turns with the camera",
+   "author": "FunkyPlay"
+  },
+  "FunkyAtelierExtra 1.0.1 (FunkyPlay 28.12)": {
+   "ru": "Витрина ателье с одеждой, которой нет в других магазинах",
+   "en": "An atelier shelf with clothes no other shop sells",
+   "author": "FunkyPlay"
+  },
+  "FunkyAtelierClean 1.0.0 (FunkyPlay 27.12)": {
+   "ru": "В магазинах ателье нет пустых мест",
+   "en": "No empty cells in atelier shops",
+   "author": "FunkyPlay"
+  },
+  "Auto Drive Enhanced Y Key (FunkyPlay 27.12)": {
+   "ru": "Клавиша Y меняет манеру езды автопилота",
+   "en": "The Y key changes how the autopilot drives",
+   "author": "FunkyPlay"
+  },
+  "ND_loose_top_and_plaid_mini_skirt_FemV": {
+   "ru": "Свободный топ и мини-юбка в клетку",
+   "en": "Loose top and plaid mini skirt",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_CocktailBabe_FemV": {
+   "ru": "Коктейльный наряд, 8 цветов",
+   "en": "Cocktail outfit, 8 colours",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_Lingerie_Bodysuit_FemV": {
+   "ru": "Боди из белья, 8 вариантов",
+   "en": "Lingerie bodysuit, 8 variants",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_Alt_jacket_and_pants_FemV": {
+   "ru": "Куртка и брюки в стиле альт для женской Ви",
+   "en": "Alt jacket and pants for female V",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_overknee_socks_FemV": {
+   "ru": "Гольфы выше колена, 12 вариантов",
+   "en": "Over-knee socks, 12 variants",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_one_shoulder_shirt_FemV": {
+   "ru": "Рубашка на одно плечо",
+   "en": "One-shoulder shirt",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_Girlfriend_Oufit_FemV": {
+   "ru": "Водолазка и юбка, 8 цветов",
+   "en": "Turtleneck and skirt, 8 colours",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_Harmonia_Outfit_FemV": {
+   "ru": "Наряд Harmonia с галстуком и маской",
+   "en": "Harmonia outfit with tie and mask",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_After_Midnight_Outfit_FemV": {
+   "ru": "Наряд After Midnight для женской Ви",
+   "en": "After Midnight outfit for female V",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_fishnet_tights_FemV": {
+   "ru": "Сетчатые колготки",
+   "en": "Fishnet tights",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_fishnet_stockings_and_socks_FemV": {
+   "ru": "Сетчатые чулки и носки",
+   "en": "Fishnet stockings and socks",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_Meluminary_clothes_part_3_FemV": {
+   "ru": "Набор одежды Nola и Meluminary, часть 3",
+   "en": "Nola and Meluminary clothes, part 3",
+   "author": "NolaDreamer and Meluminary",
+   "authors": [
+    "NolaDreamer",
+    "Meluminary"
+   ]
+  },
+  "ND_Meluminary_clothes_part_2_FemV": {
+   "ru": "Набор одежды Nola и Meluminary, часть 2",
+   "en": "Nola and Meluminary clothes, part 2",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_Meluminary_clothes_part_1_FemV": {
+   "ru": "Набор одежды Nola и Meluminary, часть 1",
+   "en": "Nola and Meluminary clothes, part 1",
+   "author": "NolaDreamer and Meluminary",
+   "authors": [
+    "NolaDreamer",
+    "Meluminary"
+   ]
+  },
+  "ALL_in_one_clothes_for_fem_V_pack_1": {
+   "ru": "Набор одежды для женской Ви (часть 1)",
+   "en": "Clothing pack for female V (part 1)",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_heart_choker_garters_FemV": {
+   "ru": "Чокер с сердцем и подвязки",
+   "en": "Heart choker and garters",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "French Lingerie - Vol. 2 - XL": {
+   "ru": "Комплект белья French, часть 2",
+   "en": "French lingerie set, vol. 2",
+   "author": "Hyst"
+  },
+  "French Lingerie XL": {
+   "ru": "Комплект белья French из отдельных частей",
+   "en": "Modular French lingerie set",
+   "author": "Hyst"
+  },
+  "Casual Style Outfit Pt20 - Main": {
+   "ru": "Повседневный наряд для женской Ви (ч. 20)",
+   "en": "Casual outfit for female V (pt. 20)",
+   "author": "Veegee"
+  },
+  "Farmer's Market Outfit - Core": {
+   "ru": "Летний наряд с сумкой и очками для обеих Ви",
+   "en": "Summer outfit with bag and glasses for both Vs",
+   "author": "beanie"
+  },
+  "Casual Style Outfit Pt4 - Vanilla Arms": {
+   "ru": "Повседневный наряд для женской Ви (ч. 4)",
+   "en": "Casual outfit for female V (pt. 4)",
+   "author": "Veegee"
+  },
+  "Street outfit Vol 1": {
+   "ru": "Уличный наряд для женской Ви, 11 цветов",
+   "en": "Street outfit for female V, 11 colours",
+   "author": "Tottes",
+   "authorId": 19095549
+  },
+  "Dave X Veegee Casual Style Full Outfit Pt2": {
+   "ru": "Повседневный наряд Dave x Veegee для женской Ви",
+   "en": "Dave x Veegee casual outfit for female V",
+   "author": "Veegee"
+  },
+  "Everyday Outfit": {
+   "ru": "Повседневный наряд для женской Ви",
+   "en": "Everyday outfit for female V",
+   "author": "Tonydiz",
+   "authorId": 203335256
+  },
+  "NolaXVeegeeXAquelyras_lethal_outfit_FemV upd 1.3 (10.12)": {
+   "author": "Nola x Veegee x Aquelyras",
+   "authors": [
+    "Nola",
+    "Veegee",
+    "Aquelyras"
+   ]
+  },
+  "NolaXVeegee_Vintage_Outfit_FemV": {
+   "ru": "Винтажный наряд для женской Ви",
+   "en": "Vintage outfit for female V",
+   "author": "Nola x Veegee",
+   "authors": [
+    "Nola",
+    "Veegee"
+   ]
+  },
+  "Dusty CammyOutfitS": {
+   "ru": "Наряд Кэмми для женской Ви",
+   "en": "Cammy outfit for female V",
+   "author": "Dusty2077",
+   "authorId": 113705328
+  },
+  "Limerence Morgana Boots": {
+   "ru": "Готические ботинки Morgana для женской Ви",
+   "en": "Gothic Morgana boots for female V",
+   "author": "Limerence"
+  },
+  "Veegee JK Suit": {
+   "ru": "Костюм JK для женской Ви",
+   "en": "JK suit for female V",
+   "author": "Veegee"
+  },
+  "JOHNAUGUSTxVEEGEE_Chain_Boots - Female": {
+   "ru": "Ботинки с цепями, 10 цветов",
+   "en": "Chain boots in 10 colours",
+   "author": "John and Veegee",
+   "authors": [
+    "John",
+    "Veegee"
+   ]
+  },
+  "Versalife X Veegee Daisho Set - Both V": {
+   "ru": "Комплект Daisho для обеих Ви",
+   "en": "Daisho set for both Vs",
+   "author": "Veegee"
+  },
+  "Veegee X Efgrank Cyborg Skull Mask": {
+   "ru": "Маска-череп киборга для обеих Ви",
+   "en": "Cyborg skull mask for both Vs",
+   "author": "Veegee"
+  },
+  "Netrunner Suit Pt5 - DA": {
+   "ru": "Костюм нетраннера для женской Ви",
+   "en": "Netrunner suit for female V",
+   "author": "Veegee"
+  },
+  "VermillionForest X Veegee TECHWEAR SET - DA": {
+   "ru": "Комплект техвира для женской Ви",
+   "en": "Techwear set for female V",
+   "author": "Veegee"
+  },
+  "Veegee Cyber Mask Pt2": {
+   "ru": "Кибермаска для обеих Ви",
+   "en": "Cyber mask for both Vs",
+   "author": "Veegee"
+  },
+  "Veegee Rings - MALE Only": {
+   "ru": "18 колец для мужского Ви",
+   "en": "18 rings for male V",
+   "author": "Veegee"
+  },
+  "DEADLINK_Sold Out Set AXL": {
+   "ru": "Топ и шорты Sold Out для женской Ви",
+   "en": "Sold Out top and shorts for female V",
+   "author": "Peachu"
+  },
+  "DEADLINK_Baddie Set AXL 34562 1 2026": {
+   "ru": "Набор одежды Baddie для женской Ви",
+   "en": "Baddie outfit set for female V",
+   "author": "PeachuHime",
+   "authorId": 109777063
+  },
+  "8ug Suit - Archive XL": {
+   "ru": "Костюм нетраннера 8ug в 10 расцветках",
+   "en": "8ug netrunner suit in 10 colours",
+   "author": "Hyst"
+  },
+  "Celeb Dress XL": {
+   "ru": "Платье Celeb для женской Ви",
+   "en": "Celeb dress for female V",
+   "author": "Hyst"
+  },
+  "Unzipped Tactical Suit - Archive XL": {
+   "ru": "Расстёгнутый тактический костюм",
+   "en": "Unzipped tactical suit",
+   "author": "Hyst"
+  },
+  "Chic Dress - Archive XL": {
+   "ru": "Платье Chic для женской Ви",
+   "en": "Chic dress for female V",
+   "author": "Hyst"
+  },
+  "Steward Dress - Archive XL": {
+   "ru": "Платье стюардессы для женской Ви",
+   "en": "Steward dress for female V",
+   "author": "Hyst"
+  },
+  "Leather Outfit": {
+   "ru": "Кожаный наряд для женской Ви",
+   "en": "Leather outfit for female V",
+   "author": "Tonydiz",
+   "authorId": 203335256
+  },
+  "Goth Girl Outfit and Footwear": {
+   "ru": "Готический наряд и 4 пары обуви",
+   "en": "Goth outfit and 4 pairs of shoes",
+   "author": "Tonydiz",
+   "authorId": 203335256
+  },
+  "ND_Loose_outfit_MascV": {
+   "ru": "Свободный наряд для мужского Ви, 40 вариантов",
+   "en": "Loose outfit for male V, 40 variants",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_Loose_outfit_FemV": {
+   "ru": "Свободный наряд для женской Ви, 40 вариантов",
+   "en": "Loose outfit for female V, 40 variants",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_Spiked_Collar_BothV": {
+   "ru": "Ошейник с шипами для обеих Ви",
+   "en": "Spiked collar for both Vs",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_Moon_accessories_FemV": {
+   "ru": "Украшения с луной: чокер, браслеты, анклеты",
+   "en": "Moon jewellery: choker, bracelets, anklets",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_belly_chain_Hearts_FemV": {
+   "ru": "Цепочка на талию с сердечками",
+   "en": "Heart belly chain",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "ND_Bracelets_Collection_FemV": {
+   "ru": "15 браслетов в 3 цветах",
+   "en": "15 bracelets in 3 colours",
+   "author": "NolaDreamer",
+   "authorId": 103558203
+  },
+  "Military Combat Boots": {
+   "ru": "Военные ботинки, 22 предмета",
+   "en": "Military boots, 22 items",
+   "author": "ScorpionTank",
+   "authorId": 59377041
+  },
+  "Military Combat Armor": {
+   "ru": "Военная броня из частей, 47 предметов",
+   "en": "Modular military armour, 47 items",
+   "author": "ScorpionTank - Gorefiend"
+  },
+  "Military Pistol Holsters": {
+   "ru": "Кобуры для двух пистолетов, 60 предметов",
+   "en": "Dual pistol holsters, 60 items",
+   "author": "ScorpionTank",
+   "authorId": 59377041
+  },
+  "Zenitex Caiman Ballistic Helmet": {
+   "ru": "Тактический шлем Caiman, 63 предмета",
+   "en": "Caiman tactical helmet, 63 items",
+   "author": "ScorpionTank",
+   "authorId": 59377041
+  },
+  "Zenitex Tactical Harness": {
+   "ru": "Тактическая разгрузка",
+   "en": "Tactical harness",
+   "author": "ScorpionTank",
+   "authorId": 59377041
+  },
+  "Zenitex Underwear": {
+   "ru": "Военное бельё",
+   "en": "Military underwear",
+   "author": "ScorpionTank",
+   "authorId": 59377041
+  },
+  "Zenitex Assault Helmet": {
+   "ru": "Штурмовой шлем, 107 предметов",
+   "en": "Assault helmet, 107 items",
+   "author": "ScorpionTank",
+   "authorId": 59377041
+  },
+  "Zenitex Panam Pants": {
+   "ru": "Брюки как у Панам",
+   "en": "Panam-style pants",
+   "author": "ScorpionTank",
+   "authorId": 59377041
+  },
+  "Zenitex Assault Vest": {
+   "ru": "Тяжёлый штурмовой жилет для мужского Ви",
+   "en": "Heavy assault vest for male V",
+   "author": "ScorpionTank",
+   "authorId": 59377041
+  },
+  "Zenitex FM12 Respirator": {
+   "ru": "Респиратор с цветным визором",
+   "en": "Respirator with coloured visor",
+   "author": "ScorpionTank",
+   "authorId": 59377041
+  },
+  "Zenitex Covert Leggings": {
+   "ru": "Облегающие военные леггинсы",
+   "en": "Tight military leggings",
+   "author": "ScorpionTank - NotMayoSan"
+  },
+  "Zenitex Military Backpack": {
+   "ru": "Военный рюкзак, 60 предметов",
+   "en": "Military backpack, 60 items",
+   "author": "ScorpionTank - Kerensky"
+  },
+  "Zenitex Sleeveless Turtleneck": {
+   "ru": "Тактическая водолазка без рукавов",
+   "en": "Sleeveless tactical turtleneck",
+   "author": "ScorpionTank",
+   "authorId": 59377041
+  },
+  "Zenitex Combat Goggles": {
+   "ru": "Боевые очки, 47 предметов",
+   "en": "Combat goggles, 47 items",
+   "author": "ScorpionTank - Adshield"
+  },
+  "Zenitex Combat Gloves": {
+   "ru": "Боевые перчатки, 45 предметов",
+   "en": "Combat gloves, 45 items",
+   "author": "ScorpionTank - Kerensky"
+  },
+  "Zenitex Stealthsuit": {
+   "ru": "Комбинезон-невидимка для женской Ви",
+   "en": "Stealth bodysuit for female V",
+   "author": "ScorpionTank - Adshield - Peachu"
+  },
+  "Zenitex Combat Pants": {
+   "ru": "Военные брюки, 39 предметов",
+   "en": "Military pants, 39 items",
+   "author": "ScorpionTank - Raemaze"
+  },
+  "Zenitex Combat Jacket": {
+   "ru": "Военная куртка с закатанными рукавами",
+   "en": "Military jacket with rolled-up sleeves",
+   "author": "ScorpionTank",
+   "authorId": 59377041
+  },
+  "Tony Casual Store (Virtual Atelier) V4.4 19563 4.4 2026": {
+   "ru": "Магазин одежды Tony в сети",
+   "en": "Tony's clothing store on the Net",
+   "author": "Tonydiz",
+   "authorId": 203335256
+  },
+  "Nola_and_Meluminary_feminine_atelier": {
+   "ru": "Магазин одежды Nola и Meluminary в сети",
+   "en": "Nola and Meluminary store on the Net",
+   "author": "NolaDreamer and Meluminary",
+   "authors": [
+    "NolaDreamer",
+    "Meluminary"
+   ]
+  },
+  "French Glam Atelier Store": {
+   "ru": "Магазин коллекции French в сети",
+   "en": "French collection store on the Net",
+   "author": "Hyst"
+  },
+  "DEADLINK_ATELIER STORE V12 27589 12 2026": {
+   "ru": "Магазин одежды DEADLINK в сети",
+   "en": "DEADLINK clothing store on the Net",
+   "author": "Peachu"
+  },
+  "Appearance Runtime Plugin 35126 1.10.1": {
+   "ru": "Помогает Appearance Menu Mod менять внешность",
+   "en": "Helps Appearance Menu Mod change looks",
+   "author": "MaximiliumM"
+  },
+  "Stretched Ears and Tunnel Piercings - Masc V PRC 18689 1.0": {
+   "ru": "Тоннели в уши для мужского V",
+   "en": "Ear tunnels for male V",
+   "author": "raem"
+  },
+  "Chain Jewelry Collection - Fem Masc V 15861 1.2": {
+   "ru": "Цепи и украшения",
+   "en": "Chains and jewellery",
+   "author": "raem"
+  },
+  "Claire Accessories - Watch - Bracelets - Rings - Fem Masc V 19762 1.0": {
+   "ru": "Часы, браслеты и кольца",
+   "en": "A watch, bracelets and rings",
+   "author": "raem"
+  },
+  "Ms.Flower - Converse for Fem and Masc V 12426 1": {
+   "ru": "Кеды для женской и мужской V",
+   "en": "Sneakers for female and male V",
+   "author": "FrauBlume"
+  },
+  "Dog Tags with physics - Fem Masc V 16403 1.0": {
+   "ru": "Армейские жетоны с физикой",
+   "en": "Dog tags with physics",
+   "author": "raem"
+  },
+  "Lucy Edgerunners Jacket 5248 1.0": {
+   "ru": "Куртка в стиле Edgerunners",
+   "en": "An Edgerunners style jacket",
+   "author": "EzioMaverick"
+  },
+  "Lucy Edgerunners Pants 5342 1.0": {
+   "ru": "Штаны в стиле Edgerunners",
+   "en": "Edgerunners style pants",
+   "author": "EzioMaverick"
+  },
+  "Lucy Edgerunners Suit 5273 1.2": {
+   "ru": "Костюм в стиле Edgerunners",
+   "en": "An Edgerunners style suit",
+   "author": "EzioMaverick"
+  },
+  "Pearl Jewelry Collection - Fem Masc V 18160 1.01": {
+   "ru": "Украшения с жемчугом",
+   "en": "Pearl jewellery",
+   "author": "raem"
+  },
+  "Reed Necklaces with Physics - Fem and Masc V 14868 1.2": {
+   "ru": "Подвески и ожерелья",
+   "en": "Pendants and necklaces",
+   "author": "raem"
+  },
+  "Reyes Accessories - Watch - Bracelets - Rings - Fem Masc V 17069 1.1": {
+   "ru": "Часы, браслеты и кольца",
+   "en": "A watch, bracelets and rings",
+   "author": "raem"
+  },
+  "Ms.Flower - Ripperdoc Boots for Fem and Masc V 12756 1": {
+   "ru": "Ботинки для женской и мужской V",
+   "en": "Boots for female and male V",
+   "author": "FrauBlume"
+  },
+  "Sports Leggings 4716 1.0": {
+   "ru": "Спортивные леггинсы",
+   "en": "Sports leggings",
+   "author": "EzioMaverick"
+  },
+  "V's Bullet Necklace with Physics - Fem Masc 15076 1.1": {
+   "ru": "Ожерелье с пулей",
+   "en": "A bullet necklace",
+   "author": "raem"
+  },
+  "Ms.Flower - Kurts Boots for Masc V 11898 1.1": {
+   "ru": "Ботинки для мужского V",
+   "en": "Boots for male V",
+   "author": "FrauBlume"
+  },
+  "Ms.Flower - Shirt with rolled up sleeves for Masc V 11633 1.1": {
+   "ru": "Рубашка с закатанными рукавами для мужского V",
+   "en": "A shirt with rolled up sleeves for male V",
+   "author": "FrauBlume"
+  },
+  "XRX Latex Gloves 7662 1.0": {
+   "ru": "Латексные перчатки",
+   "en": "Latex gloves",
+   "author": "EzioMaverick"
+  },
+  "XRX TactTop 6859 1.0": {
+   "ru": "Тактический топ",
+   "en": "A tactical top",
+   "author": "EzioMaverick"
+  },
+  "Chain Bracelets 12706 0.4": {
+   "ru": "Браслеты-цепочки",
+   "en": "Chain bracelets",
+   "author": "yellingintothevoid"
+  },
+  "Claire's Jewellery with physics 12863 0.2": {
+   "ru": "Серьги и ожерелье с физикой",
+   "en": "Earrings and a necklace with physics",
+   "author": "yellingintothevoid"
+  },
+  "Farida's Earrings with physics 12580 0.3": {
+   "ru": "Серьги с физикой",
+   "en": "Earrings with physics",
+   "author": "yellingintothevoid"
+  },
+  "Hood 15626 0.1": {
+   "ru": "Капюшон",
+   "en": "A hood",
+   "author": "yellingintothevoid"
+  },
+  "Jewellery Collection 15872 0.7": {
+   "ru": "Набор украшений",
+   "en": "A jewellery set",
+   "author": "yellingintothevoid"
+  },
+  "Lace Gloves 13361 0.7": {
+   "ru": "Кружевные перчатки",
+   "en": "Lace gloves",
+   "author": "yellingintothevoid"
+  },
+  "Pendant Necklaces 16810 1.0": {
+   "ru": "Подвески и ожерелья",
+   "en": "Pendants and necklaces",
+   "author": "yellingintothevoid"
+  },
+  "Round Glasses modular 15702 1.2": {
+   "ru": "Круглые очки",
+   "en": "Round glasses",
+   "author": "yellingintothevoid"
+  },
+  "Shroud 15576 0.6": {
+   "ru": "Накидка",
+   "en": "A shroud",
+   "author": "yellingintothevoid"
+  },
+  "Ziva Curvy Sandals 7521 1.1": {
+   "ru": "Сандалии на каблуке",
+   "en": "High heeled sandals",
+   "author": "EzioMaverick"
+  },
+  "HystAtelierStore": {
+   "ru": "Магазин одежды Hyst в сети",
+   "en": "Hyst clothing store on the Net",
+   "author": "Hyst"
+  },
+  "Zenitex Virtual Atelier": {
+   "ru": "Магазин снаряжения Zenitex в сети",
+   "en": "Zenitex gear store on the Net",
+   "author": "ScorpionTank",
+   "authorId": 59377041
+  },
+  "Bomber Jackets 19132 (10.12)": {
+   "author": "raem"
+  },
+  "Valentino Holsters 18100 (10.12)": {
+   "author": "raem"
+  },
+  "ND_After_Dark_Lingerie_FemV": {
+   "author": "NolaDreamer"
+  },
+  "ND_Pirate's_bride_lingerie_FemV": {
+   "author": "NolaDreamer"
+  },
+  "ND_beach_outfit_and_fishnet_dress_FemV": {
+   "author": "NolaDreamer"
+  },
+  "ND_Stockings_Collection_4K_FemV": {
+   "author": "NolaDreamer"
+  },
+  "PeachuHyst AtelierStore 6943 1.09 2026": {
+   "ru": "Магазин одежды PeachuHyst в компьютере (18+)",
+   "en": "PeachuHyst clothing store on the computer (18+)",
+   "author": "Hyst - Peachu"
+  },
+  "Loverdose Lingerie": {
+   "author": "Tonydiz"
+  },
+  "Ms.Flower's Clothes for masc V 6860 1": {
+   "ru": "Набор одежды для мужского V",
+   "en": "A clothing set for male V"
+  },
+  "Bodysuit 6663 1.2.1": {
+   "ru": "Боди",
+   "en": "A bodysuit"
+  },
+  "Fishnet Tights V2 7386 3.0.2": {
+   "ru": "Колготки в сетку",
+   "en": "Fishnet tights"
+  },
+  "Hyst x Angy - Erotic Lace Lingerie Suit Bustier Bra and Pant 9317 1": {
+   "ru": "Комплект белья",
+   "en": "A lingerie set"
+  },
+  "Latex Fishnet Suit 12542 1.2": {
+   "ru": "Костюм в сетку",
+   "en": "A fishnet suit"
+  },
+  "Nola Dreamer's fishnet pants and top with nipple stickers 6529 1.4": {
+   "ru": "Штаны и топ в сетку",
+   "en": "Fishnet pants and top"
+  },
+  "Peachu Lingerie Suit 6963 1.1": {
+   "ru": "Комплект белья",
+   "en": "A lingerie set"
+  },
+  "Peachu Swimsuit 6926 1.1": {
+   "ru": "Купальник",
+   "en": "A swimsuit"
+  },
+  "Thigh High Boots Latex 6334 1.2": {
+   "ru": "Высокие сапоги",
+   "en": "Thigh high boots"
+  },
+  "Fishnet Turtle Neck Suit 6824 1.2": {
+   "ru": "Костюм в сетку",
+   "en": "A fishnet suit"
+  },
+  "Ragdoll Physics Overhaul 3.1.1 BETA 3.1.1 (2.51 15.12)": {
+   "ru": "Тела падают и отлетают естественнее",
+   "en": "Bodies fall and fly back more naturally",
+   "author": "SketchCritic"
+  },
+  "Canyon Fixes 25918 1.2.2 (14.12)": {
+   "ru": "Исправления мест в каньоне и тоннелях",
+   "en": "Fixes for places in the canyon and tunnels",
+   "author": "Kaoziun"
+  },
+  "Looting QoL RU обновление (FunkyPlay 26.12)": {
+   "ru": "Русский перевод Looting QoL. Автор мода: Demon9ne, nexusmods.com/cyberpunk2077/mods/14730. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of Looting QoL. Mod author: Demon9ne, nexusmods.com/cyberpunk2077/mods/14730. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "Stats Screen Unlocked RU (FunkyPlay 25.12)": {
+   "ru": "Русский перевод Stats Screen Unlocked. Страница мода: nexusmods.com/cyberpunk2077/mods/40222. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of Stats Screen Unlocked. Mod page: nexusmods.com/cyberpunk2077/mods/40222. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "HUD Painter RU, свои файлы (FunkyPlay 28.12)": {
+   "ru": "Русский перевод HUD Painter. Автор мода: DJ_Kovrik, nexusmods.com/cyberpunk2077/mods/14935. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of HUD Painter. Mod author: DJ_Kovrik, nexusmods.com/cyberpunk2077/mods/14935. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "Californication RU субтитры сцены v2 (FunkyPlay 26.12)": {
+   "ru": "Русский перевод Californication. Автор мода: Deceptious, nexusmods.com/cyberpunk2077/mods/7833. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of Californication. Mod author: Deceptious, nexusmods.com/cyberpunk2077/mods/7833. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "Группа Б RU часть 8 без Талии (FunkyPlay 28.12)": {
+   "ru": "Русские названия и описания одежды, причёсок, поз и машин из модов сборки. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ. Файлы авторов не изменены.",
+   "en": "Russian names and descriptions of clothes, hair, poses and cars from the modlist's mods. Translation by FunkyPlay, made with the help of AI. The authors' files are not changed.",
+   "author": "FunkyPlay"
+  },
+  "Группа Б RU часть 7 (FunkyPlay 24.12)": {
+   "ru": "Русские названия и описания одежды, причёсок, поз и машин из модов сборки. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ. Файлы авторов не изменены.",
+   "en": "Russian names and descriptions of clothes, hair, poses and cars from the modlist's mods. Translation by FunkyPlay, made with the help of AI. The authors' files are not changed.",
+   "author": "FunkyPlay"
+  },
+  "Группа Б RU часть 6 (FunkyPlay 24.12)": {
+   "ru": "Русские названия и описания одежды, причёсок, поз и машин из модов сборки. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ. Файлы авторов не изменены.",
+   "en": "Russian names and descriptions of clothes, hair, poses and cars from the modlist's mods. Translation by FunkyPlay, made with the help of AI. The authors' files are not changed.",
+   "author": "FunkyPlay"
+  },
+  "Группа Б RU часть 5 (FunkyPlay 24.12)": {
+   "ru": "Русские названия и описания одежды, причёсок, поз и машин из модов сборки. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ. Файлы авторов не изменены.",
+   "en": "Russian names and descriptions of clothes, hair, poses and cars from the modlist's mods. Translation by FunkyPlay, made with the help of AI. The authors' files are not changed.",
+   "author": "FunkyPlay"
+  },
+  "Группа Б RU часть 4 (FunkyPlay 24.12)": {
+   "ru": "Русские названия и описания одежды, причёсок, поз и машин из модов сборки. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ. Файлы авторов не изменены.",
+   "en": "Russian names and descriptions of clothes, hair, poses and cars from the modlist's mods. Translation by FunkyPlay, made with the help of AI. The authors' files are not changed.",
+   "author": "FunkyPlay"
+  },
+  "Группа Б RU часть 3 без Талии (FunkyPlay 28.12)": {
+   "ru": "Русские названия и описания одежды, причёсок, поз и машин из модов сборки. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ. Файлы авторов не изменены.",
+   "en": "Russian names and descriptions of clothes, hair, poses and cars from the modlist's mods. Translation by FunkyPlay, made with the help of AI. The authors' files are not changed.",
+   "author": "FunkyPlay"
+  },
+  "Группа Б RU часть 2 без Талии (FunkyPlay 28.12)": {
+   "ru": "Русские названия и описания одежды, причёсок, поз и машин из модов сборки. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ. Файлы авторов не изменены.",
+   "en": "Russian names and descriptions of clothes, hair, poses and cars from the modlist's mods. Translation by FunkyPlay, made with the help of AI. The authors' files are not changed.",
+   "author": "FunkyPlay"
+  },
+  "Группа Б RU часть 1 без Талии (FunkyPlay 28.12)": {
+   "ru": "Русские названия и описания одежды, причёсок, поз и машин из модов сборки. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ. Файлы авторов не изменены.",
+   "en": "Russian names and descriptions of clothes, hair, poses and cars from the modlist's mods. Translation by FunkyPlay, made with the help of AI. The authors' files are not changed.",
+   "author": "FunkyPlay"
+  },
+  "Black Ledger RU (FunkyPlay 22.12)": {
+   "ru": "Русский перевод Black Ledger. Автор мода: QuiGonGinAndJuice, nexusmods.com/cyberpunk2077/mods/39933. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of Black Ledger. Mod author: QuiGonGinAndJuice, nexusmods.com/cyberpunk2077/mods/39933. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "Whispers Of Night City RU (FunkyPlay 22.12)": {
+   "ru": "Русский перевод Whispers Of Night City. Автор мода: QuiGonGinAndJuice, nexusmods.com/cyberpunk2077/mods/39745. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of Whispers Of Night City. Mod author: QuiGonGinAndJuice, nexusmods.com/cyberpunk2077/mods/39745. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "Edgerunners Lucy NPC RU (FunkyPlay 22.12)": {
+   "ru": "Русский перевод Edgerunners Lucy NPC. Автор мода: xBaebsae, nexusmods.com/cyberpunk2077/mods/9812. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of Edgerunners Lucy NPC. Mod author: xBaebsae, nexusmods.com/cyberpunk2077/mods/9812. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "Visual Holsters RU (FunkyPlay 22.12)": {
+   "ru": "Русский перевод Visual Holsters. Автор мода: ripperdoc, nexusmods.com/cyberpunk2077/mods/21936. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of Visual Holsters. Mod author: ripperdoc, nexusmods.com/cyberpunk2077/mods/21936. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "Dash Fix RU (FunkyPlay 22.12)": {
+   "ru": "Русский перевод Dash Fix. Автор мода: Seijax, nexusmods.com/cyberpunk2077/mods/16272. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of Dash Fix. Mod author: Seijax, nexusmods.com/cyberpunk2077/mods/16272. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "VSS Vintorez Black Wolf RU (FunkyPlay 22.12)": {
+   "ru": "Русский перевод VSS Vintorez Black Wolf. Автор мода: argisht, nexusmods.com/cyberpunk2077/mods/34518. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of VSS Vintorez Black Wolf. Mod author: argisht, nexusmods.com/cyberpunk2077/mods/34518. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "Wolverine Claws FEMALE RU (FunkyPlay 22.12)": {
+   "ru": "Русский перевод Wolverine Claws. Автор мода: AdamHartGaming, nexusmods.com/cyberpunk2077/mods/34078. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of Wolverine Claws. Mod author: AdamHartGaming, nexusmods.com/cyberpunk2077/mods/34078. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "AldecaldosHighStakes RU (FunkyPlay 22.12)": {
+   "ru": "Русский перевод Aldecaldos High Stakes. Автор мода: Sunlive, nexusmods.com/cyberpunk2077/mods/18023. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of Aldecaldos High Stakes. Mod author: Sunlive, nexusmods.com/cyberpunk2077/mods/18023. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "Oranje3 Vehicles Resource Pack RU (FunkyPlay 22.12)": {
+   "ru": "Русский перевод Oranje3 Vehicles Resource Pack. Страница мода: nexusmods.com/cyberpunk2077/mods/37360. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of Oranje3 Vehicles Resource Pack. Mod page: nexusmods.com/cyberpunk2077/mods/37360. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "Outdoor V Canyon Forest RU (FunkyPlay 22.12)": {
+   "ru": "Русский перевод Outdoor V: Canyon Forest. Автор мода: Kaoziun, nexusmods.com/cyberpunk2077/mods/27131. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of Outdoor V: Canyon Forest. Mod author: Kaoziun, nexusmods.com/cyberpunk2077/mods/27131. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "Much Better Contracts RU (FunkyPlay 22.12)": {
+   "ru": "Русский перевод Much Better Contracts. Автор мода: 0nlyQ, nexusmods.com/cyberpunk2077/mods/35142. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of Much Better Contracts. Mod author: 0nlyQ, nexusmods.com/cyberpunk2077/mods/35142. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "Fuyutsuki Edgerunner RU (FunkyPlay 22.12)": {
+   "ru": "Русский перевод Fuyutsuki Edgerunner. Автор мода: radekstepan22, nexusmods.com/cyberpunk2077/mods/40335. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of Fuyutsuki Edgerunner. Mod author: radekstepan22, nexusmods.com/cyberpunk2077/mods/40335. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "Custom Perk Framework RU, свои файлы (FunkyPlay 28.12)": {
+   "ru": "Русский перевод Custom Perk Framework. Автор мода: 0nlyQ, nexusmods.com/cyberpunk2077/mods/26771. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of Custom Perk Framework. Mod author: 0nlyQ, nexusmods.com/cyberpunk2077/mods/26771. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "RedFunctions RU, свои файлы (FunkyPlay 28.12)": {
+   "ru": "Русский перевод RedFunctions. Автор мода: DigitalVixen, nexusmods.com/cyberpunk2077/mods/32312. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of RedFunctions. Mod author: DigitalVixen, nexusmods.com/cyberpunk2077/mods/32312. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "Cyberware-EX RU (FunkyPlay 22.12)": {
+   "ru": "Русский перевод Cyberware-EX. Автор мода: psiberx, nexusmods.com/cyberpunk2077/mods/9429. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",
+   "en": "Russian translation of Cyberware-EX. Mod author: psiberx, nexusmods.com/cyberpunk2077/mods/9429. Translation by FunkyPlay, made with the help of AI.",
+   "author": "FunkyPlay"
+  },
+  "ESDE 33925 4.6.0": {
+   "ru": "Рывок и Сандевистан со звуком, как в «Бегущих по краю»",
+   "en": "Edgerunners-style dash and Sandevistan with sound",
+   "author": "Farik2307",
+   "authorId": 175512645
+  },
+  "REDGraph 34967 0.7.5": {
+   "ru": "Нужен другим модам для отрисовки",
+   "en": "Render host other mods need",
+   "author": "dimkatet",
+   "authorId": 107862918
+  },
+  "Tony Adult Store 2 (Virtual Atelier) V4.4 28555 4.4 2026": {
+   "ru": "Магазин одежды в ателье, 18+",
+   "en": "An atelier clothing shop, 18+"
+  },
+  "Cyber Sight 38193 0.5.0": {
+   "ru": "Вид от третьего лица: V видно в ходьбе, в бою и в разговорах, камера ставится за любым плечом. Бета-версия: игра может вылететь при загрузке сохранения, поэтому в «Сборке Funky» мод выключен.",
+   "en": "Third-person view: you see V walking, fighting and talking, with the camera over either shoulder. Beta version: the game can crash when a save is loading, so the mod is off in Funky's modlist.",
+   "author": "Kocoala",
+   "authorId": 74813868
   }
  }
 }

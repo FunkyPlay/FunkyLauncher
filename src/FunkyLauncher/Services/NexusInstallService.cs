@@ -28,6 +28,40 @@ public static class NexusInstallService
     /// chat Cyberpunk 25.11). Always rewritten — small, and a new launcher brings a newer copy. False = not in our files.
     /// </summary>
     /// <summary>A file of our own mod folder on disk is missing or differs from the launcher's copy (byte by byte; the files are small).</summary>
+    private static string? ModFolderOf(string entry) =>
+        entry.Replace('\\', '/').Split('/') is { Length: > 2 } p && p[0].Equals("mods", StringComparison.OrdinalIgnoreCase) ? p[1] : null;
+
+    /// <summary>(support #1323): the archive of our own folders is one for all versions, the newest. A build that stays at an
+    /// older version ("Current") gets and is checked for only the folders of its own lists, or the ones it has on the disk already:
+    /// new mods were called missing, and a repair laid them down switched off. Null = the build is of the catalog's version: all.</summary>
+    internal static Func<string, bool>? OwnOf(Settings s, Modlist m, ModOrder order)
+    {
+        if (!s.IsInstalled(m) || s.InstalledVersion(m) is not { Length: > 0 } v || v == m.Version || ModlistRollback.IsUpdating(m)) return null;
+        var mods = Path.Combine(s.InstallDir(m), "mods");
+        var known = ModlistRollback.ListsUnknown(s, m) ? new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            : order.Modlist.Concat(order.OwnFolders).Concat(order.ModlistOff).Concat(Addons.All(m.Id).SelectMany(a => a.Mods).Select(x => x.ModFolder))
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return f => known.Contains(f) || Directory.Exists(Path.Combine(mods, f));
+    }
+
+    /// <summary>Every mod folder in the launcher's own archive of this modlist, whatever version is installed: they are ours, never
+    /// "added by the player" in a report.</summary>
+    internal static HashSet<string> ArchiveFolders(ModOrder order)
+    {
+        var res = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (order.OwnFiles.Length == 0) return res;
+        try
+        {
+            using var stream = DevLocal.OpenAddon(order.OwnFiles)
+                ?? System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/addons/" + order.OwnFiles.Replace('\\', '/')))?.Stream;
+            if (stream == null) return res;
+            using var zip = new System.IO.Compression.ZipArchive(stream);
+            foreach (var e in zip.Entries) if (ModFolderOf(e.FullName) is { } f) res.Add(f);
+        }
+        catch (Exception ex) { AppLog.Write("own folders not read: " + ex.Message); }
+        return res;
+    }
+
     public static bool OwnFolderDiffers(string installDir, ModOrder order, string folder)
     {
         if (order.OwnFiles.Length == 0 || folder.Length == 0) return false;
@@ -79,11 +113,41 @@ public static class NexusInstallService
         catch (Exception ex) { errors.Add(PlayerError.Mod(folder, ex)); return false; }
     }
 
+    private static bool IsStartSetting(string entry) => entry.Replace('\\', '/').StartsWith("overwrite/", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// the mods' settings a new player starts with (Mod Settings' user.ini,
+    /// "overwrite/" in our own files). Only for a first install and only where the file is not there: who already plays keeps his own.
+    /// </summary>
+    public static void StartSettings(string installDir, ModOrder order, List<string> errors)
+    {
+        if (order.OwnFiles.Length == 0) return;
+        try
+        {
+            using var stream = DevLocal.OpenAddon(order.OwnFiles)
+                ?? System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/addons/" + order.OwnFiles.Replace('\\', '/')))?.Stream;
+            if (stream == null) return; // ApplyOwnFiles reports it
+            var root = Path.GetFullPath(installDir).TrimEnd('\\') + "\\";
+            using var zip = new System.IO.Compression.ZipArchive(stream);
+            foreach (var e in zip.Entries.Where(e => !e.FullName.EndsWith('/') && IsStartSetting(e.FullName)))
+            {
+                var dst = Path.GetFullPath(Path.Combine(installDir, e.FullName));
+                if (!dst.StartsWith(root, StringComparison.OrdinalIgnoreCase) || File.Exists(dst)) continue;
+                SafeFile.CreateDir(Path.GetDirectoryName(dst)!);
+                using var es = e.Open();
+                using var fs = SafeFile.Create(dst);
+                es.CopyTo(fs);
+            }
+        }
+        catch (Exception ex) { errors.Add(PlayerError.Mod(Loc.T("err.ourfiles"), ex)); }
+    }
+
     /// <summary>
     /// Our own files (profile files, own mod folders), the MO2 separators and the deltas a modlist applies to a few mod
     /// files (Neon Nights: what Wabbajack used to do). Safe to repeat: a delta changes only the exact original it was made for.
     /// </summary>
-    public static void ApplyOwnFiles(string installDir, ModOrder order, List<string> errors)
+    /// <param name="mine">which mod folders of the archive this build has (null = all), see <see cref="OwnOf"/>.</param>
+    public static void ApplyOwnFiles(string installDir, ModOrder order, List<string> errors, Func<string, bool>? mine = null)
     {
         var root = Path.GetFullPath(installDir).TrimEnd('\\') + "\\";
         if (order.OwnFiles.Length > 0)
@@ -100,8 +164,10 @@ public static class NexusInstallService
                 {
                     if (e.FullName.EndsWith('/')) continue;
                     if (bundled.Any(b => e.FullName.Replace('\\', '/').StartsWith(b, StringComparison.OrdinalIgnoreCase))) continue;
+                    if (mine != null && ModFolderOf(e.FullName) is { } mf && !mine(mf)) continue;
                     var dst = Path.GetFullPath(Path.Combine(installDir, e.FullName));
                     if (!dst.StartsWith(root, StringComparison.OrdinalIgnoreCase)) continue;
+                    if (IsStartSetting(e.FullName)) continue; // the player's own from here on, see StartSettings
                     SafeFile.CreateDir(Path.GetDirectoryName(dst)!);
                     ModlistRollback.BeforeWrite(installDir, dst); // 0.1.19: an update keeps the old file for going back
                     using (var es = e.Open())
@@ -119,10 +185,10 @@ public static class NexusInstallService
             if (!File.Exists(file)) continue; // the mod is not installed yet (e.g. waits for a manual download)
             try
             {
-                var res = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/addons/" + p.Delta.Replace('\\', '/')))
+                using var res = DevLocal.OpenAddon(p.Delta) ?? System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/addons/" + p.Delta.Replace('\\', '/')))?.Stream
                     ?? throw new FileNotFoundException(p.Delta);
                 using var ms = new MemoryStream();
-                using (var s = res.Stream) s.CopyTo(ms);
+                res.CopyTo(ms);
                 ms.Position = 0;
                 ModlistRollback.BeforeWrite(installDir, file);
                 OctoDelta.Apply(file, ms, p.Size, p.SourceSha256, p.ResultSha256);
@@ -200,6 +266,8 @@ public static class NexusInstallService
             if (!File.Exists(Path.Combine(installDir, "ModOrganizer.ini")) || Mo2Profile.GamePath(installDir) is not { } gp
                 || !gp.Equals(game.Path, StringComparison.OrdinalIgnoreCase))
                 Mo2Profile.WriteInstance(installDir, ml, game.Path);
+            // before the first mod list is written: a profile that has one was played (or is an interrupted install that got them already)
+            if (!s.IsInstalled(ml) && !File.Exists(AddonService.ModlistTxt(s, ml))) StartSettings(installDir, order, LastErrors);
 
             // base first, then HD planets if the player ticked them (both: every mod of the list)
             var packs = new List<AddonFile> { main };
@@ -222,7 +290,7 @@ public static class NexusInstallService
                 LastErrors.AddRange(r.Errors);
                 before += pack.Mods.Count;
             }
-            ApplyOwnFiles(installDir, order, LastErrors);
+            ApplyOwnFiles(installDir, order, LastErrors, OwnOf(s, ml, order));
             BuildOwnMods(s, ml, installDir, packs, LastErrors);
             // our folders made here from the player's own files: copies, then the clothes built by BodySlide
             var modOn = OnPcBuild.ModOn(s, ml);
@@ -289,7 +357,7 @@ public static class NexusInstallService
         // (Cyberpunk 2.51 test: 542 of 549 folders checked): the folders the launcher lays down from its own files
         // (ArchiveXL and TweakXL of 2.51 among them). Not before an update: the installed version may not have them yet
         if (!s.NeedsUpdate(ml) && Addons.Order(ml.Id) is { } order)
-            foreach (var (folder, gone) in OwnFolders(dir, order))
+            foreach (var (folder, gone) in OwnFolders(dir, order, OwnOf(s, ml, order)))
             {
                 n++;
                 var bad = gone.Concat(BrokenNativeFiles(Path.Combine(mods, folder)).Select(f => Path.GetFileName(f)!)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
@@ -307,7 +375,7 @@ public static class NexusInstallService
 
     /// <summary>Every mod folder <see cref="ApplyOwnFiles"/> lays down (not the "bundled" ones: the lists have them), with its
     /// files that are not on disk. A changed file is not counted: settings inside change by playing. INSTALL lays them down again.</summary>
-    internal static List<(string Folder, List<string> Gone)> OwnFolders(string installDir, ModOrder order)
+    internal static List<(string Folder, List<string> Gone)> OwnFolders(string installDir, ModOrder order, Func<string, bool>? mine = null)
     {
         var res = new List<(string Folder, List<string> Gone)>();
         if (order.OwnFiles.Length == 0) return res;
@@ -322,7 +390,7 @@ public static class NexusInstallService
             foreach (var g in zip.Entries.Select(e => (e.Name, Path: e.FullName.Replace('\\', '/').Split('/')))
                          .Where(e => e.Name.Length > 0 && e.Path.Length > 2 && e.Path[0].Equals("mods", StringComparison.OrdinalIgnoreCase) && !bundled.Contains(e.Path[1]))
                          .GroupBy(e => e.Path[1], StringComparer.OrdinalIgnoreCase))
-                res.Add((g.Key, g.Where(e => !e.Name.Equals("meta.ini", StringComparison.OrdinalIgnoreCase) && !File.Exists(Path.Combine(installDir, Path.Combine(e.Path))))
+                if (mine == null || mine(g.Key)) res.Add((g.Key, g.Where(e => !e.Name.Equals("meta.ini", StringComparison.OrdinalIgnoreCase) && !File.Exists(Path.Combine(installDir, Path.Combine(e.Path))))
                     .Select(e => e.Name).ToList()));
         }
         catch (Exception ex) { AppLog.Write("own folders not checked: " + ex.Message); }

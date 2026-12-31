@@ -38,7 +38,6 @@
     "REDscope 30739 3.0 2026",
     "Empty Store Checker 35634 2.0.0 2026",
     "Dash Fix 16272 1.0.1 2026",
-    "Dodging Fix",
     "NPC Vehicle Reactions Fixed 19530 1.1.0 2026",
     "Speedometer Fixes",
     "MovementFixes 35942 1.0.1 2026",
@@ -779,6 +778,7 @@
     "Cyberware-EX 9429 1.7.0 2026",
     "DigitalVixenCore 28390 4.9.12 2026",
     "DigitalVixenCore 28390 4.9.13 2026",
+    "Dodging Fix",
     "Dog Town Visuals Nulled",
     "DreamVoice - русская озвучка Phantom Liberty 5.3.1",
     "Enhanced Craft 4378 4.1.2 2026",
@@ -880,6 +880,10 @@
     "ArchiveXL 1.28.8 + FunkyPlay crash fix",
     "TweakXL 4197 1.12.2 2026",
     "Codeware 7780 1.21.4 2026",
-    "Mod Settings v0.2.30 for 2.50 4885 0.2.30 2026"
+    "Mod Settings v0.2.30 for 2.50 4885 0.2.30 2026",
+    "HUD Painter 14935 1.4.1 2026",
+    "RedFileSystem 13378 0.16.0 2026",
+    "RedData 14139 0.11.1 2026",
+    "Virtual Atelier 2987 1.6.4 2026"
   ]
 }

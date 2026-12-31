@@ -139,6 +139,7 @@ public static class SeparateBuild
         public bool Adult { get; set; }
         public bool GraphicsChosen { get; set; }
         public Dictionary<string, AddonPrefs>? Packs { get; set; }
+        public PcMatch.Record? Match { get; set; }
     }
 
     private static State? Read(string dir)
@@ -165,6 +166,7 @@ public static class SeparateBuild
             Lang = s.ModlistLang.TryGetValue(m.Id, out var l) ? l : null,
             Adult = s.AdultWanted.Contains(m.Id),
             GraphicsChosen = s.GraphicsChosen.Contains(m.Id),
+            Match = s.PcMatch.GetValueOrDefault(m.Id),
             Packs = s.Addons.Where(x => Ours(m, x.Key)).ToDictionary(x => x.Key, x => x.Value),
         };
         SafeFile.WriteAllText(Path.Combine(dir, StateName), JsonSerializer.Serialize(st, new JsonSerializerOptions { WriteIndented = true }));
@@ -181,6 +183,7 @@ public static class SeparateBuild
         Flag(s.LevelsConverted, st.LevelsConverted);
         Flag(s.ChoicesFromLevel, st.ChoicesFromLevel);
         Put(s.InstalledVersions, st.InstalledVersion);
+        Put(s.PcMatch, st.Match);
         Put(s.Previous, st.Previous);
         Put(s.ModlistLang, st.Lang);
         Flag(s.AdultWanted, st.Adult);
@@ -242,10 +245,12 @@ public static class SeparateBuild
         if (Read(dir) == null)
         {
             // the new build: Funky's set or the given choices, nothing installed yet; the language and packs as the player has them
-            st.ModChoices = choices; st.ChoicesFromLevel = false; st.InstalledVersion = null; st.Previous = null; st.DlcMissing = null;
+            st.ModChoices = choices; st.ChoicesFromLevel = false; st.InstalledVersion = null; st.Previous = null; st.DlcMissing = null; st.Match = null;
         }
         s.InstallDirs[m.Id] = dir;
         Load(s, m, st);
+        // the set matched for "Build it yourself" goes with it; the choice before it is of no use once the install began
+        if (kind == Custom && s.PcMatch.Remove(PcMatch.DraftKey(m), out var match)) { match.Installed = false; match.Previous = null; s.PcMatch[m.Id] = match; }
         ApplyPlan(s, m, kind); // what the player picked under this card before the install
         s.ActiveBuild[m.Id] = kind;
         s.BuildStarted[m.Id] = kind + "|" + (s.BuildStarted.TryGetValue(m.Id, out var v) && v.Split('|') is { Length: 2 } p && p[0] == kind ? p[1] : from);

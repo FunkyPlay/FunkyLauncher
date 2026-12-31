@@ -3,8 +3,8 @@
   "modlistId": "neon-nights",
   "packId": "neon-nights-ru",
   "aiTranslated": true,
-  "listVersion": "0.1.14",
-  "forMainVersion": "0.1.14",
+  "listVersion": "0.1.15",
+  "forMainVersion": "0.1.15",
   "draft": true,
   "generated": "2026-12-12",
   "mods": [
@@ -42,7 +42,10 @@
       "displayName": {
         "ru": "Project Capricorn: русский перевод",
         "en": "Project Capricorn: Russian translation"
-      }
+      },
+      "forMod": [
+        "Project Capricorn 36701 1.3.3 2026"
+      ]
     },
     {
       "id": "Neon Nights - RU Names",
@@ -97,7 +100,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 2
-      }
+      },
+      "forMod": [
+        "Auto Drive Enhanced 23157 0.0.0.22 2026"
+      ]
     },
     {
       "id": "Immersive V Dialogue Expanded RU 24467 1.2.2 2026",
@@ -166,7 +172,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "Better Loot Markers 3486 1.4.1 2026"
+      ]
     },
     {
       "id": "Load Begone RU 37043 3.4.0 2026",
@@ -199,7 +208,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "Load Begone 8144 3.4.0 2026"
+      ]
     },
     {
       "id": "Say Something Damn It RU 22270 1.18.1 2026",
@@ -268,7 +280,12 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "Autoloot 5202 3.14.0 2026",
+        "Native Settings UI Side Menu Add-on 16218 1.6.0 2026",
+        "Say Something Damn It 22228 1.18.1 2026"
+      ]
     },
     {
       "id": "SpeedometerFixesRUS",
@@ -301,7 +318,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "Speedometer Fixes"
+      ]
     },
     {
       "id": "Conflict Begone_RU",
@@ -334,7 +354,11 @@
         "to": "",
         "fomod": false,
         "fileCount": 2
-      }
+      },
+      "forMod": [
+        "Conflict Begone",
+        "Streaming Bug Workaround"
+      ]
     },
     {
       "id": "Taxi Work in Night City RU 16336 0.4.7",
@@ -439,7 +463,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "CallList-VehicleDetailsOverlay-CET"
+      ]
     },
     {
       "id": "Curbside RU 39020 1",
@@ -472,7 +499,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "Curbside 35922 1.0.1 2026"
+      ]
     },
     {
       "id": "RUSSION ONLINE RADIO 34678 3 2026",
@@ -535,7 +565,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 2
-      }
+      },
+      "forMod": [
+        "BDF_DRe_ArchV4_Mirrors"
+      ]
     },
     {
       "id": "Zenitex Core Dependency_RU",
@@ -568,7 +601,13 @@
         "to": "",
         "fomod": false,
         "fileCount": 2
-      }
+      },
+      "forMod": [
+        "Zenitex Core Dependency",
+        "Zenitex Core Dependency - Black Decals",
+        "Zenitex Core Dependency - Coyote Set",
+        "Zenitex Core Dependency - Verdant Set"
+      ]
     },
     {
       "id": "Native Settings UI Side Menu RU",
@@ -601,7 +640,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "Native Settings UI Side Menu Add-on 16218 1.6.0 2026"
+      ]
     },
     {
       "id": "Skill Trainers RU",
@@ -634,7 +676,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "SkillTrainers V-1-0-7.zip"
+      ]
     },
     {
       "id": "SFXToggle_RU",
@@ -667,7 +712,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 2
-      }
+      },
+      "forMod": [
+        "SFXToggle-V1.4 20421 1.4 2026"
+      ]
     },
     {
       "id": "Fresh Start_A_RU",
@@ -704,7 +752,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "Fresh Start 18223 1.6.1 2026"
+      ]
     },
     {
       "id": "Computer Anywhere_RU",
@@ -737,7 +788,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "Computer Anywhere"
+      ]
     },
     {
       "id": "Overclocked Lynx Paws RU",
@@ -765,7 +819,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 4
-      }
+      },
+      "forMod": [
+        "Overclocked Lynx Paws"
+      ]
     },
     {
       "id": "Merc Protocol - Perk Gameplay Expansion_RU 27140 2.13 2026",
@@ -799,7 +856,10 @@
         "fomod": false,
         "fileCount": 9
       },
-      "onlyWith": "high"
+      "onlyWith": "high",
+      "forMod": [
+        "Merc Protocol - Perk Gameplay Expansion 26751 2.13 2026"
+      ]
     },
     {
       "id": "Gambling System Blackjack RU",
@@ -837,7 +897,11 @@
         "fomod": false,
         "fileCount": 1
       },
-      "onlyWith": "high"
+      "onlyWith": "high",
+      "forMod": [
+        "Gambling Props",
+        "gambling-system-blackjack 19575 1.1.5 2026"
+      ]
     },
     {
       "id": "Gambling System - Roulette_RU",
@@ -871,7 +935,10 @@
         "fomod": false,
         "fileCount": 1
       },
-      "onlyWith": "high"
+      "onlyWith": "high",
+      "forMod": [
+        "Gambling System - Roulette 15450 1.1.4 2026"
+      ]
     },
     {
       "id": "Night City Allies - AIO RU 28549 1.6.12 2026",
@@ -899,7 +966,10 @@
         "to": "",
         "fomod": false
       },
-      "onlyWith": "high"
+      "onlyWith": "high",
+      "forMod": [
+        "Night City Allies - AIO 27625 1.6.12 2026"
+      ]
     },
     {
       "id": "Fresh Start RU",
@@ -932,7 +1002,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 2
-      }
+      },
+      "forMod": [
+        "Fresh Start 18223 1.6.1 2026"
+      ]
     },
     {
       "id": "High Stakes Quest (RU)",
@@ -965,7 +1038,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 3
-      }
+      },
+      "forMod": [
+        "AldecaldosHighStakes"
+      ]
     },
     {
       "id": "APEX - Sonora Canyon and Safehouse RU",
@@ -998,7 +1074,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "Sonora Apex 25999 1.0.4 2026"
+      ]
     },
     {
       "id": "Californication RU",
@@ -1031,7 +1110,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 2
-      }
+      },
+      "forMod": [
+        "Californication"
+      ]
     },
     {
       "id": "One More Light RU 2.2.1(2.5) 18460 1.6 2026",
@@ -1068,7 +1150,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 2
-      }
+      },
+      "forMod": [
+        "One More Light 7834 2.2.1 2026"
+      ]
     },
     {
       "id": "Buttslinger Quickmelee_2.0.0_RU",
@@ -1101,7 +1186,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "Buttslinger Quickmelee"
+      ]
     },
     {
       "id": "Silencers and Throwing Knives 1.6.2 RU",
@@ -1134,7 +1222,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "Silent Silencers and Throwing Knives 4070 1.6.3 2026"
+      ]
     },
     {
       "id": "Night City Interactions RU",
@@ -1198,7 +1289,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 2
-      }
+      },
+      "forMod": [
+        "Deceptious Quest Core 7831 3.3.3 2026"
+      ]
     },
     {
       "id": "Russian translation for Immersive Fixers",
@@ -1231,7 +1325,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "Immersive Fixers"
+      ]
     },
     {
       "id": "Russian translation for Missing Persons 5126 2.3 2026",
@@ -1265,7 +1362,10 @@
         "fomod": false,
         "fileCount": 2
       },
-      "onlyWith": "high"
+      "onlyWith": "high",
+      "forMod": [
+        "Missing Persons - Fixer's Hidden Gems"
+      ]
     },
     {
       "id": "Romance Hangouts Enhanced_RU",
@@ -1298,7 +1398,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "Romance Hangouts Enhanced"
+      ]
     },
     {
       "id": "Crowd Variety Restored RU 37247 1.0.5 (11.12)",
@@ -1373,7 +1476,10 @@
       "modlist": {
         "insertAbove": "Looting QoL 14730 2.3 (11.12)",
         "fallbackInsertBelow": "Find-EX 8340 1.2.0 (11.12)"
-      }
+      },
+      "forMod": [
+        "Looting QoL 14730 2.3 (11.12)"
+      ]
     },
     {
       "id": "Actual Chrome Compression RU 20380 1.0.0 (11.12)",
@@ -1411,7 +1517,10 @@
       "modlist": {
         "insertAbove": "Actual Chrome Compression 14044 1.0.0 (11.12)",
         "fallbackInsertBelow": "Enemy Melee Moves Unlocked 34153 1.0.0 (11.12)"
-      }
+      },
+      "forMod": [
+        "Actual Chrome Compression 14044 1.0.0 (11.12)"
+      ]
     },
     {
       "id": "Trigger Mode Control RU 21857 3.0.3 (11.12)",
@@ -1449,7 +1558,10 @@
       "modlist": {
         "insertAbove": "Trigger Mode Control 13077 3.0.4 (11.12)",
         "fallbackInsertBelow": "Extra Iconics 15889 (10.12)"
-      }
+      },
+      "forMod": [
+        "Trigger Mode Control 13077 3.0.4 (11.12)"
+      ]
     },
     {
       "id": "Nova Optics RU 32391 1.4.2 (11.12)",
@@ -1483,7 +1595,10 @@
       "modlist": {
         "insertAbove": "Nova Optics 29190 1.4.2 (11.12)",
         "fallbackInsertBelow": "Kiroshi Night Vision Mod 2.1 8326 2.1 2026"
-      }
+      },
+      "forMod": [
+        "Nova Optics 29190 1.4.2 (11.12)"
+      ]
     },
     {
       "id": "The Grid RU 35496 1.0.1 (11.12)",
@@ -1517,7 +1632,10 @@
       "modlist": {
         "insertAbove": "The Grid 34592 1.0.1 (11.12)",
         "fallbackInsertBelow": "Nova LUT 4 11622 4.0.0 (11.12)"
-      }
+      },
+      "forMod": [
+        "The Grid 34592 1.0.1 (11.12)"
+      ]
     },
     {
       "id": "Nova City 2 RU 21229 2.5.1 (11.12)",
@@ -1555,7 +1673,10 @@
       "modlist": {
         "insertAbove": "Nova City 2 12490 2.5.1 (11.12)",
         "fallbackInsertBelow": "Weather Switcher 18027 (11.12)"
-      }
+      },
+      "forMod": [
+        "Nova City 2 12490 2.5.1 (11.12)"
+      ]
     },
     {
       "id": "DigitalVixen Core RU",
@@ -1583,7 +1704,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "DigitalVixenCore 28390 4.9.13 2026 upd 5.0.6 (10.12)"
+      ]
     },
     {
       "id": "BrowserExtensionFramework_RU",
@@ -1616,7 +1740,10 @@
         "to": "",
         "fomod": false,
         "fileCount": 1
-      }
+      },
+      "forMod": [
+        "BrowserExtensionFramework"
+      ]
     },
     {
       "id": "Stock Market RU (FunkyPlay 22.12)",

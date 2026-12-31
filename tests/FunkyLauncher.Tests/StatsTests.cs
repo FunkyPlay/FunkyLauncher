@@ -73,11 +73,40 @@ internal static class StatsTests
             T.Is("st4d an error's text never goes, only its kind", Stats.StepOf(new IOException(@"C:\Users\Player\file.txt is in use")), "install");
             T.Is("st4e disk full", Stats.StepOf(new IOException("x", unchecked((int)0x80070070))), "disk");
             T.Is("st4f a check", Stats.StepOf(new GameCheckException("Cyberpunk 2.5 найден")), "check");
+            T.Is("st4j an update that failed has codes of its own", Stats.Step(true, "download") + "|" + Stats.Step(false, "manual"), "upd_download|manual");
+            T.True("st4k ...and they pass the filter", Stats.Body(s, "install_error", "starfield", "upd_manual").Contains("upd_manual"));
             T.True("st4g a step that is text is left out", !Stats.Body(s, "install_error", "starfield", @"C:\temp").Contains("step"));
             Stats.Playing = "neon-nights-251";
             T.True("st4h alive says which modlist is running", Stats.Body(s, "alive").Contains("\"build\":\"neon-nights-251\"") && Stats.Body(s, "alive").Contains("\"playing\":true"));
             Stats.Playing = null;
             T.True("st4i alive without a game", Stats.Body(s, "alive").Contains("\"playing\":false") && !Stats.Body(s, "alive").Contains("build"));
+
+            // 9) 29.12 GTA V Funky: the same signals as the other modlists
+            cap.Clear();
+            string Ev() => string.Join(" ", cap.Select(x => { using var d = JsonDocument.Parse(x); var e = d.RootElement; string G(string k) => e.TryGetProperty(k, out var v) ? ":" + v : ""; return e.GetProperty("event").GetString() + G("build") + G("step") + G("ok"); }));
+            var gi = new GtaStats.Install(false); gi.Done(); gi.Start(); gi.Start(); gi.Done(); gi.Failed("install");
+            T.Is("st9 GTA: one start, one end", Ev(), "install_start:gta5 install_done:gta5"); cap.Clear();
+            var gu = new GtaStats.Install(true); gu.Start(); gu.Failed("manual"); gu = new GtaStats.Install(true); gu.Start(); gu.Done();
+            T.Is("st9a GTA: an update has names of its own", Ev(), "update_start:gta5 install_error:gta5:upd_manual update_start:gta5 update_done:gta5");
+            GtaInstallService.SwitchCheck Chk(bool space, params string[] miss) => new(false, @"C:\Games", new(), miss.ToList(), 0, 0, space);
+            T.Is("st9b GTA: the check's step", string.Join(",", GtaStats.StepOf(Chk(true, "a"), null), GtaStats.StepOf(Chk(false, "a"), null), GtaStats.StepOf(Chk(false, "a"), "manual"), GtaStats.StepOf(Chk(false), "manual")), "disk,download,manual,check");
+            GtaInstallService.SwitchResult Res(GtaInstallService.Result? i) => new(false, new() { @"D:\My Games\x is in use" }, new(), false, i);
+            T.Is("st9c GTA: the switch's step", string.Join(",", GtaStats.StepOf(Res(null), "download"), GtaStats.StepOf(Res(new(1, new(), new() { "x" }, new())), null), GtaStats.StepOf(Res(new(1, new(), new() { "x" }, new())), "download")), "install,install,download");
+            var ms = TimeSpan.FromMilliseconds(5); var tick = 0; var seen = new List<string?>();
+            cap.Clear();
+            // comes up at the 3rd look, closes, comes back (the launcher's second start), closes for good
+            GtaStats.PlayAsync(() => { seen.Add(Stats.Playing); return ++tick is 3 or 4 or 7 or 8; }, ms, TimeSpan.FromSeconds(20), TimeSpan.FromMilliseconds(400)).GetAwaiter().GetResult();
+            T.Is("st9d GTA: play and one result", Ev(), "play:gta5 play_result:gta5:True");
+            T.True("st9e GTA: \"playing\" only while it runs, a second start too", seen[3] == "gta5" && seen[5] == null && seen[7] == "gta5" && Stats.Playing == null);
+            cap.Clear();
+            GtaStats.PlayAsync(() => false, ms, TimeSpan.FromMilliseconds(40), ms).GetAwaiter().GetResult();
+            T.Is("st9f GTA: did not come up", Ev(), "play:gta5 play_result:gta5:False");
+            T.True("st9g GTA: nothing personal", !cap.Any(x => x.Contains(@":\\") || x.Contains("Games")) && !Stats.Body(s, "install_error", "gta5", "manual").Contains(user, StringComparison.OrdinalIgnoreCase));
+            cap.Clear();
+            var off = new Settings(); Stats.Start(off);
+            new GtaStats.Install(false).Start(); var on = 0; GtaStats.PlayAsync(() => ++on < 4, ms, ms, ms).GetAwaiter().GetResult();
+            T.Is("st9h GTA: without \"Allow\" nothing is sent", cap.Count, 0);
+            Stats.Start(s);
 
             // 5) the switch switches off at once: "close" once, then nothing
             Stats.SetOn(s, false);
@@ -123,7 +152,7 @@ internal static class StatsTests
             T.Is($"st8b Russian: every Starfield mod with our delta says so ({marked.Count})", string.Join(" | ", unmarked.Take(5).Select(f => f + " = " + (ruAbout.TryGetValue(f, out var t) ? t[..Math.Min(60, t.Length)] : "none"))), "");
             var bc = Addons.RuDeltas("neon-nights-251")?.Files.Select(f => f.ModFolder).Distinct().ToList() ?? new();
             var ruNn = Addons.About("neon-nights-251");
-            T.True("st8c Russian: Bounty Contracts says author, link and unofficial", bc.Count == 1 && ruNn.TryGetValue(bc[0], out var bt) && bt.Contains("Nickfinite1998") && bt.Contains("mods/37879") && bt.Contains("неофициальный"));
+            T.Is($"st8c Russian: every Runner Nights mod with our delta says so ({bc.Count})", string.Join(" | ", bc.Where(f => !(ruNn.TryGetValue(f, out var bt) && (bt == Addons.HiddenMark || bt.Contains("FunkyPlay, неофициальный")))).Take(5)), "");
         }
         finally
         {

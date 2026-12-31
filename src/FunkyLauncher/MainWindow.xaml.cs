@@ -937,6 +937,7 @@ public partial class MainWindow : Window
         else if (sender == NavSoft) { _soft.Refresh(); Page.Content = _soft; }
         else if (sender == NavTools) { _tools.Refresh(); Page.Content = _tools; }
         else if (sender == NavSettings) { _settingsView.Refresh(); Page.Content = _settingsView; }
+        FeelGap();
     }
 
     private void Lang_Checked(object sender, RoutedEventArgs e)

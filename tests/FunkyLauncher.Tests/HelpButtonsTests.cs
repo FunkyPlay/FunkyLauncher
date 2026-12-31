@@ -2,6 +2,7 @@
 // "Support" and "Report a flaw" inside the windows that hold the launcher while they are open.
 using System.Text.RegularExpressions;
 using FunkyLauncher.Core;
+using FunkyLauncher.Views;
 
 namespace FunkyLauncher.Tests;
 
@@ -31,21 +32,46 @@ internal static class HelpButtonsTests
         // the manual download window gets them in its constructor: every way a player opens it (setup, mods window, GTA) has them
         var ctor = manual[manual.IndexOf("public ManualDownloadWindow(List<ManualItem> items")..];
         T.True("hb11 the manual window puts them in its constructor, not only in the shots", ctor[..ctor.IndexOf("\n    }")].Contains("HelpHost.Content = HelpButtons.Make(this, report: true)"));
-        T.True("hb3 the same texts as in the main window (start.support, flaw.button), no new line",
-            help.Contains("Loc.T(\"start.support\")") && help.Contains("Loc.T(\"flaw.button\")") && Src("Views", "LibraryView.xaml.cs").Contains("Loc.T(\"flaw.button\")"));
-        T.True("hb4 the same actions: the support chat and the flaw window, opened next to this window", help.Contains("SupportChatWindow.Open(owner,") && help.Contains("FlawWindow.Open(owner,"));
+        T.True("hb3 one button, the text of the main window; the flaw button stays on the modlist page (28.12)",
+            help.Contains("Loc.T(\"start.support\")") && !help.Contains("flaw.button") && Src("Views", "LibraryView.xaml.cs").Contains("Loc.T(\"flaw.button\")"));
+        T.True("hb4 the same action: the support chat, opened next to this window", help.Contains("SupportChatWindow.Open(owner,") && !help.Contains("FlawWindow"));
+        const string Both = "## RU\n\n**Intro RU**\n\n### Что нового\n- один\n- два\n\n### Сборки\nтри\n\n---\n## EN\n\n**Intro EN**\n\n### What's new\n- one\n\n### Modlists\nx";
+        T.Is("hb30 the update window, Russian: only the Russian section", UpdateWindow.NotesFor(Both, "ru"), "- один\n- два");
+        T.Is("hb30b English: only the English one", UpdateWindow.NotesFor(Both, "en"), "- one");
+        T.Is("hb30c the old form without marks", UpdateWindow.NotesFor("Что нового в 0.1.9\nа\nWhat's new in 0.1.9\nb", "ru") + "|" + UpdateWindow.NotesFor("Что нового в 0.1.9\nа\nWhat's new in 0.1.9\nb", "en"), "а|b");
+        T.Is("hb30d notes without such a heading are shown whole", UpdateWindow.NotesFor("Fixes", "ru"), "Fixes");
+        T.True("hb31 the support chat takes pictures, reports and .txt/.log, nothing else", new[] { "a.png", "a.JPG", "a.zip", "a.txt", "a.LOG" }.All(SupportChatWindow.Accepted) && !new[] { "a.exe", "a.7z", "a.dmp", "a" }.Any(SupportChatWindow.Accepted));
         T.True("hb5 pressing them closes nothing and stops no queue (no Close, no ShowDialog, no cancel)", !Regex.IsMatch(help, @"\.Close\(|ShowDialog|Cancel|DialogResult"));
         T.True("hb6 the Nexus version: no buttons (it has no support chat or flaw report)", help.Contains("if (AppConfig.NexusEdition) { p.Visibility = Visibility.Collapsed; return p; }"));
         // 0.2.1: the "Help the project" quest of the About page: the site's page per language, nothing but a browser, not in the Nexus version
         var about = Src("Views", "AboutView.cs");
         var wasLang = Loc.Lang;
-        T.Is("hb20 the support button: the site's page", FunkyLauncher.Views.AboutView.SupportUrl, "https://funkylauncher.com/podderzhat-proekt/");
+        T.Is("hb20 the codes, Russian: CloudTips, Boosty, Ko-fi and PayPal", string.Join("|", FunkyLauncher.Views.SupportCodes.For("ru").Select(c => c.Url)), "https://pay.cloudtips.ru/p/0d4946ba|https://boosty.to/by.funky/donate|https://ko-fi.com/funkyplay|https://paypal.me/FunkyPlay");
+        T.Is("hb20b English: Ko-fi and PayPal", string.Join("|", FunkyLauncher.Views.SupportCodes.For("en").Select(c => c.Url)), "https://ko-fi.com/funkyplay|https://paypal.me/FunkyPlay");
         Loc.Set("ru"); T.True("hb21 the support quest is shown in Russian", FunkyLauncher.Views.AboutView.SupportOn);
-        Loc.Set("en"); T.True("hb21b ...and not in English", !FunkyLauncher.Views.AboutView.SupportOn);
+        Loc.Set("en"); T.True("hb21b ...and in English", FunkyLauncher.Views.AboutView.SupportOn);
         Loc.Set(wasLang);
-        T.True("hb22 the button only opens the browser (no request, no statistics event)", about.Contains("go.Click += (_, _) => PlayService.OpenUrl(SupportUrl);"));
-        T.True("hb23 no support quest in the Nexus version", about.Contains("public static bool SupportOn => !AppConfig.NexusEdition && Loc.Lang != \"en\";") && about.Contains("if (SupportOn)"));
-        T.True("hb24 no payment service address inside the launcher", !Regex.IsMatch(about, "(?i)boosty|tribute|support-the-project"));
+        var codes = Src("Views", "SupportCodes.cs");
+        T.True("hb22 a button only opens the browser (no request, no statistics event)", codes.Contains("go.Click += (_, _) => PlayService.OpenUrl(url);") && !Regex.IsMatch(codes, "HttpClient|Stats\\."));
+        // the services take money, no word of paying next to them; the policy names every service of the page
+        T.True("hb25 Russian: \"Деньги принимает сервис\", no \"оплат\"", codes.Contains("Деньги принимает сервис, действуют его условия.") && !Regex.IsMatch(codes, "(?i)оплат"));
+        var policy = File.ReadAllText(Path.Combine(BuildChoiceTests.RepoRoot(), "PRIVACY.md"));
+        T.True("hb25a PRIVACY.md names CloudTips, Boosty, Ko-fi and PayPal in both languages", policy.Contains("**The CloudTips, Boosty, Ko-fi and PayPal buttons") && policy.Contains("**Кнопки CloudTips, Boosty, Ko-fi и PayPal"));
+        // the measurements question is short, "Details" is there before any button and holds the whole list
+        var consent = Src("Views", "StatsConsentWindow.cs");
+        T.True("hb26 the details are folded at first and stand above the buttons", consent.Contains("Visibility = Visibility.Collapsed }") && consent.IndexOf("Details(Loc.T(\"measure.ask.text\"))") is > 0 and var fold && fold < consent.IndexOf("buttons.Children.Add(B("));
+        T.True("hb26a the first question: the tick is empty, its details and the policy's link stand beside it, not in it", consent.Contains("_measure = new CheckBox { Margin") && !consent.Contains("IsChecked = true") && consent.Contains("_measure.Content = new TextBlock") && consent.Contains("root.Children.Add(Details(Loc.T(\"measure.ask.text\"), link2));"));
+        foreach (var l in new[] { "ru", "en" })
+        {
+            Loc.Set(l);
+            // the whole list names what Measurements.Body sends
+            T.True("hb26c " + l + ": the whole list is whole", (l == "ru" ? new[] { "ноутбук", "класс экрана", "её версию", "длилась игра", "Как шло?", "номером установки" } : new[] { "laptop", "screen class", "its version", "how long you played", "How did it run?", "installation number" }).All(Loc.T("measure.ask.text").Contains));
+            T.True("hb26b " + l + ": the tick's text says one summary is sent and is short", Regex.IsMatch(Loc.T("measure.tick"), "уходит один итог|one summary is sent") && Loc.T("measure.tick").Length < 220);
+            T.True("hb26 " + l + ": shorter than the whole list, says that a summary is sent, never \"anonymous\"", Loc.T("measure.ask.short") is { Length: > 100 } brief && brief.Length < Loc.T("measure.ask.text").Length && Regex.IsMatch(brief, "отправляет мне один итог|sends me one summary") && !Regex.IsMatch(brief + Loc.T("measure.ask.text"), "(?i)аноним|anonym"));
+        }
+        Loc.Set(wasLang);
+        T.True("hb23 no support quest in the Nexus version", about.Contains("public static bool SupportOn => !AppConfig.NexusEdition;") && about.Contains("if (SupportOn)"));
+        T.True("hb24 no Telegram payment service and no game or modlist named next to the codes", !Regex.IsMatch(codes, "(?i)tribute|cyberpunk|fallout|starfield|gta| nights"));
         var was = Loc.Lang;
         Loc.Set("en");
         var en = Loc.T("start.support") + " " + Loc.T("flaw.button");

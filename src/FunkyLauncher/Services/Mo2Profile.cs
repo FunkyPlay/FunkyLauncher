@@ -196,13 +196,14 @@ public static partial class Mo2Profile
     /// <param name="full">an install or update: the profile is written from the lists whatever version is recorded.</param>
     /// <param name="changed">the mod folders the player just switched (when the installed version's lists are unknown, only
     /// these change their state).</param>
-    public static void Write(Settings s, Modlist m, ModOrder order, bool full = false, IEnumerable<string>? changed = null)
+    /// <param name="rebuilt">not null = no choice was changed, only this folder of ours was made again.</param>
+    public static void Write(Settings s, Modlist m, ModOrder order, bool full = false, IEnumerable<string>? changed = null, string? rebuilt = null)
     {
         var keep = !full && ModlistRollback.ListsUnknown(s, m) ? new HashSet<string>(changed ?? [], StringComparer.OrdinalIgnoreCase) : null;
         // names built by a launcher from before the mark: the set as it is NOW is the one they were built
         // for; marked before the profile changes, so the change itself makes them stale
         try { TranslationService.MarkIfUnmarked(s, m); } catch (Exception e) { AppLog.Write("names mark: " + e.Message); }
-        Write(s, m, order, ProfileDir(s, m), null, keep);
+        Write(s, m, order, ProfileDir(s, m), null, keep, full, rebuilt);
         // 0.1.23: with "TierProfiles" on (the author's own PC) the three public versions are kept as profiles of their own,
         // each exactly as in the modlist (no single-mod choices); the author's personal profile is never touched
         if (!TierProfilesOn(s) || !Addons.Extras(m.Id).Any(x => x.Kind == "heavy")) return;
@@ -224,7 +225,7 @@ public static partial class Mo2Profile
     }
 
     /// <param name="keep">not null = the lists are another version's: the order and states of the profile stay, only these folders change.</param>
-    private static void Write(Settings s, Modlist m, ModOrder order, string profile, int? tier, HashSet<string>? keep)
+    private static void Write(Settings s, Modlist m, ModOrder order, string profile, int? tier, HashSet<string>? keep, bool full = false, string? rebuilt = null)
     {
         SafeFile.CreateDir(profile);
         var modsDir = Path.Combine(s.InstallDir(m), "mods");
@@ -277,6 +278,21 @@ public static partial class Mo2Profile
         // mods are "on" by default, so they stayed on). Wins over an old choice of the player: the list does not show them now
         if (tier == null) foreach (var folder in ModChoices.FoldersGone(s, m)) wanted[folder] = false;
 
+        // (support #1323): a mod the player switched off in Mod Organizer itself stays off
+        var offInMo2 = tier == null ? OffInMo2(order, profile, wanted, full, rebuilt) : [];
+        foreach (var folder in offInMo2) wanted[folder] = false;
+
+        // a folder of the base pack that follows a mod ("forMod": our shops of AVA, our HUD Painter settings)
+        // is on the disk already when the player switches that mod off: left on, its script broke the scripts of the whole game
+        if (Addons.Base(m.Id) is { } basePack)
+            foreach (var x in basePack.Mods.Where(x => x.ForMod.Count > 0 && !x.ForMod.Any(f => wanted.TryGetValue(f, out var w) && w))) wanted[x.ModFolder] = false;
+
+        // (the check of the update to 0.2.3): a translation whose mod is not on the disk yet (its archive waits in the manual window) was on
+        // without it, and a script that calls a missing mod breaks the scripts of the whole game. On again when the mod is there
+        if (tier == null)
+            foreach (var x in Addons.All(m.Id).SelectMany(a => a.Mods).Where(x => x.ForMod.Count > 0 && wanted.TryGetValue(x.ModFolder, out var w) && w && !x.ForMod.Any(OnDisk)).ToList())
+                wanted[x.ModFolder] = false;
+
         // our folders made on this PC from the player's files (BodySlide, copies): on while their mods are on and complete
         foreach (var (folder, on) in OnPcBuild.Folders(s, m, f => wanted.TryGetValue(f, out var w) && w).ToList())
             if (OnDisk(folder)) { wanted[folder] = on; keep?.Add(folder); RememberOurs(s, m, folder); }
@@ -328,6 +344,7 @@ public static partial class Mo2Profile
                 if (OnDisk(folder)) lines.Add((On(folder) ? "+" : "-") + folder);
         }
         WriteIfChanged(listPath, lines);
+        if (tier == null) SaveState(profile, lines, offInMo2);
 
         // ---- plugins.txt / loadorder.txt
         var enabledMods = lines.Where(l => l.StartsWith('+')).Select(l => l[1..]).ToList();
@@ -745,6 +762,51 @@ public static partial class Mo2Profile
         return e is ".esm" or ".esp" or ".esl";
     }
 
+    /// <summary>Next to modlist.txt: the list as the launcher left it ("+mod" / "-mod") and the mods the player switched off in Mod
+    /// Organizer after that ("!mod").</summary>
+    public const string StateName = "funkylauncher-state.txt";
+
+    /// <summary>The mods switched off in Mod Organizer, not by the launcher: on in the list the launcher left, off in the list now;
+    /// they stay so until the player switches them on there, or the launcher itself wants them off (a switch, a pack, the language:
+    /// from then on its own state counts again). No note yet (an older launcher): only when nothing but our own folder was made
+    /// again is an "off" surely the player's. An install or a repair puts the mods the build cannot run without back on.</summary>
+    private static HashSet<string> OffInMo2(ModOrder order, string profile, Dictionary<string, bool> wanted, bool full, string? rebuilt)
+    {
+        var res = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            var list = Path.Combine(profile, "modlist.txt");
+            if (!File.Exists(list)) return res;
+            var note = Path.Combine(profile, StateName);
+            var left = File.Exists(note) ? File.ReadAllLines(note) : null;
+            var on = (left ?? []).Where(l => l.StartsWith('+')).Select(l => l[1..]).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var his = (left ?? []).Where(l => l.StartsWith('!')).Select(l => l[1..]).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            foreach (var l in File.ReadAllLines(list).Where(l => l.Length > 1 && l[0] == '-'))
+            {
+                var f = l[1..];
+                if (f.Equals(rebuilt, StringComparison.OrdinalIgnoreCase) || f.EndsWith("_separator", StringComparison.OrdinalIgnoreCase)) continue;
+                if (!wanted.TryGetValue(f, out var w) || !w) continue;
+                if (!(left != null ? on.Contains(f) || his.Contains(f) : rebuilt != null)) continue;
+                if (full && ModChoices.IsCore(order, f)) { AppLog.Write("profile: switched on again, the modlist needs it: " + f); continue; }
+                res.Add(f);
+            }
+            if (res.Count > 0) AppLog.Write($"profile: {res.Count} mod(s) stay off, switched off in Mod Organizer: {string.Join(", ", res.Take(20))}");
+        }
+        catch (Exception ex) { AppLog.Write("profile: Mod Organizer's own switches not read: " + ex.Message); res.Clear(); }
+        return res;
+    }
+
+    private static void SaveState(string profile, List<string> lines, HashSet<string> off)
+    {
+        try
+        {
+            var text = string.Join("\r\n", lines.Where(l => l.Length > 1 && l[0] is '+' or '-').Concat(off.Select(f => "!" + f))) + "\r\n";
+            var note = Path.Combine(profile, StateName);
+            if (!File.Exists(note) || File.ReadAllText(note) != text) SafeFile.WriteAllText(note, text, new UTF8Encoding(false));
+        }
+        catch (Exception ex) { AppLog.Write("profile: the state not noted: " + ex.Message); }
+    }
+
     private static void WriteIfChanged(string path, List<string> lines)
     {
         var text = string.Join("\r\n", lines) + "\r\n";
@@ -856,6 +918,7 @@ public static partial class Mo2Profile
     public static void EnsureCyberpunkCache(string installDir, Modlist m)
     {
         if (!m.Mo2GameName.Equals("Cyberpunk 2077", StringComparison.OrdinalIgnoreCase)) return;
+        FixCachePlugin(installDir);
         try
         {
             var cache = Path.Combine(installDir, "overwrite", "r6", "cache");
@@ -864,5 +927,32 @@ public static partial class Mo2Profile
             AppLog.Write(@"mo2: overwrite\r6\cache created (the Cyberpunk plugin needs it)");
         }
         catch (Exception ex) { AppLog.Write(@"mo2: overwrite\r6\cache not created: " + ex.Message); }
+    }
+
+    /// <summary>
+    /// (support #1354): the same plugin copies everything in the game's r6\cache to overwrite as files. A folder there
+    /// (REDmod's "modded") breaks the copy, and MO2 closes before the game starts. The plugin now passes folders by. Nothing in the
+    /// game folder is touched; a plugin of another version (these lines are not there) is left as it is.
+    /// </summary>
+    internal static bool FixCachePlugin(string installDir)
+    {
+        try
+        {
+            var file = Path.Combine(installDir, "plugins", "basic_games", "games", "game_cyberpunk2077.py");
+            if (!File.Exists(file)) return false;
+            var was = File.ReadAllText(file);
+            if (was.Contains("# Funky Launcher")) return false; // done before
+            var nl = was.Contains("\r\n") ? "\r\n" : "\n";
+            const string glob = "file.relative_to(data_path) for file in data_path.glob(\"r6/cache/*\")";
+            var loop = "        for file in new_cache_files:" + nl + "            qInfo(f'Copying \"{file}\" to overwrite";
+            var now = was;
+            if (now.Contains(glob + nl)) now = now.Replace(glob + nl, glob + nl + "            if file.is_file()  # Funky Launcher: a folder is not a cache file" + nl);
+            if (now.Contains(loop)) now = now.Replace(loop, "        for file in new_cache_files:" + nl + "            if not (data_path / file).is_file():  # Funky Launcher" + nl + "                continue" + nl + "            qInfo(f'Copying \"{file}\" to overwrite");
+            if (now == was) return false;
+            SafeFile.WriteAllText(file, now, new UTF8Encoding(false));
+            AppLog.Write(@"mo2: the Cyberpunk plugin passes by folders in r6\cache");
+            return true;
+        }
+        catch (Exception ex) { AppLog.Write("mo2: the Cyberpunk plugin not changed: " + ex.Message); return false; }
     }
 }

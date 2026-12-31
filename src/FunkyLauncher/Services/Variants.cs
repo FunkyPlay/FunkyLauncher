@@ -10,7 +10,8 @@ namespace FunkyLauncher.Services;
 /// </summary>
 public static class Variants
 {
-    /// <summary>The game version found on this PC per tile ("" = not found); null = not looked yet.</summary>
+    /// <summary>The game version found on this PC per modlist ("" = not found); null = not looked yet. per modlist, not per
+    /// tile: with both copies of the game (2.5 and 2.51) each modlist has its own, and Runner Nights lost its "Update" button.</summary>
     private static readonly Dictionary<string, string> Found = new();
 
     /// <summary>Several modlists in this very tile (the switch on the page, the plates).</summary>
@@ -41,7 +42,7 @@ public static class Variants
     }
 
     /// <summary>The game version found for this tile, "" when the game was not found, null while not looked yet.</summary>
-    public static string? FoundVersion(Modlist m) => Found.TryGetValue(m.FamilyId, out var v) ? v : null;
+    public static string? FoundVersion(Modlist m) => Found.TryGetValue(m.Id, out var own) ? own : Found.TryGetValue(m.FamilyId, out var v) ? v : null;
 
     /// <summary>The variant of the variants list made for this game version, null when none is.</summary>
     public static Modlist? For(Modlist m, string? gameVersion) =>
@@ -76,13 +77,16 @@ public static class Variants
         var changed = false;
         foreach (var tile in Catalog.Items.Where(x => x.VariantOf.Length == 0 && HasFamily(x)).ToList())
         {
-            string ver;
-            try { ver = (await SystemCheck.FindGameAsync(tile, token))?.Version ?? ""; }
-            catch (OperationCanceledException) { throw; }
-            catch { ver = ""; }
-            if (!Found.TryGetValue(tile.Id, out var was) || was != ver) changed = true;
-            Found[tile.Id] = ver;
-            AppLog.Write($"variants {tile.Id}: game {(ver.Length > 0 ? ver : "not found")}");
+            foreach (var m in Catalog.FamilyOf(tile).Where(x => x.IsReleased || x.Id == tile.Id).ToList())
+            {
+                string ver;
+                try { ver = (await SystemCheck.FindGameAsync(m, token))?.Version ?? ""; }
+                catch (OperationCanceledException) { throw; }
+                catch { ver = ""; }
+                if (!Found.TryGetValue(m.Id, out var was) || was != ver) changed = true;
+                Found[m.Id] = ver;
+                AppLog.Write($"variants {m.Id}: game {(ver.Length > 0 ? ver : "not found")}");
+            }
         }
         return changed;
     }
@@ -90,7 +94,12 @@ public static class Variants
     /// <summary>Remembers a game version found by a check (the install page runs one anyway).</summary>
     public static void Seen(Modlist m, string? gameVersion)
     {
-        if (HasFamily(m)) Found[m.FamilyId] = gameVersion ?? "";
+        if (!HasFamily(m)) return;
+        var was = FoundVersion(m);
+        // the others that had the same copy of the game follow it; one with a copy of its own version keeps that
+        foreach (var x in Catalog.FamilyOf(m))
+            if (x.Id != m.Id && Found.TryGetValue(x.Id, out var v) && v == was && !(v.Length > 0 && LaunchWatcher.SameGameVersion(v, x.GameVersion))) Found[x.Id] = gameVersion ?? "";
+        Found[m.Id] = gameVersion ?? "";
     }
 
     /// <summary>The installed variant no longer fits the game (2.5 installed, the game updated to 2.51) and another variant

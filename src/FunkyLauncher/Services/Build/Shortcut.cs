@@ -79,8 +79,8 @@ public static class Shortcut
         root.Children.Clear();
         var list = BuildTools.Modlists();
         if (list.Count == 0) { root.Children.Add(Ui.Text(Ui.T("Нет установленных сборок.", "No installed modlists."))); return; }
-        root.Children.Add(Ui.Text(Ui.T("Ярлык открывает лаунчер, тот проверяет игру, делает бэкап сохранений и запускает её, как кнопка «Играть». Профиль: твой набор модов (Мои профили сборки).",
-            "The shortcut opens the launcher, which checks the game, backs up saves and starts it, like \"Play\". A profile is your own mod set (My modlist profiles)."), bottom: 8));
+        root.Children.Add(Ui.Text(Ui.T("Ярлык открывает лаунчер, тот проверяет игру, делает бэкап сохранений и запускает её, как кнопка «Играть». Профиль: какие моды у тебя включены (Мои профили сборки).",
+            "The shortcut opens the launcher, which checks the game, backs up saves and starts it, like \"Play\". A profile is which mods you have on (My modlist profiles)."), bottom: 8));
         foreach (var m in list) root.Children.Add(Row(m));
     }
 

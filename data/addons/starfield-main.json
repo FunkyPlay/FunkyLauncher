@@ -2,7 +2,7 @@
   "schema": 1,
   "modlistId": "starfield",
   "addonId": "starfield-main",
-  "listVersion": "0.2.2",
+  "listVersion": "0.2.3",
   "generated": "2026-12-16",
   "mods": [
     {
@@ -39,6 +39,12 @@
         "fileId": 0
       },
       "autoWith": [
+        "Ecliptic Mercenary (Replacer or Standalone) - Ecliptic Merc (Replacer)",
+        "Starfield Extended - Craftable Quality",
+        "Starfield Extended - Craftable Quality Extended",
+        "ZoNE79 Spacesuit Pack - ZBB - ZoNE79 SpacesuitPack - Standalone ZBB"
+      ],
+      "dependsOn": [
         "Ecliptic Mercenary (Replacer or Standalone) - Ecliptic Merc (Replacer)",
         "Starfield Extended - Craftable Quality",
         "Starfield Extended - Craftable Quality Extended",
@@ -1346,16 +1352,16 @@
       "nexus": {
         "game": "starfield",
         "modId": 18125,
-        "fileId": 74811,
-        "filePage": "https://www.nexusmods.com/starfield/mods/18125?tab=files&file_id=74811"
+        "fileId": 76724,
+        "filePage": "https://www.nexusmods.com/starfield/mods/18125?tab=files&file_id=76724"
       },
-      "version": "1.1.1",
+      "version": "1.1.2",
       "adultOnNexus": false,
       "archive": {
-        "nexusFileName": "68/ba/b5/68bab5cf-7ae0-4612-9b12-287f118ba20e",
-        "size": 434824,
-        "sha256": "d75deef3acaf28df52479e625b5a84557928931287f43fbabc4c85999ebdd0a7",
-        "localFileName": "FavoritesMenuGrid1.1.1 18125 1.1.1.zip"
+        "nexusFileName": null,
+        "size": 434829,
+        "sha256": "eb75d66112a583a52d38824e8030880a2f365a232b5262e29de42adc9a08a9c3",
+        "localFileName": "FavoritesMenuGrid 18125 1.1.2.zip"
       },
       "plugins": [],
       "ru": "noText",
@@ -1364,7 +1370,7 @@
         "type": "copyAll",
         "from": "",
         "fomod": false,
-        "fileCount": 3
+        "fileCount": 7
       },
       "displayName": {
         "ru": "Favorites Menu Grid - SFSE",
@@ -1607,6 +1613,10 @@
         "en": "Truly Fixed and Restored Constellation Followers Dialogues (patch for The Gang's All Here)"
       },
       "autoWith": [
+        "Constellation Followers Dialogues",
+        "The Gang's All Here - Multiple Companions and Crew - The Gang's All Here"
+      ],
+      "dependsOn": [
         "Constellation Followers Dialogues",
         "The Gang's All Here - Multiple Companions and Crew - The Gang's All Here"
       ]
@@ -2256,6 +2266,16 @@
         "Starfield Extended - Craftable Quality",
         "Starfield Extended - Craftable Quality Extended",
         "Starfield Extended - Mod Armor Distribution"
+      ],
+      "dependsOn": [
+        "Banshee",
+        "Crimson X - Clothing Jackets Glasses Masks Belts Gloves Gear - ZBB - CrimsonX (ZBB)",
+        "Crimson X Distributed - Crimson X Distributed (SM)",
+        "Exile",
+        "Mark M",
+        "Pathfinder - Starfield Extended Patch",
+        "Starfield Extended - Craftable Quality",
+        "Starfield Extended - Craftable Quality Extended"
       ]
     },
     {
@@ -2291,6 +2311,11 @@
         "en": "Pathfinder - Starfield Extended Patch"
       },
       "autoWith": [
+        "Pathfinder Armor",
+        "Starfield Extended - Craftable Quality",
+        "Starfield Extended - Craftable Quality Extended"
+      ],
+      "dependsOn": [
         "Pathfinder Armor",
         "Starfield Extended - Craftable Quality",
         "Starfield Extended - Craftable Quality Extended"
@@ -2335,6 +2360,11 @@
         "Starfield Extended - Craftable Quality",
         "Starfield Extended - Craftable Quality - Shattered Space Patch",
         "Starfield Extended - Craftable Quality Extended"
+      ],
+      "dependsOn": [
+        "Starfield Extended - Craftable Quality",
+        "Starfield Extended - Craftable Quality - Shattered Space Patch",
+        "Starfield Extended - Craftable Quality Extended"
       ]
     },
     {
@@ -2373,6 +2403,10 @@
         "TA"
       ],
       "autoWith": [
+        "Starfield Extended - Craftable Quality",
+        "Starfield Extended - Craftable Quality Extended"
+      ],
+      "dependsOn": [
         "Starfield Extended - Craftable Quality",
         "Starfield Extended - Craftable Quality Extended"
       ]
@@ -2450,6 +2484,9 @@
       ],
       "autoWith": [
         "Starfield Extended - Craftable Quality"
+      ],
+      "dependsOn": [
+        "Starfield Extended - Craftable Quality"
       ]
     },
     {
@@ -2488,6 +2525,9 @@
         "SS"
       ],
       "autoWith": [
+        "Starfield Extended - Craftable Quality"
+      ],
+      "dependsOn": [
         "Starfield Extended - Craftable Quality"
       ]
     },
@@ -2693,6 +2733,16 @@
         "en": "Starfield Extended - Mod Armor Distribution"
       },
       "autoWith": [
+        "Banshee",
+        "Crimson X - Clothing Jackets Glasses Masks Belts Gloves Gear - ZBB - CrimsonX (ZBB)",
+        "Crimson X Distributed - Crimson X Distributed (SM)",
+        "Exile",
+        "Mark M",
+        "Pathfinder - Starfield Extended Patch",
+        "Starfield Extended - Craftable Quality",
+        "Starfield Extended - Craftable Quality Extended"
+      ],
+      "dependsOn": [
         "Banshee",
         "Crimson X - Clothing Jackets Glasses Masks Belts Gloves Gear - ZBB - CrimsonX (ZBB)",
         "Crimson X Distributed - Crimson X Distributed (SM)",
@@ -3117,8 +3167,8 @@
       "version": "2.1-funkyfix1",
       "archive": {
         "localFileName": "FunkyPlay - Seamless Planet Takeoffs fix.zip",
-        "size": 249762,
-        "sha256": "31f59f73547016e79ce7d3c422e7b1bb9ef1b9895869839d023a906f93a1bb1d"
+        "size": 251883,
+        "sha256": "ba48d07f86bc66f8e2e54b99ab7ac8502d54ee52d31e08568a91414a23744221"
       },
       "plugins": [],
       "install": {
@@ -3138,7 +3188,7 @@
         "modId": 0,
         "fileId": 0
       },
-      "sourceCode": "",
+      "sourceCode": "https://github.com/FunkyPlay/SeamlessPlanetTakeoffsSFSE",
       "dependsOn": [
         "Starfield Script Extender (SFSE) - SFSE",
         "Address Library for SFSE Plugins - All in one - v22 (1.16.244.0) SFSE Address Library"
@@ -5212,6 +5262,9 @@
       ],
       "autoWith": [
         "Xeno Master - Xeno Master - 1.2.77 Release"
+      ],
+      "dependsOn": [
+        "Xeno Master - Xeno Master - 1.2.77 Release"
       ]
     },
     {
@@ -6592,6 +6645,10 @@
       "autoWith": [
         "Immersive Landing Ramps",
         "Stroud Premium Edition"
+      ],
+      "dependsOn": [
+        "Immersive Landing Ramps",
+        "Stroud Premium Edition"
       ]
     },
     {
@@ -6694,6 +6751,9 @@
       },
       "autoWith": [
         "Bedlam - Dungeon Randomizer - Bedlam"
+      ],
+      "dependsOn": [
+        "Bedlam - Dungeon Randomizer - Bedlam"
       ]
     },
     {
@@ -6729,6 +6789,10 @@
         "en": "Patch - SPE x Useful brigs"
       },
       "autoWith": [
+        "Stroud Premium Edition",
+        "Useful Brigs"
+      ],
+      "dependsOn": [
         "Stroud Premium Edition",
         "Useful Brigs"
       ]
@@ -7186,6 +7250,10 @@
         "en": "Gallion x Refined Reliant Medical Patch"
       },
       "autoWith": [
+        "Gallion - Immersive Finance - Gallion",
+        "Refined Reliant Medical"
+      ],
+      "dependsOn": [
         "Gallion - Immersive Finance - Gallion",
         "Refined Reliant Medical"
       ]
@@ -8720,6 +8788,9 @@
       },
       "autoWith": [
         "Malorian Arms 3516 - Cyberpunk 2077 Port - Malorian Arms 3516 v2.0.1"
+      ],
+      "dependsOn": [
+        "Malorian Arms 3516 - Cyberpunk 2077 Port - Malorian Arms 3516 v2.0.1"
       ]
     },
     {
@@ -8774,7 +8845,10 @@
       "displayName": {
         "ru": "Allied Armaments PDW-27 Redux",
         "en": "Allied Armaments PDW-27 Redux"
-      }
+      },
+      "dependsOn": [
+        "Starfield Extended - Craftable Quality"
+      ]
     },
     {
       "id": "Chameleon Improved - CI - Chameleon Improved",
@@ -9238,39 +9312,6 @@
       "displayName": {
         "ru": "CASSILIAs POWER FIST",
         "en": "CASSILIAs POWER FIST"
-      }
-    },
-    {
-      "id": "Simple Ship Crew Command Skill",
-      "modFolder": "Simple Ship Crew Command Skill",
-      "order": 125,
-      "nexus": {
-        "game": "starfield",
-        "modId": 15311,
-        "fileId": 58129,
-        "filePage": "https://www.nexusmods.com/starfield/mods/15311?tab=files&file_id=58129"
-      },
-      "version": "1.0",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "Simple Ship Crew Command Skill-15311-1-0-1762576468.7z",
-        "size": 1077,
-        "sha256": "45619aac4a052c332b0b1eaf351fbdfde3c10af446c5eb60b269aaf7022e2f98",
-        "localFileName": "Simple Ship Crew Command Skill-15311-1-0-1762576468.7z"
-      },
-      "plugins": [
-        "x2357simplecommandskill.esm"
-      ],
-      "ru": "noTranslation",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Simple Ship Crew Command Skill",
-        "en": "Simple Ship Crew Command Skill"
       }
     },
     {
@@ -10401,7 +10442,10 @@
       "displayName": {
         "ru": "Ship Vendor Framework (SVF)",
         "en": "Ship Vendor Framework (SVF)"
-      }
+      },
+      "dependsOn": [
+        "The Den Astrodynamics - vcDenAstrodynamics.esm - No Loot - Default"
+      ]
     },
     {
       "id": "Winds of Akila - Winds Of Akila",
@@ -11944,6 +11988,10 @@
       "autoWith": [
         "Place Doors Yourself",
         "Stroud Premium Edition"
+      ],
+      "dependsOn": [
+        "Place Doors Yourself",
+        "Stroud Premium Edition"
       ]
     },
     {
@@ -12330,7 +12378,14 @@
       "displayName": {
         "ru": "PoI Faction Diversity",
         "en": "PoI Faction Diversity"
-      }
+      },
+      "dependsOn": [
+        "Dark Universe - Takeover - Dark Universe Takeover",
+        "KZ Techno-Corporate Repository",
+        "KZ United Colonies Depository",
+        "KZ Venatorial Frontiers Armory",
+        "POI Variations - No More Duplicates - poi_variations_shuffle"
+      ]
     },
     {
       "id": "Eit Clothiers Plus - Legendary Mod Patch - Eit Clothiers Legendary Patch (Vanilla and VBB)",
@@ -12365,6 +12420,9 @@
         "en": "Eit Clothiers Plus - Legendary Mod Patch"
       },
       "autoWith": [
+        "Eit Clothiers Plus - Clothes jackets belts gloves glasses necklace - ZBB - Eit Clothiers (ZBB)"
+      ],
+      "dependsOn": [
         "Eit Clothiers Plus - Clothes jackets belts gloves glasses necklace - ZBB - Eit Clothiers (ZBB)"
       ]
     },
@@ -12947,6 +13005,10 @@
         "en": "Patch - SPE x Viewport Hotel"
       },
       "autoWith": [
+        "New Atlantis - Viewport Hotel - New Atlantis Hotel Viewport",
+        "Stroud Premium Edition"
+      ],
+      "dependsOn": [
         "New Atlantis - Viewport Hotel - New Atlantis Hotel Viewport",
         "Stroud Premium Edition"
       ]
@@ -14868,40 +14930,6 @@
       }
     },
     {
-      "id": "Plugins.txt Enabler - SFPTE-1_3 (SFSE-1_12_30)",
-      "modFolder": "Plugins.txt Enabler - SFPTE-1_3 (SFSE-1_12_30)",
-      "order": 276,
-      "nexus": {
-        "game": "starfield",
-        "modId": 4157,
-        "fileId": 36677,
-        "filePage": "https://www.nexusmods.com/starfield/mods/4157?tab=files&file_id=36677"
-      },
-      "version": "1.3",
-      "adultOnNexus": false,
-      "archive": {
-        "nexusFileName": "SFPTE-1_3 (SFSE-1_12_30)-4157-1-3-1718056014.zip",
-        "size": 107323,
-        "sha256": "39ec6dd3aed0b15338d3f595912625efcf7aa8ef3e6e9d70efbb701a68aa7394",
-        "localFileName": "SFPTE-1_3 (SFSE-1_12_30)-4157-1-3-1718056014.zip"
-      },
-      "plugins": [],
-      "ru": "noText",
-      "install": {
-        "type": "copyAll",
-        "from": "",
-        "fomod": false,
-        "fileCount": 1
-      },
-      "displayName": {
-        "ru": "Plugins.txt Enabler",
-        "en": "Plugins.txt Enabler"
-      },
-      "dependsOn": [
-        "Starfield Script Extender (SFSE) - SFSE"
-      ]
-    },
-    {
       "id": "Address Library for SFSE Plugins - All in one - v22 (1.16.244.0) SFSE Address Library",
       "modFolder": "Address Library for SFSE Plugins - All in one - v22 (1.16.244.0) SFSE Address Library",
       "order": 238,
@@ -15047,16 +15075,16 @@
       "nexus": {
         "game": "starfield",
         "modId": 10457,
-        "fileId": 76284,
-        "filePage": "https://www.nexusmods.com/starfield/mods/10457?tab=files&file_id=76284"
+        "fileId": 76694,
+        "filePage": "https://www.nexusmods.com/starfield/mods/10457?tab=files&file_id=76694"
       },
-      "version": "22.0",
+      "version": "22.1",
       "adultOnNexus": false,
       "archive": {
         "nexusFileName": null,
-        "size": 833699,
-        "sha256": "31d14b6e69fd3cdc782cfa9ba9a3aafea5f993c25591ac87af702bc137f7d544",
-        "localFileName": "Starfield Engine Fixes 22.0 (10457-76284).zip"
+        "size": 845589,
+        "sha256": "77e03e0332c32a486f7424c66eb9ced47a29e198cdf00a42a68517950f1cbbe7",
+        "localFileName": "Starfield Engine Fixes 10457 22.1.zip"
       },
       "plugins": [],
       "ru": "noText",
@@ -15829,11 +15857,11 @@
     {
       "id": "FunkyPlay - Shipyard",
       "modFolder": "FunkyPlay - Shipyard",
-      "version": "1.0",
+      "version": "1.1",
       "archive": {
         "localFileName": "FunkyPlay - Shipyard.zip",
-        "size": 92860,
-        "sha256": "88c21a1346e392a1519c7b1845c64dd7749a76ab2c0ddbd355a55c2ba0d0bb50"
+        "size": 96178,
+        "sha256": "0e586f12f22201c793e43938970cd62fbc446020936e8e0d9f7262b8f95dca54"
       },
       "plugins": [],
       "ru": "noText",
@@ -15861,11 +15889,11 @@
     {
       "id": "FunkyPlay - Comforts",
       "modFolder": "FunkyPlay - Comforts",
-      "version": "1.1",
+      "version": "1.2",
       "archive": {
         "localFileName": "FunkyPlay - Comforts.zip",
-        "size": 4323,
-        "sha256": "1e88fd2efc921894c1ba485e38b881b80aa9681ce0a8171d779092216845701f"
+        "size": 4333,
+        "sha256": "012aa4afdc961fe91b5a3e7d9665327b50fed32ed402e126350bdf45c37f0690"
       },
       "plugins": [
         "FunkyPlay_Comforts.esm"
@@ -15891,11 +15919,11 @@
     {
       "id": "FunkyPlay - World",
       "modFolder": "FunkyPlay - World",
-      "version": "1.1",
+      "version": "1.2",
       "archive": {
         "localFileName": "FunkyPlay - World.zip",
-        "size": 2228,
-        "sha256": "7d38ce0e7ef40c5eeee026c49b6ff782f2da6eab6bf5dd318ebc9b94f95d607c"
+        "size": 2251,
+        "sha256": "1f5b7e4c190e6bb0c25e141d49568d74b4338a894c04f9de94d16dbd4087e21d"
       },
       "plugins": [
         "FunkyPlay_World.esm"
@@ -15921,11 +15949,11 @@
     {
       "id": "FunkyPlay - Fast Exit",
       "modFolder": "FunkyPlay - Fast Exit",
-      "version": "1.0",
+      "version": "1.1",
       "archive": {
         "localFileName": "FunkyPlay - Fast Exit.zip",
-        "size": 91589,
-        "sha256": "10a4f1613d9daf73c342f83f6def7eac7a25cde541b3a8c41157bba7f40943c6"
+        "size": 94898,
+        "sha256": "9f92010377f22797ce61286785f8bdd624dab9a98094a447909c0ca67b71f0d4"
       },
       "plugins": [],
       "ru": "noText",
@@ -15953,11 +15981,11 @@
     {
       "id": "FunkyPlay - High Priority",
       "modFolder": "FunkyPlay - High Priority",
-      "version": "1.1",
+      "version": "1.2",
       "archive": {
         "localFileName": "FunkyPlay - High Priority.zip",
-        "size": 91757,
-        "sha256": "eb88bdbd1ff4995720d446f20cdaa10fde0de4a7a069635f1bff40a40e0d6954"
+        "size": 95169,
+        "sha256": "b3b11e77b18f3cce800fbb887ba6f7eb23ec2dafb13a42fdcc62f24f077e864a"
       },
       "plugins": [],
       "ru": "noText",
@@ -16015,11 +16043,11 @@
     {
       "id": "FunkyPlay - Food",
       "modFolder": "FunkyPlay - Food",
-      "version": "1.0",
+      "version": "1.1",
       "archive": {
         "localFileName": "FunkyPlay - Food.zip",
-        "size": 31381,
-        "sha256": "aa3821b68e04374325cdbf40c077db08f6033ea85f47be964e5c6c2122a90170"
+        "size": 31029,
+        "sha256": "5aa84cea26d1870406a29861c4ec510f9a44d2103113baedab48e4ca3bd4fb29"
       },
       "plugins": [
         "FunkyPlay_Food.esm"

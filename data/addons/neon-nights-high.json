@@ -2,8 +2,8 @@
  "schema": 1,
  "modlistId": "neon-nights",
  "addonId": "neon-nights-high",
- "listVersion": "0.1.14",
- "forMainVersion": "0.1.14",
+ "listVersion": "0.1.15",
+ "forMainVersion": "0.1.15",
  "generated": "2026-12-12",
  "default": true,
  "tiers": {
@@ -283,7 +283,11 @@
      "en": "The key is changed in Settings, Mods, Merc Protocol."
     }
    },
-   "author": "0nlyQ"
+   "author": "0nlyQ",
+   "dependsOn": [
+    "Native Settings UI 1.97 3518 1.97 2026",
+    "Custom Perk Framework 26771 2.14 2026"
+   ]
   },
   {
    "id": "gambling-system-blackjack 19575 1.1.5 2026",
@@ -445,6 +449,9 @@
       "fileId": 155422
      }
     }
+   ],
+   "dependsOn": [
+    "Native Settings UI 1.97 3518 1.97 2026"
    ]
   },
   {
@@ -1614,6 +1621,9 @@
       "fileId": 70297
      }
     }
+   ],
+   "dependsOn": [
+    "DigitalVixenCore 28390 4.9.13 2026 upd 5.0.6 (10.12)"
    ]
   },
   {
@@ -2259,7 +2269,10 @@
    "displayName": {
     "ru": "Lizzie's Braindances Language Pack 19713 3.22.1.1 2026",
     "en": "Lizzie's Braindances Language Pack 19713 3.22.1.1 2026"
-   }
+   },
+   "dependsOn": [
+    "Lizzie's Braindances 11077 3.22.1 2026"
+   ]
   },
   {
    "id": "Lizzie's Braindances 11077 3.22.1 2026",
@@ -2654,6 +2667,9 @@
       "fileId": 155446
      }
     }
+   ],
+   "dependsOn": [
+    "Native Settings UI 1.97 3518 1.97 2026"
    ]
   },
   {
@@ -2931,7 +2947,10 @@
    "displayName": {
     "ru": "Cosmopolitan Night City 5909 (10.12)",
     "en": "Cosmopolitan Night City 5909 (10.12)"
-   }
+   },
+   "dependsOn": [
+    "Cosmopolitan Framework 35340 1.1 (11.12)"
+   ]
   },
   {
    "id": "Cosmopolitan Framework 35340 1.1 (11.12)",
@@ -3160,7 +3179,10 @@
    "displayName": {
     "ru": "Enhanced Air Traffic 20208 1.2.0 2026",
     "en": "Enhanced Air Traffic 20208 1.2.0 2026"
-   }
+   },
+   "dependsOn": [
+    "Native Settings UI 1.97 3518 1.97 2026"
+   ]
   },
   {
    "id": "ReLUX Plus 22129 2.1.0 (11.12)",
@@ -3459,6 +3481,9 @@
       "fileId": 174950
      }
     }
+   ],
+   "dependsOn": [
+    "Native Settings UI 1.97 3518 1.97 2026"
    ]
   }
  ]

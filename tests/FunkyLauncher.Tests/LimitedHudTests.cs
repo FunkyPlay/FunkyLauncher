@@ -8,10 +8,10 @@ namespace FunkyLauncher.Tests;
 
 /// <summary>Limited HUD is off by default in both Cyberpunk builds and the player switches it on
 /// himself. On the real lists: a fresh install, an installed build before and after Update, the switch, the player's choice kept
-/// by the next Update. FL_LHUD_ZIP = the mod's archive: it is also unpacked the way the page does it for a mod switched on.</summary>
+/// by the next Update. Cyber Sight in Runner Nights goes the same way. FL_LHUD_ZIP = the mod's archive: it is also unpacked the way the page does it for a mod switched on.</summary>
 internal static class LimitedHudTests
 {
-    private const string Hud = "Limited HUD 2592 (10.12)";
+    private const string LimitedHud = "Limited HUD 2592 (10.12)", CyberSight = "Cyber Sight 38193 0.5.0";
 
     public static void Run(string data)
     {
@@ -19,13 +19,14 @@ internal static class LimitedHudTests
         try
         {
             Catalog.SetForTests(BuildChoiceTests.CatalogLists());
-            One(data, "neon-nights", "0.1.13"); One(data, "neon-nights-251", "0.1.16");
+            One(data, "neon-nights", "0.1.13", LimitedHud); One(data, "neon-nights-251", "0.1.16", LimitedHud); One(data, "neon-nights-251", "0.1.17", CyberSight);
         }
         finally { Catalog.SetForTests(wasCat); Addons.InstalledListsDir = wasLists; Modlist.InstallDirOf = wasOf; }
     }
 
-    private static void One(string data, string id, string oldVersion)
+    private static void One(string data, string id, string oldVersion, string Hud)
     {
+        var of = id + " " + Hud.Split(' ')[0]; // the name in the messages
         Directory.CreateDirectory(OnlineData.AddonsCache);
         foreach (var f in Directory.GetFiles(Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons"), id + "-*.json"))
         {
@@ -41,12 +42,24 @@ internal static class LimitedHudTests
             var fresh = new Settings { AdultAnswer = "full" };
             var row = ModChoices.Items(fresh, m).FirstOrDefault(i => i.Folder == Hud);
             var hud = Addons.Base(id)!.Mods.First(x => x.ModFolder == Hud);
-            T.True($"lhud {id}: a row of the mod list, off, the player can switch it", row is { On: false, DefaultOn: false, Core: false, Locked: false });
-            T.True($"lhud {id}: a new player does not download it and has \"Funky's modlist\"", !ModChoices.Filter(fresh, m)(hud) && !ModChoices.Custom(fresh, m));
-            T.True($"lhud {id}: no other mod needs it", !Addons.All(id).SelectMany(a => a.Mods).Any(x => x.DependsOn.Contains(Hud) || x.ForMod.Contains(Hud)));
+            T.True($"lhud {of}: a row of the mod list, off, the player can switch it", row is { On: false, DefaultOn: false, Core: false, Locked: false });
+            T.True($"lhud {of}: a new player does not download it and has \"Funky's modlist\"", !ModChoices.Filter(fresh, m)(hud) && !ModChoices.Custom(fresh, m));
+            T.True($"lhud {of}: no other mod needs it", !Addons.All(id).SelectMany(a => a.Mods).Any(x => x.DependsOn.Contains(Hud) || x.ForMod.Contains(Hud)));
 
-            T.True($"lhud {id}: \"Last update\" tells it in both languages for the step {oldVersion} to {m.Version}", m.LastUpdate is { } lu && lu.From == oldVersion
-                && new[] { "ru", "en" }.All(l => { Loc.Set(l); return lu.Text?.ToString().Contains("Limited HUD") == true; }));
+            if (Hud == CyberSight)
+            {
+                long Size(Settings x) { var f = ModChoices.Filter(x, m); return Addons.Base(id)!.Mods.Where(f).Sum(y => y.Archive.Size); }
+                var chosen = new Settings { AdultAnswer = "full" }; ModChoices.Save(chosen, m, ModChoices.Items(chosen, m).Select(i => (i.Folder, i.On || i.Folder == Hud)));
+                T.Is($"lhud {of}: switched on by a new player: downloaded, and nothing else with it", Size(chosen) - Size(fresh), hud.Archive.Size);
+                T.True($"lhud {of}: ...the old version of the mod is still among those taken out", Addons.Order(id)!.Dropped.Any(x => x.StartsWith("Cyber Sight 38193 0.3.7")) && Addons.Order(id)!.Modlist.Count(x => x.StartsWith("Cyber Sight")) == 1);
+                foreach (var adult in new[] { "full", "none" })
+                {
+                    var model = PcMatch.For(new Settings { AdultAnswer = adult }, m)!;
+                    T.True($"lhud {of}: the match to the PC never switches it on ({adult})", model.Known.Contains(Hud) && Enumerable.Range(1, 3).All(g => Enumerable.Range(1, 3).All(p => !model.Set(g, p)[Hud])));
+                    T.True($"lhud {of}: ...the player's own switch stays with the next match ({adult})", model.With(model.Set(1, 1), new Dictionary<string, bool> { [Hud] = true })[Hud]);
+                }
+            }
+
             Loc.Set("ru");
             Picture(fresh, m); // FL_LHUD_PNG = a folder: the row as the player sees it
 
@@ -81,7 +94,7 @@ internal static class LimitedHudTests
 
             Mo2Profile.Write(s, m, Addons.Order(id)!, full: true);
             var before = Profile();
-            T.True($"lhud {id}: installed {oldVersion}: the mod is on and stays on until Update, Update is offered", before[Hud] && s.NeedsUpdate(m)
+            T.True($"lhud {of}: installed {oldVersion}: the mod is on and stays on until Update, Update is offered", before[Hud] && s.NeedsUpdate(m)
                 && ModChoices.Items(s, m).First(i => i.Folder == Hud) is { On: true, DefaultOn: true });
 
             void Update(string from)
@@ -93,28 +106,52 @@ internal static class LimitedHudTests
             }
             Update(oldVersion);
             var after = Profile();
-            T.Is($"lhud {id}: Update switches off Limited HUD and nothing else", Changed(before, after), Hud + " off");
-            T.True($"lhud {id}: ...its files stay on disk, no Update any more", File.Exists(file) && !s.NeedsUpdate(m));
+            T.Is($"lhud {of}: Update switches off this mod and nothing else", Changed(before, after), Hud + " off");
+            T.True($"lhud {of}: ...its files stay on disk, no Update any more", File.Exists(file) && !s.NeedsUpdate(m));
 
             // ---- the player switches it on: only it changes, and the next Update keeps it
             ModChoices.Save(s, m, new[] { (Hud, true) });
-            T.Is($"lhud {id}: switched on in the mod list: on in the profile, nothing else changes", Changed(after, Profile()), Hud + " on");
-            T.True($"lhud {id}: ...the mod is wanted now", AddonService.Wanted(s, m, Addons.Base(id)!, true).Any(x => x.ModFolder == Hud));
+            T.Is($"lhud {of}: switched on in the mod list: on in the profile, nothing else changes", Changed(after, Profile()), Hud + " on");
+            T.True($"lhud {of}: ...the mod is wanted now", AddonService.Wanted(s, m, Addons.Base(id)!, true).Any(x => x.ModFolder == Hud));
             OldLists("0.0.9"); s.MarkInstalled(m, dir, "0.0.9", notify: false);
             Update("0.0.9");
-            T.True($"lhud {id}: the next Update keeps the player's choice", Profile()[Hud] && s.InstalledVersion(m) == m.Version);
+            T.True($"lhud {of}: the next Update keeps the player's choice", Profile()[Hud] && s.InstalledVersion(m) == m.Version);
             ModChoices.Save(s, m, new[] { (Hud, false) });
-            T.True($"lhud {id}: switched off again: off, \"Funky's modlist\" is back", !Profile()[Hud] && !ModChoices.Custom(s, m));
+            T.True($"lhud {of}: switched off again: off, \"Funky's modlist\" is back", !Profile()[Hud] && !ModChoices.Custom(s, m));
+
+            if (Hud == CyberSight) // ---- a build installed when the mod was not in the lists at all: Update brings it switched off, not downloaded
+            {
+                OldLists("0.1.17"); s.ModChoices.Remove(id);
+                foreach (var name in new[] { "-order.json", "-main.json" })
+                {
+                    var f = Path.Combine(dir, ModlistRollback.ListsName, id + name);
+                    var n = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(f))!;
+                    if (name == "-main.json") { var mods = n["mods"]!.AsArray(); mods.Remove(mods.First(x => x!["modFolder"]!.GetValue<string>() == Hud)); }
+                    else foreach (var key in new[] { "modlist", "modlistOff" }) { var l = n[key]!.AsArray(); l.Remove(l.First(x => x!.GetValue<string>() == Hud)); }
+                    File.WriteAllText(f, n.ToJsonString());
+                }
+                Held.DeleteDir(Path.Combine(dir, "mods", Hud), true);
+                foreach (var f in new[] { Path.Combine(Mo2Profile.ProfileDir(s, m), "modlist.txt"), Path.Combine(dir, "funkylauncher-mods.txt") }.Where(File.Exists)) // this player never had it
+                    File.WriteAllLines(f, File.ReadAllLines(f).Where(l => l.TrimStart('+', '-') != Hud).ToList());
+                s.MarkInstalled(m, dir, "0.1.17", notify: false);
+                Mo2Profile.Write(s, m, Addons.Order(id)!, full: true);
+                var none = Profile();
+                T.True($"lhud {of}: installed before the mod came: not in the list", !none.ContainsKey(Hud) && !ModChoices.Items(s, m).Any(i => i.Folder == Hud));
+                Update("0.1.17");
+                T.True($"lhud {of}: ...after Update it is a row, off, not downloaded", ModChoices.Items(s, m).First(i => i.Folder == Hud) is { On: false, DefaultOn: false }
+                    && !AddonService.Wanted(s, m, Addons.Base(id)!, true).Any(x => x.ModFolder == Hud) && !Profile().GetValueOrDefault(Hud));
+                T.Is($"lhud {of}: ...no other mod changes", Changed(none, Profile()).Replace(Hud + " off", ""), "");
+            }
 
             // ---- never downloaded, switched on: it comes by itself from the archive
-            if (Environment.GetEnvironmentVariable("FL_LHUD_ZIP") is not { Length: > 0 } zip) { Console.WriteLine($"  lhud {id}: no archive here, the unpacking is skipped"); return; }
-            Held.DeleteDir(Path.Combine(dir, "mods", Hud), true);
+            if (Environment.GetEnvironmentVariable("FL_LHUD_ZIP") is not { Length: > 0 } zip || Path.GetFileName(zip) != hud.Archive.LocalFileName) { Console.WriteLine($"  lhud {id}: no archive here, the unpacking is skipped"); return; }
+            if (Directory.Exists(Path.Combine(dir, "mods", Hud))) Held.DeleteDir(Path.Combine(dir, "mods", Hud), true);
             Directory.CreateDirectory(s.DownloadsDir(m)); File.Copy(zip, Path.Combine(s.DownloadsDir(m), hud.Archive.LocalFileName), true);
             ModChoices.Save(s, m, new[] { (Hud, true) });
             var pack = JsonSerializer.Deserialize<AddonFile>(JsonSerializer.Serialize(Addons.Base(id)!))!; pack.Mods.RemoveAll(x => x.ModFolder != Hud);
             var r = AddonService.InstallAsync(s, m, pack, level2: true, new Progress<string>(), CancellationToken.None).GetAwaiter().GetResult();
             var got = Path.Combine(dir, "mods", Hud);
-            T.Is($"lhud {id}: not on disk, switched on: all its files are unpacked and it is on",
+            T.Is($"lhud {of}: not on disk, switched on: all its files are unpacked and it is on",
                 $"manual {r.NeedManual.Count}, errors {string.Join(";", r.Errors)}, missing {hud.Install.Map.Count(x => !File.Exists(Path.Combine(got, x[1])))}, on {Profile()[Hud]}", "manual 0, errors , missing 0, on True");
         }
         finally

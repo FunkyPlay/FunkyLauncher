@@ -340,6 +340,7 @@ public static class ModChoices
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var about = Addons.About(m.Id, out var nexusIds, out _, out var authors);
         var loads = Addons.Loads(m.Id); // the game chat's own marks win over the estimate
+        var table = PcMatch.Load(m.Id); // where the game chat's table for "Match to my PC" is, the columns are its numbers
         var titles = Addons.Titles(m.Id);
         var dlcOn = DlcService.On(s, m);
         // our folder off while the player's own mod that clashes with it is on
@@ -366,7 +367,7 @@ public static class ModChoices
             list.Add(new Item(x.ModFolder, name.Length > 0 ? name : x.ModFolder, def, on, core, x.Plugins.Count > 0)
             {
                 Kind = kind, Bytes = bytes, OnDisk = Directory.Exists(Path.Combine(modsDir, x.ModFolder)),
-                Load = loads.TryGetValue(key, out var marked) ? marked : Load(kind, bytes, name + " " + (about.TryGetValue(key, out var lt) ? lt : "")),
+                Load = PcMatch.Shown(table, x.ModFolder) ?? (loads.TryGetValue(key, out var marked) ? marked : Load(kind, bytes, name + " " + (about.TryGetValue(key, out var lt) ? lt : ""))),
                 About = about.TryGetValue(key, out var a) ? a : "",
                 AdultOnNexus = x.AdultOnNexus == true || x.Adult18 || kind == "adult",
                 DlcNeeded = needs, OffBy = offBy,

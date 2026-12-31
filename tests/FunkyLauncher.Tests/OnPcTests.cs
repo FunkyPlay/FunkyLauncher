@@ -199,6 +199,26 @@ public static class OnPcTests
         }
         finally { OnPcBuild.Runner = null; }
 
+        // 120g: the real list of Atomic Nights
+        {
+            var fo = BuildChoiceTests.CatalogLists().First(x => x.Id == "fallout4");
+            var ns = new Settings { AdultAnswer = "full" }; var at = Path.Combine(data, "obs-notloaded"); ns.InstallDirs["fallout4"] = at; ns.LevelsConverted.Add("fallout4");
+            var adult = Addons.Adult("fallout4")!; var spec4 = OnPcBuild.Data("fallout4")!.BodySlide!;
+            void Lay(string f) { var d = Path.Combine(at, "mods", f); Directory.CreateDirectory(d); File.WriteAllText(Path.Combine(d, "a.txt"), "x"); }
+            var none = OnPcBuild.NotLoaded(ns, fo);
+            foreach (var f in adult.Mods.Where(x => x.Nexus.ModId > 0).Select(x => x.ModFolder).Concat(spec4.Sources).Append(spec4.Tool)) Lay(f);
+            var all4 = OnPcBuild.NotLoaded(ns, fo);
+            AddonService.Prefs(ns, adult).On = false; // as after a failed first build
+            var gone = adult.Mods.Last(x => x.Nexus.ModId > 0 && ModChoices.Filter(ns, fo)(x)).ModFolder; File.Delete(Path.Combine(at, "mods", gone, "a.txt"));
+            File.WriteAllText(Path.Combine(at, "mods", gone, "meta.ini"), "[General]");
+            var one = OnPcBuild.NotLoaded(ns, fo);
+            ns.ModChoices["fallout4"] = new(StringComparer.OrdinalIgnoreCase) { [gone] = false };
+            var his = OnPcBuild.NotLoaded(ns, fo);
+            T.Is("120g not downloaded: nothing there, all there, one missing, that one switched off by the player", $"{none} {all4} {one} {his}", "True False True False");
+            T.True("120h the card's own words, RU and EN", Loc.T("inst.bodyslide.notloaded") is { Length: > 40 } w && w != Loc.T("inst.bodyslide.held"));
+            FunkyLauncher.Tests.Held.DeleteDir(at, true);
+        }
+
         // 121: stopped only after no new file for the idle time (counted from the last new file), and on a window
         {
             var n = 0; var polls = 0; var killed = false;
@@ -387,7 +407,7 @@ public static class OnPcTests
     private static void OwnModsStep(string data)
     {
         var lists = BuildChoiceTests.CatalogLists().Where(x => Mo2Profile.IsNexusList(x) && x.OwnModsFrom.Length > 0).ToList();
-        T.Is("127p the MO2 modlists with the step to our own mods", string.Join(", ", lists.Select(x => $"{x.Id} {x.OwnModsFrom}={x.Version}")), "fallout4 0.1.8=0.1.8, starfield 0.2.1=0.2.2");
+        T.Is("127p the MO2 modlists with the step to our own mods", string.Join(", ", lists.Select(x => $"{x.Id} {x.OwnModsFrom}={x.Version}")), "fallout4 0.1.8=0.1.9, starfield 0.2.1=0.2.3");
         static string Tree(string dir) => string.Join("\n", Directory.GetFiles(dir, "*", SearchOption.AllDirectories).OrderBy(f => f, StringComparer.Ordinal)
             .Select(f => $"{Path.GetRelativePath(dir, f)}|{new FileInfo(f).Length}|{File.GetLastWriteTimeUtc(f).Ticks}|{Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(f)))}"));
         foreach (var m in lists)
@@ -734,8 +754,10 @@ public static class OnPcTests
         var aboutLoads = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "data", "addons", Id + "-about.json"))).RootElement.GetProperty("mods")
             .EnumerateObject().Count(p => p.Value.ValueKind == System.Text.Json.JsonValueKind.Object && p.Value.TryGetProperty("load", out _));
         T.Is("127g every load mark of the about file is read", loads.Count, aboutLoads);
-        var wrong = items.Where(i => loads.TryGetValue(i.Folder, out var l) && i.Load != l).Select(i => i.Folder).ToList();
-        T.Is("127g the window shows the marks, not the estimate", string.Join(", ", wrong.Take(5)), "");
+        // where the game chat's table of "Match to my PC" has the mod, its numbers win over the older marks
+        var table = PcMatch.Load(Id);
+        var wrong = items.Where(i => loads.TryGetValue(i.Folder, out var l) && i.Load != (PcMatch.Shown(table, i.Folder) ?? l)).Select(i => i.Folder).ToList();
+        T.Is("127g the window shows the table or the marks, not the estimate", string.Join(", ", wrong.Take(5)), "");
         T.True("127g marks of all three levels are there", loads.Values.Any(l => l.Gpu == 2) && loads.Values.Any(l => l.Gpu == 1) && loads.Values.Any(l => l.Gpu == 0));
 
         // 127h: our CBBE slider captions. "18+ Fixes" (English) with 18+ in both versions, "18+ RU" only in

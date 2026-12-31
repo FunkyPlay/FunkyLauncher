@@ -1,16 +1,8 @@
 {
  "modlistId": "neon-nights-251",
- "folder": "Bounty Contracts XP RU 2.6.3 (FunkyPlay 19.12)",
+ "folder": "FunkyPlay RU texts (FunkyPlay 28.12)",
  "store": "https://raw.githubusercontent.com/funkyplaytv/ru-deltas/main/bounty-contracts",
  "files": [
-  {
-   "modFolder": "Bounty Contracts XP 37879 2.6.3 (beta251 18.12)",
-   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/BountyContracts/init.lua",
-   "source": "5caea0d657dc533c2206e22e062ea16400158cca0d5eb43df8bba06cbf441876",
-   "result": "469956dffc0a7bc8ba57e3afdf31bf730e5d21dae0a152beabc45265a31a0516",
-   "delta": "init.lua.fpsd",
-   "deltaSha256": "7af65bb08887e754a24eb0b86125b24a5a8de014e0a77c498593cf78565c79c8"
-  },
   {
    "modFolder": "Bounty Contracts XP 37879 2.6.3 (beta251 18.12)",
    "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/BountyContracts/bountypack.json",
@@ -42,6 +34,526 @@
    "result": "d52cf00e265dcfbb10f6000aec4d1b657c37d40f7d483a773a4162f610a4457e",
    "delta": "BCBoard.reds.fpsd",
    "deltaSha256": "d3e9869fa3df82f2bab54a03c4157aa43dc0b8e06e87f1f64f8603a3efc70248"
+  },
+  {
+   "modFolder": "Bounty Contracts XP 37879 2.6.3 (beta251 18.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/BountyContracts/init.lua",
+   "source": "5caea0d657dc533c2206e22e062ea16400158cca0d5eb43df8bba06cbf441876",
+   "result": "ce7a735fa849e9ab2bf628bd20ca6ed3177e585f7583906209b934c5483469b1",
+   "delta": "rn019-d6a5103d526a.fpsd",
+   "deltaSha256": "d0d3b377a49a5e9edda54e6d56c437d552ac3ed0566b93791a18dd04349b8c38"
+  },
+  {
+   "modFolder": "Browser Extension 10038 0.9.7 (beta251 18.12)",
+   "plugin": "r6/scripts/BrowserExtension/BrowserExtension.Config.reds",
+   "source": "f98750746368178a86909cc850694ecaceccbe71390827ee771e673f748d9eef",
+   "result": "ad56a5979242f08698b627de7874e4e7925d1258afd393c183c89c195e3c38f5",
+   "delta": "rn019-ba7da4c2a759.fpsd",
+   "deltaSha256": "0a0e836ab01922e1aa3e7f1985de16a3547054ee2965f346940dfc4c032ec091"
+  },
+  {
+   "modFolder": "Canyon Fixes 25918 1.2.2 (14.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/CanyonFixes/init.lua",
+   "source": "b35e74311640014c7619ac2efa6fff7252d030a3c59213ea1a382350b037e9cf",
+   "result": "f70a79afe192ab458b6c81733811cca3a164ca08708ce002b3d91033bdbae762",
+   "delta": "rn019-85a9c4cac086.fpsd",
+   "deltaSha256": "a7b5f2dfa6f16e39eb34f9f7a14399cbe467b83cc5d6b88f258d5846a7adfa7c"
+  },
+  {
+   "modFolder": "Canyon Fixes 25918 1.2.2 (14.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/CanyonFixes/settings.lua",
+   "source": "255b3b8f6a4cc9757544af1fd64eef496d954835ccd6178294cbf370678bb466",
+   "result": "0d0f1345be623cd8bb38e17edd87d89df515f69aea876e3b6aade96c82e93b0a",
+   "delta": "rn019-c31b80ea2389.fpsd",
+   "deltaSha256": "a4a2c9cdaf072f42a64966fe9333c3cb14e3730876de102c4d082a00f96d27df"
+  },
+  {
+   "modFolder": "Custom Perk Framework 26771 2.14 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/CustomPerkFramework/init.lua",
+   "source": "626bcd9a388932644370fdc1949ea38fd1748668887d27199c82246332d0b4cc",
+   "result": "74c05947b67358d3358f88a37c4ac6ab8a4a6aa513275c69b6f6d383889947a2",
+   "delta": "rn019-eb9582b9f4dc.fpsd",
+   "deltaSha256": "62e717a4f11bad1fe853dd0664a31f3f5debcc95ce34ea14b2e523373cae2c98"
+  },
+  {
+   "modFolder": "DigitalVixen Core RU",
+   "plugin": "r6/scripts/DigitalVixenCore/translations/DigitalVixenCore/Russian.reds",
+   "source": "9015a8b48fa324b9fa133c9a0e342c02265a3908f5a5074175a6d45cb66b899e",
+   "result": "9caeff7c2155dda75c424ec971130bc337adab8f93cb7e80003213892b398de5",
+   "delta": "rn019-2a05bc8a7f34.fpsd",
+   "deltaSha256": "e9a25845e97b235c69dafe9abd4d34b68a1556eef75eba6d25fd94fa585c07d6"
+  },
+  {
+   "modFolder": "Expanded Dual Wielding 35626 3.8 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/ExpandedDualWielding/bindings.lua",
+   "source": "d0764b33be97478fc611c39b8286fef4e75c1dff6bea27484b902db2d9fb53af",
+   "result": "d0b584dffac0c76f6efd8e4f2906785df72768357ded0f7e2d5aae052d012982",
+   "delta": "rn019-7f1af0bf2e84.fpsd",
+   "deltaSha256": "bcf08448e14cd315953be238f3910280216410622a71df84da4bb517cef42f6b"
+  },
+  {
+   "modFolder": "Expanded Dual Wielding 35626 3.8 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/ExpandedDualWielding/native-menu.lua",
+   "source": "41541eb5f0f37fe599e68447aad31c935fbe3a561c73bf8c02936974a0158796",
+   "result": "d549622852abbf7f4ca7553848c8ed28410306117f4409ea8de335f48a68c412",
+   "delta": "rn019-eea6c114ec34.fpsd",
+   "deltaSha256": "2070c12c9a32bd5acfe1a8c9a28d42d0c629eec6f138394c3f55827e3220ab74"
+  },
+  {
+   "modFolder": "Stab - General Shadows Fixes 20405",
+   "plugin": "r6/scripts/GeneralShadowsFixes.reds",
+   "source": "8e3c9299f49c489271fcf5a3bd947ab131148818b4049b58950ac9697eacb037",
+   "result": "d0919ff6d67e47b842df3bb3e7acba1b95e483202085d4e8b61dd402f5d525d8",
+   "delta": "rn019-cb01d2cb8578.fpsd",
+   "deltaSha256": "9e24da15fa363d55508425518e9edd4849a7893a1ed4418078b76368cc0a3951"
+  },
+  {
+   "modFolder": "Gorilla Arms Aerial Takedown Fix 34044 1.0.1 2026",
+   "plugin": "r6/scripts/Gorilla Arms Aerial Takedown Fix/Gorilla Arms Aerial Takedown Fix.reds",
+   "source": "94cb62e3be2b5c9f99ccc2b3fccaa2532cf3c9bb26cfdafb0ba49b1a56e806b1",
+   "result": "5a745e3f5bff344e8a8fb7efde487dff3a039bb3fd273e12e8b866e380e1f277",
+   "delta": "rn019-07ed94b0e054.fpsd",
+   "deltaSha256": "7f50a4a190bdafe3feea1ce7b395c7b3e38f41f42bbb000f45330a938f32cdae"
+  },
+  {
+   "modFolder": "HUD Painter 14935 1.4.1 2026",
+   "plugin": "r6/scripts/HUDPainter/ComponentColorItem.reds",
+   "source": "ff6e6516ae565b97e7e3fc1a2e75f6250bd9a5efbe17dfea66bceaaf7d56aaa1",
+   "result": "58ecf4d33f25c016d2c89b8b0af9140fc176beceaaf78bc2d1776b730e408dbc",
+   "delta": "rn019-7b7dae5f04ba.fpsd",
+   "deltaSha256": "84d8a36014ca2e2eb23b826c6ff41a7761db039e232f63c973fa6916df501c9e"
+  },
+  {
+   "modFolder": "Immersive Night City Fixes CORE 27040 1.5 2026",
+   "plugin": "r6/scripts/INCF-CORE/INCF-CORE.reds",
+   "source": "697de4eb3b6ec7d34ab51fc28f11535eb50fe776c7d53f1d8ada28d18124a9f7",
+   "result": "d6294b59899096fba6a621e2ef898cd03fd6c6d1f43d9facf7b3278adee5277a",
+   "delta": "rn019-efd78316ef7a.fpsd",
+   "deltaSha256": "9849437fad8141c0582a8f3bef3ec3ab41eb1665e8aa3db3a3d527862bbd3759"
+  },
+  {
+   "modFolder": "Immersive Air Traffic (2.5) 39414 1.1.2 (upd 22.12)",
+   "plugin": "r6/scripts/ImmersiveAirTraffic/Settings.reds",
+   "source": "4eb736d8b49fbd26222076a370273941a3e790734a866d79921e8b9afc7770e2",
+   "result": "b285f2b4f213b299d1b6d24495a5d6686a76ac6e1db454431cde7abfb7514e38",
+   "delta": "rn019-8cff7a836b45.fpsd",
+   "deltaSha256": "f138cf3ecc3f77a3980769c7e14a40cd48a28fa2c743d85e552469641e35647d"
+  },
+  {
+   "modFolder": "Immersive Door Opening 40440 1.2.2",
+   "plugin": "r6/scripts/ImmersiveDoorOpening/HoldInteractions.reds",
+   "source": "5a7b62e77425836e94f8aa127991c64066b40fc6e8cd6a6c8780aa182b7db3d6",
+   "result": "b549b23ab36ef4d0ccc7281c073319510be83ebab86348748371f1030a5be614",
+   "delta": "rn019-f574e1f079bd.fpsd",
+   "deltaSha256": "8587925da5da07c50a8f3c70e183c45a5f1fa87ea88727517a2dda5a14b5149d"
+  },
+  {
+   "modFolder": "Immersive Vending Machines 41122 1.0.2",
+   "plugin": "r6/scripts/ImmersiveVendingMachine/AnimatedAds.reds",
+   "source": "baf88c7204c7b2daecb79574905181ff87bc2f82825c9fd7a0b125a11fb272a4",
+   "result": "36620cc74e9f8c4582b6da3c18251cc91aa535789fe90ad43eca39fa2ffa0423",
+   "delta": "rn019-4ad9938a445f.fpsd",
+   "deltaSha256": "fe09c242f974ce41af3ecbde8d2cda14ad52aecb2341a5d4071824f85d3058be"
+  },
+  {
+   "modFolder": "Keep Tracked Quest 38954 1.0.4 (beta251 18.12)",
+   "plugin": "r6/scripts/KeepTrackedQuest/KeepTrackedQuestSettings.reds",
+   "source": "917f3cad4cad5bf8135d0c108c5329c36928c19f66af10f7ebf81298a8c495fd",
+   "result": "026c0d58833500237bdc88cea1f50e4a2b9f44959b477592aaee24f254946a52",
+   "delta": "rn019-13c4d4f40683.fpsd",
+   "deltaSha256": "67bb0a073c9c204b9a4544d373a1845da20e018d11a8c6552f93851daa9347ac"
+  },
+  {
+   "modFolder": "Kiroshi Night Vision Mod 2.1 8326 2.1 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/nightVision/modules/settingsUI.lua",
+   "source": "8622adaca3d17e3c88b7d7cffec258bd22b8dec7a650062b85279b1956aba1b3",
+   "result": "f721edcbee761289716085b17d42df3de3732e65019af6813e30b25a83197632",
+   "delta": "rn019-28d242fc57bf.fpsd",
+   "deltaSha256": "0ec0695b65e7e8e93c4fae6ab18df811101575eac74444de63ab3dd5cdcd568f"
+  },
+  {
+   "modFolder": "Mantis Blades Aerial Takedown Fix 34044 1.0.1 2026",
+   "plugin": "r6/scripts/Mantis Blades Aerial Takedown Fix/Mantis Blades Aerial Takedown Fix.reds",
+   "source": "29af164ea35f0f65851c9df0a4ca3807771b64101a3b96c3a37794d4e2424b89",
+   "result": "bb4c68e294c3775b6fe3c121cf988b6baf48f902eb80813e9da83199488d32fa",
+   "delta": "rn019-f608bbf88bb6.fpsd",
+   "deltaSha256": "a8a37460f8f2062e82a631e605e675a9c026113efb590937c3e513c077d3e644"
+  },
+  {
+   "modFolder": "Mercedes Maybach S680 2021 V1.4 36416 4 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/maybach21_settings/init.lua",
+   "source": "89a0b22fd002b6159c0f2332663531cfc43b376d5479dd315833da459fe13cf0",
+   "result": "d03bbc47b5d98028ef7a2f4fc655d2e3cfdbe4a3bbb0ae96c879f4714a8213a9",
+   "delta": "rn019-fcfb30e298af.fpsd",
+   "deltaSha256": "02c95184984405a25d2af8998d38fabf4caa1473bb07ba112e9c1f8fec17a279"
+  },
+  {
+   "modFolder": "Much Better Contracts 35142 2.7.0 (upd 22.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/MuchBetterContracts/nativeSettingsUI.lua",
+   "source": "3028e789f78da8e32835ed6991541bc6fc12b4ae0cfa51dd5c3b999b5c06d0de",
+   "result": "3e2a3b3b7fee54caaed1098f426515274b603653df2e9e7e46f44346333f722b",
+   "delta": "rn019-f20d164af614.fpsd",
+   "deltaSha256": "36ebef7c829c3b81f6bae165241dd637b2906570fb4d831cc9569a3995591049"
+  },
+  {
+   "modFolder": "Outdoor V - Canyon Forest",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/OutdoorVForest/init.lua",
+   "source": "084c49afb7e0cfe930f409efb64b222b33366f929d0adf7dc3606b0a29ae4478",
+   "result": "be37ba8ecaed8c2cdc1a62dcc087521a0f0a8f529c6c4a230d8e92ed42f7609c",
+   "delta": "rn019-0f6e43229e3e.fpsd",
+   "deltaSha256": "d967c2578ce93ac5718ea428094490c90de037cee24a676d358c25ec5bb07f02"
+  },
+  {
+   "modFolder": "Outdoor V - Canyon Forest",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/OutdoorVForest/settings.lua",
+   "source": "fc6ca6ac246962115a4d4a8779e26c3750e270d952cf5b3df13e5e2e592ecc4d",
+   "result": "5f2c37079d724dc05190fcf358e936616721117afc2832dc5b04f9fda3a54119",
+   "delta": "rn019-617e43ef486c.fpsd",
+   "deltaSha256": "9962a8171b2116e47bf2bc2194d1fdf04bd0ed943b57b96c4792da161f6cd95c"
+  },
+  {
+   "modFolder": "Ragdoll Physics Overhaul 3.1.1 BETA 3.1.1 (2.51 15.12)",
+   "plugin": "r6/scripts/RagdollPhysicsOverhaul/RPO_DeathRagdoll.reds",
+   "source": "645e21c5006a424a9d00e2b24e4110008d7c7ccd641007074c276572d29529b9",
+   "result": "b57870293c8ce90bfc979bffbce8df9cfa41ae88fad628947a3ed0efe5fa9135",
+   "delta": "rn019-13623272d05a.fpsd",
+   "deltaSha256": "0b5b61d47ac3044a3235139b0e2a3c0b23d370cf4bebf91c92dcecb63a81f5c1"
+  },
+  {
+   "modFolder": "ReImagined 25845 0.6.1 (11.12)",
+   "plugin": "r6/scripts/ReImagined/ReImagined.reds",
+   "source": "88e840b40b78dd9622577ec23af89c8411e616b70dc8e7444ede87bd8f9f9c4a",
+   "result": "2465f1992c9ac99074c1b41c5f36968dfb528908fdbc71f64435c9a2374d7dff",
+   "delta": "rn019-9784d4402fc9.fpsd",
+   "deltaSha256": "cfb671d7f75de8ccac18f8ac0cbb212aac48baf1da846d0f74fd1ddef679a415"
+  },
+  {
+   "modFolder": "RedFunctions 32312 0.25.1 (upd 22.12b)",
+   "plugin": "r6/storages/RedscriptConfigFramework/RedFunctions.card.json",
+   "source": "4b3eddce48ad71f058ca792c01d4bcc0d1654e78663e5789095b0e9a57630b47",
+   "result": "b37227d220e81b4db3696d26984920edd03f7ea7ae35fa4f31623b6f3533f179",
+   "delta": "rn019-8ba67df2505d.fpsd",
+   "deltaSha256": "aabbdd33621797cf07ef1b366b9755c9e4111d1606d1e677258bd195117935a8"
+  },
+  {
+   "modFolder": "Redscript Config Framework 30726 3.4.3 (upd 22.12)",
+   "plugin": "r6/scripts/RedscriptConfigFramework/translations/Russian.reds",
+   "source": "fdad459f2af45c22a6cb4dc19aa34348f06abde8aba95403444dd960f962f66d",
+   "result": "770a526f9f60adfba69cb5bdd2029cea30da802756618d0798c3876a3cc1339c",
+   "delta": "rn019-11ca5fd18911.fpsd",
+   "deltaSha256": "b50e00435afdc1205006c4be88c6ae7efc43daba846dbbf8ad57e04c7351934e"
+  },
+  {
+   "modFolder": "Redscript Config Framework 30726 3.4.3 (upd 22.12)",
+   "plugin": "r6/storages/RedscriptConfigFramework/RedscriptConfigFramework.card.json",
+   "source": "b53ca6f921545daeece25c62bd7b188c8ef54c2185fe4adc359ecc2d14ecc419",
+   "result": "fb7633fa7ac3caf91e1a7c1aaf7271ecfbd3130e0f14ab36d33db7d3ff61bb5c",
+   "delta": "rn019-f351e446d483.fpsd",
+   "deltaSha256": "50151bfb9f4326045e4f216aa50d5212e5d23b53d164d418f972b1df4e36261d"
+  },
+  {
+   "modFolder": "Sonora Apex 25999 1.0.6 (upd 22.12)",
+   "plugin": "r6/scripts/sonoraapex/sonoraapex_settings.reds",
+   "source": "5ce4a00669265ac812ab2ae9bc5797dede33a4f1684a7a4592cea0d09a9172ba",
+   "result": "58661630a11b053b7c8eaaa1ed67f4150bb628a4e5e1fafb4725e5f3176884e3",
+   "delta": "rn019-e9f685ba80af.fpsd",
+   "deltaSha256": "113f11a90ccc9a520f68e710cdc2d65e52a9c6746302033c5e7b494f3a4ba84c"
+  },
+  {
+   "modFolder": "The Nullifier 23091 1.5.0 (11.12)",
+   "plugin": "r6/scripts/TheNullifier/TheNullifier.reds",
+   "source": "a3498a0499a61d8679d6960a07578f67b26bbb828f0cbb94e53fdfcea90ee56d",
+   "result": "f786ffcd5dc793f6a7b7438ad07cfd47e5ecab29f50986a183fe200c5a52e17d",
+   "delta": "rn019-8844924a88f7.fpsd",
+   "deltaSha256": "5501de3fea6efd05fb34685e3caf04d2383d79e61905d9c51ea686c69e258ba8"
+  },
+  {
+   "modFolder": "Street Life 40195 7 (upd 22.12)",
+   "plugin": "r6/scripts/FinalCut_StreetLife_GeminiClaude/SLGC_CoreAndSettings.reds",
+   "source": "881e689b33dec738f3ba95c785119fdd541ce25abfe74e13f6b37e23cd343d89",
+   "result": "f2045b6433d0e4199000124a95876873307e83d1f9c951171d572eec52adc11b",
+   "delta": "rn019-9581f4698fff.fpsd",
+   "deltaSha256": "d0bf409c903a4e04cd02c63500d1dc2773c22a46c95f3b2011af2b4e89d4b441"
+  },
+  {
+   "modFolder": "Street Life 40195 7 (upd 22.12)",
+   "plugin": "r6/scripts/FinalCut_StreetLife_GeminiClaude/SLGC_Fix_Types.reds",
+   "source": "38531c882ebe0a369f43405537311bcbb53e61f59df826e6332e29c26e704f66",
+   "result": "dd55169a810258c516bc13c6d5f3e3f7ae6d092fb1e0b42c2ba8d37fdcc7bb29",
+   "delta": "rn019-205d33b9537d.fpsd",
+   "deltaSha256": "e39b35e2dd88f3d6c6cbf4fb0f5953446a6a08b30e0b828f5481b54a5b4f7a3a"
+  },
+  {
+   "modFolder": "Street Life 40195 7 (upd 22.12)",
+   "plugin": "r6/scripts/FinalCut_StreetLife_GeminiClaude/SLGC_Lab_Types.reds",
+   "source": "e6e39dfb93fdfd7648f38be3040490da1d683363d3ae59d141c555b7e386ca3c",
+   "result": "e73ad227408a7ec94e9d5103102c50d113754c7f7eade5cd5e3557a7386156c5",
+   "delta": "rn019-59c0f2f68a3e.fpsd",
+   "deltaSha256": "0387fd5cc3f1c98895b274a64f026174dbe26da13deec7703e2e4bab97e71a64"
+  },
+  {
+   "modFolder": "Simple Flashlight 2913 2.6 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/flashlight/modules/settingsUI.lua",
+   "source": "fbaec0cb96b2e53e42aec2481fa9ab4040a30ce0479e5e08bb6d44b871a1ca4b",
+   "result": "8f8352cc2e7fc5b17af87e5df3a8408ebef7597439bd0c78cce63c0fe7ec58f1",
+   "delta": "rn019-bd27345a1d51.fpsd",
+   "deltaSha256": "782b5ebe0c7564ac8819f8bd62f848ba09294e5389bcd085aab7a6435c12f3ef"
+  },
+  {
+   "modFolder": "FrameFlow CPU V",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/FrameFlow_CPU/init.lua",
+   "source": "fcd11dace2b151ad4a57a6bc01cd3a7a721543c5b8a388ab02f4d4a4ed05c57a",
+   "result": "56184fe620caf6bfc5266fe0efbb03b0881edc83d8393725bc408c745a2540c5",
+   "delta": "rn019-35926f05c354.fpsd",
+   "deltaSha256": "1d96ac185f63bda4e2197a68e8a1b3f2d91510c04512027c25a4a302b3e1a5d5"
+  },
+  {
+   "modFolder": "LUTSwitcher 16310 3.5.0 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/LUTSwitcher/ui/fallback.lua",
+   "source": "3f9a8b64de7129eef8908984a99057d5c304aace38d0c51b45dc65226a81a727",
+   "result": "fe45db7bc5468a9c7a60e36c8f71b932fff13c47db82bcdc9d00556b0b64d871",
+   "delta": "rn019-d9f5c54e8146.fpsd",
+   "deltaSha256": "10607af0efbdbbff120e5f40f7acd8c4465e95af1b5585af3ca2f0de7ff9f738"
+  },
+  {
+   "modFolder": "LUTSwitcher 16310 3.5.0 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/LUTSwitcher/ui/settings.lua",
+   "source": "8e2b4c6518c8d9a4d87123f5d377ad47b7937a6bbee5738e4fc37484d4c21697",
+   "result": "c219f35c2d70a9be412e82c005f7cc26f649d4409b08cb49d7a19bdbbee7c358",
+   "delta": "rn019-2f4c59fe2349.fpsd",
+   "deltaSha256": "74daf0d527cbfe71d1f102fc621eb669097d27efd05683bbeb5a6422ed420557"
+  },
+  {
+   "modFolder": "LUTSwitcher 16310 3.5.0 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/LUTSwitcher/ui/ui.lua",
+   "source": "3aaa7dd8c804305d45d37eb6bf5496e426a5de32aabc576288ba851daf52955f",
+   "result": "604a1208fb8ba353d34c9db5df7d3f44a415bb3f36ecd311a7d9431d9dca0c83",
+   "delta": "rn019-fab8f551b367.fpsd",
+   "deltaSha256": "df5776c7902e8779184954b6caaebef40d9f32dbe2820420bbbba2c44a5b586e"
+  },
+  {
+   "modFolder": "LUTSwitcher 16310 3.5.0 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/LUTSwitcher/ui/uidefs.lua",
+   "source": "f50a780b429f217096e2668b721ddd041f031fbe10c2da20da3c4097b3a5387a",
+   "result": "d1f7aad4ca9fcb64c0b9d6fbe258da3ec088a456af1dc8b5cffddc62c698fdd7",
+   "delta": "rn019-11fc2a057a08.fpsd",
+   "deltaSha256": "5c3e4c52b9494701779a88495a19f1036f158e0c307f990f872fd760b1ad3919"
+  },
+  {
+   "modFolder": "Native Interactions Framework 1.1.5 21422 1.1.5 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/nativeInteractions/modules/classes/interactions/apartment.lua",
+   "source": "8c4bd8b3e823ec78563685d4b1415c6ee3574afb08f3bb5ccbed2afeaf36472d",
+   "result": "40d5708e7124b44e789ce2492ac33e0282294f50e08b8ee2adff20ade3854705",
+   "delta": "rn019-088610a9f705.fpsd",
+   "deltaSha256": "59b82a5b13361c616f745f70a38007f9766bb8868e28c181798ab94925f9f0bf"
+  },
+  {
+   "modFolder": "Native Interactions Framework 1.1.5 21422 1.1.5 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/nativeInteractions/modules/classes/interactions/appearance.lua",
+   "source": "a53de461ce5d910a81e3c7ad3bead53ba80f3b2c52481d40bcc44805d0a7c390",
+   "result": "a53de461ce5d910a81e3c7ad3bead53ba80f3b2c52481d40bcc44805d0a7c390",
+   "delta": "rn019-9f35808e6e1e.fpsd",
+   "deltaSha256": "287c5a6457208390aba161c71a16f886e737199d98742bb1e6253460b2bcb2b1"
+  },
+  {
+   "modFolder": "Native Interactions Framework 1.1.5 21422 1.1.5 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/nativeInteractions/modules/classes/interactions/bar.lua",
+   "source": "9a1b68fdaabcbe9ec071d9528c1d1da3140f56a69df9557b0d56a4d24760e07e",
+   "result": "817097b82af4df0fdb53fe014b34d86320676ecb28fd00e1fd8ef5944e8b88df",
+   "delta": "rn019-baf19ef208c0.fpsd",
+   "deltaSha256": "6511829de882961110e54c86917146211772c17ea12c8641612f4b7ff79684cf"
+  },
+  {
+   "modFolder": "Native Interactions Framework 1.1.5 21422 1.1.5 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/nativeInteractions/modules/classes/interactions/biliard.lua",
+   "source": "8010bcd5e12b61bfc2cf3708695b3ae9c98dcd41c8211d80a4aebd8df904f5ce",
+   "result": "2ee555892ab6b3e342582a1044a611aefdea705a43045adfef7ff3d331ac0379",
+   "delta": "rn019-c8cdae0b3bb5.fpsd",
+   "deltaSha256": "56ea3079dbd4edc8c44d241eb621ece99251eff5a835dd48f2c49b7d8dbfb183"
+  },
+  {
+   "modFolder": "Native Interactions Framework 1.1.5 21422 1.1.5 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/nativeInteractions/modules/classes/interactions/couch.lua",
+   "source": "d212fded7cfb3a005a928ff0b222386a206b409a248e9652ad14b3d013e4bd39",
+   "result": "d212fded7cfb3a005a928ff0b222386a206b409a248e9652ad14b3d013e4bd39",
+   "delta": "rn019-725b23a612dc.fpsd",
+   "deltaSha256": "d0eb91e6a3c5b716b2df747b1a06e59ed8f65319855887a26968e6dbf3e52683"
+  },
+  {
+   "modFolder": "Native Interactions Framework 1.1.5 21422 1.1.5 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/nativeInteractions/modules/classes/interactions/incense.lua",
+   "source": "75e4db58d7597e6a50f7438b4028c4a90d2e6e4845ba8686e8c1999b4a4b6416",
+   "result": "6049717cf54e5be36b753958dce45c38f43a6625351f88af1d753bd2b295685f",
+   "delta": "rn019-83ed182d5160.fpsd",
+   "deltaSha256": "476a080ace312ffcfa504080f3c33043b928e2bccc72f0125f7393baae8c7879"
+  },
+  {
+   "modFolder": "Native Interactions Framework 1.1.5 21422 1.1.5 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/nativeInteractions/modules/classes/interactions/netrunnerChair.lua",
+   "source": "9edd2e14502d7711f1928273ed423dadd08f0b79f63526a5fcb4f1c674a88621",
+   "result": "9edd2e14502d7711f1928273ed423dadd08f0b79f63526a5fcb4f1c674a88621",
+   "delta": "rn019-eb7633aedc4b.fpsd",
+   "deltaSha256": "7ac74e6b5e9b82a2906f2df286b6c14ffd7dd848e262c86ebee388d410236622"
+  },
+  {
+   "modFolder": "Native Interactions Framework 1.1.5 21422 1.1.5 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/nativeInteractions/modules/classes/interactions/yakitori.lua",
+   "source": "e2657d2a5436aa69f0a3efce51b212d0c01069849c532313009d048f3b16f507",
+   "result": "dae29cb162739429ddfbb15ea351008946e1d355f39e90f067c757cc86dabd2e",
+   "delta": "rn019-22b36597009f.fpsd",
+   "deltaSha256": "6e4918f8b8c4833dcb2a4d97363cb9c7051cefbf7cba8ccc54b903ec97321d68"
+  },
+  {
+   "modFolder": "Native Interactions Framework 1.1.5 21422 1.1.5 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/nativeInteractions/modules/ui/baseUI.lua",
+   "source": "97f497c48c199383c1d79de1ec6a6c2e51dde1cae7dca8f0b3e89bd0b437288d",
+   "result": "2da5688b37fdd39e73a5d0162d75b0627b2e4f58ba3c9461ca18904116e0042e",
+   "delta": "rn019-f3a9066f4d8a.fpsd",
+   "deltaSha256": "eb775476e0aee1fd1e4454377f55387bb4979999cd2cc9d0cd7df3762e543d13"
+  },
+  {
+   "modFolder": "Native Interactions Framework 1.1.5 21422 1.1.5 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/nativeInteractions/modules/ui/editUI.lua",
+   "source": "14ce14f2def616d6a8f25ec22fb032ec6927224b7eabd9b75cfec911fc0885a8",
+   "result": "14ce14f2def616d6a8f25ec22fb032ec6927224b7eabd9b75cfec911fc0885a8",
+   "delta": "rn019-a20711a670c1.fpsd",
+   "deltaSha256": "f77dbad945c28200d2125d71e7f80cb27681042d67aab7ac230bcff6b888f90a"
+  },
+  {
+   "modFolder": "Native Interactions Framework 1.1.5 21422 1.1.5 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/nativeInteractions/modules/ui/interactionUI.lua",
+   "source": "506c5045f1028fb890a95a40c508f6bfbb6d69a6372aaaca9f5162dfb34d68aa",
+   "result": "506c5045f1028fb890a95a40c508f6bfbb6d69a6372aaaca9f5162dfb34d68aa",
+   "delta": "rn019-be341c77a7e9.fpsd",
+   "deltaSha256": "1572c5a463ced4456f7d75c935ba427841e0024f6e9a24d99650ab0891709ed7"
+  },
+  {
+   "modFolder": "Native Interactions Framework 1.1.5 21422 1.1.5 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/nativeInteractions/modules/ui/savedUI.lua",
+   "source": "8907ad5ad9200cb9ebca374670945573caf7d6dd24c866552de7c25168dc8ea8",
+   "result": "0419888985e61994a013b175a41d22abf9d32e88222e042b33f88647db038b56",
+   "delta": "rn019-bd53894264eb.fpsd",
+   "deltaSha256": "4f256f1cdbc9be2b8daab2c3c4913bacf53d7f7d7f2caa025f9b8d9c554c8f77"
+  },
+  {
+   "modFolder": "Native Interactions Framework 1.1.5 21422 1.1.5 2026",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/nativeInteractions/modules/ui/style.lua",
+   "source": "e607b59ee78bfd25a56affa91b51ab4d554e0eb505b7da353f5b02a0d3493690",
+   "result": "e607b59ee78bfd25a56affa91b51ab4d554e0eb505b7da353f5b02a0d3493690",
+   "delta": "rn019-401ded479caf.fpsd",
+   "deltaSha256": "088b75823025e10604a7cbb19a850ddf9cf31eeb8ef62757d4da6fef9f8422ae"
+  },
+  {
+   "modFolder": "Gonk Fixes 2.51 38107 1.6 (beta251 18.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/PreemTweaks/init.lua",
+   "source": "aee22cca5c63cbddcd880a7b5c9072c0094e0f936627f82323c93ef92f242f1e",
+   "result": "d3835a3620ef80e7e09f3296adc6924f4b6fbc0f98eaf6531441001a924a0be9",
+   "delta": "rn019-5442dfa53ed6.fpsd",
+   "deltaSha256": "eb03a1888bc409904e031c980911c0a724a5f0891d07dde42d457858fea6e206"
+  },
+  {
+   "modFolder": "Ragdoll Physics Overhaul 3.1.1 BETA 3.1.1 (2.51 15.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/RagdollPhysicsSuite/init.lua",
+   "source": "4d8bc21826c44f689186541c5d3418ea4bd2e42ef71d1b33f1ba905aebf83a8c",
+   "result": "09edbfbf776df4047d12f8cd4df1fcfd74fe0d046e63fccce67a8a028937ce51",
+   "delta": "rn019-a9a889809902.fpsd",
+   "deltaSha256": "709afa0a2a11c979db9f35fec3c5d05b91df445973a8dccac1326616dcb4c64f"
+  },
+  {
+   "modFolder": "Weather Switcher 18027 (11.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/WeatherSwitcher/Modules/BugReportForm.lua",
+   "source": "32c42dd1aecd24c0a8568c0f0ac97f949cd4b2b372861c0fb7fe6167fd063cd3",
+   "result": "90fe04f394cd0cf7470a55439c3909b744c18f5570cfcb6c3570ea0dbe96ea44",
+   "delta": "rn019-9b9b02c14766.fpsd",
+   "deltaSha256": "dff0b9028c0cf9f22253fcb24871b4a2a06a9bf62d87692e74cd44945255f05a"
+  },
+  {
+   "modFolder": "Weather Switcher 18027 (11.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/WeatherSwitcher/Modules/CloudCustomizer.lua",
+   "source": "4fc92a6a9a6465d9e20429c777f01f9203e487a9105e738a11e16fd721c5f5e7",
+   "result": "7303314c2f7fccf4a4ae8ac9c5d81c7a6f64b9c9b13c176a2d193bd48e481b9f",
+   "delta": "rn019-bdaa31c5f529.fpsd",
+   "deltaSha256": "0c63075c8bf60188ad14b3377963add547b0738d5e80ccc5eaf49d94ab4c4af1"
+  },
+  {
+   "modFolder": "Weather Switcher 18027 (11.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/WeatherSwitcher/Modules/ControlPanel.lua",
+   "source": "bd884abf1550d9c51735c098b22745a241aa5c0c6ad4780e77e2dd12fc044804",
+   "result": "b92149b9b936360b39a3c0e98fd187a1bf1add807304f2e2b34d75d356d3ddec",
+   "delta": "rn019-5e05054e7460.fpsd",
+   "deltaSha256": "4d628c4e843dc484c117385fb453b68eb7788aa11192fd73280e885a4efd18eb"
+  },
+  {
+   "modFolder": "Weather Switcher 18027 (11.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/WeatherSwitcher/Modules/MainWindow.lua",
+   "source": "bc588bd0e08fdb1e6a98916861bcdd2d6229b32c63a250651a0f0dcd4743d2f5",
+   "result": "4a88bb3f538cf293644c6d831f244e809751b6c850bf1c438e052b8a48caf616",
+   "delta": "rn019-2d9479e0c969.fpsd",
+   "deltaSha256": "c79efa38ad63718b28b7dc0cf4f2973784f5d04e8e632fc0f5f3c56816c315bb"
+  },
+  {
+   "modFolder": "Weather Switcher 18027 (11.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/WeatherSwitcher/Modules/SettingsTab.lua",
+   "source": "03ed1ca36397d427059c8642b67be718372b081b651ef8d5546ec123b64fb0a8",
+   "result": "13282e7423995c6167e84ef4e011d632336040b3f80c9ef836ef217ecae28e7b",
+   "delta": "rn019-5bf3a0f34221.fpsd",
+   "deltaSha256": "8be2e29b0bc771d6755f2987c178c3c587e8c11c7ed97903d3f28c9de28fba6c"
+  },
+  {
+   "modFolder": "Weather Switcher 18027 (11.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/WeatherSwitcher/Modules/TimeSliderWindow.lua",
+   "source": "2dea8d6839310232e9ce95c796ad8547972c68b7ee4fe6c5da556af7299df220",
+   "result": "08d97a541f3bcc50212f824d08f7cda5f39ef6a0ee5dcb13d1531d0cd88ee6fe",
+   "delta": "rn019-d77597dcb8fd.fpsd",
+   "deltaSha256": "da8e073f698df2277332cc4373375bef74aa99aca1c893e4120611acc5d144cb"
+  },
+  {
+   "modFolder": "Weather Switcher 18027 (11.12)",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/WeatherSwitcher/Modules/TogglesTab.lua",
+   "source": "69ac2ed8461f4f63d4650a4f4506c356f60cd15b0c1cfbdc5569329820fbcde7",
+   "result": "6270ed61f6935f1ca43a414f74c395539aa685e0983918f0073292ff5c83bfd4",
+   "delta": "rn019-52a43094361a.fpsd",
+   "deltaSha256": "d8361ad2624a1df7a12e2c073553f5fab4a794de4e6cb680ef957be21876b3be"
+  },
+  {
+   "modFolder": "Dedka Dealership 24887 1.2",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/Dedka Auto Shop/init.lua",
+   "source": "096a62de306db1246b271a7d7044f989c047022dabf19204e55e19fa46e48da7",
+   "result": "013423ad1925c5d5ef0d98c939da0010f8cd020450cc8fbdffa3d978be02d271",
+   "delta": "rn019-6cf02b250fde.fpsd",
+   "deltaSha256": "d01da8caafa39147a4f6189a6a7512658109123ab68c95928cfa76290645c1a6"
+  },
+  {
+   "modFolder": "Vehicle Customizer 19243 3.8",
+   "plugin": "bin/x64/plugins/cyber_engine_tweaks/mods/Vehicle Customizer/init.lua",
+   "source": "2aa55a279c0d6986ad2c2cd0c8f4c4ef6c4aad809724fe866d93d466e32fb610",
+   "result": "32d830762657cdf3b20e7f8dc289fcc8236266e60c91d7df3711bdf5a490dd56",
+   "delta": "rn019-2cb43d6d03b6.fpsd",
+   "deltaSha256": "8be29fc78d9c523624efc926d34b37518c09ffa719a97f2972ddfabf7b016657"
+  },
+  {
+   "modFolder": "SDH0 EngineAudio 34861 2.0",
+   "plugin": "r6/scripts/SDH0_EngineAudio/engine_audio.reds",
+   "source": "6c9a0412e96f1f02909ccd58761397362ae5680e4887bf540724bc810124f931",
+   "result": "d2666781158aff26888df2d67567bc130f23f582ab3a73c5a95ff6a8f5be9d3f",
+   "delta": "rn019-a2f2d1b77bb8.fpsd",
+   "deltaSha256": "ea9ab20874615e19a7816964e4c48c0d3fbd47805070ccc1876cc89372191753"
+  },
+  {
+   "modFolder": "SDH0 EngineAudio 34861 2.0",
+   "plugin": "r6/scripts/SDH0_EngineAudio/env_reverb.reds",
+   "source": "18edaf0f4c2a98f077641f6fee3813b31d8b1a09afcfb3c02b2ac4b350b8cc1a",
+   "result": "1b09ce2961bf6fda8b28e767f5754b39c891ad0bf5357dde739e85c2f3e69dba",
+   "delta": "rn019-bff075c89b9f.fpsd",
+   "deltaSha256": "cdb04866a3cca6b3d1a201bde4ef93c409ae206ea42efa5f4daba7a1a1adb967"
+  },
+  {
+   "modFolder": "SDH0 EnginePicker For 2.51 34861 2.0.1",
+   "plugin": "r6/scripts/SDH0_EnginePicker/engine_picker.reds",
+   "source": "710fda83aaede9e846e34eb5b872345b02e919becc6df633032b6959aa20f349",
+   "result": "e46a95b0099d35982f86ef86a295879eec7d89908174d469cb90bbf17053690f",
+   "delta": "rn019-e495e10be2fc.fpsd",
+   "deltaSha256": "daad52790d6d899c54691b387ea4841610b02579a72440f65ba96bbfec345435"
   }
  ]
 }

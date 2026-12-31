@@ -629,8 +629,8 @@
           }
         ],
         "setup": {
-          "ru": "scripts\\STEAVNBlinkers.ini, раздел Keyboard. Мы перенесли SensitivityToggleKey с F11 на Delete: F11 занят Bare Minimum.",
-          "en": "scripts\\STEAVNBlinkers.ini, section Keyboard. We moved SensitivityToggleKey from F11 to Delete: F11 is Bare Minimum."
+          "ru": "scripts\\STEAVNBlinkers.ini, раздел Keyboard. Я перенёс SensitivityToggleKey с F11 на Delete: F11 занят Bare Minimum.",
+          "en": "scripts\\STEAVNBlinkers.ini, section Keyboard. I moved SensitivityToggleKey from F11 to Delete: F11 is Bare Minimum."
         },
         "about": {
           "ru": "Поворотники и аварийка у машины игрока",
@@ -798,8 +798,8 @@
           "en": "The main menu for cars, weather, time and your character. Press X to use the mouse."
         },
         "setup": {
-          "ru": "Клавиши лежат в RampageFiles\\Hotkeys.json. Телепорт мы поставили на F8.",
-          "en": "Keys are in RampageFiles\\Hotkeys.json. We put the teleport on F8."
+          "ru": "Клавиши лежат в RampageFiles\\Hotkeys.json. Телепорт я поставил на F8.",
+          "en": "Keys are in RampageFiles\\Hotkeys.json. I put the teleport on F8."
         },
         "about": {
           "ru": "Трейнер: оружие, машины, погода, время, телепорт",
@@ -906,7 +906,7 @@
           }
         ],
         "setup": {
-          "ru": "ArmyChaosASI.ini, строка Hotkey (у нас 19, это Pause).",
+          "ru": "ArmyChaosASI.ini, строка Hotkey (в сборке 19, это Pause).",
           "en": "ArmyChaosASI.ini, line Hotkey (19 here, the Pause key)."
         },
         "about": {
@@ -1791,7 +1791,7 @@
           "en": "Fuel use, pump prices, where the gauge sits. Tab changes page, Backspace closes."
         },
         "setup": {
-          "ru": "scripts\\Fumes.ini: MenuModifier (у нас Control) и Language (Russian). Shift+F срабатывало, когда садишься в машину на бегу.",
+          "ru": "scripts\\Fumes.ini: MenuModifier (в сборке Control) и Language (Russian). Shift+F срабатывало, когда садишься в машину на бегу.",
           "en": "scripts\\Fumes.ini: MenuModifier (Control here). Shift+F fired when getting into a car at a sprint."
         },
         "about": {
@@ -2068,7 +2068,7 @@
           }
         ],
         "setup": {
-          "ru": "CollectiblesOnMap.ini, строка ToggleKey (у нас 79, это O).",
+          "ru": "CollectiblesOnMap.ini, строка ToggleKey (в сборке 79, это O).",
           "en": "CollectiblesOnMap.ini, line ToggleKey (79 here, the O key)."
         },
         "about": {
@@ -2170,7 +2170,7 @@
           "en": "Sit in the car you want as your personal one, open the menu and pick it. Paint and tuning are kept."
         },
         "setup": {
-          "ru": "SwapMainRide.ini, строка MenuKey в разделе [MENU] (у нас PAGEUP). F7 занят гаражом.",
+          "ru": "SwapMainRide.ini, строка MenuKey в разделе [MENU] (в сборке PAGEUP). F7 занят гаражом.",
           "en": "SwapMainRide.ini, line MenuKey under [MENU] (PAGEUP here). F7 is the garage."
         },
         "about": {
@@ -2374,7 +2374,7 @@
           "en": "The Office: crews, turf, people. The mod settings and language are there too."
         },
         "setup": {
-          "ru": "scripts\\FrontsAndRivals.ini, строка OfficeHotkey (у нас OemOpenBrackets, это [), или в игре: Офис, Настройки.",
+          "ru": "scripts\\FrontsAndRivals.ini, строка OfficeHotkey (в сборке OemOpenBrackets, это [), или в игре: Офис, Настройки.",
           "en": "scripts\\FrontsAndRivals.ini, line OfficeHotkey (OemOpenBrackets here, the [ key), or in game: Office, Settings."
         },
         "about": {
@@ -2448,8 +2448,8 @@
           "ViMinimap.asi"
         ],
         "note": {
-          "ru": "Необязательно, ставится вручную через OIV Package Installer: интерфейс и мини-карта в стиле GTA VI. Меняет файлы игры (update.rpf), с нашей сборкой не проверен; перед установкой сохрани резервную копию папки игры. Мод стороннего автора (geckomacabre), не от FunkyPlay, не одобрен Rockstar/Take-Two; материалы в нём принадлежат Rockstar, используй на свой риск.",
-          "en": "Optional, manual install with the OIV Package Installer: a GTA VI-style HUD and minimap. Edits game files (update.rpf), not tested with our modlist; back up the game first. A third-party mod by geckomacabre, not made by FunkyPlay, not endorsed by Rockstar/Take-Two; its materials belong to Rockstar, use at your own risk."
+          "ru": "Необязательно, ставится вручную через OIV Package Installer: интерфейс и мини-карта в стиле GTA VI. Меняет файлы игры (update.rpf), с моей сборкой не проверен; перед установкой сохрани резервную копию папки игры. Мод стороннего автора (geckomacabre), не от FunkyPlay, не одобрен Rockstar/Take-Two; материалы в нём принадлежат Rockstar, используй на свой риск.",
+          "en": "Optional, manual install with the OIV Package Installer: a GTA VI-style HUD and minimap. Edits game files (update.rpf), not tested with my modlist; back up the game first. A third-party mod by geckomacabre, not made by FunkyPlay, not endorsed by Rockstar/Take-Two; its materials belong to Rockstar, use at your own risk."
         }
       },
       "default": false,
@@ -2953,8 +2953,8 @@
           }
         ],
         "setup": {
-          "ru": "scripts\\ImmersiveVehicleEntry.ini, строка MenuKey. Мы перенесли меню с F7 на F6: F7 занят гаражом.",
-          "en": "scripts\\ImmersiveVehicleEntry.ini, line MenuKey. We moved the menu from F7 to F6: F7 is the garage."
+          "ru": "scripts\\ImmersiveVehicleEntry.ini, строка MenuKey. Я перенёс меню с F7 на F6: F7 занят гаражом.",
+          "en": "scripts\\ImmersiveVehicleEntry.ini, line MenuKey. I moved the menu from F7 to F6: F7 is the garage."
         },
         "about": {
           "ru": "Посадка в машину без спешки, как в жизни",
@@ -3077,7 +3077,7 @@
           "en": "How the gauges under the minimap look: units, opacity, position on screen."
         },
         "setup": {
-          "ru": "scripts\\STEAVNVehicleHUD.ini: MenuKey (у нас OemCloseBrackets, это ]) и Language (русский). F10 занят SPA II, Home открывает оверлей Rockstar.",
+          "ru": "scripts\\STEAVNVehicleHUD.ini: MenuKey (в сборке OemCloseBrackets, это ]) и Language (русский). F10 занят SPA II, Home открывает оверлей Rockstar.",
           "en": "scripts\\STEAVNVehicleHUD.ini: MenuKey (OemCloseBrackets here, the ] key) and Language. F10 is SPA II, Home opens the Rockstar overlay."
         },
         "about": {
@@ -4677,15 +4677,15 @@
           }
         ],
         "menu": {
-          "ru": "Голод, сон и жажду мы выключили. Включить их можно в этом меню, тут же язык.",
-          "en": "We switched hunger, sleep and thirst off. Switch them back on in this menu."
+          "ru": "Голод, сон и жажду я выключил. Включить их можно в этом меню, тут же язык.",
+          "en": "I switched hunger, sleep and thirst off. Switch them back on in this menu."
         },
         "setup": {
-          "ru": "scripts\\BareMinimum.ini: Enabled в разделах Hunger, Sleep, Thirst (у нас false), Bag (у нас OemPipe, это \\), Language.",
+          "ru": "scripts\\BareMinimum.ini: Enabled в разделах Hunger, Sleep, Thirst (в сборке false), Bag (в сборке OemPipe, это \\), Language.",
           "en": "scripts\\BareMinimum.ini: Enabled under Hunger, Sleep, Thirst (false here), Bag (OemPipe here, the \\ key), Language."
         },
         "about": {
-          "ru": "Голод, жажда и сон (у нас выключены, можно включить)",
+          "ru": "Голод, жажда и сон (в сборке выключены, можно включить)",
           "en": "Hunger, thirst and sleep (off by default here)"
         }
       },

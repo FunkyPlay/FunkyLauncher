@@ -42,6 +42,9 @@ Campsite - Simple Wasteland Camping (and HD Sleeping Bags)
 Canary Save File Monitor
 Caves Of The Commonwealth
 Cheat Terminal
+Chinese Stealth Armor
+Chinese Stealth Armor - 2K Textures
+Chinese Stealth Armor - No AWKCR
 Christmas Encounters
 Classic Fallout Leather Armor
 Classic Holstered Weapons System (CHW)

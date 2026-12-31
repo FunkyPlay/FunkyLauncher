@@ -29,19 +29,20 @@ Support / поддержка: Telegram [@FunkyLauncherBot](https://t.me/FunkyLau
 ## What it does
 
 - Checks the PC: the game (Steam / GOG / Epic), its version and expansions, free space, the Nexus Mods login.
-- Starfield, Fallout 4 and Runner Nights: the modlist is a list of Nexus Mods files with checksums. The launcher downloads each file from its author's Nexus Mods page under your own Nexus login (with the official `wabbajack-cli` for Premium accounts, through the built-in browser for free accounts), checks it and builds the modlist in a Mod Organizer 2 folder. Mods are downloaded from their authors; inside the launcher there are only FunkyPlay's own files and translations and builds of a few open-source mods.
+- Starfield, Fallout 4 and Runner Nights: the modlist is a list of files with checksums. Most mods are downloaded from their authors' pages, mainly on Nexus Mods; the rest, including my own, come with the launcher. Files from Nexus are downloaded under your own Nexus login (with the official `wabbajack-cli` for Premium accounts, through the built-in browser for free accounts), checked, and the modlist is built in a Mod Organizer 2 folder.
 - Cyberpunk 2077 (Neon Nights): the modlist is installed from a `.wabbajack` file with the official [Wabbajack](https://github.com/wabbajack-tools/wabbajack), downloaded from its GitHub releases; mods also come from their authors' Nexus Mods pages.
 - Free Nexus accounts: a built-in browser opens each mod page, and the launcher saves the file you download.
 - GTA V: mods go straight into the game folder; every file the launcher writes or replaces is listed and backed up, so "Restore clean game" puts the folder back exactly.
 - You choose: turn single mods of the modlist on or off, see the keys and settings of the mods ("How to play").
+- "Match to my PC": on the first card of a modlist page, "Recommended", the launcher checks your hardware and picks the mods. You turn on the rest yourself as your game allows.
 - Starts the game with one **PLAY** button, watches for crashes and offers repair or going back to the previous modlist version.
 - Russian and English.
 
 ## Privacy / Конфиденциальность
 
-The launcher collects no name, email or accounts. Statistics are not sent until you allow it: it sends them without your name or email, and you can switch them off in **Settings**. On start it goes online for GitHub (the modlist catalog, a new launcher version) and our site funkylauncher.com (the news). When you install or log in, it uses GitHub and Nexus Mods. Our server is contacted when you use an online feature (support, “Report a flaw”, voting, “Mod authors”) and, if you allowed it, for statistics. News and catalog updates can be turned off in **Settings**. Details: **[PRIVACY.md](PRIVACY.md)**.
+The launcher collects no name, email or accounts. Statistics are not sent until you allow it: it sends them without your name or email, and you can switch them off in **Settings**. On start it goes online for GitHub (the modlist catalog, a new launcher version) and our site funkylauncher.com (the news). When you install or log in, it uses GitHub and Nexus Mods. Our server is contacted when you use an online feature (support, “Report a flaw”, voting, “Mod authors”) and, if you allowed it, for statistics. Measurements for matching mods to PCs are a separate choice: while you play, the launcher measures the load on your PC, and after the game it sends one summary (the load, your hardware group, mod details and whether the game crashed) only if you allowed it. No name, email or files. You can turn it off in **Settings**. News and catalog updates can be turned off in **Settings**. Details: **[PRIVACY.md](PRIVACY.md)**.
 
-Лаунчер не собирает имя, почту и аккаунты. Пока не разрешишь, статистика не отправляется; выключить её можно в «Настройках». Подробности в [PRIVACY.md](PRIVACY.md).
+Лаунчер не собирает имя, почту и аккаунты. Пока не разрешишь, статистика не отправляется; выключить её можно в «Настройках». Замеры для подбора модов разрешаются отдельно: пока ты играешь, лаунчер замеряет нагрузку на компьютер, а после игры отправляет один итог (нагрузку, группу железа, сведения о модах и был ли вылет), только если ты разрешил. Без имени, почты и файлов. Выключить можно в «Настройках». Подробности в [PRIVACY.md](PRIVACY.md).
 
 ## Uninstall / Удаление
 
@@ -83,7 +84,7 @@ Outside code contributions (pull requests) are not accepted for now. Found a bug
 
 ## License
 
-GPL-3.0-or-later, see [LICENSE](LICENSE). Third-party components: [licenses/THIRD-PARTY-NOTICES.txt](licenses/THIRD-PARTY-NOTICES.txt). FunkyPatcher (src/FunkyPatcher, uses Mutagen) is a separate GPL-3.0 program run as its own process.
+GPL-3.0-or-later, see [LICENSE](LICENSE). Third-party components: [licenses/THIRD-PARTY-NOTICES.txt](licenses/THIRD-PARTY-NOTICES.txt). FunkyPatcher (src/FunkyPatcher, uses Mutagen) is a separate GPL-3.0 program run as its own process. My own FunkyPlay mods are free to use and are not covered by the launcher's GPL-3.0 license.
 
 ## Names and logo / Названия и логотип
 

@@ -123,12 +123,22 @@ public sealed class UpdateWindow : Window
     /// </summary>
     public static string NotesFor(string notes, string lang)
     {
-        var lines = notes.Split('\n').ToList();
-        var en = lines.FindIndex(l => l.Trim().StartsWith("What's new", StringComparison.OrdinalIgnoreCase));
-        if (en > 0) lines = lang == "en" ? lines.Skip(en).ToList() : lines.Take(en).ToList();
-        if (lines.Count > 0 && (lines[0].Trim().StartsWith("Что нового", StringComparison.OrdinalIgnoreCase)
-                                || lines[0].Trim().StartsWith("What's new", StringComparison.OrdinalIgnoreCase)))
-            lines.RemoveAt(0);
+        var lines = notes.Replace("\r", "").Split('\n').ToList();
+        // "### Что нового", "**What's new**", "What's new in 0.2": the heading whatever marks it has
+        static string Bare(string l) => l.Trim().TrimStart('#', '*', ' ');
+        int Head(string word) => lines.FindIndex(l => Bare(l).StartsWith(word, StringComparison.OrdinalIgnoreCase));
+        var (ru, en) = (Head("Что нового"), Head("What's new"));
+        var from = lang == "en" ? en : ru;
+        if (from >= 0)
+        {
+            // only this section, up to the next heading, a line across or the other language
+            // (the Russian window went on with "## EN" and an English line)
+            var other = lang == "en" ? ru : en;
+            var to = lines.FindIndex(from + 1, l => l.TrimStart().StartsWith('#') || l.Trim() == "---");
+            if (to < 0) to = lines.Count;
+            if (other > from) to = Math.Min(to, other);
+            lines = lines.GetRange(from + 1, to - from - 1);
+        }
         return string.Join("\n", lines).Trim();
     }
 

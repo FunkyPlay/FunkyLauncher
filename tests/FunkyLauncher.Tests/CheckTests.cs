@@ -227,8 +227,8 @@ public static class CheckTests
                 && back2.GetEntry("launcher/settings.json")!.Length == 200 * 1024 && back2.GetEntry("mo2/usvfs.log")!.Length < 33 * 1024);
             T.True("172l only the launcher's own report is ever cut, never a zip of the player's", Services.SupportChat.IsReport("FunkyLauncher-report-20261224-2210.zip")
                 && !Services.SupportChat.IsReport("my saves.zip") && !Services.SupportChat.IsReport("FunkyLauncher-report.txt"));
-            T.True("172m a dropped or pasted file: the same kinds as the file dialog takes", new[] { "a.png", "b.JPG", "c.jpeg", "d.zip" }.All(Views.SupportChatWindow.Accepted)
-                && !new[] { "launcher.log", "notes.txt", "x.7z", "clip.mp4", "noext" }.Any(Views.SupportChatWindow.Accepted)
+            T.True("172m a dropped or pasted file: the same kinds as the file dialog takes", new[] { "a.png", "b.JPG", "c.jpeg", "d.zip", "launcher.log", "notes.txt" }.All(Views.SupportChatWindow.Accepted)
+                && !new[] { "x.7z", "clip.mp4", "noext" }.Any(Views.SupportChatWindow.Accepted)
                 && Loc.T("chat.err.kind") != "chat.err.kind");
             var noted = Core.PublicData.Scrub("{\"mods\":[{\"id\":\"a\",\"hold\":{\"status\":\"linkOnly\",\"reason\":\"letter sent\"},\"hiddenWhy\":\"x\",\"loadNote\":\"y\",\"reason\":\"stays\"}]}");
             T.True("172n our notes of a held or hidden mod never reach a player's PC, what the launcher reads stays",

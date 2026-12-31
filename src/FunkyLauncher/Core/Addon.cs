@@ -626,6 +626,17 @@ public static class Addons
                 await SafeFile.WriteAllTextAsync(file, PublicData.Scrub(json), token);
             }
             catch { }
+        // ("Match to my PC"): the steps of the mods
+        foreach (var id in modlistIds)
+            try
+            {
+                var json = await http.GetStringAsync(OnlineBase + Uri.EscapeDataString($"{id}-levels.json"), token);
+                if (Services.PcMatch.Parse(json, id) == null) continue;
+                var file = CacheFile(id, "levels");
+                SafeFile.CreateDir(Path.GetDirectoryName(file)!);
+                await SafeFile.WriteAllTextAsync(file, PublicData.Scrub(json), token);
+            }
+            catch { }
         // the dictionaries of the Russian item names (a changed one reaches players without a new launcher)
         foreach (var id in modlistIds)
             try { if (LangById?.Invoke(id) != "en" && Order(id)?.Translation is { } t) await Services.TranslationService.RefreshDictsAsync(http, OnlineBase, t, token); }

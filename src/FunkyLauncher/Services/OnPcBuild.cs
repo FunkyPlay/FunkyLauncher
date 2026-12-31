@@ -245,6 +245,24 @@ public static class OnPcBuild
     /// <summary>The 18+ pack was held back by a failed first build (the next install switches it on again and builds).</summary>
     public static bool Held(string installDir) => ReadState(installDir) is { Held: true };
 
+    /// <summary>the clothes were held back because a wanted 18+ mod, or
+    /// what BodySlide builds from, is not on the disk yet. Looked up on the disk every time, so it is right for older installs too.</summary>
+    public static bool NotLoaded(Settings s, Modlist m)
+    {
+        try
+        {
+            var mods = Path.Combine(s.InstallDir(m), "mods");
+            bool There(string f) => Directory.Exists(Path.Combine(mods, f)) && Directory.EnumerateFileSystemEntries(Path.Combine(mods, f))
+                .Any(e => !Path.GetFileName(e).Equals("meta.ini", StringComparison.OrdinalIgnoreCase));
+            var want = ModChoices.Filter(s, m);
+            var needed = Data(m.Id)?.BodySlide is { } b ? b.Sources.Append(b.Tool).ToHashSet(StringComparer.OrdinalIgnoreCase) : new();
+            var adult = Addons.Adult(m.Id);
+            return Addons.All(m.Id).Any(a => a.Mods.Any(x => x.ModFolder.Length > 0 && (a == adult && x.Nexus.ModId > 0 || needed.Contains(x.ModFolder))
+                && want(x) && !There(x.ModFolder)));
+        }
+        catch (Exception ex) { AppLog.Write("bodyslide: what is on the disk not read: " + ex.Message); return false; }
+    }
+
     /// <summary>The set BodySlide builds: its name and the file it writes (OutputPath\OutputFile, without .nif).</summary>
     public sealed record SliderSet(string Name, string Output, string Osp);
 

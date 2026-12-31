@@ -112,14 +112,26 @@ internal static class RunnerTests
                 dropped.Contains("Footstep Sounds Fix (2.51) 1.0.0 (2.51 15.12)") && dropped.Contains("Footstep Sounds Fix - Plugin (2.51) 1.0.1 (2.51 15.12)")
                 && !order.GetProperty("modlist").EnumerateArray().Any(x => x.GetString()!.StartsWith("Footstep Sounds Fix")));
             T.True("228b ...nothing depends on it", !main.GetProperty("mods").EnumerateArray().Any(m => m.TryGetProperty("dependsOn", out var d) && d.GetRawText().Contains("Footstep Sounds Fix")));
-            T.Is("228c Runner Nights is 0.1.17 (0.1.16: FunkyCallCar 1.1.0 and three translations; 0.1.17: Limited HUD off by default), so an installed build gets Update", BuildChoiceTests.CatalogLists().First(x => x.Id == "neon-nights-251").Version, "0.1.17");
+            T.Is("228c Runner Nights is 0.1.18 (0.1.17: Limited HUD off by default; 0.1.18: no Dodging Fix; 0.1.19: Funky's build without Talia), so an installed build gets Update", BuildChoiceTests.CatalogLists().First(x => x.Id == "neon-nights-251").Version, "0.1.19");
+        }
+        // the author hid Dodging Fix 17923 on Nexus; NPC Actions Fixes of the same author is in both builds
+        foreach (var id in new[] { "neon-nights", "neon-nights-251" })
+        {
+            string Text(string kind) => File.ReadAllText(Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons", $"{id}-{kind}.json"));
+            var order = System.Text.Json.JsonDocument.Parse(Text("order")).RootElement;
+            bool In(string list) => order.GetProperty(list).EnumerateArray().Any(x => x.GetString() == "Dodging Fix");
+            T.True($"228d {id}: Dodging Fix is not downloaded or shown, an installed build switches it off", !Text("main").Contains("Dodging Fix") && !Text("main").Contains("/17923")
+                && !Text("about").Contains("\"Dodging Fix\"") && In("dropped") && !In("modlist"));
+            T.True($"228e {id}: NPC Actions Fixes is there and on", Text("main").Contains("Stab - NPC Actions Fixes 16720") && !order.GetProperty("modlistOff").GetRawText().Contains("NPC Actions Fixes"));
+            T.True($"228f {id}: \"Last update\" tells it in both languages", BuildChoiceTests.CatalogLists().First(x => x.Id == id) is { LastUpdate.Text: { } said } && new[] { "ru", "en" }.All(l => { Loc.Set(l); return said.ToString().Contains("Dodging Fix"); }));
+            Loc.Set("ru");
         }
         // FunkyCallCar 1.1.0, our Russian Stock Market, NightShift, WORLD EVENTS;
         // 2.50 gets Stock Market RU only. The translations are ours, bundled, Russian version only, above their mods.
         {
             var dir = Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons");
             System.Text.Json.JsonElement J(string f) => System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, f))).RootElement;
-            const string car = "FunkyCallCar 1.1.0 (FunkyPlay 22.12)", sm = "Stock Market RU (FunkyPlay 22.12)", ns = "NightShift RU (FunkyPlay 22.12)", we = "WORLD EVENTS RU (FunkyPlay 22.12)";
+            const string car = "FunkyCallCar 1.2.0 (FunkyPlay 22.12)", sm = "Stock Market RU (FunkyPlay 22.12)", ns = "NightShift RU (FunkyPlay 22.12)", we = "WORLD EVENTS RU (FunkyPlay 22.12)";
             var auth = new Dictionary<string, string> { [sm] = "Stock Market and News System 6319 1.4 (11.12)", [ns] = "NightShift - A Merc's Life (Infinite Gigs) 39914 0.97 (upd 22.12b)", [we] = "WORLD EVENTS V0.6.5 40937 5 (upd 22.12)" };
             var files = new Dictionary<string, string[]>
             {
@@ -151,11 +163,11 @@ internal static class RunnerTests
                     new StreamReader(z.GetEntry(n)!.Open()).ReadToEnd().Contains("с нуля")));
             }
             var o251 = J("neon-nights-251-order.json");
-            T.True("229d Runner: FunkyCallCar 1.0.0 is switched off on Update and is not laid any more", o251.GetProperty("dropped").EnumerateArray().Any(x => x.GetString() == "FunkyCallCar 1.0.0 (FunkyPlay 13.12)")
+            T.True("229d Runner: FunkyCallCar 1.0.0 and 1.1.0 are switched off on Update and not laid any more", new[] { "FunkyCallCar 1.0.0 (FunkyPlay 13.12)", "FunkyCallCar 1.1.0 (FunkyPlay 22.12)" }.All(f => o251.GetProperty("dropped").EnumerateArray().Any(x => x.GetString() == f))
                 && !o251.GetProperty("modlist").EnumerateArray().Any(x => x.GetString() == "FunkyCallCar 1.0.0 (FunkyPlay 13.12)") && !J("neon-nights-251-main.json").GetRawText().Contains("FunkyCallCar 1.0.0"));
             T.True("229e 2.50: only Stock Market RU is new (no FunkyCallCar, NightShift RU, WORLD EVENTS RU)", !File.ReadAllText(Path.Combine(dir, "neon-nights-ru.json")).Contains(ns)
                 && !File.ReadAllText(Path.Combine(dir, "neon-nights-ru.json")).Contains(we) && !File.ReadAllText(Path.Combine(dir, "neon-nights-main.json")).Contains(car));
-            T.Is("229f Neon Nights 2.50 is 0.1.14 (Limited HUD off by default), so an installed build gets Update", BuildChoiceTests.CatalogLists().First(x => x.Id == "neon-nights").Version, "0.1.14");
+            T.Is("229f Neon Nights 2.50 is 0.1.15 (0.1.14: Limited HUD off by default; 0.1.15: translations follow their mods, no Dodging Fix), so an installed build gets Update", BuildChoiceTests.CatalogLists().First(x => x.Id == "neon-nights").Version, "0.1.15");
         }
         // (the comparison, items 72 and 159): nothing checked them
         foreach (var id in new[] { "neon-nights", "neon-nights-251" })
@@ -168,7 +180,7 @@ internal static class RunnerTests
                 GameLoaders.ForeignMods(nn, game).Any(x => x.Contains("DreamVoice")) && !GameLoaders.ForeignMods(nn, game).Any(x => x.EndsWith("version.dll")), string.Join(", ", GameLoaders.ForeignMods(nn, game)));
             T.True($"227a {id}: ...only named, the files stay", File.Exists(Path.Combine(game, "archive/pc/mod/Rus_Dub_by_DreamVoice_v5.3.1.archive")));
             T.True($"227b {id}: install, reinstall, update and Verify go through our installer, not Wabbajack's (it would erase the player's mods)", Mo2Profile.IsNexusList(nn));
-            T.Is($"227c {id}: one size on the tile", nn.SizeText, id == "neon-nights" ? "37" : "25");
+            T.Is($"227c {id}: one size on the tile", nn.SizeText, id == "neon-nights" ? "37" : "40");
             Held.DeleteDir(game, true);
         }
         Loc.Set("ru");

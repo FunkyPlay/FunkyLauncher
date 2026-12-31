@@ -36,11 +36,11 @@ public static class StarfieldTests
         var all = Addons.All("starfield").SelectMany(a => a.Mods).ToList();
         var files = new (string Mod, string File, string Sha)[]
         {
-            ("Shipyard", "SFSE/Plugins/FunkyPlay_Shipyard.dll", "9d949a03"), ("Shipyard", "SFSE/Plugins/FunkyPlay_Shipyard.ini", "2ba5e7fd"),
-            ("Comforts", "FunkyPlay_Comforts.esm", "871ce19f"), ("World", "FunkyPlay_World.esm", "d22d9aec"),
-            ("Fast Exit", "SFSE/Plugins/FunkyPlay_FastExit.dll", "c27c632f"), ("Fast Exit", "SFSE/Plugins/FunkyPlay_FastExit.ini", "a76fa8e3"),
-            ("High Priority", "SFSE/Plugins/FunkyPlay_HighPriority.dll", "f9e57107"), ("High Priority", "SFSE/Plugins/FunkyPlay_HighPriority.ini", "4d96c20e"),
-            ("Economy", "FunkyPlay_Economy.esm", "4b44a366"), ("Food", "FunkyPlay_Food.esm", "cca5643b"),
+            ("Shipyard", "SFSE/Plugins/FunkyPlay_Shipyard.dll", "cfb01951"), ("Shipyard", "SFSE/Plugins/FunkyPlay_Shipyard.ini", "2ba5e7fd"),
+            ("Comforts", "FunkyPlay_Comforts.esm", "053fe06e"), ("World", "FunkyPlay_World.esm", "5ba0d9dc"),
+            ("Fast Exit", "SFSE/Plugins/FunkyPlay_FastExit.dll", "df27ce6b"), ("Fast Exit", "SFSE/Plugins/FunkyPlay_FastExit.ini", "a624728d"),
+            ("High Priority", "SFSE/Plugins/FunkyPlay_HighPriority.dll", "288f8ab4"), ("High Priority", "SFSE/Plugins/FunkyPlay_HighPriority.ini", "39b5e031"),
+            ("Economy", "FunkyPlay_Economy.esm", "4b44a366"), ("Food", "FunkyPlay_Food.esm", "5f6f70d7"),
             ("Combat", "FunkyPlay_Combat.esm", "31e390ba"), ("Combat", "FunkyPlay_Combat_SS.esm", "893f161f"), ("Life", "FunkyPlay_Life.esm", "f1c6b459"),
             ("Enemies", "FunkyPlay_Enemies.esm", "92ab76b5"), ("Enemies", "FunkyPlay_Enemies_SS.esm", "a9d79874"), ("Enemies", "FunkyPlay_Enemies_TA.esm", "0279838f"),
             ("Space Combat", "FunkyPlay_SpaceCombat.esm", "7022fda9"),
@@ -48,6 +48,14 @@ public static class StarfieldTests
         var names = files.Select(f => f.Mod).Distinct().ToList();
         var root = Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons");
         static string Sha(byte[] b) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(b)).ToLowerInvariant();
+        // an update keeps the player's values in the .ini of our own mods, whatever else the new file has
+        var ik = Path.Combine(Path.GetTempPath(), "fl-ini-keep-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(Path.Combine(ik, "old", "P")); Directory.CreateDirectory(Path.Combine(ik, "new", "P"));
+        File.WriteAllText(Path.Combine(ik, "old", "P", "a.ini"), "; old note\r\n[A]\r\nX = 0\r\nGone=5\r\nY=1\r\n[B]\r\nX=7\r\n"); File.WriteAllText(Path.Combine(ik, "new", "P", "a.ini"), "; new note X=3\r\n[A]\r\nX=1\r\nY=1\r\nNew=2\r\n[B]\r\nX=1\r\n[C]\r\nX=1");
+        File.WriteAllText(Path.Combine(ik, "old", "meta.ini"), "[General]\r\nmodid=1\r\n"); File.WriteAllText(Path.Combine(ik, "new", "meta.ini"), "[General]\r\nmodid=2\r\n");
+        AddonService.KeepIniValues(Path.Combine(ik, "old"), Path.Combine(ik, "new"));
+        T.Is("sf44 the player's values stay, the rest is the new file's", File.ReadAllText(Path.Combine(ik, "new", "P", "a.ini")).Replace("\r\n", "/"), "; new note X=3/[A]/X=0/Y=1/New=2/[B]/X=7/[C]/X=1");
+        T.Is("sf44a MO2's own file is the new one", File.ReadAllLines(Path.Combine(ik, "new", "meta.ini"))[1], "modid=2");
+        Directory.Delete(ik, true);
         var bad = new List<string>();
         foreach (var n in names)
         {
@@ -89,7 +97,8 @@ public static class StarfieldTests
         var gone = new[] { "Easy Speech - Easy Speech", "Easy Digipick - Easy Digipick", "Richer Merchants", "Baka Quit Game Fix", "Starfield High Priority Launcher - SF High Priority Launcher",
             "Gluttony - Food and Drink Overhaul - Gluttony", "Stealth Overhaul", "Improved Combat AI", "Better NPCs", "El Jefe Space Combat AI", "No Cockpit Limit - Cockpit-Count-Mod-SFSE",
             "Grounded Enemies (Ai - No Sponges - Height Variations) - Grounded Enemies", "Better Explosives - An Explosive Overhaul - Better Explosives", "Better Explosives - An Explosive Overhaul - RU",
-            "RU++ - Gluttony", "RU++ - GroundedEnemies", "RU++ - El Jefe Space Combat AI", "RU++ - BreatheWithoutBackpack", "RU++ - OutpostShipbuilderUnlocked", "RU++ - ScientificGorillaBetterGalbankShipLoot" };
+            "RU++ - Gluttony", "RU++ - GroundedEnemies", "RU++ - El Jefe Space Combat AI", "RU++ - BreatheWithoutBackpack", "RU++ - OutpostShipbuilderUnlocked", "RU++ - ScientificGorillaBetterGalbankShipLoot",
+            "Plugins.txt Enabler - SFPTE-1_3 (SFSE-1_12_30)", "Simple Ship Crew Command Skill", "RU++ - x2357simplecommandskill" };
         // the lists the launcher does not read itself (the full list for "Build it yourself" data, the Russian text folders) too
         var rawLists = new HashSet<string>();
         using (var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "starfield-order.json"))))
@@ -97,7 +106,7 @@ public static class StarfieldTests
                 foreach (var e in doc.RootElement.GetProperty(key).EnumerateArray()) rawLists.Add(e.GetString() ?? "");
         T.Is("sf42 the authors' mods they stand for are in no list and no order", string.Join(", ", gone.Where(g => all.Any(x => x.ModFolder == g) || order.Modlist.Contains(g) || rawLists.Contains(g))), "");
         T.Is("sf42b ...and each is switched off in a build that had it (dropped)", string.Join(", ", gone.Where(g => !order.Dropped.Contains(g))), "");
-        T.Is("sf42c 47 folders left: 40 mods, 6 Russian text folders, 1 translation", order.Dropped.Count, 6 + 47);
+        T.Is("sf42c 50 folders left: 42 mods, 7 Russian text folders, 1 translation (28.12: Plugins.txt Enabler, Simple Ship Crew Command Skill and its text)", order.Dropped.Count, 6 + 50);
         var gonePlugins = new[] { "Gluttony.esm", "GroundedEnemies.esm", "GroundedEnemiesSS.esm", "GroundedEnemiesTA.esm", "Better Explosives.esm", "Stealth Overhaul.esm", "Richer Merchants.esm", "RD_Varuun_SS_AI_Overhaul.esm", "BetterNPCs.esm" };
         T.Is("sf42d none of their plugins is in the order or asked for by a mod that stays", string.Join(", ", gonePlugins.Where(p => order.Plugins.Contains(p, StringComparer.OrdinalIgnoreCase)
             || all.Any(x => x.Plugins.Contains(p, StringComparer.OrdinalIgnoreCase)) || order.PluginsNeedDlc.Keys.Contains(p, StringComparer.OrdinalIgnoreCase))), "");

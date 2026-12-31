@@ -323,6 +323,22 @@ public static class GameLoaders
         return found;
     }
 
+    /// <summary>Where the game itself keeps the mods installed in its own menu (mod.io, 5784 = Cyberpunk 2077), for all Windows users.</summary>
+    internal static string ModIoFolder = System.IO.Path.Combine(Environment.GetEnvironmentVariable("PUBLIC") is { Length: > 0 } p ? p
+        : System.IO.Path.GetDirectoryName(Environment.GetFolderPath(Environment.SpecialFolder.CommonDocuments)) ?? "", "mod.io", "5784", "mods");
+
+    /// <summary>(support 108, 116): how many mods installed in the game's own menu there are. They load together with Runner Nights
+    /// and it crashed in the main menu; taking them out helped, switching them off did not. Only Runner Nights: game 2.5 has not such a menu.</summary>
+    public static int ModIoMods(Modlist ml)
+    {
+        try
+        {
+            return ml.Id != "neon-nights-251" || !Directory.Exists(ModIoFolder) ? 0
+                : Directory.EnumerateDirectories(ModIoFolder).Count(d => Directory.EnumerateFiles(d, "*", SearchOption.AllDirectories).Any());
+        }
+        catch { return 0; }
+    }
+
     /// <summary>
     /// Takes our loaders out of the game folder (only files that are still exactly ours), puts the player's
     /// replaced files back, and removes what those mods created next to them (logs, settings).

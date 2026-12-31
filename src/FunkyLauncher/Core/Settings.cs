@@ -65,6 +65,10 @@ public sealed class Settings
     public string StatsAsked { get; set; } = "";
     /// <summary>The statistics number: made only on "Allow", gone after "Delete my data". Not the support chat's or the vote's number.</summary>
     public string StatsInstall { get; set; } = "";
+    /// <summary>measurements (Services.Measurements), apart from the statistics' answer: "" not asked, "yes" allowed, "no".</summary>
+    public string MeasureConsent { get; set; } = "";
+    /// <summary>The day "How did it run?" was last shown for a modlist (yyyy-MM-dd): once a day.</summary>
+    public Dictionary<string, string> FeelAsked { get; set; } = new();
     public Dictionary<string, List<string>> DesktopHide { get; set; } = new();
 
     /// <summary>Privacy: load Telegram news on start / refresh the modlist catalog from GitHub on start.</summary>
@@ -81,6 +85,8 @@ public sealed class Settings
     /// <summary>"Build it yourself" chosen by a player who has another build installed: every mod's on/off by the
     /// catalog's lists, kept for that build's install (the build in use keeps its own ModChoices).</summary>
     public Dictionary<string, Dictionary<string, bool>> CustomDraft { get; set; } = new();
+    /// <summary>("Match to my PC"): the last match per modlist (see Services.PcMatch.Record).</summary>
+    public Dictionary<string, Services.PcMatch.Record> PcMatch { get; set; } = new();
     /// <summary>The one-time "follow us" window after the first modlist install was shown.</summary>
     public bool SubscribeShown { get; set; }
     /// <summary>the Russian "subscribe" window is shown once per modlist: the ids it was shown for.</summary>

@@ -14,7 +14,7 @@ public static class DiskSpace
     private const long Gb = 1L << 30;
     /// <summary>Unpacked mods take more than the archives (most are compressed).</summary>
     private const double Unpack = 1.5;
-    private const long Reserve = 3 * Gb;
+    internal const long Reserve = 3 * Gb;
 
     public sealed record Short(string Drive, long FreeBytes, long NeedBytes);
 
@@ -182,7 +182,7 @@ public static class DiskSpace
     public static string Describe(IEnumerable<Short> shorts) =>
         string.Join("\n", shorts.Select(x => Loc.F("disk.short.line", x.Drive, x.FreeBytes / Gb, (x.NeedBytes + Gb - 1) / Gb)));
 
-    private static string Root(string dir)
+    internal static string Root(string dir)
     {
         try { return Path.GetPathRoot(Path.GetFullPath(dir)) ?? "C:\\"; } catch { return "C:\\"; }
     }

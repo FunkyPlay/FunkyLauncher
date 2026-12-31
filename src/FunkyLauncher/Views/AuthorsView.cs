@@ -147,7 +147,7 @@ public sealed class AuthorsView : UserControl
         head.Inlines.Add(new System.Windows.Documents.Run(shownAuthors.Count.ToString()) { Foreground = Res("BrandGradient") });
         head.Inlines.Add(new System.Windows.Documents.Run(" " + AuthorsWord(shownAuthors.Count)));
         root.Children.Add(head);
-        root.Children.Add(new TextBlock { Text = T("Авторы модов из наших сборок. Сборки стоят на их работе. Спасибо им.", "Mod authors from our modlists. The modlists stand on their work. Thank you."), FontSize = 13, FontWeight = FontWeights.Light, Foreground = Res("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(6, 2, 0, 2) });
+        root.Children.Add(new TextBlock { Text = T("Авторы модов из моих сборок. Сборки стоят на их работе. Спасибо им.", "Mod authors from my modlists. The modlists stand on their work. Thank you."), FontSize = 13, FontWeight = FontWeights.Light, Foreground = Res("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(6, 2, 0, 2) });
         // (third edition): the support address on this page; removals stay with privacy@ (the line under the list)
         root.Children.Add(new TextBlock { Text = T("Вопрос об авторах или своём моде: support@funkylauncher.com", "A question about the authors or your mod: support@funkylauncher.com"), FontSize = 12, FontWeight = FontWeights.Light, Foreground = Res("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 18) });
 
@@ -256,7 +256,7 @@ public sealed class AuthorsView : UserControl
         else _list.Children.Add(grid);
         // the line under the list, word for word
         _list.Children.Add(new TextBlock { Text = T("Сверху: у кого больше модов в сборках. «Проверенный автор» и «Поддержать» только у тех, кто сам подтвердил свою страницу: деньги получает автор, FunkyPlay в этом не участвует и ничего не получает. Присутствие в списке не означает, что автор сотрудничает с FunkyPlay или одобряет лаунчер и сборки. Исправить или убрать запись: privacy@funkylauncher.com.",
-            "Sorted by the number of mods in our modlists. \u201cVerified author\u201d and \u201cSupport\u201d appear only for those who confirmed their own page: the author gets the money; FunkyPlay takes no part and gets nothing. Being listed does not mean the author works with FunkyPlay or endorses the launcher or the modlists. To correct or remove an entry: privacy@funkylauncher.com."),
+            "Sorted by the number of mods in my modlists. \u201cVerified author\u201d and \u201cSupport\u201d appear only for those who confirmed their own page: the author gets the money; FunkyPlay takes no part and gets nothing. Being listed does not mean the author works with FunkyPlay or endorses the launcher or the modlists. To correct or remove an entry: privacy@funkylauncher.com."),
             FontSize = 11.5, FontWeight = FontWeights.Light, LineHeight = 17, Foreground = Res("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) });
     }
 

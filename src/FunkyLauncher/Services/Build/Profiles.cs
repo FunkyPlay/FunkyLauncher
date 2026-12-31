@@ -103,7 +103,7 @@ public static class Profiles
             foreach (var p in Own(m.Id)) try { Build(m, p); } catch (Exception ex) { BuildTools.Log("profile rebuild: " + ex.Message); }
         };
         BuildTools.Add("profiles", "☰", () => Ui.T("Мои профили сборки", "My modlist profiles"),
-            () => Ui.T("Сохраняй свои наборы включённых модов и переключайся между ними.", "Save your own sets of enabled mods and switch between them."),
+            () => Ui.T("Сохраняй, какие моды у тебя включены, и переключайся между своими профилями.", "Save which mods you have on and switch between your profiles."),
             () => { var r = new StackPanel(); Fill(r); return r; });
     }
 

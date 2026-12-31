@@ -217,7 +217,7 @@
     "Dogs N Cats": {
       "author": "comespm",
       "ru": "Собаки и кошки, получаешь по короткому квесту. Русский текст мода: перевод FunkyPlay, сделан с помощью ИИ.",
-      "en": "Dogs and cats, yours after a short quest. Russian text of the mod: FunkyPlay translation, made with the help of AI."
+      "en": "Dogs and cats, yours after a short quest."
     },
     "Depleted Uranium Rounds Fix": {
       "author": "lKocMoHaBTl",
@@ -472,9 +472,13 @@
       "authorId": 1173467
     },
     "Seamless Planet Takeoffs SFSE - FunkyPlay fix": {
-      "ru": "Заплатка FunkyPlay: взлёт без вылетов при посадке сразу после старта.",
-      "en": "FunkyPlay fix: no crashes when you land right after takeoff.",
-      "author": "FunkyPlay"
+      "ru": "Заплатка FunkyPlay к моду 0xBobby: взлёт без вылетов при посадке сразу после старта.",
+      "en": "A FunkyPlay fix for the mod by 0xBobby: no crashes when you land right after takeoff.",
+      "author": "0xBobby, FunkyPlay",
+      "authors": [
+        "0xBobby",
+        "FunkyPlay"
+      ]
     },
     "Seamless Planet Takeoffs SFSE - SeamlessPlanetTakeoff": {
       "ru": "Взлёт с планеты без экрана загрузки",
@@ -816,17 +820,17 @@
     "Lexington - Lex": {
       "ru": "Пистолет «Лексингтон»",
       "en": "Lexington pistol",
-      "author": "CD Projekt RED"
+      "author": "8strd"
     },
     "Kang Tao G58 Dian - Dian": {
       "ru": "Пистолет-пулемёт Kang Tao «Дянь»",
       "en": "Kang Tao Dian SMG",
-      "author": "CD Projekt RED"
+      "author": "8strd"
     },
     "Arasaka Shingen (Homing bullets) - Shingen": {
       "ru": "Пистолет-пулемёт «Сингэн» с самонаводящимися пулями",
       "en": "Shingen SMG with homing bullets",
-      "author": "CD Projekt RED"
+      "author": "8strd"
     },
     "Glock 19 - Glock 19 - MEF - Small Master": {
       "ru": "Пистолет Glock 19",
@@ -835,8 +839,8 @@
       "authorId": 6750343
     },
     "Rampart-17 - Rampart-17 (Free Lanes Update)": {
-      "ru": "Пистолет-пулемёт Rampart-17",
-      "en": "Rampart-17 SMG",
+      "ru": "Винтовка Rampart-17",
+      "en": "Rampart-17 battle rifle",
       "author": "jkninethree",
       "authorId": 84549408
     },
@@ -1108,14 +1112,14 @@
       "authorId": 162068843
     },
     "Rebalanced SN6 (510deshawn) - Rebalance 510deshawn Sn6": {
-      "ru": "Баланс винтовки SN6",
-      "en": "SN6 rifle rebalance",
+      "ru": "Баланс пистолета-пулемёта SN6",
+      "en": "SN6 submachine gun rebalance",
       "author": "r0ughers",
       "authorId": 61291646
     },
     "Delta Reforged - Delta Reforged v2.0.0": {
-      "ru": "Можно менять вид машины Дельта",
-      "en": "Change Delta's look anytime",
+      "ru": "Можно менять вид робота-спутника Дельта",
+      "en": "Change how your robot companion Delta looks",
       "author": "BadSquirrel",
       "authorId": 237134237
     },
@@ -1162,8 +1166,8 @@
       "authorId": 242909288
     },
     "AkiRacer - Akiracer": {
-      "ru": "Байк в стиле киберпанк с ракетами",
-      "en": "A cyberpunk bike with a missile launcher",
+      "ru": "Летающий гоночный транспорт в стиле киберпанк, с ракетами",
+      "en": "A cyberpunk hover racer with a missile launcher",
       "author": "ARYANtheAG",
       "authorId": 7827696
     },
@@ -1409,8 +1413,8 @@
       "author": "JaeDL - Starborn Royalty Knights"
     },
     "SN6 - Advanced Warfare - SN6AdvancedWarfare": {
-      "ru": "Винтовка SN6",
-      "en": "SN6 rifle",
+      "ru": "Пистолет-пулемёт SN6",
+      "en": "SN6 submachine gun",
       "author": "510deshawn",
       "authorId": 107535113
     },
@@ -1473,11 +1477,6 @@
       "en": "Power fist: a new weapon type",
       "author": "TownGG",
       "authorId": 37783280
-    },
-    "Simple Ship Crew Command Skill": {
-      "ru": "Больше экипажа с навыком командования",
-      "en": "More crew with the Ship Command skill",
-      "author": "X-2357"
     },
     "Perk Up - Quality of Life Skills Improved - Perk Up - Rested XP Bonus (x10)": {
       "ru": "Больше опыта после отдыха",
@@ -2332,12 +2331,6 @@
       "author": "Avarantia",
       "authorId": 91905163
     },
-    "Plugins.txt Enabler - SFPTE-1_3 (SFSE-1_12_30)": {
-      "ru": "Нужен для загрузки модов",
-      "en": "Needed to load mods",
-      "author": "Nukem",
-      "authorId": 4995023
-    },
     "Address Library for SFSE Plugins - All in one - v22 (1.16.244.0) SFSE Address Library": {
       "ru": "Нужен модам-плагинам SFSE",
       "en": "Needed by SFSE plugin mods",
@@ -2704,8 +2697,8 @@
       "author": "FunkyPlay"
     },
     "FunkyPlay - World": {
-      "ru": "На живых планетах больше растений и зверей, на бедных меньше. Шагом идёшь с той же скоростью, что и NPC, спутника ждать не нужно. Сквозь тела убитых больше не пройти. В круизе корабль подлетает к планете ближе.",
-      "en": "Lively planets get more plants and creatures, barren ones get fewer. You walk as fast as NPCs fast-walking, so you don't wait for a companion. Dead bodies are no longer walk-through. In cruise mode your ship gets closer to planets.",
+      "ru": "На живых планетах больше растений и зверей, на бедных меньше. Шагом идёшь с той же скоростью, что и NPC, спутника ждать не нужно. Сквозь тела убитых больше не пройти. В круизе корабль подлетает к планете ближе. Когда целишься из транспорта, время не замедляется.",
+      "en": "Lively planets get more plants and creatures, barren ones get fewer. You walk as fast as NPCs fast-walking, so you don't wait for a companion. Dead bodies are no longer walk-through. In cruise mode your ship gets closer to planets. Aiming from a vehicle doesn't slow time.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Fast Exit": {
@@ -2724,8 +2717,8 @@
       "author": "FunkyPlay"
     },
     "FunkyPlay - Food": {
-      "ru": "Алкоголь на время помогает убеждать собеседников. Лечение от еды остаётся как в игре.",
-      "en": "Alcohol helps you persuade people for a while. Healing from food stays as it is in the game.",
+      "ru": "Еда на 20 минут повышает максимальное здоровье (на 3–12%), безалкогольные напитки на 10 минут прибавляют запас кислорода, алкоголь помогает убеждать собеседников. Чем дороже блюдо, тем больше бонус. Лечение от еды остаётся как в игре.",
+      "en": "Food raises your max health for 20 minutes (3–12%), soft drinks add oxygen for 10 minutes, and alcohol helps you persuade people. The pricier the dish, the bigger the bonus. Healing from food stays as it is in the game.",
       "author": "FunkyPlay"
     },
     "FunkyPlay - Combat": {

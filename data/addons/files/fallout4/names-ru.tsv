@@ -4210,3 +4210,75 @@ Fallout4.esm	0FDC8C	QUST	QOBJ-NNAM#160	@game:Fallout4:158246
 Fallout4.esm	0FDC8C	QUST	QOBJ-NNAM#170	@game:Fallout4:98898
 Fallout4.esm	1764DF	QUST	QOBJ-NNAM#10	@game:Fallout4:80859
 Fallout4.esm	1764DF	QUST	QOBJ-NNAM#20	@game:Fallout4:123837
+ApalCSA.esp	00359B	KYWD	FULL	Цвет
+ApalCSA.esp	003D45	KYWD	FULL	Устройство
+ApalCSA.esp	003D46	KYWD	FULL	Устройство
+ApalCSA.esp	00359A	KYWD	FULL	Цвет
+ApalCSA.esp	0098E5	CMPO	FULL	Китайский сплав
+ApalCSA.esp	005417	ENCH	FULL	Китайская маскировка
+ApalCSA.esp	008961	ARMO	FULL	Нагрудник китайского коммандос
+ApalCSA.esp	008962	ARMO	FULL	Броня китайского коммандос, левая рука
+ApalCSA.esp	008963	ARMO	FULL	Броня китайского коммандос, правая рука
+ApalCSA.esp	008964	ARMO	FULL	Броня китайского коммандос, левая нога
+ApalCSA.esp	008965	ARMO	FULL	Броня китайского коммандос, правая нога
+ApalCSA.esp	0098C9	MISC	FULL	Китайская броня: торс, средн.
+ApalCSA.esp	0098CA	MISC	FULL	Китайская броня: торс, тяж.
+ApalCSA.esp	0098CB	MISC	FULL	Китайская броня: левая рука, лёгк.
+ApalCSA.esp	0098CC	MISC	FULL	Китайская броня: левая рука, средн.
+ApalCSA.esp	0098CD	MISC	FULL	Китайская броня: левая рука, тяж.
+ApalCSA.esp	0098CE	MISC	FULL	Китайская броня: правая рука, лёгк.
+ApalCSA.esp	0098CF	MISC	FULL	Китайская броня: правая рука, средн.
+ApalCSA.esp	0098D0	MISC	FULL	Китайская броня: правая рука, тяж.
+ApalCSA.esp	0098D1	MISC	FULL	Китайская броня: левая нога, лёгк.
+ApalCSA.esp	0098D2	MISC	FULL	Китайская броня: левая нога, средн.
+ApalCSA.esp	0098D3	MISC	FULL	Китайская броня: левая нога, тяж.
+ApalCSA.esp	0098D4	MISC	FULL	Китайская броня: правая нога, лёгк.
+ApalCSA.esp	0098D5	MISC	FULL	Китайская броня: правая нога, средн.
+ApalCSA.esp	0098D6	MISC	FULL	Китайская броня: правая нога, тяж.
+ApalCSA.esp	0098D7	MISC	FULL	Китайская броня: шлем, лёгк.
+ApalCSA.esp	0098D8	MISC	FULL	Китайская броня: шлем, средн.
+ApalCSA.esp	0098D9	MISC	FULL	Китайская броня: шлем, тяж.
+ApalCSA.esp	0098E0	MISC	FULL	Китайский сплав
+ApalCSA.esp	0098E6	MISC	FULL	Маскировочное устройство для китайской брони
+ApalCSA.esp	0098E9	MISC	FULL	Повреждённый китайский стелс-шлем
+ApalCSA.esp	0098EA	MISC	FULL	Повреждённая китайская стелс-броня
+ApalCSA.esp	0098EB	MISC	FULL	Повреждённая китайская броня, левая рука
+ApalCSA.esp	0098EC	MISC	FULL	Повреждённая китайская броня, правая рука
+ApalCSA.esp	0098ED	MISC	FULL	Повреждённая китайская броня, левая нога
+ApalCSA.esp	0098EE	MISC	FULL	Повреждённая китайская броня, правая нога
+ApalCSA.esp	0098EF	MISC	FULL	Повреждённый китайский нагрудник
+ApalCSA.esp	0098C8	MISC	FULL	Китайская броня: торс, лёгк.
+ApalCSA.esp	0035A2	OMOD	FULL	Лес
+ApalCSA.esp	0035A3	OMOD	FULL	Город
+ApalCSA.esp	0035A4	OMOD	FULL	Зима
+ApalCSA.esp	0035A5	OMOD	FULL	Пустыня
+ApalCSA.esp	003D47	OMOD	FULL	Маскировочное устройство
+ApalCSA.esp	005414	OMOD	FULL	Нет
+ApalCSA.esp	005BB3	OMOD	FULL	Непрозрачный визор
+ApalCSA.esp	005BB7	OMOD	FULL	Прозрачный визор
+ApalCSA.esp	00896B	OMOD	FULL	Лёгкая броня
+ApalCSA.esp	00896C	OMOD	FULL	Средняя броня
+ApalCSA.esp	00896D	OMOD	FULL	Тяжёлая броня
+ApalCSA.esp	00896E	OMOD	FULL	Лёгкая броня
+ApalCSA.esp	008971	OMOD	FULL	Средняя броня
+ApalCSA.esp	008972	OMOD	FULL	Тяжёлая броня
+ApalCSA.esp	008973	OMOD	FULL	Тяжёлая броня
+ApalCSA.esp	008974	OMOD	FULL	Лёгкая броня
+ApalCSA.esp	008975	OMOD	FULL	Средняя броня
+ApalCSA.esp	008976	OMOD	FULL	Лёгкая броня
+ApalCSA.esp	008977	OMOD	FULL	Средняя броня
+ApalCSA.esp	008978	OMOD	FULL	Тяжёлая броня
+ApalCSA.esp	008979	OMOD	FULL	Тяжёлая броня
+ApalCSA.esp	00897A	OMOD	FULL	Лёгкая броня
+ApalCSA.esp	00897B	OMOD	FULL	Средняя броня
+ApalCSA.esp	009124	OMOD	FULL	Тяжёлый шлем, прозрачный визор
+ApalCSA.esp	009125	OMOD	FULL	Средний шлем, прозрачный визор
+ApalCSA.esp	0098C3	OMOD	FULL	Средний шлем, непрозрачный визор
+ApalCSA.esp	0098C4	OMOD	FULL	Тяжёлый шлем, непрозрачный визор
+ApalCSA.esp	00359D	OMOD	FULL	Классика
+ApalCSA.esp	006353	ARMO	FULL	Китайская стелс-броня
+ApalCSA.esp	006353	ARMO	OBTE-FULL#0	Стандарт
+ApalCSA.esp	002666	ARMO	FULL	Китайский стелс-шлем
+ApalCSA.esp	002666	ARMO	OBTE-FULL#0	Стандарт
+ApalCSA.esp	0035C0	BOOK	FULL	Записка о китайском сплаве
+ApalCSA.esp	0035C0	BOOK	DESC	<font face='$HandwrittenFont'>\nДэн,\n\nесли ищешь ту странную броню, я отправил её в лабораторию крови, их здание надёжнее нашего.\nЧестно говоря, я не знаю, какой сплав они использовали. Костюм сильно повреждён. Похоже, он состоит в основном из углерода, но остальное я определить не могу. У нас нет оборудования для такой работы. Надо отправить образец в лаборатории "Кембридж Полимер": они работают по контракту с армией, и у них есть всё, чтобы синтезировать такой сплав.\n\nСтюарт.

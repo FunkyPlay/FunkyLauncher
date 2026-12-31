@@ -318,7 +318,7 @@ public partial class SetupView : UserControl
         // the clothes did not build and the launcher was opened again: the card and "Try again" are still there
         if (Installed && !Updating && !SideBlocked && Mo2Profile.IsNexusList(Ml) && !_main.Settings.NoAdult
             && !_todo.Any(t => t.Kind == "bodyslide") && OnPcBuild.Held(_main.Settings.InstallDir(Ml)))
-            Put(TodoCard.Make("", Loc.T("inst.bodyslide.held"), Loc.T("inst.bodyslide.retry"), () => _ = InstallAsync()));
+            Put(TodoCard.Make("", Loc.T(OnPcBuild.NotLoaded(_main.Settings, Ml) ? "inst.bodyslide.notloaded" : "inst.bodyslide.held"), Loc.T("inst.bodyslide.retry"), () => _ = InstallAsync()));
         foreach (var t in _todo)
             Put(TodoCard.Make("", t.Text, t.Button, t.Do == null ? null : () => _ = t.Do()));
     }
@@ -875,13 +875,32 @@ public partial class SetupView : UserControl
         ChoicePanel.Children.Add(new TextBlock { Text = Loc.T("build.title"), FontSize = 15, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 12, 0, 0) });
         if (!installed)
             ChoicePanel.Children.Add(new TextBlock { Text = Loc.T("build.hint"), FontSize = 11, FontWeight = FontWeights.Light, Foreground = (Brush)FindResource("Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
+        var match = MatchState();
+        var rec = Recommended(match);
         var cards = new StackPanel { Margin = new Thickness(0, 12, 0, 0) };
         ChoicePanel.Children.Add(cards);
+
+        // "Recommended" is the first card. Pressed, it matches the mods to this PC; matched, it is the picked one
+        if (match.Has)
+        {
+            void Press()
+            {
+                if (rec) return;
+                if (Waiting(match) && Pick != match.On) PickBuild(match.On, matched: true); // the set still waits for its install
+                else _ = MatchAsync();
+            }
+            var body = new StackPanel();
+            body.Children.Add(PcMatchSheets.Recommend(CardHead(Loc.T("match.rec"), null, rec, false), PcMatchSheets.RecommendText(rec ? match.Record : null, rec ? match.Said : null, match.Mine),
+                rec, rec && match.Said is { Full: false }, match.Record != null, !_busy, () => _ = MatchAsync(), match.CanUndo ? MatchUndo : null));
+            if (rec && match.Said is { BelowGame: true }) body.Children.Add(PcMatchSheets.Amber(Loc.T("match.belowgame"), onPink: true));
+            if (rec) AdultQuestion(body);
+            cards.Children.Add(Card(body, rec, Press));
+        }
 
         // Funky's modlist: the name and, where there are test results, "Tested for stability" with the PC behind "Details"
         var funky = new StackPanel();
         var st = _main.Settings;
-        funky.Children.Add(CardHead(Loc.T("build.funky"), null, pick == BuildPick.Funky, installed && SeparateBuild.Installed(st, Ml, SeparateBuild.Funky)));
+        funky.Children.Add(CardHead(Loc.T("build.funky"), null, pick == BuildPick.Funky && !rec, installed && SeparateBuild.Installed(st, Ml, SeparateBuild.Funky)));
         // the player said "no 18+": the card says so under its name
         if (st.NoAdult && AdultInside)
             funky.Children.Add(new TextBlock { Text = Loc.T("build.noadult.line"), FontSize = 11.5, Foreground = (Brush)FindResource("Secondary"), Margin = new Thickness(0, 3, 0, 0), TextWrapping = TextWrapping.Wrap });
@@ -911,8 +930,9 @@ public partial class SetupView : UserControl
                 funky.Children.Add(new Border { BorderBrush = Rgb(0x24, 0xFF, 0xFF, 0xFF), BorderThickness = new Thickness(1.5, 0, 0, 0), Padding = new Thickness(8, 0, 0, 0), Margin = new Thickness(0, 4, 0, 0), Child = hw });
             }
         }
-        if (pick == BuildPick.Funky) AdultQuestion(funky);
-        cards.Children.Add(Card(funky, pick == BuildPick.Funky, () => PickBuild(BuildPick.Funky)));
+        if (!rec && match is { Record: not null, On: BuildPick.Funky }) funky.Children.Add(CardText(PcMatchSheets.Caption(match.Mine)));
+        if (pick == BuildPick.Funky && !rec) AdultQuestion(funky);
+        cards.Children.Add(Card(funky, pick == BuildPick.Funky && !rec, () => PickBuild(BuildPick.Funky)));
 
         // Current: the modlist the player has now, as it is
         if (installed && SeparateBuild.Installed(st, Ml, SeparateBuild.Current))
@@ -921,6 +941,7 @@ public partial class SetupView : UserControl
             var name = Ml.Title == Ml.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(Ml.Title.ToLowerInvariant()) : Ml.Title;
             cur.Children.Add(CardHead(Loc.T("build.current"), (name + " " + Loc.Ver(SeparateBuild.VersionOf(st, Ml, SeparateBuild.Current))).Trim(), pick == BuildPick.Current, true));
             cur.Children.Add(CardText(Loc.T("build.current.text")));
+            if (match is { Record: not null, On: BuildPick.Current }) cur.Children.Add(CardText(PcMatchSheets.Caption(match.Mine)));
             if (pick == BuildPick.Current) AdultQuestion(cur);
             cards.Children.Add(Card(cur, pick == BuildPick.Current, () => PickBuild(BuildPick.Current)));
         }
@@ -930,9 +951,9 @@ public partial class SetupView : UserControl
         mine.ColumnDefinitions.Add(new ColumnDefinition());
         mine.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var left = new StackPanel();
-        left.Children.Add(CardHead(Loc.T("build.custom"), null, pick == BuildPick.Custom, installed && SeparateBuild.Installed(st, Ml, SeparateBuild.Custom)));
-        left.Children.Add(CardText(Loc.T("build.custom.text")));
-        if (pick == BuildPick.Custom) AdultQuestion(left);
+        left.Children.Add(CardHead(Loc.T("build.custom"), null, pick == BuildPick.Custom && !rec, installed && SeparateBuild.Installed(st, Ml, SeparateBuild.Custom)));
+        left.Children.Add(CardText(match is { Record: not null, Said: null, On: BuildPick.Custom } ? PcMatchSheets.Caption(match.Mine) : Loc.T("build.custom.text")));
+        if (pick == BuildPick.Custom && !rec) AdultQuestion(left);
         mine.Children.Add(left);
         var open = new Button
         {
@@ -945,7 +966,169 @@ public partial class SetupView : UserControl
         open.Click += (_, e) => { e.Handled = true; if (!Installed) PickBuild(BuildPick.Custom); _ = OpenModListAsync(); };
         Grid.SetColumn(open, 1);
         mine.Children.Add(open);
-        cards.Children.Add(Card(mine, pick == BuildPick.Custom, () => PickBuild(BuildPick.Custom)));
+        cards.Children.Add(Card(mine, pick == BuildPick.Custom && !rec, () => PickBuild(BuildPick.Custom)));
+    }
+
+    // ---------------------------------------------------------------- 28.12: "Match to my PC"
+
+    /// <summary>What the page shows of it: is there a table, the last match, on which card, how many mods the player changed since.</summary>
+    private (bool Has, PcMatch.Record? Record, BuildPick On, int Mine, bool CanUndo, PcMatchSheets.Result? Said) MatchState()
+    {
+        var s = _main.Settings;
+        if (AppConfig.NexusEdition || PcMatch.Ready(Ml.Id) == null) return default;
+        try
+        {
+            var installed = Installed;
+            // "Build it yourself" is there already (or its install began) and another card is picked: there is no build to match
+            if (installed && SideBlocked && !CustomDraftMode) return default;
+            // a set waiting for the install of "Build it yourself" next to the installed build comes first: it is the last thing done
+            if (installed && CustomDraftMode && PcMatch.Get(s, PcMatch.DraftKey(Ml)) is { } d)
+            {
+                var dm = s.CustomDraft.TryGetValue(Ml.Id, out var draft) ? MatchModel(true) : null;
+                return (true, d, BuildPick.Custom, dm != null ? PcMatch.Mine(d, draft!, dm).Count : 0, PcMatch.CanUndo(s, PcMatch.DraftKey(Ml), true), dm != null ? PcMatchSheets.Result.For(dm, d, draft!) : null);
+            }
+            if (PcMatch.Get(s, Ml.Id) is not { } r) return (true, null, default, 0, false, null);
+            var on = installed ? SeparateBuild.Active(s, Ml) switch { SeparateBuild.Funky => BuildPick.Funky, SeparateBuild.Custom => BuildPick.Custom, _ => BuildPick.Current }
+                : ModChoices.Custom(s, Ml) ? BuildPick.Custom : BuildPick.Funky;
+            var undo = PcMatch.CanUndo(s, Ml.Id, installed);
+            // only lightened in place: the caption names a set, and this is none
+            if (r.Level == 0) return (true, null, on, 0, undo, null);
+            if (MatchModel(false) is not { } m) return (true, r, on, 0, undo, null);
+            var now = m.Rows.ToDictionary(x => x.Folder, x => x.On, StringComparer.OrdinalIgnoreCase);
+            // the result only while the set waits for its install; in an installed build the button lightens, as before
+            var said = installed ? null : PcMatchSheets.Result.For(m, r, now);
+            if (said is { Full: true } && r.Before == null) undo = false; // Funky's modlist before and after: nothing to restore
+            return (true, r, on, PcMatch.Mine(r, now, m).Count, undo, said);
+        }
+        catch (Exception ex) { AppLog.Write("match: " + ex.Message); return default; }
+    }
+
+    /// <summary>A matched set waits for its install (an installed build is one of the other cards again).</summary>
+    private static bool Waiting((bool Has, PcMatch.Record? Record, BuildPick On, int Mine, bool CanUndo, PcMatchSheets.Result? Said) match) =>
+        match is { Has: true, Record: not null, Said: not null };
+
+    /// <summary>The card "Recommended" is the picked one.</summary>
+    private bool Recommended((bool Has, PcMatch.Record? Record, BuildPick On, int Mine, bool CanUndo, PcMatchSheets.Result? Said) match) =>
+        Waiting(match) && Pick == match.On;
+
+    /// <summary>The mods of this modlist with their steps: of the build in use, or by the catalog's lists for a new one.</summary>
+    private PcMatch.Model? MatchModel(bool forNew)
+    {
+        if (!forNew) return PcMatch.For(_main.Settings, Ml);
+        var prev = Addons.CurrentFor;
+        Addons.CurrentFor = Ml.Id;
+        try { return PcMatch.For(_main.Settings, Ml); }
+        finally { Addons.CurrentFor = prev; }
+    }
+
+    private bool _matching;
+
+    private async Task MatchAsync()
+    {
+        if (_busy || _matching) return;
+        var s = _main.Settings;
+        // the picked build is installed: only what is safe in a started game
+        // goes off in the build in use. Else the whole set, for the install.
+        var installed = Installed;
+        var side = installed && SideBlocked;
+        _matching = true;
+        try
+        {
+            if (installed && !side && (BackupService.GameRunning(Ml) || AddonService.Mo2Running(s, Ml)))
+            {
+                Views.Dialog.Show(_main, Loc.T(BackupService.GameRunning(Ml) ? "shader.running" : "addon.err.mo2"), Loc.T("match.button"), MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            if (MatchModel(side) is not { } model) return;
+            var ml = Ml;
+            if (await PcMatchSheets.FitAsync(_main, model, Ml.PcCheck, s.InstallDir(Ml)) is not { } hw || ml != Ml || _busy) return;
+            if (installed && !side) { MatchLighten(model, hw.Fit); return; }
+            var key = side ? PcMatch.DraftKey(Ml) : Ml.Id;
+            var draft = s.CustomDraft.GetValueOrDefault(Ml.Id);
+            Dictionary<string, bool>? now = side ? draft : model.Rows.ToDictionary(r => r.Folder, r => r.On, StringComparer.OrdinalIgnoreCase);
+            var rec = PcMatch.Get(s, key);
+            // an own set that no match made: asked before it is replaced
+            var own = rec == null && (side ? draft is { Count: > 0 } : ModChoices.Custom(s, Ml) && !OnlyCore(now!, model));
+            var a = PcMatchWindow.Straight(model, hw.Fit);
+            var atOnce = PcMatch.AtOnce(hw.Fit, rec != null, own, installed, !installed && MatchSpace(a.On, false) is { Short: true });
+            if (!atOnce)
+            {
+                if (PcMatchWindow.Show(_main, model, hw.Hw, hw.Fit, rec != null && now != null ? PcMatch.Mine(rec, now, model) : null, on => MatchSpace(on, side)) is not { } picked) return;
+                a = picked;
+            }
+            if (own && !PcMatchSheets.Ask(_main, Loc.T("match.own"), Loc.T("match.own.yes"), Loc.T("match.own.no"))) return;
+            var was = Pick;
+            if (side && a.IsFull(model)) { PickBuild(BuildPick.Funky); return; } // everything: this is Funky's modlist, the draft stays as it was
+            PcMatch.Apply(s, Ml, a.Level, a.Set, a.On, KindOf(was), side, hw.Fit.BelowGame);
+            _pick = !side && a.IsFull(model) ? BuildPick.Funky : BuildPick.Custom;
+            if (!atOnce) Note(Loc.T("build.saved")); // at once: the row above the cards says it
+            ApplyMode();
+            SizeAgain();
+        }
+        catch (Exception ex) { Views.Dialog.Show(_main, PlayerError.Say(ex), Loc.T("match.button"), MessageBoxButton.OK, MessageBoxImage.Warning); }
+        finally { _matching = false; }
+    }
+
+    /// <summary>"Build it yourself" as the click on its card makes it (the required mods only) is no set of the player's own.</summary>
+    private static bool OnlyCore(Dictionary<string, bool> now, PcMatch.Model model) => model.Rows.All(r => r.Locked || r.Auto || !now[r.Folder]);
+
+    private void MatchLighten(PcMatch.Model model, PcMatch.Fit fit)
+    {
+        var s = _main.Settings;
+        var (off, stay) = model.Lighten(model.Rows.ToDictionary(r => r.Folder, r => r.On, StringComparer.OrdinalIgnoreCase), fit.G, fit.P);
+        if (!PcMatchSheets.Lighten(_main, off.Select(model.NameOf).OrderBy(n => n, StringComparer.CurrentCultureIgnoreCase).ToList(), stay.Count)) return;
+        PcMatch.Lighten(s, Ml, off, KindOf(Pick));
+        Note(Loc.T("build.saved"));
+        ApplyMode();
+    }
+
+    private void MatchUndo()
+    {
+        if (_busy) return;
+        var s = _main.Settings;
+        var installed = Installed;
+        var key = installed && CustomDraftMode && PcMatch.Get(s, PcMatch.DraftKey(Ml)) != null ? PcMatch.DraftKey(Ml) : Ml.Id;
+        try
+        {
+            if (installed && key == Ml.Id && BackupService.GameRunning(Ml)) throw new PlayerError(Loc.T("shader.running"));
+            var pick = PcMatch.Undo(s, Ml, key);
+            if (!installed || key != Ml.Id) _pick = pick switch { SeparateBuild.Funky => BuildPick.Funky, SeparateBuild.Custom => BuildPick.Custom, SeparateBuild.Current => BuildPick.Current, _ => null };
+            Note(Loc.T("build.saved"));
+            ApplyMode();
+            SizeAgain();
+        }
+        catch (Exception ex) { Views.Dialog.Show(_main, PlayerError.Say(ex), Loc.T("match.undo"), MessageBoxButton.OK, MessageBoxImage.Warning); }
+    }
+
+    /// <summary>What the install of this set takes on the disk: the same count as the install's own.</summary>
+    private PcMatchWindow.Space? MatchSpace(Dictionary<string, bool> on, bool side)
+    {
+        var s = _main.Settings;
+        var prev = Addons.CurrentFor;
+        var had = s.ModChoices.GetValueOrDefault(Ml.Id);
+        var dir = s.InstallDirs.GetValueOrDefault(Ml.Id);
+        try
+        {
+            s.ModChoices[Ml.Id] = on; // only for the count, put back below, nothing is saved
+            if (side) { Addons.CurrentFor = Ml.Id; s.InstallDirs[Ml.Id] = SeparateBuild.NewDir(s, Ml, SeparateBuild.Custom); }
+            return MatchSpaceOf(DiskSpace.Needs(s, Ml), s.InstallDir(Ml));
+        }
+        catch (Exception ex) { AppLog.Write("match, disk: " + ex.Message); return null; }
+        finally
+        {
+            Addons.CurrentFor = prev;
+            if (had == null) s.ModChoices.Remove(Ml.Id); else s.ModChoices[Ml.Id] = had;
+            if (side) { if (dir == null) s.InstallDirs.Remove(Ml.Id); else s.InstallDirs[Ml.Id] = dir; }
+        }
+    }
+
+    /// <summary>The drive that is short, else the one the modlist goes to.</summary>
+    internal static PcMatchWindow.Space? MatchSpaceOf(IReadOnlyDictionary<string, long> needs, string installDir)
+    {
+        var all = needs.Where(x => x.Value > 0).Select(x => { var (free, name) = SystemCheck.FreeSpace(x.Key); return (Root: x.Key, Space: new PcMatchWindow.Space(name, free, x.Value + DiskSpace.Reserve)); }).ToList();
+        if (all.Count == 0) return null;
+        var home = DiskSpace.Root(installDir);
+        return all.OrderBy(x => x.Space.Free < x.Space.Need ? 0 : x.Root.Equals(home, StringComparison.OrdinalIgnoreCase) ? 1 : 2).First().Space;
     }
 
     /// <summary>For the shots: which card is picked and whether "Details" is open.</summary>
@@ -955,11 +1138,27 @@ public partial class SetupView : UserControl
         _pick = pick switch { "funky" => BuildPick.Funky, "custom" => BuildPick.Custom, "current" => BuildPick.Current, _ => null };
         _hwOpen = open;
         ApplyMode();
+        SizeAgain();
     }
 
-    private void PickBuild(BuildPick p)
+    /// <param name="matched">Back to the card "Recommended": its set stays.</param>
+    private void PickBuild(BuildPick p, bool matched = false)
     {
-        if (_busy || p == Pick) return;
+        if (_busy) return;
+        var match = MatchState();
+        if (!matched && Waiting(match) && (p == BuildPick.Custom || p == BuildPick.Funky && match.On == BuildPick.Funky))
+        {
+            // from "Recommended" to another card: each card is what its text says
+            var s = _main.Settings;
+            if (p == BuildPick.Funky) { s.PcMatch.Remove(Ml.Id); s.Save(); }
+            else if (!PcMatch.Leave(s, Ml, Installed ? PcMatch.DraftKey(Ml) : Ml.Id) && !Installed && ModChoices.CoreOnly(s, Ml) is { } only)
+                ModChoices.Save(s, Ml, only.Select(x => (x.Key, x.Value)));
+            _pick = p;
+            ApplyMode();
+            SizeAgain();
+            return;
+        }
+        if (p == Pick) return;
         _pick = p;
         // an installed build is put in use right away (its folder, its mod choices); PLAY starts it
         var kind = KindOf(p);
@@ -975,6 +1174,7 @@ public partial class SetupView : UserControl
         if (p == BuildPick.Custom && !Installed && !ModChoices.Custom(_main.Settings, Ml))
             if (ModChoices.CoreOnly(_main.Settings, Ml) is { } core) ModChoices.Save(_main.Settings, Ml, core.Select(x => (x.Key, x.Value)));
         ApplyMode();
+        SizeAgain();
     }
 
     private Border Card(UIElement content, bool selected, Action pick)
@@ -1015,9 +1215,10 @@ public partial class SetupView : UserControl
     private async Task FunkyPickedAsync()
     {
         var s = _main.Settings;
-        try { ModChoices.Save(s, Ml, Array.Empty<(string, bool)>()); }
+        try { ModChoices.Save(s, Ml, Array.Empty<(string, bool)>()); s.PcMatch.Remove(Ml.Id); s.Save(); }
         catch (Exception ex) { Views.Dialog.Show(_main, PlayerError.Say(ex), Loc.T("build.funky"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
         ApplyMode();
+        SizeAgain();
         await GetMissingAsync();
     }
 
@@ -1028,6 +1229,7 @@ public partial class SetupView : UserControl
         if (CustomDraftMode)
         {
             // the card is picked once the list is saved, not by opening it and closing it again
+            if (Waiting(MatchState())) PickBuild(BuildPick.Custom); // the list is the player's own set, not the matched one
             if (!ShowCustomDraft()) return;
             PickBuild(BuildPick.Custom);
             Note(Loc.T("build.saved"));
@@ -1038,6 +1240,7 @@ public partial class SetupView : UserControl
         Note(Loc.T("build.saved"));
         if (!Installed) _pick = ModChoices.Custom(_main.Settings, Ml) ? BuildPick.Custom : BuildPick.Funky;
         ApplyMode();
+        SizeAgain();
         await GetMissingAsync();
     }
 
@@ -1579,12 +1782,13 @@ public partial class SetupView : UserControl
     /// earlier try), how much is on the disk and how much is left to download.</summary>
     private void ShowDownloads()
     {
+        var ask = ++_sizeAsk; // a slower, older count never writes over the newer one
         var dir = _main.Settings.DownloadsDir(Ml);
         DownloadsText.Text = Loc.F("setup.downloads", dir);
         var ml = Ml; var s = _main.Settings;
         _ = Task.Run(() => Services.DiskSpace.Archives(s, ml)).ContinueWith(t =>
         {
-            if (t.IsFaulted || ml.Id != Ml.Id) return;
+            if (t.IsFaulted || ml.Id != Ml.Id || ask != _sizeAsk) return;
             const double gb = 1024.0 * 1024 * 1024;
             var get = t.Result.Get;
             AppLog.Write($"archives {ml.Id}: on disk {t.Result.HaveCount} ({t.Result.Have} bytes), to download {get} bytes, {dir}");
@@ -1605,6 +1809,11 @@ public partial class SetupView : UserControl
                 Loc.Count(t.Result.HaveCount, "архив", "архива", "архивов", "archive", "archives"), Size(t.Result.Have), Size(get));
         }, TaskScheduler.FromCurrentSynchronizationContext());
     }
+
+    private int _sizeAsk;
+
+    /// <summary>other mods are chosen before the install: "To download" is counted again.</summary>
+    private void SizeAgain() { if (!Installed && !_busy) ShowDownloads(); }
 
     /// <summary>no "to download" size on the page of an installed build that has no update (tests 132).</summary>
     internal static bool DownloadsSizeHidden(bool installed, bool updating, long get) => installed && !updating && get > 0;
@@ -2010,18 +2219,18 @@ public partial class SetupView : UserControl
     }
 
     /// <summary>the 18+ clothes did not build — the line and "Try again" (the install and the shots use this one).</summary>
-    private void BodySlideFailed(bool heldAdult)
+    private void BodySlideFailed(bool heldAdult, bool notLoaded = false)
     {
-        AddTodo(new("bodyslide", Loc.T(heldAdult ? "inst.bodyslide.held" : "inst.bodyslide.kept"), Loc.T("inst.bodyslide.retry"), () => InstallAsync()));
+        AddTodo(new("bodyslide", Loc.T(!heldAdult ? "inst.bodyslide.kept" : notLoaded ? "inst.bodyslide.notloaded" : "inst.bodyslide.held"), Loc.T("inst.bodyslide.retry"), () => InstallAsync()));
     }
 
     /// <summary>Shots: "Done" with the BodySlide failure line; null takes the line and the button away again.</summary>
-    internal void ShotBodySlide(bool? heldAdult)
+    internal void ShotBodySlide(bool? heldAdult, bool notLoaded = false)
     {
         _todo.Clear();
         RenderTodo();
         ShotDone();
-        if (heldAdult is { } h) BodySlideFailed(h);
+        if (heldAdult is { } h) BodySlideFailed(h, notLoaded);
     }
 
     private void FillDone()
@@ -2227,7 +2436,7 @@ public partial class SetupView : UserControl
                     && ForThisVersion(Packs(() => Addons.Russian(Ml.Id))) == null)
                     ProgressText.Text += "\n" + Loc.F("inst.tr.skipped", TranslationDeltaService.LastSkipped);
                 // the 18+ clothes did not build: the first time the 18+ pack stays off, a rebuild keeps the old clothes
-                if (outcome == InstallOutcome.Success && nexus && OnPcBuild.Last is { Failed: true } bs) BodySlideFailed(bs.HeldAdult);
+                if (outcome == InstallOutcome.Success && nexus && OnPcBuild.Last is { Failed: true } bs) BodySlideFailed(bs.HeldAdult, OnPcBuild.NotLoaded(s, Ml));
                 // installed without the voice-over (not downloaded): it plays; the card under the line says it
                 if (outcome == InstallOutcome.NeedsManualDownloads) ManualLeft(manual);
                 // (the Starfield test): the journal says how the install ended
@@ -2258,18 +2467,18 @@ public partial class SetupView : UserControl
                 break;
             }
             if (statsLast == InstallOutcome.Success) Stats.Send(statsUpd ? "update_done" : "install_done", Ml.Id);
-            else Stats.Send("install_error", Ml.Id, statsLast == InstallOutcome.Cancelled ? "cancel" : statsLast == InstallOutcome.NeedsManualDownloads ? "download" : "install");
+            else Stats.Send("install_error", Ml.Id, Stats.Step(statsUpd, statsLast == InstallOutcome.Cancelled ? "cancel" : statsLast == InstallOutcome.NeedsManualDownloads ? "manual" : "install"));
         }
         catch (GameCheckException ex)
         {
-            Stats.Send("install_error", Ml.Id, "check");
+            Stats.Send("install_error", Ml.Id, Stats.Step(statsUpd, "check"));
             if (tracked) InstallState.Set(_main.Settings, Ml, InstallState.Stopped, updateDir);
             ProgressText.Text = ex.Message;
             ReportSummary.Problem(_main.Settings, Ml, Services.Build.Ui.T("проверка перед установкой", "the check before installing"), ex.Message);
         }
         catch (Exception ex)
         {
-            Stats.Send("install_error", Ml.Id, Stats.StepOf(ex));
+            Stats.Send("install_error", Ml.Id, Stats.Step(statsUpd, Stats.StepOf(ex)));
             if (tracked) InstallState.Set(_main.Settings, Ml, InstallState.Stopped, updateDir);
             ProgressText.Text = Failure(PlayerError.Say(ex), NetErrors.Describe(ex));
             ReportSummary.Problem(_main.Settings, Ml, "установка", ex.Message);

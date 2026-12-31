@@ -3,8 +3,8 @@
   "modlistId": "neon-nights-251",
   "packId": "neon-nights-251-ru",
   "aiTranslated": true,
-  "listVersion": "0.1.17",
-  "forMainVersion": "0.1.17",
+  "listVersion": "0.1.19",
+  "forMainVersion": "0.1.19",
   "draft": true,
   "generated": "2026-12-19",
   "mods": [
@@ -1979,6 +1979,752 @@
       "forMod": [
         "Stab - Flashback Fixer 16236"
       ]
+    },
+    {
+      "id": "Looting QoL RU обновление (FunkyPlay 26.12)",
+      "modFolder": "Looting QoL RU обновление (FunkyPlay 26.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 14730,
+          "name": "Looting QoL"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Looting QoL: русский перевод (дополнение)",
+        "en": "Looting QoL: Russian translation (addition)"
+      },
+      "forMod": [
+        "Looting QoL 14730 2.5 (upd 22.12b)"
+      ],
+      "modlist": {
+        "insertAbove": "Looting QoL 14730 2.5 (upd 22.12b)",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Stats Screen Unlocked RU (FunkyPlay 25.12)",
+      "modFolder": "Stats Screen Unlocked RU (FunkyPlay 25.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 40222,
+          "name": "Stats Screen Unlocked"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Stats Screen Unlocked: русский перевод",
+        "en": "Stats Screen Unlocked: Russian translation"
+      },
+      "forMod": [
+        "Stats Screen Unlocked 40222 1.0.1"
+      ],
+      "modlist": {
+        "insertAbove": "Stats Screen Unlocked 40222 1.0.1",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "HUD Painter RU, свои файлы (FunkyPlay 28.12)",
+      "modFolder": "HUD Painter RU, свои файлы (FunkyPlay 28.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 14935,
+          "name": "HUD Painter"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "HUD Painter: русский перевод",
+        "en": "HUD Painter: Russian translation"
+      },
+      "forMod": [
+        "HUD Painter 14935 1.4.1 2026"
+      ],
+      "modlist": {
+        "insertAbove": "HUD Painter 14935 1.4.1 2026",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Californication RU субтитры сцены v2 (FunkyPlay 26.12)",
+      "modFolder": "Californication RU субтитры сцены v2 (FunkyPlay 26.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 7833,
+          "name": "Californication"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Californication: русский перевод (дополнение)",
+        "en": "Californication: Russian translation (addition)"
+      },
+      "forMod": [
+        "Californication"
+      ],
+      "modlist": {
+        "insertAbove": "Californication",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Группа Б RU часть 8 без Талии (FunkyPlay 28.12)",
+      "modFolder": "Группа Б RU часть 8 без Талии (FunkyPlay 28.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Названия одежды, причёсок, поз и машин, часть 8: русский перевод",
+        "en": "Names of clothes, hair, poses and cars, part 8: Russian translation"
+      },
+      "modlist": {
+        "insertAbove": "Группа Б RU часть 7 (FunkyPlay 24.12)",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Группа Б RU часть 7 (FunkyPlay 24.12)",
+      "modFolder": "Группа Б RU часть 7 (FunkyPlay 24.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Названия одежды, причёсок, поз и машин, часть 7: русский перевод",
+        "en": "Names of clothes, hair, poses and cars, part 7: Russian translation"
+      },
+      "modlist": {
+        "insertAbove": "Группа Б RU часть 6 (FunkyPlay 24.12)",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Группа Б RU часть 6 (FunkyPlay 24.12)",
+      "modFolder": "Группа Б RU часть 6 (FunkyPlay 24.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Названия одежды, причёсок, поз и машин, часть 6: русский перевод",
+        "en": "Names of clothes, hair, poses and cars, part 6: Russian translation"
+      },
+      "modlist": {
+        "insertAbove": "Группа Б RU часть 5 (FunkyPlay 24.12)",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Группа Б RU часть 5 (FunkyPlay 24.12)",
+      "modFolder": "Группа Б RU часть 5 (FunkyPlay 24.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Названия одежды, причёсок, поз и машин, часть 5: русский перевод",
+        "en": "Names of clothes, hair, poses and cars, part 5: Russian translation"
+      },
+      "modlist": {
+        "insertAbove": "Группа Б RU часть 4 (FunkyPlay 24.12)",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Группа Б RU часть 4 (FunkyPlay 24.12)",
+      "modFolder": "Группа Б RU часть 4 (FunkyPlay 24.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Названия одежды, причёсок, поз и машин, часть 4: русский перевод",
+        "en": "Names of clothes, hair, poses and cars, part 4: Russian translation"
+      },
+      "modlist": {
+        "insertAbove": "Batcycle Archive XL 14088 1.2",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Группа Б RU часть 3 без Талии (FunkyPlay 28.12)",
+      "modFolder": "Группа Б RU часть 3 без Талии (FunkyPlay 28.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Названия одежды, причёсок, поз и машин, часть 3: русский перевод",
+        "en": "Names of clothes, hair, poses and cars, part 3: Russian translation"
+      },
+      "modlist": {
+        "insertAbove": "Группа Б RU часть 2 без Талии (FunkyPlay 28.12)",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Группа Б RU часть 2 без Талии (FunkyPlay 28.12)",
+      "modFolder": "Группа Б RU часть 2 без Талии (FunkyPlay 28.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Названия одежды, причёсок, поз и машин, часть 2: русский перевод",
+        "en": "Names of clothes, hair, poses and cars, part 2: Russian translation"
+      },
+      "modlist": {
+        "insertAbove": "Группа Б RU часть 1 без Талии (FunkyPlay 28.12)",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Группа Б RU часть 1 без Талии (FunkyPlay 28.12)",
+      "modFolder": "Группа Б RU часть 1 без Талии (FunkyPlay 28.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Названия одежды, причёсок, поз и машин, часть 1: русский перевод",
+        "en": "Names of clothes, hair, poses and cars, part 1: Russian translation"
+      },
+      "modlist": {
+        "insertAbove": "FunkyKeys Merc Protocol (beta251 18.12)",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Black Ledger RU (FunkyPlay 22.12)",
+      "modFolder": "Black Ledger RU (FunkyPlay 22.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 39933,
+          "name": "Black Ledger"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Black Ledger: русский перевод",
+        "en": "Black Ledger: Russian translation"
+      },
+      "forMod": [
+        "Black Ledger 39933 1.0.5 (beta251 18.12)"
+      ],
+      "modlist": {
+        "insertAbove": "Black Ledger 39933 1.0.5 (beta251 18.12)",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Whispers Of Night City RU (FunkyPlay 22.12)",
+      "modFolder": "Whispers Of Night City RU (FunkyPlay 22.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 39745,
+          "name": "Whispers Of Night City"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Whispers Of Night City: русский перевод",
+        "en": "Whispers Of Night City: Russian translation"
+      },
+      "forMod": [
+        "Whispers Of Night City 39745 0.4.0 (beta251 18.12)"
+      ],
+      "modlist": {
+        "insertAbove": "Whispers Of Night City 39745 0.4.0 (beta251 18.12)",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Edgerunners Lucy NPC RU (FunkyPlay 22.12)",
+      "modFolder": "Edgerunners Lucy NPC RU (FunkyPlay 22.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 9812,
+          "name": "Edgerunners Lucy NPC"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Edgerunners Lucy NPC: русский перевод",
+        "en": "Edgerunners Lucy NPC: Russian translation"
+      },
+      "forMod": [
+        "Edgerunners Lucy NPC 9812 2.2 (beta251 18.12)"
+      ],
+      "modlist": {
+        "insertAbove": "Edgerunners Lucy NPC 9812 2.2 (beta251 18.12)",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Visual Holsters RU (FunkyPlay 22.12)",
+      "modFolder": "Visual Holsters RU (FunkyPlay 22.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 21936,
+          "name": "Visual Holsters"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Visual Holsters: русский перевод",
+        "en": "Visual Holsters: Russian translation"
+      },
+      "forMod": [
+        "Visual Holsters 21936 1.4 2026"
+      ],
+      "modlist": {
+        "insertAbove": "Visual Holsters 21936 1.4 2026",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Dash Fix RU (FunkyPlay 22.12)",
+      "modFolder": "Dash Fix RU (FunkyPlay 22.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 16272,
+          "name": "Dash Fix"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Dash Fix: русский перевод",
+        "en": "Dash Fix: Russian translation"
+      },
+      "forMod": [
+        "Dash Fix 16272 1.0.1 2026"
+      ],
+      "modlist": {
+        "insertAbove": "Dash Fix 16272 1.0.1 2026",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "VSS Vintorez Black Wolf RU (FunkyPlay 22.12)",
+      "modFolder": "VSS Vintorez Black Wolf RU (FunkyPlay 22.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 34518,
+          "name": "VSS Vintorez Black Wolf"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "VSS Vintorez Black Wolf: русский перевод",
+        "en": "VSS Vintorez Black Wolf: Russian translation"
+      },
+      "forMod": [
+        "VSS-Vintorez-Black-Wolf 34518 1.0.4 2026"
+      ],
+      "modlist": {
+        "insertAbove": "VSS-Vintorez-Black-Wolf 34518 1.0.4 2026",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Wolverine Claws FEMALE RU (FunkyPlay 22.12)",
+      "modFolder": "Wolverine Claws FEMALE RU (FunkyPlay 22.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 34078,
+          "name": "Wolverine Claws"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Wolverine Claws: русский перевод",
+        "en": "Wolverine Claws: Russian translation"
+      },
+      "forMod": [
+        "Wolverine Claws - FEMALE Version 34078 4 2026"
+      ],
+      "modlist": {
+        "insertAbove": "Wolverine Claws - FEMALE Version 34078 4 2026",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "AldecaldosHighStakes RU (FunkyPlay 22.12)",
+      "modFolder": "AldecaldosHighStakes RU (FunkyPlay 22.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 18023,
+          "name": "Aldecaldos High Stakes"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Aldecaldos High Stakes: русский перевод",
+        "en": "Aldecaldos High Stakes: Russian translation"
+      },
+      "forMod": [
+        "AldecaldosHighStakes"
+      ],
+      "modlist": {
+        "insertAbove": "AldecaldosHighStakes",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Oranje3 Vehicles Resource Pack RU (FunkyPlay 22.12)",
+      "modFolder": "Oranje3 Vehicles Resource Pack RU (FunkyPlay 22.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 37360,
+          "name": "Oranje3 Vehicles Resource Pack"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Oranje3 Vehicles Resource Pack: русский перевод",
+        "en": "Oranje3 Vehicles Resource Pack: Russian translation"
+      },
+      "forMod": [
+        "Oranje3 Vehicles Resource Pack 2.5 game version 37360 1.0.2 (14.12)"
+      ],
+      "modlist": {
+        "insertAbove": "Oranje3 Vehicles Resource Pack 2.5 game version 37360 1.0.2 (14.12)",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Outdoor V Canyon Forest RU (FunkyPlay 22.12)",
+      "modFolder": "Outdoor V Canyon Forest RU (FunkyPlay 22.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 27131,
+          "name": "Outdoor V: Canyon Forest"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Outdoor V: Canyon Forest: русский перевод",
+        "en": "Outdoor V: Canyon Forest: Russian translation"
+      },
+      "forMod": [
+        "Outdoor V - Canyon Forest"
+      ],
+      "modlist": {
+        "insertAbove": "Outdoor V - Canyon Forest",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Much Better Contracts RU (FunkyPlay 22.12)",
+      "modFolder": "Much Better Contracts RU (FunkyPlay 22.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 35142,
+          "name": "Much Better Contracts"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Much Better Contracts: русский перевод",
+        "en": "Much Better Contracts: Russian translation"
+      },
+      "forMod": [
+        "Much Better Contracts 35142 2.7.0 (upd 22.12)"
+      ],
+      "modlist": {
+        "insertAbove": "Much Better Contracts 35142 2.7.0 (upd 22.12)",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Fuyutsuki Edgerunner RU (FunkyPlay 22.12)",
+      "modFolder": "Fuyutsuki Edgerunner RU (FunkyPlay 22.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 40335,
+          "name": "Fuyutsuki Edgerunner"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Fuyutsuki Edgerunner: русский перевод",
+        "en": "Fuyutsuki Edgerunner: Russian translation"
+      },
+      "forMod": [
+        "Fuyutsuki Edgerunner V2.0.1 40335 2.0.1 (upd 22.12b)"
+      ],
+      "modlist": {
+        "insertAbove": "Fuyutsuki Edgerunner V2.0.1 40335 2.0.1 (upd 22.12b)",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Custom Perk Framework RU, свои файлы (FunkyPlay 28.12)",
+      "modFolder": "Custom Perk Framework RU, свои файлы (FunkyPlay 28.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 26771,
+          "name": "Custom Perk Framework"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Custom Perk Framework: русский перевод",
+        "en": "Custom Perk Framework: Russian translation"
+      },
+      "forMod": [
+        "Custom Perk Framework 26771 2.14 2026"
+      ],
+      "modlist": {
+        "insertAbove": "Custom Perk Framework 26771 2.14 2026",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "RedFunctions RU, свои файлы (FunkyPlay 28.12)",
+      "modFolder": "RedFunctions RU, свои файлы (FunkyPlay 28.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 32312,
+          "name": "RedFunctions"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "RedFunctions: русский перевод",
+        "en": "RedFunctions: Russian translation"
+      },
+      "forMod": [
+        "RedFunctions 32312 0.25.1 (upd 22.12b)"
+      ],
+      "modlist": {
+        "insertAbove": "RedFunctions 32312 0.25.1 (upd 22.12b)",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
+    },
+    {
+      "id": "Cyberware-EX RU (FunkyPlay 22.12)",
+      "modFolder": "Cyberware-EX RU (FunkyPlay 22.12)",
+      "nexus": {},
+      "version": "1.0.0",
+      "translates": [
+        {
+          "modId": 9429,
+          "name": "Cyberware-EX"
+        }
+      ],
+      "own": true,
+      "archive": {
+        "localFileName": ""
+      },
+      "install": {
+        "type": "bundled"
+      },
+      "displayName": {
+        "ru": "Cyberware-EX: русский перевод",
+        "en": "Cyberware-EX: Russian translation"
+      },
+      "forMod": [
+        "Cyberware-EX 9429 1.7.0 2026 upd 1.7.2 (10.12)"
+      ],
+      "modlist": {
+        "insertAbove": "Cyberware-EX 9429 1.7.0 2026 upd 1.7.2 (10.12)",
+        "fallbackInsertBelow": "Neon Nights - Defaults"
+      }
     }
   ]
 }

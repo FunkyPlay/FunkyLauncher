@@ -61,7 +61,7 @@ public static class Vote
         root.Children.Clear();
         // style v5
         // iOS style: the group head in small capitals, the body text 13 light
-        var top = Ui.Title(Ui.T("Что делаем дальше?", "What do we make next?"));
+        var top = Ui.Title(Ui.T("Что делаем дальше?", "What should I make next?"));
         top.Margin = new Thickness(0, 0, 0, 8);
         root.Children.Add(top);
         root.Children.Add(Ui.Text(Ui.T("Funky учтёт голоса, решает сам. Ни донат, ни что-то ещё не даёт лишних голосов.",

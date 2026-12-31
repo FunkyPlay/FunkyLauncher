@@ -39,16 +39,19 @@ public static class Stats
     public static bool ShouldAsk(Settings s) =>
         !AppConfig.NexusEdition && s.StatsConsent != "yes" && s.StatsAsked != AppConfig.Version + "|" + ConsentVersion;
 
-    public static void Answer(Settings s, bool allow)
+    /// <param name="measure">The separate tick of the measurements in the same window; counts only together with "Allow".</param>
+    public static void Answer(Settings s, bool allow, bool? measure = null)
     {
         s.StatsAsked = AppConfig.Version + "|" + ConsentVersion;
         SetOn(s, allow);
+        if (measure is { } m) Measurements.SetOn(s, m);
     }
 
     public static void SetOn(Settings s, bool on)
     {
         var was = On(s);
         s.StatsConsent = on ? "yes" : "no";
+        if (!on) s.MeasureConsent = "no"; // no measurements without statistics, and they do not come back by themselves
         if (on && s.StatsInstall.Length == 0) s.StatsInstall = Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
         s.Save();
         if (on && !was) { Start(s); Send("open"); }
@@ -68,6 +71,7 @@ public static class Stats
         }
         s.StatsInstall = "";
         s.StatsConsent = "no";
+        s.MeasureConsent = "no";
         s.Save();
     }
 
@@ -102,6 +106,9 @@ public static class Stats
         if (s.StatsInstall.Length == 0) return;
         _ = SendAsync(s, Body(s, ev, build, step, ok));
     }
+
+    /// <summary>The summary of a game (Services.Measurements has checked its own consent).</summary>
+    internal static Task PostAsync(string body) => _s == null ? Task.CompletedTask : SendAsync(_s, body);
 
     private static async Task SendAsync(Settings s, string body)
     {
@@ -140,6 +147,10 @@ public static class Stats
 
     /// <summary>Ids, versions and step codes are short Latin words; anything else (a path, a name) is never sent.</summary>
     internal static bool SafeId(string? x) => x is { Length: > 0 and <= 40 } && x.All(c => c is >= 'a' and <= 'z' or >= 'A' and <= 'Z' or >= '0' and <= '9' or '-' or '_' or '.' or ':');
+
+    /// <summary>a failed update of an installed modlist has codes of its own ("upd_download"); "manual" = files the player
+    /// has to download by hand are left, not a break of the network.</summary>
+    internal static string Step(bool update, string step) => update ? "upd_" + step : step;
 
     /// <summary>The step of a failed install, from the kind of the error only (never its text).</summary>
     public static string StepOf(Exception e) => e switch

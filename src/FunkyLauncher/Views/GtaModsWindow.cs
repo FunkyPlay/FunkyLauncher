@@ -19,6 +19,7 @@ public sealed class GtaModsWindow : Window
     private readonly string _game;
     private readonly string _downloads;
     private readonly GtaInstallService.CustomData _data;
+    private readonly PcMatch.Levels? _table = PcMatch.Load(GtaInstallService.ModlistId); // the load columns
     private readonly Dictionary<string, GtaInstallService.AboutEntry> _about;
     private readonly List<GtaInstallService.Pack> _packs;
     private readonly HashSet<string> _inFunky;
@@ -248,12 +249,12 @@ public sealed class GtaModsWindow : Window
         text.Children.Add(line);
         ModsWindow.Put(g, text, 0);
         // the load columns only from our data: nothing known, the cell stays empty
-        if (a?.Load is { } ld)
+        var load = PcMatch.Shown(_table, x.Id) ?? (a?.Load is { } ld ? (GtaInstallService.LoadLevel(ld.Cpu), GtaInstallService.LoadLevel(ld.Gpu), GtaInstallService.LoadLevel(ld.Ram)) : null);
+        if (load is { } known)
         {
             var i = 1;
-            foreach (var v in new[] { ld.Cpu, ld.Gpu, ld.Ram })
+            foreach (var lv in new[] { known.Cpu, known.Gpu, known.Ram })
             {
-                var lv = GtaInstallService.LoadLevel(v);
                 if (lv >= 0) ModsWindow.Put(g, ModsWindow.LoadCell(lv), i);
                 i++;
             }

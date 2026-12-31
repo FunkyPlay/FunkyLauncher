@@ -295,7 +295,7 @@ public partial class HomeView : UserControl
             var banner = string.IsNullOrEmpty(m.Banner) && m.Installer == "gta" ? "res:/Assets/banner-gta.jpg" : m.Banner;
             var img = Images.Load(Covers.Home(m, banner));
             var game = GameName(m);
-            var title = m.Title.StartsWith("Grand Theft Auto", StringComparison.OrdinalIgnoreCase) ? Loc.T("build.funky") : TitleOf(m);
+            var title = m.Title.StartsWith("Grand Theft Auto", StringComparison.OrdinalIgnoreCase) ? GtaWindow.NameInGame(s) : TitleOf(m);
             // (accepted): "Installed", "Not installed" (was "Available"), "Beta"
             var (chip, fg) = !m.IsReleased ? (Loc.T("lib.soon"), "BadgeNotInstalled") : installed ? (Loc.T("lib.installed"), "BadgeInstalled")
                 : (Loc.T("lib.notinstalled"), "BadgeNotInstalled");
@@ -647,7 +647,7 @@ public partial class HomeView : UserControl
         foreach (var raw in lines)
         {
             var line = raw.TrimStart('•', ' ');
-            var modlist = line.Contains(" Nights ", StringComparison.Ordinal) && line.IndexOf(" Nights ", StringComparison.Ordinal) < 8;
+            var modlist = line.Contains(" Nights ", StringComparison.Ordinal) && line.IndexOf(" Nights ", StringComparison.Ordinal) < 8 || line.StartsWith("GTA V Funky", StringComparison.Ordinal);
             if (!first) WhatsNewText.Inlines.Add(new System.Windows.Documents.LineBreak());
             // the modlist lines stand apart: a gap before each and after the last one (0.1.30: the next line was glued to it)
             if ((modlist || prevModlist) && !first) WhatsNewText.Inlines.Add(new System.Windows.Documents.LineBreak());

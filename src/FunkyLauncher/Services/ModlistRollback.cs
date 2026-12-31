@@ -48,10 +48,11 @@ public static class ModlistRollback
     /// and the player was told that the server had not answered.</summary>
     public static bool HasLists(string listsDir, string modlistId) =>
         File.Exists(Path.Combine(listsDir, $"{modlistId}-main.json")) && File.Exists(Path.Combine(listsDir, $"{modlistId}-order.json"));
-    private static readonly string[] ProfileFiles = { "modlist.txt", "plugins.txt", "loadorder.txt", "lockedorder.txt", "settings.ini" };
+    private static readonly string[] ProfileFiles = { "modlist.txt", "plugins.txt", "loadorder.txt", "lockedorder.txt", "settings.ini", Mo2Profile.StateName };
 
     /// <summary>The modlist being updated right now (its old state goes into the store); null when none.</summary>
     private static string? _updating;
+    internal static bool IsUpdating(Modlist m) => _updating == m.Id;
     private static string _root = "";
 
     public sealed class Info
@@ -174,12 +175,12 @@ public static class ModlistRollback
     {
         var dir = s.InstallDir(m);
         _root = Path.GetFullPath(dir).TrimEnd('\\');
+        var resumed = false;
         try
         {
             // one previous version is kept. (Atomic at Funky's: the update stopped on a checksum, the second try wiped the
             // store with the old versions of the mods the first try had already replaced and the old lists): a store of the
             // same version is an unfinished update of it, so it is kept and added to (what is in it already wins)
-            var resumed = false;
             if (Directory.Exists(Store(dir)))
             {
                 Info? was = null;
@@ -205,7 +206,22 @@ public static class ModlistRollback
         {
             AppLog.Write("rollback: not started: " + ex.Message);
             _updating = null;
-            try { if (Directory.Exists(Store(dir))) SafeFile.DeleteDir(Store(dir), true); } catch { }
+            // nothing of the build was changed yet. Its own lists go back to their place (they were lost with the store), a
+            // store of an unfinished update stays (it holds the old mods), and the update stops here with the reason: going on
+            // would leave no way back to the version that works
+            try
+            {
+                var lists = Path.Combine(dir, ListsName);
+                var taken = Path.Combine(Items(dir), ListsName);
+                if (!resumed)
+                {
+                    if (!Directory.Exists(lists) && Directory.Exists(taken)) SafeFile.MoveDir(taken, lists);
+                    if (Directory.Exists(Store(dir)) && !Directory.Exists(taken)) SafeFile.DeleteDir(Store(dir), true);
+                }
+            }
+            catch (Exception e) { AppLog.Write("rollback: not cleaned: " + e.Message); }
+            if (ex is OperationCanceledException) throw;
+            throw new PlayerError(Loc.F("update.begin.failed", PlayerError.Reason(ex)));
         }
     }
 
@@ -463,7 +479,8 @@ public static class ModlistRollback
             http.DefaultRequestHeaders.UserAgent.ParseAdd("FunkyLauncher/" + AppConfig.Version);
             // main first (the versions of the launchers before 0.1.26), then data2, then data3: the versions only they have
             // data3 twice: the folder of 0.2.0 (its history has the versions up to the day 0.2.1 came), then this launcher's own
-            foreach (var (branch, prefix) in new[] { (OnlineData.Main, ""), (OnlineData.Data2, ""), (OnlineData.Data3, OnlineData.DataFolder020), (OnlineData.Data3, OnlineData.DataFolder) })
+            // and the folder of 0.2.1 and 0.2.2 between them: the versions the players have before 0.2.3 are only there
+            foreach (var (branch, prefix) in new[] { (OnlineData.Main, ""), (OnlineData.Data2, ""), (OnlineData.Data3, OnlineData.DataFolder020), (OnlineData.Data3, OnlineData.DataFolder021), (OnlineData.Data3, OnlineData.DataFolder) })
             {
                 string log;
                 // data3 keeps its data in data/ (the root there is the old launchers'); main and data2 at the root

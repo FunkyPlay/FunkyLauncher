@@ -6,7 +6,7 @@ using FunkyLauncher.Core;
 
 namespace FunkyLauncher.Services;
 
-/// <summary>What Windows tells about this PC. Read locally, never sent anywhere.</summary>
+/// <summary>What Windows tells about this PC. Read locally; Services.Measurements alone sends groups made of it, only with its own consent.</summary>
 public sealed class HardwareInfo
 {
     public string Gpu { get; set; } = "";
@@ -21,11 +21,15 @@ public sealed class HardwareInfo
     public int ScreenHeight { get; set; }
     public bool Windows64 { get; set; } = true;
     public int WindowsBuild { get; set; }
+    /// <summary>every graphics card Windows lists (virtual screens left out), the chosen one is <see cref="Gpu"/>.</summary>
+    public List<GpuCard> Cards { get; } = new();
     /// <summary>Install drive, its free space and type (true = SSD, false = HDD, null = unknown).</summary>
     public string Drive { get; set; } = "";
     public long FreeBytes { get; set; }
     public bool? Ssd { get; set; }
 }
+
+public sealed record GpuCard(string Name, double VramGb, bool Integrated);
 
 public enum GpuTier { Unknown, Low, Mid, High }
 
@@ -89,8 +93,9 @@ public static class PcCheck
             {
                 var name = v["Name"]?.ToString() ?? "";
                 var mem = vram.TryGetValue(name, out var g) ? g : Convert.ToDouble(v["AdapterRAM"] ?? 0) / (1L << 30);
+                if (IsCard(name) && !h.Cards.Any(c => c.Name == name)) h.Cards.Add(new GpuCard(name, mem, IsIntegrated(name)));
                 // the discrete card wins over built-in graphics
-                var score = mem + (Regex.IsMatch(name, "NVIDIA|GeForce|Radeon RX|Arc", RegexOptions.IgnoreCase) ? 100 : 0);
+                var score = mem + (Regex.IsMatch(name, "NVIDIA|GeForce|Radeon RX|Arc", RegexOptions.IgnoreCase) && !IsIntegrated(name) ? 100 : 0);
                 if (score <= best.Score) continue;
                 DateTime? date = null;
                 var raw = v["DriverDate"]?.ToString();
@@ -146,10 +151,27 @@ public static class PcCheck
 
     // ---------- judging ----------
 
+    /// <summary>"Intel(R) Arc(TM) A770" reads "INTEL ARC A770".</summary>
+    private static string Plain(string gpu) =>
+        Regex.Replace(Regex.Replace(gpu, @"\((R|TM)\)|®|™", "", RegexOptions.IgnoreCase), @"\s+", " ").Trim().ToUpperInvariant();
+
+    private static bool IsCard(string name) => Regex.IsMatch(name, @"NVIDIA|GeForce|Quadro|\bRTX\b|AMD|Radeon|Intel", RegexOptions.IgnoreCase);
+
+    /// <summary>graphics built into the processor: it takes the PC's own memory, so the size it reports says nothing.</summary>
+    public static bool IsIntegrated(string gpu)
+    {
+        var n = Plain(gpu);
+        return Regex.IsMatch(n, @"UHD GRAPHICS|\bHD GRAPHICS|\bIRIS\b|INTEL (?!ARC (PRO )?[AB]\d).*\bGRAPHICS$|ARC (PRO )?\d{3}[VTH]\b|ARC GRAPHICS|RADEON (RX )?VEGA (3|6|7|8|9|10|11)\b|RADEON \d{3}M\b|RADEON (\d{4}S|R[2-7]) GRAPHICS")
+            || Regex.IsMatch(n, @"^(AMD )?RADEON GRAPHICS$");
+    }
+
+    /// <summary>a laptop card. NVIDIA writes "Laptop" or "Max-Q", AMD only a letter: RX 6800M, RX 6800S, RX 7600M XT.</summary>
+    public static bool IsLaptop(string gpu) => Regex.IsMatch(Plain(gpu), @"LAPTOP|MAX-Q|\bMOBILE\b|\bRX \d{4}[MS]\b|\b(ARC )?A\d{3}M\b|\b[GR]TX \d{3,4}M\b");
+
     public static (GpuTier Tier, bool Guessed) Tier(string gpu, double vramGb, PcRequirements r)
     {
-        // "Intel(R) Arc(TM) A770" → "Intel Arc A770"
-        var name = Regex.Replace(Regex.Replace(gpu, @"\((R|TM)\)|®|™", "", RegexOptions.IgnoreCase), @"\s+", " ").ToUpperInvariant();
+        var name = Plain(gpu);
+        if (IsIntegrated(gpu)) return (GpuTier.Low, false);
         var tier = GpuTier.Unknown;
         var best = 0;
         void Match(IEnumerable<string> list, GpuTier t)
@@ -163,7 +185,7 @@ public static class PcCheck
         Match(r.GpuHigh, GpuTier.High);
         Match(r.GpuMid, GpuTier.Mid);
         Match(r.GpuLow, GpuTier.Low);
-        if (tier != GpuTier.Unknown && name.Contains("LAPTOP") && tier > GpuTier.Low
+        if (tier != GpuTier.Unknown && IsLaptop(gpu) && tier > GpuTier.Low
             && !r.LaptopKeep.Any(k => name.Contains(Regex.Replace(k, @"\s+", " ").ToUpperInvariant())))
             tier--;
         if (tier != GpuTier.Unknown) return (tier, false);
@@ -177,6 +199,8 @@ public static class PcCheck
     {
         var rows = new List<PcRow>();
         var (tier, guessed) = Tier(h.Gpu, h.VramGb, r);
+        // (Fallout 4 chat): the RTX 2060 with 6 GB was "strong" by its name: less memory than the least is weak whatever the name
+        if (h.VramGb > 0 && h.VramGb + 0.25 < r.VramGb[0] && tier > GpuTier.Low) tier = GpuTier.Low;
         var gpuName = h.Gpu.Length > 0 ? h.Gpu : Loc.T("pc.unknown");
         var vram = h.VramGb > 0 ? $" · {h.VramGb:0} {Loc.T("pc.gb")}" : "";
 

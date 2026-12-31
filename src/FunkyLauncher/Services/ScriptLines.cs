@@ -86,6 +86,6 @@ public static class ScriptLines
         AppLog.Write($"script lines {m.Id}: {(s.TranslateNotices ? "on" : "off")}, {kept.Count} in our folder");
         if (had || !Directory.Exists(outDir)) return; // the profile already knows our folder
         Mo2Profile.RememberOurs(s, m, td.Folder);
-        if (Addons.Order(m.Id) is { } order) Mo2Profile.Write(s, m, order);
+        if (Addons.Order(m.Id) is { } order) Mo2Profile.Write(s, m, order, rebuilt: td.Folder);
     }
 }

@@ -33,7 +33,7 @@ public static class DeltaTests
             var td = File.Exists(file) ? JsonSerializer.Deserialize<TranslationDeltas>(File.ReadAllText(file)) : null;
             T.True($"171 {id}: the list of our translations is in the data, under its own id", td != null && td.ModlistId == id && td.Folder.Length > 0 && td.Files.Count >= least, $"{td?.Files.Count}");
             if (td == null) continue;
-            var main = new HashSet<string>(new[] { "main", "adult" }.Select(k => Path.Combine(addons, $"{id}-{k}.json")).Where(File.Exists)
+            var main = new HashSet<string>(new[] { "main", "adult", "high", "ru" }.Select(k => Path.Combine(addons, $"{id}-{k}.json")).Where(File.Exists)
                 .SelectMany(f => JsonSerializer.Deserialize<AddonFile>(File.ReadAllText(f))!.Mods).Select(x => x.ModFolder), StringComparer.OrdinalIgnoreCase);
             T.Is($"171a {id}: each translation's mod is in the modlist", string.Join(", ", td.Files.Where(f => !main.Contains(f.ModFolder)).Select(f => f.ModFolder).Distinct().Take(5)), "");
             T.True($"171b {id}: the store is not in this repository and no folder of our PC", td.Store.Length == 0 || td.Store.StartsWith("https://"), td.Store);
@@ -617,7 +617,7 @@ public static class DeltaTests
         var td = Addons.RuDeltas(id)!;
         string Off(Settings s) => string.Join(",", td.Files.Where(f => !TranslationDeltaService.On(f, TranslationDeltaService.ModsOn(s, m))).Select(f => f.Plugin).OrderBy(x => x, StringComparer.Ordinal));
         var full = new Settings { AdultAnswer = "full" }; full.ModlistLang[id] = "ru";
-        ModChoices.SyncPacks(full, m);
+        ModChoices.SyncPacks(full, m); if (Addons.Russian(id) is { } ruFull) AddonService.Prefs(full, ruFull).On = true; // as in a Russian install: a delta may be for a translator's file
         // the mods that are off in Funky's modlist, read straight from the order file
         using var order = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons", id + "-order.json")));
         var off = order.RootElement.TryGetProperty("modlistOff", out var mo) ? mo.EnumerateArray().Select(x => x.GetString()!).ToHashSet(StringComparer.OrdinalIgnoreCase) : new HashSet<string>();
@@ -625,7 +625,7 @@ public static class DeltaTests
         T.Is($"199c {id}: {td.Files.Count} translations, all of the modlist on: only those of the mods that are off are left out", Off(full), Want(off.Contains));
         T.Is($"199c2 {id}: ...and these are", Off(full), id == "starfield" && td.Files.Any(f => f.Plugin == "Patch-SPE-PDY.esm") ? "Patch-SPE-PDY.esm" : ""); // 32 Starfield mods (no Segnet text)
         var no = new Settings { AdultAnswer = "none" }; no.ModlistLang[id] = "ru";
-        ModChoices.SyncPacks(no, m);
+        ModChoices.SyncPacks(no, m); if (Addons.Russian(id) is { } ruNo) AddonService.Prefs(no, ruNo).On = true;
         var adult = Addons.All(id).SelectMany(a => a.Mods).Where(ModChoices.WithoutAdult(m)).Select(x => x.ModFolder).ToHashSet(StringComparer.OrdinalIgnoreCase);
         T.Is($"199d {id}: without 18+ exactly the 18+ mods' translations are left out", Off(no),
             Want(f => adult.Contains(f) || off.Contains(f)));

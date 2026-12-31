@@ -385,6 +385,7 @@ public static class AddonService
                 }
                 done++;
                 Mo2Profile.RememberOurs(s, m, x.ModFolder);
+                if (had && !string.IsNullOrEmpty(x.Embedded)) KeepIniValues(oldDir, target); // before the old folder goes away
                 if (had) ModlistRollback.KeepMod(mods, x.ModFolder, oldDir); else ModlistRollback.AddedMod(mods, x.ModFolder);
             }
             catch (OperationCanceledException) { RestoreOld(target, oldDir); throw; }
@@ -425,7 +426,7 @@ public static class AddonService
             await Task.Run(async () =>
             {
                 await TranslationDeltaService.ApplyAsync(s, m, dir, true, token);
-                Mo2Profile.Write(s, m, order, changed: new[] { td.Folder });
+                Mo2Profile.Write(s, m, order, changed: new[] { td.Folder }, rebuilt: td.Folder);
             }, token);
         }
         catch (OperationCanceledException) { throw; }
@@ -973,6 +974,52 @@ public static class AddonService
     }
 
     private static void TryDelete(string f) { try { if (File.Exists(f)) SafeFile.Delete(f); } catch { } }
+
+    /// <summary>
+    /// an update of a mod of our own (built into the launcher) replaces its whole folder, and what the player set in its .ini
+    /// went back to our values. The values of the keys both files have come over from the old file; the comments, the new keys and
+    /// the order are the new file's. Never throws: the mod works with its own values too.
+    /// </summary>
+    internal static void KeepIniValues(string oldDir, string target)
+    {
+        try
+        {
+            foreach (var f in Directory.EnumerateFiles(target, "*.ini", SearchOption.AllDirectories).ToList())
+            {
+                var was = Path.Combine(oldDir, Path.GetRelativePath(target, f));
+                if (Path.GetFileName(f).Equals("meta.ini", StringComparison.OrdinalIgnoreCase) || !File.Exists(was)) continue;
+                var old = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var (key, value, _) in IniValues(File.ReadAllLines(was))) old[key] = value;
+                var text = File.ReadAllText(f);
+                var lines = text.Split('\n'); // a "\r" stays at the end of its line
+                var kept = new List<string>();
+                foreach (var (key, value, at) in IniValues(lines))
+                {
+                    if (!old.TryGetValue(key, out var his) || his.Length == 0 || his == value) continue;
+                    lines[at] = lines[at][..(lines[at].IndexOf('=') + 1)] + his + (lines[at].EndsWith('\r') ? "\r" : "");
+                    kept.Add(key + "=" + his);
+                }
+                if (kept.Count == 0) continue;
+                SafeFile.WriteAllText(f, string.Join('\n', lines), new System.Text.UTF8Encoding(false));
+                AppLog.Write($"the player's settings stay in {Path.GetFileName(f)}: {string.Join(", ", kept)}");
+            }
+        }
+        catch (Exception ex) { AppLog.Write("the player's settings not carried over: " + ex.Message); }
+    }
+
+    /// <summary>"section|key", the value and the line's number of every "key=value" line.</summary>
+    private static List<(string Key, string Value, int At)> IniValues(string[] lines)
+    {
+        var res = new List<(string, string, int)>(); var section = "";
+        for (var i = 0; i < lines.Length; i++)
+        {
+            var l = lines[i].Trim().TrimStart('\uFEFF');
+            if (l.StartsWith('[') && l.EndsWith(']')) { section = l[1..^1].Trim(); continue; }
+            var eq = l.IndexOf('=');
+            if (eq > 0 && l[0] is not (';' or '#')) res.Add((section + "|" + l[..eq].Trim(), l[(eq + 1)..].Trim(), i));
+        }
+        return res;
+    }
 
     /// <summary>The new file did not install: the previous version of the mod goes back.</summary>
     private static void RestoreOld(string target, string oldDir)

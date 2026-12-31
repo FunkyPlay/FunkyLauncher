@@ -68,6 +68,14 @@ public partial class ManualDownloadWindow : Window
 
     /// <summary>no "Tired? Close the window" while a file is being saved: closing then loses it.
     /// Hidden, not collapsed: the page must not jump.</summary>
+    /// <summary>"Why mods are downloaded from Nexus", folded under the queue.</summary>
+    private void Why_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        var open = WhyText.Visibility != Visibility.Visible;
+        WhyText.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+        WhyHead.Text = Loc.T("manual.why") + (open ? " ▴" : " ▾");
+    }
+
     private void Tired() => TiredText.Visibility = TiredShown(_op != null, _copying) ? Visibility.Visible : Visibility.Hidden;
     internal static bool TiredShown(bool saving, bool copying) => !saving && !copying;
     internal bool TiredOnScreen => TiredText.Visibility == Visibility.Visible;
@@ -86,6 +94,8 @@ public partial class ManualDownloadWindow : Window
         HintText.Text = NexusHint();
         QueueTitle.Text = Loc.T("manual.queue");
         TiredText.Text = Loc.T("manual.tired");
+        WhyText.Text = Loc.T("manual.why.text");
+        WhyHead.Text = Loc.T("manual.why") + " ▾";
         SkipButton.Content = Loc.T("manual.skip");
         HelpHost.Content = HelpButtons.Make(this, report: true);
         CloseButton.Content = Loc.T("manual.close");
@@ -369,7 +379,7 @@ public partial class ManualDownloadWindow : Window
         var en = Loc.Lang == "en";
         // the same answer for several mods in a row: Nexus is not giving links right now, a pause helps more than retries
         StatusText.Text = _refused.Count >= 3
-            ? (en ? "Nexus is not giving download links right now. The modlist is fine. Press \"Continue later\" and come back in 30–60 minutes: we continue from this place."
+            ? (en ? "Nexus is not giving download links right now. The modlist is fine. Press \"Continue later\" and come back in 30–60 minutes: the download continues from this place."
                   : "Nexus сейчас не выдаёт ссылки на файлы. Со сборкой всё в порядке. Нажми «Продолжить позже» и вернись через 30–60 минут: продолжим с этого места.")
             : (en ? "Nexus did not give the download link for this file: this is on its side, the modlist is fine. Press \"Try again\" or \"Skip\"; what is downloaded stays."
                   : "Nexus не выдал ссылку на этот файл: это на его стороне, со сборкой всё в порядке. Нажми «Повторить» или «Пропустить»: скачанное сохранено.");

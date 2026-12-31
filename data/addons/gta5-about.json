@@ -224,7 +224,7 @@
           "ru": "телепорт к метке на карте",
           "en": "teleport to the map marker",
           "where": {
-            "ru": "RampageFiles\\Hotkeys.json, строка \"Teleport Key\" (у нас 119, у автора 120, это F9) и \"Teleport Key Info\"",
+            "ru": "RampageFiles\\Hotkeys.json, строка \"Teleport Key\" (в сборке 119, у автора 120, это F9) и \"Teleport Key Info\"",
             "en": "RampageFiles\\Hotkeys.json, line \"Teleport Key\" (119 here, author 120, that is F9) and \"Teleport Key Info\""
           }
         }
@@ -262,7 +262,7 @@
           "ru": "сразу вызвать армию (шестая звезда)",
           "en": "call the army right away (sixth star)",
           "where": {
-            "ru": "ArmyChaosASI.ini, раздел [General], строка Hotkey (у нас 19, это Pause; у автора 121, это F10)",
+            "ru": "ArmyChaosASI.ini, раздел [General], строка Hotkey (в сборке 19, это Pause; у автора 121, это F10)",
             "en": "ArmyChaosASI.ini, section [General], line Hotkey (19 here, the Pause key; author: 121, F10)"
           }
         }
@@ -344,8 +344,8 @@
       }
     },
     "Benny's Motor Works Revamped": {
-      "ru": "Мастерская Benny's из Online в сюжетке: лоурайдеры и машины Арены. По умолчанию выключен. С набором модов, где стояли NVE, SPA II и Benny's, игра дважды вылетала, причина не найдена.",
-      "en": "Benny's Motor Works from Online in story mode: lowriders and Arena cars. Off by default. With a mod set that included NVE, SPA II and Benny's, the game crashed twice, and the cause was not found.",
+      "ru": "Мастерская Benny's из Online в сюжетке: лоурайдеры и машины Арены. По умолчанию выключен. Когда вместе стояли NVE, SPA II и Benny's, игра дважды вылетала, причина не найдена.",
+      "en": "Benny's Motor Works from Online in story mode: lowriders and Arena cars. Off by default. With NVE, SPA II and Benny's installed together, the game crashed twice, and the cause was not found.",
       "author": "Nochala",
       "authorId": 113633653,
       "page": "https://www.nexusmods.com/gta5enhanced/mods/1337",
@@ -373,7 +373,7 @@
           "ru": "меню топлива",
           "en": "fuel menu",
           "where": {
-            "ru": "scripts\\Fumes.ini, раздел [General], строка MenuModifier (у нас Control, у автора Shift)",
+            "ru": "scripts\\Fumes.ini, раздел [General], строка MenuModifier (в сборке Control, у автора Shift)",
             "en": "scripts\\Fumes.ini, section [General], line MenuModifier (Control here, author: Shift)"
           }
         }
@@ -396,8 +396,8 @@
       }
     },
     "GTA SPA II": {
-      "ru": "Квартиры, гаражи, особняки и клубы из Online в сюжетке, покупаются прямо у входа. По умолчанию выключен. С набором модов, где стояли NVE, SPA II и Benny's, игра дважды вылетала, причина не найдена.",
-      "en": "Apartments, garages, mansions and clubs from Online in story mode, bought right at the door. Off by default. With a mod set that included NVE, SPA II and Benny's, the game crashed twice, and the cause was not found.",
+      "ru": "Квартиры, гаражи, особняки и клубы из Online в сюжетке, покупаются прямо у входа. По умолчанию выключен. Когда вместе стояли NVE, SPA II и Benny's, игра дважды вылетала, причина не найдена.",
+      "en": "Apartments, garages, mansions and clubs from Online in story mode, bought right at the door. Off by default. With NVE, SPA II and Benny's installed together, the game crashed twice, and the cause was not found.",
       "author": "Im Not MentaL x Teamhimes",
       "authorId": 70527113,
       "uploader": "Teamhimes",
@@ -450,7 +450,7 @@
           "ru": "метки на карте",
           "en": "map markers",
           "where": {
-            "ru": "CollectiblesOnMap.ini, раздел [Keybinds], строка ToggleKey (у нас 79, это O; у автора 122, это F11)",
+            "ru": "CollectiblesOnMap.ini, раздел [Keybinds], строка ToggleKey (в сборке 79, это O; у автора 122, это F11)",
             "en": "CollectiblesOnMap.ini, section [Keybinds], line ToggleKey (79 here, the O key; author: 122, F11)"
           }
         }
@@ -486,7 +486,7 @@
           "ru": "меню замены личной машины",
           "en": "personal vehicle swap menu",
           "where": {
-            "ru": "SwapMainRide.ini: раздел [MENU], строка MenuKey (у нас PAGEUP) и раздел [Settings], строка OPEN_MENU_KEY (у нас 33); у автора F7 и 118",
+            "ru": "SwapMainRide.ini: раздел [MENU], строка MenuKey (в сборке PAGEUP) и раздел [Settings], строка OPEN_MENU_KEY (в сборке 33); у автора F7 и 118",
             "en": "SwapMainRide.ini: [MENU] MenuKey (PAGEUP here) and [Settings] OPEN_MENU_KEY (33 here); author: F7 and 118"
           }
         }
@@ -511,7 +511,7 @@
           "ru": "офис банды",
           "en": "crew Office",
           "where": {
-            "ru": "scripts\\FrontsAndRivals.ini, раздел [General], строка OfficeHotkey (у нас OemOpenBrackets, у автора O), или в игре: Офис, Настройки",
+            "ru": "scripts\\FrontsAndRivals.ini, раздел [General], строка OfficeHotkey (в сборке OemOpenBrackets, у автора O), или в игре: Офис, Настройки",
             "en": "scripts\\FrontsAndRivals.ini, section [General], line OfficeHotkey (OemOpenBrackets here, author: O), or in game: Office, Settings"
           }
         }
@@ -537,8 +537,8 @@
       "page": "https://www.nexusmods.com/gta5enhanced/mods/801",
       "load": {
         "cpu": "low",
-        "gpu": "low",
-        "ram": "medium"
+        "gpu": "medium",
+        "ram": "low"
       }
     },
     "Immersive Vehicle Entry": {
@@ -584,7 +584,7 @@
           "ru": "меню приборов",
           "en": "gauges menu",
           "where": {
-            "ru": "scripts\\STEAVNVehicleHUD.ini, раздел [Controls], строка MenuKey (у нас OemCloseBrackets, у автора F10)",
+            "ru": "scripts\\STEAVNVehicleHUD.ini, раздел [Controls], строка MenuKey (в сборке OemCloseBrackets, у автора F10)",
             "en": "scripts\\STEAVNVehicleHUD.ini, section [Controls], line MenuKey (OemCloseBrackets here, author: F10)"
           }
         }
@@ -631,8 +631,8 @@
       }
     },
     "Bare Minimum": {
-      "ru": "Еда, сон и жажда и сотня настоящих магазинов. У нас нужды выключены, включаются в меню F11. Мод нужен и для Fumes: через него шкала топлива встаёт у мини-карты.",
-      "en": "Food, sleep and thirst with a hundred real shops. We switched the needs off; switch them on in the F11 menu. Fumes uses it to place its gauge by the minimap.",
+      "ru": "Еда, сон и жажда и сотня настоящих магазинов. В сборке нужды выключены, включаются в меню F11. Мод нужен и для Fumes: через него шкала топлива встаёт у мини-карты.",
+      "en": "Food, sleep and thirst with a hundred real shops. The needs are off in the modlist; switch them on in the F11 menu. Fumes uses it to place its gauge by the minimap.",
       "author": "spitmux",
       "authorId": 294428121,
       "page": "https://www.nexusmods.com/gta5enhanced/mods/1445",
@@ -648,14 +648,14 @@
           "ru": "карман с купленной едой",
           "en": "food pocket",
           "where": {
-            "ru": "scripts\\BareMinimum.ini, раздел [Keys], строка Bag (у нас OemPipe, у автора F12)",
+            "ru": "scripts\\BareMinimum.ini, раздел [Keys], строка Bag (в сборке OemPipe, у автора F12)",
             "en": "scripts\\BareMinimum.ini, section [Keys], line Bag (OemPipe here, author: F12)"
           }
         }
       ],
       "ourNote": {
-        "ru": "Голод, сон и жажду мы выключили, язык меню русский. Включить нужды можно в меню мода на F11 или в scripts\\BareMinimum.ini, строка Enabled в разделах [Hunger], [Sleep], [Thirst].",
-        "en": "We switched hunger, sleep and thirst off; the menu is in English. Switch them back on in the mod menu on F11 or in scripts\\BareMinimum.ini, line Enabled under [Hunger], [Sleep], [Thirst]."
+        "ru": "Голод, сон и жажду я выключил, язык меню русский. Включить нужды можно в меню мода на F11 или в scripts\\BareMinimum.ini, строка Enabled в разделах [Hunger], [Sleep], [Thirst].",
+        "en": "I switched hunger, sleep and thirst off; the menu is in English. Switch them back on in the mod menu on F11 or in scripts\\BareMinimum.ini, line Enabled under [Hunger], [Sleep], [Thirst]."
       }
     },
     "LSPatrol": {
@@ -735,8 +735,8 @@
       "hidden": true
     },
     "NaturalVision Enhanced": {
-      "ru": "Новая графика: свет, погода, небо, дороги. Ставишь сам с сайта автора, после этого открываются машины и пакеты для NVE. По умолчанию выключен. С набором модов, где стояли NVE, SPA II и Benny's, игра дважды вылетала, причина не найдена.",
-      "en": "New graphics: light, weather, sky, roads. You install it yourself from the author's site; then the NVE cars and packs unlock. Off by default. With a mod set that included NVE, SPA II and Benny's, the game crashed twice, and the cause was not found.",
+      "ru": "Новая графика: свет, погода, небо, дороги. Ставишь сам с сайта автора, после этого открываются машины и пакеты для NVE. По умолчанию выключен. Когда вместе стояли NVE, SPA II и Benny's, игра дважды вылетала, причина не найдена.",
+      "en": "New graphics: light, weather, sky, roads. You install it yourself from the author's site; then the NVE cars and packs unlock. Off by default. With NVE, SPA II and Benny's installed together, the game crashed twice, and the cause was not found.",
       "author": "Razed",
       "page": "https://www.razedmods.com/gtavenhanced",
       "load": {
@@ -751,7 +751,7 @@
           "ru": "окно ReShade",
           "en": "ReShade window",
           "where": {
-            "ru": "ReShade.ini, раздел [INPUT], строка KeyOverlay (у нас 114,0,0,0, это F3; у NVE 45,0,0,0, это Insert, а Insert перезапускает скрипты)",
+            "ru": "ReShade.ini, раздел [INPUT], строка KeyOverlay (в сборке 114,0,0,0, это F3; у NVE 45,0,0,0, это Insert, а Insert перезапускает скрипты)",
             "en": "ReShade.ini, section [INPUT], line KeyOverlay (114,0,0,0 here, F3; NVE ships 45,0,0,0, Insert, which reloads scripts)"
           }
         }
@@ -979,8 +979,8 @@
       }
     },
     "FunkyHud": {
-      "ru": "Прячет и возвращает весь интерфейс на F12, удобно для кадров.",
-      "en": "Hides and brings back the whole HUD on F12, handy for screenshots.",
+      "ru": "Прячет и возвращает весь интерфейс на F10, удобно для кадров.",
+      "en": "Hides and brings back the whole HUD on F10, handy for screenshots.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "low",
@@ -1119,8 +1119,8 @@
       }
     },
     "FunkyWounds": {
-      "ru": "Люди по-разному реагируют на ранения. Ранен в ногу: падает и потом хромает. В руку: может выронить оружие. Тяжело ранен: лежит и отстреливается. Безоружные прохожие поднимают руки. Крови мод не добавляет.",
-      "en": "People react to wounds in different ways. Shot in the leg: they fall and then limp. In the arm: they may drop the weapon. Badly hurt: they lie on the ground and keep shooting. Unarmed bystanders put their hands up. No extra blood.",
+      "ru": "Люди по-разному реагируют на ранения. Ранен в ногу: падает и потом хромает. В руку: может выронить оружие. Тяжело ранен: лежит и отстреливается. Безоружные прохожие поднимают руки. Крови мод не добавляет. F8 включает и выключает мод прямо в игре.",
+      "en": "People react to wounds in different ways. Shot in the leg: they fall and then limp. In the arm: they may drop the weapon. Badly hurt: they lie on the ground and keep shooting. Unarmed bystanders put their hands up. No extra blood. F8 turns the mod on and off in game.",
       "author": "FunkyPlay",
       "load": {
         "cpu": "medium",

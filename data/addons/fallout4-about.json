@@ -1882,7 +1882,7 @@
       }
     },
     "CSEP Presents - Detour - New Town and Quest Mod": {
-      "ru": "Новый город с жителями, заданиями и торговцами (только английская версия)",
+      "ru": "Новый город с жителями, заданиями и торговцами",
       "en": "A new town with characters, quests and vendors",
       "author": "Pig",
       "authorId": 108296588,
@@ -1893,7 +1893,7 @@
       }
     },
     "Sons of Steel - Brotherhood Infantry Armor": {
-      "ru": "Новая броня пехоты Братства Стали (только английская версия)",
+      "ru": "Новая броня пехоты Братства Стали",
       "en": "New Brotherhood of Steel infantry armour",
       "author": "PrincessAries",
       "authorId": 71940798,
@@ -2188,8 +2188,8 @@
       }
     },
     "Vault 120": {
-      "ru": "Новое Убежище 120 с заданием",
-      "en": "Vault 120 with its own quest",
+      "ru": "Подводное Убежище 120, в нём можно построить два поселения",
+      "en": "Vault 120 under the sea, with room for two settlements",
       "author": "MinitelRouge",
       "authorId": 3899462,
       "load": {
@@ -2509,8 +2509,8 @@
       }
     },
     "Midnight Cult Fix": {
-      "ru": "Исправлена сцена культа «Полночь»",
-      "en": "Midnight cult scene fix",
+      "ru": "В больших поселениях жители не стоят всю ночь толпой в центре",
+      "en": "Settlers in large settlements no longer stand in a circle all night",
       "author": "Glitchfinder",
       "authorId": 3027732,
       "load": {
@@ -3064,14 +3064,13 @@
     },
     "You And What Army 2": {
       "author": "Glitchfinder",
-      "ru": "Больше врагов в лагерях и на локациях, бои крупнее",
-      "en": "More enemies in camps and locations, bigger fights",
+      "ru": "У минитменов появляются 30 постов и патрули, пока ты проходишь их задания",
+      "en": "The Minutemen get 30 outposts and patrols as you do their quests",
       "load": {
         "cpu": "medium",
         "gpu": "low",
         "ram": "low"
-      },
-      "check": "сверить: описание написано по памяти, сверить со страницей Nexus"
+      }
     },
     "RU - Commonwealth Cuts - KS Hairdos - Russian": {
       "author": "CookieDLC"
@@ -3118,8 +3117,8 @@
       "author": "JonySnowball"
     },
     "Nuanced Eye Reflection": {
-      "ru": "Живой блеск в глазах у героя и NPC",
-      "en": "Natural reflections in the eyes of the hero and NPCs",
+      "ru": "Глаза блестят слабее и не выглядят заплаканными",
+      "en": "Eyes shine less and no longer look teary",
       "load": {
         "cpu": "low",
         "gpu": "low",
@@ -3128,8 +3127,8 @@
       "check": "сверить: автора нет, без автора в выпуск не идёт"
     },
     "WX Hair Colors - LMCC Update": {
-      "ru": "Больше цветов волос в создании персонажа",
-      "en": "More hair colors in character creation",
+      "ru": "Цвета волос естественнее",
+      "en": "More natural hair colors",
       "load": {
         "cpu": "low",
         "gpu": "low",
@@ -3268,8 +3267,8 @@
       }
     },
     "Keep Actors Animated": {
-      "ru": "Персонажи не замирают, пока ты в меню или консоли",
-      "en": "Characters keep moving while menus are open",
+      "ru": "Персонажи за спиной героя двигаются, и их тени не замирают",
+      "en": "Characters behind you keep moving, so their shadows don't freeze",
       "author": "LarannKiar",
       "authorId": 50285091,
       "load": {
@@ -3512,6 +3511,36 @@
       "ru": "Русский текст мода FunkyRaidAlert.",
       "en": "Russian text of FunkyRaidAlert.",
       "author": "FunkyPlay"
+    },
+    "Chinese Stealth Armor": {
+      "ru": "Китайская стелс-броня: маскировка и сменная защита",
+      "en": "Chinese stealth armour with a cloak and add-on plates",
+      "author": "Apalmemnom",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Chinese Stealth Armor - No AWKCR": {
+      "ru": "Броня работает без мода AWKCR",
+      "en": "Makes the armour work without AWKCR",
+      "author": "Apalmemnom",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
+    },
+    "Chinese Stealth Armor - 2K Textures": {
+      "ru": "Текстуры брони в 2K",
+      "en": "2K textures for the armour",
+      "author": "Apalmemnom",
+      "load": {
+        "cpu": "low",
+        "gpu": "low",
+        "ram": "low"
+      }
     }
   }
 }

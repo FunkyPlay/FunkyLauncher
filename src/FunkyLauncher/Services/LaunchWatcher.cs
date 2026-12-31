@@ -6,7 +6,9 @@ namespace FunkyLauncher.Services;
 
 public enum LaunchResult { Ok, NotStarted, ClosedEarly, Crashed }
 
-public sealed record LaunchReport(LaunchResult Result, TimeSpan RunTime, string? CrashFile);
+/// <param name="ExitCode">What the game itself answered to Windows, when it could be read.</param>
+/// <param name="ModsLoaded">false = the mod loader left no sign of work in this run; null = not known.</param>
+public sealed record LaunchReport(LaunchResult Result, TimeSpan RunTime, string? CrashFile, int? ExitCode = null, bool? ModsLoaded = null);
 
 /// <summary>
 /// After PLAY: waits for the game process, then for it to close, and decides whether it was a normal
@@ -17,14 +19,14 @@ public static class LaunchWatcher
     private static readonly TimeSpan StartTimeout = TimeSpan.FromMinutes(3);
     private static readonly TimeSpan EarlyExit = TimeSpan.FromSeconds(60);
 
-    public static async Task<LaunchReport> WatchAsync(Settings settings, Modlist ml, CancellationToken token, Action<int>? started = null, Process? mo2Process = null)
+    public static async Task<LaunchReport> WatchAsync(Settings settings, Modlist ml, CancellationToken token, Action<int>? started = null, Process? mo2Process = null, string? gamePath = null)
     {
         Stats.Send("play", ml.Id); // statistics (only with "Allow")
-        try { return await WatchCoreAsync(settings, ml, token, started, mo2Process); }
+        try { return await WatchCoreAsync(settings, ml, token, started, mo2Process, gamePath); }
         finally { Stats.Playing = null; }
     }
 
-    private static async Task<LaunchReport> WatchCoreAsync(Settings settings, Modlist ml, CancellationToken token, Action<int>? started, Process? mo2Process)
+    private static async Task<LaunchReport> WatchCoreAsync(Settings settings, Modlist ml, CancellationToken token, Action<int>? started, Process? mo2Process, string? gamePath)
     {
         var launched = DateTime.Now;
         var name = Path.GetFileNameWithoutExtension(ml.GameExe);
@@ -47,7 +49,7 @@ public static class LaunchWatcher
             if (DateTime.Now - launched > StartTimeout)
             {
                 mo2.ShowAll(); // the game never started — MO2 may be showing an error, let the player see it
-                var c = FindCrash(settings, ml, launched);
+                var c = RunSigns.Crash(dir, ml, launched);
                 LaunchLog.Mo2Answer(mo2Process, dir, launched, $"{name}.exe did not appear in {StartTimeout.TotalMinutes:0} min" + (c != null ? " · crash file " + c : ""));
                 Stats.Send("play_result", ml.Id, ok: false);
                 return new LaunchReport(LaunchResult.NotStarted, TimeSpan.Zero, c);
@@ -58,6 +60,9 @@ public static class LaunchWatcher
         LaunchLog.Write($"{name}.exe started pid {game.Id} after {(DateTime.Now - launched).TotalSeconds:0} s");
         Stats.Playing = ml.Id; Stats.Send("play_result", ml.Id, ok: true);
         try { started?.Invoke(game.Id); } catch { /* a listener never breaks the watch */ }
+
+        // the exit code can be read later only through a handle opened while the game runs
+        try { _ = game.SafeHandle; } catch { }
 
         // 2) wait for it to close
         var startTime = DateTime.Now;
@@ -71,36 +76,15 @@ public static class LaunchWatcher
         // 3) normal exit or a problem?
         await Task.Delay(3000, token); // crash reporters write their files right after the exit
         mo2.ShowAll(); // MO2 normally exits with the game; if it is still there, it should be visible again
-        var crash = FindCrash(settings, ml, launched);
-        var result = crash != null ? LaunchResult.Crashed : runTime < EarlyExit ? LaunchResult.ClosedEarly : LaunchResult.Ok;
-        LaunchLog.Write($"{name}.exe closed after {runTime.TotalMinutes:0.#} min · {result}" + (crash != null ? " · crash file " + crash : ""));
+        var crash = RunSigns.Crash(dir, ml, launched);
+        int? code = null;
+        try { if (game.HasExited) code = game.ExitCode; } catch { /* no access: not known */ }
+        var result = crash != null || runTime < LaunchProblem.QuickEnd && RunSigns.IsCrashCode(code) ? // later a game may fall over while it is being closed: only logged
+             LaunchResult.Crashed : runTime < EarlyExit ? LaunchResult.ClosedEarly : LaunchResult.Ok;
+        var loaded = result == LaunchResult.Ok ? null : RunSigns.ModsLoaded(dir, gamePath, ml, launched);
+        LaunchLog.Write($"{name}.exe closed after {runTime.TotalMinutes:0.#} min · {result} · code {(code is { } x ? RunSigns.CodeText(x) : "not known")}" + (loaded == false ? " · the mod loader left no fresh log or loaded 0 plugins" : "") + (crash != null ? " · crash file " + crash : ""));
         if (result != LaunchResult.Ok) LaunchLog.Mo2Answer(mo2Process, dir, launched, "after the problem");
-        return new LaunchReport(result, runTime, crash);
-    }
-
-    /// <summary>A crash report written after the launch: mod crash handlers in overwrite, or the game's own crash reporter.</summary>
-    private static string? FindCrash(Settings settings, Modlist ml, DateTime since)
-    {
-        var places = new[]
-        {
-            (Path.Combine(settings.InstallDir(ml), "overwrite"), "crash-*.txt", true),
-            (Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "REDEngine", "ReportQueue"), "*", true),
-        };
-        foreach (var (dir, pattern, recursive) in places)
-        {
-            if (!Directory.Exists(dir)) continue;
-            try
-            {
-                var f = new DirectoryInfo(dir)
-                    .EnumerateFiles(pattern, recursive ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly)
-                    .Where(x => x.LastWriteTime > since)
-                    .OrderByDescending(x => x.LastWriteTime)
-                    .FirstOrDefault();
-                if (f != null) return f.FullName;
-            }
-            catch { /* folder busy — skip */ }
-        }
-        return null;
+        return new LaunchReport(result, runTime, crash, code, loaded);
     }
 
     /// <summary>The installed game is newer than the modlist's version (2.51 for a 2.5 modlist): the core mods may not be out for it yet.</summary>

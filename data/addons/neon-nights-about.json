@@ -485,11 +485,6 @@
    "author": "SDH0",
    "authorId": 7484287
   },
-  "Dodging Fix": {
-   "ru": "Враги уклоняются правильно",
-   "en": "Fixes enemy dodging",
-   "author": "sosuinepsixuyu"
-  },
   "Dog Town Visuals Nulled": {
    "ru": "Исправляет освещение Догтауна для модов света",
    "en": "Fixes Dogtown lighting for lighting mods",
@@ -1928,8 +1923,7 @@
   },
   "Unlock Me The Mods 2.01": {
    "ru": "Можно снять модули с оружия и прицелы",
-   "en": "Remove weapon mods and scopes",
-   "author": "CDPR and Me"
+   "en": "Remove weapon mods and scopes"
   },
   "Unzipped Tactical Suit - Archive XL": {
    "ru": "Расстёгнутый тактический костюм",
@@ -2786,7 +2780,12 @@
    "author": "dnbnhlp"
   },
   "NolaXVeegeeXAquelyras_lethal_outfit_FemV upd 1.3 (10.12)": {
-   "author": "Nola x Veegee x Aquelyras"
+   "author": "Nola x Veegee x Aquelyras",
+   "authors": [
+    "Nola",
+    "Veegee",
+    "Aquelyras"
+   ]
   },
   "THE GLEN PROJECT 20191 1.46 2026 upd 1.47 Blue (10.12)": {
    "author": "Ak3nax"
@@ -2819,7 +2818,11 @@
    "author": "keanuWheeze"
   },
   "Stock Market and News System 6319 1.4 (11.12)": {
-   "author": "keanuWheeze and scornthegreat"
+   "author": "keanuWheeze and scornthegreat",
+   "authors": [
+    "keanuWheeze",
+    "scornthegreat"
+   ]
   },
   "Heres Johnny 13779 1.1.2 (11.12)": {
    "author": "Deceptious"
@@ -3111,11 +3114,13 @@
   },
   "Better Vehicle First Person 2202 1.4.3 (14.12)": {
    "ru": "Камеру от первого лица в машине можно настроить: высоту, наклон, поле зрения, есть готовые варианты.",
-   "en": "The first-person camera in a car can be adjusted: height, tilt, field of view, with ready presets."
+   "en": "The first-person camera in a car can be adjusted: height, tilt, field of view, with ready presets.",
+   "author": "Bonaniki"
   },
   "Wind Begone 12252 1.3.1a (14.12)": {
    "ru": "Убирает ветер с листвы: деревья и кусты стоят неподвижно. Автор называет это обходом ошибки с тенями листвы.",
-   "en": "Removes wind from foliage: trees and bushes stand still. The author calls it a workaround for a foliage shadow bug."
+   "en": "Removes wind from foliage: trees and bushes stand still. The author calls it a workaround for a foliage shadow bug.",
+   "author": "CyanideX"
   },
   "Stock Market RU (FunkyPlay 22.12)": {
    "ru": "Русский перевод Stock Market and News System 1.4: биржа (51 строка) и новости N54 (70 новостей). Авторы мода: keanuWheeze и scornthegreat, nexusmods.com/cyberpunk2077/mods/6319. Перевод FunkyPlay, неофициальный, сделан с помощью ИИ.",

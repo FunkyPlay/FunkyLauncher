@@ -47,7 +47,7 @@ public static class GtaTests
         foreach (var n in cached) File.Copy(Path.Combine(root, n), Path.Combine(Core.OnlineData.AddonsCache, n), true);
         var dl = Path.Combine(data, "gta", "dl-leaves");
         Directory.CreateDirectory(dl);
-        File.Copy(Path.Combine(root, "files", "gta5v2", "FunkyGtaMods-2.zip"), Path.Combine(dl, "FunkyGtaMods-2.zip"), true);
+        File.Copy(Path.Combine(root, "files", "gta5v2", "FunkyGtaMods-3.zip"), Path.Combine(dl, "FunkyGtaMods-3.zip"), true);
         const string shvId = "Script Hook V";
         var shvFiles = new[] { "ScriptHookV.dll", "xinput1_4.dll", "args.txt" };
         var s = new Core.Settings();
@@ -63,7 +63,7 @@ public static class GtaTests
         GtaInstallService.Plan PlanTo(string g, string id)
         {
             var p = GtaInstallService.PlanFor(s, g, dl, id, 0)!;
-            p.Install.RemoveAll(x => x.Archive.LocalFileName != "FunkyGtaMods-2.zip" && x.Id != shvId);
+            p.Install.RemoveAll(x => x.Archive.LocalFileName != "FunkyGtaMods-3.zip" && x.Id != shvId);
             p.Merges.Clear();
             return p;
         }
@@ -156,7 +156,7 @@ public static class GtaTests
     {
         var downloads = Path.Combine(data, "gta", "dl-own");
         Directory.CreateDirectory(downloads);
-        var real = Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons", "files", "gta5v2", "FunkyGtaMods-2.zip");
+        var real = Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons", "files", "gta5v2", "FunkyGtaMods-3.zip");
         T.True("115 the archive of our own mods lies next to the lists", File.Exists(real));
         if (!File.Exists(real)) return;
         File.Copy(real, Path.Combine(downloads, Path.GetFileName(real)), true);
@@ -238,14 +238,23 @@ public static class GtaTests
 
     // ---------------------------------------------------------------- 248: our GTA build, 0.2.0 -> 0.2.1: three plugins, the player's files stay
 
-    /// <summary>The archive of 0.2.0 really laid down, a player's garage, homes and settings in scripts, then "Update" with the list of
-    /// 0.2.1: only the three fixed plugins change, every file of the player stays byte for byte.</summary>
+    /// <summary>The archive of an earlier version really laid down, a player's garage, homes and settings in scripts, then "Update" with
+    /// the list of now (0.2.2): only the fixed plugins change, every file of the player stays byte for byte; the HUD key moves from
+    /// F12 to F10 only while it is still F12.</summary>
     private static void OwnUpdate(string data)
+    {
+        const string fixed022 = "FunkyBusiness.dll, FunkyCop.dll, FunkyDispatch.dll, FunkyHomes.dll, FunkyHud.dll, FunkyTaxi.dll, FunkyTurf.dll, FunkyWounds.dll";
+        OwnUpdateFrom(data, "0.2.0", "FunkyGtaMods-1.zip", null, "FunkyBusiness.dll, FunkyCop.dll, FunkyDispatch.dll, FunkyGarage.dll, FunkyHomes.dll, FunkyHud.dll, FunkyHud.ini, FunkyMyRide.dll, FunkyTaxi.dll, FunkyTurf.dll, FunkyWounds.dll");
+        OwnUpdateFrom(data, "0.2.1", "FunkyGtaMods-2.zip", null, fixed022.Replace("FunkyHud.dll", "FunkyHud.dll, FunkyHud.ini"));
+        OwnUpdateFrom(data, "0.2.1", "FunkyGtaMods-2.zip", "H", fixed022);
+    }
+
+    private static void OwnUpdateFrom(string data, string version, string archive, string? hudKey, string changed)
     {
         var files = Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons", "files", "gta5v2");
         var dl = Path.Combine(data, "gta", "dl-own2");
         Directory.CreateDirectory(dl);
-        foreach (var n in new[] { "FunkyGtaMods-1.zip", "FunkyGtaMods-2.zip" }) File.Copy(Path.Combine(files, n), Path.Combine(dl, n), true);
+        foreach (var n in new[] { "FunkyGtaMods-1.zip", "FunkyGtaMods-2.zip", "FunkyGtaMods-3.zip" }) File.Copy(Path.Combine(files, n), Path.Combine(dl, n), true);
         static string Sha(string f) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(f))).ToLowerInvariant();
         GtaInstallService.Plan Plan(bool old)
         {
@@ -253,38 +262,42 @@ public static class GtaTests
             var p = new GtaInstallService.Plan { Main = main };
             p.Install.AddRange(main.Mods.Where(m => m.Id.StartsWith("Funky", StringComparison.Ordinal)));
             if (!old) return p;
-            var one = Path.Combine(dl, "FunkyGtaMods-1.zip");
-            foreach (var m in p.Install) { m.Archive.LocalFileName = "FunkyGtaMods-1.zip"; m.Archive.Size = new FileInfo(one).Length; m.Archive.Sha256 = Sha(one); }
+            var one = Path.Combine(dl, archive);
+            foreach (var m in p.Install) { m.IniIf.Clear(); m.Archive.LocalFileName = archive; m.Archive.Size = new FileInfo(one).Length; m.Archive.Sha256 = Sha(one); }
             return p;
         }
-        var g = Game(data, "own-021");
+        var g = Game(data, "own-022-" + version + hudKey);
         var r0 = GtaInstallService.InstallAsync(g, dl, Plan(true), None, CancellationToken.None).GetAwaiter().GetResult();
         GtaInstallService.SetActive(g, GtaInstallService.BuildFunky, 0);
-        T.True("248 our GTA build 0.2.0 in the game", r0.Errors.Count == 0 && File.Exists(Path.Combine(g, "scripts", "FunkyHomes.dll")), string.Join("; ", r0.Errors));
+        T.True($"248 our GTA build {version} in the game", r0.Errors.Count == 0 && File.Exists(Path.Combine(g, "scripts", "FunkyHomes.dll")), string.Join("; ", r0.Errors));
         var sc = Path.Combine(g, "scripts");
         foreach (var n in new[] { "FunkyHomes.data.ini", "FunkyGarage.data.ini", "FunkyMyRide.data.ini", "FunkyMyRide.cars.ini" })
             File.WriteAllText(Path.Combine(sc, n), "[Player]\r\nOwned = 1, 2 ; моё\r\n");
         foreach (var n in new[] { "FunkyHomes.ini", "FunkyMyRide.ini" }) File.AppendAllText(Path.Combine(sc, n), "\r\n; mine\r\n");
+        string HudKey() => File.ReadAllLines(Path.Combine(sc, "FunkyHud.ini")).First(l => l.StartsWith("ToggleKey")).Split('=')[1].Trim();
+        T.Is("248 the HUD key before", HudKey(), "F12");
+        if (hudKey != null) File.WriteAllText(Path.Combine(sc, "FunkyHud.ini"), File.ReadAllText(Path.Combine(sc, "FunkyHud.ini")).Replace("ToggleKey = F12", "ToggleKey = " + hudKey));
         Dictionary<string, string> Snap() => Directory.GetFiles(g, "*", SearchOption.AllDirectories).Select(f => Path.GetRelativePath(g, f))
             .Where(f => !f.StartsWith("_FunkyPlay", StringComparison.OrdinalIgnoreCase)).ToDictionary(f => f, f => Sha(Path.Combine(g, f)));
         var s = new Core.Settings();
-        s.InstalledVersions[GtaInstallService.VersionKey(GtaInstallService.BuildFunky)] = "0.2.0";
+        s.InstalledVersions[GtaInstallService.VersionKey(GtaInstallService.BuildFunky)] = version;
         var cache = Path.Combine(Core.OnlineData.AddonsCache, "gta5v3-main.json");
         var had = File.Exists(cache);
         if (!had) File.WriteAllText(cache, MainPackText());
         var m5 = new Core.Modlist { Id = "gta5", Installer = "gta", OwnModsFrom = "0.2.0" };
-        T.True("248a \"Update\" is offered to 0.2.0, without the question about another set of mods", GtaInstallService.HasUpdate(s, GtaInstallService.BuildFunky)
+        T.True($"248a \"Update\" is offered to {version}, without the question about another set of mods", GtaInstallService.HasUpdate(s, GtaInstallService.BuildFunky)
             && !GtaInstallService.CrossesOwnMods(s, m5, g, GtaInstallService.BuildFunky) && !GtaInstallService.KeepOldAsCurrent(s, m5, g));
-        s.InstalledVersions[GtaInstallService.VersionKey(GtaInstallService.BuildFunky)] = "0.2.1";
-        T.True("248a ...and not to 0.2.1", !GtaInstallService.HasUpdate(s, GtaInstallService.BuildFunky));
+        s.InstalledVersions[GtaInstallService.VersionKey(GtaInstallService.BuildFunky)] = "0.2.2";
+        T.True("248a ...and not to 0.2.2", !GtaInstallService.HasUpdate(s, GtaInstallService.BuildFunky));
         if (!had) File.Delete(cache);
         var before = Snap();
         var r = Sw(g, GtaInstallService.BuildFunky, () => Plan(false), dl);
         var after = Snap();
         T.True("248b the update goes in", r.Done, string.Join("; ", r.Errors));
-        T.Is("248c exactly the three fixed plugins change; garage, homes, cars and settings stay byte for byte",
+        T.Is("248c exactly the fixed plugins change; garage, homes, cars and settings stay byte for byte",
             string.Join(", ", before.Keys.Union(after.Keys).Where(k => before.GetValueOrDefault(k) != after.GetValueOrDefault(k)).Select(k => Path.GetFileName(k)!).OrderBy(x => x, StringComparer.Ordinal)),
-            "FunkyGarage.dll, FunkyHomes.dll, FunkyMyRide.dll");
+            changed);
+        T.Is("248d the HUD key: F12 moves to F10, the player's own key stays", HudKey(), hudKey ?? "F10");
     }
 
     // ---------------------------------------------------------------- 113: a merge reads its own mod's archive
@@ -809,7 +822,7 @@ public static class GtaTests
         var pc = GtaInstallService.PlanFor(s, g, dl, cb, 0); var pf = GtaInstallService.PlanFor(s, g, dl, fb, 0);
         T.True("116f \"Current\" shows the mods of the old list, Funky's card the new one with our own mods",
             pc?.Main.ListVersion == "0.1.0" && !pc.Install.Any(x => x.Id.StartsWith("Funky", StringComparison.Ordinal))
-            && pf?.Main.ListVersion == "0.2.1" && pf.Install.Any(x => x.Id.StartsWith("Funky", StringComparison.Ordinal)), $"{pc?.Main.ListVersion} / {pf?.Main.ListVersion}");
+            && pf?.Main.ListVersion == "0.2.2" && pf.Install.Any(x => x.Id.StartsWith("Funky", StringComparison.Ordinal)), $"{pc?.Main.ListVersion} / {pf?.Main.ListVersion}");
         // the new build goes in by switching: the old one waits whole
         var ng = Path.Combine(dl, "ng.zip");
         Zip(ng, ("CombatTweaksNG/CombatTweaksNG.asi", "ng asi"), ("CombatTweaksNG/CombatTweaksNG.ini", "[Menu]\nKey = F7\n"));
@@ -839,7 +852,7 @@ public static class GtaTests
         T.True("116j ...and no question: with NVE the set of mods is the old one", !GtaInstallService.CrossesOwnMods(s4, m, g4, fb));
         var cat = BuildChoiceTests.CatalogLists();
         T.Is("116k the catalog: the step to our own mods is marked for GTA V, Atomic Nights and Nova Nights", string.Join(" ", cat.Where(x => x.OwnModsFrom.Length > 0).Select(x => x.Id + "=" + x.OwnModsFrom)), "fallout4=0.1.8 starfield=0.2.1 gta5=0.2.0");
-        T.True("116k ...and the builds' versions now (GTA: of its main list); 27.12 Nova Nights 0.2.2, the step stays at 0.2.1", cat.First(x => x.Id == "fallout4").Version == "0.1.8" && cat.First(x => x.Id == "starfield").Version == "0.2.2" && pf?.Main.ListVersion == "0.2.1");
+        T.True("116k ...and the builds' versions now (GTA: of its main list); 28.12 Nova Nights 0.2.3, the step stays at 0.2.1", cat.First(x => x.Id == "fallout4").Version == "0.1.9" && cat.First(x => x.Id == "starfield").Version == "0.2.3" && pf?.Main.ListVersion == "0.2.2");
     }
 
     private static void Clean(string data)

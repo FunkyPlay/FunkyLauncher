@@ -96,7 +96,17 @@ public static class GtaFirstRun
             restart();
             AppLog.Write("gta first start: asked for the second start");
             using var p = await FindGameAsync(game, ComeUp, Theirs);
-            if (p != null) { AppLog.Write("gta first start: the game is running again"); return; }
+            if (p != null)
+            {
+                AppLog.Write("gta first start: the game is running again");
+                var again = DateTime.Now;
+                await p.WaitForExitAsync();
+                // the second start fell over in the same place: the launcher does not try a third time, it says what to do
+                if (Theirs() || DateTime.Now - again > EarlyExit || !CrashedInInit(again)) return;
+                AppLog.Write("gta first start: the second start crashed in System Init too, told the player");
+                Tell("gta.firstrun.again");
+                return;
+            }
         }
         catch (Exception ex) { AppLog.Write("gta first start: the second start failed: " + ex.Message); }
         if (Theirs()) return;
@@ -112,7 +122,7 @@ public static class GtaFirstRun
         {
             try
             {
-                if (key != "gta.firstrun.failed") { ScreenToast.Message(Loc.T("gta.firstrun.title"), Loc.T(key)); return; }
+                if (key == "gta.firstrun.text") { ScreenToast.Message(Loc.T("gta.firstrun.title"), Loc.T(key)); return; }
                 // a minimized launcher would hide a window it owns
                 var main = Application.Current.MainWindow;
                 Dialog.Show(main is { IsVisible: true } && main.WindowState != WindowState.Minimized ? main : null,

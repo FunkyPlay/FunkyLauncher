@@ -4,7 +4,7 @@
   "addonId": "fallout4-ru",
   "aiTranslated": true,
   "listVersion": "0.1.0",
-  "forMainVersion": "0.1.8",
+  "forMainVersion": "0.1.9",
   "forGameVersion": "1.11.240",
   "draft": true,
   "generated": "2026-11-17",
@@ -3462,6 +3462,7 @@
     {
       "id": "RU - Sim Settlements 2 - ALL Chapters  - RU - Sim Settlements 2 Chapter 1 RU",
       "modFolder": "RU - Sim Settlements 2 - ALL Chapters  - RU - Sim Settlements 2 Chapter 1 RU",
+      "author": "beowulfmax",
       "forMod": [
         "Sim Settlements 2"
       ],
@@ -3494,6 +3495,7 @@
     {
       "id": "RU - Sim Settlements 2 - ALL Chapters  - RU - Sim Settlements 2 Chapter 2 RU",
       "modFolder": "RU - Sim Settlements 2 - ALL Chapters  - RU - Sim Settlements 2 Chapter 2 RU",
+      "author": "beowulfmax",
       "forMod": [
         "Sim Settlements 2 - Chapter 2"
       ],
@@ -3526,6 +3528,7 @@
     {
       "id": "RU - Workshop Plus - Russian",
       "modFolder": "RU - Workshop Plus - Russian",
+      "author": "stone",
       "forMod": [
         "Workshop Plus"
       ],
@@ -3558,6 +3561,7 @@
     {
       "id": "RU - Player Comments and Head Tracking - RU",
       "modFolder": "RU - Player Comments and Head Tracking - RU",
+      "author": "NiBlockGames",
       "forMod": [
         "Player Comments and Head Tracking"
       ],

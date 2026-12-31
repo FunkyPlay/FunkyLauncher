@@ -21,6 +21,11 @@ public sealed class GameInfo
 /// <summary>Everything the launcher checks before installing.</summary>
 public static class SystemCheck
 {
+    /// <summary>(support, player 117): Starfield and Fallout 4 from the Microsoft Store: the script extender does not work with
+    /// that copy, and it says no version of itself ("0.0.0, update the game" sent the player nowhere).</summary>
+    public static bool StoreCopy(Modlist ml, string gamePath) =>
+        ml.Mo2IniName.Length > 0 && ReportSummary.Store(gamePath) == ReportSummary.MicrosoftStore;
+
     /// <summary>Support 08.12: a game newer than the modlist gets its own hint ("update the game" was wrong for 2.51).</summary>
     private static string VersionHint(Modlist ml, string have) =>
         OtherForVersion(ml, have) is { } other ? OtherHint(ml, have, other)
@@ -121,9 +126,12 @@ public static class SystemCheck
             return new GameInfo { Version = GameSearch.VersionOf(ml, System.IO.Path.Combine(picked, ml.GameExePath)), Path = System.IO.Path.GetFullPath(picked).TrimEnd('\\') };
         GameInfo? found = null;
         try { found = await FindGameAsync(ml.Game, token); } catch (OperationCanceledException) { throw; } catch { }
-        if (found != null || string.IsNullOrEmpty(ml.GameExe)) return found;
+        if (string.IsNullOrEmpty(ml.GameExe)) return found;
+        if (found != null && (ml.GameVersion.Length == 0 || LaunchWatcher.SameGameVersion(found.Version, ml.GameVersion))) return found;
         // 0.1.19: the known places and the usual folders on every drive (by the exe and its version, the right version first)
         var copies = await Task.Run(() => GameSearch.All(ml), token);
+        // the store's copy is of another version and there is one of the modlist's own: that one (2.5 and 2.51 on one PC)
+        if (found != null) return copies.FirstOrDefault(c => LaunchWatcher.SameGameVersion(c.Version, ml.GameVersion)) is { } fit ? new GameInfo { Version = fit.Version, Path = fit.Dir } : found;
         return copies.FirstOrDefault() is { } g ? new GameInfo { Version = g.Version, Path = g.Dir } : null;
     }
 
@@ -295,7 +303,9 @@ public static class SystemCheck
             if (GameFolders.Picked(ml) == null && await Task.Run(() => GameSearch.All(ml), token) is { Count: > 1 } copies)
                 items.Add(new CheckItem(CheckState.Warning, Loc.F("check.game.copies", copies.Count, ml.Game), Loc.F("check.game.copies.hint", game.Path, game.Version),
                     Copies: copies));
-            if (!string.IsNullOrEmpty(ml.GameVersion))
+            if (StoreCopy(ml, game.Path))
+                items.Add(new CheckItem(CheckState.Error, Loc.F("check.msstore", ml.Game), Loc.T("check.msstore.hint"), Short: Loc.T("check.short.version")));
+            else if (!string.IsNullOrEmpty(ml.GameVersion))
                 items.Add(LaunchWatcher.SameGameVersion(game.Version, ml.GameVersion)
                     ? new CheckItem(CheckState.Ok, Loc.F("check.version.ok", game.Version))
                     : new CheckItem(CheckState.Error, Loc.F("check.version.no", game.Version, ml.GameVersion), VersionHint(ml, game.Version), Short: Loc.T("check.short.version")));
@@ -441,6 +451,7 @@ public static class SystemCheck
             throw new GameCheckException(Loc.T("inst.wj.overinstall"));
         if (game == null)
             throw new GameCheckException(Loc.F("check.game.no", ml.Game) + ". " + Loc.T("check.game.hint"));
+        if (StoreCopy(ml, game.Path)) throw new GameCheckException(Loc.F("check.msstore", ml.Game) + ". " + Loc.T("check.msstore.hint"));
         if (!string.IsNullOrEmpty(ml.GameVersion) && !LaunchWatcher.SameGameVersion(game.Version, ml.GameVersion))
             throw new GameCheckException(Loc.F("check.version.no", game.Version, ml.GameVersion) + ". " + VersionHint(ml, game.Version));
         if (ml.Dlcs is { Count: > 0 })

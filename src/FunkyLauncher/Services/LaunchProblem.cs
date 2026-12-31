@@ -3,7 +3,7 @@ using FunkyLauncher.Core;
 
 namespace FunkyLauncher.Services;
 
-public enum ProblemReason { MissingFiles, CrashReport, Unknown }
+public enum ProblemReason { MissingFiles, ModsNotLoaded, ForeignMods, CrashReport, Unknown }
 
 /// <summary>What the "game did not start" window says and its one main button.</summary>
 public sealed record ProblemDiagnosis(ProblemReason Reason, string Text, Views.ProblemChoice Main);
@@ -15,11 +15,19 @@ public sealed record ProblemDiagnosis(ProblemReason Reason, string Text, Views.P
 /// </summary>
 public static class LaunchProblem
 {
-    public static ProblemDiagnosis Diagnose(LaunchReport report, IReadOnlyList<string> missing)
+    /// <summary>A crash this soon after the start is a loading one: mods in the game folder come into question.</summary>
+    internal static readonly TimeSpan QuickEnd = TimeSpan.FromMinutes(3);
+
+    public static ProblemDiagnosis Diagnose(LaunchReport report, IReadOnlyList<string> missing, IReadOnlyList<string>? foreign = null)
     {
         if (missing.Count > 0)
             return new(ProblemReason.MissingFiles, Loc.F("problem.why.files", missing.Count, string.Join(", ", missing.Take(3)) + (missing.Count > 3 ? "…" : "")),
                 Views.ProblemChoice.Repair);
+        // the game ran, but the mod loader did nothing in this run
+        if (report.ModsLoaded == false) return new(ProblemReason.ModsNotLoaded, Loc.T("problem.why.notloaded"), Views.ProblemChoice.Report);
+        // a quick end with mods of the player's own in the game folder: their names, with "maybe"
+        if (foreign is { Count: > 0 } && report.RunTime < QuickEnd)
+            return new(ProblemReason.ForeignMods, Loc.F("problem.why.foreign", string.Join(", ", foreign.Take(3)) + (foreign.Count > 3 ? "…" : "")), Views.ProblemChoice.Report);
         if (report.CrashFile != null) return new(ProblemReason.CrashReport, Loc.T("problem.why.crash"), Views.ProblemChoice.Report);
         return new(ProblemReason.Unknown, Loc.T("problem.why.none"), Views.ProblemChoice.Report);
     }

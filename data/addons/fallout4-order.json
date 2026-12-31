@@ -7,7 +7,7 @@
     "dicts": [
       {
         "path": "files/fallout4/names-ru.tsv",
-        "sha256": "2105b3ac007dddb4b8d57bd002e8f166f12871c8098f2226292ea39dabebf22d"
+        "sha256": "c8f3d2a7607e2e56b5e4a76fe941a6207b6c3e22337f2879f737b436835f6f88"
       },
       {
         "path": "files/fallout4/names-ru-cdante.tsv",
@@ -16,67 +16,67 @@
     ],
     "credits": [
       {
-        "mod": "русский перевод Sim Settlements 2, ставится как есть, без нашего перевода",
+        "mod": "русский перевод Sim Settlements 2, ставится как есть, без моего перевода",
         "author": "Beowulf (beowulfmax)",
         "url": "https://www.nexusmods.com/profile/beowulfmax/mods"
       },
       {
-        "mod": "русский перевод Heather Casdin, ставится как есть, без нашего перевода",
+        "mod": "русский перевод Heather Casdin, ставится как есть, без моего перевода",
         "author": "Djezendopus",
         "url": "https://www.nexusmods.com/fallout4/mods/59840"
       },
       {
-        "mod": "русские переводы Better Goodneighbor и Service Rifle, ставятся как есть, без нашего перевода",
+        "mod": "русские переводы Better Goodneighbor и Service Rifle, ставятся как есть, без моего перевода",
         "author": "buildanation",
         "url": "https://www.nexusmods.com/profile/buildanation/mods"
       },
       {
-        "mod": "русский перевод Outcasts and Remnants, ставится как есть, без нашего перевода",
+        "mod": "русский перевод Outcasts and Remnants, ставится как есть, без моего перевода",
         "author": "DeVViL1994",
         "url": "https://www.nexusmods.com/fallout4/mods/45832"
       },
       {
-        "mod": "русский перевод Cheat Terminal, ставится как есть, без нашего перевода",
+        "mod": "русский перевод Cheat Terminal, ставится как есть, без моего перевода",
         "author": "MrBeard8",
         "url": "https://www.nexusmods.com/fallout4/mods/109601"
       },
       {
-        "mod": "русский перевод Mutant Menagerie, ставится как есть, без нашего перевода",
+        "mod": "русский перевод Mutant Menagerie, ставится как есть, без моего перевода",
         "author": "NezertorcheaT",
         "url": "https://www.nexusmods.com/fallout4/mods/78968"
       },
       {
-        "mod": "русский перевод Better Locational Damage, ставится как есть, без нашего перевода",
+        "mod": "русский перевод Better Locational Damage, ставится как есть, без моего перевода",
         "author": "Kotin",
         "url": "https://www.nexusmods.com/fallout4/mods/89523"
       },
       {
-        "mod": "русский перевод In The Flesh, ставится как есть, без нашего перевода",
+        "mod": "русский перевод In The Flesh, ставится как есть, без моего перевода",
         "author": "Kandeha",
         "url": "https://www.nexusmods.com/fallout4/mods/78774"
       },
       {
-        "mod": "русский перевод Fusion City Rising, ставится как есть, без нашего перевода",
+        "mod": "русский перевод Fusion City Rising, ставится как есть, без моего перевода",
         "author": "cat-boy",
         "url": "https://www.nexusmods.com/fallout4/mods/41821"
       },
       {
-        "mod": "русский перевод Snap'n Build, ставится как есть, без нашего перевода",
+        "mod": "русский перевод Snap'n Build, ставится как есть, без моего перевода",
         "author": "VASABY",
         "url": "https://www.nexusmods.com/fallout4/mods/92279"
       },
       {
-        "mod": "русский перевод AK74M, ставится как есть, без нашего перевода",
+        "mod": "русский перевод AK74M, ставится как есть, без моего перевода",
         "author": "kopasov",
         "url": "https://www.nexusmods.com/fallout4/mods/92573"
       },
       {
-        "mod": "русский перевод True Storms, ставится как есть, без нашего перевода",
+        "mod": "русский перевод True Storms, ставится как есть, без моего перевода",
         "author": "MENTALNEKIT",
         "url": "https://www.nexusmods.com/fallout4/mods/69526"
       },
       {
-        "mod": "русские переводы Community Fixes Merged и Sons of Steel, ставятся как есть, без нашего перевода",
+        "mod": "русские переводы Community Fixes Merged и Sons of Steel, ставятся как есть, без моего перевода",
         "author": "NiBlockGames",
         "url": "https://www.nexusmods.com/fallout4/mods/95205"
       },
@@ -86,12 +86,12 @@
         "url": "https://www.nexusmods.com/fallout4/mods/9476"
       },
       {
-        "mod": "русский перевод America Rising 2, ставится как есть, без нашего перевода",
+        "mod": "русский перевод America Rising 2, ставится как есть, без моего перевода",
         "author": "IGorkaI",
         "url": "https://www.nexusmods.com/fallout4/mods/83848"
       },
       {
-        "mod": "русские переводы модов (Sidearms of the Wasteland, Ranger Power Armor, The Light Machine Gun, You And What Army 2, Backpacks of the Commonwealth, Player Comments and Head Tracking и др.), ставятся как есть, без нашего перевода",
+        "mod": "русские переводы модов (Sidearms of the Wasteland, Ranger Power Armor, The Light Machine Gun, You And What Army 2, Backpacks of the Commonwealth, Player Comments and Head Tracking и др.), ставятся как есть, без моего перевода",
         "author": "NiBlockGames",
         "url": "https://www.nexusmods.com/profile/NiBlockGames/mods"
       },
@@ -116,84 +116,89 @@
         "url": "https://www.nexusmods.com/fallout4/mods/16987"
       },
       {
-        "mod": "русский перевод Amazing FollowerTweaks, ставится как есть, без нашего перевода",
+        "mod": "русский перевод Amazing FollowerTweaks, ставится как есть, без моего перевода",
         "author": "n0fate666",
         "url": "https://www.nexusmods.com/fallout4/mods/100003"
       },
       {
-        "mod": "русский перевод Russian Assault Pack, ставится как есть, без нашего перевода",
+        "mod": "русский перевод Russian Assault Pack, ставится как есть, без моего перевода",
         "author": "Thompson228",
         "url": "https://www.nexusmods.com/fallout4/mods/71230"
       },
       {
-        "mod": "русский перевод Beards N' Staches, ставится как есть, без нашего перевода",
+        "mod": "русский перевод Beards N' Staches, ставится как есть, без моего перевода",
         "author": "BARRSSIK",
         "url": "https://www.nexusmods.com/fallout4/mods/110021"
       },
       {
-        "mod": "русский перевод Modern Military Pack, ставится как есть, без нашего перевода",
+        "mod": "русский перевод Modern Military Pack, ставится как есть, без моего перевода",
         "author": "hxntxihero",
         "url": "https://www.nexusmods.com/fallout4/mods/80680"
       },
       {
-        "mod": "русский перевод Commonwealth Cuts, ставится как есть, без нашего перевода",
+        "mod": "русский перевод Commonwealth Cuts, ставится как есть, без моего перевода",
         "author": "CookieDLC",
         "url": "https://www.nexusmods.com/fallout4/mods/84575"
       },
       {
-        "mod": "русский перевод Lots More Male Hairstyles, ставится как есть, без нашего перевода",
+        "mod": "русский перевод Lots More Male Hairstyles, ставится как есть, без моего перевода",
         "author": "Keshadion",
         "url": "https://www.nexusmods.com/fallout4/mods/106417"
       },
       {
-        "mod": "русский перевод West Tek Tactical Optics, ставится как есть, без нашего перевода",
+        "mod": "русский перевод West Tek Tactical Optics, ставится как есть, без моего перевода",
         "author": "SystemBreakdown",
         "url": "https://www.nexusmods.com/fallout4/mods/73055"
       },
       {
-        "mod": "русский перевод Ponytail Hairstyles by Azar, ставится как есть, без нашего перевода",
+        "mod": "русский перевод Ponytail Hairstyles by Azar, ставится как есть, без моего перевода",
         "author": "Koul99",
         "url": "https://www.nexusmods.com/profile/Koul99/mods"
       },
       {
-        "mod": "русский перевод K-9 Harness, ставится как есть, без нашего перевода",
+        "mod": "русский перевод K-9 Harness, ставится как есть, без моего перевода",
         "author": "Snoopy81S",
         "url": "https://www.nexusmods.com/fallout4/mods/28195"
       },
       {
-        "mod": "русский перевод Wall Pass-Through Power Conduits, ставится как есть, без нашего перевода",
+        "mod": "русский перевод Wall Pass-Through Power Conduits, ставится как есть, без моего перевода",
         "author": "Mi4ok",
         "url": "https://www.nexusmods.com/fallout4/mods/36293"
       },
       {
-        "mod": "русские переводы PRP, Blood Fixes, Companion Status HUD (MCM), ставятся как есть, без нашего перевода",
+        "mod": "русские переводы PRP, Blood Fixes, Companion Status HUD (MCM), ставятся как есть, без моего перевода",
         "author": "MrBeard8",
         "url": "https://www.nexusmods.com/profile/MrBeard8/mods"
       },
       {
-        "mod": "русские переводы Flutter Flicker Fixer и CSEP Detour, ставятся как есть, без нашего перевода",
+        "mod": "русские переводы Flutter Flicker Fixer и CSEP Detour, ставятся как есть, без моего перевода",
         "author": "pinaevsergey",
         "url": "https://www.nexusmods.com/profile/pinaevsergey/mods"
       },
       {
-        "mod": "русский перевод NPCs Use Items (MCM), ставится как есть, без нашего перевода",
+        "mod": "русский перевод NPCs Use Items (MCM), ставится как есть, без моего перевода",
         "author": "CosmoP1lot",
         "url": "https://www.nexusmods.com/fallout4/mods/80588"
       },
       {
-        "mod": "русский перевод FO4 High Heels System, ставится как есть, без нашего перевода",
+        "mod": "русский перевод FO4 High Heels System, ставится как есть, без моего перевода",
         "author": "JonnyBr0",
         "url": "https://www.nexusmods.com/fallout4/mods/72583"
       },
       {
-        "mod": "русский перевод Mod Configuration Menu (MCM), ставится как есть, без нашего перевода",
+        "mod": "русский перевод Mod Configuration Menu (MCM), ставится как есть, без моего перевода",
         "author": "outlndrr",
         "url": "https://www.nexusmods.com/fallout4/mods/44152"
       },
       {
-        "mod": "Transfer Settlements 2.22.2 (неофициальный ИИ-перевод FunkyPlay, по переводу пиши нам)",
+        "mod": "Transfer Settlements 2.22.2 (неофициальный ИИ-перевод FunkyPlay, по переводу пиши мне)",
         "author": "CDante",
         "url": "https://www.nexusmods.com/fallout4/mods/22442"
+      },
+      {
+        "mod": "Chinese Stealth Armor (неофициальный русский перевод FunkyPlay, сделан с помощью ИИ, об ошибках перевода пиши в поддержку, а не автору мода)",
+        "author": "Apalmemnom",
+        "url": "https://www.nexusmods.com/fallout4/mods/29091"
       }
     ]
   },
@@ -446,6 +451,9 @@
     "A Little Bit of Green (Realistic Touch of Green Edit)",
     "Militarized Minutemen",
     "Tumbajamba's Gunner Armor Collection",
+    "Chinese Stealth Armor - No AWKCR",
+    "Chinese Stealth Armor - 2K Textures",
+    "Chinese Stealth Armor",
     "NCR Ranger Veteran Armor",
     "West Tek Tactical Optics - Night Vision Thermal Vision Goggles and More",
     "Russian Assault Pack - SVD Dragunov - Saiga 12 - PP-19 Bizon - Stechkin APS - MP412 REX",
@@ -653,6 +661,7 @@
     "TrueStormsFO4-EarlierSunsetsNW.esp",
     "TrueStormsFO4-NukaWorld.esp",
     "TrueStormsFO4-FarHarbor-NukaWorld-Patch.esp",
+    "ApalCSA.esp",
     "InteriorsEnhanced-All-In-One.esp",
     "dD-Enhanced Blood Basic.esp",
     "AzarPonytailHairstyles.esp",

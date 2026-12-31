@@ -57,8 +57,8 @@ public sealed class ClipConsentWindow : Window
         root.Children.Add(new TextBlock { Text = T("Прислать видео", "Send a video"), FontSize = 22, FontWeight = FontWeights.Bold });
         root.Children.Add(new TextBlock
         {
-            Text = T("Клип уходит через нашего бота в Telegram: пришли его файлом с подписью «в ролик». Сначала прочитай условия и поставь галочку.",
-                     "The clip goes through our Telegram bot: send it as a file captioned \"for the video\". First read the terms and tick the box."),
+            Text = T("Клип уходит через бота @FunkyLauncherBot в Telegram: пришли его файлом с подписью «в ролик». Сначала прочитай условия и поставь галочку.",
+                     "The clip goes through the Telegram bot @FunkyLauncherBot: send it as a file captioned \"for the video\". First read the terms and tick the box."),
             FontSize = 13.5, Foreground = R("Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 14),
         });
 

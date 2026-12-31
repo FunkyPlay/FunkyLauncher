@@ -57,6 +57,21 @@ public static class PreInstall
         // whose folders are fine; the picture shows the screen, not this PC's rights
         if (Environment.GetEnvironmentVariable("FUNKYLAUNCHER_SANDBOX") == "1" && FunkyLauncher.Core.DevShots.On) return null;
         lock (Writable) if (Writable.Contains(d)) return null;
+        // (a player's log): a refusal may be over in a moment (an antivirus looking at the new file), so three tries
+        string? why = null;
+        for (var i = 1; i <= 3; i++)
+        {
+            if (i > 1) Thread.Sleep(RetryPause);
+            why = TryWrite(d, i);
+            if (why == null) return null;
+        }
+        return why;
+    }
+
+    internal static TimeSpan RetryPause = TimeSpan.FromMilliseconds(400);
+
+    private static string? TryWrite(string d, int attempt)
+    {
         var f = Path.Combine(d, $"funky-write-test-{Guid.NewGuid():N}.tmp");
         try
         {
@@ -71,7 +86,7 @@ public static class PreInstall
         catch (Exception ex) when (ex is UnauthorizedAccessException or IOException or System.Security.SecurityException)
         {
             try { if (File.Exists(f)) SafeFile.Delete(f); else if (Directory.Exists(f)) SafeFile.DeleteDir(f, false); } catch { }
-            AppLog.Write($"write test: {ReportMask.Text(d)}: {ex.GetType().Name}: {ReportMask.Text(ex.Message)}");
+            AppLog.Write($"write test, try {attempt}: {ReportMask.Text(d)}: {ex.GetType().Name}: {ReportMask.Text(ex.Message)}");
             return FunkyLauncher.Core.PlayerError.Reason(ex); // the player's language, not Windows' English
         }
     }

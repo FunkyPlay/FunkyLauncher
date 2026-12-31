@@ -20,13 +20,14 @@ public static class Hang
     private static int _ticks;
     private static bool _hadWindow;
     private static int _noWindow;
+    private static int _never;
     private static DateTime _firstPress;
     private static string? _restartId;
 
     public static void Start()
     {
         if (AppConfig.NexusEdition) return;
-        BuildTools.GameStarted += (_, pid) => { _pid = pid; _ticks = 0; _hadWindow = false; _noWindow = 0; Watch(); };
+        BuildTools.GameStarted += (_, pid) => { _pid = pid; _ticks = 0; _hadWindow = false; _noWindow = 0; _never = 0; Watch(); };
         BuildTools.GameExited += Exited;
         BuildTools.Add("hang", "↻", () => Ui.T("Зависла игра", "Game hung"),
             () => Ui.T("Игра не отвечает: двойное нажатие клавиши закроет её и запустит заново.", "The game doesn't respond: press the key twice to close it and start it again."),
@@ -64,11 +65,27 @@ public static class Hang
             BuildTools.Log($"the game's window has been gone for 30 s, its process pid {pid} is still there");
             BuildTools.Notify(Loc.T("hang.window.title"), Loc.F("hang.window.text", m.Game));
         }
+        if (NeverShown(window, _hadWindow, ref _never))
+        {
+            BuildTools.Log($"the game has shown no window for 5 min, its process pid {pid} is there");
+            BuildTools.Notify(Loc.T("hang.nowindow.title"), Loc.F("hang.nowindow.text", m.Game));
+        }
         _ticks = responding ? 0 : _ticks + 1;
         if (_ticks == 6) // ~30 s without an answer, told once per hang
+        {
+            BuildTools.Log($"the game has not answered for 30 s, pid {pid}");
             BuildTools.Notify(Ui.T("Игра не отвечает", "The game doesn't respond"),
                 Ui.T($"{m.Name}: если она не оживёт, нажми {KeyText} два раза: игра закроется и запустится снова. Несохранённое пропадёт.",
                      $"{m.Name}: if it doesn't come back, press {KeyText} twice: the game closes and starts again. Unsaved progress is lost."));
+        }
+    }
+
+    /// <summary>The game runs for 5 min (60 looks in a row) and has not opened a window once: told once. A modded start may
+    /// take minutes, so not sooner.</summary>
+    internal static bool NeverShown(bool? window, bool had, ref int looks)
+    {
+        looks = window == false && !had ? looks + 1 : 0;
+        return looks == 60;
     }
 
     /// <summary>A game that had a window has none for ~30 s (6 looks in a row) and is still there: told once. A game that has not

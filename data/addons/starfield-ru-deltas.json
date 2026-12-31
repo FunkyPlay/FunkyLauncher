@@ -3085,27 +3085,6 @@
    ]
   },
   {
-   "modFolder": "Simple Ship Crew Command Skill",
-   "plugin": "x2357simplecommandskill.esm",
-   "source": "af0d99b415252804eb42a3213dee5700113df37654d5f1b2fe5cbfb6c1f63e0d",
-   "result": "702e2b3596a42e90705981aa9d24e7c305f2f43b04d2967fc012d6194c4c4813",
-   "delta": "x2357simplecommandskill.esm.fprd",
-   "deltaSha256": "71ecc127b7f213a19b17d20c13c5b15838da363b2a123bb0246a78a52e60bf89",
-   "content": "aaba2f160b80ac29a42622480e30bfbfa562a5dee2612b87f281165578928946",
-   "more": [
-    {
-     "modFolder": "Segnet - Russian translation",
-     "file": "Strings/starfield_ru.STRINGS",
-     "sha256": "106bd648fd7067620097b659d393df4d498fbd48f7df8dc32adb1cd072518ef9"
-    },
-    {
-     "modFolder": "Segnet - Russian translation",
-     "file": "Strings/starfield_ru.DLSTRINGS",
-     "sha256": "a13c10a136b03ed4c3ef7a39725fd189d1aac4a23f277f462185c30a6ea44873"
-    }
-   ]
-  },
-  {
    "modFolder": "ENHANCE Slooty Flightsuit - Standalone Outfit. ESM (Light) - ZY1S Slooty Flightsuit",
    "plugin": "ZY1S_Slooty_Flightsuit.esm",
    "source": "17131468afa752057dfd01d934d58ee84b3f8646a35cb4ace4d994981981ceed",

@@ -252,7 +252,7 @@ public static class BuildChoiceTests
             "4139e263522ed30012eacc9e7ccb82b18fab371b094d76352ec52d97809067fa");
         T.True("68c ...LICENSE, EXCEPTIONS and the FunkyPlay change note next to it",
             new[] { "LICENSE", "EXCEPTIONS", "CHANGES-FunkyPlay.md" }.All(n => z.GetEntry(n) != null) && x.Install.Type == "copyAll" && x.Install.From == "");
-        T.True("68d ...the place for the open source address is in the data (empty until it is published)", x.SourceCode != null);
+        T.True("68d ...the open source address is in the data and in the note beside the DLL", x.SourceCode.Length > 0 && System.Text.Encoding.UTF8.GetString(Entry("CHANGES-FunkyPlay.md")).Contains(x.SourceCode));
     }
 
     /// <summary>which file came from the author's page, by its own name.</summary>
@@ -814,16 +814,16 @@ public static class BuildChoiceTests
         using var z = System.IO.Compression.ZipFile.OpenRead(Path.Combine(dir, "files", "neon-nights-251", "own.zip"));
         var names = z.Entries.Select(e => e.FullName).ToList();
         var funky = names.Where(n => n.StartsWith("mods/Funky")).Select(n => n.Split('/')[1]).Distinct().ToList();
-        T.Is("149k our 47 mods are in our files (FunkyStability since 22.12)", funky.Count, 47);
+        T.Is("149k our 62 mods are in our files (28.12)", funky.Count, 62);
         T.True("149l ...the ArchiveXL FunkyPlay build too (its dll), no debug file, no meta.ini, no leftovers",
             names.Any(n => n.StartsWith("mods/ArchiveXL ") && n.EndsWith("ArchiveXL.dll", StringComparison.OrdinalIgnoreCase))
             && !names.Any(n => n.EndsWith(".pdb", StringComparison.OrdinalIgnoreCase) || n.EndsWith("/meta.ini", StringComparison.OrdinalIgnoreCase) || n.Contains(".bak", StringComparison.OrdinalIgnoreCase) || n.Contains(".off_")));
-        T.Is("149m off by default: only Limited HUD", string.Join(" | ", order.ModlistOff), "Limited HUD 2592 (10.12)");
+        T.Is("149m off by default: only Limited HUD and Cyber Sight (30.12)", string.Join(" | ", order.ModlistOff.OrderBy(x => x, StringComparer.Ordinal)), "Cyber Sight 38193 0.5.0 | Limited HUD 2592 (10.12)");
 
         // (second message): our 43 mods are rows of the list; the service folders still come by themselves
         var bundled = packs["main"].GetProperty("mods").EnumerateArray().Where(m => m.GetProperty("install").GetProperty("type").GetString() == "bundled" && !m.TryGetProperty("forMod", out _)).Select(Folder).ToList();
-        T.True("149n our 47 mods are rows of the list (in the main pack, from our files), none of them a service folder",
-            bundled.Count == 47 && bundled.All(f => f.StartsWith("Funky") && funky.Contains(f)) && !order.OwnFolders.Any(f => f.StartsWith("Funky")), string.Join(", ", order.OwnFolders));
+        T.True("149n our 62 mods (and 2 small helpers) are rows of the list (in the main pack, from our files), none of them a service folder",
+            bundled.Count == 64 && funky.All(bundled.Contains) && bundled.All(f => names.Any(n => n.StartsWith("mods/" + f + "/"))) && !order.OwnFolders.Any(f => f.StartsWith("Funky")), string.Join(", ", order.OwnFolders));
         T.True("149o ...the service folders (archive order, settings) are still ours, always on; the Russian names only in the Russian pack",
             new[] { "Neon Nights - Archive Order", "Neon Nights - Defaults" }.All(order.OwnFolders.Contains) && !order.OwnFolders.Contains("Neon Nights - RU Names"));
         var about = JsonDocument.Parse(Text("neon-nights-251-about.json")).RootElement.GetProperty("mods");
@@ -882,7 +882,7 @@ public static class BuildChoiceTests
         var no18 = new Settings { AdultAnswer = "none" };
         var goes = ModChoices.WithoutAdult(nn);
         var gone251 = all251.Where(goes).Select(x => x.ModFolder).Distinct().ToList();
-        T.Is("157 \"Install without 18+\" leaves out the 25 folders of the Cyberpunk list (Dusty Atelier and MaxTac Suit 22.12)", gone251.Count, 25);
+        T.Is("157 \"Install without 18+\" leaves out the 42 folders of the Cyberpunk list (16 more shops and clothes 28.12, Tony Adult Store 2 29.12)", gone251.Count, 42);
         T.True("157b ...AMM, Lucy Romanced, Missing Persons and its translation among them",
             new[] { "Appearance Menu Mod 790", "Lucy Romanced Part 1", "Lucy Romanced Part 3", "Missing Persons - Fixer's Hidden Gems", "Russian translation for Missing Persons 5126" }
                 .All(n => gone251.Any(g => g.StartsWith(n))));
@@ -1081,7 +1081,7 @@ public static class BuildChoiceTests
     {
         T.Is("136 the branch read", OnlineData.Branch, "data3");
         T.True("136b the catalog and the lists come from data3's data folder, never from its root (the old launchers' one)",
-            OnlineData.CatalogUrl(OnlineData.Branch).EndsWith("/data3/data021/catalog2.json") && OnlineData.AddonsUrl.EndsWith("/data3/data021/addons/"));
+            OnlineData.CatalogUrl(OnlineData.Branch).EndsWith("/data3/data023/catalog2.json") && OnlineData.AddonsUrl.EndsWith("/data3/data023/addons/"));
         T.True("136b2 25.12: never the folder launcher 0.2.0 reads (its lists do not know the own mods that come inside 0.2.1)",
             OnlineData.DataFolder != OnlineData.DataFolder020 && !OnlineData.CatalogUrl(OnlineData.Branch).Contains("/data3/data/") && !OnlineData.AddonsUrl.Contains("/data3/data/"));
         {
@@ -1093,7 +1093,18 @@ public static class BuildChoiceTests
             var csproj = File.ReadAllText(Path.Combine(RepoRoot(), "src", "FunkyLauncher", "FunkyLauncher.csproj"));
             T.True("136j the launcher is built from data\\, not the root", csproj.Contains(@"..\..\data\catalog2.json") && !csproj.Contains(@"""..\..\addons") && !csproj.Contains(@"""..\..\catalog"));
         }
-        T.True("136c this launcher has its own cache, not data2's and not the one 0.2.0 keeps (data3)", OnlineData.CacheDir.EndsWith("data3-021") && !OnlineData.AddonsCache.Contains("data2"));
+        {
+            // a server with the folders of all launchers, each with its own version: what a launcher asks for is what it gets
+            var server = new Dictionary<string, string> { ["data/"] = "of 0.2.0", ["data021/"] = "of 0.2.1 and 0.2.2", ["data023/"] = "of 0.2.3" };
+            const string raw = "https://raw.githubusercontent.com/FunkyPlay/FunkyLauncher/data3/";
+            string Get(string url) => server.FirstOrDefault(x => url == raw + x.Key + "catalog2.json").Value ?? "404";
+            T.Is("136k launchers 0.2.1 and 0.2.2 (the address built into them) keep getting the old data", Get(raw + "data021/catalog2.json"), "of 0.2.1 and 0.2.2");
+            T.Is("136l this launcher gets the new data", Get(OnlineData.CatalogUrl(OnlineData.Branch)), "of 0.2.3");
+            T.True("136m its lists and its cache are not theirs either", !OnlineData.AddonsUrl.Contains("data021") && !OnlineData.CacheDir.EndsWith("-021") && OnlineData.DataFolder != OnlineData.DataFolder021);
+            var rb = File.ReadAllText(Path.Combine(RepoRoot(), "src", "FunkyLauncher", "Services", "ModlistRollback.cs"));
+            T.True("136n going back: the lists of the versions from 0.2.1 and 0.2.2 are looked for in their folder too", rb.Contains("OnlineData.DataFolder021), (OnlineData.Data3, OnlineData.DataFolder)"));
+        }
+        T.True("136c this launcher has its own cache, not data2's and not the one 0.2.0 keeps (data3)", OnlineData.CacheDir.EndsWith("data3-023") && !OnlineData.AddonsCache.Contains("data2"));
         var src = Path.Combine(AppConfig.DataDir, "data-source.txt");
         var had = File.Exists(src) ? File.ReadAllText(src) : null;
         try
@@ -1248,7 +1259,7 @@ public static class BuildChoiceTests
                 && JsonDocument.Parse(File.ReadAllText(order)).RootElement.GetProperty("modlistId").GetString() == x.Id);
         }
         var m = lists.First(x => x.Id == "starfield");
-        T.Is("130a Starfield in the catalog: Funky's build with 11 own mods (25.12)", m.Version, "0.2.2");
+        T.Is("130a Starfield in the catalog: Funky's build with 11 own mods (25.12)", m.Version, "0.2.3");
         T.True("130b Starfield: sexualThemes false (nudity and revealing clothes)", m.SexualThemes == false);
         foreach (var k in new[] { "adult", "hd", "heavy", "high" }) { var c = Path.Combine(OnlineData.AddonsCache, $"starfield-{k}.json"); if (File.Exists(c)) File.Delete(c); }
         Directory.CreateDirectory(OnlineData.AddonsCache);
@@ -1265,7 +1276,7 @@ public static class BuildChoiceTests
             foreach (var d0 in new[] { dir, funkyDir }) if (Directory.Exists(d0)) FunkyLauncher.Tests.Held.DeleteDir(d0, true);
             // a new player
             s.InstallDirs["starfield"] = Path.Combine(data, "sf-new");
-            T.Is("130c new player: Starfield's list is Funky's build", Addons.Base("starfield")?.ListVersion, "0.2.2");
+            T.Is("130c new player: Starfield's list is Funky's build", Addons.Base("starfield")?.ListVersion, "0.2.3");
             T.True("130d new player: 18+ inside the build, no 18+ add-on, no HD / High / Ultra of 0.1.4",
                 ModChoices.AdultInBuild(m) && new[] { "adult", "hd", "heavy", "high" }.All(k => Addons.OfKind("starfield", k) == null));
             T.True("130e new player: the build cards", ModChoices.HasChoice(m));
@@ -1303,7 +1314,7 @@ public static class BuildChoiceTests
             s.MarkInstalled(m, dir, "0.1.4", notify: false);
             // "Funky's build": installed beside it, by the new lists; back on "Current", the 0.1.4 lists again
             SeparateBuild.Begin(s, m, SeparateBuild.Funky, funkyDir, null);
-            T.Is("130k has 0.1.4: \"Funky's build\" installs the new lists", Addons.Base("starfield")?.ListVersion, "0.2.2");
+            T.Is("130k has 0.1.4: \"Funky's build\" installs the new lists", Addons.Base("starfield")?.ListVersion, "0.2.3");
             SeparateBuild.Back(s, m);
             T.True("130l has 0.1.4: back on \"Current\" with its 0.1.4 lists", SeparateBuild.Active(s, m) == SeparateBuild.Current
                 && s.InstallDir(m) == dir && Addons.Base("starfield")?.ListVersion == "0.1.4");
@@ -2877,12 +2888,12 @@ public static class BuildChoiceTests
         var mods = Addons.All(id).SelectMany(a => a.Mods).Select(x => x.ModFolder).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var ru = Addons.RuDeltas(id)!;
         var seps = order.Modlist.Where(f => f.EndsWith("_separator")).ToList();
-        T.Is("197d 2.51: 557 mods of the checked profile (Footstep Sounds Fix 2.51 off; our three Russian translations, FunkyStability and 7 translations from Nexus in since 22.12; Radial Menu Upgrade out 22.12, Funky), our HUD Painter settings apart, 18 separators", $"{order.Modlist.Count - seps.Count} {seps.Count}", "580 18");
+        T.Is("197d 2.51: Funky's build of 28.12 without Talia and Cyber Sight of 30.12 (off), 18 separators", $"{order.Modlist.Count - seps.Count} {seps.Count}", "767 18");
         NeedsAndFollows251(id, order);
         T.Is("197e ...each line is a mod, an always-on folder of ours or the translation made on the PC",
             string.Join(" | ", order.Modlist.Except(seps).Where(f => !mods.Contains(f) && !order.OwnFolders.Contains(f) && f != ru.Folder)), "");
         T.Is("197f ...and no mod is outside the order", string.Join(" | ", mods.Concat(order.OwnFolders).Where(f => !order.Modlist.Contains(f))), "");
-        T.True("197g our Russian Bounty Contracts stands right above the author's mod", order.Modlist.IndexOf(ru.Folder) is >= 0 and var at && order.Modlist[at + 1] == ru.Files[0].ModFolder);
+        T.True("197g our Russian texts stand above every mod they are for", order.Modlist.IndexOf(ru.Folder) is >= 0 and var at && ru.Files.All(f => order.Modlist.IndexOf(f.ModFolder) > at));
         var never = new[] { "Talia", "DreamVoice", "RU Voice from 2.50", "FunkyCrowdFix", "FunkyOutfitGuard", "FunkyThirdPerson", "FunkyNoShorts", "Audioware" };
         T.Is("197h what players never get is not in it", string.Join(" | ", order.Modlist.Where(f => never.Any(n => f.Contains(n, StringComparison.OrdinalIgnoreCase)))), "");
         var en = new Settings { AdultAnswer = "full" }; en.ModlistLang[id] = "en";
@@ -2893,6 +2904,26 @@ public static class BuildChoiceTests
         T.True("197i the English modlist is without the Russian pack", !AddonService.Prefs(en, ruPack).On || !ruPack.Mods.Any(want));
         using var z = System.IO.Compression.ZipFile.OpenRead(Path.Combine(RepoRoot(), "data", "addons", "files", id, "own.zip"));
         T.Is("197j the Bounty Contracts files are not in our own files: only the difference goes out", string.Join(" | ", z.Entries.Where(e => e.FullName.Contains("Bounty", StringComparison.OrdinalIgnoreCase)).Select(e => e.FullName).Take(3)), "");
+        // the mods' settings only for a new player: laid once, never over a file that is there, never by the later steps
+        var inst = Path.Combine(AppConfig.DataDir, "start-settings"); if (Directory.Exists(inst)) Held.DeleteDir(inst, true);
+        var ini = Path.Combine(inst, "overwrite", "red4ext", "plugins", "mod_settings", "user.ini"); var errs = new List<string>();
+        var wasLocal = Environment.GetEnvironmentVariable("FUNKYLAUNCHER_ADDONS_LOCAL"); Environment.SetEnvironmentVariable("FUNKYLAUNCHER_ADDONS_LOCAL", RepoRoot());
+        NexusInstallService.ApplyOwnFiles(inst, order, errs);
+        T.True("244 an update or a reinstall never lays the settings", !File.Exists(ini) && errs.Count == 0, string.Join("; ", errs));
+        NexusInstallService.StartSettings(inst, order, errs);
+        T.True("244a a new player gets them", File.Exists(ini) && File.ReadAllLines(ini).Count(l => l.StartsWith('[')) == 91 && errs.Count == 0, string.Join("; ", errs));
+        File.WriteAllText(ini, "mine");
+        NexusInstallService.StartSettings(inst, order, errs); NexusInstallService.ApplyOwnFiles(inst, order, errs);
+        T.Is("244b the player's own file stays", File.ReadAllText(ini), "mine");
+        // (the check of the update to 0.2.3): a translation waits for its mod: the mod's archive may still be in the manual window
+        var ps = new Settings { AdultAnswer = "full" }; ps.ModlistLang[id] = "ru"; ps.InstallDirs[id] = inst; ps.LevelsConverted.Add(id);
+        ModChoices.SyncPacks(ps, m); AddonService.Prefs(ps, ruPack).On = true;
+        const string tr = "Stats Screen Unlocked RU (FunkyPlay 25.12)", its = "Stats Screen Unlocked 40222 1.0.1";
+        string Line() { Mo2Profile.Write(ps, m, order, full: true); return File.ReadAllLines(Path.Combine(Mo2Profile.ProfileDir(ps, m), "modlist.txt")).Single(l => l.EndsWith(tr))[..1]; }
+        Directory.CreateDirectory(Path.Combine(inst, "mods", tr));
+        var alone = Line(); Directory.CreateDirectory(Path.Combine(inst, "mods", its));
+        T.Is("244c a translation is off until its mod is on the disk, on by itself after that", alone + Line(), "-+");
+        Environment.SetEnvironmentVariable("FUNKYLAUNCHER_ADDONS_LOCAL", wasLocal); Held.DeleteDir(inst, true);
     }
 
     /// <summary>204: a script that calls a mod that is not there breaks the scripts of every mod. So what needs a
@@ -2920,7 +2951,7 @@ public static class BuildChoiceTests
         foreach (var (mod, bring) in new (string, string[])[]
                  {
                      ("Mayo Virtual Atelier", new[] { "Virtual Atelier 2987", "AVA_Output" }), ("Veegee Shop 3", new[] { "Virtual Atelier 2987" }), ("HUD Painter 14935", new[] { "Neon Nights - Defaults HUD Painter" }),
-                     ("Merc Protocol - Perk Gameplay Expansion 26751", new[] { "Custom Perk Framework", "Merc Protocol - Perk Gameplay Expansion_RU" }),
+                     ("Merc Protocol - Perk Gameplay Expansion 26751", new[] { "Custom Perk Framework 26771", "Merc Protocol - Perk Gameplay Expansion_RU" }),
                      ("Sonora Apex 25999", new[] { "FunkyVoice 1." }), ("Project Capricorn 36701", new[] { "FunkyVoice 1.", "FunkyVoice Capricorn", "Project Capricorn RU" }),
                      ("The Grid 34592", new[] { "The Grid RU" }), ("Time Dilation Overhaul 4931", new[] { "Time Dilation Overhaul RU" }),
                  })

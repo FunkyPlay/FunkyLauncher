@@ -1,0 +1,1000 @@
+{
+  "modlistId": "gta5",
+  "schema": 1,
+  "gpu": {
+    "vramGb": [
+      6,
+      12
+    ],
+    "gameMinVramGb": 4,
+    "minVramGb": 8,
+    "laptopDrop": true,
+    "high": [
+      "RTX 2070",
+      "RTX 2080",
+      "RTX 30",
+      "RTX 40",
+      "RTX 50",
+      "RX 5700 XT",
+      "RX 6600 XT",
+      "RX 6650",
+      "RX 67",
+      "RX 68",
+      "RX 69",
+      "RX 7",
+      "RX 9",
+      "Arc A750",
+      "Arc A770",
+      "Arc B5"
+    ],
+    "mid": [
+      "GTX 1060",
+      "GTX 1070",
+      "GTX 1080",
+      "GTX 16",
+      "RTX 2050",
+      "RTX 2060",
+      "RTX 3050",
+      "RX 570",
+      "RX 580",
+      "RX 590",
+      "RX 5500",
+      "RX 5600",
+      "RX 5700",
+      "RX 6400",
+      "RX 6500",
+      "RX 6600",
+      "Arc A380",
+      "Arc A5"
+    ],
+    "low": [
+      "GT 1030",
+      "GTX 7",
+      "GTX 9",
+      "GTX 1050",
+      "RX 460",
+      "RX 550",
+      "RX 560",
+      "Arc A310",
+      "Radeon Graphics",
+      "UHD Graphics",
+      "Iris"
+    ],
+    "laptopKeep": [
+      "GTX 16",
+      "RTX 2050",
+      "RTX 2060",
+      "RTX 3050",
+      "RTX 3070",
+      "RTX 3080",
+      "RTX 40",
+      "RTX 50"
+    ]
+  },
+  "cpu": [
+    {
+      "threads": 6,
+      "ramGb": 16,
+      "intelGen": 9,
+      "ryzen": 3000
+    },
+    {
+      "threads": 12,
+      "ramGb": 32,
+      "intelGen": 12,
+      "ryzen": 5000
+    }
+  ],
+  "steps": {
+    "Addon Carpack V1 NVE": {
+      "g": 3,
+      "p": 2,
+      "load": [
+        3,
+        1,
+        1,
+        2
+      ]
+    },
+    "Addon Carpack V2 NVE": {
+      "g": 3,
+      "p": 3,
+      "load": [
+        3,
+        1,
+        1,
+        3
+      ]
+    },
+    "Army Chaos": {
+      "load": [
+        0,
+        2,
+        2,
+        1
+      ]
+    },
+    "Bare Minimum": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "Benny's Motor Works Revamped": {
+      "load": [
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    "Better Fist Fighting": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "needs": [
+        "Simple Mods Loader",
+        "TweaksV"
+      ]
+    },
+    "Better Vehicle Deformation": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "BusinessV Enhanced": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "Camera Shake (DrunkShake)": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Clarity + PPFX Bloom": {
+      "g": 3,
+      "safe": true,
+      "look": true,
+      "load": [
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    "Collectibles on Map and Radar": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "Combat Tweaks Evolved": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "Dispatch V FEAR Edition": {
+      "p": 2,
+      "load": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "needs": [
+        "Simple Mods Loader",
+        "TweaksV"
+      ]
+    },
+    "Drive V": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Dynamic Traffic Colors": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "E.R.O (NVE)": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "E.R.O (standard)": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "Simple Mods Loader",
+        "TweaksV"
+      ]
+    },
+    "Fronts and Rivals": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "Fumes": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "FunkyArmy": {
+      "safe": true,
+      "load": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyBlinkers": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyBrakeHold": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyBusiness": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyCamShake": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyCarjack": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyCollect": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced",
+        "LemonUI"
+      ]
+    },
+    "FunkyCombat": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyCop": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced",
+        "LemonUI"
+      ]
+    },
+    "FunkyCrew": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyDispatch": {
+      "safe": true,
+      "load": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyDrive": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced",
+        "LemonUI"
+      ]
+    },
+    "FunkyFists": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyFuel": {
+      "safe": true,
+      "load": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyGarage": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced",
+        "LemonUI"
+      ]
+    },
+    "FunkyHomes": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced",
+        "LemonUI"
+      ]
+    },
+    "FunkyHud": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyKeepEngine": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyMyRide": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyNeeds": {
+      "safe": true,
+      "load": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced",
+        "LemonUI"
+      ]
+    },
+    "FunkyRumble": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkySilencer": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkySpeedo": {
+      "safe": true,
+      "load": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyTaxi": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyTrafficColors": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "FunkyTrainer": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced",
+        "LemonUI"
+      ]
+    },
+    "FunkyTurf": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced",
+        "LemonUI"
+      ]
+    },
+    "FunkyWounds": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "GTA 5 HUD Toggle": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "GTA SPA II": {
+      "load": [
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    "GTA VI Inspired HUD": {
+      "load": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "Immersive Vehicle Entry": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "Keep It Running": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "LemonUI": {
+      "load": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced"
+      ]
+    },
+    "LSPatrol": {
+      "load": [
+        0,
+        0,
+        2,
+        1
+      ]
+    },
+    "Malone's Car Add-on Pack": {
+      "g": 3,
+      "p": 2,
+      "load": [
+        3,
+        1,
+        1,
+        2
+      ]
+    },
+    "NaturalVision Enhanced": {
+      "g": 3,
+      "p": 2,
+      "look": true,
+      "load": [
+        3,
+        3,
+        2,
+        3
+      ]
+    },
+    "Ped Damage Overhaul V": {
+      "load": [
+        0,
+        0,
+        2,
+        1
+      ]
+    },
+    "Persistence Pro": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "Police Pack": {
+      "g": 3,
+      "load": [
+        2,
+        1,
+        0,
+        1
+      ]
+    },
+    "Premium Deluxe Motorsport Revamped": {
+      "load": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "needs": [
+        "ScriptHookVDotNet Enhanced",
+        "LemonUI"
+      ]
+    },
+    "prod80 effects": {
+      "g": 3,
+      "safe": true,
+      "look": true,
+      "load": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "qUINT": {
+      "g": 3,
+      "safe": true,
+      "look": true,
+      "load": [
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    "Rampage Trainer": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "Real California Architecture": {
+      "g": 3,
+      "p": 2,
+      "look": true,
+      "load": [
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    "Real LA Peds Overhaul (pack only)": {
+      "g": 3,
+      "p": 2,
+      "load": [
+        3,
+        1,
+        1,
+        1
+      ]
+    },
+    "Real Petrol": {
+      "g": 3,
+      "look": true,
+      "load": [
+        2,
+        1,
+        0,
+        1
+      ]
+    },
+    "Real vehicles (NVE_vehicles)": {
+      "g": 3,
+      "p": 2,
+      "load": [
+        3,
+        1,
+        1,
+        2
+      ]
+    },
+    "Realistic Guns Sounds": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "Recruit Pedestrians": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "ReShade Legacy effects": {
+      "g": 3,
+      "safe": true,
+      "look": true,
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ReShade Standard effects": {
+      "g": 3,
+      "safe": true,
+      "look": true,
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "RL ENHANCED preset": {
+      "g": 3,
+      "safe": true,
+      "look": true,
+      "load": [
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    "RumblePlus": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Satellite Map": {
+      "g": 2,
+      "safe": true,
+      "load": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "needs": [
+        "Simple Mods Loader",
+        "TweaksV"
+      ]
+    },
+    "Script Hook V": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "ScriptHookVDotNet Enhanced": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "Script Hook V"
+      ]
+    },
+    "Simple Mods Loader": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "needs": [
+        "TweaksV"
+      ]
+    },
+    "Simple Mods Loader (as ASI, with NVE)": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "Simple Taxi Missions": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "Sound Pack for GTA V Enhanced": {
+      "safe": true,
+      "load": [
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    "STEAVN Blinkers": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "STEAVN Vehicle HUD": {
+      "load": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "Stop Reversing While Braking": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Swap Main Ride": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Swap Main Ride .ini": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "SweetFX": {
+      "g": 3,
+      "safe": true,
+      "look": true,
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Toggle Suppressor FX": {
+      "load": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "TweaksV": {
+      "load": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "needs": [
+        "Script Hook V"
+      ]
+    },
+    "Urban Car Pack": {
+      "g": 3,
+      "p": 2,
+      "load": [
+        3,
+        1,
+        1,
+        3
+      ]
+    }
+  }
+}

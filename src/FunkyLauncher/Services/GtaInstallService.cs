@@ -356,6 +356,14 @@ public static partial class GtaInstallService
         return null;
     }
 
+    /// <summary>The file is the very archive the list was made with (no checksum in the list: any is taken, as before).</summary>
+    internal static bool IsUserArchive(Mod x, string file)
+    {
+        if (x.UserArchive is not { Sha256.Length: > 0 } u) return true;
+        using var f = File.OpenRead(file);
+        return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(f)).Equals(u.Sha256, StringComparison.OrdinalIgnoreCase);
+    }
+
     /// <summary>Every file the mod is known by lies in the set-aside build (archives in the downloads folder say nothing about it).</summary>
     private static bool InShelved(string game, string id, Mod x, Plan plan)
     {

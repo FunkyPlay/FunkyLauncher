@@ -26,7 +26,12 @@ internal static class EnglishOnlyTests
         var bad = new List<string>();
         foreach (var m in BuildChoiceTests.CatalogLists(real: true))
             foreach (var t in new[] { m.Description?.En, m.Details?.En, m.Requirements?.En })
-                if (t != null && System.Text.RegularExpressions.Regex.IsMatch(t, @"Russian (or English|translation|version)|31, 36")) bad.Add(m.Id);
+                if (t != null && System.Text.RegularExpressions.Regex.IsMatch(t, @"Russian (or English|translation|version|text)|\btranslations?\b|31, 36")) bad.Add(m.Id);
+        // nor do the captions of the mods an English player sees (a translation's own folder is not shown to him)
+        foreach (var f in Directory.GetFiles(Path.Combine(BuildChoiceTests.RepoRoot(), "data", "addons"), "*-about.json"))
+            foreach (var x in System.Text.Json.JsonDocument.Parse(File.ReadAllText(f)).RootElement.GetProperty("mods").EnumerateObject())
+                if (!System.Text.RegularExpressions.Regex.IsMatch(x.Name, @"\bRU\b|Russian voice") && x.Value.TryGetProperty("en", out var e) && e.GetString() is { } c
+                    && System.Text.RegularExpressions.Regex.IsMatch(c, @"Russian (or English|translation|version|text)|\btranslations?\b")) bad.Add(x.Name);
         T.Is("234f no Russian version, translations or old sizes on English modlist pages", string.Join(", ", bad.Distinct()), "");
         Loc.Set("en");
         T.True("234g the English licence line has no Russian names program", !Loc.T("settings.about.thirdparty").Contains("FunkyPatcher"));

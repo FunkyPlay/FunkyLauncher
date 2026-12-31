@@ -593,15 +593,15 @@
       "nexus": {
         "game": "fallout4",
         "modId": 84214,
-        "fileId": 418867,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/84214?tab=files&file_id=418867"
+        "fileId": 425867,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/84214?tab=files&file_id=425867"
       },
-      "version": "1.8.0",
+      "version": "1.9.0",
       "archive": {
-        "nexusFileName": "3a/a9/e3/3aa9e304-ecab-4da2-9959-cbdf9737a707",
-        "localFileName": "3a/a9/e3/3aa9e304-ecab-4da2-9959-cbdf9737a707",
-        "size": 14255213,
-        "sha256": "01aae31d3583419b7381a3513e91e485c1d040f46af676e3ced7444d079726fb"
+        "nexusFileName": "Addictol 1.9.0-84214-1-9-0.zip",
+        "localFileName": "Addictol 1.9.0-84214-1-9-0.zip",
+        "size": 14918741,
+        "sha256": "b6eec08e8c8cd16f0582abd48f3537d865ff8087780d8e7840f7b10f187bdae1"
       },
       "plugins": [],
       "install": {
@@ -628,6 +628,18 @@
             "f4se/plugins/Addictol_FacegenExceptions.ini"
           ],
           [
+            "f4se/plugins/Addictol_SNCT.ini",
+            "f4se/plugins/Addictol_SNCT.ini"
+          ],
+          [
+            "interface/Translations/Addictol_en.txt",
+            "interface/Translations/Addictol_en.txt"
+          ],
+          [
+            "interface/Translations/Addictol_ru.txt",
+            "interface/Translations/Addictol_ru.txt"
+          ],
+          [
             "scripts/Addictol.pex",
             "scripts/Addictol.pex"
           ],
@@ -644,10 +656,7 @@
             "scripts/XCELL.pex"
           ]
         ],
-        "fomod": false,
-        "notFromArchive": [
-          "f4se/plugins/Addictol_SNCT.ini"
-        ]
+        "fomod": false
       }
     },
     {
@@ -660,15 +669,15 @@
       "nexus": {
         "game": "fallout4",
         "modId": 84214,
-        "fileId": 418866,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/84214?tab=files&file_id=418866"
+        "fileId": 425831,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/84214?tab=files&file_id=425831"
       },
-      "version": "1.8.0",
+      "version": "1.9.0",
       "archive": {
-        "nexusFileName": "3c/53/98/3c53981b-0cf2-4530-9606-5fad5e43c846",
-        "localFileName": "3c/53/98/3c53981b-0cf2-4530-9606-5fad5e43c846",
-        "size": 24337696,
-        "sha256": "d7306a413a30e86abcb9facbc9424d4fb51182cfba602e9c2e7024b3f12d1ae2"
+        "nexusFileName": "Addictol Crash Logger-84214-1-9-0.zip",
+        "localFileName": "Addictol Crash Logger-84214-1-9-0.zip",
+        "size": 25801810,
+        "sha256": "2de957b62404b5dfe6f0f6ad411aed45dfa1639878c8ea1523eb3f1c33d2b5f8"
       },
       "plugins": [],
       "install": {
@@ -2624,28 +2633,37 @@
       "nexus": {
         "game": "fallout4",
         "modId": 31028,
-        "fileId": 307994,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/31028?tab=files&file_id=307994"
+        "fileId": 142837,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/31028?tab=files&file_id=142837"
       },
-      "version": "2.0.2",
+      "version": "1.2.1",
       "archive": {
-        "nexusFileName": "Rusty Face Fix - Latest Version-31028-2-0-2-1711416032.zip",
-        "localFileName": "Rusty Face Fix - Latest Version-31028-2-0-2-1711416032.zip",
-        "size": 150965,
-        "sha256": "efbab0b42a3b7cd78849e76d183f1c7249da39b3c0f3c30d21a7069fa6ab9799"
+        "nexusFileName": "Rusty Face Fix-31028-1-2-1a.zip",
+        "localFileName": "Rusty Face Fix-31028-1-2-1a.zip",
+        "size": 42057,
+        "sha256": "34ff613bc8d1f02656089b6eb446bfa9b573303c77b5179230709015b8b80944"
       },
       "plugins": [
         "Rusty Face Fix.esp"
       ],
       "install": {
-        "type": "copyAll",
-        "from": "Data",
-        "fomod": false
-      },
-      "dependsOn": [
-        "F4SE Scripts",
-        "Address Library for F4SE Plugins"
-      ]
+        "type": "files",
+        "map": [
+          [
+            "01 - Player Only/Rusty Face Fix - Main.ba2",
+            "Rusty Face Fix - Main.ba2"
+          ],
+          [
+            "02 - ESP/Rusty Face Fix.esp",
+            "Rusty Face Fix.esp"
+          ]
+        ],
+        "fomod": true,
+        "choices": [
+          "Player Only",
+          "ESP"
+        ]
+      }
     },
     {
       "id": "High Res DLC Black Face Fix",
@@ -4557,15 +4575,15 @@
       "nexus": {
         "game": "fallout4",
         "modId": 75184,
-        "fileId": 409915,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/75184?tab=files&file_id=409915"
+        "fileId": 426237,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/75184?tab=files&file_id=426237"
       },
-      "version": "2.1.0",
+      "version": "2.2.0",
       "archive": {
-        "nexusFileName": "35/40/0e/35400eee-042e-4bae-80e9-8489e316bd3f",
-        "localFileName": "35/40/0e/35400eee-042e-4bae-80e9-8489e316bd3f",
-        "size": 361410,
-        "sha256": "d457ff13c00dba24d8c8578951758411f2708dc35dc8f3bf93c9a8f7baee6482"
+        "nexusFileName": "Bastion - A Power Armor Overhaul-75184-2-2-0.zip",
+        "localFileName": "Bastion - A Power Armor Overhaul-75184-2-2-0.zip",
+        "size": 370219,
+        "sha256": "76fcddc39b9d841e5b64884b38ece01536fe7e16dc7296588a451dba8bf4fbee"
       },
       "plugins": [
         "Bastion.esp"
@@ -4590,10 +4608,7 @@
             "MCM/Config/Bastion/config.json"
           ]
         ],
-        "fomod": false,
-        "notFromArchive": [
-          "F4SE/Plugins/BastionRD.trace"
-        ]
+        "fomod": false
       },
       "author": "Zzyxzz",
       "guide": {
@@ -4928,6 +4943,100 @@
         "from": "",
         "fomod": false
       }
+    },
+    {
+      "id": "Chinese Stealth Armor",
+      "modFolder": "Chinese Stealth Armor",
+      "displayName": {
+        "ru": "Chinese Stealth Armor",
+        "en": "Chinese Stealth Armor"
+      },
+      "nexus": {
+        "game": "fallout4",
+        "modId": 29091,
+        "fileId": 119323,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/29091?tab=files&file_id=119323"
+      },
+      "version": "1.04",
+      "archive": {
+        "nexusFileName": "Main file-29091-1-04.rar",
+        "localFileName": "Main file-29091-1-04.rar",
+        "size": 159614164,
+        "sha256": "f71e5a59de2af7ab653b070ff92caade521e357ec54e53d1f03fc5c5bf5ba9cd"
+      },
+      "plugins": [
+        "ApalCSA.esp"
+      ],
+      "install": {
+        "type": "copyAll",
+        "from": "Data",
+        "fomod": false
+      },
+      "author": "Apalmemnom"
+    },
+    {
+      "id": "Chinese Stealth Armor - No AWKCR",
+      "modFolder": "Chinese Stealth Armor - No AWKCR",
+      "displayName": {
+        "ru": "Chinese Stealth Armor (No AWKCR)",
+        "en": "Chinese Stealth Armor (No AWKCR)"
+      },
+      "nexus": {
+        "game": "fallout4",
+        "modId": 29091,
+        "fileId": 119325,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/29091?tab=files&file_id=119325"
+      },
+      "version": "1.01",
+      "archive": {
+        "nexusFileName": "No AWCKR esp-29091-1-01.rar",
+        "localFileName": "No AWCKR esp-29091-1-01.rar",
+        "size": 36255,
+        "sha256": "e85138a85648ff65e4b98b50795b8fc038dfad785c8b39cf6cd54c6a8530af6c"
+      },
+      "plugins": [
+        "ApalCSA.esp"
+      ],
+      "install": {
+        "type": "copyAll",
+        "from": "",
+        "fomod": false
+      },
+      "author": "Apalmemnom",
+      "dependsOn": [
+        "Chinese Stealth Armor"
+      ]
+    },
+    {
+      "id": "Chinese Stealth Armor - 2K Textures",
+      "modFolder": "Chinese Stealth Armor - 2K Textures",
+      "displayName": {
+        "ru": "Chinese Stealth Armor (2K Textures)",
+        "en": "Chinese Stealth Armor (2K Textures)"
+      },
+      "nexus": {
+        "game": "fallout4",
+        "modId": 29091,
+        "fileId": 119067,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/29091?tab=files&file_id=119067"
+      },
+      "version": "1.0",
+      "archive": {
+        "nexusFileName": "2k Textures pack-29091-1-0.rar",
+        "localFileName": "2k Textures pack-29091-1-0.rar",
+        "size": 36083784,
+        "sha256": "de15b53a3710db2259bcfc359c877d96518b482a7d58424b3c4df61e0c113491"
+      },
+      "plugins": [],
+      "install": {
+        "type": "copyAll",
+        "from": "Data",
+        "fomod": false
+      },
+      "author": "Apalmemnom",
+      "dependsOn": [
+        "Chinese Stealth Armor"
+      ]
     },
     {
       "id": "Tumbajamba's Gunner Armor Collection",
@@ -6110,15 +6219,15 @@
       "nexus": {
         "game": "fallout4",
         "modId": 104401,
-        "fileId": 420504,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/104401?tab=files&file_id=420504"
+        "fileId": 428731,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/104401?tab=files&file_id=428731"
       },
-      "version": "1.4.3",
+      "version": "1.4.5",
       "archive": {
-        "nexusFileName": "ad/a7/d8/ada7d8ed-41a2-408e-839b-f8c89b87d33a",
-        "localFileName": "ad/a7/d8/ada7d8ed-41a2-408e-839b-f8c89b87d33a",
-        "size": 369172,
-        "sha256": "d9f9cf327d0d0681de72e6748d626d9376032022a7b7a11482f0850c5d722578"
+        "nexusFileName": "FasterCellLookup-1.4.5.zip",
+        "localFileName": "FasterCellLookup-1.4.5.zip",
+        "size": 355469,
+        "sha256": "b0c7a02a505236cef8792df12768c5264790c5dfc772430bfa43f124bbb387ca"
       },
       "plugins": [],
       "install": {
@@ -7782,15 +7891,15 @@
       "nexus": {
         "game": "fallout4",
         "modId": 110016,
-        "fileId": 415811,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/110016?tab=files&file_id=415811"
+        "fileId": 426372,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/110016?tab=files&file_id=426372"
       },
-      "version": "1.0",
+      "version": "1.0.1",
       "archive": {
-        "nexusFileName": "4b/ec/8b/4bec8b8a-f16d-426c-a92c-c64834ebd3be",
-        "localFileName": "4b/ec/8b/4bec8b8a-f16d-426c-a92c-c64834ebd3be",
-        "size": 102832,
-        "sha256": "679d3bdaa1b6a984bd04924940d43fd30600e86a78c527e6ea6e94398318b35b"
+        "nexusFileName": "Apply Combat Hit Spell Fix-110016-1-0-1.zip",
+        "localFileName": "Apply Combat Hit Spell Fix-110016-1-0-1.zip",
+        "size": 102419,
+        "sha256": "1a1e4afe2a84ae10b911afda1661d15473d74d2a0fc342fc06592aed20132192"
       },
       "plugins": [],
       "install": {
@@ -7948,15 +8057,15 @@
       "nexus": {
         "game": "fallout4",
         "modId": 110714,
-        "fileId": 423914,
-        "filePage": "https://www.nexusmods.com/fallout4/mods/110714?tab=files&file_id=423914"
+        "fileId": 427526,
+        "filePage": "https://www.nexusmods.com/fallout4/mods/110714?tab=files&file_id=427526"
       },
-      "version": "1.6.0",
+      "version": "1.7.2",
       "archive": {
-        "nexusFileName": "5b/dd/f4/5bddf4ef-a28e-4565-b9b5-ee863c096f58",
-        "localFileName": "5b/dd/f4/5bddf4ef-a28e-4565-b9b5-ee863c096f58",
-        "size": 1813371,
-        "sha256": "3f7216036fd42b18c6842415f56868855be002aa450f5f74635864f8614a9a28"
+        "nexusFileName": "Quartermaster-110714-1-7-2.zip",
+        "localFileName": "Quartermaster-110714-1-7-2.zip",
+        "size": 1823741,
+        "sha256": "f3b3bee6c4780116226fc8fba8e291a48abe32ef5e793c4ea0ab28763bae7d1b"
       },
       "plugins": [
         "Quartermaster.esp"
@@ -8848,8 +8957,8 @@
           "en": "Esc, then MOD CONFIG, Workshop Plus. Options: flying, speed, no damage and invisibility in workshop mode, autosave, undo. Hotkeys: undo, redo, clone, flight, freeze time, layers."
         },
         "setup": {
-          "ru": "В новой игре полёт в мастерской у нас выключен: с ним после мастерской иногда не доставалось оружие. Включается строкой «Полёт в режиме Мастерской». Если в начатой игре после мастерской не достаётся оружие, выключи полёт там же и загрузи сохранение до мастерской. Полёт выключает наш маленький патч FunkyPlay, а не автор Workshop Plus kinggath, поэтому с вопросами по нему пиши нам.",
-          "en": "In a new game we turn workshop flying off: with it, your weapon sometimes would not come out after workshop mode. Turn it on with Fly in Workshop Mode. If in an older save your weapon will not come out after workshop mode, turn flying off there and load a save from before the workshop. Flying is turned off by our small FunkyPlay patch, not by kinggath, the author of Workshop Plus, so ask us about it."
+          "ru": "В новой игре полёт в мастерской в сборке выключен: с ним после мастерской иногда не доставалось оружие. Включается строкой «Полёт в режиме Мастерской». Если в начатой игре после мастерской не достаётся оружие, выключи полёт там же и загрузи сохранение до мастерской. Полёт выключает мой маленький патч FunkyPlay, а не автор Workshop Plus kinggath, поэтому с вопросами по нему пиши мне.",
+          "en": "In a new game the modlist turns workshop flying off: with it, your weapon sometimes would not come out after workshop mode. Turn it on with Fly in Workshop Mode. If in an older save your weapon will not come out after workshop mode, turn flying off there and load a save from before the workshop. Flying is turned off by my small FunkyPlay patch, not by kinggath, the author of Workshop Plus, so ask me about it."
         }
       },
       "dependsOn": [

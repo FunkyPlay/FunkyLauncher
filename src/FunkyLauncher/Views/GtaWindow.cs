@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using FunkyLauncher.Core;
 using FunkyLauncher.Services;
@@ -273,7 +274,8 @@ public sealed class GtaWindow : Window
                 // not found yet: the author's page and "Choose file…" (the launcher keeps a copy in the downloads folder)
                 var mod = st.Mod;
                 Action? pickArchive = !st.Done && mod.UserArchive != null ? () => PickUserArchive(mod, downloads) : null;
-                steps.Children.Add(Step(mod.Shown, st.Leaves && mod.UserArchive != null ? Loc.F("gta.step.leaves", mod.Shown) : mod.Install.Note.ToString(),
+                steps.Children.Add(Step(mod.Shown, st.Leaves && mod.UserArchive != null ? Loc.F("gta.step.leaves", mod.Shown) : mod.Install.Note
+                        + (!st.Done && mod.UserArchive is { Expect.Length: > 0 } ua ? "\n" + Loc.F("gta.step.ad", ua.Expect) : ""),
                     st.Done, st.Required, mod.Install.Page, pickArchive));
             }
         }
@@ -402,6 +404,17 @@ public sealed class GtaWindow : Window
         return i < s.Length ? s[..i] + char.ToUpper(s[i]) + s[(i + 1)..] : s;
     }
 
+    /// <summary>The name of the build that is in the game now, for the Library and Home.</summary>
+    internal static string NameInGame(Settings s)
+    {
+        try
+        {
+            if (s.InstallDirs.TryGetValue(GtaInstallService.GameKey, out var g) && g.Length > 0 && GtaInstallService.ActiveBuild(g) is { } id) return BuildName(id);
+        }
+        catch (Exception ex) { AppLog.Write("gta: the build's name: " + ex.Message); }
+        return Loc.T("build.funky");
+    }
+
     private static string BuildName(string id) => Loc.T(id switch
     {
         GtaInstallService.BuildFunky => "build.funky", GtaInstallService.BuildCustom => "build.custom", _ => "build.current",
@@ -415,6 +428,8 @@ public sealed class GtaWindow : Window
         var p = Card(Loc.T("build.title"));
         var active = GtaInstallService.ActiveBuild(_game!);
         bool Present(string id) => active == id || GtaInstallService.IsShelved(_game!, id);
+        var match = MatchState(Present(GtaInstallService.BuildCustom));
+        var rec = Recommended(match);
         void Add(string id, string? version, UIElement? extra, params string[] lines) => AddWith(id, version, extra, null, lines);
         void AddWith(string id, string? version, UIElement? extra, UIElement? under, params string[] lines)
         {
@@ -423,23 +438,49 @@ public sealed class GtaWindow : Window
             head.ColumnDefinitions.Add(new ColumnDefinition());
             head.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             var left = new StackPanel();
-            left.Children.Add(CardHead(BuildName(id), version, Pick == id, active == id, active != id && GtaInstallService.IsShelved(_game!, id)));
+            left.Children.Add(CardHead(BuildName(id), version, Pick == id && !rec, active == id, active != id && GtaInstallService.IsShelved(_game!, id)));
             if (under != null) left.Children.Add(under);
             foreach (var l in lines.Where(l => l.Length > 0)) left.Children.Add(CardText(l));
+            // (the live check of 0.2.1): the picked card was taken for the build in the game: it says what puts it there
+            if (Pick == id && !rec && active != null && active != id && GtaInstallService.IsShelved(_game!, id))
+                left.Children.Add(new TextBlock { Text = Loc.T("gta.build.pressplay"), FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) });
             head.Children.Add(left);
             if (extra != null) { Grid.SetColumn(extra, 1); head.Children.Add(extra); }
             c.Children.Add(head);
-            var selected = Pick == id;
+            Shell(c, Pick == id && !rec, () =>
+            {
+                if (id == GtaInstallService.BuildCustom && match is { Record: not null, Said: not null }) PcMatch.Leave(_s, _m, GtaInstallService.CustomKey); // each card is what its text says
+                _matchedFull = null;
+                _pickId = id;
+                Render();
+            });
+        }
+        void Shell(UIElement content, bool selected, Action pick)
+        {
             var b = new Border
             {
-                Child = c, CornerRadius = new CornerRadius(14), Padding = selected ? new Thickness(13, 10, 13, 10) : new Thickness(14, 11, 14, 11),
+                Child = content, CornerRadius = new CornerRadius(14), Padding = selected ? new Thickness(13, 10, 13, 10) : new Thickness(14, 11, 14, 11),
                 Margin = new Thickness(0, 0, 0, 8), Cursor = System.Windows.Input.Cursors.Hand,
                 Background = selected ? Rgb(0x33, 0xF0, 0x4F, 0xD6) : Rgb(0x12, 0xFF, 0xFF, 0xFF),
                 BorderBrush = selected ? Rgb(0xFF, 0xFF, 0x45, 0xD0) : Rgb(0x21, 0xFF, 0xFF, 0xFF),
                 BorderThickness = new Thickness(selected ? 2 : 1),
             };
-            b.MouseLeftButtonUp += (_, _) => { if (_busy) return; _pickId = id; Render(); };
+            b.MouseLeftButtonUp += (_, _) => { if (!_busy) pick(); };
             p.Children.Add(b);
+        }
+        // "Recommended" is the first card, as on the page of the other games
+        if (match.Has)
+        {
+            var body = new StackPanel();
+            body.Children.Add(PcMatchSheets.Recommend(CardHead(Loc.T("match.rec"), null, rec, false, false), PcMatchSheets.RecommendText(rec ? match.Record : null, rec ? match.Said : null, match.Mine),
+                rec, rec && match.Said is { Full: false }, match.Record != null || match.Said != null, !_busy, () => _ = MatchAsync(), match.CanUndo ? MatchUndo : null));
+            if (rec && match.Said is { BelowGame: true }) body.Children.Add(PcMatchSheets.Amber(Loc.T("match.belowgame"), onPink: true));
+            Shell(body, rec, () =>
+            {
+                if (rec) return;
+                if (match is { Record: not null, Said: not null }) { _pickId = GtaInstallService.BuildCustom; Render(); } // the set still waits for its install
+                else _ = MatchAsync();
+            });
         }
         string Size(string id) => Present(id) && GtaInstallService.BuildSize(_game!, id) is var (bytes, n) && n > 0 ? Loc.F("gta.build.size", n, GtaInstallService.Gb(bytes)) : "";
         // as the other games (SetupView): "✓ Tested for stability" and the PC under "Details"
@@ -476,8 +517,8 @@ public sealed class GtaWindow : Window
             Padding = new Thickness(12, 0, 12, 0), Margin = new Thickness(11, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, IsEnabled = !_busy,
         };
         Glass.SetRadius(open, 14);
-        open.Click += (_, e) => { e.Handled = true; if (GtaModsWindow.Show(this, _s, _game!, _s.DownloadsDir(_m))) { _pickId = GtaInstallService.BuildCustom; Render(); } };
-        Add(GtaInstallService.BuildCustom, null, open, Loc.T("build.custom.text"), Size(GtaInstallService.BuildCustom));
+        open.Click += (_, e) => { e.Handled = true; if (match is { Record: not null, Said: not null }) { PcMatch.Leave(_s, _m, GtaInstallService.CustomKey); _pickId = GtaInstallService.BuildCustom; Render(); } if (GtaModsWindow.Show(this, _s, _game!, _s.DownloadsDir(_m))) { _matchedFull = null; _pickId = GtaInstallService.BuildCustom; Render(); } };
+        Add(GtaInstallService.BuildCustom, null, open, match is { Record: not null, Said: null } ? PcMatchSheets.Caption(match.Mine) : Loc.T("build.custom.text"), Size(GtaInstallService.BuildCustom));
         if (Directory.Exists(GtaInstallService.SavesCopies))
         {
             var saves = new Button { Content = Loc.T("gta.saves.open"), Style = St("SecondaryButton"), Height = 28, FontSize = 11, Padding = new Thickness(12, 0, 12, 0), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 2, 0, 0) };
@@ -486,6 +527,108 @@ public sealed class GtaWindow : Window
             p.Children.Add(saves);
         }
         return p;
+    }
+
+    // ---------------------------------------------------------------- 28.12: "Match to my PC", as on the page of the other games
+
+    private (bool Has, PcMatch.Record? Record, int Mine, bool CanUndo, PcMatchSheets.Result? Said) MatchState(bool customThere)
+    {
+        try
+        {
+            // "Build it yourself" is there and another card is picked: there is no build to match
+            if (AppConfig.NexusEdition || customThere && Pick != GtaInstallService.BuildCustom || PcMatch.Load(_m.Id) == null) return default;
+            if (!customThere && Pick == GtaInstallService.BuildFunky && _matchedFull != null) return (true, null, 0, false, _matchedFull);
+            if (PcMatch.Get(_s, GtaInstallService.CustomKey) is not { } r) return (true, null, 0, false, null);
+            var undo = PcMatch.CanUndo(_s, GtaInstallService.CustomKey, customThere);
+            if (r.Level == 0) return (true, null, 0, undo, null);
+            if (PcMatch.ForGta(_s, _game!) is not { } m) return (true, r, 0, undo, null);
+            var now = m.Rows.ToDictionary(x => x.Folder, x => x.On, StringComparer.OrdinalIgnoreCase);
+            return (true, r, PcMatch.Mine(r, now, m).Count, undo, customThere ? null : PcMatchSheets.Result.For(m, r, now));
+        }
+        catch (Exception ex) { AppLog.Write("match: " + ex.Message); return default; }
+    }
+
+    /// <summary>The card "Recommended" is the picked one (see SetupView): its set waits for the install.</summary>
+    private bool Recommended((bool Has, PcMatch.Record? Record, int Mine, bool CanUndo, PcMatchSheets.Result? Said) match) =>
+        match is { Has: true, Said: not null } && (match.Record == null || Pick == GtaInstallService.BuildCustom);
+
+    private bool _matching;
+
+    private async Task MatchAsync()
+    {
+        if (_busy || _matching || _game is not { } game) return;
+        _matching = true;
+        try
+        {
+            if (PcMatch.ForGta(_s, game) is not { } model) return;
+            var there = GtaInstallService.ActiveBuild(game) == GtaInstallService.BuildCustom || GtaInstallService.IsShelved(game, GtaInstallService.BuildCustom);
+            if (await PcMatchSheets.FitAsync(this, model, _m.PcCheck, game) is not { } hw || _busy || game != _game) return;
+            var now = model.Rows.ToDictionary(r => r.Folder, r => r.On, StringComparer.OrdinalIgnoreCase);
+            if (there)
+            {
+                var (off, stay) = model.Lighten(now, hw.Fit.G, hw.Fit.P);
+                if (!PcMatchSheets.Lighten(this, off.Select(model.NameOf).OrderBy(n => n, StringComparer.CurrentCultureIgnoreCase).ToList(), stay.Count)) return;
+                PcMatch.LightenGta(_s, off, Pick);
+                Render();
+                return;
+            }
+            var rec = PcMatch.Get(_s, GtaInstallService.CustomKey);
+            var own = rec == null && GtaInstallService.CustomChoices(_s).Any(x => x.Value);
+            var a = PcMatchWindow.Straight(model, hw.Fit);
+            // the full set leaves no record here, so the second press is counted by the window itself
+            var atOnce = PcMatch.AtOnce(hw.Fit, rec != null || _matchedFull != null, own, false, MatchSpace(game, a.On) is { Short: true });
+            if (!atOnce)
+            {
+                if (PcMatchWindow.Show(this, model, hw.Hw, hw.Fit, rec != null ? PcMatch.Mine(rec, now, model) : null, on => MatchSpace(game, on)) is not { } picked) return;
+                a = picked;
+            }
+            if (a.IsFull(model)) // everything: this is Funky's modlist
+            {
+                _pickId = GtaInstallService.BuildFunky;
+                _matchedFull = PcMatchSheets.Result.For(model, new PcMatch.Record { Level = a.Level, BelowGame = hw.Fit.BelowGame }, a.On);
+                Render();
+                return;
+            }
+            if (own && !PcMatchSheets.Ask(this, Loc.T("match.own"), Loc.T("match.own.yes"), Loc.T("match.own.no"))) return;
+            PcMatch.ApplyGta(_s, a.Level, a.Set, a.On, Pick, installed: false, hw.Fit.BelowGame);
+            _pickId = GtaInstallService.BuildCustom;
+            Render();
+        }
+        catch (Exception ex) { Dialog.Show(this, PlayerError.Say(ex), Loc.T("match.button"), MessageBoxButton.OK, MessageBoxImage.Warning); }
+        finally { _matching = false; }
+    }
+
+    private PcMatchSheets.Result? _matchedFull; // the full set is Funky's modlist and leaves no record of its own
+
+    private void MatchUndo()
+    {
+        if (_busy) return;
+        var pick = PcMatch.Undo(_s, _m, GtaInstallService.CustomKey);
+        _pickId = pick.Length > 0 ? pick : null;
+        Render();
+    }
+
+    /// <summary>What the set takes: the archives not on the disk yet and the mods in the game.</summary>
+    private PcMatchWindow.Space? MatchSpace(string game, Dictionary<string, bool> on)
+    {
+        const string key = GtaInstallService.CustomKey;
+        var had = _s.ModChoices.GetValueOrDefault(key);
+        try
+        {
+            _s.ModChoices[key] = on; // only for the count, put back below, nothing is saved
+            var downloads = _s.DownloadsDir(_m);
+            if (GtaInstallService.PlanFor(_s, game, downloads, GtaInstallService.BuildCustom, 0) is not { } plan) return null;
+            var need = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+            void Need(string dir, long bytes) { var d = DiskSpace.Root(dir); need[d] = need.GetValueOrDefault(d) + bytes; }
+            foreach (var x in plan.Install)
+            {
+                Need(game, x.Archive.Size * 3 / 2);
+                if (x.Archive.LocalFileName.Length == 0 || !ManualQueue.IsPresent(downloads, x.Archive.LocalFileName, x.Archive.Size)) Need(downloads, x.Archive.Size);
+            }
+            return SetupView.MatchSpaceOf(need, game);
+        }
+        catch (Exception ex) { AppLog.Write("match, disk: " + ex.Message); return null; }
+        finally { if (had == null) _s.ModChoices.Remove(key); else _s.ModChoices[key] = had; }
     }
 
     private static FrameworkElement CardHead(string title, string? version, bool selected, bool installedTag, bool waitingTag)
@@ -630,12 +773,23 @@ public sealed class GtaWindow : Window
     }
 
     /// <summary>The player points to his own archive of a mod: a copy goes to the downloads folder under the name the list expects.</summary>
-    private void PickUserArchive(GtaInstallService.Mod x, string downloads)
+    private async void PickUserArchive(GtaInstallService.Mod x, string downloads)
     {
         var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "*.zip;*.rar;*.7z|*.zip;*.rar;*.7z", Title = Loc.T("gta.step.pick") };
         if (dlg.ShowDialog(this) != true) return;
         try
         {
+            // another version of the archive is told right here, not at the end of the install
+            IsEnabled = false; Mouse.OverrideCursor = Cursors.Wait;
+            bool right;
+            try { right = await Task.Run(() => GtaInstallService.IsUserArchive(x, dlg.FileName)); }
+            finally { Mouse.OverrideCursor = null; IsEnabled = true; }
+            if (!right)
+            {
+                AppLog.Write($"gta: the picked archive is not the one of the list: {x.Id}, {Path.GetFileName(dlg.FileName)}");
+                Dialog.Show(this, Loc.F("gta.pick.otherver", Path.GetFileName(dlg.FileName), x.Shown, x.UserArchive!.Expect), Title);
+                return;
+            }
             SafeFile.CreateDir(downloads);
             var expect = x.UserArchive!.Expect;
             var name = expect.Length > 0 && expect.IndexOfAny(Path.GetInvalidFileNameChars()) < 0 && Path.HasExtension(expect)
@@ -692,6 +846,8 @@ public sealed class GtaWindow : Window
 
     /// <summary>the archives' download runs now: INSTALL turns into "Pause"; closing the window lets it go on.</summary>
     private CancellationTokenSource? _fetch;
+    /// <summary>statistics: the kind of what went wrong in the last download, or null.</summary>
+    private string? _fetchStep;
 
     /// <summary>
     /// the archives are downloaded first, the game untouched. "Pause" stops it (it goes on
@@ -709,18 +865,21 @@ public sealed class GtaWindow : Window
             for (var round = 0; round < 3; round++)
             {
                 var need = await GtaInstallService.PrefetchAsync(downloads, plan, progress, cts.Token);
+                _fetchStep = need.Count > 0 ? "manual" : null;
                 if (need.Count == 0 || !IsVisible) break;
                 var win = new ManualDownloadWindow(need, downloads) { Owner = this };
                 win.ShowDialog();
+                if (need.All(i => i.Done)) _fetchStep = null;
                 if (!need.Any(i => i.Done)) break;
             }
         }
         catch (OperationCanceledException) { }
-        catch (Exception ex) { AppLog.Write("gta prefetch: " + ex); }
+        catch (Exception ex) { _fetchStep = Stats.StepOf(ex); AppLog.Write("gta prefetch: " + ex); }
         _fetch = null;
         _busy = false;
         if (cts.IsCancellationRequested)
         {
+            _fetchStep = null;
             InstallState.Set(_s, _m, InstallState.Paused, key);
             AppLog.Write("gta: download paused by the player");
             Buttons();
@@ -752,6 +911,10 @@ public sealed class GtaWindow : Window
         GtaInstallService.Plan? PlanOf() => GtaInstallService.PlanFor(_s, game, downloads, to, to == GtaInstallService.BuildCurrent ? level : curLevel);
         var progress = new UiProgress<string>(t => _status.Text = t);
         var other = active != null && active != to;
+        // statistics (only with "Allow"): an install or an update; a build only brought back from the shelf is neither
+        var stats = !GtaInstallService.IsShelved(game, to) || GtaInstallService.IsIncomplete(game, to)
+            ? new GtaStats.Install((pending != null ? pending.From : active) == to && GtaInstallService.HasUpdate(_s, to)) : null;
+        _fetchStep = null;
         if (pending == null)
         {
             if (GtaInstallService.GameRunning()) { Dialog.Show(this, Loc.T("gta.err.running"), Title); return; }
@@ -771,21 +934,23 @@ public sealed class GtaWindow : Window
                         S = _s, M = _m, NexusDownloads = GtaInstallService.NeedsNexus(p0, downloads), DiskShort = () => space,
                     })) return;
                 spaceAccepted = space != null;
+                stats?.Start();
                 // the archives first, with the game untouched (free Nexus account: the download window); "Pause" stops here
-                if (!await FetchAsync(p0, downloads, progress, GtaBackground.Key(to, to == GtaInstallService.BuildCurrent ? level : curLevel, game))) return;
+                if (!await FetchAsync(p0, downloads, progress, GtaBackground.Key(to, to == GtaInstallService.BuildCurrent ? level : curLevel, game))) { stats?.Failed(_fetchStep ?? "cancel"); return; }
             }
             var check = GtaInstallService.CheckSwitch(game, to, newBuild ? p0 : null, downloads);
             // a new build does not start with archives missing (their download would run with no "Pause" in the game folder's step)
             if (!check.CanStart && !(check.NoSpace && spaceAccepted) && (newBuild || check.MissingArchives.Count == 0 && p0 == null))
-            { _status.Text = check.Reason; _status.Foreground = R("PcWarning"); return; }
+            { stats?.Failed(GtaStats.StepOf(check, _fetchStep)); _status.Text = check.Reason; _status.Foreground = R("PcWarning"); return; }
             if (other)
             {
                 if (check.MissingFiles.Count > 0 && Dialog.Show(this, Loc.F("gta.sw.missing", check.MissingFiles.Count, string.Join("\n", check.MissingFiles.Take(10)) + (check.MissingFiles.Count > 10 ? "\n…" : "")),
-                        Loc.T("gta.sw.missing.title"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No, Loc.T("gta.sw.missing.yes"), Loc.T("mods.cancel")) != MessageBoxResult.Yes) return;
+                        Loc.T("gta.sw.missing.title"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No, Loc.T("gta.sw.missing.yes"), Loc.T("mods.cancel")) != MessageBoxResult.Yes) { stats?.Failed("cancel"); return; }
                 if (Dialog.Show(this, Cap(Loc.F("gta.sw.ask", Nom(active!), Acc(to), GtaInstallService.Gb(check.ShelveBytes), Cap(Nom(active!)))), BuildName(to),
-                        MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.Yes) != MessageBoxResult.Yes) return;
+                        MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.Yes) != MessageBoxResult.Yes) { stats?.Failed("cancel"); return; }
             }
         }
+        stats?.Start(); // "Continue" after a break comes here at once
         _busy = true;
         Buttons();
         string text;
@@ -812,6 +977,7 @@ public sealed class GtaWindow : Window
             if (r.Done && r.Install is { Errors.Count: 0 }) GtaInstallService.MarkInstalled(_s, to);
             _s.Save();
             done = r.Done;
+            if (r.Done && (r.Install == null || r.Install.Errors.Count == 0)) stats?.Done(); else stats?.Failed(GtaStats.StepOf(r, _fetchStep));
             var lines = new List<string>();
             if (r.Done) lines.Add(r.Install == null || r.Install.Errors.Count == 0 ? Cap(Loc.F("gta.sw.done", Nom(to))) : Loc.T("gta.done"));
             else if (r.Install != null) lines.Add(Loc.F("gta.done.partial", r.Install.Installed, PlanOf()?.Install.Count ?? 0, string.Join("\n", r.Install.Errors.Take(6))));
@@ -820,7 +986,7 @@ public sealed class GtaWindow : Window
             if (r.GameUpdated && r.NotRestored.Count == 0) lines.Add(Loc.T("gta.sw.updated"));
             text = string.Join("\n\n", lines);
         }
-        catch (Exception ex) { AppLog.Write("gta switch failed: " + ex); text = NetErrors.Friendly(PlayerError.Say(ex), NetErrors.Describe(ex), "gta"); }
+        catch (Exception ex) { stats?.Failed(Stats.StepOf(ex)); AppLog.Write("gta switch failed: " + ex); text = NetErrors.Friendly(PlayerError.Say(ex), NetErrors.Describe(ex), "gta"); }
         _busy = false;
         _pickId = null;
         Render();
@@ -912,7 +1078,7 @@ public sealed class GtaWindow : Window
     /// the game never came up after PLAY -> the window says what the launcher knows:
     /// it found no cause, the guess about Rockstar Games Launcher or Steam with "maybe", and one main button: the report to support.
     /// </summary>
-    private static void WatchStart(Settings s, Modlist m)
+    private static void WatchStart(Settings s, Modlist m, bool mods)
     {
         var run = Interlocked.Increment(ref _startWatch);
         _ = Task.Run(async () =>
@@ -920,7 +1086,13 @@ public sealed class GtaWindow : Window
             for (var i = 0; i < 60 && run == Volatile.Read(ref _startWatch); i++)
             {
                 await Task.Delay(5000);
-                if (GtaInstallService.GameRunning()) return;
+                if (!GtaInstallService.GameRunning()) continue;
+                // the measurements, only with the player's own tick and only our modlist, never the clean game
+                if (!mods || Measurements.Begin(s, GtaInstallService.ModlistId, GtaInstallService.GameExe) is not { } one) return;
+                while (GtaInstallService.GameRunning()) await Task.Delay(2000);
+                // how it closed is not known here: nothing is said about an error
+                if (Measurements.End(one)) Application.Current?.Dispatcher.BeginInvoke(() => { _ = (Application.Current.MainWindow as MainWindow)?.AfterGameAsync(one, null); });
+                return;
             }
             if (run != Volatile.Read(ref _startWatch)) return;
             AppLog.Write("gta play: the game did not come up within 5 minutes");
@@ -981,7 +1153,8 @@ public sealed class GtaWindow : Window
             AppLog.Write("gta play: " + exe + (first ? " (first start with the loader: watching it)" : ""));
             if (first) GtaFirstRun.Watch(game, Start);
             if (mods) WatchBattlEye(Owner ?? Application.Current?.MainWindow);
-            WatchStart(_s, _m);
+            WatchStart(_s, _m, mods);
+            if (mods) _ = Task.Run(() => GtaStats.PlayAsync());
             Close();
         }
         catch (Exception ex) { Dialog.Show(this, NetErrors.Friendly(PlayerError.Say(ex), NetErrors.Describe(ex), "gta"), Title); }

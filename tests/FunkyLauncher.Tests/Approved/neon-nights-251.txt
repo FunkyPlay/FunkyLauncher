@@ -76,7 +76,6 @@ ChunLi Hairs - PHYSCIS ENABLED
 Claire
 Claudette
 Clean Computer Wallpaper 13657 1.0 (11.12)
-Clear Skill Checks 2805 (10.12)
 Clear Windows - Little Smearing 13497 2.5 2026
 Clothing Brands Virtual Ateliers 22968 1.1.0 2026
 Codeware 7780 1.22.4 (upd 22.12)
@@ -84,7 +83,6 @@ Combat Vest 5033 1.1 (beta251 18.12)
 Commissioner Hair - PHYSCIS ENABLED
 Computer Anywhere
 Computer Anywhere_RU
-Conditional Reload Speed Fix 37385 1.0.1 (beta251 18.12)
 Conflict Begone
 Conflict Begone_RU
 Cosplay Bright Eyes CCXL by protossvoid
@@ -99,7 +97,6 @@ Dance Off 10615 1.2.0 (upd 22.12)
 Dani Hair - PHYSCIS ENABLED
 Dash Fix 16272 1.0.1 2026
 Deadeye And Optical Camo Crash Fix 41202 1.0.1 (beta251 18.12)
-Decals Flickering Fix 16579 0.3 2026
 Deceptious Bug Fixes 18318 1.4.3 2026
 Deceptious Quest Core 7831 3.3.4 (upd 22.12b)
 Deceptious Quest Core ru
@@ -108,10 +105,8 @@ Devel Sixteen ver. A
 DigitalVixen Core RU
 DigitalVixenCore 28390 5.1.1 (upd 22.12)
 Dirt Begone - 1.3.0d - DLSS
-Disable Quest Weather 21214 1.2 (11.12)
 Diviner Drugs radio
 DMC_BTF_MainFile
-Dodging Fix
 Dynamic License Plates
 DynamicNPCItems
 E3 Smart Windows 7026 1.2 (11.12)
@@ -129,7 +124,6 @@ Expanded Dual Wielding - IFP patch 35626 1 2026
 Expanded Dual Wielding 35626 3.8 2026
 Extra Iconics 15889 (10.12)
 Eyes LOD Fix - No more disappearing eyes
-Faster Vehicle Knockback 5431 (10.12)
 Find-EX 8340 1.2.0 (11.12)
 Fire and Explosions 15205 (10.12)
 Firestarter Escape Scene Fix 41215 1.0.0 (beta251 18.12)
@@ -144,15 +138,12 @@ FunkyBlastGuard 1.0.0 (FunkyPlay 19.12)
 FunkyBlinkers 1.0.0 (FunkyPlay 13.12)
 FunkyBodyShield 1.0.0 (FunkyPlay 13.12)
 FunkyBoltShot 1.0.0 (FunkyPlay 13.12)
-FunkyBuffTimers 1.0.0 (FunkyPlay 13.12)
 FunkyBurnCrit 1.0.0 (FunkyPlay 13.12)
 FunkyCalmCrowd 1.0.0 (FunkyPlay 13.12)
 FunkyCarBrandIcon 1.0.0 (FunkyPlay 13.12)
 FunkyCarExit 1.0.0 (FunkyPlay 13.12)
 FunkyCetTidy 1.0.0 (FunkyPlay 13.12)
-FunkyChopDocs 1.0.0 (FunkyPlay 13.12)
 FunkyClearGlass 1.0.0 (FunkyPlay 13.12)
-FunkyCrowdLooks 1.0.0 (FunkyPlay 13.12)
 FunkyCyberCapacity 1.0.0 (FunkyPlay 13.12)
 FunkyDodgeStamina 1.0.0 (FunkyPlay 13.12)
 FunkyEddiesPopup 1.0.0 (FunkyPlay 13.12)
@@ -160,7 +151,6 @@ FunkyEyeInTheSky 1.0.0 (FunkyPlay 13.12)
 FunkyFinisherCamera 1.0.0 (FunkyPlay 13.12)
 FunkyFinisherGrace 1.0.0 (FunkyPlay 13.12)
 FunkyFinisherRagdoll 1.0.0 (FunkyPlay 13.12)
-FunkyFirstPerson 1.0.0 (FunkyPlay 13.12)
 FunkyFootsteps 1.0.0 (FunkyPlay 12.12)
 FunkyGangPolice 1.0.0 (FunkyPlay 13.12)
 FunkyHeadlights 1.0.0 (FunkyPlay 13.12)
@@ -182,7 +172,6 @@ FunkySleeves 1.0.0 (FunkyPlay 13.12)
 FunkyStackSlider 1.0.0 (FunkyPlay 13.12)
 FunkyStaminaFps 1.0.0 (FunkyPlay 13.12)
 FunkyTrueLight 0.1.0 (test 15.12)
-FunkyVoice 1.1.1 (FunkyPlay 19.12)
 FunkyVoice Capricorn patch 1.0.0 (FunkyPlay 19.12)
 FunkyWeight 1.0.0 (FunkyPlay 13.12)
 Fuyutsuki Edgerunner V2.0.1 40335 2.0.1 (upd 22.12b)
@@ -222,7 +211,6 @@ Immersive Rippers - Dogtown 10255 1.3.2 (upd 22.12)
 Immersive Rippers 7064 2.6.2 2026
 Immersive Timeskip 5115 2.2.3 2026
 Immersive Vik
-ImprovedSlide
 InplaceSectorsNulled 14197 0.14 2026
 Input Loader 0.2.7 (2.51 15.12)
 Inventory Adjustments Hub 19632 1.5.1 (11.12)
@@ -255,8 +243,6 @@ Lizzie's Braindances Language Pack 19713 3.27 (upd 22.12)
 Lizzy Wizzy
 Lob with Bangs
 Long Mullet
-Loot Icon Fix - Corpses 39760 1.0.0 (beta251 18.12)
-Loot Icon Fix - Range 39760 1.0.0 (beta251 18.12)
 Looting QoL 14730 2.5 (upd 22.12b)
 Looting QoL RU 25510 1.0 (11.12)
 Low Bun
@@ -293,7 +279,6 @@ More Head and Body Meshes
 MovementFixes 35942 1.0.1 2026
 Much Better Contracts 35142 2.7.0 (upd 22.12)
 Mustang_GTD
-Muted Markers
 Myers
 NakedNPCsHolograms.zip
 NakedNPCsTubeDancers.zip
@@ -378,7 +363,6 @@ Quickhack Loadouts 11682 1.5.1 (11.12)
 Ragdoll Execution Fix 23206 1.0.2 2026
 Ragdoll Physics Overhaul 3.1.1 BETA 3.1.1 (2.51 15.12)
 Rasetsu Screens Fix 16896 1.0.0 (11.12)
-Real Vendor Names 4941 2.1.1 2026
 Really Want To Stay At Your House
 Really Want To Stay At Your House - Judy
 Really Want To Stay At Your House - Kerry
@@ -419,7 +403,6 @@ Simple Flashlight 2913 2.6 2026
 Skill Trainers RU
 SkillTrainers V-1-0-7.zip
 Smoke Texture 15226 (10.12)
-SmootherDodgeAndDash
 Songbird
 Songbird Messy
 Songbird Tucked
@@ -505,7 +488,6 @@ Veegee Tactical Style Outfit Pt3 23301 1.01 (beta251 19.12)
 Veegee Tactical Style Outfit Pt4 23559 1.0 (beta251 19.12)
 Veegee Urban Techwear Outfit 25512 1.0 (beta251 19.12)
 Vehicle Manufacturers Resource 7855 (10.12)
-Vehicle Summon Tweaks - Dismiss
 VendorsXL
 Villa V - Main File for 2.51 36764 1.5 (upd 22.12)
 Virtual Atelier 2987 1.6.4 2026
@@ -518,7 +500,6 @@ VOID Modular Harness 16348 1.1 (beta251 18.12)
 VOID Reeds Coat 15041 0.9 (beta251 18.12)
 VOIDWEAR Virtual Atelier 12637 0.85 (beta251 18.12)
 VSS-Vintorez-Black-Wolf 34518 1.0.4 2026
-Walk Counts As Crouch Fix 41008 1.0.0 (beta251 18.12)
 Wash Props 420 Smoking
 Weapon Bonus Stats Fix 40950 1.0.0 (beta251 18.12)
 Weather Switcher 18027 (11.12)
@@ -567,7 +548,6 @@ Ms.Flower Open Hoodie 9044 1.1 (male 22.12)
 FlowerShop 6852 1.12.12 (male 22.12)
 Dusty Virtual Atelier 14797 75 2026
 # 22.12 Funky "НЕТ ВСЕ ДОЛЖНО ВОЙТИ В ЭТОТ ВЫХОД" (2.50: "Да, и в 2.50" for Stock Market RU)
-FunkyCallCar 1.1.0 (FunkyPlay 22.12)
 FunkyStability 0.3.0 (FunkyPlay 22.12)
 Stock Market RU (FunkyPlay 22.12)
 NightShift RU (FunkyPlay 22.12)
@@ -580,3 +560,210 @@ Mod Settings RU 22173 0.2.39 (22.12)
 Reinforcements System RU 37751 4 (22.12)
 Quickhack Fixes RU 22448 1.3.5 (22.12)
 Flashback Fixer RU 22595 1.5 (22.12)
+# 28.12 Funky: the public build is his build without Talia (chat CyberPunk)
+Stats Screen Unlocked 40222 1.0.1
+Immersive Vending Machines 41122 1.0.2
+Immersive Door Opening 40440 1.2.2
+Lanterns Reworked 2K 39650 1.0
+DELANGE_Mansion 27180 1.1
+FunkyChargeBridge 1.0.0 (FunkyPlay 25.12)
+FunkyBikeFix BMW M1000RR 1.0.0 (FunkyPlay 25.12)
+FunkyDefaults Dual Wielding (FunkyPlay 25.12)
+Batcycle Archive XL 14088 1.2
+Batmobile BVS Archive XL 20605 1.2
+Dedka Dealership 24887 1.2
+FERRARI SF90 XX STRADALE 19922 1.7
+Harley-Davidson Thundergod 21522 1.1.0
+KRNLNIK Audi R8 LBW 8827 1.3
+KRNLNIK C63S AMG 9075 1.4
+KRNLNIK Pagani Zonda CInque Roadster 8795 1.4
+KRNLNIK_Mazda_Rx7_FD_WIDEBODY 13415 1.0.5-Minor
+Kawasaki Ninja H2R - original green 21369 1.2
+Nissan GT-R Lone Wanderer 20237 1.11a
+Okrasha_Subaru_WRX_STI_2008 17460 1.4
+Rolls Royce Wraith 22046 1.2
+SDH0 EngineAudio 34861 2.0
+SDH0 EnginePicker For 2.51 34861 2.0.1
+Standalone - Rayfield Caliburn Legacy 24222 1.1
+Vehicle Customizer 19243 3.8
+Yaiba ASM-R250 Legacy 20992 1.2
+Yaiba ASM-R250 Muramasa - Legacy Conversion 23040 1.1
+Car Dealer Pictures void (FunkyPlay 28.12)
+void_Audi_R8_V10 24800 1.4.5
+void_Ferrari_Enzo 22122 1.4.1
+void_Lamborghini_Murcielago_SV 22609 1.5.3
+void_Lotus_Esprit_Turbo 21574 1.6.3
+void_Mitsubishi_Lancer_Evo_9 24076 2.1.4
+void_Toyota_GT86 23632 1.4.5
+void_Toyota_Supra 22467 1.5.1
+FunkyVoice 1.1.2 (FunkyPlay 27.12)
+FunkyCyberSteps 1.2.0 (FunkyPlay 26.12)
+FunkyFirstPerson 1.1.0 (FunkyPlay 25.12)
+FunkyStash 1.0.0 (FunkyPlay 23.12)
+FunkyCrowdLooks 1.1.0 (FunkyPlay 23.12)
+FunkyChopDocs 1.1.0 (FunkyPlay 27.12)
+FunkyFastWear 0.1.1 (FunkyPlay 26.12)
+FunkySkillChecks 0.1.0 (FunkyPlay 22.12)
+FunkyLootIcons 0.1.0 (FunkyPlay 22.12)
+FunkyQuietMarkers 0.1.0 (FunkyPlay 22.12)
+FunkyHealSlot 1.0.0 (FunkyPlay 25.12)
+FunkySmallFixes 0.1.0 (FunkyPlay 22.12)
+FunkyClearSky 0.1.0 (FunkyPlay 22.12)
+FunkyMoves 0.2.0 (FunkyPlay 22.12)
+FunkyCallCar 1.2.0 (FunkyPlay 22.12)
+FunkyAtelierExtra 1.0.1 (FunkyPlay 28.12)
+FunkyAtelierClean 1.0.0 (FunkyPlay 27.12)
+FunkyBuffTimers 1.0.1 (FunkyPlay 27.12)
+Auto Drive Enhanced Y Key (FunkyPlay 27.12)
+ND_loose_top_and_plaid_mini_skirt_FemV
+ND_CocktailBabe_FemV
+ND_Lingerie_Bodysuit_FemV
+ND_Alt_jacket_and_pants_FemV
+ND_overknee_socks_FemV
+ND_one_shoulder_shirt_FemV
+ND_Girlfriend_Oufit_FemV
+ND_Harmonia_Outfit_FemV
+ND_After_Midnight_Outfit_FemV
+ND_fishnet_tights_FemV
+ND_fishnet_stockings_and_socks_FemV
+ND_Meluminary_clothes_part_3_FemV
+ND_Meluminary_clothes_part_2_FemV
+ND_Meluminary_clothes_part_1_FemV
+ALL_in_one_clothes_for_fem_V_pack_1
+ND_heart_choker_garters_FemV
+French Lingerie - Vol. 2 - XL
+French Lingerie XL
+Casual Style Outfit Pt20 - Main
+Farmer's Market Outfit - Core
+Casual Style Outfit Pt4 - Vanilla Arms
+Street outfit Vol 1
+Dave X Veegee Casual Style Full Outfit Pt2
+Everyday Outfit
+NolaXVeegeeXAquelyras_lethal_outfit_FemV upd 1.3 (10.12)
+NolaXVeegee_Vintage_Outfit_FemV
+Dusty CammyOutfitS
+Limerence Morgana Boots
+Veegee JK Suit
+JOHNAUGUSTxVEEGEE_Chain_Boots - Female
+Versalife X Veegee Daisho Set - Both V
+Veegee X Efgrank Cyborg Skull Mask
+Netrunner Suit Pt5 - DA
+VermillionForest X Veegee TECHWEAR SET - DA
+Veegee Cyber Mask Pt2
+Veegee Rings - MALE Only
+DEADLINK_Sold Out Set AXL
+DEADLINK_Baddie Set AXL 34562 1 2026
+8ug Suit - Archive XL
+Celeb Dress XL
+Unzipped Tactical Suit - Archive XL
+Chic Dress - Archive XL
+Steward Dress - Archive XL
+Leather Outfit
+Goth Girl Outfit and Footwear
+ND_Loose_outfit_MascV
+ND_Loose_outfit_FemV
+ND_Spiked_Collar_BothV
+ND_Moon_accessories_FemV
+ND_belly_chain_Hearts_FemV
+ND_Bracelets_Collection_FemV
+Military Combat Boots
+Military Combat Armor
+Military Pistol Holsters
+Zenitex Caiman Ballistic Helmet
+Zenitex Tactical Harness
+Zenitex Underwear
+Zenitex Assault Helmet
+Zenitex Panam Pants
+Zenitex Assault Vest
+Zenitex FM12 Respirator
+Zenitex Covert Leggings
+Zenitex Military Backpack
+Zenitex Sleeveless Turtleneck
+Zenitex Combat Goggles
+Zenitex Combat Gloves
+Zenitex Stealthsuit
+Zenitex Combat Pants
+Zenitex Combat Jacket
+Tony Casual Store (Virtual Atelier) V4.4 19563 4.4 2026
+Nola_and_Meluminary_feminine_atelier
+French Glam Atelier Store
+DEADLINK_ATELIER STORE V12 27589 12 2026
+Appearance Runtime Plugin 35126 1.10.1
+Stretched Ears and Tunnel Piercings - Masc V PRC 18689 1.0
+Chain Jewelry Collection - Fem Masc V 15861 1.2
+Claire Accessories - Watch - Bracelets - Rings - Fem Masc V 19762 1.0
+Ms.Flower - Converse for Fem and Masc V 12426 1
+Dog Tags with physics - Fem Masc V 16403 1.0
+Lucy Edgerunners Jacket 5248 1.0
+Lucy Edgerunners Pants 5342 1.0
+Lucy Edgerunners Suit 5273 1.2
+Pearl Jewelry Collection - Fem Masc V 18160 1.01
+Reed Necklaces with Physics - Fem and Masc V 14868 1.2
+Reyes Accessories - Watch - Bracelets - Rings - Fem Masc V 17069 1.1
+Ms.Flower - Ripperdoc Boots for Fem and Masc V 12756 1
+Sports Leggings 4716 1.0
+V's Bullet Necklace with Physics - Fem Masc 15076 1.1
+Ms.Flower - Kurts Boots for Masc V 11898 1.1
+Ms.Flower - Shirt with rolled up sleeves for Masc V 11633 1.1
+XRX Latex Gloves 7662 1.0
+XRX TactTop 6859 1.0
+Chain Bracelets 12706 0.4
+Claire's Jewellery with physics 12863 0.2
+Farida's Earrings with physics 12580 0.3
+Hood 15626 0.1
+Jewellery Collection 15872 0.7
+Lace Gloves 13361 0.7
+Pendant Necklaces 16810 1.0
+Round Glasses modular 15702 1.2
+Shroud 15576 0.6
+Ziva Curvy Sandals 7521 1.1
+HystAtelierStore
+Zenitex Virtual Atelier
+Bomber Jackets 19132 (10.12)
+Valentino Holsters 18100 (10.12)
+ND_After_Dark_Lingerie_FemV
+ND_Pirate's_bride_lingerie_FemV
+ND_beach_outfit_and_fishnet_dress_FemV
+ND_Stockings_Collection_4K_FemV
+PeachuHyst AtelierStore 6943 1.09 2026
+Loverdose Lingerie
+Ms.Flower's Clothes for masc V 6860 1
+Bodysuit 6663 1.2.1
+Fishnet Tights V2 7386 3.0.2
+Hyst x Angy - Erotic Lace Lingerie Suit Bustier Bra and Pant 9317 1
+Latex Fishnet Suit 12542 1.2
+Nola Dreamer's fishnet pants and top with nipple stickers 6529 1.4
+Peachu Lingerie Suit 6963 1.1
+Peachu Swimsuit 6926 1.1
+Thigh High Boots Latex 6334 1.2
+Fishnet Turtle Neck Suit 6824 1.2
+Looting QoL RU обновление (FunkyPlay 26.12)
+Stats Screen Unlocked RU (FunkyPlay 25.12)
+HUD Painter RU, свои файлы (FunkyPlay 28.12)
+Californication RU субтитры сцены v2 (FunkyPlay 26.12)
+Группа Б RU часть 8 без Талии (FunkyPlay 28.12)
+Группа Б RU часть 7 (FunkyPlay 24.12)
+Группа Б RU часть 6 (FunkyPlay 24.12)
+Группа Б RU часть 5 (FunkyPlay 24.12)
+Группа Б RU часть 4 (FunkyPlay 24.12)
+Группа Б RU часть 3 без Талии (FunkyPlay 28.12)
+Группа Б RU часть 2 без Талии (FunkyPlay 28.12)
+Группа Б RU часть 1 без Талии (FunkyPlay 28.12)
+Black Ledger RU (FunkyPlay 22.12)
+Whispers Of Night City RU (FunkyPlay 22.12)
+Edgerunners Lucy NPC RU (FunkyPlay 22.12)
+Visual Holsters RU (FunkyPlay 22.12)
+Dash Fix RU (FunkyPlay 22.12)
+VSS Vintorez Black Wolf RU (FunkyPlay 22.12)
+Wolverine Claws FEMALE RU (FunkyPlay 22.12)
+AldecaldosHighStakes RU (FunkyPlay 22.12)
+Oranje3 Vehicles Resource Pack RU (FunkyPlay 22.12)
+Outdoor V Canyon Forest RU (FunkyPlay 22.12)
+Much Better Contracts RU (FunkyPlay 22.12)
+Fuyutsuki Edgerunner RU (FunkyPlay 22.12)
+Custom Perk Framework RU, свои файлы (FunkyPlay 28.12)
+RedFunctions RU, свои файлы (FunkyPlay 28.12)
+Cyberware-EX RU (FunkyPlay 22.12)
+ESDE 33925 4.6.0
+REDGraph 34967 0.7.5
+Tony Adult Store 2 (Virtual Atelier) V4.4 28555 4.4 2026

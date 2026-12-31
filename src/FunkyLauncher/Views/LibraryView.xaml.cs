@@ -87,7 +87,7 @@ public partial class LibraryView : UserControl
             Child = new TextBlock { Text = GameName(m), FontFamily = (FontFamily)FindResource("TitleFont"), FontWeight = FontWeights.SemiBold, FontSize = 32, TextWrapping = TextWrapping.NoWrap } });
         // the game version changed and another variant fits it: said on the tile, in pink
         var switchTo = Variants.SwitchTo(_main.Settings, m);
-        info.Children.Add(new TextBlock { Text = switchTo != null ? Variants.TileLine(switchTo) : Variants.HasFamily(m) ? Variants.TileSub(m) : m.Installer == "gta" ? Loc.T("build.funky") : m.Title == m.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(m.Title.ToLowerInvariant()) : m.Title, FontSize = 13,
+        info.Children.Add(new TextBlock { Text = switchTo != null ? Variants.TileLine(switchTo) : Variants.HasFamily(m) ? Variants.TileSub(m) : m.Installer == "gta" ? GtaWindow.NameInGame(_main.Settings) : m.Title == m.Title.ToUpperInvariant() ? System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(m.Title.ToLowerInvariant()) : m.Title, FontSize = 13,
             FontWeight = switchTo != null ? FontWeights.SemiBold : FontWeights.Normal, Foreground = (Brush)FindResource(switchTo != null ? "Pink" : "Link"), Margin = new Thickness(0, 1, 0, 5) });
         info.Children.Add(new TextBlock { Text = m.Description.ToString(), FontSize = 12, FontWeight = FontWeights.Light, Foreground = (Brush)FindResource("Text2"), TextTrimming = TextTrimming.CharacterEllipsis, TextWrapping = TextWrapping.NoWrap });
         var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 13, 0, 0) };
@@ -420,7 +420,10 @@ public partial class LibraryView : UserControl
         MoreLink.Visibility = details.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         LessLink.Text = Loc.T("lib.less");
         DetailsTitle.Text = m.Title;
-        DetailsText.Text = details;
+        // the section headings of the long text in bold, the words as they are
+        DetailsText.Inlines.Clear();
+        foreach (var (text, heading) in Services.DetailsLayout.Parts(details))
+            DetailsText.Inlines.Add(heading ? new System.Windows.Documents.Run(text) { FontWeight = FontWeights.SemiBold, Foreground = (Brush)FindResource("Text") } : new System.Windows.Documents.Run(text));
         var page = AppConfig.NexusEdition ? null : SiteLinks.Modlist(m.Title);
         DetailsSite.Text = page != null ? Loc.T("site.modlist") + " ↗" : "";
         DetailsSite.Visibility = page != null ? Visibility.Visible : Visibility.Collapsed;
@@ -441,7 +444,8 @@ public partial class LibraryView : UserControl
         FolderButton.Content = QuietContent("\uE8B7", Loc.T("home.folder"));
         Mo2Button.Content = QuietContent("\uE8FD", Loc.T("home.mo2"));
         FolderButton.IsEnabled = Mo2Button.IsEnabled = installed;
-        FolderButton.Visibility = Mo2Button.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;
+        FolderButton.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;
+        Mo2Button.Visibility = installed && m.Installer != "gta" ? Visibility.Visible : Visibility.Collapsed; // the GTA V mods live in the game folder, there is no MO2
         MoreButton.Visibility = installed && m.Installer != "gta" && Services.Build.BuildTools.Group("menu").Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         MoreButton.ToolTip = Loc.Lang == "en" ? "More: a desktop shortcut, game mode+, after the game, game hung" : "Ещё: ярлык, игровой режим+, после игры, зависла игра";
         GuideButton.Content = Loc.Lang == "en" ? "How to play" : "Инструкция";
@@ -869,7 +873,7 @@ public partial class LibraryView : UserControl
 
     private static string SmallLine(Modlist m)
     {
-        if (m.Installer == "gta") return Loc.T("build.funky"); // no modlist name for GTA V, the game name was repeated
+        if (m.Installer == "gta") return GtaWindow.NameInGame(App.Current.MainWindow is MainWindow w ? w.Settings : Settings.Load()); // no modlist name for GTA V, the game name was repeated
 
         var title = m.Title.Length > 0 && m.Title == m.Title.ToUpperInvariant()
             ? string.Join(' ', m.Title.ToLowerInvariant().Split(' ').Select(w => w.Length > 0 ? char.ToUpperInvariant(w[0]) + w[1..] : w))
@@ -1109,6 +1113,20 @@ public partial class LibraryView : UserControl
                 else if (foreign.Count == 0 && last != null) { s.ForeignModsSeen.Remove(m.Id); s.Save(); }
             }
 
+            // 1c-2) 28.12 (support 108, 116): mods installed in the game's own menu (mod.io). Said again only when their number changes
+            var io = await Task.Run(() => GameLoaders.ModIoMods(m));
+            var ioKey = m.Id + ":modio";
+            s.ForeignModsSeen.TryGetValue(ioKey, out var ioSeen);
+            if (io > 0) AppLog.Write($"mod.io mods of the game: {io}, warning {(ioSeen != io.ToString() ? "shown" : "already seen")}");
+            if (io > 0 && ioSeen != io.ToString())
+            {
+                var go = Views.Dialog.Show(_main, Loc.F("modio.text", io, m.Name), m.Name, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No,
+                    Loc.T("play.anyway"), Loc.T("play.dont")) == MessageBoxResult.Yes;
+                if (!go) { PlayMessage.Text = ""; return; }
+                s.ForeignModsSeen[ioKey] = io.ToString(); s.Save();
+            }
+            else if (io == 0 && ioSeen != null) { s.ForeignModsSeen.Remove(ioKey); s.Save(); }
+
             // 1d) 19.12: the Russian version, but the game has no Russian voice pack: said once, the choice is the player's
             if (Loc.Lang != "ru") { } // nothing about Russian voices in the English window
             else if (!await Task.Run(() => VoiceImport.SayNoVoice(s, m))) { if (s.NoVoiceSaid.Remove(m.Id)) s.Save(); }
@@ -1152,15 +1170,17 @@ public partial class LibraryView : UserControl
             _watching = true; _watched = m; _starting = mine = false;
             MainButton.IsEnabled = true; // a grey button would keep the player from the window about a frozen game
             LaunchReport report;
+            Measurements.Session? measured = null; // only with the player's own tick
             try
             {
                 if (s.PlayedOnce.Add(m.Id)) s.Save(); // the subscribe window never comes before the first PLAY
             report = await LaunchWatcher.WatchAsync(s, m, CancellationToken.None,
-                    pid => Dispatcher.Invoke(() => Services.Build.BuildTools.RaiseGameStarted(s, m, pid)), mo2Process); // free save tools; MO2's answer in the log
+                    pid => { measured = Measurements.Begin(s, m.Id, m.GameExe); Dispatcher.Invoke(() => Services.Build.BuildTools.RaiseGameStarted(s, m, pid)); }, mo2Process, game?.Path); // free save tools; MO2's answer in the log
             }
             finally
             {
                 // the game has exited (or the watch failed): give the programs back
+                if (!Measurements.End(measured)) measured = null;
                 if (gameModeByUs) { try { await Task.Run(GameMode.Disable); } catch { } _main.RefreshToolsDot(); }
             }
             _lastRunOk = report.Result == LaunchResult.Ok;
@@ -1169,8 +1189,9 @@ public partial class LibraryView : UserControl
             var ours = Services.Build.BuildTools.ExpectedExit; // "Game hung" ended it: no crash window
             Services.Build.BuildTools.RaiseGameExited(s, m, report); // free save tools (after the game)
             Services.Build.BuildTools.ExpectedExit = false; // after the tools were told: "After the game" must not switch the PC off
+            if (measured != null) _ = _main.AfterGameAsync(measured, ours || report.Result == LaunchResult.Crashed);
             if (!ours) ReportSummary.Run(s, m, report); // how the last run ended, for the report's summary
-            if (report.Result != LaunchResult.Ok && !ours) await HandleProblemAsync(m, report);
+            if (report.Result != LaunchResult.Ok && !ours) await HandleProblemAsync(m, report, game?.Path);
         }
         catch (Exception ex)
         {
@@ -1239,7 +1260,7 @@ public partial class LibraryView : UserControl
         return false;
     }
 
-    private async Task HandleProblemAsync(Modlist m, LaunchReport report)
+    private async Task HandleProblemAsync(Modlist m, LaunchReport report, string? gamePath = null)
     {
         // the game never started: the flag may have been set after PLAY's check (or the game was not found then)
         if (report.Result == LaunchResult.NotStarted)
@@ -1252,7 +1273,8 @@ public partial class LibraryView : UserControl
             catch { /* fall back to the usual window */ }
         }
         // the window names what the launcher really found (modlist files missing, a crash report) or says it found nothing
-        var why = LaunchProblem.Diagnose(report, await Task.Run(() => LaunchProblem.Missing(_main.Settings, m)));
+        var why = LaunchProblem.Diagnose(report, await Task.Run(() => LaunchProblem.Missing(_main.Settings, m)),
+            gamePath == null ? null : await Task.Run(() => GameLoaders.ForeignMods(m, gamePath)));
         AppLog.Write($"game did not start ({report.Result}): {why.Reason}");
         ReportSummary.Problem(_main.Settings, m, Services.Build.Ui.T("игра не запустилась", "the game did not start"), why.Text);
         var win = new LaunchProblemWindow(report, _main.Settings.PreviousOf(m), why) { Owner = _main };

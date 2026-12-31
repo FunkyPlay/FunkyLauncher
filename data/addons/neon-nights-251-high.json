@@ -2,8 +2,8 @@
  "schema": 1,
  "modlistId": "neon-nights-251",
  "addonId": "neon-nights-251-high",
- "listVersion": "0.1.17",
- "forMainVersion": "0.1.17",
+ "listVersion": "0.1.19",
+ "forMainVersion": "0.1.19",
  "generated": "2026-12-19",
  "default": true,
  "tiers": {
@@ -14,7 +14,7 @@
   {
    "id": "Merc Protocol - Perk Gameplay Expansion 26751 2.13 2026",
    "modFolder": "Merc Protocol - Perk Gameplay Expansion 26751 2.13 2026",
-   "order": 285,
+   "order": 462,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 26751,
@@ -291,7 +291,7 @@
   {
    "id": "gambling-system-blackjack 19575 1.1.5 2026",
    "modFolder": "gambling-system-blackjack 19575 1.1.5 2026",
-   "order": 287,
+   "order": 464,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 19575,
@@ -456,7 +456,7 @@
   {
    "id": "Gambling System - Roulette 15450 1.1.4 2026",
    "modFolder": "Gambling System - Roulette 15450 1.1.4 2026",
-   "order": 289,
+   "order": 466,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 15450,
@@ -602,7 +602,7 @@
   {
    "id": "Night City Allies - AIO 27625 1.6.12 2026",
    "modFolder": "Night City Allies - AIO 27625 1.6.12 2026",
-   "order": 294,
+   "order": 472,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 27625,
@@ -1293,7 +1293,7 @@
   {
    "id": "Go on a Date",
    "modFolder": "Go on a Date",
-   "order": 301,
+   "order": 479,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 31375,
@@ -1429,7 +1429,7 @@
   {
    "id": "Go on a Date (Panam)",
    "modFolder": "Go on a Date (Panam)",
-   "order": 302,
+   "order": 480,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 26613,
@@ -1628,7 +1628,7 @@
   {
    "id": "Lizzie's Braindances Language Pack 19713 3.27 (upd 22.12)",
    "modFolder": "Lizzie's Braindances Language Pack 19713 3.27 (upd 22.12)",
-   "order": 347,
+   "order": 529,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 19713,
@@ -1659,7 +1659,7 @@
   {
    "id": "Missing Persons - Fixer's Hidden Gems",
    "modFolder": "Missing Persons - Fixer's Hidden Gems",
-   "order": 376,
+   "order": 558,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 5058,
@@ -1919,7 +1919,7 @@
   {
    "id": "DynamicNPCItems",
    "modFolder": "DynamicNPCItems",
-   "order": 384,
+   "order": 566,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 16158,
@@ -1962,7 +1962,7 @@
   {
    "id": "Better Building Windows 7160 (10.12)",
    "modFolder": "Better Building Windows 7160 (10.12)",
-   "order": 518,
+   "order": 707,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 7160,
@@ -1993,7 +1993,7 @@
   {
    "id": "Fire and Explosions 15205 (10.12)",
    "modFolder": "Fire and Explosions 15205 (10.12)",
-   "order": 519,
+   "order": 708,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 15205,
@@ -2024,7 +2024,7 @@
   {
    "id": "Smoke Texture 15226 (10.12)",
    "modFolder": "Smoke Texture 15226 (10.12)",
-   "order": 520,
+   "order": 709,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 15226,
@@ -2055,7 +2055,7 @@
   {
    "id": "Immersive Air Traffic (2.5) 39414 1.1.2 (upd 22.12)",
    "modFolder": "Immersive Air Traffic (2.5) 39414 1.1.2 (upd 22.12)",
-   "order": 522,
+   "order": 711,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 39414,
@@ -2102,7 +2102,7 @@
   {
    "id": "Enhanced Air Traffic 20208 1.2.0 2026",
    "modFolder": "Enhanced Air Traffic 20208 1.2.0 2026",
-   "order": 523,
+   "order": 712,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 20208,
@@ -2156,7 +2156,7 @@
   {
    "id": "ReLUX Plus (Riders on the Storm) 22129 2.2.0 (upd 22.12)",
    "modFolder": "ReLUX Plus (Riders on the Storm) 22129 2.2.0 (upd 22.12)",
-   "order": 537,
+   "order": 725,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 22129,
@@ -2199,7 +2199,7 @@
   {
    "id": "ReLUX 20808 2.2.2 (upd 22.12)",
    "modFolder": "ReLUX 20808 2.2.2 (upd 22.12)",
-   "order": 538,
+   "order": 726,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 20808,
@@ -2238,7 +2238,7 @@
   {
    "id": "ReImagined 25845 0.6.1 (11.12)",
    "modFolder": "ReImagined 25845 0.6.1 (11.12)",
-   "order": 539,
+   "order": 727,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 25845,
@@ -2381,7 +2381,7 @@
   {
    "id": "CET NPC Body Tweaks with Codeware Extensions 10458 2.2.6 2026",
    "modFolder": "CET NPC Body Tweaks with Codeware Extensions 10458 2.2.6 2026",
-   "order": 579,
+   "order": 770,
    "nexus": {
     "game": "cyberpunk2077",
     "modId": 10458,

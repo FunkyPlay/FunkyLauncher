@@ -35,8 +35,8 @@ try
     var repeat = int.TryParse(Environment.GetEnvironmentVariable("FL_REPEAT"), out var rp) && rp > 1 ? rp : 1;
     var groups = new (string Name, Action<string> Run)[]
     {
-        ("download", DownloadTests.Run), ("check", CheckTests.Run), ("buildchoice", BuildChoiceTests.Run),
-        ("delta", DeltaTests.Run), ("stats", StatsTests.Run), ("deltamore", DeltaMoreTests.Run), ("help", HelpButtonsTests.Run), ("alive", GameAliveTests.Run), ("live", LiveWindowTests.Run), ("netretry", NetRetryTests.Run), ("lhud", LimitedHudTests.Run), ("gta", GtaTests.Run), ("onpc", OnPcTests.Run), ("easy", EasyInstallTests.Run), ("sizes", SizesReport.Run), ("starfield", StarfieldTests.Run), ("realfolders", RealFolderTests.Run), ("ready251", ReadyFolderTests.Run), ("voice", VoiceTests.Run), ("runner", RunnerTests.Run), ("english", EnglishOnlyTests.Run), ("saves", d => { ProfileSavesTests.Run(d); TakeSavesTests.Run(d); }),
+        ("download", DownloadTests.Run), ("check", CheckTests.Run), ("buildchoice", BuildChoiceTests.Run), ("match", PcMatchTests.Run), ("neonfollow", NeonFollowersTests.Run),
+        ("delta", DeltaTests.Run), ("stats", StatsTests.Run), ("measure", MeasureTests.Run), ("deltamore", DeltaMoreTests.Run), ("help", HelpButtonsTests.Run), ("alive", GameAliveTests.Run), ("signs", RunSignsTests.Run), ("live", LiveWindowTests.Run), ("netretry", NetRetryTests.Run), ("lhud", LimitedHudTests.Run), ("gta", GtaTests.Run), ("onpc", OnPcTests.Run), ("easy", EasyInstallTests.Run), ("sizes", SizesReport.Run), ("starfield", StarfieldTests.Run), ("realfolders", RealFolderTests.Run), ("ready251", ReadyFolderTests.Run), ("voice", VoiceTests.Run), ("runner", RunnerTests.Run), ("english", EnglishOnlyTests.Run), ("saves", d => { ProfileSavesTests.Run(d); TakeSavesTests.Run(d); }),
         // the launcher built as for players has no shots mode (only -p:FunkyShots=true builds it in)
         ("noshots", _ => T.Is("noshots: the player's build has no shots code",
             typeof(FunkyLauncher.MainWindow).GetMethod("ShotGtaBuildsAsync", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance) == null, true)),

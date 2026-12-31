@@ -82,6 +82,13 @@
                                     <TextBlock x:Name="StatsText" Style="{StaticResource RowSmall}"/>
                                 </StackPanel>
                             </CheckBox>
+                            <!-- measurements: a switch of its own, off by itself, only together with the statistics -->
+                            <CheckBox x:Name="MeasureCheck" Style="{StaticResource SwitchRowApp}" Margin="0,8,0,0" Click="Measure_Changed">
+                                <StackPanel>
+                                    <TextBlock x:Name="MeasureTitle"/>
+                                    <TextBlock x:Name="MeasureText" Style="{StaticResource RowSmall}"/>
+                                </StackPanel>
+                            </CheckBox>
                             <Button x:Name="StatsDelete" Style="{StaticResource LinkButton}" FontSize="11.5" HorizontalAlignment="Left" Margin="0,4,0,0" Click="StatsDelete_Click"/>
                         </StackPanel>
                         <TextBlock x:Name="PrivacyText" Style="{StaticResource RowSmall}" Margin="0,0,0,0"/>

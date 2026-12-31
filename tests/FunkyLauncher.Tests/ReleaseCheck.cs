@@ -23,9 +23,9 @@ internal static class ReleaseCheck
     };
 
     /// <summary>What must never reach a player in the scrubbed lists (test 131b): a path on our PCs, our chats, Funky's own
-    /// words or profile. The brand (FunkyPlay, Funky Launcher, "-funkyfix") is fine.</summary>
+    /// words or profile. The brand (FunkyPlay, Funky Launcher, "-funkyfix") is fine, and so is the name of the card «Сборка Funky» / Funky's modlist.</summary>
     internal static readonly Regex PrivateInLists = new(
-        @"[A-Za-z]:\\|\bLichnaya\b|решени[еяю] главного|\bГлавн(ый|ому) чат|Техник|Советник|Юридическ|Копирайтер|\bчат(а|у|ом|ы|ов)?\b|(?-i:\bFunky\b)(?![ _-]?(Play|Launcher|Patcher|Call Car))",
+        @"[A-Za-z]:\\|\bLichnaya\b|решени[еяю] главного|\bГлавн(ый|ому) чат|Техник|Советник|Юридическ|Копирайтер|\bчат(а|у|ом|ы|ов)?\b|(?<!«Сборк(а|и|е|у|ой) )(?-i:\bFunky\b)(?!'s modlist\b)(?![ _-]?(Play|Launcher|Patcher|Call Car))",
         RegexOptions.IgnoreCase);
 
     private static readonly HashSet<string> Binary = new(StringComparer.OrdinalIgnoreCase)

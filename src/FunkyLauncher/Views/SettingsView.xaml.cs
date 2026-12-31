@@ -257,6 +257,13 @@ public partial class SettingsView : UserControl
         StatsTitle.Text = Loc.T("settings.stats");
         StatsText.Text = Loc.F("settings.stats.hint", s.StatsInstall.Length > 0 ? s.StatsInstall : "-");
         StatsCheck.IsChecked = Stats.On(s);
+        MeasureTitle.Text = Loc.T("settings.measure");
+        MeasureText.Text = Loc.T("settings.measure.hint") + (Stats.On(s) ? "" : "\n" + Loc.T("settings.measure.off"));
+        MeasureCheck.IsChecked = Measurements.On(s);
+        MeasureCheck.IsEnabled = Stats.On(s);
+        MeasureCheck.ApplyTemplate();
+        MeasureTitle.Opacity = Stats.On(s) ? 1 : .45; // the hint stays readable
+        if (MeasureCheck.Template?.FindName("Track", MeasureCheck) is UIElement track) track.Opacity = MeasureTitle.Opacity;
         StatsDelete.Content = Loc.T("settings.stats.delete");
         StatsDelete.Visibility = s.StatsInstall.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
@@ -264,6 +271,16 @@ public partial class SettingsView : UserControl
     private void Stats_Changed(object sender, RoutedEventArgs e)
     {
         Stats.SetOn(_main.Settings, StatsCheck.IsChecked == true);
+        if (_main.Settings.MeasureConsent.Length == 0) Measurements.SetOn(_main.Settings, false); // the switch is right here: no window for it later
+        FillStats();
+    }
+
+    /// <summary>For --shots: the statistics' block as the settings say, scrolled into view.</summary>
+    internal void ShotStats() { FillStats(); StatsBlock.BringIntoView(); }
+
+    private void Measure_Changed(object sender, RoutedEventArgs e)
+    {
+        Measurements.SetOn(_main.Settings, MeasureCheck.IsChecked == true);
         FillStats();
     }
 

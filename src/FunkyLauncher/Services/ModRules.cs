@@ -41,6 +41,14 @@ public sealed class ModRules
         return r;
     }
 
+    /// <summary>one more need of a mod, known from another list (<see cref="PcMatch"/>).</summary>
+    public void AddNeed(string mod, string need)
+    {
+        if (mod.Equals(need, StringComparison.OrdinalIgnoreCase)) return;
+        var l = _needs.TryGetValue(mod, out var had) ? had : _needs[mod] = new();
+        if (!l.Contains(need, StringComparer.OrdinalIgnoreCase)) l.Add(need);
+    }
+
     /// <summary>The patch switches by itself (no switch of its own for the player).</summary>
     public bool IsAuto(string folder) => _auto.ContainsKey(folder);
 

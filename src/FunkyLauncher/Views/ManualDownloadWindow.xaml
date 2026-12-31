@@ -54,6 +54,10 @@
                 <DockPanel>
                     <TextBlock x:Name="QueueTitle" DockPanel.Dock="Top" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Secondary}" Margin="4,0,0,8"/>
                     <TextBlock x:Name="TiredText" DockPanel.Dock="Bottom" FontSize="12" FontWeight="Light" Foreground="{DynamicResource Secondary}" Margin="4,10,0,0" TextWrapping="Wrap"/>
+                    <StackPanel DockPanel.Dock="Bottom" Margin="4,8,0,0">
+                        <TextBlock x:Name="WhyHead" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Link}" Cursor="Hand" TextWrapping="Wrap" MouseLeftButtonUp="Why_Click"/>
+                        <TextBlock x:Name="WhyText" FontSize="12" FontWeight="Light" Foreground="{DynamicResource Secondary}" Margin="0,6,0,0" TextWrapping="Wrap" Visibility="Collapsed"/>
+                    </StackPanel>
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel x:Name="QueueList"/>
                     </ScrollViewer>

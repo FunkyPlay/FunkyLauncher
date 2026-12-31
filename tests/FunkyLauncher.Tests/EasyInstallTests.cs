@@ -116,6 +116,37 @@ public static class EasyInstallTests
             File.WriteAllText(Path.Combine(example, "mods.txt"), list);
         }
         zip.Dispose();
+        // the long description's section headings in bold, the words unchanged
+        var parts31 = DetailsLayout.Parts("Intro text.\n\nIn short\n- One.\n\nWhat changes\n\nPolice\nMore cars.\n\nThe mods belong to their authors.\nUnofficial fan project.");
+        T.Is("r11 the headings found", string.Join("|", parts31.Where(x => x.Heading).Select(x => x.Text)), "In short|What changes|Police");
+        var cat31 = JsonSerializer.Deserialize<CatalogFile>(File.ReadAllText(Path.Combine(BuildChoiceTests.RepoRoot(), "data", "catalog2.json")), new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+        foreach (var x in cat31.Modlists.Concat(cat31.Variants).Where(x => x.Id != "witcher3"))
+            foreach (var lang in new[] { "ru", "en" })
+            {
+                Loc.Set(lang);
+                var text = x.Details!.ToString()!;
+                var ps = DetailsLayout.Parts(text);
+                T.True($"r11b {x.Id} {lang}: no word lost, 10 headings or more, no list line or sentence among them", string.Concat(ps.Select(p => p.Text)) == text.Replace("\r\n", "\n")
+                    && ps.Count(p => p.Heading) >= 10 && ps.Where(p => p.Heading).All(p => !p.Text.StartsWith('-') && !p.Text.EndsWith('.')), ps.Count(p => p.Heading).ToString());
+            }
+        Loc.Set("ru");
+        // mods an update took out are not "off by the player", nor "added"
+        File.WriteAllText(Path.Combine(OnlineData.AddonsCache, "trs-order.json"), JsonSerializer.Serialize(new ModOrder { ModlistId = "trs",
+            Modlist = new() { "Base A", "Base B", "Radio 2.0" }, Dropped = new() { "Old Weather", "Old Car" } }));
+        var before = File.ReadAllText(Path.Combine(prof, "modlist.txt"));
+        File.WriteAllText(Path.Combine(prof, "modlist.txt"), before + "-Old Weather\r\n+Old Car\r\n");
+        var gone = ReportSummary.ReadMods(s, m).ToDictionary(x => x.Folder);
+        T.True("r9 a mod the update took out: marked so, not 'off by the player', not the player's own; on or off",
+            new[] { "Old Weather", "Old Car" }.All(x => gone[x].Dropped && !gone[x].OffByPlayer && gone[x].Ours) && !gone["Base A"].Dropped && !gone["Better Lights"].Dropped, string.Join("|", gone.Values));
+        T.True("r9b a mod of today's modlist the player switched off is still his", gone["Base B"].OffByPlayer && !gone["Base B"].Dropped);
+        var after = ReportSummary.Build(s, m, null, null);
+        T.True("r9c the summary: the player's counts without them, their own line", after.Summary.Contains("выключил 1, добавил сам 2") && after.Summary.Contains("убрано обновлением сборки: 2"), after.Summary);
+        T.True("r9d mods.txt: 'removed by a modlist update'", after.Mods.Contains("[выкл] Old Weather · — · убрано обновлением сборки") && after.Mods.Contains("[вкл] Old Car · — · убрано обновлением сборки")
+            && after.Mods.Contains("[выкл] Base B · 1.0 · сборка, выключил игрок"), after.Mods);
+        T.True("r9e no such line when the update took nothing out", !sum.Contains("убрано обновлением"));
+        File.Delete(Path.Combine(OnlineData.AddonsCache, "trs-order.json"));
+        File.WriteAllText(Path.Combine(prof, "modlist.txt"), before);
+
         T.True("r6b an older report (no summary) says so, nothing breaks", Views.ReportPreview.SummaryOf(Path.Combine(repDir, "none.zip")) == null && Views.ReportPreview.IsReport(zipFile));
 
         foreach (var lang in new[] { "ru", "en" })
@@ -339,7 +370,7 @@ public static class EasyInstallTests
             if (id == "fallout4")
             {
                 // the chat's list: 22 mods and 8 translations; 2 of the mods (rights not confirmed) are not in the launcher's lists at all
-                T.Is("e17 Fallout 4 without 18+: 26 of the launcher's 391 left out (25.12: 12 own mods and their 7 Russian folders in place of 11 authors' mods and 6 translations; 22.12: the two preset mods wait with the eyes they need, in no list; Take Cover RU in; 23.12: 16 mods and 4 translations of 0.1.6 back, off)", $"{off.Count} of {all.Count}", "26 of 391");
+                T.Is("e17 Fallout 4 without 18+: 26 of the launcher's 394 left out (28.12: the Chinese stealth armour, 3 folders; 25.12: 12 own mods and their 7 Russian folders in place of 11 authors' mods and 6 translations; 22.12: the two preset mods wait with the eyes they need, in no list; Take Cover RU in; 23.12: 16 mods and 4 translations of 0.1.6 back, off)", $"{off.Count} of {all.Count}", "26 of 394");
                 T.True("e17b ...the mods that need an 18+ one (presets, Project Valkyrie) and their translations go too",
                     off.Contains("Project Valkyrie") && off.Contains("RU - Project Valkyrie") && !all.Any(x => x.ModFolder is "10 Male Presets" or "Picturesque Presets - 9 Female")
                     && off.Contains("Outcasts and Remnants - Quest Mod Plus") && off.Contains("RU - Outcasts and Remnants - Quest Mod Plus RUS") && off.Contains("Enhanced Blood Textures"));
@@ -349,7 +380,7 @@ public static class EasyInstallTests
             }
             else
             {
-                T.Is("e17d Starfield without 18+: the chat's 10 mods and the KZ translation (23.12: 4 mods and 1 translation of 0.1.4 back, off)", $"{off.Count} of {all.Count}", "11 of 505"); // 40 authors' mods, 6 Russian text folders and 1 translation out, 11 own mods in
+                T.Is("e17d Starfield without 18+: the chat's 10 mods and the KZ translation (23.12: 4 mods and 1 translation of 0.1.4 back, off)", $"{off.Count} of {all.Count}", "11 of 503"); // two mods out; 40 authors' mods, 6 Russian text folders and 1 translation out, 11 own mods in
                 T.True("e17e ...the body and skin replacements go, the clothes made for ZBB stay (no file of theirs needs it)",
                     off.Any(x => x.StartsWith("ZBB - ZoNEs Beautiful Body")) && off.Any(x => x.StartsWith("STARQUEEN")) && off.Contains("KZ Aggregation of Scraps - RU"));
             }
@@ -529,7 +560,7 @@ public static class EasyInstallTests
         T.True("e15f 'Pause' stops between files too", Src("Services", "GtaInstallService.Builds.cs").Contains("token.ThrowIfCancellationRequested(); // 17.12"));
         T.True("e15g the GTA download counts as an install (no launcher update offered meanwhile)", Src("MainWindow.xaml.cs").Contains("|| Services.GtaBackground.Running"));
         T.True("e16 GTA V did not come up: the window says it found no cause, a guess with 'maybe', the report as the main button",
-            w.Contains("WatchStart(_s, _m);") && w.Contains("new ProblemDiagnosis(ProblemReason.Unknown, Loc.T(\"gta.problem.none\"), ProblemChoice.Report)"));
+            w.Contains("WatchStart(_s, _m, mods);") && w.Contains("new ProblemDiagnosis(ProblemReason.Unknown, Loc.T(\"gta.problem.none\"), ProblemChoice.Report)"));
         foreach (var lang in new[] { "ru", "en" })
         {
             Loc.Set(lang);
@@ -560,7 +591,7 @@ public static class EasyInstallTests
         }
         Loc.Set("ru");
         var lib = Src("Views", "LibraryView.xaml.cs");
-        T.True("e12 the window gets what the launcher found (modlist files checked first)", lib.Contains("LaunchProblem.Diagnose(report, await Task.Run(() => LaunchProblem.Missing(_main.Settings, m)))"));
+        T.True("e12 the window gets what the launcher found (modlist files checked first)", lib.Contains("LaunchProblem.Diagnose(report, await Task.Run(() => LaunchProblem.Missing(_main.Settings, m)),"));
         var win = Src("Views", "LaunchProblemWindow.xaml.cs");
         T.True("e12b one main button: the report is not shown twice", win.Contains("ReportButton.Visibility = _why.Main == ProblemChoice.Report ? Visibility.Collapsed"));
         var setup = Src("Views", "SetupView.xaml.cs");
